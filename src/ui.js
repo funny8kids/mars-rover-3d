@@ -143,10 +143,11 @@ export const UI = {
     row.classList.toggle('warn', !!warn);
     row.classList.toggle('lancing', !!lancing);
   },
-  setTop(time, weather, quality, fps) {
+  setTop(time, weather, quality, fps, surface) {
     $('tb-time').textContent = `LMT ${time}`;
     $('tb-weather').textContent = tx(weather);
-    $('tb-quality').textContent = `${tx('画质')} ${tx(quality)} · ${fps} FPS`;
+    const surfLabel = surface ? ` · ${tx(surface)}` : '';
+    $('tb-quality').textContent = `${tx('画质')} ${tx(quality)}${surfLabel} · ${fps} FPS`;
   },
   toast(msg, ms = 3200) {
     const el = $('toast');

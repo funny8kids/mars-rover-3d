@@ -19,7 +19,8 @@
 // 6.32 m, so 6 keeps exactly those stripes for 51 extra casters and 53 depth draws (−0.7 fps).
 export const QUALITIES = {
   std: { label:'标准',  pixelRatio:1.0,  maxPixels:1.6e6, shadow:1024, shadowBig:6, shadowTall:6, shadowNear:25, particles:0.70, ssao:true, bloom:true, bloomStrength:0.74, godrays:true, envUpdateHz:2.0, stormParticles:2400 },
-  hi:  { label:'高质量', pixelRatio:1.75, maxPixels:3.6e6, shadow:3072, shadowBig:4, shadowTall:3.5, shadowNear:35, particles:1.50, ssao:true, bloom:true, bloomStrength:0.92, godrays:true, envUpdateHz:2.0, stormParticles:6000 },
+  hi:  { label:'高质量', pixelRatio:1.5, maxPixels:3.0e6, shadow:2048, shadowBig:4, shadowTall:3.0, shadowNear:40, particles:1.20, ssao:true, bloom:true, bloomStrength:0.85, godrays:true, envUpdateHz:1.5, stormParticles:5000 },
+  ultra: { label:'极致', pixelRatio:1.75, maxPixels:4.5e6, shadow:4096, shadowBig:2, shadowTall:2.0, shadowNear:50, particles:1.60, ssao:true, bloom:true, bloomStrength:0.95, godrays:true, envUpdateHz:1.0, stormParticles:8000 },
 };
 
 // Compact art-diorama layout (metres). +X east, +Z south.
@@ -72,4 +73,4 @@ export const ZONES = {
 export const START = { pos:[0, -26, 0.6], heading: 0 };   // south of the gate, facing the plaza
 export const SHIP_POS = [-60, -60];
 export const LEAK_POS = [86, 44];
-export const TERRAIN = { size: 300, seg: 220 };
+export const TERRAIN = { size: 300, seg: 280 };

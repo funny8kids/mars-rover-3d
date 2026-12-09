@@ -24,6 +24,7 @@ float vn(vec2 p){
   return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y);
 }
 float fbm2(vec2 p){ float s=0.,a=.5; for(int i=0;i<5;i++){ s+=a*vn(p); p*=2.07; a*=.5;} return s; }
+float fbm3(vec2 p){ float s=0.,a=.5; for(int i=0;i<3;i++){ s+=a*vn(p); p*=2.07; a*=.5;} return s; }
 
 // Ridgelines are sampled on a circle in azimuth, so the silhouette closes on itself without a seam.
 // smoothstep flattens the summits: Martian horizon features are table mesas, not triangular peaks.
@@ -119,17 +120,11 @@ void main(){
     float st = h21(floor(sc));
     float mag = fract(st * 91.7);
     // the galactic band is where the dense field lives
-    float lit = smoothstep(0.986 - band * 0.022, 0.9996, st) * conv;
-    float tw = 0.72 + 0.28 * sin(uTime * 2.4 + st * 71.0);
-    float star = lit * tw * smoothstep(0.26 - mag * 0.1, 0.02, length(cf));
-    float mw = band * (0.35 + fbm2(sc * 0.05)) * 0.05;
-    // 3.2 put every star ~7x over the bloom threshold (0.42), and UnrealBloomPass smears a
-    // sub-pixel source into the square footprint of its coarsest mip: measured at MET 14 on the
-    // dusk sky, ~15 faint 26 px squares scattered along the galactic band, gone the moment the
-    // term drops to 0.60 and gone with bloom switched off — so they were never stars, they were
-    // the bloom of stars. 0.60 keeps the top of the field just over threshold, which is what a
-    // bright star should do, and leaves the twinkle readable against a night sky at 0.03-0.08.
-    sky += (vec3(0.92, 0.94, 1.0) * star * 0.60 + vec3(0.5, 0.55, 0.78) * mw) * nightF * (1.0 - uStorm);
+    float lit = smoothstep(0.984 - band * 0.024, 0.9997, st) * conv;
+    float tw = 0.75 + 0.25 * sin(uTime * 2.8 + st * 71.0);
+    float star = lit * tw * smoothstep(0.28 - mag * 0.12, 0.02, length(cf));
+    float mw = band * (0.38 + fbm2(sc * 0.05) * 0.7 + fbm3(sc * 0.12 + 3.0) * 0.3) * 0.065;
+    sky += (vec3(0.94, 0.96, 1.0) * star * 0.72 + vec3(0.55, 0.58, 0.82) * mw) * nightF * (1.0 - uStorm);
   }
 
   // the moon: the night key light has a visible source, so the dune shadows
@@ -161,8 +156,8 @@ void main(){
   // converging at the zenith.
   if (y > 0.012){
     vec2 cp = d.xz / max(y, 0.05);
-    float veil = fbm2(vec2(cp.x * 0.40, cp.y * 1.30) + vec2(uTime * 0.0035, uTime * 0.0012));
-    float filament = fbm2(vec2(cp.x * 1.7, cp.y * 5.4) - vec2(uTime * 0.0085, 0.0));
+    float veil = fbm3(vec2(cp.x * 0.40, cp.y * 1.30) + vec2(uTime * 0.0035, uTime * 0.0012));
+    float filament = fbm3(vec2(cp.x * 1.7, cp.y * 5.4) - vec2(uTime * 0.0085, 0.0));
     float cover = smoothstep(0.50, 0.79, veil) * (0.30 + 0.80 * smoothstep(0.30, 0.74, filament));
     // cp = d.xz / y diverges toward the horizon, so the filament field goes far above Nyquist
     // within a few degrees of it and aliased into the flat white scratches that dominated every
@@ -209,7 +204,7 @@ void main(){
   // particle-sized, and it is what tells you the wall out there is travelling.
   if (uStorm > 0.02 && y < 0.34){
     vec2 bp = vec2(atan(d.z, d.x) * 2.6 + uTime * 0.055, y * 7.0 - uTime * 0.022);
-    float band = fbm2(bp) * 0.6 + fbm2(bp * 2.7 + 3.1) * 0.4;
+    float band = fbm3(bp) * 0.6 + fbm3(bp * 2.7 + 3.1) * 0.4;
     float billow = smoothstep(0.44, 0.88, band) * smoothstep(0.34, 0.01, y);
     sky = mix(sky, dustLow * (0.5 + uDayRaw * 0.8), billow * uStorm * 0.55);
   }

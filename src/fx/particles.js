@@ -121,6 +121,8 @@ export class ParticlePool {
   }
   update(dt, windX = 0, windZ = 0, audioBoost = 0) {
     const { pos, vel, life, age, ttl, sizeArr, size0, grav, drag, count, sizeGrow, advect, floorAt, bounce, skid } = this;
+    const d = Math.pow(drag, dt * 60);
+    const keep = floorAt ? Math.pow(skid, dt * 60) : 0;
     for (let i = 0; i < count; i++) {
       if (life[i] >= 1) continue;
       age[i] += dt;
@@ -135,25 +137,13 @@ export class ParticlePool {
       } else {
         vel[i3] += windX * dt; vel[i3 + 2] += windZ * dt;
       }
-      const d = Math.pow(drag, dt * 60);
       vel[i3] *= d; vel[i3 + 1] *= d; vel[i3 + 2] *= d;
       pos[i3] += vel[i3] * dt; pos[i3 + 1] += vel[i3 + 1] * dt; pos[i3 + 2] += vel[i3 + 2] * dt;
-      // Saltation is a hop, not a hover: the grain clips the dune, sheds its downward
-      // velocity and skids on, which is the motion the eye reads as "sand rolling".
       if (floorAt) {
         const gy = floorAt(pos[i3], pos[i3 + 2]);
         if (pos[i3 + 1] < gy) {
           pos[i3 + 1] = gy;
           if (vel[i3 + 1] < 0) vel[i3 + 1] = -vel[i3 + 1] * bounce;
-          // `skid` is read per 1/60 s frame exactly like `drag`, for one reason: the 0.72 that used to
-          // sit here was a bare per-frame constant, so a sprite in contact lost 0.72^60 = 3e-16 of its
-          // horizontal speed per second and any grain that settled simply stopped. Measured off the
-          // live buffers on a pinned peak storm (tools/storm-layer-probe.js): 74.6 % of salt sprites
-          // within 1.5 mm of the sand at a median 1.05 m/s along-wind against a 26 m/s storm (4 % of
-          // the wind), and 37 % of the suspension layer glued to the deck at 1.31 m/s while its other
-          // two thirds moved at 22.6. That is not a rolling ground layer, it is a skin of dead paint
-          // on the dune, and it inverted the only depth cue the layers had.
-          const keep = Math.pow(skid, dt * 60);
           vel[i3] *= keep; vel[i3 + 2] *= keep;
         }
       }

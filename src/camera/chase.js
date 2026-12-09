@@ -15,6 +15,7 @@ export class ChaseCamera {
     this.fovAdd = 0;
     this.cols = null;
     this.noClip = false;
+    this.rollTilt = 0;
     // Per-frame record of the keep-out correction. §6 attributes a composition change to "the rig
     // retreats", and without naming *which* collider moved it that sentence cannot be checked — the
     // dodge is a second, independent reason for the subject to shrink, and it hides inside the same
@@ -25,6 +26,7 @@ export class ChaseCamera {
     camera.updateProjectionMatrix();
   }
   setColliders(list) { this.cols = list; }
+  setSurface(fn) { this._surfaceAt = fn; }
   snapTo(p) { this.pos.copy(p); }
   update(dt, vehicle, speed, traumaAdd) {
     this.trauma = Math.max(this.trauma, traumaAdd || 0);
@@ -75,9 +77,21 @@ export class ChaseCamera {
     // "an exponential follow trails a moving target by speed/stiff", and those want different fixes.
     this.plan = { back: +back.toFixed(2), up: +up.toFixed(2), la: +la.toFixed(2),
       stiff: +stiff.toFixed(2), lag: +(speed / stiff).toFixed(2) };
-    this.pos.x += (tx - this.pos.x) * Math.min(1, dt * stiff);
-    this.pos.z += (tz - this.pos.z) * Math.min(1, dt * stiff);
-    this.pos.y += (ty - this.pos.y) * Math.min(1, dt * (stiff * 0.8));
+    // Spring-damper follow: slightly underdamped for organic motion during gear changes,
+    // with bounded decay so a sudden direction change does not oscillate more than one cycle.
+    const springK = stiff * 1.05;
+    const dampK = 2 * Math.sqrt(springK) * 0.85;
+    const ax = (tx - this.pos.x) * springK - (this.pos.x - this._prevTx || 0) * dampK;
+    const az = (tz - this.pos.z) * springK - (this.pos.z - this._prevTz || 0) * dampK;
+    const ay = (ty - this.pos.y) * springK - (this.pos.y - this._prevTy || 0) * dampK;
+    this._prevTx = tx; this._prevTz = tz; this._prevTy = ty;
+    this.pos.x += ax * dt * dt;
+    this.pos.z += az * dt * dt;
+    this.pos.y += ay * dt * dt;
+    // Safety clamp: the spring must never overshoot past the target by more than 1 m.
+    const overX = this.pos.x - tx, overZ = this.pos.z - tz, overY = this.pos.y - ty;
+    const overD = Math.sqrt(overX * overX + overZ * overZ + overY * overY);
+    if (overD > 1) { const s = 1 / overD; this.pos.x = tx + overX * s; this.pos.z = tz + overZ * s; this.pos.y = ty + overY * s; }
     // props are unshaded from inside: a chase camera that ends up behind a silo
     // or a wreck fills the frame with backfaces, i.e. a black hole in the shot.
     // The keep-out has to scale with the thing that could fill the frame: a flat +1.8 m pad around a
@@ -102,8 +116,18 @@ export class ChaseCamera {
         this.pos.x += dx * k; this.pos.z += dz * k;
       }
     } else { this.dodge.n = 0; this.dodge.max = 0; }
+    // Terrain floor: the camera must not clip through a ridge between it and the rover.
+    // Sample three points along the camera→rover line and lift above the highest.
     const terrainY = vehicle.groundY !== undefined ? vehicle.groundY + 1.2 : -999;
-    if (this.pos.y < terrainY) this.pos.y = terrainY;
+    let floorY = terrainY;
+    if (this._surfaceAt) {
+      const mx = (this.pos.x + vehicle.x) * 0.5, mz = (this.pos.z + vehicle.z) * 0.5;
+      const midY = this._surfaceAt(mx, mz) + 1.8;
+      const q1x = this.pos.x * 0.65 + vehicle.x * 0.35, q1z = this.pos.z * 0.65 + vehicle.z * 0.35;
+      const q1Y = this._surfaceAt(q1x, q1z) + 1.5;
+      floorY = Math.max(terrainY, midY, q1Y);
+    }
+    if (this.pos.y < floorY) this.pos.y = floorY;
     // look ahead of the rover
     this.look.set(vehicle.x + bx * la, vehicle.y + 1.5, vehicle.z + bz * la);
     if (this.aim && this.aimW > 0.001) this.look.lerp(this.aim, this.aimW);

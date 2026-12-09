@@ -7,6 +7,7 @@ import { buildBase } from './world/props.js';
 import { surfaceAt, surfaceSlope } from './world/height.js';
 import { createRover } from './vehicle/rover.js';
 import { RoverPhysics, platformAt, BODY_R, RIDE } from './vehicle/physics.js';
+import { Drone } from './vehicle/drone.js';
 import { ChaseCamera } from './camera/chase.js';
 import { createInput } from './input.js';
 import { createFX, updateStorm } from './fx/particles.js';
@@ -22,7 +23,9 @@ import { createSkidMarks } from './fx/skids.js';
 import { GameAudio } from './audio/audio.js';
 import { UI, fmtTime } from './ui.js';
 import { createMapChart } from './ui/chart.js';
+import { createRadar } from './ui/radar.js';
 import { mountTelemetry } from './ui/telemetry.js';
+import { TutorialSystem } from './ui/tutorial.js';
 import { t, getLang, mountLangButton, onChange } from './i18n.js';
 import { STREETS, MOUTH } from './world/plan.js';
 
@@ -38,6 +41,7 @@ const input = createInput(canvas);
 const audio = new GameAudio();
 
 let quality, qKey, post, fx, env, sky, terrain, base, rover, phys, chase, skids;
+let drone, tutorial, radar;
 let stormField = null, stormWall = null, lastWind = null, rimVeil = null, shadowBudget = null;
 // The exact argument the last frame handed to the audio engine. Instrument surface only: `windLoad`
 // is built inline from a value that lives inside the frame closure, so a probe cannot re-derive it
@@ -322,6 +326,11 @@ async function boot() {
     });
   }
   buildTeleportUI();
+  radar = createRadar();
+  document.body.appendChild(radar.canvas);
+  drone = new Drone(scene, camera);
+  tutorial = new TutorialSystem();
+  window.__drone = drone;
   setBar(92, '链路就绪 · 等待指令');
   await raf();
   $('loader').classList.add('hidden');
@@ -2553,7 +2562,12 @@ function update(dt) {
       const agl = camera.position.y - surfaceAt(camera.position.x, camera.position.z);
       if (agl > 0) scene.fog.density *= Math.exp(-(agl * agl) / (DUST_SCALE_HEIGHT * DUST_SCALE_HEIGHT));
     }
+  } else if (drone && drone.active) {
+    drone.update(dt, input);
   } else updatePhotoCam(dt);
+
+  // Update tutorial system
+  if (tutorial) tutorial.update(dt);
 
   // The jet shells are posed after the camera block, not with the rest of the launch effects: their
   // extinction is computed in the shader from the fog density, and the density the frame actually
@@ -2805,6 +2819,15 @@ addEventListener('keydown', e => {
   }
   if (e.code === 'KeyM' && !photo.on) { if (teleOpen) closeTeleport(); else openTeleport(); }
   if (e.code === 'KeyP') togglePhoto();
+  if (e.code === 'KeyV') {
+    if (drone.active) {
+      drone.deactivate();
+      UI.toast('🚁 无人机回收 - 返回漫游车模式');
+    } else {
+      drone.activate(phys ? new THREE.Vector3(phys.x, phys.y + 10, phys.z) : null);
+      UI.toast('🚁 无人机部署 - 自由飞行探索\n鼠标右键切换鼠标控制\nWASD 移动 · 空格上升 · Shift 下降');
+    }
+  }
   if (e.code === 'KeyC' && photo.on) shoot();
   if (e.code === 'KeyT') { env.toggleWeather(); UI.toast(env.weather === 'storm' ? '⚠ 沙尘暴来袭…' : '沙尘消散 · 天空恢复'); }
   if (e.code === 'KeyN') { env.forceNight(); UI.toast('时间快进至深夜 — 银河可见'); }
@@ -2848,6 +2871,11 @@ $('start-btn').onclick = async () => {
   renderMissions();
   UI.toast('欢迎来到 RED STARBASE — 基地断电中，驾驶漫游车重启电网');
   audio.radio('beep');
+
+  // Start tutorial after a short delay
+  setTimeout(() => {
+    if (tutorial) tutorial.start();
+  }, 2000);
 };
 
 boot().catch(e => { console.error('BOOT_FAIL', e); $('load-text').textContent = t('启动失败：') + (e && e.message || e); });

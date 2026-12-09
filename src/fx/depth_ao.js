@@ -133,7 +133,7 @@ void main() {
 
 }`;
 
-const BLUR_FRAG = /* glsl */`
+const BLUR_H_FRAG = /* glsl */`
 uniform sampler2D tDiffuse;
 uniform vec2 resolution;
 
@@ -141,20 +141,37 @@ varying vec2 vUv;
 
 void main() {
 
-  vec2 texelSize = ( 1.0 / resolution );
+  vec2 texelSize = vec2( 1.0 / resolution.x, 0.0 );
   float result = 0.0;
 
-  for ( int i = - 2; i <= 2; i ++ ) {
+  result += texture2D( tDiffuse, vUv - 2.0 * texelSize ).r * 0.06136;
+  result += texture2D( tDiffuse, vUv - 1.0 * texelSize ).r * 0.24477;
+  result += texture2D( tDiffuse, vUv                   ).r * 0.38774;
+  result += texture2D( tDiffuse, vUv + 1.0 * texelSize ).r * 0.24477;
+  result += texture2D( tDiffuse, vUv + 2.0 * texelSize ).r * 0.06136;
 
-    for ( int j = - 2; j <= 2; j ++ ) {
+  gl_FragColor = vec4( vec3( result ), 1.0 );
 
-      result += texture2D( tDiffuse, vUv + ( vec2( float( i ), float( j ) ) * texelSize ) ).r;
+}`;
 
-    }
+const BLUR_V_FRAG = /* glsl */`
+uniform sampler2D tDiffuse;
+uniform vec2 resolution;
 
-  }
+varying vec2 vUv;
 
-  gl_FragColor = vec4( vec3( result / ( 5.0 * 5.0 ) ), 1.0 );
+void main() {
+
+  vec2 texelSize = vec2( 0.0, 1.0 / resolution.y );
+  float result = 0.0;
+
+  result += texture2D( tDiffuse, vUv - 2.0 * texelSize ).r * 0.06136;
+  result += texture2D( tDiffuse, vUv - 1.0 * texelSize ).r * 0.24477;
+  result += texture2D( tDiffuse, vUv                   ).r * 0.38774;
+  result += texture2D( tDiffuse, vUv + 1.0 * texelSize ).r * 0.24477;
+  result += texture2D( tDiffuse, vUv + 2.0 * texelSize ).r * 0.06136;
+
+  gl_FragColor = vec4( vec3( result ), 1.0 );
 
 }`;
 
@@ -206,6 +223,7 @@ export class DepthAOpass extends Pass {
     this.noiseTexture = makeNoise();
 
     this.aoRenderTarget = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType });
+    this.blurHRenderTarget = this.aoRenderTarget.clone();
     this.blurRenderTarget = this.aoRenderTarget.clone();
 
     const shared = { depthTest: false, depthWrite: false };
@@ -231,11 +249,19 @@ export class DepthAOpass extends Pass {
       ...shared,
     });
 
-    this.blurMaterial = new THREE.ShaderMaterial({
-      name: 'rsb AO blur',
+    this.blurHMaterial = new THREE.ShaderMaterial({
+      name: 'rsb AO blur H',
       uniforms: { tDiffuse: { value: this.aoRenderTarget.texture }, resolution: { value: new THREE.Vector2(width, height) } },
       vertexShader: QUAD_VERT,
-      fragmentShader: BLUR_FRAG,
+      fragmentShader: BLUR_H_FRAG,
+      ...shared,
+    });
+
+    this.blurVMaterial = new THREE.ShaderMaterial({
+      name: 'rsb AO blur V',
+      uniforms: { tDiffuse: { value: this.blurHRenderTarget.texture }, resolution: { value: new THREE.Vector2(width, height) } },
+      vertexShader: QUAD_VERT,
+      fragmentShader: BLUR_V_FRAG,
       ...shared,
     });
 
@@ -254,9 +280,11 @@ export class DepthAOpass extends Pass {
 
   dispose() {
     this.aoRenderTarget.dispose();
+    this.blurHRenderTarget.dispose();
     this.blurRenderTarget.dispose();
     this.aoMaterial.dispose();
-    this.blurMaterial.dispose();
+    this.blurHMaterial.dispose();
+    this.blurVMaterial.dispose();
     this.copyMaterial.dispose();
     this.noiseTexture.dispose();
     this.fsQuad.dispose();
@@ -290,8 +318,11 @@ export class DepthAOpass extends Pass {
 
     this.quad(renderer, this.aoMaterial, this.aoRenderTarget);
 
-    this.blurMaterial.uniforms.tDiffuse.value = this.aoRenderTarget.texture;
-    this.quad(renderer, this.blurMaterial, this.blurRenderTarget);
+    this.blurHMaterial.uniforms.tDiffuse.value = this.aoRenderTarget.texture;
+    this.quad(renderer, this.blurHMaterial, this.blurHRenderTarget);
+
+    this.blurVMaterial.uniforms.tDiffuse.value = this.blurHRenderTarget.texture;
+    this.quad(renderer, this.blurVMaterial, this.blurRenderTarget);
 
     this.copyMaterial.uniforms.tDiffuse.value = this.blurRenderTarget.texture;
     this.quad(renderer, this.copyMaterial, this.renderToScreen ? null : readBuffer);
@@ -301,8 +332,10 @@ export class DepthAOpass extends Pass {
     this.width = width;
     this.height = height;
     this.aoRenderTarget.setSize(width, height);
+    this.blurHRenderTarget.setSize(width, height);
     this.blurRenderTarget.setSize(width, height);
     this.aoMaterial.uniforms.resolution.value.set(width, height);
-    this.blurMaterial.uniforms.resolution.value.set(width, height);
+    this.blurHMaterial.uniforms.resolution.value.set(width, height);
+    this.blurVMaterial.uniforms.resolution.value.set(width, height);
   }
 }

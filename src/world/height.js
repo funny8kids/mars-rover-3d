@@ -720,6 +720,20 @@ export function surfaceSlope(x, z) {
   const gz = (surfaceAt(x, z + e) - surfaceAt(x, z - e)) / (2 * e);
   return Math.hypot(gx, gz);
 }
+// Surface type at a point: 'paved' on roads/pads, 'rock' on bedrock yardangs,
+// 'sand' on dunes, 'dirt' on the transitional regolith. Used for driving feedback.
+export function surfaceType(x, z) {
+  if (pavedAt(x, z) > 0.5) return 'paved';
+  const cover = sandCover(x, z);
+  if (cover > 0.7) return 'sand';
+  if (cover < 0.3) return 'rock';
+  return 'dirt';
+}
+// Grip multiplier per surface type. Sand is slippery, rock grips, paved is neutral.
+const SURFACE_GRIP = { sand: 0.78, rock: 1.12, paved: 1.0, dirt: 0.92 };
+const SURFACE_DRAG = { sand: 1.35, rock: 0.85, paved: 1.0, dirt: 1.1 };
+export function surfaceGrip(x, z) { return SURFACE_GRIP[surfaceType(x, z)]; }
+export function surfaceDrag(x, z) { return SURFACE_DRAG[surfaceType(x, z)]; }
 export function normalAt(x, z, out) {
   const e = 0.6;
   const hL = heightAt(x - e, z), hR = heightAt(x + e, z);

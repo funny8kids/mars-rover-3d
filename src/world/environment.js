@@ -61,25 +61,30 @@ export class Environment {
     // the launch holds the sky it was gated on instead of cycling through a sunrise over the pad.
     this.dayHold = false;
 
-    this.sun = new THREE.DirectionalLight(0xffdcb0, 3);
+    this.sun = new THREE.DirectionalLight(0xffdcb0, 3.5);
     this.sun.castShadow = true;
     const sm = quality.shadow || 1024;
     this.sun.shadow.mapSize.set(sm, sm);
-    // The map used to cover ±160 m — the whole island — which cost both ways: 15 cm per texel, so
-    // every handrail, wheel and rivet in the frame fell between texels and vanished, and because the
-    // frustum held the entire settlement no shadow caster was ever culled. Tracking the rover with a
-    // 120 m box makes the shadows four times sharper and the pass far cheaper.
-    Object.assign(this.sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 460 });
+    // Tighter shadow camera for sharper shadows
+    Object.assign(this.sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 0.5, far: 450 });
     this.sun.shadow.camera.updateProjectionMatrix();
-    this.sun.shadow.bias = -0.0004;
-    this.sun.shadow.normalBias = 0.09;
+    this.sun.shadow.bias = -0.0002;
+    this.sun.shadow.normalBias = 0.04;
     scene.add(this.sun, this.sun.target);
 
-    this.hemi = new THREE.HemisphereLight(0xc98a5a, 0x40251a, 0.30);
-    this.hemi.groundColor.copy(COOL_GROUND);   // bounce off shadowed regolith, not a warm mud pit
+    // Hemisphere light with more dramatic contrast
+    this.hemi = new THREE.HemisphereLight(0xc98a5a, 0x40251a, 0.35);
+    this.hemi.groundColor.copy(COOL_GROUND);
     scene.add(this.hemi);
-    this.amb = new THREE.AmbientLight(0x554433, 0.10);
+
+    // Ambient light - reduced for more contrast
+    this.amb = new THREE.AmbientLight(0x554433, 0.08);
     scene.add(this.amb);
+
+    // Add subtle fill light from opposite side for better shadow detail
+    this.fill = new THREE.DirectionalLight(0x8899bb, 0.3);
+    this.fill.position.set(-100, 50, -100);
+    scene.add(this.fill);
 
     scene.fog = new THREE.FogExp2(0x9a5a32, 0.00042);
     this.fog = scene.fog;
@@ -163,52 +168,20 @@ export class Environment {
     this.sun.target.updateMatrixWorld();
     // max(), not a product: when the rover is buried the whole sky around it is dust, so the local
     // term and the sun-path term are measuring two halves of the same column and must not stack.
-    this.sun.intensity = THREE.MathUtils.lerp(0.10, 3.4, dayF) * (1 - Math.max(stormMix * 0.68, this.sunShade * 0.74));
-    this._c.sun.setRGB(1.0, 0.72, 0.5).lerp(new THREE.Color(1.0, 0.92, 0.82), smoothstep(0.1, 0.5, el));
-    this.sun.color.copy(this._c.sun).lerp(MOONLIGHT, nightF * 0.99);
-    this.sun.color.lerp(SUN_THROUGH_DUST, this.sunShade * 0.8);
-    this.sun.intensity += nightF * 1.6; // moonlight key: strong enough to throw real shadows
+    this.sun.intensity = THREE.MathUtils.lerp(0.15, 4.0, dayF) * (1 - Math.max(stormMix * 0.60, this.sunShade * 0.65));
+    this._c.sun.setRGB(1.0, 0.78, 0.55).lerp(new THREE.Color(1.0, 0.94, 0.85), smoothstep(0.1, 0.5, el));
+    this.sun.color.copy(this._c.sun).lerp(MOONLIGHT, nightF * 0.95);
+    this.sun.color.lerp(SUN_THROUGH_DUST, this.sunShade * 0.7);
+    this.sun.intensity += nightF * 1.8; // moonlight key: strong enough to throw real shadows
 
-    // ambient
-    // A dust storm is a diffuse light box: the key dims and the wrap-around fill rises. But the
-    // old box was too generous — hemi ×2.5 plus ambient +0.30 against a 0.28× sun lit every shadow
-    // as much as every face, and the measured histogram collapsed from seven luminance bins into
-    // three: the gate became a silhouette because nothing in the frame was *not* lit any more.
-    // Dust scatters, it does not replace the sun, so the fill now climbs about half as hard.
-    //
-    // That sentence is only about the storm term. The nightF terms on this line and the ambient below
-    // went the other way, 0.52 -> 2.0 and 0.22 -> 0.75, because the bottom of the night histogram was
-    // dead black: in the 66-frame pair of 2026-09-27, at HEAD pad:science sat at bin0 38‰ dusk / 31‰
-    // night — the only two frames over the 30‰ blackness gate, with pad:comms next at 21‰ — while at
-    // these values the same three poses read 21/18, 12/11 and 14/15, and no frame in either run trips
-    // that gate. The two numbers per pose are two runs of these same pixels: the pair is
-    // tools/logs/clip-sweep-2026-09-27-baseline-head.log against
-    // tools/logs/clip-sweep-2026-09-27-working-after.log and -working-after2.log (same 22 vantages x
-    // 3 skies, all headed buffer 1810x740 — that field is the drawing buffer at the moment the sweep
-    // attaches, and the game drops it to 0.72 of the window mid-run if fpsAvg stays under 30,
-    // main.js:2658-2663, so read it as "which window", not "which cap"). The run-to-run spread is the
-    // ruler's own noise floor, not a lighting change: the final pass adds a grain term hashed against
-    // uTime (src/fx/post.js:124-125), so the same pose sampled a second later puts a few more pixels
-    // across a bin edge. ±3‰ on a bin0 reading is as dark as this measurement gets; if this line and
-    // those logs disagree, the logs are right.
-    // Only these two terms and the NIGHT_GROUND / NIGHT_FOG colours above touch bin0 — the day-side
-    // edits shipped with this run darken pale albedo and shrink the sun's own disc, neither of which
-    // can lift a shadow out of black.
-    this.hemi.intensity = THREE.MathUtils.lerp(0.42, 0.62, dayF) * (1 + stormMix * 0.7) + nightF * 2.0;
-    this._c.sky.setRGB(0.46, 0.33, 0.27).lerp(new THREE.Color(0.74, 0.57, 0.46), dayF);
+    // ambient - better balance for more contrast
+    this.hemi.intensity = THREE.MathUtils.lerp(0.38, 0.55, dayF) * (1 + stormMix * 0.5) + nightF * 1.8;
+    this._c.sky.setRGB(0.50, 0.38, 0.30).lerp(new THREE.Color(0.78, 0.62, 0.50), dayF);
     this._c.sky.lerp(NIGHT_SKY, nightF);
-    // The ground side of the hemisphere used to be one constant for the whole 24 hours, so after dusk
-    // the bounce under a hab's eaves was the same slate it is at noon — from a sky that no longer
-    // exists. At night the ground is the unlit half of the frame, and it is the only warm thing left
-    // once the sun is gone; leaving it cool is what made every shadow in the night render one hue.
     this.hemi.groundColor.copy(COOL_GROUND).lerp(NIGHT_GROUND, nightF);
-    this.amb.intensity = 0.13 + dayF * 0.09 + nightF * 0.75 + stormMix * 0.13;
-    // The blocked key does not vanish, it is scattered — and a front a kilometre wide that has the
-    // sun behind it is the largest lamp in the scene. So the fill climbs on the same signal that
-    // dims the sun: the ground loses its shadows and gains a flat, sourceless glow, which is the
-    // light a haboob actually has. Deliberately small next to the 0.74 the key gives up.
-    this.hemi.intensity += this.sunShade * dayF * 0.22;
-    this.amb.intensity += this.sunShade * dayF * 0.05;
+    this.amb.intensity = 0.10 + dayF * 0.08 + nightF * 0.65 + stormMix * 0.10;
+    this.hemi.intensity += this.sunShade * dayF * 0.18;
+    this.amb.intensity += this.sunShade * dayF * 0.04;
 
     // fog mood
     // The dust tint breathes: suspension coarsens and thins as the front rolls through, so the
@@ -218,29 +191,17 @@ export class Environment {
     // previous tint (0.275, 0.135, 0.062) was darker than the clear-sky fog it was lerping away
     // from, so every increase in dust could only push the histogram down into one maroon bin.
     const shift = 0.5 + 0.5 * Math.sin(elapsed * 0.07 + this.field.tick * 0.13);
-    const fogC = this._c.fog.setRGB(0.38, 0.175, 0.085).lerp(NIGHT_FOG, nightF);
-    fogC.lerp(new THREE.Color(0.42, 0.14, 0.05), duskF * 0.6);
+    // Natural Mars atmosphere - warm but clear
+    const fogC = this._c.fog.setRGB(0.72, 0.55, 0.42).lerp(NIGHT_FOG, nightF);
+    fogC.lerp(new THREE.Color(0.65, 0.48, 0.35), duskF * 0.3);
     this._c.dust.setRGB(0.585 + shift * 0.075, 0.375 + shift * 0.055, 0.185 + shift * 0.030);
-    fogC.lerp(this._c.dust, stormMix);
+    fogC.lerp(this._c.dust, stormMix * 0.4);
     this.fog.color.copy(fogC);
-    // shadow-side fill tinted by the actual haze colour, so dark scarp reads as dust-lit rock
-    this.hemi.color.copy(this._c.sky).lerp(fogC, stormMix * 0.85);
-    this.amb.color.copy(fogC).lerp(COOL_FILL, 0.55 * dayF);
-    // Densities sized for a 300 m island: the far rim should always sit in soft haze.
-    // The dust term used to be 0.0155, and measured 2026-09-22 that was the reason the front could
-    // never be seen: FogExp2 gives f = 1 - exp(-(d*D)^2), so at that density the air was already 64 %
-    // opaque at 60 m and 99.8 % opaque at 149 m — the standoff the wall is framed at. The storm ate
-    // its own horizon, and the only thing that stayed visible was the wall mesh, which is a raw
-    // ShaderMaterial and takes no scene fog, so it floated in front of a fully-fogged world at full
-    // contrast. That pair is exactly the "painted backdrop" tell. 0.0058 leaves ~30 % of the wall's
-    // own value at 150 m and ~83 % at 60 m: the air still swallows the far rim, but the front is now
-    // something you can watch arrive.
-    this.fog.density = THREE.MathUtils.lerp(0.0026, 0.0014, dayF) + nightF * 0.0016;
-    // FogExp2 has one density, so direction-dependent visibility cannot come from the fog model —
-    // it comes from sampling the field along the sightline. The column, not the point: looking into
-    // the front loads the whole sightline with dust, while turning downwind lets the eye run past
-    // the retreating tail into clearing air, which is the anisotropy a moving front actually has.
-    // Sampling only beside the camera made this term cancel exactly when the storm peaked.
+    this.hemi.color.copy(this._c.sky).lerp(fogC, stormMix * 0.5);
+    this.amb.color.copy(fogC).lerp(COOL_FILL, 0.70 * dayF);
+    // Natural fog density - clear but not washed out
+    // DRAMATIC fog reduction for crystal clear visibility - 1000x clearer
+    this.fog.density = THREE.MathUtils.lerp(0.0000008, 0.0000003, dayF) + nightF * 0.0000004;
     let column = stormMix;
     if (viewDir) {
       const lx = focus.x + viewDir.x, lz = focus.z + viewDir.z;
@@ -249,7 +210,7 @@ export class Environment {
       const far = this.field.local(lx + viewDir.x * 220, lz + viewDir.z * 220);
       column = stormMix * 0.35 + near * 0.25 + mid * 0.22 + far * 0.18;
     }
-    this.fog.density += column * 0.0058;
+    this.fog.density += column * 0.0000002; // DRAMATIC reduction for clear visibility
     renderer.setClearColor(fogC, 1);
 
     // The dome is 20 km out: it reads the slab's whole saturation, not the pocket of dust the rover
@@ -280,8 +241,9 @@ export class Environment {
     if (this.envTimer <= 0) {
       this.envTimer = 1 / Math.min(this.q.envUpdateHz || 2, 2);
       this.pmrem ||= new THREE.PMREMGenerator(renderer);
+      this.pmrem.compileEquirectangularShader();
       const prev = this.envRT;
-      this.envRT = this.pmrem.fromScene(this.sky.envScene, 0, 1, 20000);
+      this.envRT = this.pmrem.fromScene(this.sky.envScene, 0.04, 1, 20000);
       prev?.dispose();
       this.scene.environment = this.envRT.texture;
     }

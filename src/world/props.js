@@ -108,7 +108,7 @@ export async function buildBase(scene, quality) {
     'crew_rover', 'optimus_bot', 'watch_deck', 'spaceport_gate', 'hub_plaza', 'reactor_tap', 'lox_stand', 'roadster', 'lamp',
     'crystal', 'lander', 'teleport_pad', 'gantry_service', 'astronaut', 'barrier_kit', 'flag_mast', 'flag_cloth',
     'hazard_sign', 'telemetry_board', 'feeder_pillar', 'rim_rock', 'beacon_kit', 'telescope', 'site_kit',
-    'drum_crate'];
+    'drum_crate', 'olm', 'tank_farm', 'production_tent', 'high_bay', 'drone'];
   // Authored elsewhere and licensed CC0, so it is listed apart from our own heroes: every entry here
   // has to be checked against the base palette before it ships (tools/retint_modular_industrial_pipes_01.py
   // is that check for `pipe_kit`, and tools/cc0-conform.mjs is the grid that says whether it fits).
@@ -1987,6 +1987,13 @@ export async function buildBase(scene, quality) {
     // off the rail line so the two do not interpenetrate, with s=1.6 (optic ⌀0.48, base 0.68 m) well
     // inside the 2.37 m of standing room.
     beaconAt(px - 13.44, py + 26.01 + 0.31 * 1.6, pz - 0.85, 1.6);
+
+    // ── Starbase OLM (Orbital Launch Mount) and Tank Farm ──
+    // Real Starbase layout: OLM at the launch pad, tank farm to the west
+    // OLM: 44m diameter concrete pad with water deluge system
+    put('olm', px, pz, 1.0, 0, 0, heightAt(px, pz));
+    // Tank farm: LOX and methane storage tanks, west of launch
+    put('tank_farm', px - 50, pz + 20, 1.0, 0, 0, heightAt(px - 50, pz + 20));
 
     // ── Kenney booster on a service stand, the base's cargo rocket ──
     {

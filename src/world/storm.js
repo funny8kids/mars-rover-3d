@@ -433,7 +433,7 @@ float vn(vec2 p){
   return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x),
              mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y);
 }
-float fb(vec2 p){ return vn(p) * 0.55 + vn(p * 2.37) * 0.28 + vn(p * 5.9) * 0.17; }
+float fb(vec2 p){ return vn(p) * 0.6 + vn(p * 2.37) * 0.4; }
 void main(){
   // Height measured from the deck in 0..1 of the visible rise, so every ramp below is authored
   // against the ground line rather than against the middle of the sheet.

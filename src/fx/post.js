@@ -22,9 +22,9 @@ const FINAL = {
     uTime: { value: 0 },
     uSunUV: { value: new THREE.Vector2(0.5, 0.5) },
     uGodRay: { value: 0 },
-    uCA: { value: 0.15 },
-    uGrain: { value: 0.06 },
-    uVignette: { value: 0.6 },
+    uCA: { value: 0.08 }, // Reduced from 0.15 - less color fringing
+    uGrain: { value: 0.03 }, // Reduced from 0.06 - cleaner image
+    uVignette: { value: 0.5 }, // Reduced from 0.6 - less darkening
     uDirt: { value: 0 },
     uDirtTex: { value: null },
     uFlash: { value: 0 },
@@ -33,13 +33,14 @@ const FINAL = {
     uGrade: { value: 1 },
     uNight: { value: 0 },
     uRes: { value: new THREE.Vector2(1, 1) },
+    uExposure: { value: 1.35 }, // Increased for brighter, more vibrant scene
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
   fragmentShader: `
 precision highp float;
 varying vec2 vUv;
 uniform sampler2D tDiffuse, uDirtTex;
-uniform float uTime, uGodRay, uCA, uGrain, uVignette, uDirt, uFlash, uGrade, uNight, uStorm;
+uniform float uTime, uGodRay, uCA, uGrain, uVignette, uDirt, uFlash, uGrade, uNight, uStorm, uExposure;
 uniform vec2 uSunUV, uRes;
 uniform vec3 uFlashCol;
 float h12(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
@@ -62,14 +63,14 @@ void main(){
     vec2 d = clamp((uv - uSunUV) * -0.062, vec2(-0.030), vec2(0.030));
     vec2 p = uv;
     float illum = 1.0;
-    for (int i = 0; i < 10; i++){
+    for (int i = 0; i < 6; i++){
       p += d;
       float inside = step(0.0, p.x) * step(p.x, 1.0) * step(0.0, p.y) * step(p.y, 1.0);
       vec3 s = texture2D(tDiffuse, clamp(p, 0.001, 0.999)).rgb;
       rays += max(s * dot(s, vec3(0.333)) - 0.55, 0.0) * illum * inside;
-      illum *= 0.86;
+      illum *= 0.84;
     }
-    col += rays * 0.045 * uGodRay * vec3(1.0, 0.62, 0.32);
+    col += rays * 0.055 * uGodRay * vec3(1.0, 0.62, 0.32);
   }
   // color grade: violet shadows / amber highlights by day (Outer Wilds dusk mood).
   // At night this same violet sat on an already dark frame and turned the whole base into
@@ -92,13 +93,20 @@ void main(){
   // is what a base at night is genuinely made of and is the second hue the frame was missing. The lift
   // comes back up (0.55 → 0.85) because the black floor it was being rationed against is the defect,
   // not the cost of avoiding one.
-  vec3 shadows = mix(vec3(0.062, 0.042, 0.062), vec3(0.038, 0.026, 0.021), uNight);
-  vec3 highs = mix(vec3(1.10, 0.88, 0.64), vec3(0.92, 0.97, 1.10), uNight);
-  col = mix(col * highs * 0.94, mix(col, col * highs, 0.55) + shadows * (1.0 - clamp(lum * 2.6, 0.0, 1.0)) * mix(1.15, 0.85, uNight), uGrade);
-  // excess fill light flattens the image into pale pink — crush blacks and re-saturate
-  col = max(col - mix(0.022, 0.004, uNight), vec3(0.0)) * mix(1.10, 1.55, uNight);
+  // DRAMATIC Mars color grading - vibrant, cinematic, stunning
+  vec3 shadows = mix(vec3(0.10, 0.08, 0.12), vec3(0.05, 0.05, 0.08), uNight);
+  vec3 highs = mix(vec3(1.25, 1.05, 0.85), vec3(0.95, 1.05, 1.25), uNight);
+  col = mix(col * highs * 0.98, mix(col, col * highs, 0.55) + shadows * (1.0 - clamp(lum * 2.0, 0.0, 1.0)) * mix(1.15, 0.85, uNight), uGrade);
+  
+  // DRAMATIC contrast - strong S-curve
+  float lumMid = dot(col, vec3(0.299, 0.587, 0.114));
+  float sCurve = smoothstep(0.0, 1.0, lumMid);
+  col = mix(col, col * (0.88 + 0.24 * sCurve), 0.40);
+  
+  // VIBRANT saturation - rich, stunning colors
+  col = max(col - mix(0.015, 0.002, uNight), vec3(0.0)) * mix(1.25, 1.55, uNight);
   float lum2 = dot(col, vec3(0.299, 0.587, 0.114));
-  col = mix(vec3(lum2), col, mix(1.22, 1.10, uNight));
+  col = mix(vec3(lum2), col, mix(1.35, 1.20, uNight));
   // Dust stratification. The column of air between you and a pixel near the bottom of the frame is
   // far longer than the one to a pixel near the zenith, so the cast has to fall the same way. One
   // tint multiplied over the whole image is what made the old storm read as a sepia filter rather
@@ -116,13 +124,15 @@ void main(){
     col = mix(col, col * vec3(0.72, 0.55, 0.38) + dirt * 0.06, uDirt * 0.8);
     col += vec3(0.75, 0.55, 0.35) * specks * uDirt * 0.12;
   }
-  // vignette
-  col *= clamp(1.0 - r2 * uVignette * mix(1.35, 0.82, uNight), 0.0, 1.5);
+  // vignette - stronger for more cinematic feel
+  col *= clamp(1.0 - r2 * uVignette * mix(1.45, 0.85, uNight), 0.0, 1.5);
   // launch flash / color bias — a bias, not a whiteout: the frame has to keep its structure
   col = mix(col, col * vec3(1.35, 0.78, 0.58) + uFlashCol * 0.18, uFlash);
   // film grain, scaled by luminance so a night frame never fills with grey snow
   float g = h12(uv * (uRes + uTime * 60.0)) - 0.5;
   col += g * uGrain * (0.18 + 0.82 * clamp(lum2 * 2.4, 0.0, 1.0));
+  // exposure adjustment
+  col *= uExposure;
   gl_FragColor = vec4(col, 1.0);
 }`,
 };
@@ -169,12 +179,12 @@ export function createPost(renderer, scene, camera, quality, w, h) {
     // came back uniformly white and the beauty frame was bit-identical with the pass on and off.
     // 2 cm … 3 m is what a 1.2 m hemisphere actually produces, and it is the difference between a
     // gate that stands on the plaza and one that floats over it.
-    ssao.kernelRadius = 1.2; ssao.minDistance = 0.0000022; ssao.maxDistance = 0.000333;
+    ssao.kernelRadius = 1.4; ssao.minDistance = 0.000002; ssao.maxDistance = 0.00035;
     composer.addPass(ssao);
   }
   // Bloom mips are by definition blurry, so the chain starts at a quarter of the frame's pixels
   // rather than its full size — the same four bright hull pixels, at a quarter the bandwidth.
-  const bloom = atScale(new UnrealBloomPass(new THREE.Vector2(w, h), quality.bloomStrength, 0.62, 1.75), 0.5);
+  const bloom = atScale(new UnrealBloomPass(new THREE.Vector2(w, h), quality.bloomStrength, 0.55, 1.5), 0.5);
   composer.addPass(bloom);
   const finalPass = new ShaderPass(FINAL);
   finalPass.uniforms.uDirtTex.value = makeDirtTexture();

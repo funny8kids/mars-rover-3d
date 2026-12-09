@@ -107,7 +107,7 @@ float rsbRipSlope( vec3 p ){
 }
 `;
 
-export function makeSandDetail(size = 512) {
+export function makeSandDetail(size = 1024) {
   // All six trains run within ±6° of one another. Crossing them at wide angles — the obvious
   // thing to reach for — weaves a diamond lattice that reads as carpet, not sand; wind lays ripples
   // near-parallel, with the variety coming from spacing and from crests that wander.
@@ -175,7 +175,7 @@ export function makeSandDetail(size = 512) {
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(SAND_TILES, SAND_TILES);
-    t.anisotropy = 8;
+    t.anisotropy = 16;
     return t;
   };
 
@@ -208,7 +208,7 @@ export function makeSandDetail(size = 512) {
     mag[i] = Math.hypot(gx[i], gy[i]);
   }
   const p995 = Float32Array.from(mag).sort()[size * size - 1 - Math.floor(size * size * 0.005)];
-  const gain = Math.tan(24 * Math.PI / 180) / (p995 || 1);
+  const gain = Math.tan(28 * Math.PI / 180) / (p995 || 1);
 
   const normalMap = mk((d) => {
     for (let i = 0; i < size * size; i++) {
@@ -1156,7 +1156,7 @@ export async function createRocks(scene, avoid = []) {
   // sand sheet at roughly the density the island was accepted at means ~30 stones over that disc,
   // and the other 34 were only ever standing on the rampart. 30 is what the build actually places —
   // the rejection budget is not the binding constraint, so the domain is a bound and not a wish.
-  while (placed.length < 30 && guard++ < 8000) {
+  while (placed.length < 50 && guard++ < 12000) {
     const a = rand() * Math.PI * 2;
     const r = 26 + Math.pow(rand(), 0.62) * (SAND_R - 26);
     const x = Math.cos(a) * r, z = Math.sin(a) * r;
@@ -1349,7 +1349,7 @@ export async function createRocks(scene, avoid = []) {
 const STONE_CELL = 30;
 const STONE_LOD_D = 45;
 
-export function createStones(scene, count = 3600) {
+export function createStones(scene, count = 5000) {
   const rand = mulberry32(0x5c0ffee);
   // A chip broken off a basalt slab is flat-ish and angular, not a ball: squash Y and push each
   // vertex out by its own noise value so no two silhouettes match. The jitter is driven by vertex

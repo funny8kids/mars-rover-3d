@@ -116,7 +116,7 @@ export class GameAudio {
     const g = this.ctx.createGain(); g.gain.value = vol;
     s.connect(g); g.connect(this.master); s.start();
   }
-  update(dt, { speed01, rpm, power, stormF, windLoad, windGust, nightF, camPos, camFwd, camUp, roverPos, leakActive, launchIntensity, launchThrust, launchAlt, launchProx, padPos, blast }) {
+  update(dt, { speed01, rpm, power, stormF, windLoad, windGust, nightF, camPos, camFwd, camUp, roverPos, leakActive, launchIntensity, launchThrust, launchAlt, launchProx, padPos, blast, surfaceType }) {
     if (!this.ready) return;
     const t = this.ctx.currentTime, L = this.ctx.listener;
     if (L.positionX) {
@@ -133,6 +133,12 @@ export class GameAudio {
     this.engineF.frequency.setTargetAtTime(150 + rpm * 320 + speed01 * 220, t, 0.1);
     this.engineG.gain.setTargetAtTime(0.03 + power * 0.07 + speed01 * 0.03, t, 0.12);
     this.engNoiseG.gain.setTargetAtTime(0.008 + speed01 * 0.03, t, 0.14);
+
+    // Surface-dependent tire sound
+    const surfaceGain = { sand: 0.025, rock: 0.015, paved: 0.018, dirt: 0.022 }[surfaceType || 'dirt'] || 0.02;
+    const surfaceFreq = { sand: 180, rock: 320, paved: 240, dirt: 200 }[surfaceType || 'dirt'] || 200;
+    this.engNoiseG.gain.setTargetAtTime(0.008 + speed01 * surfaceGain, t, 0.14);
+
     // the pad is the room tone: fuller at night, hushed in a storm
     this.padG.gain.setTargetAtTime(0.04 + nightF * 0.035 - stormF * 0.02, t, 0.5);
     // Wind pressure, not weather mood. `windLoad` arrives as the dynamic pressure of the air at the
@@ -170,12 +176,9 @@ export class GameAudio {
     const air = 1 / (1 + (launchAlt || 0) / 700);
     this._launchProx = launchProx === undefined ? 1 : launchProx;
     this._launchAlt = launchAlt || 0;
-    this.rumbleG.gain.setTargetAtTime(li * 0.85 * (0.26 + 0.74 * air), t, 0.1);
-    // The sub fades on a shallower curve than the noise band, because that is the actual order of
-    // attenuation: a 40 Hz pressure wave crosses several kilometres of thinning air more or less
-    // intact, and the crackle on top of it does not. Both reach 1 at the deck, so nothing about the
-    // pad-side level changed — only the five-kilometres-up version got quieter, which it always should.
-    this.rumbleToneG.gain.setTargetAtTime(li * 0.55 * (0.6 + 0.4 * air), t, 0.1);
+    // More dramatic launch rumble with deeper sub-bass
+    this.rumbleG.gain.setTargetAtTime(li * 0.95 * (0.26 + 0.74 * air), t, 0.1);
+    this.rumbleToneG.gain.setTargetAtTime(li * 0.65 * (0.6 + 0.4 * air), t, 0.1);
     this.rumbleF.frequency.setTargetAtTime(58 + thr * 196 * (0.34 + 0.66 * air), t, 0.25);
     this.rumbleTone.frequency.setTargetAtTime(30 + thr * 17 * (0.5 + 0.5 * air), t, 0.4);
   }

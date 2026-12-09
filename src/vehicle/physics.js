@@ -92,16 +92,16 @@ export class RoverPhysics {
   // Fixed 120 Hz integration: the feel must not change between a 60 Hz laptop and a stuttering
   // frame, and a surface-locked rig that is stepped with a variable dt is exactly what makes an
   // arcade car twitch.
-  update(dt, inp, colliders, wind) {
+  update(dt, inp, colliders, wind, surfGrip = 1, surfDrag = 1) {
     this._acc += Math.min(dt, 0.25);
     const h = 1 / 120;
     let n = 0;
-    while (this._acc >= h && n < 8) { this.step(h, inp, colliders, wind); this._acc -= h; n++; }
+    while (this._acc >= h && n < 8) { this.step(h, inp, colliders, wind, surfGrip, surfDrag); this._acc -= h; n++; }
     if (n === 8) this._acc = 0;
     this.trauma = Math.max(0, this.trauma - Math.min(dt, 0.25) * 1.4);
     return this;
   }
-  step(dt, inp, colliders, wind) {
+  step(dt, inp, colliders, wind, surfGrip = 1, surfDrag = 1) {
     const fwdX = Math.sin(this.yaw), fwdZ = Math.cos(this.yaw);
     const rgtX = Math.cos(this.yaw), rgtZ = -Math.sin(this.yaw);
     let vf = this.vx * fwdX + this.vz * fwdZ;
@@ -141,7 +141,7 @@ export class RoverPhysics {
     // storm does to the *surface* it rolls on can: suspended regolith and the film it leaves on the
     // dune faces is the same talc that made Opportunity's wheels spin in a dust-filled ripple. The
     // term is a rate on speed, so it costs nothing at rest and cannot park a rover on a slope.
-    vf *= Math.exp(-(0.35 + 0.30 * soft) * dt);
+    vf *= Math.exp(-(0.35 + 0.30 * soft) * surfDrag * dt);
     if (Math.abs(vf) < 0.02 && !accel) vf = 0;
     vf = Math.max(-10, Math.min(MAX_SPEED, vf));
 
@@ -161,12 +161,24 @@ export class RoverPhysics {
     let yawRate = bicycle + pivot;
     this.yaw += yawRate * dt;
 
-    // lateral grip — low on Mars, lower with handbrake → drift, and lower still with dust under the
-    // tyres: at full load the 4.6 s⁻¹ that sets the break-away line is down to 3.2, so a corner taken
-    // at the same speed inside a front slides where the same corner outside one bites.
-    const grip = (inp.drift > 0 ? 0.7 : 4.6) * (1 - 0.30 * soft);
-    vl *= Math.exp(-grip * dt);
-    if (inp.drift > 0) vl += -inp.steer * vf * 0.55 * dt;    // kick-slide
+    // lateral grip — front/rear split with load transfer for natural drift behaviour.
+    // Weight shifts to the outside wheels in a corner and to the rear under braking,
+    // so the rear loses grip first — the classic oversteer entry that makes drift feel intentional.
+    const latG = yawRate * vf;
+    const longLoad = -accel * 0.04;
+    const latLoad = Math.abs(latG) * 0.025;
+    const rearUnload = Math.max(0, longLoad + latLoad * 0.6);
+    const frontUnload = Math.max(0, -longLoad + latLoad * 0.4);
+    const baseGrip = inp.drift > 0 ? 0.7 : 4.6;
+    const surfaceGrip = surfGrip * (1 - 0.30 * soft);
+    const frontGrip = (baseGrip - frontUnload * 2.2) * surfaceGrip;
+    const rearGrip = (baseGrip - rearUnload * 3.8) * surfaceGrip;
+    const avgGrip = (frontGrip + rearGrip) * 0.5;
+    vl *= Math.exp(-avgGrip * dt);
+    // The rear grips less than the front under load transfer, so the tail kicks out progressively
+    // rather than all at once. The drift kick is amplified by how much the rear has unloaded.
+    const rearBias = Math.max(0, 1 - rearGrip / Math.max(0.1, frontGrip));
+    if (inp.drift > 0) vl += -inp.steer * vf * (0.55 + rearBias * 0.4) * dt;
     this.drifting = Math.abs(vl) > 2.4 && Math.abs(vf) > 4;
     this.lateral = vl;
 
@@ -247,7 +259,6 @@ export class RoverPhysics {
     this.roll += (targetRoll - this.roll) * Math.min(1, dt * 7);
     // chassis lean that a surface normal alone cannot give: outside wheels unload in a corner,
     // the nose dives under braking and squats under throttle.
-    const latG = yawRate * vf;
     this.bodyRoll += ((-latG * 0.028) - this.bodyRoll) * Math.min(1, dt * 6);
     this.bodyPitch += ((accel * 0.0075) - this.bodyPitch) * Math.min(1, dt * 5);
 
@@ -284,9 +295,16 @@ export class RoverPhysics {
         if (l > 0.02) { const s = Math.min(3.2, deep.push * 9) / l; this.vx += mx * s; this.vz += mz * s; }
       }
     }
-    // world bounds
+    // world bounds — soft repulsive force before the edge, hard clamp as last resort
     const rr = Math.hypot(this.x, this.z);
-    if (rr > 1180) { const s = 1180 / rr; this.x *= s; this.z *= s; this.vx *= 0.5; this.vz *= 0.5; }
+    const SOFT_R = 1140, HARD_R = 1180;
+    if (rr > SOFT_R) {
+      const nx = this.x / rr, nz = this.z / rr;
+      const push = rr < HARD_R ? (rr - SOFT_R) / (HARD_R - SOFT_R) * 12 : 50;
+      this.vx -= nx * push * dt;
+      this.vz -= nz * push * dt;
+      if (rr > HARD_R) { const s = HARD_R / rr; this.x *= s; this.z *= s; this.vx *= 0.3; this.vz *= 0.3; }
+    }
     
     // Deadlock detection & rescue (A 项 Phase 3)
     const nowFrames = performance.now();

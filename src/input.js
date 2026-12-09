@@ -18,15 +18,19 @@ function pollGamepad() {
     const a = gp.buttons;
     if (!a) continue;
     const pressed = i => (a[i]?.pressed ? 1 : 0);
+    // Smooth deadzone: a cubic ramp from 0.1 to 1.0, so the stick has a neutral centre
+    // but full range is still reachable. Without this the first 12% of stick travel is dead.
+    const dz = v => { const a = Math.abs(v); return a < 0.1 ? 0 : Math.sign(v) * ((a - 0.1) / 0.9) ** 1.4; };
+    const sx = dz(lx);
     if (Math.abs(lx) > 0.12 || Math.abs(ly) > 0.12 || rt > 0.05 || lt > 0.05 || pressed(0)) {
-      return { steer: Math.abs(lx) > 0.12 ? lx : 0, gas: rt, brake: lt, drift: pressed(0) || pressed(1) };
+      return { steer: sx, gas: rt, brake: lt, drift: pressed(0) || pressed(1) };
     }
   }
   return null;
 }
 
 export function createInput(canvasEl) {
-  const inp = { gas: 0, brake: 0, steer: 0, drift: 0, interact: 0, keys: new Set() };
+  const inp = { gas: 0, brake: 0, steer: 0, drift: 0, interact: 0, keys: new Set(), mouseX: 0, mouseY: 0, mouseLook: false };
   const touch = { steer: 0, gas: 0, brake: 0, drift: 0, interact: 0 };
   addEventListener('keydown', e => {
     inp.keys.add(e.code);
@@ -34,6 +38,19 @@ export function createInput(canvasEl) {
   });
   addEventListener('keyup', e => inp.keys.delete(e.code));
   addEventListener('blur', () => inp.keys.clear());
+
+  // Mouse look: right-click drag or pointer lock for camera orbit.
+  let mouseDown = false;
+  canvasEl.addEventListener('contextmenu', e => e.preventDefault());
+  canvasEl.addEventListener('mousedown', e => { if (e.button === 2) { mouseDown = true; inp.mouseLook = true; } });
+  addEventListener('mouseup', e => { if (e.button === 2) { mouseDown = false; inp.mouseLook = false; } });
+  addEventListener('mousemove', e => {
+    if (mouseDown || document.pointerLockElement === canvasEl) {
+      inp.mouseX += e.movementX * 0.003;
+      inp.mouseY += e.movementY * 0.003;
+      inp.mouseY = Math.max(-0.8, Math.min(0.8, inp.mouseY));
+    }
+  });
 
   function keyAxes() {
     const k = inp.keys;
@@ -68,7 +85,7 @@ export function createInput(canvasEl) {
     inp.steer = approach(inp.steer, steerT, steerT * inp.steer < 0 ? STEER_RATE * 1.6 : STEER_RATE, STEER_BACK, dt);
     if (Math.abs(inp.steer) < 0.004) inp.steer = 0;
     inp.drift = ramp(inp.drift, Math.max(kb.drift, gp ? gp.drift : 0, touch.drift), 7, dt);
-    inp.interact = Math.max(kb.fwd !== undefined && inp.keys.has('KeyE') ? 1 : 0, touch.interact);
+    inp.interact = Math.max(inp.keys.has('KeyE') ? 1 : 0, touch.interact);
     return inp;
   }
 

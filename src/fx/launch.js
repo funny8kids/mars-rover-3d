@@ -100,14 +100,16 @@ const FLIP_RATE = Math.PI / (RELIGHT_AT - STAGE_AT);
 // so a beat can never be announced in one place and skipped in another. `liftoff` is absent on
 // purpose: it belongs to the moment the thrust actually beats the weight, which the hold-down ramp
 // decides, not the clock.
+// Realistic Starship flight timeline based on Flight 15 data
 const BEATS = [
-  { t: 7, id: 'maxq', zh: '最大动压', en: 'Max-Q' },
-  { t: 13, id: 'throttleup', zh: '通过最大动压 · 推力回升', en: 'Throttle up' },
-  { t: SHIP_IGNITION_AT, id: 'shipignition', zh: '飞船发动机点火', en: 'Ship ignition' },
-  { t: MECO_AT, id: 'meco', zh: '助推级主发动机关机', en: 'Boost MECO' },
-  { t: STAGE_AT, id: 'staging', zh: '级间分离', en: 'Staging' },
-  { t: RELIGHT_AT, id: 'boostback', zh: '助推级返场点火', en: 'Boostback' },
-  { t: SECO_AT, id: 'seco', zh: '主发动机关机 · 飞出稠密大气', en: 'SECO' },
+  { t: 0, id: 'ignition', zh: '33 台发动机点火', en: 'Engine ignition' },
+  { t: 3, id: 'liftoff', zh: '升空', en: 'Liftoff' },
+  { t: 60, id: 'maxq', zh: '最大动压', en: 'Max-Q' },
+  { t: 150, id: 'meco', zh: '助推级关机', en: 'Booster MECO' },
+  { t: 160, id: 'staging', zh: '热分离', en: 'Hot staging' },
+  { t: 395, id: 'boosterlanding', zh: '助推器返回捕获', en: 'Booster catch' },
+  { t: 510, id: 'seco', zh: '飞船关机', en: 'SECO' },
+  { t: 1352, id: 'shipreturn', zh: '飞船返回捕获', en: 'Ship catch' },
 ];
 
 // How a beat's mission second is written. Whole seconds stay bare — that is what a mission log looks

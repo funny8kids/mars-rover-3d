@@ -9,6 +9,9 @@
 // ─────────────────────────────────────────────────────────────────────────────────────
 
 const EN = {
+  '车辆整备场':'Motor pool', '正在展开地形…':'Surveying terrain…',
+  '正在连接地面站…':'Linking ground stations…','漫游车自检…':'Checking rover…',
+  '正在同步光照…':'Synchronizing light…','等待出发…':'Ready to drive…',
   // ── districts ───────────────────────────────────────────────────────────────────
   中央广场: 'Central Plaza', 星舰发射台: 'Starship Pad', 生活舱区: 'Settlement',
   工厂储罐区: 'Fabrication & Cryo', 通讯阵列: 'Comms Array', 晶体科研区: 'Science Field',
@@ -26,8 +29,8 @@ const EN = {
   '传送平台：驶上光圈即可跃迁': 'Teleport pad: drive onto the ring to jump',
   '按 M 打开全区地图': 'Press M for the full map',
   轨道发射台: 'Orbital Launch Mount',
-  '星舰总高 71 m（不锈钢筒身 + 超重型一级）': 'Starship stands 71 m — stainless hull on a Super Heavy',
-  '筷子塔高 40 m': 'Chopstick tower: 40 m',
+  '星舰总高 121 m（不锈钢筒身 + 超重型一级）': 'Starship stands 121 m — stainless hull on a Super Heavy',
+  '筷子塔高 146 m': '146 m catch tower',
   '任务代号：RED STARBASE': 'Mission code: RED STARBASE',
   '星舰总装塔 · 任务链终点的发射台': 'Starship assembly tower · the launch that ends the chain',
   '在火星，这座塔不只是点火台——它是回家的门票。完成任务链后回到观礼台看它喷火。':
@@ -277,7 +280,7 @@ const STATIC = [
   ['.q-card[data-q=hi] b', 'textContent', 'High quality'],
   ['.q-card[data-q=hi] span', 'textContent', 'Desktop GPU'],
   ['.q-card[data-q=hi] i', 'textContent', '+SSAO, dense particles, supersampled'],
-  ['#start-btn', 'textContent', 'S T A R T  R O V E R'],
+  ['#t-boost','textContent','Boost'],
   ['.mp-title', 'textContent', 'Mission log'],
   ['#battery-tag', 'textContent', 'Power'],
   // '#film-array-tag' is deliberately absent: the HUD rewrites it four times a second to name
@@ -300,7 +303,7 @@ const STATIC = [
     + '<span><kbd>R</kbd> time trial</span>'
     + '<span><kbd>Esc</kbd> menu</span>'],
   ['.photo-tip', 'innerHTML',
-    'Photo mode — drag to orbit · wheel to zoom · <kbd>C</kbd> shutter · <kbd>P</kbd> exit'],
+    'Photo mode — drag to orbit · wheel to zoom · <kbd>C</kbd> shutter · H hide UI · <kbd>P</kbd> exit'],
 ];
 
 function applyStatic() {

@@ -1,150 +1,147 @@
 import * as THREE from 'three';
+import { surfaceAt } from '../world/height.js';
+
+const { clamp, damp, lerp } = THREE.MathUtils;
+const shortest = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class ChaseCamera {
   constructor(camera) {
     this.cam = camera;
-    this.pos = new THREE.Vector3(0, 8, -20);
+    this.pos = new THREE.Vector3();
     this.look = new THREE.Vector3();
     this.lookV = new THREE.Vector3();
-    this.fov = 60;
+    this.fov = 56;
     this.trauma = 0;
-    this.aim = null;        // optional world point to favour over the rover
+    this.aim = null;
     this.aimW = 0;
-    this.air = null;        // {x,y,z,w}: aerial camera station to blend the chase target toward
+    this.air = null;
     this.raise = 0;
     this.fovAdd = 0;
     this.cols = null;
     this.noClip = false;
     this.rollTilt = 0;
-    // Per-frame record of the keep-out correction. §6 attributes a composition change to "the rig
-    // retreats", and without naming *which* collider moved it that sentence cannot be checked — the
-    // dodge is a second, independent reason for the subject to shrink, and it hides inside the same
-    // distance number.
     this.dodge = { n: 0, max: 0, r: null, x: null, z: null };
-    this.plan = null;       // last frame's requested back/up/la/stiff, for the composition rulers
+    this.plan = null;
+    this._surfaceAt = surfaceAt;
+    this.reset = true;
+    this.time = 0;
+    this.boom = 8.7;
+    this.reducedMotion = false;
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
   }
   setColliders(list) { this.cols = list; }
   setSurface(fn) { this._surfaceAt = fn; }
-  snapTo(p) { this.pos.copy(p); }
+  snapTo(p) { this.pos.copy(p); this.reset = true; }
+
+  // Pull in along the sight line rather than shoving the camera to the
+  // opposite side of a silo. A shoulder around each obstacle anticipates the
+  // contact. Clearing a wall releases the boom more slowly than it closes.
+  clearance(vehicle, bx, bz, length) {
+    Object.assign(this.dodge, {n:0, max:0, x:null, z:null, r:null});
+    this.hardStop = length;
+    if (!this.cols || this.noClip) return length;
+    let limit = length;
+    for (const c of this.cols) {
+      if (c.top !== undefined && c.top < vehicle.y + 1.5) continue;
+      const dx = vehicle.x - c.x, dz = vehicle.z - c.z;
+      const r = c.r + .24;
+      const shoulder = c.r < .76 ? .7 : 1.85;
+      const reach = length + r + shoulder;
+      if (Math.abs(dx) > reach || Math.abs(dz) > reach) continue;
+      const along = dx * bx + dz * bz;
+      if (along <= 0 || along > reach) continue;
+      // Thin posts and low rubble rarely occlude the chase view, so
+      // dodge them only when the actual lens would go inside one.
+      const lateral = Math.abs(dx * bz - dz * bx);
+      if (lateral > r + shoulder) continue;
+      if (c.r < .76 && along < length - r - .6) continue;
+      const near = along - Math.sqrt(Math.max(0, r * r - lateral * lateral));
+      if (lateral < r) this.hardStop = Math.min(this.hardStop, near);
+      // A tangent to a circle has unbounded slope. Follow a shallower
+      // parabolic envelope inside the keep-out disc and ease toward the
+      // normal boom length over its shoulder before reaching that tangent.
+      const soft = along - r + .29 * Math.min(r, lateral * lateral / r);
+      const fade = clamp((lateral - r) / shoulder, 0, 1);
+      const candidate = lerp(soft - .22, length, fade * fade * (3 - 2 * fade));
+      if (candidate >= limit) continue;
+      limit = candidate;
+      Object.assign(this.dodge, {n:this.dodge.n + 1, max:length-limit, r:c.r, x:c.x, z:c.z});
+    }
+    return Math.max(1.1, limit);
+  }
+
   update(dt, vehicle, speed, traumaAdd) {
-    this.trauma = Math.max(this.trauma, traumaAdd || 0);
-    this.trauma = Math.max(0, this.trauma - dt * 1.1);
-    const yaw = vehicle.yaw;
-    const bx = Math.sin(yaw), bz = Math.cos(yaw);
-    const rgtX = Math.cos(yaw), rgtZ = -Math.sin(yaw);
-    // §6: the rig used to retreat *and* open its lens as speed rose, so accelerating swapped one
-    // composition for another — measured on a 31.5 m straight: the rover went from 12.37 % of frame
-    // height at 4 km/h to 6.45 % at 46 km/h (−38 %), with the horizon sliding ~8 rows down the shot.
-    // 80 % of that was the dolly, 20 % the lens, and nothing pulled either back.
-    // A chase camera should keep the shot and let the *world* move: the lens still opens (that is the
-    // speed cue), but the rig now comes in by exactly tan(fov₀/2)/tan(fov/2) — the same factor the
-    // subject's height is divided by — so the rover holds its size, and the eye height is derived
-    // from that geometry instead of drifting up on its own, which is what pins the horizon row.
-    const fovDrive = 60 + speed * 0.42;
-    // one helper for both halves of the ratio so the two cannot drift apart: the first run of this
-    // change wrote the rest term as tan(15°) instead of tan(30°) and drove the rig 5 m into the
-    // rover's back bumper (dist 11.8 → 7.3 m, share 11.6 % → 19 %).
-    const halfTan = deg => Math.tan(deg * Math.PI / 360);
-    // look ahead of the rover, further the faster it runs — the subject stays behind the frame centre
-    const la = 4.5 + speed * 0.28;
-    let stiff = 3.4;
-    if (this.air) stiff += this.air.w * 5;
-    // The follow filter cannot keep up with a moving target: at steady speed the rig trails its own
-    // aim point by speed/stiff — measured 3.95 m at 48 km/h — and that trail, not the pose design, is
-    // what is left of §6's composition loss after the lens coupling (achieved distance = back + lag,
-    // verified against `plan` frame by frame). Paying it back here means the *delivered* distance and
-    // pitch are the designed ones: the camera still swims through a gear change, it just no longer sits
-    // further from the rover the faster the player dares to drive.
-    const lag = speed / stiff;
-    const hold = 9.6 * halfTan(60) / halfTan(fovDrive);
-    const back = Math.max(4.5, hold - lag);
-    // 1.5 m is the height of the look point; 0.1844 = (4.1 − 1.5) / (9.6 + 4.5) reproduces the pose the
-    // rig is tuned at, and using the achieved distance keeps the pitch — so the horizon holds its row.
-    const up = 1.5 + (hold + la) * 0.1844 + this.raise;
-    // the rig trails to the outside of a corner, so rotation reads as force instead of as a
-    // pivot on rails — the single biggest difference between a car that feels driven and one
-    // that feels glued
-    const swing = THREE.MathUtils.clamp((vehicle.lateral || 0) * 0.22, -2.2, 2.2);
-    let tx = vehicle.x - bx * back + rgtX * swing, tz = vehicle.z - bz * back + rgtZ * swing, ty = vehicle.y + up;
-    if (this.air) {
-      const a = this.air;
-      tx += (a.x - tx) * a.w; ty += (a.y - ty) * a.w; tz += (a.z - tz) * a.w;
+    this.time += dt;
+    this.trauma = Math.max(0, Math.max(this.trauma, traumaAdd || 0) - dt * 1.2);
+    // Interpolate in the car's frame, never in world space. The old chase
+    // filter let the car run away from the lens, then jumped on hard stops.
+    const jump = this.reset || Math.hypot(vehicle.x - this.lastX, vehicle.z - this.lastZ) > 4;
+    this.lastX = vehicle.x;
+    this.lastZ = vehicle.z;
+    // A docked pickup settles into a three-quarter view facing its depot.
+    const dock = this.dockYaw!=null;
+    const adjust = dock ? clamp(shortest(this.dockYaw-vehicle.yaw),-1.06,1.06) : 0;
+    const yaw = vehicle.yaw + (this.reducedMotion ? 0 : adjust);
+    this.dockMix = jump || this.reducedMotion ? +dock : damp(this.dockMix||0,+dock,dock?4:9,dt);
+    const stiff = this.reducedMotion ? 13 : dock ? 3.8 : 8.6;
+    if (jump) {
+      this.heading = yaw;
+      this.height = vehicle.y;
+      this.driveFov = 56;
     }
-    // What the rig *asked for* this frame, kept next to what the filter delivered. §6's composition
-    // reading needs both: `dist` alone cannot tell "the design pulls back with speed" apart from
-    // "an exponential follow trails a moving target by speed/stiff", and those want different fixes.
-    this.plan = { back: +back.toFixed(2), up: +up.toFixed(2), la: +la.toFixed(2),
-      stiff: +stiff.toFixed(2), lag: +(speed / stiff).toFixed(2) };
-    // Spring-damper follow: slightly underdamped for organic motion during gear changes,
-    // with bounded decay so a sudden direction change does not oscillate more than one cycle.
-    const springK = stiff * 1.05;
-    const dampK = 2 * Math.sqrt(springK) * 0.85;
-    const ax = (tx - this.pos.x) * springK - (this.pos.x - this._prevTx || 0) * dampK;
-    const az = (tz - this.pos.z) * springK - (this.pos.z - this._prevTz || 0) * dampK;
-    const ay = (ty - this.pos.y) * springK - (this.pos.y - this._prevTy || 0) * dampK;
-    this._prevTx = tx; this._prevTz = tz; this._prevTy = ty;
-    this.pos.x += ax * dt * dt;
-    this.pos.z += az * dt * dt;
-    this.pos.y += ay * dt * dt;
-    // Safety clamp: the spring must never overshoot past the target by more than 1 m.
-    const overX = this.pos.x - tx, overZ = this.pos.z - tz, overY = this.pos.y - ty;
-    const overD = Math.sqrt(overX * overX + overZ * overZ + overY * overY);
-    if (overD > 1) { const s = 1 / overD; this.pos.x = tx + overX * s; this.pos.z = tz + overZ * s; this.pos.y = ty + overY * s; }
-    // props are unshaded from inside: a chase camera that ends up behind a silo
-    // or a wreck fills the frame with backfaces, i.e. a black hole in the shot.
-    // The keep-out has to scale with the thing that could fill the frame: a flat +1.8 m pad around a
-    // 0.45 m mast kept the rig dodging 3 m down the lane every time it passed a lamp post, which is
-    // the §6 composition break arriving through a side door (measured: dist 11 → 16.2 m, share
-    // 12.5 % → 7.9 % between 32 and 39 km/h). A thin post cannot fill the frame; a 3 m silo can, and
-    // for anything that wide the pad is the same 1.8 m it always was.
-    if (this.cols && !this.noClip) {
-      this.dodge.n = 0; this.dodge.max = 0;
-      for (let i = 0; i < this.cols.length; i++) {
-        const c = this.cols[i];
-        if (this.pos.y > (c.top !== undefined ? c.top : c.y + 42)) continue;
-        let dx = this.pos.x - c.x, dz = this.pos.z - c.z;
-        const rz = c.r + THREE.MathUtils.clamp(c.r * 1.2, 0.35, 1.8);
-        let d = Math.hypot(dx, dz);
-        if (d >= rz) continue;
-        if (d < 0.001) { dx = -bx; dz = -bz; d = 1e-4; }
-        const k = (rz - d) / d;
-        const push = Math.hypot(dx * k, dz * k);
-        this.dodge.n++;
-        if (push >= this.dodge.max) this.dodge = { n: this.dodge.n, max: +push.toFixed(2), r: c.r, x: +c.x.toFixed(1), z: +c.z.toFixed(1) };
-        this.pos.x += dx * k; this.pos.z += dz * k;
-      }
-    } else { this.dodge.n = 0; this.dodge.max = 0; }
-    // Terrain floor: the camera must not clip through a ridge between it and the rover.
-    // Sample three points along the camera→rover line and lift above the highest.
-    const terrainY = vehicle.groundY !== undefined ? vehicle.groundY + 1.2 : -999;
-    let floorY = terrainY;
+    const lag = shortest(yaw - this.heading);
+    this.heading += lag * (1 - Math.exp(-stiff * dt));
+    this.height = damp(this.height, vehicle.y, 15, dt);
+    const bx = Math.sin(this.heading), bz = Math.cos(this.heading);
+    const aimYaw = this.heading + shortest(yaw - this.heading) * .43;
+    const travel = clamp(speed, 0, 28);
+    const desiredFov = 56 + travel * (this.reducedMotion ? .12 : .42);
+    this.driveFov = damp(this.driveFov, desiredFov, this.driveFov > desiredFov ? 7 : 4.5, dt);
+    const arm = 8.7 - (this.driveFov - 56) * .045;
+    const limit = this.clearance(vehicle, bx, bz, arm);
+    this.boom = jump ? limit : damp(this.boom, limit, this.boom > limit ? 26 : 5, dt);
+    this.boom = Math.max(1.1, Math.min(this.boom, this.hardStop));
+    const back = this.boom, arc = back / arm;
+    const la = (4.23 - 3.42*this.dockMix + travel * .067) * arc;
+    // As a wall shortens the arm, pitch over the rover instead of zooming
+    // into its aerial. This keeps manoeuvring room in the picture.
+    const up = 4.03 - .72*this.dockMix + 5.3 * (1 - arc) + this.raise;
+    const tx = vehicle.x - bx * back, tz = vehicle.z - bz * back;
+    let ty = this.height + up;
     if (this._surfaceAt) {
-      const mx = (this.pos.x + vehicle.x) * 0.5, mz = (this.pos.z + vehicle.z) * 0.5;
-      const midY = this._surfaceAt(mx, mz) + 1.8;
-      const q1x = this.pos.x * 0.65 + vehicle.x * 0.35, q1z = this.pos.z * 0.65 + vehicle.z * 0.35;
-      const q1Y = this._surfaceAt(q1x, q1z) + 1.5;
-      floorY = Math.max(terrainY, midY, q1Y);
+      ty = Math.max(ty, this._surfaceAt(tx, tz) + 1.35,
+        this._surfaceAt((tx + vehicle.x) / 2, (tz + vehicle.z) / 2) + 1.7);
     }
-    if (this.pos.y < floorY) this.pos.y = floorY;
-    // look ahead of the rover
-    this.look.set(vehicle.x + bx * la, vehicle.y + 1.5, vehicle.z + bz * la);
-    if (this.aim && this.aimW > 0.001) this.look.lerp(this.aim, this.aimW);
-    this.lookV.lerp(this.look, Math.min(1, dt * 6));
-    // shake
-    const s = this.trauma * this.trauma;
-    const t = performance.now() * 0.001;
-    const sx = Math.sin(t * 61.3) * 0.4 * s, sy = Math.sin(t * 83.7) * 0.4 * s, sz = Math.cos(t * 71.1) * 0.3 * s;
-    this.cam.position.set(this.pos.x + sx, this.pos.y + sy, this.pos.z + sz);
-    this.cam.up.set(Math.sin(this.rollTilt || 0) * 0.06, 1, 0).normalize();
-    this.cam.lookAt(this.lookV.x + sx * 0.5, this.lookV.y + sy * 0.5, this.lookV.z);
-    // `fovAdd` is the launch track's own widening (up to +26°): deliberately kept out of `fovDrive`,
-    // or holding the subject's size would yank the rig 4 m forward at the exact moment the ship needs
-    // a wide shot.
-    const targetFov = fovDrive + this.fovAdd;
-    this.fov += (targetFov - this.fov) * Math.min(1, dt * 3);
-    if (Math.abs(this.cam.fov - this.fov) > 0.01) { this.cam.fov = this.fov; this.cam.updateProjectionMatrix(); }
-    this.rollTilt = (vehicle.roll || 0) * 0.5 + THREE.MathUtils.clamp((vehicle.lateral || 0) * 0.012, -0.12, 0.12);
+    this.plan = { back, up, la, stiff, lag };
+    this.pos.set(tx, ty, tz);
+    this.look.set(vehicle.x + Math.sin(aimYaw)*la, this.height + 1.36 - .58*this.dockMix, vehicle.z + Math.cos(aimYaw)*la);
+    if(this.inspect){
+      this.look.x+=(this.inspect.x-vehicle.x)*.38*this.inspectMix;
+      this.look.z+=(this.inspect.z-vehicle.z)*.38*this.inspectMix;
+    }
+    if (this.air) {
+      const { x, y, z, w } = this.air;
+      this.pos.x = lerp(tx, x, w);
+      this.pos.y = lerp(ty, y, w);
+      this.pos.z = lerp(tz, z, w);
+    }
+    if (this.aim && this.aimW > .001) this.look.lerp(this.aim, this.aimW);
+    if (jump || (!this.air && !this.aim)) this.lookV.copy(this.look);
+    else this.lookV.lerp(this.look, 1 - Math.exp(-9 * dt));
+
+    const s = this.reducedMotion ? 0 : this.trauma * this.trauma;
+    const sx = Math.sin(this.time * 45) * .135 * s;
+    const sy = Math.sin(this.time * 58) * .155 * s;
+    this.cam.position.set(this.pos.x + sx, this.pos.y + sy, this.pos.z);
+    this.rollTilt = this.reducedMotion || this.air ? 0 : clamp((vehicle.lateral || 0) * .003, -.025, .025);
+    this.cam.up.set(bz * this.rollTilt, 1, -bx * this.rollTilt).normalize();
+    this.cam.lookAt(this.lookV.x + sx * .35, this.lookV.y + sy * .35, this.lookV.z);
+    this.fov = this.driveFov + this.fovAdd;
+    if (Math.abs(this.cam.fov - this.fov) > .01) {
+      this.cam.fov = this.fov;
+      this.cam.updateProjectionMatrix();
+    }
+    this.reset = false;
   }
 }

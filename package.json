@@ -1,20 +1,25 @@
 {
   "name": "mars-starbase-drive",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.4.0",
   "type": "module",
-  "description": "RED STARBASE - a cinematic 3D Mars rover driving art experience through a Martian Starbase",
+  "description": "RED STARBASE - Afterglow. A Martian driving adventure with two vehicles, time trials and a night courier shift.",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
     "serve": "python3 tools/serve.py 5173",
-    "assets": "blender --background --python tools/blender/build_assets.py"
+    "assets": "blender --background --python tools/blender/build_assets.py",
+    "win": "npm run build && node desktop/build.mjs",
+    "test:drive": "node tools/sol/drive.mjs"
   },
   "dependencies": {
     "three": "^0.169.0"
   },
   "devDependencies": {
+    "electron": "^45.2.1",
+    "playwright-core": "^1.66.0",
+    "rcedit": "^5.0.2",
     "vite": "^5.4.8"
   }
 }

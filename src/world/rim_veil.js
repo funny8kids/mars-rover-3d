@@ -42,7 +42,7 @@ import { RIM } from '../config.js';
 //     the frame before the crest resolves — which is what it feels like to be stopped by it.
 // ═════════════════════════════════════════════════════════════════════════════
 
-const COLS = 256;              // 2.75 m of ring per column
+const COLS = Math.ceil(2*Math.PI*RIM.face/2.75);
 const ROWS = 13;               // one buried skirt row + twelve lofted
 const DECK = 0.10;             // uv.y of the ground line: everything under it hides the seam
 // Metres of veil sunk below its own ground line. The columns are 2.75 m apart and the mesh they sit on
@@ -76,7 +76,7 @@ function veilGeometry(groundAt, radius, tall) {
       idx[o++] = a; idx[o++] = c; idx[o++] = d;
     }
   }
-  // RETAINED RUNTIME PRIMITIVE — a lofted curtain, not a prop: 257 columns × 13 rows, each column seated
+  // RETAINED RUNTIME PRIMITIVE — a lofted curtain with 13 rows, each column seated
   // on `groundAt(x, z)` of the rim it wraps and sunk SINK 1.9 m under its own ground line to hide the
   // 0.74 m chord between lattice samples. The shape is a function of the finished terrain, so an asset
   // would be a ring that floats where the dune moved.
@@ -114,7 +114,7 @@ void main(){
   vAng = uv.x * 6.28318530718;
   vec3 p = position;
   vec2 rd = normalize(vec2(p.x, p.z));
-  vNrm = vec3(rd, 0.0);
+  vNrm = vec3(rd.x, 0.0, rd.y);
   // +1 on the arc the wind is travelling toward, −1 on the arc it comes off of. Normalised, because
   // the position itself is 112 m out: feeding that raw into a 0..1 term throws the crest hundreds of
   // metres into the sky the first time a front lifts the shear.
@@ -171,7 +171,7 @@ void main(){
   float prof = (1.0 - smoothstep(edge * 0.28, edge, hy)) * exp(-hy * 1.25);
   // Cat's paws: fingers of skipping sand peeled off the deck and running ahead of the sheet. Same
   // field at another height, so they stay periodic where the ring closes.
-  float paw = exp(-pow((hy - 0.09) * 4.6, 2.0)) * smoothstep(0.50, 0.94, fb(vec3(cos(ph), sin(ph), 4.1) * rr * 2.0));
+  float paw = exp(-pow(abs(hy - 0.09) * 4.6, 2.0)) * smoothstep(0.50, 0.94, fb(vec3(cos(ph), sin(ph), 4.1) * rr * 2.0));
   vec3 vd = normalize(vWorld - uCam);
   // Grazing light paths are longer through the sheet, so the haze is densest where the ring turns
   // away from you and thinnest dead ahead. Clamped, because the facing section still has to be seen.

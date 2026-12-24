@@ -494,6 +494,12 @@ void main(){
   // gone, and that mismatch — not the texture — is what made the front look pasted on. Same
   // FogExp2 law, same density, same colour, applied by hand.
   float ext = 1.0 - exp(-pow(length(vWorld - uCam) * uFogDen, 2.0));
+  // Dissolve into the near-field dust and airborne particles before the
+  // camera enters the sheet. Scatter the contact line across the road.
+  float eyeDistance = length(vWorld - cameraPosition);
+  float contact = smoothstep(-0.025, 0.085, hy + 0.052*(fine-0.5));
+  float nearAir = smoothstep(7.0, 26.0, eyeDistance);
+  a *= nearAir * mix(0.14+0.86*contact,1.0,smoothstep(22.0,85.0,eyeDistance));
   a *= 1.0 - ext * 0.25;
   if (a < 0.004) discard;
   // Value, not hue: the body of the wall is an unlit cave of dust, and only the sunlit shoulder of

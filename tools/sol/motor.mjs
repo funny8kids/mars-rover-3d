@@ -1,0 +1,26 @@
+import {testPage} from './browser.mjs';
+import assert from 'node:assert/strict';
+await testPage(async(p,shot)=>{
+ const tick=async(n=5)=>p.evaluate(n=>{for(let j=0;j<n;j++)__RSB.frame(1/30);__RSB.filmRender()},n);
+ const garage=async(id)=>{await p.click(id);await p.waitForSelector('#showroom canvas');};
+ const press=k=>p.keyboard.press(k);
+ await p.evaluate(()=>document.fonts.ready);await shot('motor-title');
+ await garage('#garage');await p.click('#t8');await p.waitForTimeout(240);
+ await shot('motor-garage'); await p.click('#equip');await press('Escape');
+ await p.click('#start-btn');await p.waitForSelector('#hud:visible');
+ await p.evaluate(()=>__RSB.direct());
+ await tick();
+ assert.equal(await p.evaluate(()=>__RSB.roverRoot().name),'T-8');
+ await shot('motor-play');
+ await press('Escape');await garage('#paint');await p.click('#rd06');await p.click('#equip');await press('Escape');await press('Escape');await tick();
+ assert.equal(await p.evaluate(()=>__RSB.roverRoot().name),'RD-06');
+ await press('r');await p.click('[data-track="6"]');
+ await tick(90);await shot('motor-board');
+ assert.equal(await p.evaluate(()=>__RSB.sol().race.t),0);
+ assert.equal(await p.evaluate(()=>__RSB.roverRoot().name),'T-8');
+ await press('1');await tick();await shot('motor-route');
+ await press('Escape');await p.click('#cancel');await tick();
+ assert.equal(await p.evaluate(()=>__RSB.roverRoot().name),'RD-06');
+ assert(!await p.isVisible('#orders'));assert(!(await p.evaluate(()=>__RSB.sol().race.cargo)));
+ console.log('PASS motor');
+},{menu:true,width:1280,height:720});

@@ -18,9 +18,9 @@
 // a 62.2 fps shadow-off ceiling. Its tall=6 is not a rounding of hi's 3.5: the lamp post bodies are
 // 6.32 m, so 6 keeps exactly those stripes for 51 extra casters and 53 depth draws (−0.7 fps).
 export const QUALITIES = {
-  std: { label:'标准',  pixelRatio:1.0,  maxPixels:1.6e6, shadow:1024, shadowBig:6, shadowTall:6, shadowNear:25, particles:0.70, ssao:true, bloom:true, bloomStrength:0.74, godrays:true, envUpdateHz:2.0, stormParticles:2400 },
-  hi:  { label:'高质量', pixelRatio:1.5, maxPixels:3.0e6, shadow:2048, shadowBig:4, shadowTall:3.0, shadowNear:40, particles:1.20, ssao:true, bloom:true, bloomStrength:0.85, godrays:true, envUpdateHz:1.5, stormParticles:5000 },
-  ultra: { label:'极致', pixelRatio:1.75, maxPixels:4.5e6, shadow:4096, shadowBig:2, shadowTall:2.0, shadowNear:50, particles:1.60, ssao:true, bloom:true, bloomStrength:0.95, godrays:true, envUpdateHz:1.0, stormParticles:8000 },
+  std: { label:'标准',  pixelRatio:1.0,  maxPixels:1.6e6, shadow:1024, shadowBig:6, shadowTall:6, shadowNear:25, particles:0.70, ssao:true, bloom:true, bloomStrength:0.4, godrays:true, envUpdateHz:2.0, stormParticles:2400 },
+  hi:  { label:'高质量', pixelRatio:1.5, maxPixels:3.0e6, shadow:2048, shadowBig:4, shadowTall:3.0, shadowNear:40, particles:1.20, ssao:true, bloom:true, bloomStrength:0.48, godrays:true, envUpdateHz:1.5, stormParticles:5000 },
+  ultra: { label:'极致', pixelRatio:1.75, maxPixels:4.5e6, shadow:4096, shadowBig:2, shadowTall:2.0, shadowNear:50, particles:1.60, ssao:true, bloom:true, bloomStrength:0.55, godrays:true, envUpdateHz:1.0, stormParticles:8000 },
 };
 
 // Compact art-diorama layout (metres). +X east, +Z south.
@@ -30,7 +30,7 @@ export const QUALITIES = {
 // ±30, so two districts can no longer grow into each other the way the old five spokes radiating
 // from one hub did — industry and habitat used to lean on the same ground and their props merged
 // into one pile of overlapping collision discs.
-export const ISLAND = { radius: 118, rim: 132 };   // flat playfield, then a raised crater-rim wall
+export const ISLAND = { radius: 246, rim: 260 };   // flat playfield, then a raised crater-rim wall
 
 // The playfield's edge. One circle, three consumers: the collider ring props.js lays down, the dust
 // veil rim_veil.js draws on it, and the line the rescue refuses to park a rover past.
@@ -39,10 +39,10 @@ export const ISLAND = { radius: 118, rim: 132 };   // flat playfield, then a rai
 // radius a rover's *skin* meets, since physics.js pads every collider by the body's own half-width
 // (1.6 m) — the padded body centre therefore stops at face − 1.6. The veil is drawn on `face`
 // rather than on `discR` so that what a player sees is exactly where they stop.
-const RIM_DISC_R = 115.6, RIM_DISC = 3.6;
+const RIM_DISC_R = 243.6, RIM_DISC = 3.6;
 export const RIM = {
   discR: RIM_DISC_R, disc: RIM_DISC,
-  face: RIM_DISC_R - RIM_DISC,      // 112.0
+  face: RIM_DISC_R - RIM_DISC,      // 240.0
   arc: 5.4,                         // metres of ring between two barrier discs
   // Metres of dust veil the boundary shows above its own ground line. Measured down from 19: a sheet
   // that tall covers the dunes and the crater wall behind it, and a boundary that hides the horizon is
@@ -61,16 +61,17 @@ export const ZONES = {
   comms:     { name:'通讯阵列',   pos:[  60, -60],  radius:20, padHeight:0.5, teleport:true },
   science:   { name:'晶体科研区', pos:[   0,  60],  radius:20, padHeight:0.4, teleport:true },
   // motor pool: the crew rover and the walker, straight ahead of the spawn point
-  motor:     { name:'车辆整备场', pos:[   0, -60],  radius:20, padHeight:0.5 },
+  motor:     { name:'车辆整备场', pos:[   0, -60],  radius:20, padHeight:0.5, teleport:true },
   // single-purpose sites, each set back off a frontage rather than dropped in a gap
   watch:     { name:'发射观礼台', pos:[ -16, -17],  radius:11, padHeight:0.5 },
   night:     { name:'夜空观赏丘', pos:[  60,   0],  radius:18, padHeight:0.4 },
   storm:     { name:'残骸场',     pos:[ -60,   0],  radius:22 },
   roadster:  { name:'隐藏彩蛋',   pos:[ 100,  -8],  radius:12 },
-  wild:      { name:'野外',       pos:[   0,   0],  radius:120 },
+  wild:      { name:'野外',       pos:[   0,   0],  radius:246 },
 };
 
-export const START = { pos:[0, -26, 0.6], heading: 0 };   // south of the gate, facing the plaza
+export const START = { pos:[-22, -33.6, 0.6], heading: -Math.PI/2 };   // south of the gate, facing the plaza
 export const SHIP_POS = [-60, -60];
 export const LEAK_POS = [86, 44];
-export const TERRAIN = { size: 300, seg: 280 };
+// A 210 m central patch at the original pitch with a 180 m apron on each side.
+export const TERRAIN = { size: 570, seg: 364, core: 98, step: 15/14 };

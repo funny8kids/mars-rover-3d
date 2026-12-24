@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { heightAt, installSurfaceGrid, surfaceAt, surfaceSlope, pavedAt, roadAt, gradedAt, paveGeometry, deckAt } from './height.js';
+import { groundCoord, groundIndex, INTERCHANGE } from './outerTerrain.js';
+import { RING, LANES } from './frontierPlan.js';
+import { addEscarpments } from './escarpments.js';
 import { TERRAIN, ISLAND } from '../config.js';
 import { fbm, vnoise, mulberry32, smoothstep } from '../utils/noise.js';
 import { loadModel, cloneModel } from './assets.js';
@@ -21,7 +24,7 @@ import { mergeInto } from './merge.js';
 // a tile that repeats perfectly also repeats its pattern perfectly, which is a different artifact
 // with the same symptom. It is broken downstream by addressing the tile from world space instead of
 // from the mesh uv; see SAND_WARP.
-const SAND_TILES = 26;
+const SAND_TILES = 26 * TERRAIN.size/300;
 // One tile of the ripple field, in metres. Anything that wants to *continue* the desert's pattern —
 // a storm drift, a scoured bank — has to sample at this spacing, and with its v axis running along
 // −z, because the terrain plane is rotated about X and that is the direction its uv ends up in.
@@ -348,16 +351,43 @@ vec4 rsbRoadFrame(vec2 p, out float best, out float other, out float hw){
   other = 0.0;
   hw = 6.0;
   vec4 fr = vec4( 1.0, 0.0, 0.0, 0.0 );
-  for ( int i = 0; i < 6; i++ ) {
-    if ( i >= uRoadN ) break;
-    vec4 rd = uRoads[ i ];
-    vec2 ab = rd.zw - rd.xy;
-    float ll = max( dot( ab, ab ), 1e-4 );
-    vec2 dir = ab / sqrt( ll );
-    vec2 c = rd.xy + ab * clamp( dot( p - rd.xy, ab ) / ll, 0.0, 1.0 );
-    float k = 1.0 - smoothstep( uRoadW[ i ] * 0.90, uRoadW[ i ] * 1.14, distance( p, c ) );
-    if ( k > best ) { other = max( other, best ); best = k; hw = uRoadW[ i ]; fr = vec4( dir, dot( p - c, vec2( -dir.y, dir.x ) ), dot( p - rd.xy, dir ) ); }
-    else if ( k > other ) other = k;
+  vec2 a = abs(p);
+  float span = max(a.x,a.y);
+  if (span > 90.0) {
+    // Folding the four quadrants keeps the entire perimeter and the
+    // eight radial feeders at constant cost. Preserve the old dash phase.
+    bool east = a.x > a.y;
+    vec2 dir = east ? vec2(1.,0.) : vec2(0.,1.);
+    float lateral = east ? p.y : p.x;
+    float crossLane = (lateral - (lateral<0. ? ${LANES[0].toFixed(4)} : ${LANES[1].toFixed(4)})) * (east?1.:-1.);
+    float hwSide = mix(6.,5.5,smoothstep(90.,105.,span));
+    float ds = length(vec2(crossLane, max(0.,span-${INTERCHANGE.toFixed(5)})));
+    float feeder = 1. - smoothstep(hwSide*.9,hwSide*1.14,ds);
+    float radius = length(p);
+    float toRing = radius - ${RING.toFixed(4)};
+    float ring = 1.-smoothstep(4.98,6.24,abs(toRing));
+    best = max(ring,feeder);
+    other = min(ring,feeder);
+    if (ring>feeder) {
+      hw=5.5;
+      float arc=atan(p.y,p.x)*${(Math.round(2*Math.PI*RING/6)*6/(Math.PI*2)).toFixed(7)};
+      fr=vec4(vec2(-p.y,p.x)/radius,-toRing,arc);
+    } else {
+      hw = hwSide;
+      fr=vec4(dir,crossLane,dot(dir,p)+90.);
+    }
+  } else {
+    for ( int i = 0; i < 6; i++ ) {
+      if ( i >= uRoadN ) break;
+      vec4 rd = uRoads[ i ];
+      vec2 ab = rd.zw - rd.xy;
+      float ll = max( dot( ab, ab ), 1e-4 );
+      vec2 dir = ab / sqrt( ll );
+      vec2 c = rd.xy + ab * clamp( dot( p - rd.xy, ab ) / ll, 0.0, 1.0 );
+      float k = 1.0 - smoothstep( uRoadW[ i ] * 0.90, uRoadW[ i ] * 1.14, distance( p, c ) );
+      if ( k > best ) { other = max( other, best ); best = k; hw = uRoadW[ i ]; fr = vec4( dir, dot( p - c, vec2( -dir.y, dir.x ) ), dot( p - rd.xy, dir ) ); }
+      else if ( k > other ) other = k;
+    }
   }
   return fr;
 }
@@ -606,6 +636,9 @@ const TRACKSURF = /* glsl */`
 if ( gTrack > 0.004 ) {
   float trkW, jctW, hw;
   vec4 fr = rsbRoadFrame( vWP.xz, trkW, jctW, hw );
+  // On the wider desert cells the interpolated shoulder can move by a
+  // metre. Use the analytic track distance for colour and tire marks.
+  gTrack = mix(gTrack,trkW*(1.-gPave),.913*desert);
   vec2 dir = fr.xy;
   vec2 perp = vec2( -dir.y, dir.x );
   float across = fr.z;
@@ -642,17 +675,30 @@ if ( gTrack > 0.004 ) {
   // ground. A brightness-only step of 0.795 was tried first and a street in a driving shot still
   // read as more sand, because everything in this palette is the same hue — the separation has to be
   // chromatic, and a chromatic cue survives all the way to the horizon where every rut has faded.
-  diffuseColor.rgb *= mix( vec3( 1.0 ), vec3( 0.780, 0.802, 0.852 ), gTrack * ( 0.40 + 0.60 * band ) );
-  diffuseColor.rgb *= 1.0 - ruts * gTrack * ( 1.0 - jct * 0.75 ) * 0.19;
-  diffuseColor.rgb *= 1.0 + ( berms * 0.085 + crown * 0.045 ) * gTrack;
-  diffuseColor.rgb *= 1.0 - agg * gTrack * ( 0.12 + jct * 0.15 );
-  diffuseColor.rgb *= 1.0 - jct * gTrack * churn * 0.20;
-  diffuseColor.rgb *= 1.0 + fines * gTrack * ( 1.0 - band * 0.5 ) * 0.16;
+  // Wheel tracks cut a darker, compacted pair of ruts along each street.
+  // The linework is part of the ground shader, so it hugs the same triangle
+  // as the vehicle, including sloping junctions and the rounded road ends.
+  float tread = 0.5 + 0.5 * cos(along*19.0 + 13.0 * abs(abs(across)-gauge));
+  float closeTrack = reslv * ruts * (1.0-jct);
+  vec3 compressed = vec3(0.147,0.103,0.083) * (0.80 + 0.33*churn + 0.13*sweepT);
+  compressed *= 1.0 - ruts * (1.0-jct*0.8) * 0.20;
+  compressed *= 1.0 + berms * 0.19 + crown * 0.045 - closeTrack * tread * 0.105;
+  compressed *= 1.0 - agg * (0.16 + jct * 0.15) - jct * churn * 0.12;
+  compressed = mix(compressed,vec3(0.31,0.101,0.043),fines*(1.0-band*0.85)*0.57);
 
-  // Relief. A wheel dent is read almost entirely from its two lips, which catch a low sun in
-  // opposite ways; the dent floor itself contributes nearly nothing. dh/d(across) for a sum of
-  // gaussians is their analytic derivative, so the ridge lands exactly where the albedo says it
-  // does instead of drifting off by half a rut.
+  // Worn mineral-white edge strips, staggered hazard tabs at junctions.
+  float side = abs(across);
+  float aa = clamp(0.5*dot(fwidth(vWP.xz),abs(perp)),0.008,0.35);
+  float hem = abs(side-(hw-1.06));
+  float stripe = (1.0-smoothstep(0.086-aa,0.086+aa,hem)) * min(1.0,0.115/aa);
+  float dash = abs(mod(along+3.0,6.0)-3.0);
+  float da = clamp(0.6*dot(fwidth(vWP.xz),abs(dir)),0.01,0.85);
+  float centre = (1.0-smoothstep(0.085-aa,0.085+aa,side)) * (1.0-smoothstep(1.07-da,1.07+da,dash)) * min(1.0,0.10/aa);
+  float tape = (1.0-smoothstep(0.14-aa,0.14+aa,abs(side-(hw-1.49)))) * (1.0-smoothstep(0.32-da,0.32+da,dash));
+  float wear = (0.42+churn*0.58)*(1.0-fines*0.52) * (1.0-smoothstep(0.07,0.61,jctW));
+  compressed = mix(compressed,vec3(0.69,0.64,0.51),max(stripe,centre*0.58) * wear);
+  compressed = mix(compressed,vec3(0.84,0.37,0.072),tape * wear);
+  diffuseColor.rgb = mix(diffuseColor.rgb,compressed,gTrack);
   float rutSlope = ( bA * ( across - gauge ) + bB * ( across + gauge ) ) * ( 0.11 / ( rw * rw ) );
   // Washboard: ridges perpendicular to travel at ~0.42 m, the classic self-excited pattern of a
   // vehicle crossing soft ground repeatedly. Small enough that it is only ever shading, never shape.
@@ -664,18 +710,18 @@ if ( gTrack > 0.004 ) {
 }
 `;
 
-function applyPaving(mat) {
+function applyPaving(mat, lightLevel) {
   const { pads, roads } = paveGeometry();
   const P = new Array(10).fill(null).map(() => new THREE.Vector4());
   for (let i = 0; i < P.length; i++) if (pads[i]) P[i].set(pads[i][0], pads[i][1], pads[i][2], 0);
   const R = new Array(6).fill(null).map(() => new THREE.Vector4());
   const RW = new Array(6).fill(0);
   roads.forEach((r, i) => { R[i].set(r[0], r[1], r[2], r[3]); RW[i] = r[4]; });
-  const u = { uPads: { value: P }, uRoads: { value: R }, uRoadW: { value: RW }, uPadN: { value: pads.length }, uRoadN: { value: roads.length } };
+  const u = { uStreet: lightLevel, uPads: { value: P }, uRoads: { value: R }, uRoadW: { value: RW }, uPadN: { value: pads.length }, uRoadN: { value: roads.length } };
   mat.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, u);
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aDeck;\nvarying float vDeck;\nattribute float aRock;\nvarying float vRock;\n' + PARS + SAND_WARP)
+      .replace('#include <common>', '#include <common>\nattribute float aLamp;\nvarying float vLamp;\nattribute float aDeck;\nvarying float vDeck;\nattribute float aRock;\nvarying float vRock;\n' + PARS + SAND_WARP)
       .replace('#include <uv_vertex>', `#include <uv_vertex>
   // The mesh uv *is* the world frame here: a 300 m plane on 26 tiles puts tile 13.0 at x=z=0, so
   // re-deriving the coordinate from the vertex position lands on the same grid the geometry would
@@ -695,13 +741,14 @@ function applyPaving(mat) {
   // A graded building deck is per-vertex data, not a shader loop: the site plan is not finished
   // until props are placed, and dozens of rect SDFs evaluated for 48 000 vertices every frame is
   // the sort of thing that costs an iGPU its frame budget.
+  vLamp = aLamp;
   vDeck = aDeck;
   // ...and so is where the sand mantle has been stripped off the highland. One scalar drives both
   // halves of it — the CPU tint and the shader's ripple gate — so dark ground and bare ground are
   // the same ground by construction instead of two windows that have to be kept in register.
   vRock = aRock;`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vDeck;\nvarying float vRock;\n' + PARS + SAND_WARP + RIP_SLOPE)
+      .replace('#include <common>', '#include <common>\nuniform float uStreet;\nvarying float vLamp;\nvarying float vDeck;\nvarying float vRock;\n' + PARS + SAND_WARP + RIP_SLOPE)
       .replace('#include <map_fragment>', `#include <map_fragment>
   // The 512² ripple tile spans 11.5 m, so its trains run from 0.94 to 5.0 cycles per metre and the
   // 20 cm one falls below Nyquist as soon as a pixel covers more than half of it. Past that point
@@ -715,7 +762,8 @@ function applyPaving(mat) {
   gPave = rsbPave( vWP.xz, max( vPave, vDeck ) );
   // Where an avenue meets a district apron the plate wins, so the grading terminates at the rim of
   // the pad it serves instead of stitching a dirt seam straight through a landing pad.
-  gTrack = rsbPave( vWP.xz, vTrack ) * ( 1.0 - gPave );
+  float desert = smoothstep(90.,106.,max(abs(vWP.x),abs(vWP.z)));
+  gTrack = mix(rsbPave(vWP.xz,vTrack),vTrack,desert*.76) * (1.-gPave);
   // (no vColor here — color_fragment multiplies the vertex tint in *after* this chunk)
   // A graded street has no dune trains left in it: whatever the map says, the surface has been
   // pressed flat and dragged. It keeps a third of the grain, because compacted regolith is still
@@ -739,15 +787,14 @@ function applyPaving(mat) {
   diffuseColor.rgb *= mix( vec3( 1.0 ), vec3( 1.140, 1.095, 0.980 ), pale * sweepOpen );
   float sweepLum = dot( diffuseColor.rgb, vec3( 0.333 ) );
   diffuseColor.rgb = mix( diffuseColor.rgb, vec3( sweepLum ), lag * sweepOpen * 0.16 );
-  // Sintered regolith, not poured concrete. The deck has to sit *inside* the sand's value range:
-  // the first pass mixed toward pure white and made a glaring apron, and even the grey that
-  // replaced it was two stops brighter and fully desaturated, so under a peach sky every plaza
-  // rendered as pink bathroom tile floating on an orange desert. Scoured compacted regolith is
-  // darker than the loose sand beside it, not lighter — and a plaza reads as paving from its hue
-  // and its joints, not from its brightness. The frame had no pixels below 0.2 luminance left.
-  // One stop above the sand, though, not below it: level with the dunes and the whole paved field
-  // lost its edges, leaving a lattice of dark seams on orange that read as unmodelled ground.
-  diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.232, 0.206, 0.182 ), gPave * 0.9 );` + SLABS + TRACKSURF)
+  // The mineral base colour belongs to unpaved ground. Apply it before
+  // adding paving and paint or it would also multiply every road marking.
+`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+  diffuseColor.rgb = mix(diffuseColor.rgb,vec3(0.175,0.156,0.139),gPave*0.94);` + SLABS + TRACKSURF)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+  totalEmissiveRadiance += uStreet * diffuseColor.rgb * (vec3(1.04,0.89,0.58) * vLamp +
+    vec3(0.19,0.32,0.43) * gTrack * smoothstep(0.18,0.45,diffuseColor.g));`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
   roughnessFactor = mix( roughnessFactor, roughnessFactor * 0.80, gPave );
   // Sintered dust is matte. The old floor of 0.05 turned every pad into a sky mirror at grazing
@@ -762,7 +809,7 @@ function applyPaving(mat) {
 #endif`);
   };
   // three keys its program cache on the shader source; a patched material must not share one
-  mat.customProgramCacheKey = () => 'rsb-paved-terrain-3';
+  mat.customProgramCacheKey = () => 'rsb-paved-terrain-outer-3';
   return u;
 }
 
@@ -772,13 +819,13 @@ function applyPaving(mat) {
 // largest surface in every driving frame, and at 0.30 the sun put it above ACES' desaturation
 // knee, so the bottom half of the picture rendered as unsaturated cream and the base lost all
 // contrast against it. Below ~0.17 linear the oxide hue survives the key light.
-const SAND_A = new THREE.Color(0.150, 0.047, 0.023);  // rust dune field
-const SAND_B = new THREE.Color(0.098, 0.028, 0.015);  // deeper terracotta in troughs
-const SAND_C = new THREE.Color(0.178, 0.060, 0.028);  // sun-lit crest
+const SAND_A = new THREE.Color(0.38, 0.102, 0.037);  // rust dune field
+const SAND_B = new THREE.Color(0.19, 0.051, 0.022);  // deeper terracotta in troughs
+const SAND_C = new THREE.Color(0.475, 0.169, 0.057);  // sun-lit crest
 const PAVE   = new THREE.Color(0.150, 0.112, 0.090);  // dust-covered pads & roads
 const TRACK  = new THREE.Color(0.085, 0.046, 0.028);  // compacted wheel lanes
 const SPECK  = new THREE.Color(0.060, 0.026, 0.016);  // grit crust
-const GRAVEL = new THREE.Color(0.075, 0.032, 0.021);  // dark scree drifts
+const GRAVEL = new THREE.Color(0.105, 0.043, 0.022);  // dark scree drifts
 // Bedrock, which is what the rampart actually is: the sand is a mantle over the weathered highland,
 // and where the mantle has been stripped the highland itself is the surface. Cool and desaturated
 // against every sand term above — the oxide hue is the *mantle's* signature, so a face that has lost
@@ -797,6 +844,19 @@ export function createTerrain(scene) {
   const geo = new THREE.PlaneGeometry(size, size, seg, seg);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
+  for (let i=0;i<pos.count;i++) {
+    pos.setXYZ(i,groundCoord(i%(seg+1)),0,groundCoord(Math.floor(i/(seg+1))));
+  }
+  // No driver sees the four corners beyond the cliff. Keep the vertices
+  // for indexing surfaceAt, but drop those triangles from every frame.
+  const indices = geo.index.array;
+  let count=0;
+  for (let i=0;i<indices.length;i+=6) {
+    const n=indices[i];
+    if (pos.getX(n)**2 + pos.getZ(n)**2 > 282*282) continue;
+    for(let j=0;j<6;j++) indices[count++]=indices[i+j];
+  }
+  geo.setIndex(new THREE.BufferAttribute(indices.slice(0,count),1));
   const colors = new Float32Array(pos.count * 3);
   const decks = new Float32Array(pos.count);
   const rocks = new Float32Array(pos.count);
@@ -809,12 +869,21 @@ export function createTerrain(scene) {
   // One pass of the ground survey: height, deck cover, and every colour term that follows from
   // them. Run once for the natural surface and again after the site plan has claimed its footings,
   // because the graded lots are laid by props.js and the mesh has to match the analytic field.
-  function survey() {
+  function survey(regrade=false) {
+    // Re-evaluate only the region with individual building foundations.
+    // The unchanged perimeter has already been surveyed for the station kit.
+    const w = seg+1;
+    for (let i=0;i<pos.count;i++) {
+      const x=pos.getX(i), z=pos.getZ(i);
+      if (regrade && x*x+z*z>140*140) continue;
+      const y=heightAt(x,z);
+      nodes[i]=y;
+      pos.setY(i,y);
+    }
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), z = pos.getZ(i);
-      const y = heightAt(x, z);
-      nodes[i] = y;
-      pos.setY(i, y);
+      if (regrade && x*x+z*z>140*140) continue;
+      const y=nodes[i];
       decks[i] = deckAt(x, z);
       const tint = fbm(x * 0.02 + 11, z * 0.02 + 5, 3);
       col.copy(SAND_A).lerp(SAND_B, smoothstep(0.35, 0.95, tint));
@@ -844,31 +913,20 @@ export function createTerrain(scene) {
         col.lerp(TRACK, lane * plate * 0.5);                   // worn, compacted darker strips
         col.lerp(SAND_C, smoothstep(0.7, 0.97, vnoise(x * 0.5, z * 0.5)) * plate * 0.22);
       }
-      // Where the sand mantle is gone, bedrock is the surface. Two gates, because either one alone
-      // is wrong: slope-only paints every steep dune face inside the field with basalt, province-only
-      // paints the rampart's shallow benches. Angle of repose is the physical seam — dry Martian sand
-      // holds ~32-34°, so a face materially steeper than that is holding itself up with rock. The
-      // window is the facet-slope table sampled the way this gate samples it (a 0.8 m central chord on
-      // heightAt, binned by radius): r 113..116 median 12.2° with 16 % over 24°, r 116..120 median
-      // 23.0° / 46 %, the climbing face r 120..128 median 30.9° with 40-41 % clear of 36°, and the
-      // far-side scarp past the bench r 138..146 median 66.7°. Which is why it is 24..36 and not a
-      // round number: the lower bound sits just above the rampart's toe, the upper one just below its
-      // face, and the dune field inside r = 113 never reaches either.
-      // Slope is differenced off heightAt here, not off surfaceSlope: surfaceSlope samples the
-      // installed grid, and the installed grid is `nodes`, the very array this loop is writing. The
-      // second survey would then read its own unfinished pass as terrain — a stale-height sweep
-      // around the rampart that would look like a deliberate terrace. Same e, same field, no feedback.
-      const radial = Math.hypot(x, z);
-      const prov = smoothstep(106, 116, radial + 14 * (vnoise(x * 0.013 + 3, z * 0.013 - 8) - 0.5));
-      let outcrop = 0;
-      // Short-circuits the four extra heightAt calls for the ~85% of the island that is dune field.
-      if (prov > 0.002) {
-        const e = 0.8;
-        const slopeDeg = Math.atan(Math.hypot(
-          (heightAt(x + e, z) - heightAt(x - e, z)) / (2 * e),
-          (heightAt(x, z + e) - heightAt(x, z - e)) / (2 * e))) * 57.2958;
-        outcrop = prov * (1 - Math.min(1, eng * 3))
-                * smoothstep(24 + 5 * (vnoise(x * 0.055 + 21, z * 0.055 + 4) - 0.5) * 2, 36, slopeDeg);
+      // Use the surveyed neighbouring heights, including the change of
+      // sample spacing at the city edge, for the exposed rock mask.
+      const radial = Math.hypot(x,z);
+      const prov = smoothstep(110,140,radial);
+      let outcrop=0;
+      if (prov>0 && i>w && i<pos.count-w && i%w>0 && i%w<seg) {
+        const slope = Math.hypot((nodes[i+1]-nodes[i-1])/(pos.getX(i+1)-pos.getX(i-1)),
+          (nodes[i+w]-nodes[i-w])/(pos.getZ(i+w)-pos.getZ(i-w)));
+        const west = 1-smoothstep(-90,62,x);
+        const shadow = smoothstep(.16,.47,slope) * (.5 + .28*west);
+        outcrop=prov*(1-Math.min(1,eng*2))*Math.max(shadow,smoothstep(.53,.85,slope));
+        const silt=prov*(1-eng)*smoothstep(-20,139,x)*smoothstep(-113,0,z);
+        col.lerp(SAND_C, .48*silt*smoothstep(-1,3,y));
+        col.lerp(SAND_B, .32*prov*west*(1-eng));
       }
       rocks[i] = outcrop;
       // Last in the chain on purpose: everything above is sand, and a tint a later sand term can
@@ -900,16 +958,38 @@ export function createTerrain(scene) {
   // is what removes them before they can alias. The old 0.45 existed to mute a saturated map; muting a
   // saturated map by half still leaves a saturated map, which is why the banding survived it.
   mat.normalScale.set(1, 1);
-  applyPaving(mat);
+  const lightLevel = { value: 0 };
+  const lamp = new THREE.BufferAttribute(new Float32Array(pos.count),1);
+  geo.setAttribute('aLamp',lamp);
+  applyPaving(mat,lightLevel);
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = true;
   mesh.name = 'terrain';
+  mesh.userData.streetLevel = lightLevel;
+  // Street fixtures are static. Bake a scalar light field on the survey
+  // grid, only touching vertices within a fixture's influence, then scale
+  // it at dusk. No per-lamp draw calls or per-pixel light lists.
+  mesh.userData.lightDeck = sources => {
+    const cells = 1/TERRAIN.step;
+    lamp.array.fill(0);
+    for (const p of sources) {
+      const cx=groundIndex(p.x), cz=groundIndex(p.z);
+      const reach = Math.ceil(cells*10);
+      for (let j = Math.max(0,Math.floor(cz-reach)); j<=Math.min(seg,cz+reach); j++)
+        for (let i = Math.max(0,Math.floor(cx-reach)); i<=Math.min(seg,cx+reach); i++) {
+          const k = j*(seg+1)+i;
+          const d2 = (p.x-pos.getX(k))**2 + (p.z-pos.getZ(k))**2;
+          lamp.array[k] += Math.exp(-d2/17) * (1-smoothstep(60,100,d2));
+        }
+    }
+    lamp.needsUpdate = true;
+  };
   scene.add(mesh);
   // props.js claims a graded footing per building *while it places* the models, i.e. after this
   // mesh was built. The height field is the analytic truth, so one after-the-plan survey puts the
   // ground, the deck mask and the rover's `surfaceAt` back in agreement with what it drew.
   mesh.regrade = () => {
-    survey();
+    survey(true);
     geo.computeBoundingSphere();
   };
   return mesh;
@@ -949,20 +1029,9 @@ export function createTerrain(scene) {
 // others. See `stoneMeasurement` below for what the discs are measured from instead.
 // Gravel's domain, which reaches over the rampart: a 0.4 m chip on the scarp is scree, and no frame
 // reads it as a floating boulder. The boulders are bounded by SAND_R below instead.
-const SCATTER_R = ISLAND.rim + 12;   // 144 m: past the crest, inside the mesh's 150 m half-width
-// Where a boulder is allowed to stand, which is not the same question as where a chip of gravel is.
-// The rampart's toe is `ISLAND.radius - 5.5 ± 2.5`, so 110 m is the nearest ground the wall starts
-// on, and everything outside it is scarp the rover can never reach. Measured before this line
-// existed: 37 of the 64 stones drawn out to SCATTER_R landed at r >= 108 — 29 of them on the upper
-// flank and crest, 7 on the far-side scarp 15..26 m *below* the island. Every one of them was seated
-// correctly (worst sole-to-ground standoff 0.47 m), and every one of them still read as a rock
-// floating against the sky, because a low eye on the sand sheet looks over the concave lower flank
-// and sees nothing under the stone. A boulder cannot be a silhouette prop on ground nobody can
-// stand on; it is only ever an artifact there.
-const SAND_R = ISLAND.radius - 8;    // 110 m: the sand sheet, and the whole domain of the scatter
-// Checked again after the line above landed, off the collider set the finished build exports: 30
-// stones, centres spanning r 53.3..107.1, and the widest body — centre plus its own footprint —
-// reaching 108.74, with none past 110. The old frame's artifact is gone by construction, not by luck.
+const SCATTER_R = ISLAND.rim + 12;
+// Keep vehicle-sized stones on the drivable side of the wall's lowest toe.
+const SAND_R = ISLAND.radius - 8;
 
 // ─── a scatter stone's collision is the geometry the rover's hull actually meets ───
 // The RIM_ROCK disc table stays what it was authored to be — the rampart's footprint, which the
@@ -1054,7 +1123,9 @@ export async function createRocks(scene, avoid = []) {
   const rand = mulberry32(777);
   const group = new THREE.Group();
   group.name = 'rock-scatter';
-  const placed = [], solids = [], records = [], slumped = [];
+  const solids = addEscarpments(scene,surfaceAt,avoid);
+  const placed=[], records=[], slumped=[];
+  avoid=avoid.concat(solids);
   // How far the drawn silhouette reaches from the stone's own centre, inside the rover's collision band
   // and nothing above it: `stoneMeasurement` already filters the faces by RIDE/ROOF, so this is the
   // width of the thing the hull actually meets.
@@ -1156,7 +1227,7 @@ export async function createRocks(scene, avoid = []) {
   // sand sheet at roughly the density the island was accepted at means ~30 stones over that disc,
   // and the other 34 were only ever standing on the rampart. 30 is what the build actually places —
   // the rejection budget is not the binding constraint, so the domain is a bound and not a wish.
-  while (placed.length < 50 && guard++ < 12000) {
+  while (placed.length < 82 && guard++ < 12000) {
     const a = rand() * Math.PI * 2;
     const r = 26 + Math.pow(rand(), 0.62) * (SAND_R - 26);
     const x = Math.cos(a) * r, z = Math.sin(a) * r;
@@ -1346,10 +1417,10 @@ export async function createRocks(scene, avoid = []) {
 // dense small geometry is submission- and fill-bound and triangle arithmetic over-promises on it.
 // Per-tile frustum rejection is now possible but has not been measured; the 3.5 ms needs the field
 // itself to get smaller or nearer the terrain it sits on.
-const STONE_CELL = 30;
+const STONE_CELL = 47;
 const STONE_LOD_D = 45;
 
-export function createStones(scene, count = 5000) {
+export function createStones(scene, count = 8900) {
   const rand = mulberry32(0x5c0ffee);
   // A chip broken off a basalt slab is flat-ish and angular, not a ball: squash Y and push each
   // vertex out by its own noise value so no two silhouettes match. The jitter is driven by vertex
@@ -1429,7 +1500,7 @@ export function createStones(scene, count = 5000) {
       const y = seat.set(c[0] * s.x, c[1] * s.y, c[2] * s.z).applyQuaternion(q).y;
       yMin = Math.min(yMin, y); yMax = Math.max(yMax, y);
     }
-    v.set(x, heightAt(x, z) - STONE_SINK * (yMax - yMin) - yMin, z);
+    v.set(x, surfaceAt(x, z) - STONE_SINK * (yMax - yMin) - yMin, z);
     col.copy(SPECK).lerp(GRAVEL, rand()).lerp(SAND_C, rand() * 0.5);
     placed.push({ p: v.clone(), q: q.clone(), s: s.clone(), c: col.clone() });
   }
@@ -1464,6 +1535,8 @@ export function createStones(scene, count = 5000) {
       mesh.computeBoundingSphere();
       lod.addLevel(mesh, lvl === 0 ? 0 : STONE_LOD_D);
     }
+    // Fade out sub-pixel grit through distance culling by cell.
+    lod.addLevel(new THREE.Object3D(), 132);
     field.add(lod);
   }
   scene.add(field);

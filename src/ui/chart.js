@@ -16,6 +16,9 @@
 // Everything expensive is baked once into an offscreen plate, so the per-frame cost is one
 // drawImage plus a dozen primitives.
 
+import {SITES,LANDMARKS,RING,LANES} from '../world/frontierPlan.js';
+import {siteColor} from '../frontier.js';
+import {tr} from '../expedition.js';
 import { ZONES, ISLAND, RIM, SHIP_POS } from '../config.js';
 import { STREETS, STREET_HW, PAVEMENT, SETBACK, CELL_EDGE } from '../world/plan.js';
 import { heightAt, listLots, craters } from '../world/height.js';
@@ -250,7 +253,12 @@ export function createMapChart({ side = 400, scale = 2 } = {}) {
       b.strokeStyle = color; b.lineWidth = halfW * 2 * S; b.lineCap = 'round';
       b.setLineDash(dash || []);
       b.beginPath();
-      for (const s of STREETS) { b.moveTo(...P(s.a[0], s.a[1])); b.lineTo(...P(s.b[0], s.b[1])); }
+      const reach=Math.sqrt(RING*RING-30*30);
+      for(const v of LANES){
+        b.moveTo(...P(v,-reach));b.lineTo(...P(v,reach));
+        b.moveTo(...P(-reach,v));b.lineTo(...P(reach,v));
+      }
+      b.moveTo(MID+RING*S,MID);b.arc(MID,MID,RING*S,0,Math.PI*2);
       b.stroke(); b.setLineDash([]);
     };
     lane(STREET_HW + PAVEMENT, 'rgba(178,154,122,.16)');
@@ -290,44 +298,20 @@ export function createMapChart({ side = 400, scale = 2 } = {}) {
     b.moveTo(...P(SHIP_POS[0] - 8, SHIP_POS[1])); b.lineTo(...P(SHIP_POS[0] + 8, SHIP_POS[1]));
     b.moveTo(...P(SHIP_POS[0], SHIP_POS[1] - 8)); b.lineTo(...P(SHIP_POS[0], SHIP_POS[1] + 8));
     b.stroke();
+    for(const lm of LANDMARKS){
+      const [x,y]=P(lm.x,lm.z);
+      b.save();b.translate(x,y);b.rotate(Math.PI/4);
+      b.fillStyle='rgba(44,65,75,.9)';b.strokeStyle='rgba(233,183,102,.95)';b.lineWidth=1.6;
+      b.fillRect(-7,-7,14,14);b.strokeRect(-7,-7,14,14);b.restore();
+      label(b,lm.id+'  '+tr(...lm.name),x,y+28,{size:14,weight:'700',color:'#ffd27a',halo:5});
+    }
     b.strokeStyle = 'rgba(255,206,164,.14)'; b.lineWidth = 1; b.setLineDash([4, 6]);
     for (const c of craters) {
       b.beginPath(); b.arc(...P(c.x, c.z), c.r * S, 0, 7); b.stroke();
     }
     b.setLineDash([]);
 
-    // lettering: districts get plates and codes, single-purpose sites get italics
-    for (const [key, zn] of Object.entries(ZONES)) {
-      if (key === 'wild') continue;
-      const [x, y] = P(zn.pos[0], zn.pos[1]);
-      const big = !!zn.teleport;
-      label(b, t(zn.name), x, y, {
-        size: big ? 13 : 10.5, weight: big ? '600' : '400', italic: !big,
-        color: big ? INK : 'rgba(212,196,172,.62)', track: big ? 0.14 : 0.1,
-      });
-      if (big) label(b, key.toUpperCase(), x, y + 14, { size: 8.5, color: 'rgba(178,164,144,.6)', mono: true, track: 0.3 });
-    }
-    const cols = 'ABC';
-    for (let i = 0; i < 3; i++) {
-      for (let j = 0; j < 3; j++) {
-        const [x, y] = P(-CELL_EDGE + i * CELL_EDGE * 2 - 20, -CELL_EDGE + j * CELL_EDGE * 2 - 18);
-        label(b, `LOT ${cols[j]}${i + 1}`, x, y, { size: 8, color: 'rgba(190,174,152,.34)', mono: true, track: .18 });
-      }
-    }
-
-    // one dimension annotation, because this is an engineering drawing as much as a map
-    {
-      const z = -78, x0 = -STREET_HW - 30, x1 = STREET_HW - 30;
-      const [A, B] = [P(x0, z), P(x1, z)];
-      b.strokeStyle = 'rgba(255,190,120,.4)'; b.lineWidth = 1;
-      b.beginPath();
-      b.moveTo(...A); b.lineTo(...B);
-      b.moveTo(A[0], A[1] - 4); b.lineTo(A[0], A[1] + 4);
-      b.moveTo(B[0], B[1] - 4); b.lineTo(B[0], B[1] + 4);
-      b.stroke();
-      label(b, `${STREET_HW * 2} m`, (A[0] + B[0]) / 2, A[1] - 8, { size: 8, color: 'rgba(255,190,120,.62)', mono: true, halo: 2 });
-    }
-
+    // At this extent only destination labels belong on the base plate.
     furniture(b);
     grain(b);
     return plate;
@@ -467,6 +451,27 @@ export function createMapChart({ side = 400, scale = 2 } = {}) {
       g.stroke();
     }
 
+    // Contract routes are drawn from the rover through the ordered targets. Unlike the old single
+    // objective spoke, this line tells the driver what comes next and what can wait. It is a live
+    // layer, so changing a contract never forces the expensive relief plate to bake again.
+    if (st.route?.length) {
+      const pts = [[st.x, st.z], ...st.route];
+      g.save();
+      g.strokeStyle = 'rgba(95,212,232,.78)'; g.lineWidth = 2.2;
+      g.setLineDash([6, 5]); g.lineDashOffset = -time * 18;
+      g.beginPath();
+      pts.forEach(([x, z], i) => { const q = P(x, z); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); });
+      g.stroke(); g.setLineDash([]);
+      st.route.forEach((p, i) => {
+        const [x, y] = P(p.x, p.z), done = i < (st.routeProgress || 0);
+        g.fillStyle = done ? 'rgba(142,224,106,.8)' : 'rgba(95,212,232,.94)';
+        g.strokeStyle = done ? '#8ee06a' : '#b4f4ff'; g.lineWidth = 1.2;
+        g.beginPath(); g.arc(x, y, done ? 4 : 5.5, 0, 7); g.fill(); g.stroke();
+        label(g, String(i + 1), x, y, { size: 8, weight: '700', color: '#071016', halo: 0 });
+      });
+      g.restore();
+    }
+
     // the fast-travel skeleton
     for (const tp of st.teleports || []) {
       const [X, Y] = P(tp.x, tp.z);
@@ -483,6 +488,36 @@ export function createMapChart({ side = 400, scale = 2 } = {}) {
       }
     }
 
+    for(const [i,site] of SITES.entries()){
+      const [x,y]=P(site.x,site.z), col=siteColor[i];
+      const live=st.outside&(1<<i);
+      g.save();g.translate(x,y);g.rotate(Math.PI/4);
+      g.fillStyle=live?col:'#162631';g.strokeStyle=col;g.lineWidth=3;
+      g.fillRect(-10,-10,20,20);g.strokeRect(-10,-10,20,20);
+      if (st.fieldPin === i) {
+        const pulse = 0.5 + 0.5 * Math.sin(time * 3.1);
+        g.strokeStyle = `rgba(255,236,160,${(0.55 + pulse * 0.4).toFixed(3)})`;
+        g.lineWidth = 2.2;
+        g.setLineDash([4, 3]);
+        g.beginPath(); g.arc(0, 0, 17 + pulse * 4, 0, 7); g.stroke();
+        g.setLineDash([]);
+      }
+      g.restore();
+      label(g,site.id+'  '+tr(...site.name),x,y+(i===0?-32:32),{size:21,weight:700,color:col,halo:6});
+      if (st.fieldPin === i) label(g,t('当前路线'),x,y+(i===0?-50:50),{size:12,weight:700,color:'#ffec9f',halo:4});
+    }
+    for(const tp of st.teleports||[]){
+      const [x,y]=P(tp.x,tp.z);
+      label(g,t(tp.name),x,y+(tp.z<0?-22:22),{size:16,weight:600,color:INK,halo:5});
+    }
+    for(const [i,lm] of LANDMARKS.entries()){
+      if(!(st.landmarks&(1<<i)))continue;
+      const [x,y]=P(lm.x,lm.z);
+      g.fillStyle='#8ee06a';g.strokeStyle='rgba(8,12,10,.9)';g.lineWidth=2;
+      g.beginPath();g.arc(x+9,y-9,4.5,0,7);g.fill();g.stroke();
+      g.strokeStyle='#14251d';g.lineWidth=1.5;
+      g.beginPath();g.moveTo(x+6.5,y-9);g.lineTo(x+8.2,y-7.3);g.lineTo(x+11.6,y-11.2);g.stroke();
+    }
     // the rover: a heading wedge, because a dot does not tell you which way to drive
     const dir = Math.atan2(Math.cos(st.yaw || 0), Math.sin(st.yaw || 0));
     const cone = g.createRadialGradient(PX2, PY2, 2, PX2, PY2, 30);

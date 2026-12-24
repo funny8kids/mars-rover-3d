@@ -1,0 +1,36 @@
+import {testPage} from './browser.mjs';
+import assert from 'node:assert/strict';
+process.env.RSB_URL||='http://127.0.0.1:5189/';
+await testPage(async(p,shot)=>{
+ const key=k=>p.keyboard.press(k);
+ await shot('flight-hub');await p.click('#flight');
+ await p.waitForSelector('#broadcast:visible',{timeout:45000});
+ await p.waitForFunction(()=>window.__RSB.filmAudio()?.every(([state,t,paused])=>state>=2&&t>.35&&!paused));
+ const read=()=>p.evaluate(async()=>{await new Promise(requestAnimationFrame);const g=__RSB,f=g.flight();return {s:f.tel.s,met:f.tel.met,lens:f.lens,err:g.state.faults,tracks:g.filmAudio()};});
+ const checkSync=async()=>{
+   await p.waitForTimeout(620);
+   const a=await read();
+   console.log('sync',a);
+   assert(a.err===0&&a.tracks.every(([state,t,paused])=>!paused&&state>=2&&Math.abs(t-a.s)<.25));
+ };
+ await checkSync();await key('ArrowRight');await checkSync();await shot('replay-start');
+ await key('l');await p.waitForTimeout(290);
+ const a=await read();
+ assert(a.tracks.every(q=>q[2]));
+ await key('h');await p.waitForSelector('#hud',{state:'hidden'});
+ await key('h');await key('Escape');
+ await p.waitForSelector('#resume');await shot('replay-pause');
+ const before=await read();await p.waitForTimeout(300);assert.equal((await read()).met,before.met);
+ await key('Escape');await key('l');await checkSync();
+ await key('ArrowRight');await key('ArrowRight');await key('ArrowRight');await checkSync();
+ await key('ArrowLeft');await checkSync();await shot('replay-stage');
+ await p.keyboard.down('Space');await p.waitForTimeout(800);await p.keyboard.up('Space');await checkSync();
+ await key('Escape');await p.waitForTimeout(260);
+ assert((await read()).tracks.every(q=>q[2]));await p.click('#resume');
+ await p.evaluate(()=>__RSB.launchRef.flight.seekScreen(175.86));
+ await p.waitForSelector('#continue');await shot('replay-results');
+ assert(await p.evaluate(()=>localStorage.getItem('rsb.sol.v2')===null));
+ await p.click('#continue');await p.waitForSelector('#broadcast:visible');
+ await checkSync();assert((await read()).s<4);
+ console.log('PASS independent replay, audio seek, pause, resume, HUD, save isolation, restart');
+},{menu:true,width:1152,height:648});

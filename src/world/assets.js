@@ -221,13 +221,91 @@ function recentre(root) {
 // panel then runs downwind and down from it, so a footprint centre sits roughly a metre out along the
 // fly direction — recentring would pull the hoist edge off the rings and put the sleeve back inside
 // the pole, which is the exact fault the asset was built to remove.
-const NO_RECENTRE = new Set(['rim_rock', 'lox_stand', 'flag_cloth']);
+const NO_RECENTRE = new Set(['sol_kite','sol_outposts','rim_rock', 'lox_stand', 'flag_cloth', 'sol_tower', 'starship_stack', 'sol_districts']);
 
 // name may carry a subfolder prefix, e.g. 'kenney/space/hangar_largeA'
+// These two legacy GLBs were modelled with Y-up translations but Z-up
+// cylinders. glTF already rotated the cylinder geometry upright. Correct
+// local translations before recentring, batching, or deriving collision.
+function alignLaunchFurniture(root, name) {
+  if (name === 'reactor_tap') {
+    // The exported truss legs stopped at y=2.05, leaving a gap over the
+    // transformer. Extend all four to the bolted flange and enamel the
+    // top and bottom rails for a consistent silhouette at every station.
+    const stripe = new THREE.MeshStandardMaterial({
+      name: 'tap_enamel', color: 0xea7228, metalness: 0.26, roughness: 0.42
+    });
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      if (o.name.startsWith('leg_')) {
+        o.position.y = (4.85 + 0.4) * 0.5;
+        o.scale.y = (4.85 - 0.4) / 2.8;
+      }
+      if (o.material?.name === 'tap_iron') {
+        o.material.color.set(0x8b9da3);
+        o.material.metalness = 0.47;
+        o.material.roughness = 0.46;
+      }
+      if (/^(deck|flange|cage_hoop|rail[0-3]_[03])$/.test(o.name)) o.material = stripe;
+    });
+    return;
+  }
+  const farm = name === 'tank_farm';
+  if (!farm && name !== 'olm') return;
+  const assembly = root.getObjectByName(name);
+  if (!assembly) return;
+  const remove = [];
+  assembly.traverse(o => {
+    const n = o.name;
+    const p = o.position;
+    p.set(p.x, -p.z, p.y);
+    if (farm) {
+      if (n === 'ground') {
+        o.rotation.x = Math.PI / 2;
+        o.scale.z = 238;
+        p.y = -59.0;
+        o.traverse(mesh => {
+          if (mesh.material?.name === 'tank_ground') mesh.material.color.set(0x60534b);
+        });
+      }
+      if (/^buffer_\d+_/.test(n)) {
+        p.z = 0;
+        if (n.endsWith('_body')) o.rotation.set(0,0,Math.PI/2);
+        else o.rotation.x = Math.PI/2;
+      }
+      if (n.includes('header')) {
+        o.rotation.set(Math.PI/2,0,0);
+        p.set(n === 'lox_header_1' ? 25 : n === 'lox_header_0' ? -25 : -10,3,n.startsWith('lox') ? 5 : 0);
+      }
+      if (n.endsWith('_pipe') || n.endsWith('_valve')) {
+        p.y += n.startsWith('lox') ? 5.5 : 3.5;
+        if (n.endsWith('_valve')) p.x = 0;
+      }
+    } else {
+      // The exporter preserved world coordinates during parenting and
+      // stacked the clamps at the origin. Restore their local mounting axes.
+      if (/^clamp_\d+$/.test(n)) {
+        o.rotation.y = -Math.atan2(p.z,p.x);
+        p.x *= 1.43; p.z *= 1.43;
+      }
+      if (n.startsWith('clamp_base')) { p.set(0,0.75,0); o.rotation.x = Math.PI/2; }
+      if (n.startsWith('clamp_arm')) { p.set(-1.5,1.8,0); o.rotation.set(0,0,0); }
+      if (n.startsWith('clamp_hyd')) p.set(0,1.0,0);
+      // These were concentric coplanar solid discs; the actual deck
+      // floodlights and trench are already provided by props.js.
+      if (n.startsWith('water_ring_')) remove.push(o);
+      if (n.startsWith('nozzle_')) p.y = 2.65;
+      if (n.startsWith('pad')) o.material.color.setRGB(0.145,0.13,0.12);
+    }
+  });
+  for (const node of remove) node.removeFromParent();
+}
+
 export function loadModel(name) {
   if (!cache.has(name)) {
     cache.set(name, loader.loadAsync(`./assets/${name}.glb`).then((gltf) => {
       const root = gltf.scenes[0];
+      alignLaunchFurniture(root, name);
       unstub(root);
       if (!NO_RECENTRE.has(name.split('/').pop())) recentre(root);
       return root;

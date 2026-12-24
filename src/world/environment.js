@@ -1,43 +1,17 @@
 import * as THREE from 'three';
 import { smoothstep } from '../utils/noise.js';
 
-// Every fill source used to be warm ochre, so the whole frame collapsed onto one hue and read as a
-// sepia filter. Martian light is a contrast, not a tint: a butterscotch key through the dust and a
-// cool slate bounce off shadowed regolith. Splitting the fill side cool is what makes the sunlit
-// faces look sunlit and gives the settlement's geometry its read.
-const COOL_FILL = new THREE.Color(0.14, 0.18, 0.28);
-const COOL_GROUND = new THREE.Color(0.10, 0.12, 0.19);
-// Sunlight that has crossed a wall of dust arrives red: the short wavelengths are scattered out of
-// the direct beam first, so what is left is the deep amber of a low Martian afternoon seen through
-// the front. Linear values — light colours are worked in linear space and tone-mapped downstream.
+// A copper sun and cool sky bounce give the pale alloy a distinct dark side.
+const COOL_FILL = new THREE.Color(0.20, 0.34, 0.49);
+const COOL_GROUND = new THREE.Color(0.24, 0.185, 0.16);
 const SUN_THROUGH_DUST = new THREE.Color(0.95, 0.40, 0.15);
-// Night, held to the same rule as the daytime fill above. Measured 2026-09-24 at four street-level
-// night vantages, every light in the scene was drawn from one blue-violet family — key (0.50,0.58,0.82),
-// hemi sky (0.10,0.13,0.26), and ambient taken straight from the night fog (0.045,0.05,0.075), whose
-// blue is 1.7× its red. Three copies of one hue and nothing to push against: the frame read as a
-// periwinkle filter, and the base's own 175 warm lamps — the only colour a night scene should actually
-// own — were competing with the sky instead of being the only colour in it.
-//
-// So the night fill goes near-neutral with a hair of rust in the ground bounce, which is both what an
-// unlit Martian slope looks like and the second hue that lets the lamps be the saturated ones.
-const MOONLIGHT = new THREE.Color(0.62, 0.68, 0.80);
-// The rust side of near-neutral rather than the cool side: this value used to be blue-led (b was
-// 1.26× r), which made the sky half of the hemisphere a third copy of the violet the block above is
-// about. Brightness is essentially unchanged by the measure that matters for a hemisphere colour —
-// the mean of the three channels, 0.1673 → 0.1740, 1.040× — and the night's lift is carried by the
-// intensity terms below instead, so the lamps still have the only saturated hue to own. (Perceived
-// luminance, Rec.709-weighted, moves 1.091×; green leads, so the two measures do not agree.)
-const NIGHT_SKY = new THREE.Color(0.190, 0.170, 0.162);
-// Bounce off regolith the sun left hours ago. Deliberately *not* blue: this is the colour of every
-// moon-shadow face in the frame, and while it was COOL_GROUND all night those faces were a third
-// sample of the same violet. This one does go up — channel mean 0.0607 → 0.0773, 1.275× — because
-// the hemisphere's ground side is what a shadow face actually reads against, and the dead-black pair
-// measured below (bin0 at pad:science) was taken with this value in it.
-const NIGHT_GROUND = new THREE.Color(0.095, 0.075, 0.062);
-// Near-neutral and one step above black, because this value doubles as the night ambient's colour.
-// Same lift in kind, 1.178× on the channel mean (0.0543 → 0.0640), and blue exactly level with red
-// now (b/r was 1.074) rather than a fourth copy of the cool cast.
-const NIGHT_FOG = new THREE.Color(0.066, 0.060, 0.066);
+const MOONLIGHT = new THREE.Color(0.365, 0.585, 0.86);
+const NIGHT_SKY = new THREE.Color(0.165, 0.244, 0.33);
+const NIGHT_GROUND = new THREE.Color(0.105, 0.10, 0.110);
+const NIGHT_FOG = new THREE.Color(0.038, 0.072, 0.102);
+const HIGH_SUN = new THREE.Color(1.0, 0.845, 0.68);
+const DAY_SKY = new THREE.Color(0.35, 0.56, 0.76);
+const DUSK_FOG = new THREE.Color(0.59, 0.226, 0.096);
 // Metres out along the sun's ground track where the air is probed for dust. The slab a storm drags
 // behind its leading edge is ~260 m deep, so the probes straddle it and one beyond.
 const SUN_PATH = [45, 110, 190, 285, 400];
@@ -47,9 +21,11 @@ export class Environment {
   constructor(scene, sky, quality, field) {
     this.scene = scene; this.sky = sky; this.q = quality;
     this.field = field;
+    this.streetLevel = scene.getObjectByName('terrain')?.userData.streetLevel;
+    this.streetLights = scene.getObjectByName('street-lights');
     // 0..1 (0=midnight). el = sin((dayT-0.25)*2pi), so 0.235 booted *below* the horizon at
     // nightF 0.93; 0.30 puts the sun ~18 deg up — real golden hour, full key, long shadows.
-    this.dayT = 0.30;
+    this.dayT = 0.313;
     this.dayLength = 300;           // seconds for full cycle
     this.cycleOn = true;
     // Stop the sun mid-scene without switching the day off. Measured 2026-09-23 by stepping 600
@@ -131,6 +107,12 @@ export class Environment {
     const nightF = smoothstep(0.05, -0.12, el);
     const duskF = smoothstep(-0.14, 0.02, el) * (1 - smoothstep(0.06, 0.34, el));
     const stormMix = here;
+    const street = Math.max(nightF, duskF * 0.58, stormMix * 0.7);
+    if (this.streetLevel) this.streetLevel.value = street;
+    if (this.streetLights) {
+      this.streetLights.visible = street > 0.005;
+      this.streetLights.material.uniforms.uLight.value = street;
+    }
 
     // Sun-path extinction — the dust between the sun and the rover, which is a different quantity
     // from the dust beside the rover. Measured 2026-09-22 with the front held 150 m upwind: the air
@@ -155,7 +137,9 @@ export class Environment {
     this.sunShade = THREE.MathUtils.damp(this.sunShade, shade, 3.2, dt);
 
     // sun light
-    this.sun.visible = dayF > 0.01 || nightF > 0.01;
+    // Keep the light count constant across dusk to avoid rebuilding shader
+    // variants on the exact frame the launch sequence starts.
+    this.sun.visible = true;
     // The moon rides opposite the sun's longitude and climbs through the night, and the
     // directional key is swung to come from it — otherwise the dune shadows point away from
     // a light source that isn't anywhere in the sky.
@@ -163,45 +147,45 @@ export class Environment {
     if (mh.lengthSq() < 1e-6) mh.set(1, 0, 0);
     const tilt = 0.36 + nightF * 0.30;
     this.moonDir.copy(mh.normalize()).multiplyScalar(Math.cos(tilt)).setY(Math.sin(tilt)).normalize();
-    this.sun.position.copy(nightF > 0.01 ? this.moonDir : dir).multiplyScalar(300).add(focus);
-    this.sun.target.position.copy(focus);
+    // Snap the moving shadow projection in its local axes. Otherwise every
+    // centimetre of wheel travel changes the caster samples on the deck.
+    const keyDir = nightF > 0.08 ? this.moonDir : dir;
+    const stride = 120 / this.sun.shadow.mapSize.x;
+    const sx = this._look.crossVectors(this.sun.up, keyDir).normalize();
+    const sy = this._mh.crossVectors(keyDir, sx);
+    const snap = v => Math.round(v / stride) * stride - v;
+    const centre = this.sun.target.position.copy(focus);
+    centre.addScaledVector(sx, snap(focus.dot(sx))).addScaledVector(sy, snap(focus.dot(sy)));
+    this.sun.position.copy(keyDir).multiplyScalar(300).add(centre);
     this.sun.target.updateMatrixWorld();
     // max(), not a product: when the rover is buried the whole sky around it is dust, so the local
     // term and the sun-path term are measuring two halves of the same column and must not stack.
-    this.sun.intensity = THREE.MathUtils.lerp(0.15, 4.0, dayF) * (1 - Math.max(stormMix * 0.60, this.sunShade * 0.65));
-    this._c.sun.setRGB(1.0, 0.78, 0.55).lerp(new THREE.Color(1.0, 0.94, 0.85), smoothstep(0.1, 0.5, el));
+    this.sun.intensity = THREE.MathUtils.lerp(0.035, 4.45, dayF) * (1 - Math.max(stormMix * 0.60, this.sunShade * 0.65));
+    this._c.sun.setRGB(1.0, 0.51, 0.26).lerp(HIGH_SUN, smoothstep(0.08, 0.74, el));
     this.sun.color.copy(this._c.sun).lerp(MOONLIGHT, nightF * 0.95);
     this.sun.color.lerp(SUN_THROUGH_DUST, this.sunShade * 0.7);
-    this.sun.intensity += nightF * 1.8; // moonlight key: strong enough to throw real shadows
+    this.sun.intensity += nightF * 1.62; // moonlight key: strong enough to throw real shadows
 
-    // ambient - better balance for more contrast
-    this.hemi.intensity = THREE.MathUtils.lerp(0.38, 0.55, dayF) * (1 + stormMix * 0.5) + nightF * 1.8;
-    this._c.sky.setRGB(0.50, 0.38, 0.30).lerp(new THREE.Color(0.78, 0.62, 0.50), dayF);
+    this.hemi.intensity = THREE.MathUtils.lerp(1.40, 1.53, dayF) * (1 + stormMix * 0.18) + nightF * 0.90;
+    this._c.sky.setRGB(0.28, 0.33, 0.48).lerp(DAY_SKY, dayF);
     this._c.sky.lerp(NIGHT_SKY, nightF);
     this.hemi.groundColor.copy(COOL_GROUND).lerp(NIGHT_GROUND, nightF);
-    this.amb.intensity = 0.10 + dayF * 0.08 + nightF * 0.65 + stormMix * 0.10;
+    this.amb.intensity = 0.16 + dayF * 0.08 + nightF * 0.45 + stormMix * 0.1;
+    this.fill.intensity = 0.37 + 0.12 * dayF;
     this.hemi.intensity += this.sunShade * dayF * 0.18;
     this.amb.intensity += this.sunShade * dayF * 0.04;
 
-    // fog mood
-    // The dust tint breathes: suspension coarsens and thins as the front rolls through, so the
-    // cast colour is not the same flat rust at minute 1 and minute 3 of the same event.
-    // A dust storm is not a dim room. Optically thick Martian dust is forward-scattering and lit
-    // from all sides, so the box *glows*: the air goes pale butterscotch and the frame lifts. The
-    // previous tint (0.275, 0.135, 0.062) was darker than the clear-sky fog it was lerping away
-    // from, so every increase in dust could only push the histogram down into one maroon bin.
+    // Thin dust separates the near equipment from the ochre rim at 110 m.
+    // In the storm, mix in optical depth from the player's line of sight.
     const shift = 0.5 + 0.5 * Math.sin(elapsed * 0.07 + this.field.tick * 0.13);
-    // Natural Mars atmosphere - warm but clear
-    const fogC = this._c.fog.setRGB(0.72, 0.55, 0.42).lerp(NIGHT_FOG, nightF);
-    fogC.lerp(new THREE.Color(0.65, 0.48, 0.35), duskF * 0.3);
-    this._c.dust.setRGB(0.585 + shift * 0.075, 0.375 + shift * 0.055, 0.185 + shift * 0.030);
-    fogC.lerp(this._c.dust, stormMix * 0.4);
+    const fogC = this._c.fog.setRGB(0.54, 0.337, 0.242).lerp(DUSK_FOG, duskF).lerp(NIGHT_FOG, nightF);
+    this._c.dust.setRGB(0.38 + shift * 0.06, 0.164 + shift * 0.04, 0.052 + shift * 0.018);
+    this._c.dust.multiplyScalar(1 - 0.72 * nightF);
+    fogC.lerp(this._c.dust, stormMix * 0.89);
     this.fog.color.copy(fogC);
-    this.hemi.color.copy(this._c.sky).lerp(fogC, stormMix * 0.5);
-    this.amb.color.copy(fogC).lerp(COOL_FILL, 0.70 * dayF);
-    // Natural fog density - clear but not washed out
-    // DRAMATIC fog reduction for crystal clear visibility - 1000x clearer
-    this.fog.density = THREE.MathUtils.lerp(0.0000008, 0.0000003, dayF) + nightF * 0.0000004;
+    this.hemi.color.copy(this._c.sky).lerp(fogC, stormMix * 0.58);
+    this.amb.color.copy(fogC).lerp(COOL_FILL, 0.85 * dayF);
+    this.fog.density = 0.00475 + 0.0019 * nightF + 0.00075 * duskF;
     let column = stormMix;
     if (viewDir) {
       const lx = focus.x + viewDir.x, lz = focus.z + viewDir.z;
@@ -210,7 +194,7 @@ export class Environment {
       const far = this.field.local(lx + viewDir.x * 220, lz + viewDir.z * 220);
       column = stormMix * 0.35 + near * 0.25 + mid * 0.22 + far * 0.18;
     }
-    this.fog.density += column * 0.0000002; // DRAMATIC reduction for clear visibility
+    this.fog.density += column * 0.015 + stormMix * 0.011;
     renderer.setClearColor(fogC, 1);
 
     // The dome is 20 km out: it reads the slab's whole saturation, not the pocket of dust the rover
@@ -240,11 +224,15 @@ export class Environment {
     this.envTimer -= dt;
     if (this.envTimer <= 0) {
       this.envTimer = 1 / Math.min(this.q.envUpdateHz || 2, 2);
-      this.pmrem ||= new THREE.PMREMGenerator(renderer);
-      this.pmrem.compileEquirectangularShader();
-      const prev = this.envRT;
-      this.envRT = this.pmrem.fromScene(this.sky.envScene, 0.04, 1, 20000);
-      prev?.dispose();
+      if (!this.pmrem) {
+        this.pmrem = new THREE.PMREMGenerator(renderer);
+        // The sky has no features smaller than the solar disc. Capture it in
+        // a compact cube and reuse the convolution target across updates.
+        const probe = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType, depthBuffer: false });
+        this.probe = new THREE.CubeCamera(1, 12000, probe);
+      }
+      this.probe.update(renderer, this.sky.envScene);
+      this.envRT = this.pmrem.fromCubemap(this.probe.renderTarget.texture, this.envRT);
       this.scene.environment = this.envRT.texture;
     }
     return this.state;

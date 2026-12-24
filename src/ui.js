@@ -151,7 +151,7 @@ export const UI = {
   },
   toast(msg, ms = 3200) {
     const el = $('toast');
-    el.textContent = tx(msg); el.classList.add('show');
+    el.textContent = tx(msg).replace(/^[✔▸✦◦◈⚠◂⛔⊘⚡★▶ ]+/, ''); el.classList.add('show');
     clearTimeout(this._toastT);
     this._toastT = setTimeout(() => el.classList.remove('show'), ms);
   },
@@ -221,6 +221,6 @@ export const UI = {
 };
 
 export function fmtTime(t) {
-  const m = Math.floor(t / 60), s = t - m * 60;
+  t=Math.round(t*10)/10; const m = Math.floor(t / 60), s = t - m * 60;
   return `${String(m).padStart(2, '0')}:${s.toFixed(1).padStart(4, '0')}`;
 }

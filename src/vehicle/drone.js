@@ -1,7 +1,11 @@
+import { ISLAND } from '../config.js';
+import {tr} from '../expedition.js';
+import {surfaceAt} from '../world/height.js';
 // Advanced Drone flight system with independent controls
 // Separate physics, camera, and input handling from rover
 import * as THREE from 'three';
 import { loadModel, cloneModel } from '../world/assets.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export class Drone {
   constructor(scene, camera) {
@@ -53,6 +57,7 @@ export class Drone {
     // Mouse control
     this.mouseEnabled = false;
     this.setupMouseControl();
+    document.addEventListener('pointerlockchange',()=>this.mouseEnabled=!!document.pointerLockElement);
     
     // Load the detailed drone model
     this.loadDroneModel();
@@ -89,13 +94,28 @@ export class Drone {
   
   createFallbackDroneMesh() {
     const group = new THREE.Group();
-    
-    // Simple body
-    const body = new THREE.Mesh(
-      new THREE.BoxGeometry(1.2, 0.3, 1.2),
-      new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.3, metalness: 0.9 })
-    );
+
+    // RETAINED RUNTIME PRIMITIVE — emergency fallback when the authored GLB cannot load.
+    const body = new THREE.Mesh(new RoundedBoxGeometry(1.5, .34, 1.5, .16, 3),
+      new THREE.MeshStandardMaterial({color:0x17242d,roughness:.28,metalness:.86}));
     group.add(body);
+    // RETAINED RUNTIME PRIMITIVE — the fallback still needs a readable sensor canopy.
+    const canopy = new THREE.Mesh(new RoundedBoxGeometry(.76, .22, .76, .12, 3),
+      new THREE.MeshStandardMaterial({color:0x6bd8e8,roughness:.12,metalness:.45,emissive:0x0b5160,emissiveIntensity:1.2}));
+    canopy.position.y=.22; group.add(canopy);
+    const armMat=new THREE.MeshStandardMaterial({color:0x30434c,roughness:.38,metalness:.74});
+    const rotorMat=new THREE.MeshStandardMaterial({color:0x0b1217,roughness:.22,metalness:.82});
+    for(const [x,z] of [[-.95,-.95],[.95,-.95],[-.95,.95],[.95,.95]]){
+      // RETAINED RUNTIME PRIMITIVE — four compact arms keep the fallback silhouette stable.
+      const arm=new THREE.Mesh(new RoundedBoxGeometry(.54,.16,.16,.07,2),armMat);
+      arm.position.set(x*.55,.02,z*.55); arm.rotation.y=Math.atan2(z,x); group.add(arm);
+      // RETAINED RUNTIME PRIMITIVE — torus marks the rotor guard and reads at flight distance.
+      const rotor=new THREE.Mesh(new THREE.TorusGeometry(.25,.035,6,16),rotorMat);
+      rotor.name='fallback_rotor'; rotor.position.set(x,.13,z); rotor.rotation.x=Math.PI/2; group.add(rotor); this.rotors.push(rotor);
+      // RETAINED RUNTIME PRIMITIVE — emissive position lamps communicate orientation.
+      const led=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),new THREE.MeshStandardMaterial({color:0x79f7d4,emissive:0x2ee8b3,emissiveIntensity:2.4}));
+      led.name='fallback_led'; led.position.set(x*.93,.16,z*.93); group.add(led); this.leds.push(led);
+    }
     
     return group;
   }
@@ -112,10 +132,10 @@ export class Drone {
     
     // Right click to toggle mouse look
     document.addEventListener('mousedown', (e) => {
-      if (e.button === 2 && this.active) {
+      if (e.button === 2 && this.active && !document.body.classList.contains('covered')) {
         this.mouseEnabled = !this.mouseEnabled;
         if (this.mouseEnabled) {
-          document.body.requestPointerLock();
+          document.body.requestPointerLock()?.catch(()=>{this.mouseEnabled=false;});
         } else {
           document.exitPointerLock();
         }
@@ -198,7 +218,7 @@ export class Drone {
       this.acceleration.y -= this.liftForce * this.inputState.down;
     } else {
       // Automatic hover - counteract gravity to maintain altitude
-      this.acceleration.y += this.gravity * 0.95;
+      this.acceleration.y += this.gravity;
     }
     
     // Apply gravity
@@ -212,10 +232,10 @@ export class Drone {
                      this.inputState.left > 0 || this.inputState.right > 0 ||
                      this.inputState.up > 0 || this.inputState.down > 0;
     if (!hasInput) {
-      this.velocity.multiplyScalar(this.drag);
+      this.velocity.multiplyScalar(Math.pow(this.drag,dt*60));
     } else {
       // Less drag when actively flying
-      this.velocity.multiplyScalar(0.98);
+      this.velocity.multiplyScalar(Math.pow(.98,dt*60));
     }
     
     // Clamp speed
@@ -224,7 +244,11 @@ export class Drone {
     }
     
     // Update position
-    this.position.add(this.velocity.clone().multiplyScalar(dt));
+    this.position.addScaledVector(this.velocity,dt);
+    const r=Math.hypot(this.position.x,this.position.z);
+    if(r>ISLAND.radius){this.position.x*=ISLAND.radius/r;this.position.z*=ISLAND.radius/r;}
+    const minimum=Math.max(6,surfaceAt(this.position.x,this.position.z)+3);
+    if(this.position.y<minimum){this.position.y=minimum;this.velocity.y=Math.max(0,this.velocity.y);}
     
     // Ground collision
     if (this.position.y < 2) {
@@ -233,8 +257,8 @@ export class Drone {
     }
     
     // Altitude limit
-    if (this.position.y > 500) {
-      this.position.y = 500;
+    if (this.position.y > 88) {
+      this.position.y = 88;
       this.velocity.y = 0;
     }
     
@@ -358,23 +382,23 @@ export class Drone {
     const altitude = this.position.y.toFixed(0);
     const speed = this.speed.toFixed(1);
     const distance = Math.sqrt(this.position.x ** 2 + this.position.z ** 2).toFixed(0);
-    const mode = this.mouseEnabled ? '鼠标控制' : '键盘控制';
+    const mode = this.mouseEnabled ? tr('鼠标','Mouse') : tr('键盘','Keys');
     
     hud.innerHTML = `
       <div class="drone-stat">
-        <span class="stat-label">高度</span>
+        <span class="stat-label">${tr('高度','ALT')}</span>
         <span class="stat-value">${altitude}m</span>
       </div>
       <div class="drone-stat">
-        <span class="stat-label">速度</span>
+        <span class="stat-label">${tr('速度','SPD')}</span>
         <span class="stat-value">${speed}m/s</span>
       </div>
       <div class="drone-stat">
-        <span class="stat-label">距离</span>
+        <span class="stat-label">${tr('距离','RANGE')}</span>
         <span class="stat-value">${distance}m</span>
       </div>
       <div class="drone-stat">
-        <span class="stat-label">控制</span>
+        <span class="stat-label">${tr('控制','INPUT')}</span>
         <span class="stat-value">${mode}</span>
       </div>
     `;
@@ -383,7 +407,7 @@ export class Drone {
   toggleCameraMode() {
     this.mouseEnabled = !this.mouseEnabled;
     if (this.mouseEnabled) {
-      document.body.requestPointerLock();
+      document.body.requestPointerLock()?.catch(()=>{this.mouseEnabled=false;});
     } else {
       document.exitPointerLock();
     }

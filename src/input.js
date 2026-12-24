@@ -1,8 +1,8 @@
 // Analog control layer. Every axis is a rate-limited scalar in [-1, 1]: keys ramp instead of
 // snapping, and steering springs back to centre, which is what makes the rover feel driven
 // rather than switched.
-const STEER_RATE = 2.9;   // rad/s of pedal travel
-const STEER_BACK = 3.6;   // spring-back rate when the key is released
+const STEER_RATE = 5.2;   // rad/s of pedal travel
+const STEER_BACK = 7.5;   // spring-back rate when the key is released
 const PEDAL_RATE = 3.6;
 const PEDAL_BACK = 5.2;
 
@@ -14,16 +14,16 @@ const ramp = (v, target, rate, dt) => lerp(v, target, 1 - Math.exp(-rate * dt));
 function pollGamepad() {
   for (const gp of (navigator.getGamepads?.() || [])) {
     if (!gp || gp.mapping !== 'standard') continue;
-    const [lx, ly, rt, lt] = gp.axes;
+    const [lx, ly] = gp.axes;
     const a = gp.buttons;
     if (!a) continue;
     const pressed = i => (a[i]?.pressed ? 1 : 0);
     // Smooth deadzone: a cubic ramp from 0.1 to 1.0, so the stick has a neutral centre
     // but full range is still reachable. Without this the first 12% of stick travel is dead.
     const dz = v => { const a = Math.abs(v); return a < 0.1 ? 0 : Math.sign(v) * ((a - 0.1) / 0.9) ** 1.4; };
-    const sx = dz(lx);
-    if (Math.abs(lx) > 0.12 || Math.abs(ly) > 0.12 || rt > 0.05 || lt > 0.05 || pressed(0)) {
-      return { steer: sx, gas: rt, brake: lt, drift: pressed(0) || pressed(1) };
+    const sx = -dz(lx), rt=a[7]?.value||0, lt=a[6]?.value||0;
+    if (Math.abs(lx) > 0.12 || Math.abs(ly) > 0.12 || rt > 0.05 || lt > 0.05 || pressed(0) || pressed(1) || pressed(2) || pressed(3)) {
+      return { steer: sx, gas: rt, brake: lt, drift: pressed(0), boost: pressed(1), interact: pressed(2) };
     }
   }
   return null;
@@ -75,17 +75,18 @@ export function createInput(canvasEl) {
     const kb = keyAxes();
     const gp = pollGamepad();
     const turn = gp ? gp.steer : kb.turn;
-    const fwd = gp ? (gp.gas > 0.06 ? 1 : gp.brake > 0.06 ? -1 : 0) || kb.fwd : kb.fwd;
-    const gasT = Math.max(fwd > 0 ? 1 : 0, gp ? gp.gas : 0, touch.gas);
-    const brakeT = Math.max(fwd < 0 ? 1 : 0, gp ? gp.brake : 0, touch.brake);
+    const gasT = Math.max(kb.fwd>0?1:0, gp?.gas || 0, touch.gas);
+    const brakeT = Math.max(kb.fwd<0?1:0, gp?.brake || 0, touch.brake);
+    inp.boost = gp?.boost || touch.boost || 0;
     const steerT = Math.max(-1, Math.min(1, turn || (touch.steer || 0)));
 
     inp.gas = approach(inp.gas, gasT, PEDAL_RATE, PEDAL_BACK, dt);
     inp.brake = approach(inp.brake, brakeT, PEDAL_RATE, PEDAL_BACK, dt);
-    inp.steer = approach(inp.steer, steerT, steerT * inp.steer < 0 ? STEER_RATE * 1.6 : STEER_RATE, STEER_BACK, dt);
+    const rate = Math.abs(steerT)>Math.abs(inp.steer)?STEER_RATE:STEER_BACK;
+    inp.steer = approach(inp.steer, steerT, rate, rate, dt);
     if (Math.abs(inp.steer) < 0.004) inp.steer = 0;
     inp.drift = ramp(inp.drift, Math.max(kb.drift, gp ? gp.drift : 0, touch.drift), 7, dt);
-    inp.interact = Math.max(inp.keys.has('KeyE') ? 1 : 0, touch.interact);
+    inp.interact = Math.max(inp.keys.has('KeyE') ? 1 : 0, touch.interact, gp?.interact || 0);
     return inp;
   }
 
@@ -114,7 +115,7 @@ export function createInput(canvasEl) {
       // touch fires touchcancel instead and the finger's release never reaches us.
       b.addEventListener('touchcancel', off);
     };
-    btn('t-gas', 'gas'); btn('t-brake', 'brake'); btn('t-drift', 'drift'); btn('t-inter', 'interact');
+    btn('t-gas', 'gas'); btn('t-brake', 'brake'); btn('t-drift', 'drift'); btn('t-inter', 'interact'); btn('t-boost','boost');
     // The dust lance is a held key rather than an analog axis, so the touch button feeds the same
     // set the keyboard does — one source of truth, and the lance behaves identically on both.
     const lance = document.getElementById('t-lance');
@@ -127,5 +128,11 @@ export function createInput(canvasEl) {
       lance.addEventListener('touchcancel', off);
     }
   }
-  return { inp, read, bindStick, isTouch: 'ontouchstart' in window };
+  function clear(){
+    inp.keys.clear();
+    for(const k of Object.keys(touch)) inp[k]=touch[k]=0;
+    mouseDown=inp.mouseLook=false;
+  }
+  addEventListener('blur',clear);
+  return { inp, read, bindStick, clear, isTouch: matchMedia('(pointer:coarse)').matches };
 }

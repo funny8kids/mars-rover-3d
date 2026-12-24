@@ -204,6 +204,26 @@ kbd{font-family:var(--mono);border:1px solid #57504a;border-bottom-width:2px;bor
 #battery-row.low #battery-fill{background:linear-gradient(90deg,#e0662a,#ffb050);box-shadow:0 0 14px rgba(255,140,40,.75)}
 #battery-row.crit #battery-fill{background:linear-gradient(90deg,#c9302a,#ff6a4a);animation:pulse-batt 1s ease-in-out infinite}
 @keyframes pulse-batt{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Expedition board. Cards use the same field-report language as the pause sheet and stay readable
+   when the list grows. The board is data-driven, so a longer contract never turns into a pile of
+   anonymous buttons. */
+.contract-intro{max-width:620px;color:#b6ab99;line-height:1.65;margin:0 0 16px}
+.contract-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.contract-card{display:flex;flex-direction:column;min-height:210px;padding:14px 15px;border:1px solid rgba(255,190,120,.20);border-radius:8px;background:rgba(10,12,16,.64)}
+.contract-card.active{border-color:rgba(95,212,232,.68);background:rgba(34,72,80,.30)}
+.contract-code{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#79a9c4}
+.contract-card h3{font-size:20px;color:#ffdfb0;margin:10px 0 7px}
+.contract-card p{font-size:12px;line-height:1.55;color:#b6ab99;margin:0 0 10px}
+.contract-route{display:flex;flex-direction:column;gap:4px;margin:auto 0 12px;padding-top:5px;border-top:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:10px;color:#8f9eaa}
+.contract-route span.done{color:#8ee06a;text-decoration:line-through}
+.contract-card button{align-self:flex-start;border:1px solid rgba(255,190,120,.38);background:rgba(255,130,42,.10);color:#ffcf9a;border-radius:4px;padding:7px 11px;font-family:var(--mono);font-size:11px;cursor:pointer}
+.contract-card button:hover,.contract-card button:focus-visible{border-color:#ffbe5c;background:rgba(255,130,42,.22);outline:none}
+.contract-card button:disabled{opacity:.35;cursor:not-allowed}
+.contract-active{margin:0 0 16px}
+.contract-active .contract-card{max-width:720px;min-height:0}
+.contract-foot{font-family:var(--mono);font-size:11px;color:#8d7a63;margin-top:14px}
+@media(max-width:780px){.contract-list{grid-template-columns:1fr}.contract-card{min-height:0}}
 #grid-row{display:flex;gap:5px;justify-content:flex-end;margin-top:8px}
 .grid-pip{width:30px;height:4px;border-radius:2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.08);
   transition:background-color .35s var(--ease-glide),border-color .35s var(--ease-glide),box-shadow .35s var(--ease-glide)}
@@ -387,8 +407,9 @@ body.no-ui #hud,body.no-ui #photo-ui .photo-tip{opacity:0}
 #tele-hint{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:37;background:rgba(8,14,20,.8);
   border:1px solid var(--cyan);border-radius:999px;padding:9px 22px;color:#bff2fb;font-size:13px;letter-spacing:.06em;
   box-shadow:0 0 24px rgba(60,200,225,.25)}
-.tp-flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(circle,rgba(150,240,255,.95),rgba(120,200,255,.4) 60%,transparent);animation:tpflash .6s ease-out forwards}
-@keyframes tpflash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+.tp-flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:linear-gradient(95deg,transparent 10%,#041221ec 44%,#103344 53%,#94e7d2 53.2%,transparent 61%);background-size:300% 100%;animation:tpflash .53s ease-out forwards}
+@keyframes tpflash{from{background-position:100% 0}to{background-position:0% 0}}
+body.still .tp-flash{display:none}
 #mute-fab{position:fixed;left:18px;bottom:60px;z-index:36;background:var(--panel);border:1px solid var(--line);
   color:#c9beac;border-radius:999px;padding:7px 16px;letter-spacing:.06em;font-size:12px}
 #mute-fab:hover{border-color:var(--amber);color:var(--amber)}

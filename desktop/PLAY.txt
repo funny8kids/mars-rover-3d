@@ -1,0 +1,64 @@
+RED STARBASE    /    赤星基地 · 余晖行动
+Windows x64    /    1.4.0
+
+请完整解压文件夹，双击 RedStarbase.exe。首次加载需要几秒钟。无需联网。
+方向键选择，Enter 确认。右上角可切换简体中文和英文。
+
+车库与夜班
+从车库切换六轮探测车和 T–8 电动皮卡，选定后按“选定座驾与涂装”。
+行动中在 A 至 D 的条纹车位停稳一秒可补给，收集四枚印章解锁极光涂装。
+夜班自动借用皮卡。按 1、2、3 或点击选单，计时从接单开始。
+驶入金圈按住空格卸货。连续达标提高奖金，首次跑遍四站加 8 秒。
+退出挑战后会回到行动中的原车和位置。两种车的计时赛纪录与残影分开保存。
+
+荒野外环
+地图右侧切换“荒野外环”查看四座任务站。停稳后按 E 接取荒野救援，按 E 扫描，W 前进，Shift 冲刺，空格刹停修复巡检机。修复后沿路线护送无人机，四次护送完成后解锁“搜救队”涂装。外环任务站还可进入 32 道门的赤峡环线。
+
+第一站
+沿青色箭头开到发射台，在青圈内按住空格刹停。保持停车即可并网。
+想获得精准奖励，等指针进入亮区，点按一次 E。想先去其他站，按 M 选路线。
+每个站提供不同升级。通电的光台能补电，也可以通过地图跃迁。
+
+W / S          加速 / 刹车和倒车
+A / D          左转 / 右转
+Shift          冲刺，松开后逐渐回充
+空格           手刹，转向时长按可漂移蓄能
+E              精准并网、锁阀、发射、收信
+F              长按清理车身、太阳能板或样本积砂
+M              地图
+R              打开挑战，挑战中按 R 重试
+T / N          切换天气 / 昼夜
+P              拍照，拖动旋转，滚轮缩放
+V              无人机，右键转向，空格和 Shift 升降
+C              拍照模式或无人机中保存图片
+H              拍照或发射时隐藏界面
+Esc            暂停或返回。卡住时可在暂停菜单中呼叫救援
+F11 / Alt+Enter 切换全屏
+
+行动自动保存在当前 Windows 用户下。重新开始会替换主线进度，挑战纪录、涂装和信件另存。
+照片在 Windows 的“图片”文件夹下，目录名为 Red Starbase。
+主菜单可直接选择“星舰发射”，独立观看不影响行动存档。
+L 切换 2 分 56 秒精剪与原速，左右方向键切章节，按住空格四倍速。
+发射后，留意新的无线电信号。车组给 06 号留下了六封信。
+
+ENGLISH
+Extract the whole folder and run RedStarbase.exe. Select EN in the top right.
+Select the RD–06 rover or T–8 electric pickup in Garage and equip your selection.
+Stop in striped bays A–D for one second to resupply. Stamp all four to unlock Aurora.
+Night shift lends you a T–8. Click or press 1–3 to take an order and start the clock.
+Hold Space in the gold ring to unload. Chain bonus goals to boost pay. Visit all four
+sites in a shift to earn eight extra seconds. Trial ghosts are saved per vehicle.
+
+Drive into the mint circle and hold Space to stop. Stay parked or tap E on the bright band.
+WASD drive, Shift boost, Space handbrake, M map, E interact, F clear dust.
+R opens challenges and retries a running challenge. Esc pauses or returns.
+P opens photo mode, V deploys the drone, C saves a photo to Pictures / Red Starbase.
+H hides the photo or launch display. F11 toggles fullscreen.
+Select Starship flight from the title screen for a standalone replay.
+L toggles the 2:56 edit and real time. Left / right skip chapters. Hold Space for 4x.
+Progress saves locally. A new expedition replaces campaign progress and keeps records,
+paint and letters. Follow the radio signals after launch to find the crew's six letters.
+
+Notices for Electron and Chromium are in this folder.
+Three.js and font licences are under resources/app. Asset credits accompany the files
+in resources/app/web/assets, its audio directory and its kenney directory.

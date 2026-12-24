@@ -26,3 +26,6 @@ staging/*
 !staging/cc0/
 staging/cc0/*
 !staging/cc0/INTAKE.md
+
+release/
+.film/

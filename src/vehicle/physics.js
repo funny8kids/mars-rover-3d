@@ -1,4 +1,4 @@
-import { surfaceAt } from '../world/height.js';
+import { surfaceAt, roadAt, surfaceGrip, surfaceDrag } from '../world/height.js';
 
 const G = 3.71;         // Mars gravity
 const MAX_SPEED = 32;   // m/s (~115 km/h cinematic)
@@ -11,33 +11,11 @@ const MAX_SPEED = 32;   // m/s (~115 km/h cinematic)
 // measuring the old hull.
 export const RIDE = 0.46;       // wheel radius → body ground clearance reference
 export const BODY_R = 1.6;      // the hull's own ring radius around the centre of mass
-// The third number of the same envelope. RIDE/BODY_R are what the solver enforces; ROOF is not —
-// nothing in this file stops a prop at hull height — but every "does this geometry block the rover"
-// measurement needs it, so it lives beside the two it is read with.
-//
-// 2.72 m, measured off the vehicle standing in the page (2026-09-25, tools/cdp-run.mjs against the
-// live scene at the spawn): the rover group sits at y 0.67 over a drive surface of 0.55 at group
-// scale 1, and the highest *vertex* of any visible mesh under it is at 3.27 — i.e. 2.72 above the
-// sand it is standing on. The number this replaces, 3.086, was a Box3 over the unplaced asset: the
-// asset's own origin is not its contact plane, so it carried the hull 0.37 m taller than the vehicle
-// the player actually drives. That error is not in the safe direction. A band too tall does not miss
-// walls, it invents them — a lintel over a doorway, a pipe rack at head height and the underside of a
-// gantry all sit between 2.72 and 3.086, and `solidify` would have sealed a collider across each one
-// and turned a working entrance into an invisible wall. The same measurement gives the band's floor:
-// the lowest visible vertex is 0.089 above the sand, which is a wheel, so `RIDE` stays the lower
-// bound on its own terms (an obstacle shorter than the wheel radius is driven over, not into).
+// RD-06's highest part is the 2.69 m whip antenna. Allow for chassis heave.
 export const ROOF = 2.72;
 const RHO = 0.020;      // kg/m³ — mean Martian surface density, 1.6% of Earth's air
 const CD_A = 1.9;       // m²·Cd for the boxy chassis and its mirror-flat solar deck
 const MASS = 260;       // kg
-
-// Deadlock detection & rescue parameters (A 项 Phase 3)
-const DEADLOCK_SPEED_TOL = 0.1;        // speed < 0.1 m/s
-const DEADLOCK_TIME_TOL = 2.0;         // duration > 2s at low speed
-const DEADLOCK_INPUT_TOL = 0.05;       // gas/brake/steer > 0.05 means driver is trying
-const RESCUE_REVERSE_SPEED = 4.0;       // m/s reverse to get out
-const RESCUE_TURN_ANG = 0.5;            // rad turn while reversing
-const RESCUE_LIMIT = 3;                  // max rescues per stop before giving up
 
 // Props may publish a driveable platform as a collider `{x, z, r, floor}`. The last 3 m of
 // its radius ramp from terrain up to the deck, so a low pad reads as a curb you roll onto
@@ -71,6 +49,7 @@ export class RoverPhysics {
     this.pitch = 0; this.roll = 0;
     this.speed = 0; this.lateral = 0; this.drifting = false;
     this.trauma = 0;
+    this.impact = 0; // peak inward contact velocity across this frame, m/s
     this.enginePower = 0;
     this.groundY = this.y - RIDE;
     this.prevGroundH = this.y;
@@ -81,27 +60,32 @@ export class RoverPhysics {
     this.windSoft = 0;        // 0..1 dust under the wheels — the term the storm drives through
     this.bodyRoll = 0; this.bodyPitch = 0;   // chassis lean from lateral / longitudinal G
     this._acc = 0;            // fixed-step accumulator
-    
-    // Deadlock detection & rescue state (A 项 Phase 3)
-    this.lastNormalSpeed = 0;       // last recorded normal (non-stuck) speed
-    this.stuckStartTime = 0;        // simulation time when stuck started
-    this.stuckFrames = 0;           // consecutive frames at low speed
-    this.rescueCount = 0;           // number of rescues attempted
-    this.isRescuing = false;        // currently executing rescue maneuver
   }
   // Fixed 120 Hz integration: the feel must not change between a 60 Hz laptop and a stuttering
   // frame, and a surface-locked rig that is stepped with a variable dt is exactly what makes an
   // arcade car twitch.
-  update(dt, inp, colliders, wind, surfGrip = 1, surfDrag = 1) {
+  update(dt, inp, colliders, wind, surfGrip, surfDrag) {
+    this.impact = 0;
     this._acc += Math.min(dt, 0.25);
     const h = 1 / 120;
     let n = 0;
-    while (this._acc >= h && n < 8) { this.step(h, inp, colliders, wind, surfGrip, surfDrag); this._acc -= h; n++; }
-    if (n === 8) this._acc = 0;
+    while (this._acc >= h - 1e-10 && n < 8) {
+      this.step(h, inp, colliders, wind, surfGrip, surfDrag);
+      this._acc -= h;
+      n++;
+    }
+    this._acc = Math.max(0, this._acc % h);
     this.trauma = Math.max(0, this.trauma - Math.min(dt, 0.25) * 1.4);
     return this;
   }
-  step(dt, inp, colliders, wind, surfGrip = 1, surfDrag = 1) {
+  step(dt, inp, colliders, wind, surfGrip, surfDrag) {
+    // Paved routes keep their grip. Off a road, use the same cover field
+    // as the terrain so a sand shortcut carries a real steering cost.
+    if (surfGrip == null || surfDrag == null) {
+      const road = roadAt(this.x, this.z) > .5 || this.onFloor;
+      surfGrip ??= road ? 1 : surfaceGrip(this.x, this.z);
+      surfDrag ??= road ? 1 : surfaceDrag(this.x, this.z);
+    }
     const fwdX = Math.sin(this.yaw), fwdZ = Math.cos(this.yaw);
     const rgtX = Math.cos(this.yaw), rgtZ = -Math.sin(this.yaw);
     let vf = this.vx * fwdX + this.vz * fwdZ;
@@ -120,77 +104,59 @@ export class RoverPhysics {
     this.windLoad = Math.hypot(ax, az);
     this.windSoft = soft;
 
-    // drive / brake
-    const braking = inp.brake > 0.05 && vf > 0.6;
-    let accel = 0;
-    if (!braking) {
-      const t = inp.gas > 0 ? inp.gas : (inp.brake > 0 ? -0.6 : 0);
-      accel = t * (t > 0 ? 10.5 : 8) * Math.max(0.25, 1 - Math.abs(vf) / MAX_SPEED);
-      // Rolling backwards is a state the collision response hands you, never a direction the
-      // player selects, so throttle must RECOVER from it. The -14 this line used to carry turned
-      // every bump into a permanent 10 m/s reverse that no key could cancel: hit a wall, hold W,
-      // and the rover drove away from you at full lock with the steering mirrored.
-      if (inp.gas > 0 && vf < -0.4) accel = 14;             // brake out of the slide, then drive
-      if (inp.brake > 0 && vf > 0.6) accel = -16;           // service brake
+    // The two pedals share reverse and the service brake. Space alone holds
+    // the car at rest; combining it with steering releases the rear tyres.
+    const hand = Math.max(0, Math.min(1, inp.drift || 0));
+    const slide = hand * Math.min(1, Math.abs(inp.steer) * 2.6);
+    const boost = Math.max(0, Math.min(1, inp.boost || 0));
+    const topSpeed = this.truck ? 38 : MAX_SPEED;
+    const brake = inp.brake > .04 && vf > .3;
+    const reverse = !brake && inp.brake > .05 && inp.gas < .05;
+    const before = vf;
+    if (brake) {
+      vf = Math.max(0, vf - (8 + inp.brake * 16) * dt);
+    } else if (inp.gas > 0) {
+      const drive = (this.truck ? 15.9 : 13.4) * Math.max(.12, 1 - vf / topSpeed);
+      vf += inp.gas * (drive + boost * (this.truck ? 16 : 13.5) * (1 - vf / 45)) * dt;
+    } else if (reverse) {
+      vf -= inp.brake * 7.7 * Math.max(0, 1 + vf / 11) * dt;
     }
-    this.enginePower = Math.abs(accel) / 10.5;
+    const lockBrake = hand * (1 - slide);
+    vf = Math.sign(vf) * Math.max(0, Math.abs(vf) - (lockBrake * 32 + slide * 2.6) * dt);
+    const accel = (vf - before) / dt;
+    this.enginePower = brake ? 0 : (reverse ? inp.brake * .64 : inp.gas * (1 - lockBrake));
     this.longAcc = accel;
-    vf += accel * dt;
-    if (braking) vf = Math.max(0, vf - 18 * dt);
-    // rolling drag. On Mars the air cannot slow a rover — see the load note below — but what a
-    // storm does to the *surface* it rolls on can: suspended regolith and the film it leaves on the
-    // dune faces is the same talc that made Opportunity's wheels spin in a dust-filled ripple. The
-    // term is a rate on speed, so it costs nothing at rest and cannot park a rover on a slope.
-    vf *= Math.exp(-(0.35 + 0.30 * soft) * surfDrag * dt);
-    if (Math.abs(vf) < 0.02 && !accel) vf = 0;
-    vf = Math.max(-10, Math.min(MAX_SPEED, vf));
+    // Rolling drag slows coasting more than driving, so a short pedal tap
+    // can still put the centre of a vehicle on a small charging station.
+    const drag = .323 + .25 * soft + (!inp.gas && !reverse ? .45 : 0);
+    vf *= Math.exp(-drag * surfDrag * dt);
+    if (Math.abs(vf) < .02 && !accel) vf = 0;
+    vf = Math.max(-10, Math.min(topSpeed, vf));
 
-    // steering: a realised wheel angle, not an instant yaw rate. Target angle narrows with
-    // speed (so full lock still spins the rover in place) and yaw comes from the bicycle
-    // equation, which is what makes the arc feel connected to the stick.
+    // Three's chase view looks along +Z: positive yaw turns screen left.
+    // All-wheel steering gives the same sense of turn down to zero speed.
     const sp = Math.abs(vf);
-    const lock = 0.60;
-    const target = inp.steer * lock / (1 + sp * 0.055) * (sp < 4 ? 1 + (4 - sp) * 0.16 : 1);
-    this.wheelAngle += (Math.max(-lock, Math.min(lock, target)) - this.wheelAngle) * Math.min(1, 9 * dt);
-    const WHEELBASE = 2.9;
-    // The bicycle term is proportional to forward speed, so a rover parked nose-first against a
-    // collider has no yaw authority at all — the exact state a bump leaves you in. Below ~2.2 m/s
-    // the tyres scrub instead of rolling, so steering is given a pivot term to keep A/D alive.
-    const bicycle = -(vf / WHEELBASE) * Math.tan(this.wheelAngle) * (sp < 1.2 ? 0.35 + sp / 1.2 * 0.65 : 1);
-    const pivot = -inp.steer * 1.25 * (1 - Math.min(1, sp / 2.2));
-    let yawRate = bicycle + pivot;
+    const pivot = 1 - Math.min(1, sp / 4);
+    const direction = reverse || (vf < -.2 && !inp.gas) ? -1 : 1;
+    const lock = .57 / (1 + sp * .063);
+    const target = inp.steer * lock;
+    this.wheelAngle += (target - this.wheelAngle) * (1 - Math.exp(-18 * dt));
+    const steer = Math.max(-1, Math.min(1, this.wheelAngle / lock));
+    const roadRate = (1.43 + .50 * Math.min(1, sp / 9)) / (1 + Math.max(0, sp - 14) * .028);
+    const yawRate = direction * steer * ((this.truck ? 1.25 : 1.56) * pivot + (roadRate + (this.truck ? .9 : .68) * slide) * (1 - pivot));
     this.yaw += yawRate * dt;
 
-    // lateral grip — front/rear split with load transfer for natural drift behaviour.
-    // Weight shifts to the outside wheels in a corner and to the rear under braking,
-    // so the rear loses grip first — the classic oversteer entry that makes drift feel intentional.
+    // Positive damping at any speed. The old drift branch tested > 0, so
+    // a decaying analogue handbrake permanently selected the low-grip mode.
     const latG = yawRate * vf;
-    const longLoad = -accel * 0.04;
-    const latLoad = Math.abs(latG) * 0.025;
-    const rearUnload = Math.max(0, longLoad + latLoad * 0.6);
-    const frontUnload = Math.max(0, -longLoad + latLoad * 0.4);
-    const baseGrip = inp.drift > 0 ? 0.7 : 4.6;
-    const surfaceGrip = surfGrip * (1 - 0.30 * soft);
-    const frontGrip = (baseGrip - frontUnload * 2.2) * surfaceGrip;
-    const rearGrip = (baseGrip - rearUnload * 3.8) * surfaceGrip;
-    const avgGrip = (frontGrip + rearGrip) * 0.5;
-    vl *= Math.exp(-avgGrip * dt);
-    // The rear grips less than the front under load transfer, so the tail kicks out progressively
-    // rather than all at once. The drift kick is amplified by how much the rear has unloaded.
-    const rearBias = Math.max(0, 1 - rearGrip / Math.max(0.1, frontGrip));
-    if (inp.drift > 0) vl += -inp.steer * vf * (0.55 + rearBias * 0.4) * dt;
-    this.drifting = Math.abs(vl) > 2.4 && Math.abs(vf) > 4;
+    const gripFactor = (this.truck ? .86 : 1) * surfGrip * (1 - .30 * soft);
+    const grip = (10.8 - 8.9 * slide + 2.5 * lockBrake) * gripFactor;
+    vl *= Math.exp(-Math.max(.75, grip) * dt);
+    this.drifting = hand > .2 && Math.abs(vl) > 2 && sp > 3.5;
     this.lateral = vl;
 
-    // The air load, integrated as the force it is. Measured, not decorated: ½ρCdA/m at 0.020 kg/m³,
-    // 1.9 m²·Cd and 260 kg is 7.3e-5, so a 25 m/s front reaches 0.046 m/s² — 0.4 % of the 10.5 m/s²
-    // a throttle starts at, and a sixth of the rover's own rolling drag. That is the real number for
-    // real Martian air, and the honest conclusion is that wind cannot push this rover anywhere: it
-    // biases a coast downhill by a few metres over a minute and nothing more. So it is applied
-    // straight, with no gain in front of it, and the storm's cost to the driver is paid through the
-    // surface terms above. Measured against the parked-rover case this replaced: an earlier version
-    // relaxed `vf` toward the wind's *velocity* at 1.9 s⁻¹, which reads to the driver as a 26 m/s
-    // headwind being a handbrake, and capped full throttle at 4 m/s.
+    // Apply dynamic pressure directly. The rougher, dust-covered road
+    // accounts for most of the storm's effect in the thin atmosphere.
     vf += (ax * fwdX + az * fwdZ) * dt;
     vl += (ax * rgtX + az * rgtZ) * dt;
 
@@ -199,19 +165,22 @@ export class RoverPhysics {
     const sl = this.onFloor ? 0 : 1;   // a flat deck must not make the rover slide off itself
     const gx = ((surfaceAt(this.x + e, this.z) - surfaceAt(this.x - e, this.z)) / (2 * e)) * sl;
     const gz = ((surfaceAt(this.x, this.z + e) - surfaceAt(this.x, this.z - e)) / (2 * e)) * sl;
-    // static friction: an unattended rover parks instead of creeping downhill into a wall
-    const hold = this.grounded && !inp.gas && !inp.brake && Math.abs(inp.steer) < 0.06
-      && this.speed < 1.4 && Math.hypot(gx, gz) < 0.6;
-    const sg = hold ? 0 : G * 0.85 * dt;
-    vf += (-gx * fwdX - gz * fwdZ) * sg;
-    vl += (-gx * rgtX - gz * rgtZ) * sg;
-    if (hold) { vf *= Math.exp(-7 * dt); vl *= Math.exp(-7 * dt); }
+    // Static friction lets the driver rotate on the spot without drifting
+    // off ramps. A station stays usable even if a gust crosses it.
+    const hold = this.grounded && ((!inp.gas && !inp.brake) || lockBrake > .65) &&
+      Math.hypot(vf, vl) < 1.4 && Math.hypot(gx, gz) < .6;
+    if (hold) {
+      vf *= Math.exp(-10 * dt); vl *= Math.exp(-10 * dt);
+      if (Math.hypot(vf, vl) < .03) vf = vl = 0;
+    } else {
+      vf -= (gx * fwdX + gz * fwdZ) * G * .85 * dt;
+      vl -= (gx * rgtX + gz * rgtZ) * G * .85 * dt;
+    }
 
     // world velocity + integrate
     this.vx = vf * fwdX + vl * rgtX;
     this.vz = vf * fwdZ + vl * rgtZ;
     this.x += this.vx * dt; this.z += this.vz * dt;
-    this.speed = Math.hypot(this.vx, this.vz);
 
     // vertical: grounded spring or ballistic
     this.groundY = platformAt(colliders, this.x, this.z);
@@ -240,27 +209,33 @@ export class RoverPhysics {
       this.y += this.vy * dt;
       if (this.y <= groundH) {
         this.y = groundH; this.grounded = true;
-        if (this.vy < -4) this.trauma = Math.min(1, this.trauma + -this.vy * 0.06);
+        if (this.vy < -4) {
+          this.impact = Math.max(this.impact, -this.vy);
+          this.trauma = Math.min(1, this.trauma + -this.vy * .06);
+        }
         this.vy = 0;
       }
     }
     // body heave visual wobble from terrain bumps
-    this.suspV += ((-this.vy * 0.1) - this.susp) * 40 * dt - this.suspV * 6 * dt;
+    this.suspV += ((-this.vy * .018) - this.susp) * 40 * dt - this.suspV * 6 * dt;
     this.susp += this.suspV * dt;
 
     // orientation follows terrain normal (pitch/roll), smoothed and clamped — a steep
     // dune wall must not tip the rover into a 40° lean that reads as a rollover
-    const tiltX = -gz, tiltZ = gx;
+    // The renderer uses YXZ and negates roll. Pitch therefore follows
+    // minus the slope below the front axle, roll minus the lateral slope.
     const cosY = Math.cos(this.yaw), sinY = Math.sin(this.yaw);
-    const limb = a => Math.max(-0.40, Math.min(0.40, a));
-    const targetPitch = limb(tiltZ * cosY - tiltX * sinY);
-    const targetRoll = limb(-(tiltX * cosY + tiltZ * sinY));
+    const limb = a => Math.max(-.40, Math.min(.40, Math.atan(a)));
+    const targetPitch = limb(-gx * sinY - gz * cosY);
+    const targetRoll = limb(-gx * cosY + gz * sinY);
     this.pitch += (targetPitch - this.pitch) * Math.min(1, dt * 7);
     this.roll += (targetRoll - this.roll) * Math.min(1, dt * 7);
-    // chassis lean that a surface normal alone cannot give: outside wheels unload in a corner,
+    // Chassis lean that a surface normal alone cannot give: inside wheels unload in a corner,
     // the nose dives under braking and squats under throttle.
-    this.bodyRoll += ((-latG * 0.028) - this.bodyRoll) * Math.min(1, dt * 6);
-    this.bodyPitch += ((accel * 0.0075) - this.bodyPitch) * Math.min(1, dt * 5);
+    const lean = Math.max(-.066, Math.min(.066, -latG * .0024));
+    const dive = Math.max(-.048, Math.min(.057, -accel * .0035));
+    this.bodyRoll += (lean - this.bodyRoll) * (1 - Math.exp(-9 * dt));
+    this.bodyPitch += (dive - this.bodyPitch) * (1 - Math.exp(-8 * dt));
 
     // collisions (cylinders {x,z,r}); platforms are driveable, so they never shove you aside.
     // Two props standing closer than the rover's clearance leave overlapping clearance rings, and a
@@ -273,9 +248,19 @@ export class RoverPhysics {
       let mx = 0, mz = 0, deep = null;
       for (const c of colliders) {
         if (c.floor !== undefined) continue;
-        const dx = this.x - c.x, dz = this.z - c.z;
-        const d = Math.hypot(dx, dz), min = c.r + BODY_R;
-        if (d >= min) continue;
+        let dx = this.x - c.x, dz = this.z - c.z;
+        const min = c.r + (this.truck ? 1.24 : BODY_R);
+        // Measure to the nearest point of the pickup's spine so the bumpers
+        // cannot enter walls, without losing clearance along the doors.
+        if (this.truck) {
+          if (Math.abs(dx)>min+1.2 || Math.abs(dz)>min+1.2) continue;
+          const near = Math.max(-1.2,Math.min(1.2,-dx*sinY-dz*cosY));
+          dx += near*sinY; dz += near*cosY;
+        }
+        if (Math.abs(dx) >= min || Math.abs(dz) >= min) continue;
+        const d2 = dx * dx + dz * dz;
+        if (d2 >= min * min) continue;
+        const d = Math.sqrt(d2);
         if (d <= 0.001) { mx += min; continue; }
         const push = min - d, nx = dx / d, nz = dz / d;
         mx += nx * push; mz += nz * push;
@@ -290,12 +275,17 @@ export class RoverPhysics {
         // so every contact fired it backwards at 1.6× impact — straight into the slide the
         // throttle then had to recover from. A thud and a slide along the tangent is what reads as
         // solid steel, and it keeps the rover under the player instead of launching it.
-        if (vn2 < 0) { this.vx -= deep.nx * vn2 * 1.18; this.vz -= deep.nz * vn2 * 1.18; this.trauma = Math.min(1, this.trauma + Math.abs(vn2) * 0.04); }
+        if (vn2 < 0) {
+          this.impact = Math.max(this.impact, -vn2);
+          this.vx -= deep.nx * vn2 * 1.18;
+          this.vz -= deep.nz * vn2 * 1.18;
+          this.trauma = Math.min(1, this.trauma + Math.abs(vn2) * .04);
+        }
         const l = Math.hypot(mx, mz);
         if (l > 0.02) { const s = Math.min(3.2, deep.push * 9) / l; this.vx += mx * s; this.vz += mz * s; }
       }
     }
-    // world bounds — soft repulsive force before the edge, hard clamp as last resort
+    // Emergency guard for out-of-world debug coordinates; normal play uses the rim colliders.
     const rr = Math.hypot(this.x, this.z);
     const SOFT_R = 1140, HARD_R = 1180;
     if (rr > SOFT_R) {
@@ -305,53 +295,10 @@ export class RoverPhysics {
       this.vz -= nz * push * dt;
       if (rr > HARD_R) { const s = HARD_R / rr; this.x *= s; this.z *= s; this.vx *= 0.3; this.vz *= 0.3; }
     }
-    
-    // Deadlock detection & rescue (A 项 Phase 3)
-    const nowFrames = performance.now();
-    const inputActive = inp.gas > DEADLOCK_INPUT_TOL || inp.brake > DEADLOCK_INPUT_TOL || Math.abs(inp.steer) > DEADLOCK_INPUT_TOL;
-    
-    if (this.speed < DEADLOCK_SPEED_TOL && inputActive) {
-      if (this.stuckFrames === 0) {
-        this.stuckStartTime = nowFrames;
-      }
-      this.stuckFrames++;
-      
-      // Check if we need rescue (>2s stuck duration)
-      if (this.stuckFrames > DEADLOCK_TIME_TOL * 120 && !this.isRescuing && this.rescueCount < RESCUE_LIMIT) {
-        this.isRescuing = true;
-        this.rescueCount++;
-        console.log(`⚠️ [DEADLOCK] Rover stuck at (${this.x.toFixed(1)}, ${this.z.toFixed(1)}), speed=${this.speed.toFixed(2)}, frames=${this.stuckFrames}, rescue #${this.rescueCount}`);
-      }
-    } else {
-      // Reset stuck state when moving normally
-      if (this.stuckFrames > 0) {
-        this.lastNormalSpeed = this.speed;
-        console.log(`✅ [RESCUED] Rover free after ${this.stuckFrames} frames (${(this.stuckFrames/120).toFixed(1)}s)`);
-      }
-      this.stuckFrames = 0;
-      this.stuckStartTime = 0;
-    }
-    
-    // Execute rescue maneuver
-    if (this.isRescuing && this.rescueCount < RESCUE_LIMIT) {
-      // Reverse with slight turn to get out of tight spot
-      const reverseDir = -1.0;
-      const steerWhileReversing = this.yaw % Math.PI > Math.PI ? 0.3 : -0.3; // slight turn
-      
-      // Override throttle to reverse
-      inp.gas = 0;
-      inp.brake = 0.8; // hard brake to force reverse direction
-      
-      // Apply steering override
-      if (Math.abs(inp.steer) < DEADLOCK_INPUT_TOL) {
-        inp.steer = steerWhileReversing;
-      }
-      
-      this.isRescuing = false; // reset after one maneuver attempt
-      this.stuckFrames = 0; // reset stuck counter
-      
-      console.log(`🆘 [RESCUE_EXEC] Reversing at (${this.x.toFixed(1)}, ${this.z.toFixed(1)}) with yaw=${this.yaw.toFixed(2)}`);
-    }
+
+    // One rescue controller lives in main.js. Do not mutate the user's
+    // input a second time inside the physics integrator.
+    this.speed = Math.hypot(this.vx, this.vz);
   }
   // The mesh root sits at the contact point (wheel centres hang exactly one radius above it), so
   // the heave term may lift the body but must never drop the reference under the drawn ground.

@@ -1,366 +1,280 @@
-# Blender builder for the RED STARBASE launch stack — a Starship riding a Super Heavy,
-# in metres of the real vehicle.
-#
-# Why this is modelled rather than assembled: the silhouette that makes the vehicle
-# recognisable at 200 m is a *surface*, not a pile. So the whole airframe is one lofted
-# body of revolution whose radius is authored as a profile — barrel, interstage step,
-# ogive — and the tile blanket is a second skin derived from the hull's own radius, so the
-# steel-to-tile seam is a rim with thickness, not a decal. The flaps are D-sections swept
-# from a profile; the Raptor bells are lofted de Laval curves; the grid fins are a plate
-# with their pockets cut out of them.
-#
-# The millimetre detail is deliberately *not* geometry. A 3 cm weld bead lofted into the
-# hull shades as a stack of dinner plates, so the girth welds, the brush of the stainless
-# and the 300 mm thermal tiles are PBR maps from rsbtex, laid on UVs measured in metres.
-#
-# Run: python3 tools/blender/rsbtex.py && blender --background --python tools/blender/build_starship.py
-import os, sys, math, bpy, bmesh
-from mathutils import Vector
+"""SOL launch stack, a visual interpretation of the fifth Starship test flight.
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rsbkit import (OUT, TAU, mat, mat_pbr, mat_decal, img, textures, rbox, ball, cyl, cone,
-                    torus, band, shell, limb, folds, lobes, ramp, chain, empty, parent, purge,
-                    export, bool_op, smooth_angle, bevel, mesh_obj, solidify, join, apply_mods)
+Run: blender -b -t 4 --python-exit-code 1 --python tools/blender/build_starship.py
+The assembly has a common vertical datum at the lowest exhaust lip. The
+two stages stay in that frame. The detachable ring owns its own pivot.
+"""
+import math
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sol_flight import start, group, Batch, export, tau, cos, sin
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-
-# ── the vehicle, in metres ────────────────────────────────────────────────────────
-R = 4.5                 # hull radius: 9 m diameter tanks
-BOOT = 36.0             # Super Heavy, above the mount plane
-STAGE = 38.4            # top of the interstage; the ship's aft skirt starts here
-SHIP = 33.0
-TIP = STAGE + SHIP      # 71.4 m to the nose tip
-NOSE0 = STAGE + 20.0    # the ogive starts where the payload bay ends
-WIND = 0.9              # half-angle of the windward face that carries tiles
-
-# The forged maps, read from rsbtex's manifest: each one knows its repeat size in metres,
-# which is what lets a UV put a weld on every 1.25 m and a tile on every 300 mm at any
-# point on the hull.
-TEX = textures()
+R = 4.5
+SEAM = 71
+TIP = 121
+COUPLER = 69.9
+NOSE = 103.4
 
 
-def uvfor(key, r):
-    """(u per radian, v per metre) for a surface of revolution of radius `r` that should
-    receive `key`'s field at its authored physical scale."""
-    d = TEX[key]
-    return (r / d["u_m"], 1.0 / d["v_m"])
+def nozzle(b, tag, number, x, y, z, radius, length):
+    # One named visible bell per engine. The runtime counts the actual
+    # mesh nodes before batching the copper, rim and plumbing details.
+    p = (x,y)
+    n = 16 if radius < .7 else 24
+    skin = [(z+a*length, r*radius) for a,r in
+            [(0,1),(.1,.97),(.45,.72),(.73,.455),(.83,.428),(.96,.45)]]
+    b.lathe('inconel',skin,n,p,name=f'raptor_{tag}_bell{number:02}')
+    b.lathe('wire',[(h,r-.026) for h,r in reversed(skin)],n,p)
+    b.lathe('alloy',[(z+.015,radius+.013),(z,radius+.013),(z,radius-.037),
+                     (z+.045,radius-.037)],n,p,smooth=False)
+    b.lathe('copper',[(z+length*.64,radius*.55),(z+length*.71,radius*.488)],n,p)
+    b.beam('wire',(x,y,z+length*.815),(x,y,z+length+.26),radius*.45,n=12)
+    for i in (0,1,2):
+        a = tau*i/3+.17
+        d,e = radius*cos(a),radius*sin(a)
+        b.beam('weld',(x+d*.976,y+e*.976,z+length*.1),
+               (x+d*.46,y+e*.46,z+length*.78),.026,.026)
 
 
-# props.js re-tones SHELL colours, graphite-ises ^dark_ and drives ^light_ lamps. This
-# is one specific alloy in one specific finish, so every material here is named outside
-# those rules and keeps what it was authored with. The `*_tex` skins are the ones carrying
-# maps, and so only ever go on meshes whose UVs came from uvfor().
-P = {
-    "steel":  mat("rocket_steel", (0.66, 0.645, 0.62), rough=0.42, metal=0.55),
-    "burnt":  mat("rocket_burnt", (0.40, 0.325, 0.265), rough=0.68, metal=0.60),
-    "tps":    mat("rocket_tps", (0.62, 0.60, 0.56), rough=0.86, metal=0.05),
-    "struct": mat("rocket_struct", (0.175, 0.165, 0.155), rough=0.70, metal=0.40),
-    "hinge":  mat("rocket_hinge", (0.45, 0.44, 0.425), rough=0.28, metal=0.95),
-    "nozzle": mat("rocket_nozzle", (0.135, 0.115, 0.105), rough=0.50, metal=0.90),
-    "glass":  mat("rocket_glass", (0.05, 0.07, 0.09), rough=0.07, metal=0.60),
-
-    "skin":   mat_pbr("rocket_skin", TEX["steel"]["maps"], rough=1.0, metal=0.62),
-    "flame":  mat_pbr("rocket_burnt_tex", TEX["burnt"]["maps"], rough=1.0, metal=0.62),
-    "tile":   mat_pbr("rocket_tps_tex", TEX["tps"]["maps"], rough=1.0, metal=0.04),
-    "shield": mat_pbr("rocket_tps_dark", TEX["tps_dark"]["maps"], rough=1.0, metal=0.04),
-    "word":   mat_decal("rocket_wordmark", TEX["wordmark"]["maps"], rough=0.38, metal=0.0),
-}
-
-PARTS = []
+def cart(a,r,s,z):
+    return (cos(a)*r-sin(a)*s,sin(a)*r+cos(a)*s,z)
 
 
-def add(o):
-    PARTS.append(o)
-    return o
+def chine(b,a,z1,z2,h,w,m):
+    sections = [(z1,.035,.42),(z1+.64,h,.95),(z1+1.16,h,1),
+                (z2-2.05,h,1),(z2-.5,.15*h,.75),(z2,.017,.4)]
+    sides = [(0,-.5),(.73,-.43),(1,-.26),(1,.26),(.73,.43),(0,.5)]
+    verts = [cart(a,R-.022+dr*t,w*s*k,z) for z,t,k in sections for dr,s in sides]
+    faces = [(i*6+j,i*6+j+1,i*6+j+7,i*6+j+6) for i in range(5) for j in range(5)]
+    b.add(m,verts,faces)
+    for z in [z1+1.52,z2-2.22]:
+        b.radial('weld',a,R+h-.02,z,.022,w*.49,.052)
 
 
-# ─────────────────────────── lofting ───────────────────────────
-def revolve(name, zs, rfun, m=None, verts=64, arc=TAU, a0=0.0, uv=None, shade=44):
-    """A surface of revolution through authored stations. `uv` is (u per radian of arc,
-    v per metre), or a callable of z returning that pair — the nose needs it, because a
-    ring near the tip has to repeat the tile field more often per radian for the tiles to
-    stay the size they are. u runs from the arc's own start, so a partial band's decal can
-    be authored as 0..1 across it."""
-    bm = bmesh.new()
-    uvl = bm.loops.layers.uv.new("UVMap") if uv else None
-    closed = arc >= TAU
-    grid = [[bm.verts.new(Vector((rfun(z) * math.cos(a0 + arc * i / verts),
-                                  rfun(z) * math.sin(a0 + arc * i / verts), z)))
-             for i in range(verts + (0 if closed else 1))] for z in zs]
-    for j in range(len(zs) - 1):
-        uvp = uv(zs[j]) if callable(uv) else uv
-        for i in range(verts if closed else verts - 0):
-            a, b = grid[j][i % verts if closed else i], grid[j][(i + 1) % verts if closed else i + 1]
-            c, d = grid[j + 1][(i + 1) % verts if closed else i + 1], grid[j + 1][i % verts if closed else i]
-            f = bm.faces.new((a, b, c, d))
-            if uvl:
-                for k, lp in enumerate(f.loops):
-                    ang = [i, i + 1, i + 1, i][k]
-                    zz = [zs[j], zs[j], zs[j + 1], zs[j + 1]][k]
-                    lp[uvl].uv = (arc * ang / verts * uvp[0], (zz - zs[0]) * uvp[1])
-    return mesh_obj(name, bm, m, shade)
+def grid_fin(b,a):
+    # Open cells, deep edges, a pair of gussets and a turned hub. Through
+    # the grids the viewer sees the hull on the way up and sky on return.
+    z = 66.04
+    b.radial('wire',a,4.61,z-.21,.34,1.65,1.56,.072)
+    b.radial('aft_steel',a,4.86,z-.21,.38,1.47,1.37,.08)
+    b.beam('inconel',cart(a,4.63,0,z),cart(a,5.79,0,z),.49,n=14)
+    for s in (-1,1):
+        b.beam('wire',cart(a,4.67,s*.46,z-.48),cart(a,5.81,s*1.52,z),.229,.27)
+        b.beam('weld',cart(a,5.15,s*1.58,z),cart(a,8.21,s*1.58,z),.15,.61)
+        b.beam('wire',cart(a,5.15,s*1.58,z+.32),cart(a,8.21,s*1.58,z+.32),.2,.08)
+    # Clip the diamond-pattern grid to the support frame.
+    for sign in (-1,1):
+        for row in range(-7,8):
+            c = row*.38
+            x0,x1 = max(-1.53,c-1.56),min(1.53,c+1.56)
+            if x1-x0 < .07:
+                continue
+            p = cart(a,6.68+x0,(x0-c)*sign,z)
+            q = cart(a,6.68+x1,(x1-c)*sign,z)
+            b.beam('bare',p,q,.067,.55)
+    for r in (5.15,6.68,8.21):
+        b.beam('wire',cart(a,r,-1.67,z),cart(a,r,1.67,z),.124,.67)
 
 
-def hull_stations():
-    """Rings for the airframe: a structural pitch along the barrel, a finer one through
-    the ogive, and a loop exactly where the nose starts so the profile kinks there rather
-    than rounding off."""
-    zs = [NOSE0 * i / 78 for i in range(79)]
-    zs += [NOSE0 + (TIP - NOSE0) * i / 26 for i in range(1, 27)]
-    return zs
+def build_booster(obj):
+    b = Batch(obj)
+    b.lathe('inox',[(1.12,4.49),(1.2,R),(68.5,R),(68.8,4.48)],96)
+    b.lathe('aft_steel',[(1.14,4.516),(8.98,4.516)],96)
+    b.lathe('cryo',[(14.04,4.512),(38.84,4.512)],96)
+    b.beam('wire',(0,0,1.31),(0,0,1.73),4.49,n=64)
+    for r in [1.36,2.708,4.182]:
+        b.ring('weld',1.28,r,.145,.078,64)
+    for k in range(20):
+        a=tau*(k+.5)/20
+        b.beam('inconel',cart(a,2.533,0,1.216),cart(a,4.315,0,1.216),.115,.19)
+        b.beam('bare',cart(a,4.294,0,1.055),cart(a,4.294,0,1.317),.097,n=8)
+    # The recessed heat shield is exposed after the staging ring leaves.
+    # Its three courses and tapered ribs remain visible from both above
+    # and between the ring vents while the vehicles are still together.
+    b.lathe('weld',[(68.53,R),(68.71,4.46),(68.759,4.24),(68.472,4.198),
+                    (68.394,3.852),(68.4,3.76)],96,smooth=False)
+    b.lathe('inconel',[(68.4,3.82),(68.57,3.16),(68.70,2.05),(68.817,.97),
+                        (68.83,.29),(68.83,0.001)],80)
+    b.ring('wire',68.705,4.38,.13,.176,96)
+    for z,r in [(68.545,3.31),(68.701,2.1),(68.824,.93)]:
+        b.ring('bare',z,r,.07,.106,72)
+    for k in range(24):
+        a=tau*k/24
+        b.beam('weld',cart(a,1.03,0,68.83),cart(a,3.62,0,68.49),.028,.072)
+        b.radial('bare',a,4.299,68.761,.218,.107,.071)
+    b.beam('wire',(0,0,68.813),(0,0,68.89),.614,n=36)
+    b.beam('weld',(0,0,68.887),(0,0,68.961),.327,n=20)
+    # Aft stiffeners are individually visible in the camera under the mount.
+    b.ring('wire',1.2,4.552,.153,.15)
+    for i in range(84):
+        b.radial('weld',tau*i/84,4.546,4.24,.112,.059,5.92)
+    for h in (1.51,7.2,7.39,8.97,13.95,38.94,44.26,63.09,67.99,68.61):
+        b.lathe('weld',[(h-.05,4.546),(h+.05,4.546)],96)
+    # Three clusters share the same visual exhaust plane.
+    index = 0
+    for count,r,size,phase in [(3,.735,.52,.11),(10,2.03,.52,.17),(20,3.53,.51,0)]:
+        for i in range(count):
+            a = phase+tau*i/count
+            p = (cos(a)*r,sin(a)*r)
+            nozzle(b,'booster',index,*p,0,size,1.65)
+            index+=1
+    # Four long fairings and two independent external raceways break
+    # the cylindrical silhouette at both tracking-camera angles.
+    for i in range(4):
+        a = tau*(i+.5)/4
+        chine(b,a,1.24,15.36,.815,1.78,'aft_steel')
+        grid_fin(b,a)
+    for a in (.02,2.98):
+        b.radial('weld',a,4.562,34.45,.21,.69,53.46,.084)
+        b.radial('inox',a,4.666,34.45,.135,.522,53.37,.058)
+        for i in range(17):
+            b.radial('wire',a,4.678,8.2+3.21*i,.16,.57,.075)
+        for side in (-1,1):
+            b.beam('alloy',cart(a,4.56,.52*side,5.44),cart(a,4.56,.52*side,64.33),.065)
+    for s in (-1,1):
+        # The two lugs have flat undersides at z=63.4. In catch pose
+        # these are the only surfaces that rest on the tower rails.
+        b.box('weld',0,s*4.53,63.82,1.53,.35,1.68,.14)
+        b.box('bare',0,s*4.75,63.77,1.28,.54,.78,.093)
+        b.box('alloy',0,s*5.136,63.55,1.09,.939,.30,.09)
+        b.box('wire',0,s*5.145,63.76,.958,.925,.123,.066)
+        for sign in (-1,1):
+            b.beam('aft_steel',(.43*sign,4.65*s,64.45),(.43*sign,5.51*s,63.71),.15,.19)
+        b.radial('bare',s*math.pi/2,4.59,56.89,.26,.31,10.18,.07)
+    for i in range(12):
+        a = tau*(i+.5)/12
+        b.radial('weld',a,4.534,67.48,.11,.57,.62,.037)
+        b.radial('wire',a,4.547,67.144,.117,.43,.039)
+        for j in (-1,1):
+            b.beam('alloy',cart(a,4.563,j*.229,67.718),cart(a,4.618,j*.229,67.718),.039,n=6)
+        b.beam('wire',cart(a,4.55,0,67.46),cart(a,4.67,0,67.46),.188,n=12)
+    b.finish()
 
 
-def ring_stations(z0, z1, n):
-    return [z0 + (z1 - z0) * i / n for i in range(n + 1)]
+def build_ring(obj):
+    b = Batch(obj)
+    for h in (-.951,.951):
+        b.ring('aft_steel',h,4.558,.298,.23,96)
+        b.ring('weld',h,4.593,.09,.113,96)
+    b.ring('inconel',-.009,4.52,.092,.237,96)
+    for i in range(36):
+        a=tau*i/36
+        b.radial('bare',a,4.399,0,.25,.159,1.72,.018)
+        b.radial('inox',a,4.515,0,.064,.118,1.72)
+        # A slightly radiused vent opening with gussets at both ends.
+        for sign in (-1,1):
+            b.radial('weld',a,4.399,.738*sign,.251,.352,.161,.035)
+    b.finish()
 
 
 def ogive(z):
-    """Starship's nose keeps its curvature to the very tip: r = R(1-t^2)^0.55 stays
-    blunt where a cone would be sharp, which is the whole difference between
-    'Starship' and '1960s rocket'."""
-    t = min(1.0, (z - NOSE0) / (TIP - NOSE0))
-    return max(0.03, R * (1 - t * t) ** 0.55)
+    u = min(1.,max(0.,(z-NOSE)/(TIP-NOSE)))
+    return max(.018,R*math.sqrt(1-u*u)*(1-.415*u*u))
 
 
-def hull_r(z, lift=0.0):
-    return (ogive(z) if z >= NOSE0 else R) + lift
+def flap(b,side,sections):
+    # Lofted foil with a narrow stainless leading edge and a dark tiled
+    # windward surface. Root barrels remain visible between hinge bands.
+    profile = [(-.28,0),(.31,0),(.36,.08),(.193,.87),(.079,1),
+               (-.068,1),(-.151,.89),(-.31,.09)]
+    v=[]
+    for z,r,t,c in sections:
+        for x,w in profile:
+            v.append((x-w*c,(r+(t-r)*w)*side,z))
+    for j in range(8):
+        f=[]
+        for i in range(len(sections)-1):
+            a,bx=8*i+j,8*i+(j+1)%8
+            q=(a,bx,bx+8,a+8)
+            f.append(q if side>0 else tuple(reversed(q)))
+        b.add('wing_carbon' if 1<=j<=4 else 'aft_steel',v,f)
+    top=(len(sections)-1)*8
+    lows=tuple(range(7,-1,-1))
+    highs=tuple(range(top,top+8))
+    b.add('weld',v,[lows[::side],highs[::side]])
+    for i in range(len(sections)-1):
+        z1,r,_,_ = sections[i]
+        z2,r2,_,_ = sections[i+1]
+        b.beam('weld',(-.06,side*r,z1),(-.06,side*r2,z2),.411,n=12)
+        b.beam('inox',(-.06,side*r,z1),(-.06,side*r,z1+.18),.459,n=12)
+    for z,r,t,c in sections[1:-1]:
+        if t-r>1:
+            b.beam('weld',(-.294,r*side,z),(-.171-c*.85,(r+(t-r)*.85)*side,z),.035,.039)
 
 
-# ─────────────────────────── components ───────────────────────────
-def raptor(tag, x, y, z, s=1.0):
-    """A de Laval bell — throat, then a flare that straightens out — lofted through
-    stations rather than approximated by a cone, with its jacket, gimbal ring and the
-    turbopump duct that feeds it."""
-    depth, r_exit, r_thr = 1.55 * s, 0.66 * s, 0.132 * s
-    zs = [-depth * (i / 12) for i in range(13)]
-    bell = revolve(tag + "_bell", zs, lambda zz: r_thr + (r_exit - r_thr) * (-zz / depth) ** 2.2,
-                   P["nozzle"], verts=22, shade=50)
-    bell.location = (x, y, z)
-    add(bell)
-    jk = revolve(tag + "_jacket", [0.0, 0.30 * s, 0.80 * s],
-                 lambda zz: (0.90 if zz < 0.4 else 0.70) * s, P["burnt"], verts=22)
-    jk.location = (x, y, z)
-    add(jk)
-    add(torus(tag + "_gimbal", (x, y, z + 0.88 * s), (0, 0, 1), (1, 0, 0),
-              0.58 * s, 0.075 * s, P["hinge"], maj=20, mino=6))
-    duct = revolve(tag + "_duct", [0.92 * s, 2.0 * s], lambda zz: 0.26 * s,
-                   P["struct"], verts=12)
-    duct.location = (x, y, z)
-    add(duct)
-
-
-def flap(tag, y, side, span, tilt):
-    """D-section: a straight hinge line and a swept round trailing body, lofted along
-    the vehicle's own radial so the tile face and the steel lee rim are two surfaces
-    with a step between them, not one painted plate."""
-    out = [(0.0, -span / 2), (0.0, span / 2)]
-    for i in range(1, 14):
-        a = math.pi / 2 - math.pi * i / 14
-        out.append(((span / 2) * math.cos(a), (span / 2) * math.sin(a)))
-
-    def slab(name, m, thick, squash):
-        bm = bmesh.new()
-        A = [bm.verts.new(Vector((side * p[0] * squash, -thick, p[1] * squash))) for p in out]
-        B = [bm.verts.new(Vector((side * p[0] * squash, thick, p[1] * squash))) for p in out]
-        n = len(out)
-        for i in range(n):
-            bm.faces.new((A[i], A[(i + 1) % n], B[(i + 1) % n], B[i]))
-        bm.faces.new(list(reversed(A)))
-        bm.faces.new(B)
-        return mesh_obj(name, bm, m, 40)
-
-    face = slab(tag, P["tps"], 0.115, 1.0)
-    bevel(face, 0.042, 2)
-    rim = slab(tag + "_rim", P["steel"], 0.150, 0.93)
-    for o in (face, rim):
-        o.location = (side * R * 0.985, 0, y)
-        o.rotation_euler = (0, side * tilt, 0)
-        add(o)
-    for hz in (-span * 0.34, span * 0.34):
-        add(cyl(tag + "_clevis", 0.19, 0.78, (side * (R * 0.985 + 0.05), 0, y + hz),
-                P["hinge"], rot=(math.radians(90), 0, 0), verts=18, br=0.03))
-        add(rbox(tag + "_act", 0.44, 0.30, 0.26,
-                 (side * (R * 0.985 - 0.22), 0, y + hz), P["struct"], bevel_r=0.05, segs=2))
-
-
-def grid_fin(tag, a, z):
-    """A plate with its pockets cut out, not a cage of bars — the open squares are what
-    makes the silhouette read as 'booster that came back'."""
-    fin = rbox(tag, 0.14, 2.72, 2.72, (0, 0, 0), P["struct"], bevel_r=0.04, segs=2)
-    for i in range(4):
-        for j in range(4):
-            bool_op(fin, rbox("pocket", 0.70, 0.50, 0.50,
-                              (0, -1.02 + i * 0.68, -1.02 + j * 0.68), None,
-                              bevel_r=0.06, segs=2))
-    fin.location = (math.cos(a) * (R + 0.38), math.sin(a) * (R + 0.38), z)
-    fin.rotation_euler = (0, 0, a)
-    add(fin)
-    add(cyl(tag + "_pintle", 0.21, 0.86, (math.cos(a) * (R + 0.08), math.sin(a) * (R + 0.08), z),
-            P["hinge"], rot=(0, math.radians(90), a), verts=18, br=0.03))
-
-
-# ─────────────────────────── the stack ───────────────────────────
-def build_starship():
-    purge()
-    root = empty("starship")
-
-    # ── airframe: the same loft, but carried as two bodies ───────────────────────
-    # The stack leaves the pad as one silhouette and crosses the sky as two, so the
-    # barrel is split on the line this file already documents as the vehicle boundary:
-    # STAGE, the top of the interstage, where the ship's aft skirt starts and the tile
-    # line is. Splitting the *loft* rather than bisecting the exported mesh puts a ring
-    # exactly on the interface, so both rims are welded circles instead of a torn band,
-    # and each half's tile lattice restarts at that weld — which is where a real girth
-    # seam is.
-    zs = hull_stations()
-    add(revolve("hull_booster", [z for z in zs if z < STAGE] + [STAGE], hull_r, P["skin"],
-                verts=64, uv=uvfor("steel", R), shade=46))
-    add(revolve("hull_ship", [STAGE] + [z for z in zs if z > STAGE], hull_r, P["skin"],
-                verts=64, uv=uvfor("steel", R), shade=46))
-    # Both halves are tubes, and a tube you can see the inside of is a hole the moment
-    # they part. Each interface rim therefore gets the structure a real vehicle has
-    # there: the booster's interstage is roofed over, and the ship hangs its three aft
-    # Raptors off its own bulkhead.
-    add(cyl("booster_bulkhead", R - 0.02, 0.10, (0, 0, STAGE - 0.10), P["struct"], br=0, verts=64))
-    add(cyl("ship_aft_bulkhead", R - 0.02, 0.10, (0, 0, STAGE + 0.10), P["burnt"], br=0, verts=64))
-    # the aft skirt takes every Raptor start: straw-blue oxide at the flame edge
-    add(revolve("aft_skirt", ring_stations(0.0, 4.6, 16), lambda z: hull_r(z) + 0.022,
-                P["flame"], verts=64, uv=uvfor("burnt", R + 0.022), shade=46))
-
-    # ── thermal protection: a blanket over the orbital stage, and the windward
-    #    shield that eats the re-entry heat ────────────────────────────────────────
-    # The booster stays bare stainless (it never re-enters) and the ship is tiled from
-    # its aft skirt up, so the tile line is also the line where the two vehicles meet.
-    # One u scale for the whole blanket: a per-ring scale would keep every tile the
-    # authored 300 mm but slide each ring's lattice out of phase with the one under it, and
-    # the eye reads that as a row of dashes across the vehicle. Columns lined up, tiles
-    # narrowing toward the tip the way they are actually cut, is the honest trade. The last
-    # metre or two stays bare steel, because below ~2 m radius the lattice is sub-pixel.
-    blanket = revolve("tps_blanket", ring_stations(STAGE + 1.2, TIP - 1.8, 92),
-                      lambda z: hull_r(z) + 0.055, P["tile"], verts=52,
-                      uv=uvfor("tps", R + 0.055), shade=50)
-    solidify(blanket, 0.026)
-    add(blanket)
-    shield = revolve("tps_shield", ring_stations(STAGE + 1.2, TIP - 1.2, 92),
-                     lambda z: hull_r(z) + 0.086, P["shield"], verts=20,
-                     arc=WIND * 3, a0=math.pi / 2 - WIND * 1.5,
-                     uv=uvfor("tps_dark", R + 0.086), shade=50)
-    solidify(shield, 0.026)
-    add(shield)
-
-    # ── interstage: the step, its bolt circle and the hot-staging gas ────────────
-    add(revolve("interstage", ring_stations(BOOT, STAGE, 7), lambda z: R + 0.13,
-                P["skin"], verts=56, uv=uvfor("steel", R + 0.13)))
+def build_ship(obj):
+    b=Batch(obj)
+    stations = [SEAM,NOSE]+[NOSE+(TIP-NOSE)*(1-(1-i/30)**1.4) for i in range(1,31)]
+    b.lathe('inox',[(z,ogive(z)) for z in stations],96)
+    # A heat-shield blanket that wraps a little farther around the nose.
+    b.lathe('ablator',[(z,ogive(z)+.042) for z in stations],56,arc=3.05,a0=-1.525)
+    for s in (-1,1):
+        b.lathe('weld',[(z,ogive(z)+.046) for z in stations[:-1]],2,arc=.023,a0=1.525*s-.011)
+    b.lathe('ablator',[(117.1,ogive(117.1)+.05)]+
+            [(z,ogive(z)+.055) for z in stations if 117.1<z<TIP]+[(TIP,.002)],64)
+    b.beam('wire',(0,0,73.19),(0,0,73.48),4.47,n=72)
+    b.lathe('bare',[(73.49,4.45),(71.002,4.45)],80)
+    b.ring('ship_lip',71.09,4.551,.18,.15,80)
+    for i in range(3):
+        a=tau*i/3
+        nozzle(b,'vac',i,2.78*cos(a),2.78*sin(a),71,1.134,2.38)
+        a+=math.pi/3
+        nozzle(b,'sea',i,.906*cos(a),.906*sin(a),71,.585,2.12)
     for i in range(24):
-        a = i / 24 * TAU
-        add(cyl("stage_bolt", 0.10, 0.20, (math.cos(a) * (R + 0.20), math.sin(a) * (R + 0.20),
-                                           BOOT + 0.55), P["hinge"],
-                rot=(0, math.radians(90), a), verts=6, br=0.018))
-    for i in range(8):
-        a = i / 8 * TAU
-        add(cone("gas_bell", 0.17, 0.09, 0.40,
-                 (math.cos(a) * (R + 0.26), math.sin(a) * (R + 0.26), BOOT + 2.02),
-                 P["nozzle"], rot=(math.radians(-28), 0, a), verts=14, br=0.02))
-
-    # ── Raptor fields: thirteen round the rim, three gimballed in the middle ─────
-    for i in range(13):
-        a = i / 13 * TAU
-        raptor("raptor_o", math.cos(a) * 3.5, math.sin(a) * 3.5, 0.30)
-    for i in range(3):
-        a = i / 3 * TAU + 0.5
-        raptor("raptor_c", math.cos(a) * 1.25, math.sin(a) * 1.25, 0.30, 1.15)
-    for i in range(3):
-        a = i / 3 * TAU
-        raptor("raptor_s", math.cos(a) * 1.6, math.sin(a) * 1.6, STAGE + 0.05, 0.85)
-
-    # ── control surfaces ─────────────────────────────────────────────────────────
-    flap("flap_aft", STAGE + 2.6, 1, 5.2, 0.06)
-    flap("flap_aft_w", STAGE + 2.6, -1, 5.2, 0.06)
-    flap("flap_fwd", NOSE0 - 1.4, 1, 3.1, 0.10)
-    flap("flap_fwd_w", NOSE0 - 1.4, -1, 3.1, 0.10)
-    for i in range(4):
-        grid_fin("grid_fin", i * math.pi / 2 + math.pi / 4, BOOT - 4.5)
-
-    # ── the small stuff that sells it at 20 m ────────────────────────────────────
-    for y in (BOOT - 1.4, BOOT - 3.2):     # cupper: the bands the chopsticks grab
-        add(torus("cupper", (0, 0, y), (0, 0, 1), (1, 0, 0), R + 0.16, 0.17,
-                  P["hinge"], maj=56, mino=7))
-    for a0 in (-math.pi / 2 - 0.26, -math.pi / 2 - 0.005):   # payload bay doors
-        d = revolve("bay_door", [STAGE + 6.8, STAGE + 12.4], lambda z: R + 0.075,
-                    P["skin"], verts=8, arc=0.25, a0=a0, uv=uvfor("steel", R + 0.075),
-                    shade=46)
-        solidify(d, 0.05)
-        add(d)
-    for y in (STAGE + 6.8, STAGE + 12.4):
-        add(torus("door_rail", (0, 0, y), (0, 0, 1), (1, 0, 0), R + 0.09, 0.055,
-                  P["hinge"], maj=10, mino=6))
-    for k, (y, a) in enumerate([(TIP - 4.2, 0.6), (TIP - 4.2, math.pi + 0.6),
-                                (STAGE + 1.4, math.pi / 2), (STAGE + 1.4, -math.pi / 2)]):
-        rr = hull_r(y) + 0.12                  # the nose tapers; the pods ride its own radius
-        x, z = math.cos(a) * rr, math.sin(a) * rr
-        add(rbox("rcs_%d" % k, 0.36, 0.52, 0.52, (x, z, y), P["struct"], bevel_r=0.07,
-                 segs=2, rot=(0, math.radians(90), a)))
-        for d in (-0.17, 0, 0.17):
-            add(cone("rcs_bell", 0.115, 0.07, 0.24,
-                     (math.cos(a) * (rr + 0.22), math.sin(a) * (rr + 0.22), y + d),
-                     P["nozzle"], rot=(0, math.radians(90), a), verts=12, br=0.014))
-    for i in range(3):                      # the crew window band, set into the shield
-        w = revolve("window", [NOSE0 + 1.6 + i * 1.5, NOSE0 + 2.12 + i * 1.5],
-                    lambda z: hull_r(z) + 0.095, P["glass"], verts=6, arc=0.12,
-                    a0=0.28, shade=60)
-        add(w)
-    # fill/drain line up the windward side, and the access ladder down the aft
-    add(cyl("feed_pipe", 0.095, BOOT - 6.0, (0, R + 0.15, BOOT / 2 - 1), P["struct"],
-            verts=14, br=0.0))
-    for a in (-0.10, 0.10):
-        add(cyl("ladder_rail", 0.055, BOOT - 10.0,
-                (math.sin(a) * (R + 0.18), R + 0.18, BOOT / 2 - 3), P["hinge"],
-                verts=10, br=0.0))
-    for i in range(int((BOOT - 12) / 1.1)):
-        add(cyl("ladder_rung", 0.032, 0.56, (0, R + 0.18, 4.0 + i * 1.1), P["hinge"],
-                rot=(0, math.radians(90), 0), verts=8, br=0.0))
-    # the wordmark, painted on the aft stainless on the lee side. The band is only a
-    # carrier for the decal's alpha: everywhere there is no paint, the hull shows.
-    add(revolve("wordmark", [9.0, 14.0], lambda z: R + 0.065, P["word"], verts=20,
-                arc=1.6, a0=-math.pi / 2 - 0.8, uv=(1 / 1.6, 1 / 5.0), shade=60))
-
-    # ── two bodies, not one pile of parts ────────────────────────────────────────
-    # The stack leaves the pad as one silhouette and crosses the sky as two, so the
-    # export carries the split as actual nodes. Every part is filed by the prefix its
-    # author used; a name that matches nothing fails the build instead of quietly
-    # welding itself to the wrong vehicle, because a forgotten part would be the one
-    # thing left standing on the pad when the ship goes.
-    booster = empty("booster")
-    ship = empty("ship")
-    booster.parent = root
-    ship.parent = root
-    BOOTSIDE = ("hull_booster", "booster_bulkhead", "aft_skirt", "raptor_o", "raptor_c",
-                "interstage", "stage_bolt", "gas_bell", "grid_fin", "cupper", "feed_pipe",
-                "ladder_rail", "ladder_rung", "wordmark")
-    SHIPSIDE = ("hull_ship", "ship_aft_bulkhead", "raptor_s", "tps_", "flap_", "bay_door",
-                "door_rail", "rcs_", "window")
-    counts = {"booster": 0, "ship": 0}
-    for o in PARTS:
-        side = [k for k, table in (("booster", BOOTSIDE), ("ship", SHIPSIDE))
-                if o.name.startswith(table)]
-        if len(side) != 1:
-            raise RuntimeError("part %r matches %s — the body table needs exactly one entry"
-                               % (o.name, side or "no body"))
-        o.parent = booster if side[0] == "booster" else ship
-        counts[side[0]] += 1
-    booster["height"] = STAGE
-    ship["height"] = SHIP
-    root["height"] = TIP
-    root["radius"] = R + 0.6
-    print("BODIES", counts, "parts", len(PARTS))
-    return root
+        a=tau*i/24
+        b.beam('weld',cart(a,2.112,0,73.099),cart(a,4.286,0,73.099),.097,.098)
+        b.radial('aft_steel',tau*i/24,4.421,72.11,.081,.083,1.9)
+    for sign in (-1,1):
+        flap(b,sign,[(71.56,4.42,4.97,.15),(72.05,4.45,8.224,.36),
+                     (72.56,4.45,8.864,.39),(74.37,4.45,8.87,.41),
+                     (77.0,4.45,7.75,.35),(80.13,4.45,6.11,.3),
+                     (82.06,4.45,5.08,.19),(82.42,4.42,4.75,.15)])
+        flap(b,sign,[(101.11,4.42,4.99,.035),(101.57,4.43,6.57,.11),
+                     (102.07,4.44,7.224,.17),(103.41,4.42,7.17,.15),
+                     (105.6,4.36,6.39,.14),(108.12,4.16,5.30,.13),
+                     (110.19,3.84,4.14,.09)])
+    # Flush rectangular payload aperture on the leeward side. Station 5
+    # was uncrewed, so the steel side carries no cabin window strip.
+    for h in (81.8,95.72,99.07):
+        b.lathe('weld',[(h-.041,R+.023),(h+.041,R+.023)],48,arc=3.08,a0=1.6)
+    b.lathe('weld',[(96.13,4.534),(98.72,4.534)],36,arc=1.49,a0=math.pi-.745)
+    b.lathe('aft_steel',[(96.26,4.561),(98.59,4.561)],36,arc=1.426,a0=math.pi-.713)
+    b.lathe('wire',[(98.19,4.575),(98.26,4.575)],36,arc=1.434,a0=math.pi-.717)
+    for i in range(11):
+        a=math.pi-.658+.132*i
+        b.radial('bare',a,4.582,96.49,.066,.139,.13)
+    # Service connection on the unshielded side, directly opposite
+    # the mast. Two insulated collars receive the swinging coupler.
+    for h in (74.801,75.524):
+        b.beam('weld',(-4.456,0,h),(-4.568,0,h),.381,n=18)
+        b.beam('wire',(-4.568,0,h),(-4.601,0,h),.29,n=14)
+    for sign in (-1,1):
+        a=math.pi+sign*.91
+        b.radial('aft_steel',a,4.59,84.41,.233,.41,21.2,.065)
+        for k in range(7):
+            b.radial('weld',a,4.63,74.22+k*3.33,.19,.43,.084)
+        for z in (77.46,99.94,111.05):
+            for k in (-1,1):
+                d=a+.055*k
+                b.beam('wire',cart(d,ogive(z)-.07,0,z),cart(d,ogive(z)+.109,0,z),.174,n=12)
+    b.finish()
 
 
-if __name__ == "__main__":
-    # A builder stage raising used to leave blender --background at rc=0 with no
-    # STARSHIP_DONE line (5.2 LTS does not propagate uncaught exceptions). crash_guard
-    # names the crash and forces rc=1; export refusals keep their own named lines.
-    from rsbkit import crash_guard; crash_guard("STARSHIP")
-    r = build_starship()
-    export(r, "starship_stack.glb")
-    print("STARSHIP_DONE")
+def build():
+    start()
+    root = group('starship')
+    root['height']=TIP
+    booster = group('booster',root)
+    booster['height']=SEAM
+    build_booster(booster)
+    ring = group('hot_ring',booster,(0,0,COUPLER))
+    build_ring(ring)
+    ship = group('ship',root)
+    ship['height']=TIP-SEAM
+    build_ship(ship)
+    export('starship_stack')
+
+
+if __name__ == '__main__':
+    build()

@@ -1,82 +1,127 @@
 import * as THREE from 'three';
+import { surfaceAt } from '../world/height.js';
+import { RIDE } from '../vehicle/physics.js';
 
-const WORLD = 320;      // metres of ground the decal window covers — the whole playable island
-const RES = 1024;       // canvas resolution → 3.2 px per metre; a 0.24 m track is still 0.8 px wide
+// Paired strips live in world space. One draw, incremental writes to a ring
+// buffer, no canvas upload. The UV follows distance, so the printed tread
+// matches RD-06's 24 opposing chevrons even at a variable frame rate.
+const CAPACITY = 2304;
+const PITCH = Math.PI * 2 * RIDE / 24;
+const duration = 22;
 
-// Tyre marks are painted once into a canvas that spans the entire island, so the ink is welded
-// to world coordinates and never needs to scroll or be wiped. Old tracks fade out via a
-// destination-out pass, which lowers alpha without tinting the untouched sand.
 export function createSkidMarks(scene) {
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = RES;
-  const g = cv.getContext('2d');
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.NoColorSpace;
-  // A CanvasTexture defaults to a full mipmap chain, and three regenerates all 11 levels on every
-  // upload. This texture uploads every third frame, so the chain rebuild — not the drawing, not
-  // the 4 MB bus transfer — was the periodic 50 ms stall that made driving feel like it lurched.
-  tex.generateMipmaps = false;
-  tex.minFilter = THREE.LinearFilter;
-  tex.magFilter = THREE.LinearFilter;
+  // RETAINED RUNTIME PRIMITIVE — dynamic tire marks stream through one reusable buffer.
+  const geo = new THREE.BufferGeometry();
+  const pos = new THREE.BufferAttribute(new Float32Array(CAPACITY * 4 * 3), 3);
+  const track = new THREE.BufferAttribute(new Float32Array(CAPACITY * 4 * 4), 4);
+  const time = new THREE.BufferAttribute(new Float32Array(CAPACITY * 4), 1);
+  const indices = new Uint16Array(CAPACITY * 6);
+  for (let i = 0; i < CAPACITY; ++i) {
+    const a = i * 4;
+    indices.set([a, a + 1, a + 2, a + 1, a + 3, a + 2], i * 6);
+  }
+  geo.setIndex(new THREE.BufferAttribute(indices, 1));
+  geo.setAttribute('position', pos.setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute('aTrack', track.setUsage(THREE.DynamicDrawUsage));
+  geo.setAttribute('aBorn', time.setUsage(THREE.DynamicDrawUsage));
+  geo.setDrawRange(0, 0);
 
-  // RETAINED RUNTIME PRIMITIVE — the island's paint layer, not an object: one quad flat over all 320 m
-  // of playable ground, `polygonOffset −4` under everything, `depthWrite:false`, `frustumCulled:false`,
-  // and its only content is the canvas the four wheels stamp into (re-uploaded every third frame,
-  // mipmaps off for the reason in the header). There is no silhouette to bake — the drawing is texture.
-  const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(WORLD, WORLD).rotateX(-Math.PI / 2),
-    new THREE.MeshBasicMaterial({
-      map: tex, transparent: true, depthWrite: false, polygonOffset: true,
-      polygonOffsetFactor: -4, opacity: 0.62,
-    })
-  );
-  mesh.renderOrder = 2;
+  const clock = { value: 0 };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uTime: clock, uLife: { value: duration } },
+    transparent: true, side: THREE.DoubleSide, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+    blending: THREE.MultiplyBlending,
+    vertexShader: `
+      attribute vec4 aTrack;
+      attribute float aBorn;
+      varying vec4 vTrack;
+      varying float vAlive;
+      uniform float uTime, uLife;
+      void main(){
+        vTrack = aTrack;
+        vec4 p = modelViewMatrix * vec4(position, 1.);
+        float age = (uTime - aBorn) / uLife;
+        vAlive = (1.-smoothstep(.24,1.,age)) * (1.-smoothstep(24.,68.,-p.z));
+        gl_Position = age < 1. ? projectionMatrix * p : vec4(2.,2.,2.,1.);
+      }`,
+    fragmentShader: `
+      varying vec4 vTrack;
+      varying float vAlive;
+      void main(){
+        float x = abs(vTrack.x), tread = vTrack.y - x * .46;
+        float slip = vTrack.z, soft = vTrack.w;
+        float resolvable = 1.-smoothstep(.16,.68,fwidth(tread));
+        float lug = cos(6.283185*tread) * resolvable * (1.-slip);
+        float stress = sin(x*40.+.16*sin(tread*4.)) * .10 + sin(x*13.) * .09;
+        float groove = 1.-smoothstep(.53,.95,x);
+        float wall = smoothstep(.72,.84,x) * (1.-smoothstep(.84,.99,x));
+        float gap = smoothstep(.0,.16,x);
+        float print = groove * (1.+stress+.47*lug*gap) * (.79+.21*gap);
+        float force = (.055 + soft*.31 + slip*.45) * vAlive;
+        vec3 loss = mix(vec3(.91,.95,1.),vec3(.69,.91,1.),soft);
+        vec3 tone = 1.-loss * print * force + vec3(1.,.71,.49) * wall * soft * force * .54;
+        gl_FragColor = vec4(max(vec3(.18),tone), 1.);
+      }`,
+  });
+  mat.forceSinglePass = true;
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.name = 'RD-06 • tread impressions';
   mesh.frustumCulled = false;
+  mesh.renderOrder = 2;
+  mesh.visible = false;
   scene.add(mesh);
 
-  const k = RES / WORLD;
-  const toPx = (x, z) => [(x + WORLD / 2) * k, (z + WORLD / 2) * k];
-
-  const stamp = (x, z, r, yaw, len) => {
-    const [px, py] = toPx(x, z);
-    if (px < -8 || py < -8 || px > RES + 8 || py > RES + 8) return;
-    g.save();
-    g.translate(px, py);
-    g.rotate(-yaw);
-    g.fillStyle = 'rgba(30,12,6,0.55)';
-    g.beginPath();
-    g.ellipse(0, 0, r * k, len * k, 0, 0, Math.PI * 2);
-    g.fill();
-    g.restore();
-  };
-
-  let frame = 0;
-  const FADE = 118 * k;   // px across the window that gets the per-tick fade
-  return {
-    update(dt, wheels, slip, yaw) {
-      // the canvas is 1024² — uploading it every frame would cost ~4 MB of bus traffic, so the
-      // fade (and therefore the upload) runs at a third of the frame rate
-      if (++frame % 3) return;
-      g.globalCompositeOperation = 'destination-out';
-      g.fillStyle = 'rgba(0,0,0,0.018)';
-      // Only the neighbourhood the rover could still look back at fades every tick. A full-canvas
-      // pass touches a million pixels three times a second to change nothing on the far side of
-      // the island; a slow global sweep every ~4 s still guarantees old ink eventually clears.
-      if (wheels.length) {
-        let cx = 0, cz = 0;
-        for (const p of wheels) { cx += p.x; cz += p.z; }
-        const [px, py] = toPx(cx / wheels.length, cz / wheels.length);
-        g.fillRect(px - FADE / 2, py - FADE / 2, FADE, FADE);
-        if (frame % 90 < 3) g.fillRect(0, 0, RES, RES);
-      } else {
-        g.fillRect(0, 0, RES, RES);
+  const last = [];
+  let cursor = 0, count = 0, lastPrint = -duration;
+  function update(dt, wheels, slip, yaw, grounded = true, soil = .5, floor = surfaceAt) {
+    clock.value += dt;
+    const skid = THREE.MathUtils.clamp((slip - 1.2) / 5, 0, 1);
+    const start = cursor;
+    const half = .252 + skid * .043;
+    for (let i = 0; i < wheels.length; i++) {
+      const p = wheels[i];
+      // Both sets cross the same prints at cruise. On a slide, the front
+      // axle breaks away into its own arc. Never join airborne/warped points.
+      const tail = i >= wheels.length - 2;
+      if (!grounded || (!tail && (i >= 2 || skid < .24)) || p.y - RIDE > floor(p.x,p.z)+.13) {
+        last[i] = null;
+        continue;
       }
-      g.globalCompositeOperation = 'source-over';
-      if (slip > 1.5) {
-        const w = Math.min(1, slip / 6);
-        for (const p of wheels) stamp(p.x, p.z, 0.24 + w * 0.16, yaw, 0.4 + w * 0.55);
+      const a = last[i];
+      const dist = a ? Math.hypot(p.x - a.x, p.z - a.z) : 0;
+      if (a && dist < .18) continue;
+      const nx = Math.cos(yaw) * half, nz = -Math.sin(yaw) * half;
+      const b = {
+        x:p.x, z:p.z, nx, nz, d:0,
+        left:floor(p.x-nx, p.z-nz)+.016, right:floor(p.x+nx, p.z+nz)+.016,
+      };
+      last[i] = b;
+      if (!a || dist > 2.5 || Math.abs(a.left-b.left) > .68 || Math.abs(a.right-b.right) > .68) continue;
+      const base = cursor * 4;
+      b.d = a.d + dist / PITCH;
+      for (let j = 0; j < 4; ++j) {
+        const s = j < 2 ? a : b, side = j % 2 ? 1 : -1;
+        pos.setXYZ(base+j, s.x+s.nx*side, side < 0 ? s.left : s.right, s.z+s.nz*side);
+        track.setXYZW(base+j, side, s.d, tail ? skid : skid*.65, soil);
+        time.setX(base+j, clock.value);
       }
-      tex.needsUpdate = true;
-    },
-  };
+      b.d %= 256;
+      lastPrint = clock.value;
+      cursor = (cursor + 1) % CAPACITY;
+      count = Math.min(count + 1, CAPACITY);
+    }
+    if (cursor !== start) {
+      for (const attr of [pos, track, time]) {
+        const stride = 4 * attr.itemSize;
+        const stop = cursor < start ? CAPACITY : cursor;
+        attr.addUpdateRange(start * stride, (stop - start) * stride);
+        if (cursor && cursor < start) attr.addUpdateRange(0, cursor * stride);
+        attr.needsUpdate = true;
+      }
+      geo.setDrawRange(0, count * 6);
+    }
+    mesh.visible = clock.value - lastPrint < duration;
+  }
+  return { update,reset(){last.fill(null);} };
 }

@@ -1,6 +1,7 @@
 import { fbm, vnoise, ridge, mulberry32, smoothstep, lerp, clamp } from '../utils/noise.js';
 import { TERRAIN, ZONES, ISLAND } from '../config.js';
 import { STREETS, STREET_HW } from './plan.js';
+import { badlands, frontierGrade, frontierRoute, groundIndex, onOuterGrade, railPass, stationDeck } from './outerTerrain.js';
 
 // ─── the ground's frame of reference ───
 // A dune field answers the *seasonal resultant* of the wind, not the storm you happen to be
@@ -346,7 +347,11 @@ function rimWall(th, r) {
 // the whole world reads as one hand-placed diorama.
 function rawHeight(x, z) {
   const r = Math.hypot(x, z);
-  const calm = 1 - smoothstep(ISLAND.radius * 0.70, ISLAND.radius, r);   // flatten toward the middle
+  if (r >= 128) {
+    const terrain = badlands(x,z,r);
+    return r < 238 ? terrain : terrain + rimWall(Math.atan2(z,x),r)*railPass(x,z);
+  }
+  const calm = 1 - smoothstep(118 * .70, 118, r);   // flatten toward the middle
   // The basement swell under everything: not a dune, the weathered highland the sand sheet rests
   // on and the rampart is cut from. It stays at 1.0 m of amplitude across the playfield and only
   // grows outside it, because measured against the wheel it is the worst relief in the world here —
@@ -362,16 +367,19 @@ function rawHeight(x, z) {
   // at the horizon carries the silhouette, the same ridge 12 m in front of the camera is a bump
   // the wheel drives over without comment.
   const u = alongW(x, z), v = crossW(x, z);
-  const swell = 0.55 + 0.45 * smoothstep(40, 96, r) + 1.15 * smoothstep(99, 124, r);
+  const swell = 0.55 + 0.45 * smoothstep(40, 96, r) + .38 * smoothstep(103, 124, r);
   const cover = sandCover(x, z);
   let dunes = 0;
   for (const F of DUNES) dunes += duneTrain(u, v, F) * F.amp;
   h += (dunes - DUNE_MEAN) * cover * swell;
   h += yardangs(u, v) * (1 - cover) * swell * 1.15;
 
-  for (const c of craters) h += craterProfile(x - c.x, z - c.z, c);
-  h += rimWall(Math.atan2(z, x), r);
-  return h;
+  for (const c of craters) {
+    const depth = craterProfile(x - c.x, z - c.z, c);
+    // Loosen the slope of the old impact pit beyond the cryogenic farm.
+    h += c === craters[0] ? depth*(1-.37*smoothstep(96,107,r)) : depth;
+  }
+  return r <= 103 ? h : lerp(h, badlands(x,z,r), smoothstep(103,128,r));
 }
 
 // ---- flattened pads & roads ----
@@ -423,7 +431,7 @@ for (const p of pads) {
     const ct = Math.cos(th), st = Math.sin(th);
     for (let d = p.r; d <= p.r + PAD_RING; d += 3) {
       const x = p.x + ct * d, z = p.z + st * d;
-      if (Math.hypot(x, z) > ISLAND.radius * 0.82) continue;
+      if (Math.hypot(x, z) > 118 * 0.82) continue;
       const n = rawHeight(x, z);
       if (n > mx) mx = n;
       if (n < mn) mn = n;
@@ -554,6 +562,7 @@ export function claimLot({ id, x, z, w, d, ry = 0, move = false }) {
   l.hw = (u1 - u0) / 2 + LOT_PAD;
   l.hd = (v1 - v0) / 2 + LOT_PAD;
   grade(l);
+  l.limit = Math.hypot(l.hw,l.hd)+l.skirt;
   return l.h;
 }
 
@@ -585,8 +594,10 @@ export function paveGeometry() {
 // run 48 000 times a frame on an iGPU, while the mesh's own 1.36 m lattice is already far finer
 // than any batter. It also makes the paving edge land exactly where the ground stops being flat.
 export function deckAt(x, z) {
+  if (x*x+z*z>140*140) return stationDeck(x,z);
   let w = 0;
   for (const l of lots) {
+    if (Math.abs(x-l.x)>l.limit || Math.abs(z-l.z)>l.limit) continue;
     const k = deckLot(l, sdLot(l, x, z));
     if (k > w) w = k;
   }
@@ -617,7 +628,8 @@ const gradeLot = (l, s) => 1 - smoothstep(0, l.skirt, s);
 // Natural ground as the site plan intends it: dunes, district pads, carriageways — and deliberately
 // *not* the graded lots, so a footing's cut level is independent of every other footing.
 function baseHeightAt(x, z) {
-  let h = rawHeight(x, z);
+  const h = rawHeight(x,z);
+  if (x*x+z*z > 140*140) return onOuterGrade(h,x,z);
   let w = 0, th = 0;
   for (const p of pads) {
     const k = gradePad(p, Math.hypot(x - p.x, z - p.z));
@@ -627,13 +639,16 @@ function baseHeightAt(x, z) {
     const k = gradeRoad(hw, distToSeg(x, z, a, b));
     if (k > w) { w = k; th = 0.55; }
   }
-  return lerp(h, th, w);
+  const base = lerp(h, th, w);
+  return x*x+z*z>90*90 ? onOuterGrade(base,x,z) : base;
 }
 
 export function heightAt(x, z) {
-  let h = baseHeightAt(x, z);
+  const h = baseHeightAt(x, z);
+  if (x*x+z*z > 140*140) return h;
   let w = 0, th = h;
   for (const l of lots) {
+    if (Math.abs(x-l.x)>l.limit || Math.abs(z-l.z)>l.limit) continue;
     // Inside the deck the weight is exactly 1, so the platform is level to the millimetre — which
     // is what lets a hull be seated on `claimLot`'s return value and touch the ground on every rim.
     const k = gradeLot(l, sdLot(l, x, z));
@@ -653,12 +668,14 @@ export function heightAt(x, z) {
 // why the rover never crossed a grain of sand. `roadAt` owns that band now, and terrain.js shades it
 // as compacted, wheel-rutted regolith instead of a concrete slab.
 export function pavedAt(x, z) {
+  if (x*x+z*z > 140*140) return stationDeck(x,z);
   let w = 0;
   for (const p of pads) {
     const k = deckPad(p, Math.hypot(x - p.x, z - p.z));
     if (k > w) w = k;
   }
   for (const l of lots) {
+    if (Math.abs(x-l.x)>l.limit || Math.abs(z-l.z)>l.limit) continue;
     const k = deckLot(l, sdLot(l, x, z));
     if (k > w) w = k;
   }
@@ -667,7 +684,8 @@ export function pavedAt(x, z) {
 
 // 0..1 — how much graded carriageway is under a point. Same footprint the deck used to have, so
 // this is a re-treatment of the surface, not a re-drawing of the map.
-export function roadAt(x, z) {
+export function roadAt(x,z) {
+  if (Math.max(Math.abs(x),Math.abs(z))>=90) return frontierRoute(x,z);
   let w = 0;
   for (const [a, b, hw] of roads) {
     const k = deckRoad(hw, distToSeg(x, z, a, b));
@@ -679,8 +697,9 @@ export function roadAt(x, z) {
 // 0..1 — how much of the point has been cut or filled to an engineered level, which reaches further
 // out than the deck because of the batter. Scattering must answer *this* one: a loose boulder is
 // fine on open sand and absurd halfway down a compacted shoulder, and the two extents are different.
-export function gradedAt(x, z) {
-  let w = 0;
+export function gradedAt(x,z) {
+  if (x*x+z*z > 140*140) return frontierGrade(x,z);
+  let w = frontierGrade(x,z);
   for (const p of pads) {
     const k = gradePad(p, Math.hypot(x - p.x, z - p.z));
     if (k > w) w = k;
@@ -690,6 +709,7 @@ export function gradedAt(x, z) {
     if (k > w) w = k;
   }
   for (const l of lots) {
+    if (Math.abs(x-l.x)>l.limit || Math.abs(z-l.z)>l.limit) continue;
     const k = gradeLot(l, sdLot(l, x, z));
     if (k > w) w = k;
   }
@@ -704,7 +724,9 @@ export function installSurfaceGrid(nodes, seg, size) {
 export function surfaceAt(x, z) {
   if (!grid) return heightAt(x, z);
   const cell = gSize / gSeg;
-  const fx = (x + gSize / 2) / cell, fz = (z + gSize / 2) / cell;
+  const adaptive = gSeg === TERRAIN.seg && gSize === TERRAIN.size;
+  const fx = adaptive ? groundIndex(x) : (x + gSize/2)/cell;
+  const fz = adaptive ? groundIndex(z) : (z + gSize/2)/cell;
   const i = clamp(Math.floor(fx), 0, gSeg - 1), j = clamp(Math.floor(fz), 0, gSeg - 1);
   const tx = clamp(fx - i, 0, 1), tz = clamp(fz - j, 0, 1);
   const w = gSeg + 1;
@@ -723,7 +745,7 @@ export function surfaceSlope(x, z) {
 // Surface type at a point: 'paved' on roads/pads, 'rock' on bedrock yardangs,
 // 'sand' on dunes, 'dirt' on the transitional regolith. Used for driving feedback.
 export function surfaceType(x, z) {
-  if (pavedAt(x, z) > 0.5) return 'paved';
+  if (pavedAt(x,z)>.5 || (Math.max(Math.abs(x),Math.abs(z))>=90 && frontierRoute(x,z)>.5)) return 'paved';
   const cover = sandCover(x, z);
   if (cover > 0.7) return 'sand';
   if (cover < 0.3) return 'rock';

@@ -38,26 +38,20 @@ void main(){
   vec3 d = normalize(vDir);
   float y = clamp(d.y, -1.0, 1.0);
 
-  // mars palettes — Outer Wilds dusk: violet zenith melting into a burnt-pink horizon
-  vec3 dayZen  = vec3(0.20, 0.13, 0.27);
-  vec3 dayHor  = vec3(0.86, 0.44, 0.26);
-  vec3 duskZen = vec3(0.07, 0.05, 0.14);
-  vec3 duskHor = vec3(0.92, 0.30, 0.16);
-  vec3 nightZen= vec3(0.006, 0.008, 0.020);
-  vec3 nightHor= vec3(0.028, 0.030, 0.046);
-
+  // A warm atmospheric band falls off quickly into a blue mineral sky.
+  // Ground-level shots usually see just the bottom 20 degrees of the dome.
   float sunHeight = uSunDir.y;
   float dayF = uDay;
-  float duskF = smoothstep(-0.08, 0.18, sunHeight) * (1.0 - smoothstep(0.18, 0.55, sunHeight));
-
-  vec3 zen = mix(nightZen, dayZen, dayF);
-  vec3 hor = mix(nightHor, dayHor, dayF);
-  hor = mix(hor, duskHor, duskF * 0.9);
-  zen = mix(zen, mix(duskZen, zen, dayF), duskF * 0.5);
-
-  vec3 sky = mix(hor, zen, pow(clamp(y + 0.06, 0.0, 1.0), 0.62));
-  // below horizon: dusty ground haze
-  sky = mix(sky, hor * 0.55, smoothstep(0.0, -0.12, y));
+  float twilight = smoothstep(-0.17,0.11,sunHeight);
+  float duskF = twilight * (1.0 - smoothstep(0.08,0.43,sunHeight));
+  vec3 zen = mix(vec3(0.001,0.004,0.013),vec3(0.027,0.123,0.208),dayF);
+  vec3 hor = mix(vec3(0.042,0.076,0.113),vec3(1.06,0.585,0.318),twilight);
+  hor = mix(hor,vec3(1.26,0.306,0.092),duskF);
+  vec3 mid = mix(vec3(0.009,0.024,0.054),vec3(0.223,0.351,0.45),dayF);
+  mid = mix(mid,vec3(0.435,0.20,0.16),duskF*0.63);
+  vec3 sky = mix(hor,mid,smoothstep(0.038,0.34,y));
+  sky = mix(sky,zen,smoothstep(0.185,0.75,y));
+  sky = mix(sky,hor*0.48,1.0-smoothstep(-0.16,0.0,y));
 
   // sun disc + glow
   float sdot = max(dot(d, uSunDir), 0.0);
@@ -75,7 +69,7 @@ void main(){
   // (clip-sweep-2026-09-27-baseline-head.log → -working-after.log) takes day/pad:motor 1.5 → 0.2 and
   // day/tap:motor 0.7 → 0.2; day/pad:launch reads 0.3 on both sides of that pair, so whatever it is,
   // it is not the disc, and it is under the 0.5 bar either way.
-  float disc = smoothstep(0.99985, 0.99993, sdot);
+  float disc = smoothstep(0.99982, 0.999915, sdot);
   // The old corona spread 0.30 out to a 20-degree radius on top of a 0.10 hemisphere-wide wash,
   // so the sun read as a white hole rather than a disc with a rim.
   // 0.9/0.22 → 0.62/0.165. The 66-frame census (clip-sweep-2026-09-28.log) has exactly one red frame,
@@ -85,7 +79,7 @@ void main(){
   // and a sun is allowed to be bright) — what was too wide is the halo that reads as a white plate
   // around it. The tail keeps its shape, only the radius where it clears the tone-mapped white point
   // shrinks.
-  float glow = pow(sdot, 220.0) * 0.62 + pow(sdot, 26.0) * 0.165 + pow(sdot, 3.0) * 0.055;
+  float glow = pow(sdot, 560.0) * 0.47 + pow(sdot, 44.0) * 0.26 + pow(sdot, 5.0) * 0.17;
   vec3 sunCol = mix(vec3(1.0, 0.55, 0.28), vec3(1.0, 0.87, 0.72), dayF);
   // 5.0, not 22.0. The disc only has to clear the tone-mapped white point (ACES is at 0.99 by 4.0), and
   // UnrealBloomPass puts the *excess* over its threshold into the mip chain — so at 22 the sun painted a
@@ -99,7 +93,7 @@ void main(){
   // next thing that gets veiled. The 1.5 % the old note ended on is gone: its 187 pixels were the
   // gantry's sunlit grey metal (fixed in world/assets.js, desun()), and the corona-and-disc remainder
   // is what the smaller disc above is for.
-  sky += sunCol * (disc * 5.0 + glow) * (0.12 + dayF * 0.9) * (1.0 - duskF * 0.15);
+  sky += sunCol * (disc * 5.0 + glow) * (0.47 * twilight + dayF * 0.56) * (1.0 - duskF * 0.15);
   // Forward scattering off suspended fines. Clearing the disc away with the day factor also threw
   // away the only thing that made a dust storm read as *dust* rather than brown fog: the sun still
   // shines through a Martian storm, it just smears into a wide sheath around itself. This is lit by
@@ -114,7 +108,7 @@ void main(){
     // of painting a bright crowd overhead
     float conv = clamp(sqrt(max(0.0, 1.0 - d.y * d.y)), 0.2, 1.0);
     vec3 mwAxis = normalize(vec3(0.45, 0.7, -0.3));
-    float band = exp(-pow(dot(d, mwAxis) * 3.2, 2.0));
+    float band = exp(-pow(abs(dot(d, mwAxis)) * 3.2, 2.0));
     vec2 sc = vec2(atan(d.z, d.x), acos(clamp(d.y, -1.0, 1.0))) * 140.0;
     vec2 cf = fract(sc) - 0.5;
     float st = h21(floor(sc));
@@ -122,7 +116,7 @@ void main(){
     // the galactic band is where the dense field lives
     float lit = smoothstep(0.984 - band * 0.024, 0.9997, st) * conv;
     float tw = 0.75 + 0.25 * sin(uTime * 2.8 + st * 71.0);
-    float star = lit * tw * smoothstep(0.28 - mag * 0.12, 0.02, length(cf));
+    float star = lit * tw * (1.0-smoothstep(0.02, 0.28 - mag * 0.12, length(cf)));
     float mw = band * (0.38 + fbm2(sc * 0.05) * 0.7 + fbm3(sc * 0.12 + 3.0) * 0.3) * 0.065;
     sky += (vec3(0.94, 0.96, 1.0) * star * 0.72 + vec3(0.55, 0.58, 0.82) * mw) * nightF * (1.0 - uStorm);
   }
@@ -173,23 +167,30 @@ void main(){
     // being painted out by the ochre below — suppressing them is what turned the old storm sky into
     // one flat brown disc with no structure and no motion overhead.
     veilCol = mix(veilCol, vec3(0.85, 0.52, 0.27), uStorm * 0.8);
-    float veilW = (0.16 + 0.52 * dayF) * (1.0 + uStorm * 1.6);
+    float veilW = (0.032 + 0.72 * dayF + 0.39 * duskF) * (1.0 + uStorm * 1.6);
     sky = mix(sky, veilCol, min(cover * fade * veilW, 0.92));
   }
 
-  // Distant mesas. With nothing standing on the horizon line every sightline ended in a hard band
-  // of haze, which is most of what made the world feel like a small stage. Two layers at different
-  // values put real depth behind the settlement, and the far one is washed toward the sky colour
-  // because that is what an atmosphere does.
-  float az = atan(d.z, d.x);
-  float farLine  = 0.055 + mesa(az, 1.7, 3.0) * 0.075;
-  float nearLine = 0.018 + mesa(az, 9.4, 5.5) * 0.040;
-  float lit = 0.07 + 0.93 * dayF;
-  vec3 farRock = mix(hor, vec3(0.52, 0.35, 0.27), 0.55) * lit;
-  vec3 nearRock = mix(hor * 0.55, vec3(0.30, 0.19, 0.15), 0.62) * lit;
-  float ridgeA = 1.0 - uStorm * 0.8;
-  sky = mix(sky, farRock, smoothstep(farLine + 0.004, farLine - 0.004, y) * ridgeA);
-  sky = mix(sky, nearRock, smoothstep(nearLine + 0.004, nearLine - 0.004, y) * ridgeA);
+  // Tableland lit along the rim, then a closer escarpment. The extra
+  // stepped fissures turn broad silhouettes into distinct rock terraces.
+  if (y < 0.31) {
+    float az = atan(d.z, d.x);
+    vec2 rimDir = normalize(d.xz + 0.00001);
+    float crest = mesa(az, 1.7, 3.8);
+    float fine = fbm3(rimDir * 41.0);
+    float teeth = fbm3(rimDir * 87.0 + 5.4);
+    float farLine = 0.103 + crest*0.085 + smoothstep(0.62,0.93,crest)*0.020 + teeth*0.018;
+    float nearLine = 0.046 + mesa(az,9.4,6.3)*0.079 + fine*0.021;
+    float bed = fbm3(rimDir*27.0 + vec2(y*13.0, y*22.0));
+    float scarp = smoothstep(0.32,0.70,bed + 0.06*sin(y*450.0+bed*5.0));
+    vec3 farRock = mix(vec3(0.022,0.036,0.070),mix(vec3(0.53,0.24,0.136),vec3(0.65,0.396,0.23),dayF),twilight);
+    vec3 nearRock = mix(vec3(0.014,0.02,0.041),vec3(0.35,0.166,0.098),twilight);
+    farRock *= 1.0 + (teeth-0.5) * smoothstep(0.06,0.22,y) * 0.12;
+    nearRock *= 1.0 + (scarp-0.5) * smoothstep(0.03,0.13,y) * 0.24;
+    float ridgeA = 1.0 - uStorm * 0.8;
+    sky = mix(sky, mix(farRock,hor,0.34 * (1.0-smoothstep(0.075,0.205,y))), (1.0-smoothstep(farLine-0.0015,farLine+0.0015,y))*ridgeA);
+    sky = mix(sky, mix(nearRock,hor,0.34 * (1.0-smoothstep(0.02,0.15,y))), (1.0-smoothstep(nearLine-0.0015,nearLine+0.0015,y))*ridgeA);
+  }
 
   // Dust load by altitude. The column of air you look through is many times longer at the horizon
   // than overhead, so the same suspension paints a bright butterscotch band on the skyline and only
@@ -205,7 +206,7 @@ void main(){
   if (uStorm > 0.02 && y < 0.34){
     vec2 bp = vec2(atan(d.z, d.x) * 2.6 + uTime * 0.055, y * 7.0 - uTime * 0.022);
     float band = fbm3(bp) * 0.6 + fbm3(bp * 2.7 + 3.1) * 0.4;
-    float billow = smoothstep(0.44, 0.88, band) * smoothstep(0.34, 0.01, y);
+    float billow = smoothstep(0.44, 0.88, band) * (1.0-smoothstep(0.01, 0.34, y));
     sky = mix(sky, dustLow * (0.5 + uDayRaw * 0.8), billow * uStorm * 0.55);
   }
   gl_FragColor = vec4(sky, 1.0);
@@ -235,7 +236,9 @@ export function createSky(scene) {
     side: THREE.BackSide, depthWrite: false, fog: false,
   });
   const mesh = new THREE.Mesh(geo, mat);
-  mesh.renderOrder = -10;
+  // Draw after opaque geometry so the sky's fractal shader runs only in
+  // visible gaps. It still sorts ahead of the transparent dust, lights and FX.
+  mesh.renderOrder = 999;
   mesh.frustumCulled = false;
   scene.add(mesh);
   // Metals need an irradiance map, and the only honest source for one on Mars is this dome. The

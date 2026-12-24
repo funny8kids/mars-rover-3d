@@ -35,6 +35,166 @@ void main(){
   gl_FragColor = vec4(c, a * uOpacity * fade);
 }`;
 
+// A shared, periodic four-channel density field. R holds band-limited detail,
+// GB displace the edge, A stores a lower-frequency field for the cloud core.
+// The field is evaluated once on load. Per-fragment cost is two filtered taps.
+let density;
+function cloudDensity() {
+  if (density) return density;
+  const side = 128, n = side * side;
+  const pixels = new Uint8Array(n * 4);
+  const grid = new Float32Array(n);
+  let state = 8406;
+  for (let i = 0; i < n; i++) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    grid[i] = state / 4294967296;
+  }
+  function smooth(x) { return x*x*(3-2*x); }
+  function field(x, y, cells, off) {
+    const u = x * cells / side, v = y * cells / side;
+    const i = u | 0, j = v | 0;
+    const a = smooth(u-i), b = smooth(v-j);
+    const next = (i+1) % cells;
+    const row = off + j * cells, below = off + ((j+1) % cells) * cells;
+    return (grid[row+i]*(1-a)+grid[row+next]*a)*(1-b)
+      + (grid[below+i]*(1-a)+grid[below+next]*a)*b;
+  }
+  for (let y = 0; y < side; ++y) for (let x = 0; x < side; ++x) {
+    const p = (x+y*side)*4;
+    pixels[p] = 255 * (field(x,y,8,0)*.42 + field(x,y,16,110)*.30
+      + field(x,y,32,600)*.18 + field(x,y,64,5000)*.10);
+    pixels[p+1] = 255 * field(x,y,5,44);
+    pixels[p+2] = 255 * field(x,y,6,125);
+    pixels[p+3] = 255 * field(x,y,10,1552);
+  }
+  density = new THREE.DataTexture(pixels, side, side);
+  density.wrapS = density.wrapT = THREE.RepeatWrapping;
+  density.generateMipmaps = true;
+  density.magFilter = THREE.LinearFilter;
+  density.minFilter = THREE.LinearMipmapLinearFilter;
+  density.needsUpdate = true;
+  return density;
+}
+
+const GROUND_VS = `
+  attribute float aLife, aSize, aSeed;
+  uniform float uPixelRatio, uMaxSize, uNearFade, uFocal, uScale;
+  uniform vec3 uSun;
+  varying vec3 vPart;
+  #if defined(STREAK) || defined(WIND)
+    attribute vec3 aVelocity;
+    varying vec3 vAxis;
+  #endif
+  #ifndef STREAK
+    #ifdef GROUND
+      attribute float aClearance;
+      varying vec3 vGround;
+    #endif
+    varying vec3 vKey;
+  #endif
+  void main(){
+    if(aLife>=1. || aSize<=0.){
+      gl_PointSize=1.; gl_Position=vec4(2.,2.,2.,1.); return;
+    }
+    vec4 eye = modelViewMatrix * vec4(position, 1.);
+    float dist = max(.01, -eye.z);
+    float px = aSize*uScale*uFocal/dist;
+    float nearMask = smoothstep(.42*uNearFade, uNearFade, dist);
+    #if defined(STREAK) || defined(WIND)
+      vec3 vel = mat3(modelViewMatrix) * aVelocity;
+      vec2 motion = vel.xy + eye.xy*vel.z/dist;
+      float len = length(motion);
+      vAxis = vec3(len>.001 ? motion/len : vec2(1.,0.), min(1.,len*.20));
+    #endif
+    #ifdef STREAK
+      px *= .79 + .64*vAxis.z;
+      #ifdef SPARK
+        px *= .55 + .68*aSeed;
+      #endif
+    #else
+      vec3 light = mat3(viewMatrix)*uSun;
+      vKey = vec3(light.xy, max(0.,dot(-uSun, normalize(cameraPosition-position))));
+      #ifdef GROUND
+        float radius = min(px,uMaxSize)*dist/(2.*uFocal);
+        vGround = vec3(viewMatrix[1].xy, aClearance / max(.01,radius));
+      #endif
+    #endif
+    gl_PointSize = max(1.,min(px,uMaxSize)*uPixelRatio);
+    vPart = vec3(aLife, aSeed, nearMask*smoothstep(.22,1.8,px));
+    gl_Position = projectionMatrix * eye;
+  }`;
+
+const GROUND_FS = `
+  uniform vec3 uColor0, uColor1;
+  uniform float uOpacity, uFadeIn, uNight, uAspect;
+  varying vec3 vPart;
+  #if defined(STREAK) || defined(WIND)
+    varying vec3 vAxis;
+  #endif
+  #ifndef STREAK
+    uniform sampler2D uNoise;
+    varying vec3 vKey;
+    #ifdef GROUND
+      varying vec3 vGround;
+    #endif
+  #endif
+  void main(){
+    float t = vPart.x, seed = vPart.y;
+    vec2 uv = vec2(gl_PointCoord.x-.5, .5-gl_PointCoord.y)*2.;
+    float fade = vPart.z * smoothstep(0.,uFadeIn,t) * (1.-t);
+    vec3 c = mix(uColor0,uColor1,t);
+    float alpha;
+    #ifdef STREAK
+      float x = dot(uv,vAxis.xy), y = dot(uv,vec2(-vAxis.y,vAxis.x));
+      #ifdef SPARK
+        // A hot, narrow tip and a short exposure tail along the projected velocity.
+        float tip = smoothstep(-.98,.51,x) * (1.-smoothstep(.48,.76,x));
+        float crossSection = abs(y) * (8.+vAxis.z*6.);
+        float arc = exp(-crossSection*crossSection);
+        float bloom = exp(-crossSection*.74)*.20;
+        alpha = tip * (arc+bloom) * (.73+seed*.48);
+        c *= (1.12 + 1.92*arc) * (1.-t*.3);
+      #else
+        // Small angular fragments change aspect as they tumble. Salt stretches
+        // downwind while gravel tumbles through a much shorter trajectory.
+        float w = uAspect * (1.+vAxis.z*1.2);
+        float edge = abs(y+.078*x*sin(13.*t+seed*50.)) * w + abs(x)*.49;
+        alpha = (1.-smoothstep(.40,.89,edge)) * (1.-smoothstep(.47,.93,abs(x)));
+        c *= (.64+seed*.43) * (1.+.5*sign(y-.15*x));
+      #endif
+    #else
+      vec2 offset = fract(vec2(seed*31.,seed*19.));
+      vec2 param = uv;
+      #ifdef WIND
+        // Project the wind into this camera. A sheet sliding across the road
+        // becomes a broad curl when it turns toward the lens.
+        param = vec2(dot(uv,vAxis.xy),dot(uv,vec2(-vAxis.y,vAxis.x)));
+        param.y *= .6+.4*vAxis.z;
+      #endif
+      param.y *= uAspect * (.87 + seed*.29);
+      vec4 rough = texture2D(uNoise, param*.26 + offset + vec2(t*.19,-t*.14));
+      vec2 p = param + (rough.gb-.5)*.47;
+      vec4 billow = texture2D(uNoise, p*.47 + offset.yx + vec2(-t*.10,t*.07));
+      float turbulence = (billow.r-.50)*1.91 + (rough.a-.5)*.46;
+      float core = max(0., 1.-dot(p,p)*1.12 + turbulence*.56);
+      float envelope = 1.-smoothstep(.50,1.,dot(uv,uv));
+      #ifdef GROUND
+        // Fade before the depth test intersects the ground. The camera can
+        // bank, so project its local up vector instead of clipping screen Y.
+        envelope *= smoothstep(.02,.51/uAspect,dot(uv,vGround.xy)+vGround.z);
+      #endif
+      alpha = envelope * smoothstep(.04,1.24,core) * (.82 + turbulence*.55);
+      float light = dot(p,vKey.xy)*.36 + vKey.z*.24 + turbulence*.24;
+      c *= mix(vec3(.92+light),vec3(.48,.60,.78),uNight);
+    #endif
+    #ifndef SPARK
+      c *= mix(vec3(1.),vec3(.16,.21,.32),uNight);
+    #endif
+    alpha *= uOpacity * fade;
+    if(alpha<.001) discard;
+    gl_FragColor = vec4(c, min(1.,alpha));
+  }`;
+
 export class ParticlePool {
   constructor(scene, count, opts = {}) {
     this.count = count;
@@ -48,9 +208,39 @@ export class ParticlePool {
     geo.setAttribute('aLife', new THREE.BufferAttribute(life, 1));
     geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 4000);
+    const style = opts.style;
+    this.trim = !!style;
+    if (this.trim) geo.setDrawRange(0,0);
+    const streak = style === 'spark' || style === 'chip';
+    const velocity = new Float32Array(count * 3);
+    if (style) {
+      const seed = Float32Array.from({length:count}, (_,i) => ((i+1) * .61803398875) % 1);
+      geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+      if (streak || opts.wind) geo.setAttribute('aVelocity', new THREE.BufferAttribute(velocity, 3));
+      if (opts.ground) {
+        this.clearance = new Float32Array(count).fill(8);
+        geo.setAttribute('aClearance', new THREE.BufferAttribute(this.clearance, 1));
+      }
+    }
+    for (const [key, attr] of Object.entries(geo.attributes)) {
+      if (key !== 'aSeed') attr.setUsage(THREE.DynamicDrawUsage);
+    }
     const mat = new THREE.ShaderMaterial({
-      vertexShader: VS, fragmentShader: FS,
+      defines: {
+        ...(style === 'spark' && {SPARK:1}),
+        ...(streak && {STREAK:1}),
+        ...(opts.ground && {GROUND:1}),
+        ...(opts.wind && {WIND:1}),
+      },
+      vertexShader: style ? GROUND_VS : VS, fragmentShader: style ? GROUND_FS : FS,
       uniforms: {
+        ...(style ? {
+          uNoise: {value: streak ? null : cloudDensity()},
+          uSun: {value:new THREE.Vector3(.6,.8,0)},
+          uNight: {value:0},
+          uScale: {value: opts.scale ?? 1},
+          uAspect: {value: opts.aspect ?? 1},
+        } : {}),
         uColor0: { value: new THREE.Color(opts.color0 || 0xffffff) },
         uColor1: { value: new THREE.Color(opts.color1 || 0x222222) },
         uOpacity: { value: opts.opacity ?? 0.8 },
@@ -94,7 +284,7 @@ export class ParticlePool {
     scene.add(this.points);
     this.pos = pos; this.life = life; this.sizeArr = size;
     this.size0 = new Float32Array(count);
-    this.vel = new Float32Array(count * 3);
+    this.vel = velocity;
     this.ttl = new Float32Array(count);
     this.age = new Float32Array(count);
     this.grav = opts.gravity ?? -3.0;
@@ -107,8 +297,7 @@ export class ParticlePool {
     this.advect = opts.advect ?? 0;
     this.floorAt = opts.floorAt || null;
     this.bounce = opts.bounce ?? 0;
-    // Horizontal speed kept per *second* while a sprite is in contact with the floor, not per frame:
-    // see the `keep` line in `update()` for the measurement that forced the unit change.
+    // Horizontal speed retained per 1/60 s of contact, integrated like drag.
     this.skid = opts.skid ?? 1;
     this.head = 0;
     this.geo = geo; this.mat = mat;
@@ -123,12 +312,15 @@ export class ParticlePool {
     const { pos, vel, life, age, ttl, sizeArr, size0, grav, drag, count, sizeGrow, advect, floorAt, bounce, skid } = this;
     const d = Math.pow(drag, dt * 60);
     const keep = floorAt ? Math.pow(skid, dt * 60) : 0;
+    let first = count, last = -1;
     for (let i = 0; i < count; i++) {
       if (life[i] >= 1) continue;
       age[i] += dt;
       const t = age[i] / ttl[i];
       if (t >= 1) { life[i] = 1; continue; }
       life[i] = t;
+      first = Math.min(first,i);
+      last = i;
       const i3 = i * 3;
       vel[i3 + 1] += grav * dt * (1 + audioBoost);
       if (advect) {
@@ -141,6 +333,7 @@ export class ParticlePool {
       pos[i3] += vel[i3] * dt; pos[i3 + 1] += vel[i3 + 1] * dt; pos[i3 + 2] += vel[i3 + 2] * dt;
       if (floorAt) {
         const gy = floorAt(pos[i3], pos[i3 + 2]);
+        if (this.clearance) this.clearance[i] = Math.max(0,pos[i3+1]-gy);
         if (pos[i3 + 1] < gy) {
           pos[i3 + 1] = gy;
           if (vel[i3 + 1] < 0) vel[i3 + 1] = -vel[i3 + 1] * bounce;
@@ -158,9 +351,21 @@ export class ParticlePool {
       // the booster, and why no amount of re-seeding the trail removed it.
       sizeArr[i] = size0[i] * (1 + (sizeGrow - 1) * t);
     }
-    this.geo.attributes.position.needsUpdate = true;
-    this.geo.attributes.aLife.needsUpdate = true;
-    this.geo.attributes.aSize.needsUpdate = true;
+    // A calm frame has no storm. Avoid sending thousands of idle entries
+    // and drawing their points. Wrapped live ranges still use a single draw.
+    if (this.trim) {
+      if (last < 0) { this.geo.setDrawRange(0,0); return; }
+      this.geo.setDrawRange(first,last-first+1);
+    }
+    for (const name in this.geo.attributes) {
+      if (name === 'aSeed') continue;
+      const attr = this.geo.attributes[name];
+      if (this.trim) {
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(first*attr.itemSize, (last-first+1)*attr.itemSize);
+      }
+      attr.needsUpdate = true;
+    }
   }
   setPixelRatio(r) { this.mat.uniforms.uPixelRatio.value = r; }
 }
@@ -168,15 +373,12 @@ export class ParticlePool {
 export function createFX(scene, quality) {
   const P = quality.particles;
   const fx = {};
-  // `sizeGrow` reads as "how many times bigger a puff is when it dies", which is what every number
-  // below is now. The pools whose look had already been frame-checked under the old per-second law
-  // keep their old *end-of-life* size, converted as e^((sizeGrow-1)·ttl): dust 1.25@1.9 s → 1.6,
-  // driftSmoke 1.5@2.6 s → 3.6, flame 1.25@0.22 s → 1.06, and the three storm layers 1.04 / 1.37 /
-  // 3.1. `steam` and `smoke` are written literally instead, because converting them would have
-  // preserved 173× and 1070× growth — the runaway the law produced for long-lived sprites.
-  fx.dust = new ParticlePool(scene, Math.round(700 * P), { color0: 0xb98a5c, color1: 0x8a5c38, opacity: 0.26, gravity: -0.6, drag: 0.94, sizeGrow: 1.6, maxSize: 15, nearFade: 4.0 });
-  fx.driftSmoke = new ParticlePool(scene, Math.round(400 * P), { color0: 0xa08264, color1: 0x6a4a34, opacity: 0.30, gravity: 0.2, drag: 0.95, sizeGrow: 3.6, maxSize: 20, nearFade: 4.0 });
-  fx.spark = new ParticlePool(scene, Math.round(600 * P), { color0: 0xfff2b0, color1: 0xff5a10, opacity: 1, gravity: -9.8, drag: 0.985, additive: true, sizeGrow: 0.9 });
+  // Wheel puffs and the cleaning lance share the original emission units.
+  // Scale converts these units to metres. Size growth is relative to birth.
+  fx.dust = new ParticlePool(scene, Math.round(700 * P), { style:'cloud', ground:true, aspect:1.19, scale:.37, phys:true, color0:0xaf7659, color1:0xb78263, opacity:.27, gravity:-.42, drag:.967, sizeGrow:2.6, maxSize:188, nearFade:3.3 });
+  fx.driftSmoke = new ParticlePool(scene, Math.round(400 * P), { style:'cloud', ground:true, aspect:1.12, scale:.42, phys:true, color0:0x90807a, color1:0xb39583, opacity:.31, gravity:.22, drag:.964, sizeGrow:3.4, maxSize:215, nearFade:3.65 });
+  fx.grit = new ParticlePool(scene, Math.round(260 * P), { style:'chip', aspect:1.64, phys:true, color0:0x89523a, color1:0x633826, opacity:.96, gravity:-3.71, drag:.989, sizeGrow:.79, bounce:.28, skid:.91, maxSize:13, nearFade:3.1 });
+  fx.spark = new ParticlePool(scene, Math.round(600 * P), { style:'spark', scale:.15, phys:true, color0:0xffc373, color1:0xff4510, opacity:1, gravity:-6.2, drag:.992, additive:true, sizeGrow:.64, maxSize:40 });
   // `phys`, and the reason is a reading off the probe rather than a taste: the launch camera sits
   // 98-130 m from the deck, the exhaust column it films projects 138 px (`plume().sheath[0].colPx`),
   // and this pool's 2.6-5.4 m sprites — sized off `mouth`, so already metres, like every other number
@@ -213,17 +415,9 @@ export function createFX(scene, quality) {
   // written to kill. 340 device px is half the frame's height: past that a puff is a fade, not a
   // shape, and `nearFade` dissolves what gets closer to the lens than that anyway.
   fx.smoke = new ParticlePool(scene, Math.round(2400 * P), { color0: 0xd8c8bc, color1: 0x5a4a42, opacity: 0.26, gravity: 1.6, drag: 0.975, sizeGrow: 2.6, fadeIn: 0.14, inner: 0, phys: true, maxSize: 340 });
-  // A near-white puff at 0.45 opacity over a dark deck drew as a cotton ball with a visible
-  // polygon outline. Vapour off a cryo leak is loaded with suspended dust, so it is dim, warm-grey
-  // and much larger by the time it leaves the plume.
-  fx.steam = new ParticlePool(scene, Math.round(500 * P), { color0: 0xd9cabb, color1: 0x8d7f74, opacity: 0.20, gravity: 0.4, drag: 0.96, sizeGrow: 2.9 });
-  // Two pools the launch deck needs and nothing else asks for. They are *not* the two pools that
-  // already have the right colours, because both of those are mote pools: `fx.steam` draws through the
-  // 160 px-per-metre fudge with a 52 px cap and `fx.dust` with a 15 px cap, so a puff seeded at its
-  // real metres would clamp to a disc the moment the launch camera pulled back to its 98-165 m range
-  // — the identical specks-not-a-cloud defect that put `fx.smoke` on `phys` in the first place.
-  // Re-tuning the leak's or the wheels' pools to serve that scene would un-tune them; the launch
-  // gets its own, seeded in metres like every other number on this deck.
+  // The leak starts cool and dense, warms as it picks up dust and rises in the wind.
+  fx.steam = new ParticlePool(scene, Math.round(500 * P), { style:'cloud', aspect:.92, phys:true, color0:0xd4e2e6, color1:0x999690, opacity:.135, gravity:.67, drag:.977, sizeGrow:4.25, maxSize:260, nearFade:3.2 });
+  // Keep the launch deck on separate pools with emission sizes in metres.
   // Water deluge: the trench is flooded before ignition and the jet turns it to steam, so this is the
   // white mass at the mount while the smoke is the grey mass rolling out past it. It rises (gravity
   // +0.9, the only pool besides `smoke` that is buoyant) and it is the one place a near-white puff is
@@ -278,9 +472,9 @@ export function createFX(scene, quality) {
   // g = 2.4 m/s² ⇒ impact 1.07 m/s) says a share of 0.32 dies out in 0.4 s and the layer settles into
   // skidding, while 0.72 gives a total hop time of 2v/(g(1-b)) ≈ 3.2 s against salt's 3.4 s life, so a
   // grain that is born hopping stays hopping.
-  fx.salt = new ParticlePool(scene, Math.round(SP * 0.50), { color0: 0xdca869, color1: 0xa06f3c, opacity: 0.5, gravity: -2.4, drag: 0.996, sizeGrow: 1.04, maxSize: 26, nearFade: 1.1, advect: 1.0, bounce: 0.72, skid: 0.98 });
-  fx.susp = new ParticlePool(scene, Math.round(SP * 0.34), { color0: 0xc08a52, color1: 0x8a5a2c, opacity: 0.30, gravity: -0.3, drag: 0.998, sizeGrow: 1.37, maxSize: 54, nearFade: 1.9, advect: 1.25, skid: 0.995 });
-  fx.haze = new ParticlePool(scene, Math.round(SP * 0.16), { color0: 0xb27c48, color1: 0x8d6034, opacity: 0.10, gravity: -0.02, drag: 0.999, sizeGrow: 3.1, maxSize: 210, nearFade: 3.4, advect: 1.55 });
+  fx.salt = new ParticlePool(scene, Math.round(SP * 0.50), { style:'chip', aspect:3.5, color0:0xc48a65, color1:0x89553e, opacity:.65, gravity:-2.4, drag:.996, sizeGrow:1.04, maxSize:17, nearFade:3.1, advect:1.0, bounce:.72, skid:.98 });
+  fx.susp = new ParticlePool(scene, Math.round(SP * 0.34), { style:'cloud', ground:true, wind:true, phys:true, aspect:3.28, color0:0xd59a6d, color1:0xb17655, opacity:.27, gravity:-.3, drag:.998, sizeGrow:1.37, maxSize:196, nearFade:4.5, advect:1.25, skid:.995 });
+  fx.haze = new ParticlePool(scene, Math.round(SP * 0.16), { style:'cloud', aspect:1.65, scale:1.47, color0:0xc28968, color1:0xab7154, opacity:.118, gravity:-.02, drag:.999, sizeGrow:3.1, maxSize:232, nearFade:5.4, advect:1.55 });
   Object.values(fx).forEach(p => p.setPixelRatio(1));
   return fx;
 }

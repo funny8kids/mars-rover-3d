@@ -1,47 +1,117 @@
-// Spatial audio with a gentle voice: a slow harmonic pad under a soft engine hum,
-// pink-noise wind, and Kenney (CC0) one-shots for every UI beat. Nothing in here
-// should ever be the harshest thing the player is hearing.
+// Stream the two original scores (tools/sound/sol.py). Engine, weather and flight
+// are synthesised alongside a small bank of Kenney CC0 radio notifications.
 const SFX = {
-  good: 'threeTone1', bad: 'lowDown', go: 'powerUp1',
-  tick: 'tone1', pep: 'pepSound2', zap: 'zapTwoTone', warp: 'highUp', pick: 'twoTone1',
+  good: 'threeTone1', bad: 'lowDown', pep: 'pepSound2', warp: 'highUp',
+};
+const clamp = v => Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0;
+const pitch = note => 440 * 2 ** ((note - 69) / 12);
+// MIDI note, offset, length, gain. Success and victory quote the score's motif.
+const CHIMES = {
+  sonar: [[81,0,.34,.125],[88,.085,.325,.075],[81,.37,.47,.044],[88,.46,.54,.032]],
+  select: [[71, 0, .102, .073]],
+  checkpoint: [[74, 0, .23, .18], [81, .068, .35, .144]],
+  sync: [[66, 0, .39, .13], [69, .096, .41, .14], [74, .19, .54, .146]],
+  miss: [[59, 0, .27, .17], [52, .119, .36, .164]],
+  win: [[54, 0, 1.11, .14], [66, 0, .48, .128], [69, .183, .48, .14],
+    [74, .28, .72, .14], [73, .57, .28, .104], [74, .75, 1.12, .168], [78, .75, .84, .084]],
 };
 
+function stage(ctx, out, level) {
+  const g = ctx.createGain();
+  g.gain.value = level;
+  g.connect(out);
+  return g;
+}
+
+function track(ctx, name, out, level) {
+  const media = new Audio();
+  media.loop = true;
+  media.preload = 'auto';
+  media.src = './assets/audio/sol-' + name + '.ogg';
+  const gain = stage(ctx, out, level);
+  ctx.createMediaElementSource(media).connect(gain);
+  return { media, gain: gain.gain };
+}
+
+// The original radio samples have 85–146 ms of pre-roll. Keep 2 ms of lead
+// before the transient so a confirmation lands on its frame without a click.
+function trimLead(ctx, buffer) {
+  let first = buffer.length;
+  for (let i = 0; i < buffer.numberOfChannels; i++) {
+    const index = buffer.getChannelData(i).findIndex(x => Math.abs(x) >= .01);
+    if (index >= 0) first = Math.min(first, index);
+  }
+  const skip = first - Math.round(.002 * buffer.sampleRate);
+  if (skip <= 0 || first === buffer.length) return buffer;
+  const trimmed = ctx.createBuffer(buffer.numberOfChannels, buffer.length - skip, buffer.sampleRate);
+  for (let i = 0; i < buffer.numberOfChannels; i++) {
+    trimmed.copyToChannel(buffer.getChannelData(i).subarray(skip), i);
+  }
+  return trimmed;
+}
+
 export class GameAudio {
-  constructor() { this.ready = false; }
+  constructor() {
+    this.ready = false;
+    this.music = .72;
+    this.effects = .85;
+    this.recent = new Map();
+    this.racing = false;
+    this.treadPhase = 0;
+    try { this.muted = localStorage.getItem('rsb_muted') === '1'; } catch { this.muted = false; }
+  }
   async init() {
-    if (this.ready) return;
+    if (this.ready) return this.unlock();
     const AC = window.AudioContext || window.webkitAudioContext;
     const ctx = this.ctx = new AC();
     const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -18; comp.ratio.value = 4; comp.knee.value = 24;
-    this.master = ctx.createGain(); this.master.gain.value = 0.9;
+    comp.threshold.value = -11; comp.ratio.value = 4; comp.knee.value = 12;
+    comp.attack.value = .006; comp.release.value = .18;
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -3; limiter.knee.value = 0; limiter.ratio.value = 20;
+    limiter.attack.value = .001; limiter.release.value = .065;
+    const output = this.output = ctx.createWaveShaper();
+    output.curve = Float32Array.from({ length: 4097 }, (_, i) => {
+      const x = i / 2048 - 1;
+      return Math.abs(x) <= .57 ? x : Math.sign(x) * (.57 + .20 * Math.tanh((Math.abs(x) - .57) / .20));
+    });
+    output.oversample = '2x';
+    this.master = ctx.createGain(); this.master.gain.value = this.muted ? 0 : .9;
     this.lowpass = ctx.createBiquadFilter(); this.lowpass.type = 'lowpass'; this.lowpass.frequency.value = 20000;
-    this.master.connect(this.lowpass); this.lowpass.connect(comp); comp.connect(ctx.destination);
+    this.master.connect(comp); comp.connect(limiter); limiter.connect(output); output.connect(ctx.destination);
+    this.sfx = stage(ctx, this.master, this.effects);
+    this.lowpass.connect(this.sfx);
+    this.world = stage(ctx, this.lowpass, 1);
+    this.musicBus = stage(ctx, this.master, this.music);
+    this.bed = stage(ctx, this.musicBus, 1);
+    this.duck = stage(ctx, this.bed, 1);
+    this.explore = track(ctx, 'explore', this.duck, .73);
+    this.rally = track(ctx, 'race', this.duck, 0);
 
     this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 128;
     this.freq = new Uint8Array(this.analyser.frequencyBinCount);
-    this.master.connect(this.analyser);
+    output.connect(this.analyser);
 
     // pink-ish noise — white noise through the ear is exactly what this project was hated for
-    const nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 9.71), ctx.sampleRate);
     const d = nb.getChannelData(0);
     let b0 = 0, b1 = 0, b2 = 0;
     for (let i = 0; i < d.length; i++) {
       const w = Math.random() * 2 - 1;
       b0 = 0.997 * b0 + 0.029 * w; b1 = 0.985 * b1 + 0.032 * w; b2 = 0.95 * b2 + 0.048 * w;
-      d[i] = (b0 + b1 + b2 + w * 0.05) * 0.22;
+      const fade = Math.min(1, Math.min(i, d.length - i - 1) / 96);
+      d[i] = (b0 + b1 + b2 + w * 0.05) * 0.22 * fade;
     }
     this.noiseBuf = nb;
 
-    // ── ambient pad: a slow A-major-ish drone breathing through a lowpass ──
-    this.padG = ctx.createGain(); this.padG.gain.value = 0.05;
+    // An open fifth sustains the space if the stream is still buffering.
+    this.padG = ctx.createGain(); this.padG.gain.value = 0.025;
     this.padF = ctx.createBiquadFilter(); this.padF.type = 'lowpass'; this.padF.frequency.value = 520; this.padF.Q.value = 0.7;
-    this.padF.connect(this.padG); this.padG.connect(this.master);
+    this.padF.connect(this.padG); this.padG.connect(this.duck);
     const lfo = ctx.createOscillator(); lfo.frequency.value = 0.045;
     const lfoG = ctx.createGain(); lfoG.gain.value = 260;
     lfo.connect(lfoG); lfoG.connect(this.padF.frequency); lfo.start();
-    // [freq, level, detune] — root, fifth, octave, warm third
-    for (const [fr, lv, det] of [[110, 0.5, 0], [165, 0.3, 4], [220, 0.26, -5], [277.2, 0.14, 3]]) {
+    for (const [fr, lv, det] of [[73.42, .5, 0], [110, .3, 4], [146.83, .24, -5], [220, .14, 3]]) {
       for (const side of [-1, 1]) {
         const o = ctx.createOscillator(); o.type = 'triangle';
         o.frequency.value = fr; o.detune.value = det + side * 5;
@@ -56,53 +126,144 @@ export class GameAudio {
     this.o1 = ctx.createOscillator(); this.o1.type = 'triangle'; this.o1.frequency.value = 55;
     this.o2 = ctx.createOscillator(); this.o2.type = 'sine'; this.o2.frequency.value = 27.5;
     const og2 = ctx.createGain(); og2.gain.value = 0.5;
-    this.o1.connect(f); this.o2.connect(og2); og2.connect(f); f.connect(g); g.connect(this.master);
+    this.o1.connect(f); this.o2.connect(og2); og2.connect(f); f.connect(g); g.connect(this.world);
     this.o1.start(); this.o2.start();
     // drivetrain layer, heavily tamed
     this.engNoise = ctx.createBufferSource(); this.engNoise.buffer = nb; this.engNoise.loop = true;
-    const enf = ctx.createBiquadFilter(); enf.type = 'lowpass'; enf.frequency.value = 300;
+    const enf = this.engNoiseF = ctx.createBiquadFilter(); enf.type = 'bandpass'; enf.frequency.value = 300; enf.Q.value = .58;
     this.engNoiseG = ctx.createGain(); this.engNoiseG.gain.value = 0;
-    this.engNoise.connect(enf); enf.connect(this.engNoiseG); this.engNoiseG.connect(this.master);
+    this.engNoise.connect(enf); enf.connect(this.engNoiseG); this.engNoiseG.connect(this.world);
     this.engNoise.start();
+    // Inverter whine follows road speed. A separate broad band follows tyre slip.
+    this.inverter = ctx.createOscillator(); this.inverter.type = 'triangle';
+    this.whine = stage(ctx, this.world, 0);
+    this.inverter.connect(this.whine); this.inverter.start();
+    this.slip = stage(ctx, this.world, 0);
+    const grit = ctx.createBufferSource(); grit.buffer = nb; grit.loop = true; grit.playbackRate.value = 1.137;
+    this.gritF = ctx.createBiquadFilter(); this.gritF.type = 'bandpass'; this.gritF.Q.value = .74;
+    grit.connect(this.gritF); this.gritF.connect(this.slip); grit.start(0, 3.8);
 
     // wind / storm — low, hollow, distant
     this.wind = ctx.createBufferSource(); this.wind.buffer = nb; this.wind.loop = true;
     this.windF = ctx.createBiquadFilter(); this.windF.type = 'bandpass'; this.windF.frequency.value = 260; this.windF.Q.value = 0.4;
     this.windG = ctx.createGain(); this.windG.gain.value = 0.012;
-    this.wind.connect(this.windF); this.windF.connect(this.windG); this.windG.connect(this.master);
-    this.wind.start();
+    this.wind.connect(this.windF); this.windF.connect(this.windG); this.windG.connect(this.world);
+    this.wind.playbackRate.value = .758;
+    this.wind.start(0, 6.1);
+    // Rail joint noise and the inverter pass overhead together. A single
+    // panner follows the carriage, including during a reversing run.
+    const pass=this.railP=ctx.createPanner();
+    pass.panningModel='HRTF';pass.refDistance=9;pass.rolloffFactor=1.25;
+    pass.connect(this.world);
+    this.railG=stage(ctx,pass,0);
+    this.railTone=ctx.createOscillator();this.railTone.type='triangle';
+    this.railTone.connect(this.railG);this.railTone.start();
+    const railNoise=ctx.createBufferSource();railNoise.buffer=nb;railNoise.loop=true;
+    this.railF=ctx.createBiquadFilter();this.railF.type='bandpass';this.railF.Q.value=.86;
+    this.railAir=stage(ctx,pass,0);
+    railNoise.connect(this.railF);this.railF.connect(this.railAir);railNoise.start(0,4.47);
 
     // leak — a soft steam sigh, not a 3.8 kHz needle
     this.hiss = ctx.createBufferSource(); this.hiss.buffer = nb; this.hiss.loop = true;
     const hf = ctx.createBiquadFilter(); hf.type = 'bandpass'; hf.frequency.value = 900; hf.Q.value = 0.9;
-    this.hissG = ctx.createGain(); this.hissG.gain.value = 0.12;
+    this.hissG = ctx.createGain(); this.hissG.gain.value = 0;
     this.hissP = ctx.createPanner(); this.hissP.panningModel = 'HRTF'; this.hissP.distanceModel = 'inverse'; this.hissP.refDistance = 20;
-    this.hiss.connect(hf); hf.connect(this.hissG); this.hissG.connect(this.hissP); this.hissP.connect(this.master);
-    this.hiss.start();
+    this.hiss.connect(hf); hf.connect(this.hissG); this.hissG.connect(this.hissP); this.hissP.connect(this.world);
+    this.hiss.playbackRate.value = 1.423;
+    this.hiss.start(0, 1.3);
 
     // launch rumble (positional at pad)
     this.rumble = ctx.createBufferSource(); this.rumble.buffer = nb; this.rumble.loop = true;
     const rf = this.rumbleF = ctx.createBiquadFilter(); rf.type = 'lowpass'; rf.frequency.value = 120; rf.Q.value = 0.4;
     this.rumbleG = ctx.createGain(); this.rumbleG.gain.value = 0;
     this.rumbleP = ctx.createPanner(); this.rumbleP.panningModel = 'HRTF'; this.rumbleP.distanceModel = 'inverse'; this.rumbleP.refDistance = 60;
-    this.rumble.connect(rf); rf.connect(this.rumbleG); this.rumbleG.connect(this.rumbleP); this.rumbleP.connect(this.master);
-    this.rumble.start();
+    this.rumble.connect(rf); rf.connect(this.rumbleG); this.rumbleG.connect(this.rumbleP); this.rumbleP.connect(this.world);
+    this.rumble.start(0, 2.9);
     this.rumbleTone = ctx.createOscillator(); this.rumbleTone.type = 'sine'; this.rumbleTone.frequency.value = 38;
     this.rumbleToneG = ctx.createGain(); this.rumbleToneG.gain.value = 0;
     this.rumbleTone.connect(this.rumbleToneG); this.rumbleToneG.connect(this.rumbleP); this.rumbleTone.start();
 
-    // Kenney one-shots — mission beats, door chimes, countdown pings
+    // Unlock both streams in the same input event. A denied start retries on
+    // the next press. Never hold the start button waiting for sample decoding.
     this.buffers = {};
-    try {
-      await Promise.all(Object.entries(SFX).map(async ([key, file]) => {
-        const res = await fetch(`./assets/audio/${file}.ogg`);
-        if (!res.ok) return;
-        this.buffers[key] = await ctx.decodeAudioData(await res.arrayBuffer());
-      }));
-    } catch { /* fall back to synthesized beeps */ }
-
     this.ready = true;
-    if (ctx.state === 'suspended') await ctx.resume();
+    const resume = () => this.unlock();
+    window.addEventListener('pointerdown', resume);
+    window.addEventListener('keydown', resume);
+    this.unlock();
+    this.bank = Promise.allSettled(Object.entries(SFX).map(async ([key, file]) => {
+      const res = await fetch(`./assets/audio/${file}.ogg`);
+      if (res.ok) this.buffers[key] = trimLead(ctx, await ctx.decodeAudioData(await res.arrayBuffer()));
+    }));
+  }
+  unlock() {
+    if (!this.ready) return;
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    for (const { media } of [this.explore, this.rally]) {
+      if (media.paused && !media.error) media.play().catch(() => {});
+    }
+  }
+  setMix(music, effects) {
+    this.music = clamp(music); this.effects = clamp(effects);
+    if (!this.ready) return;
+    const time = this.ctx.currentTime;
+    this.musicBus.gain.setTargetAtTime(this.music, time, .025);
+    this.sfx.gain.setTargetAtTime(this.effects, time, .025);
+  }
+  syncFilm(f) {
+    if (!this.ready) return false;
+    if (f && !this.film) {
+      const build=(part,out)=>{
+        const media=new Audio('./audio/flight-'+part+'.ogg');
+        media.preload='auto';
+        const gain=stage(this.ctx,out,0);
+        this.ctx.createMediaElementSource(media).connect(gain);
+        return {media,gain:gain.gain};
+      };
+      this.film=[build('music',this.musicBus),build('effects',this.sfx)];
+    }
+    const on=!!f && !f.realtime && !f.fast && !f.done && !this.film.some(q=>q.media.error);
+    const now=this.ctx.currentTime;
+    const switched=on!==this.playFilm;
+    if(switched){
+      this.playFilm=on;
+      this.bed.gain.setTargetAtTime(on?0:1,now,.05);
+      this.world.gain.setTargetAtTime(on?0:1,now,.04);
+      for(const {media,gain} of this.film||[]){
+        gain.setTargetAtTime(on?.8:0,now,.036);
+        if(!on)media.pause();
+      }
+    }
+    if(on)for(const stem of this.film){
+      const {media}=stem;
+      const slip=Math.abs(media.currentTime-f.clock);
+      // Seeking a compressed stream briefly puts it in HAVE_METADATA. Give
+      // the decoder enough time to reach the requested keyframe before
+      // applying a smaller clock correction.
+      if(switched||slip>1||(!media.seeking&&media.readyState>=2&&slip>.10&&now-stem.seekAt>.4)){
+        media.currentTime=f.clock;stem.seekAt=now;
+      }
+      if(media.paused&&!media.ended)media.play().catch(()=>{});
+    }
+    return on;
+  }
+  setPaused(paused) {
+    if (!this.ready) return;
+    const time = this.ctx.currentTime;
+    if(this.playFilm){
+      if(paused)for(const {media} of this.film)media.pause();
+      return;
+    }
+    this.world.gain.setTargetAtTime(paused ? 0 : 1, time, .060);
+    this.bed.gain.setTargetAtTime(paused ? .42 : 1, time, .12);
+  }
+  _score(race) {
+    if (this.racing === race) return;
+    this.racing = race;
+    const t = this.ctx.currentTime;
+    if (race && this.rally.media.readyState >= 1) this.rally.media.currentTime = 0;
+    this.explore.gain.setTargetAtTime(race ? 0 : .73, t, race ? .16 : .44);
+    this.rally.gain.setTargetAtTime(race ? .85 : 0, t, race ? .095 : .21);
   }
   _setP(p, x, y, z) {
     if (p.positionX) { const t = this.ctx.currentTime; p.positionX.setTargetAtTime(x, t, 0.05); p.positionY.setTargetAtTime(y, t, 0.05); p.positionZ.setTargetAtTime(z, t, 0.05); }
@@ -111,14 +272,23 @@ export class GameAudio {
   play(name, vol = 0.4, rate = 1) {
     if (!this.ready) return;
     const buf = this.buffers[name];
-    if (!buf) return;
+    if (!buf) {
+      this._chime(name === 'bad' ? 57 : 74, 0, .28, clamp(vol) * .32);
+      return;
+    }
     const s = this.ctx.createBufferSource(); s.buffer = buf; s.playbackRate.value = rate;
-    const g = this.ctx.createGain(); g.gain.value = vol;
-    s.connect(g); g.connect(this.master); s.start();
+    const g = this.ctx.createGain(); g.gain.value = clamp(vol);
+    s.connect(g); g.connect(this.sfx); s.start();
   }
-  update(dt, { speed01, rpm, power, stormF, windLoad, windGust, nightF, camPos, camFwd, camUp, roverPos, leakActive, launchIntensity, launchThrust, launchAlt, launchProx, padPos, blast, surfaceType }) {
+  update(dt, { speed01, rpm, power, stormF, windLoad, windGust, nightF, camPos, camFwd, roverPos,
+    leakActive, launchIntensity, launchThrust, launchAlt, launchProx, padPos, blast, surfaceType,
+    train, truck=false, boost = 0, brake = 0, race = false, drift = false, impact = 0 }) {
     if (!this.ready) return;
     const t = this.ctx.currentTime, L = this.ctx.listener;
+    this._score(Boolean(race));
+    speed01 = clamp(speed01); rpm = clamp(rpm); power = clamp(power);
+    boost = clamp(Number(boost)); brake = clamp(Number(brake));
+    nightF = clamp(nightF); stormF = clamp(stormF);
     if (L.positionX) {
       L.positionX.setTargetAtTime(camPos.x, t, 0.02); L.positionY.setTargetAtTime(camPos.y, t, 0.02); L.positionZ.setTargetAtTime(camPos.z, t, 0.02);
       L.forwardX.setTargetAtTime(camFwd.x, t, 0.03); L.forwardY.setTargetAtTime(camFwd.y, t, 0.03); L.forwardZ.setTargetAtTime(camFwd.z, t, 0.03);
@@ -127,20 +297,51 @@ export class GameAudio {
       L.setPosition(camPos.x, camPos.y, camPos.z);
       L.setOrientation(camFwd.x, camFwd.y, camFwd.z, 0, 1, 0);
     }
-    const e = 0.2 + speed01 * 0.8;
-    this.o1.frequency.setTargetAtTime(42 + rpm * 60 * e, t, 0.08);
-    this.o2.frequency.setTargetAtTime(21 + rpm * 30 * e, t, 0.08);
-    this.engineF.frequency.setTargetAtTime(150 + rpm * 320 + speed01 * 220, t, 0.1);
-    this.engineG.gain.setTargetAtTime(0.03 + power * 0.07 + speed01 * 0.03, t, 0.12);
-    this.engNoiseG.gain.setTargetAtTime(0.008 + speed01 * 0.03, t, 0.14);
-
-    // Surface-dependent tire sound
-    const surfaceGain = { sand: 0.025, rock: 0.015, paved: 0.018, dirt: 0.022 }[surfaceType || 'dirt'] || 0.02;
-    const surfaceFreq = { sand: 180, rock: 320, paved: 240, dirt: 200 }[surfaceType || 'dirt'] || 200;
-    this.engNoiseG.gain.setTargetAtTime(0.008 + speed01 * surfaceGain, t, 0.14);
-
-    // the pad is the room tone: fuller at night, hushed in a storm
-    this.padG.gain.setTargetAtTime(0.04 + nightF * 0.035 - stormF * 0.02, t, 0.5);
+    if(train){
+      const dz=train.z-camPos.z;
+      const range=Math.max(.01,Math.hypot(dz,train.x-camPos.x,train.y-camPos.y));
+      const pitch=1-train.vz*dz/(245*range);
+      const speed=clamp(Math.abs(train.vz)/14);
+      const near=clamp((58-range)/36)*speed;
+      this._setP(this.railP,train.x,train.y,train.z);
+      this.railTone.frequency.setTargetAtTime((78+70*speed)*pitch,t,.07);
+      this.railF.frequency.setTargetAtTime((177+255*near)*pitch,t,.09);
+      this.railG.gain.setTargetAtTime(.051*near,t,.08);
+      this.railAir.gain.setTargetAtTime(.65*near*(.91+.09*Math.cos(2.2*train.z)),t,.07);
+    }else{
+      this.railG.gain.setTargetAtTime(0,t,.06);
+      this.railAir.gain.setTargetAtTime(0,t,.06);
+    }
+    const e = (truck?35:43) + 14 * rpm + (truck?60:76) * speed01 + 19 * boost;
+    this.o1.frequency.setTargetAtTime(e, t, .073);
+    this.o2.frequency.setTargetAtTime(.5 * e, t, .078);
+    this.engineF.frequency.setTargetAtTime(150 + rpm * 320 + speed01 * 220 + boost * 120, t, .1);
+    this.engineG.gain.setTargetAtTime(.019 + power * .071 + speed01 * .04 + boost * .039, t, .09);
+    this.whine.gain.setTargetAtTime(.018 * power + .013 * speed01 + .031 * boost, t, .064);
+    this.inverter.frequency.setTargetAtTime((truck?147:124) + (truck?336:266) * speed01 + 96 * boost + power * 11, t, .084);
+    const slip = Math.min(speed01 * 3, 1) * (drift ? 1 : brake * .6);
+    this.slip.gain.setTargetAtTime(.26 * slip + .17 * boost, t, .051);
+    this.gritF.frequency.setTargetAtTime(620 + 780 * speed01 + 430 * boost, t, .08);
+    const sand = surfaceType === 'sand', rock = surfaceType === 'rock';
+    this.treadPhase = (this.treadPhase + dt * speed01 * 47) % (Math.PI * 2);
+    const grit = .88 + .12 * Math.sin(this.treadPhase);
+    this.engNoise.playbackRate.setTargetAtTime(.69 + .91 * speed01, t, .08);
+    this.engNoiseF.frequency.setTargetAtTime((sand ? 188 : rock ? 498 : 270) + 370 * speed01, t, .14);
+    this.engNoiseG.gain.setTargetAtTime(speed01 * (sand ? .41 : rock ? .49 : .32) * grit + boost * .24, t, .12);
+    // The solver reports contact speed in m/s. Ignore resting contacts and
+    // collapse consecutive substeps on one obstacle into a single response.
+    if (impact > 2 && this._allow('impact', .16)) {
+      const scale = .18 + .82 * clamp((impact - 2) / 14);
+      const pitch = 134 + Math.random() * 30;
+      this._sub({ f0: pitch, f1: 49, dur: .46, vol: .39 * scale, attack: .006 });
+      this._burst({ f0: 2250, f1: 280, dur: .32, vol: 2.1 * scale, attack: .004 });
+      this._burst({ at: .053, type: 'bandpass', f0: sand ? 480 : 1420, f1: 313, q: 1.72,
+        dur: .37, vol: 1.16 * scale, attack: .007 });
+    }
+    const soundtrack = this.racing ? this.rally : this.explore;
+    const fallback = soundtrack.media.readyState < 2 || soundtrack.media.paused;
+    this.padG.gain.setTargetAtTime(fallback ? .095 : .008 + .01 * nightF, t, .43);
+    this.duck.gain.setTargetAtTime(1 - .34 * stormF - .38 * clamp(launchIntensity) - .09 * boost, t, .29);
     // Wind pressure, not weather mood. `windLoad` arrives as the dynamic pressure of the air at the
     // rover — (v/26)² with up to +33 % when dust is standing on it — so the roar climbs through
     // `watch` (nine m/s of air, clean sky, zero dust), and that is the warning you hear before the
@@ -148,7 +349,7 @@ export class GameAudio {
     // late; the reading that pinned the old one is tools/logs/storm-audio-2026-09-29-005906.raw A5.
     const wLoad = windLoad || 0, wGust = windGust || 0;
     const breathe = 0.72 + 0.28 * Math.sin(t * 1.31) + 0.16 * Math.sin(t * 0.53 + 1.7);
-    this.windG.gain.setTargetAtTime(0.012 + wLoad * (0.055 + 0.105 * wGust) * breathe + nightF * 0.012 + speed01 * 0.012, t, 0.25);
+    this.windG.gain.setTargetAtTime(.062 + wLoad * (.37 + .45 * wGust) * breathe + nightF * .05 + speed01 * .16, t, .25);
     // Pressure sets the register (a deeper roar as the front arrives); the gust swings the band
     // up and down around it, which is the swoop a gust makes as it passes the mast.
     this.windF.frequency.setTargetAtTime(200 + wLoad * 190 + wGust * Math.sin(t * 0.83) * 150, t, 0.4);
@@ -159,7 +360,7 @@ export class GameAudio {
     // carry. The panner follows whichever of the two is actually sounding, so the hiss you hear
     // from the cab is the one coming off the vehicle and not from the tank farm.
     const b = blast || 0;
-    this.hissG.gain.setTargetAtTime((leakActive ? 0.10 : 0) + b * 0.075, t, b ? 0.06 : 0.4);
+    this.hissG.gain.setTargetAtTime((leakActive ? .25 : 0) + b * .42, t, b ? .06 : .4);
     if (b && roverPos) this._setP(this.hissP, roverPos.x, roverPos.y + 0.5, roverPos.z);
     else if (leakActive && this.leakPos) this._setP(this.hissP, this.leakPos.x, this.leakPos.y, this.leakPos.z);
     if (padPos) this._setP(this.rumbleP, padPos.x, padPos.y + 6, padPos.z);
@@ -178,7 +379,7 @@ export class GameAudio {
     this._launchAlt = launchAlt || 0;
     // More dramatic launch rumble with deeper sub-bass
     this.rumbleG.gain.setTargetAtTime(li * 0.95 * (0.26 + 0.74 * air), t, 0.1);
-    this.rumbleToneG.gain.setTargetAtTime(li * 0.65 * (0.6 + 0.4 * air), t, 0.1);
+    this.rumbleToneG.gain.setTargetAtTime(li * .29 * (.6 + .4 * air), t, .1);
     this.rumbleF.frequency.setTargetAtTime(58 + thr * 196 * (0.34 + 0.66 * air), t, 0.25);
     this.rumbleTone.frequency.setTargetAtTime(30 + thr * 17 * (0.5 + 0.5 * air), t, 0.4);
   }
@@ -197,7 +398,7 @@ export class GameAudio {
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.linearRampToValueAtTime(vol, t0 + attack);
     g.gain.exponentialRampToValueAtTime(0.0005, t0 + dur);
-    s.connect(f); f.connect(g); g.connect(this.master);
+    s.connect(f); f.connect(g); g.connect(this.world);
     s.start(t0); s.stop(t0 + dur + 0.05);
   }
   _sub({ at = 0, dur = 1.2, f0 = 26, f1 = f0, vol = 0.3, attack = 0.05 }) {
@@ -210,7 +411,7 @@ export class GameAudio {
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.linearRampToValueAtTime(vol, t0 + attack);
     g.gain.exponentialRampToValueAtTime(0.0005, t0 + dur);
-    o.connect(g); g.connect(this.master);
+    o.connect(g); g.connect(this.world);
     o.start(t0); o.stop(t0 + dur + 0.05);
   }
   // The event sounds of a flight. Distance from the pad dims them, and so does the vehicle's own
@@ -271,18 +472,15 @@ export class GameAudio {
       this._burst({ at: 0.1, dur: 1.7, f0: 300, f1: 85, q: 0.5, vol: 0.09 * vp, attack: 0.1 });
     }
   }
+  _allow(name, gap) {
+    const t = this.ctx.currentTime;
+    if (t - (this.recent.get(name) ?? -1) < gap) return false;
+    this.recent.set(name, t);
+    return true;
+  }
   radio(kind = 'beep') {
-    if (!this.ready) return;
-    if (kind === 'good') { this.play('good', 0.35); return; }
-    if (kind === 'bad') { this.play('bad', 0.35); return; }
-    if (this.buffers.pep) { this.play('pep', 0.28); return; }
-    // fallback: soft sine pip
-    const ctx = this.ctx, t = ctx.currentTime;
-    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = 660;
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.08, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-    o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.2);
+    if (!this.ready || !this._allow('radio', .16)) return;
+    this.play(kind === 'beep' ? 'pep' : kind, kind === 'beep' ? .18 : .245, .96 + .08 * Math.random());
   }
   level() {
     if (!this.ready) return 0;
@@ -290,19 +488,40 @@ export class GameAudio {
     let s = 0; for (let i = 0; i < 24; i++) s += this.freq[i];
     return s / (24 * 255);
   }
-  cue(time = 0) { // countdown tick
+  _chime(note, delay, duration, level) {
+    const ctx = this.ctx, start = ctx.currentTime + delay;
+    for (const [ratio, vol, tail] of [[1, level, duration], [2.006, level * .2, duration * .46]]) {
+      const o = ctx.createOscillator();
+      o.frequency.value = pitch(note) * ratio;
+      const g = stage(ctx, this.sfx, 0);
+      g.gain.setValueAtTime(0, start);
+      g.gain.linearRampToValueAtTime(vol, start + .005);
+      g.gain.exponentialRampToValueAtTime(.0001, start + tail);
+      o.connect(g); o.start(start); o.stop(start + tail + .01);
+    }
+  }
+  cue(name = 0) {
+    // The title's settings and field guide can be opened before starting a
+    // drive. Build the graph in that click too, while user activation is live.
+    if (!this.ready && name === 'select') this.init().catch(() => {});
     if (!this.ready) return;
-    if (this.buffers.tick) {
-      const buf = this.buffers.tick, s = this.ctx.createBufferSource();
-      s.buffer = buf; s.playbackRate.value = 0.8;
-      const g = this.ctx.createGain(); g.gain.value = 0.22;
-      s.connect(g); g.connect(this.master); s.start(this.ctx.currentTime + time);
+    if (Number.isFinite(name)) {
+      this._chime(78, Math.max(name, 0), .221, .13);
       return;
     }
-    const ctx = this.ctx, t = ctx.currentTime + time;
-    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = 880;
-    const g = ctx.createGain(); g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-    o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.15);
+    if (name === 'boost') {
+      if (!this._allow('boost', .29)) return;
+      this._burst({ type: 'bandpass', f0: 376, f1: 2340, q: .56, vol: 1.71, attack: .046, dur: .81 });
+      this._sub({ f0: 71, f1: 227, dur: .49, vol: .193, attack: .046 });
+      return;
+    }
+    if (!Object.hasOwn(CHIMES, name) || !this._allow(name, name === 'select' ? .048 : .115)) return;
+    for (const voice of CHIMES[name]) this._chime(...voice);
+    if (name !== 'select') this.recent.set('radio', this.ctx.currentTime);
+    if (name === 'sync' || name === 'win') {
+      this._burst({ type: 'bandpass', f0: 887, f1: 218, vol: .77, attack: .02, dur: .57 });
+      this._sub({ f0: 139, f1: 73.42, vol: .133, attack: .012, dur: .76 });
+    }
   }
   setMuted(m) {
     this.muted = m;

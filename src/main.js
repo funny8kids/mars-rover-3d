@@ -1,10 +1,21 @@
+import {createOutposts} from './world/outposts.js';
+import {createFrontierLandmarks} from './world/frontierLandmarks.js';
+import {SITES,LANDMARKS} from './world/frontierPlan.js';
+import {createPatrol} from './world/patrol.js';
+import {createMarkers} from './world/markers.js';
+import {circuit,rescueRoute,patrolRadius,newPatrol,ping,stepPatrol,patrolText,siteGuide,siteColor,siteMask,visitSite,landmarkMask,scanLandmark} from './frontier.js';
+import {board,nightShift,openShift,takeOrder,advanceShift,finishShift,duration,dockRadius,shiftText} from './dispatch.js';
+import {createBays,stamp} from './world/bays.js';
+import {createTransit} from './world/transit.js';
+import { equipped,isTruck,unlock } from './ui/garage.js';
+import { freight,mineHaul,stormRelay,freightText,packageStep } from './deliveries.js';
 import * as THREE from 'three';
 import { QUALITIES, ZONES, START, RIM } from './config.js';
 import { createSky } from './world/sky.js';
 import { createTerrain, createRocks, createStones } from './world/terrain.js';
 import { Environment } from './world/environment.js';
 import { buildBase } from './world/props.js';
-import { surfaceAt, surfaceSlope } from './world/height.js';
+import { surfaceAt, surfaceSlope, surfaceType } from './world/height.js';
 import { createRover } from './vehicle/rover.js';
 import { RoverPhysics, platformAt, BODY_R, RIDE } from './vehicle/physics.js';
 import { Drone } from './vehicle/drone.js';
@@ -12,9 +23,10 @@ import { ChaseCamera } from './camera/chase.js';
 import { createInput } from './input.js';
 import { createFX, updateStorm } from './fx/particles.js';
 import { createLaunch } from './fx/launch.js';
-import { createJetPlumes } from './fx/plume.js';
+import {feedbackPool} from './fx/feedback.js';
+import {createDirector,dock} from './fx/director.js';
 import { createPadBeams } from './fx/beams.js';
-import { createStageCollars } from './fx/staging.js';
+import {updateGroundFX,emitLeak} from './fx/ground.js';
 import { StormField, createStormWall, placeStormWall } from './world/storm.js';
 import { createRimVeil } from './world/rim_veil.js';
 import { createShadowBudget } from './world/shadow_budget.js';
@@ -23,11 +35,16 @@ import { createSkidMarks } from './fx/skids.js';
 import { GameAudio } from './audio/audio.js';
 import { UI, fmtTime } from './ui.js';
 import { createMapChart } from './ui/chart.js';
-import { createRadar } from './ui/radar.js';
+import { makeGuidance,dist } from './ui/guidance.js';
+import { radioMail } from './ui/letters.js';
+import { createGates } from './ui/gates.js';
+import { tr,upgrade,loadGame,saveGame,freshStats,drive,courses,bestLap,medal,recordLap,raceFrame } from './expedition.js';
+import { loadContracts, activeContract, acceptContract, abandonContract, stepContract, contractRoute, contractText, createContractBoard, saveContracts } from './contracts.js';
+import { prefs,installShell,row } from './ui/shell.js';
 import { mountTelemetry } from './ui/telemetry.js';
-import { TutorialSystem } from './ui/tutorial.js';
 import { t, getLang, mountLangButton, onChange } from './i18n.js';
 import { STREETS, MOUTH } from './world/plan.js';
+import { enforceGeometryQuality } from './world/geometryQuality.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('scene');
@@ -41,7 +58,7 @@ const input = createInput(canvas);
 const audio = new GameAudio();
 
 let quality, qKey, post, fx, env, sky, terrain, base, rover, phys, chase, skids;
-let drone, tutorial, radar;
+let drone;
 let stormField = null, stormWall = null, lastWind = null, rimVeil = null, shadowBudget = null;
 // The exact argument the last frame handed to the audio engine. Instrument surface only: `windLoad`
 // is built inline from a value that lives inside the frame closure, so a probe cannot re-derive it
@@ -61,6 +78,7 @@ const STORM_TINT = new THREE.Color(0.055, 0.021, 0.010);
 // dust is amber and it is *saturated*: the green channel has to fall faster than the red.
 const STORM_GLOW = new THREE.Color(1.0, 0.46, 0.15);
 let started = false, paused = false;
+let geometryReport = { culled: [], warnings: [] };
 let startedAt = 0;       // performance.now() at the moment the world became interactive
 let elapsed = 0;
 const clock = new THREE.Clock();
@@ -91,7 +109,7 @@ const mAct = () => missions[activeMission]?.id;
 // charge, every restored pad becomes both a charger and a jump gate, and the base visibly
 // brightens district by district instead of all at once at the end.
 const grid = { battery: 1, online: 0, target: null, linkT: 0, dead: false, recover: 0, lowWarned: false };
-const LINK_RADIUS = 9, LINK_TIME = 4, LINK_DRAIN = 0.02, LINK_MIN = 0.12;
+const LINK_RADIUS = 11, LINK_TIME = 3.4, LINK_DRAIN = 0.012, LINK_MIN = 0.08;
 // The dust a front actually leaves behind, per surface — see 沙尘作为账本 below.
 let roverFilm = 0;
 const stormPlay = { lance: false, events: 0, phase: 'calm' };
@@ -144,35 +162,53 @@ function buildTeleportUI() {
   // answers with the reason rather than nothing happening.
   chart.canvas.addEventListener('click', e => {
     const p = chart.toWorld(e.clientX, e.clientY);
+    const site=SITES.findIndex(v=>dist(v,p)<19);
+    if(site>=0){targetSite(site);return;}
     let best = null, bd = 15;
     for (const tp of base.teleports) {
       const d = Math.hypot(tp.x - p.x, tp.z - p.z);
       if (d < bd) { bd = d; best = tp; }
     }
     if (!best) return;
-    if (best.online === false) UI.toast('⛔ 该区电网未恢复 — 光台无法成像');
-    else teleportTo(best);
+    targetPad(best);
   });
 }
 function openTeleport() {
-  if (teleOpen) return;
-  teleOpen = true;
+  if(!teleOpen)mapOuter=fieldPin>=0||Math.hypot(phys.x,phys.z)>120;
+  teleOpen = true; input.clear(); document.body.classList.add('mapping'); audio.setPaused?.(true);mapLabels();
   teleEl.classList.remove('hidden');
   const list = teleEl.querySelector('.tp-list');
-  list.innerHTML = '';
+  list.innerHTML=`<div class="regions"><button data-region="0">${tr('基地','City')}</button><button data-region="1">${tr('荒野外环','Rift road')}</button></div>`;
+  list.querySelectorAll('[data-region]').forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(+mapOuter===i));b.onclick=()=>{mapOuter=!!i;openTeleport();};
+  });
+  if(mapOuter){
+    SITES.forEach((site,i)=>{
+      const b=document.createElement('button'),live=outside&(1<<i);
+      b.className='tp-item field-site';b.style.setProperty('--site',siteColor[i]);
+      const here=live&&dist(phys,site)<8;
+      const action=here?t('你在这里'):fieldPin===i?tr('取消','Cancel'):live?tr('跃迁','Jump'):tr('导航','Route');
+      b.innerHTML=`<kbd>${i+1}</kbd><span class="tp-name">${site.id}　${tr(...site.name)}<small>${tr(...siteGuide[i])}</small></span><span class="tp-dist">${action}　${Math.round(dist(phys,site))} m</span>`;
+      b.disabled=!!here;b.onclick=()=>targetSite(i);list.appendChild(b);
+    });
+    const go=document.createElement('button');
+    go.textContent=tr('返回行动路线','Resume expedition route');go.className='tp-item';
+    go.onclick=()=>{fieldPin=-1;closeTeleport();};list.appendChild(go);
+    drawTeleMap();return;
+  }
   base.teleports.forEach((tp, i) => {
     const b = document.createElement('button');
     b.className = 'tp-item';
     const dist = Math.hypot(phys.x - tp.x, phys.z - tp.z);
     const onPad = padHere === tp;
     const live = tp.online !== false;
-    b.innerHTML = `<kbd>${i + 1}</kbd><span class="tp-name">${live ? '' : '⛔ '}${t(tp.name)}</span><span class="tp-dist">${onPad ? t('你在这里') : live ? Math.round(dist) + ' m' : t('无电')}</span>`;
-    b.disabled = onPad || !live;
-    b.onclick = () => teleportTo(tp);
+    b.innerHTML=`<kbd>${i+1}</kbd><span class="tp-name">${t(tp.name)}<small>${upgrade(tp.key)||tr('主电源 · 快速充电','Mains · rapid charge')}</small></span><span class="tp-dist">${onPad&&live?t('你在这里'):live?tr('跃迁','Jump'):tr('导航','Route')}　${Math.round(dist)} m</span>`;
+    b.disabled=onPad && live;b.onclick=()=>targetPad(tp);
     list.appendChild(b);
   });
+  drawTeleMap();
 }
-function closeTeleport() { teleOpen = false; teleEl?.classList.add('hidden'); }
+function closeTeleport() { teleOpen = false; document.body.classList.remove('mapping');audio.setPaused?.(false); input.clear(); teleEl?.classList.add('hidden'); }
 // Writing phys.x/z by hand is a claim that nothing is standing there, and until now nothing checked
 // it. The physics loop pads every collider by the rover's half-width, so an unchecked pose lands the
 // rover *inside* a wall and the very next substep fires it out — the hub charger sat 0.87 m buried
@@ -195,6 +231,7 @@ function freeLanding(x, z, maxR = 6) {
 function teleportTo(tp, opt = {}) {
   // atPad ends up standing on the charger (the battery tow has to leave the rover connected to it);
   // a normal warp arrives just off it and faces back, so the node reads as a place you came to.
+  pinned=null;selectedSite=null;chase.reset=true;
   const aim = opt.atPad ? [tp.x, tp.z] : [tp.x + 4.6, tp.z + 4.6];
   const [x, z] = freeLanding(aim[0], aim[1], opt.atPad ? 3.4 : 6);
   phys.x = x; phys.z = z; phys.y = platformAt(base.colliders, x, z) + 0.9;
@@ -228,9 +265,11 @@ function drawTeleMap() {
   // but not its plate. The contours, streets, district lettering and the hazard ring are surveyed
   // ground truth, not something the sky can scramble, and dropping them would punish the player with
   // information the fiction says they still have.
+  const active = activeContract(contractState);
   chart.draw({
     x: phys.x, z: phys.z, yaw: phys.yaw, time: elapsed,
-    teleports: base.teleports, padHere, objective: obj, samples: nav.blind ? [] : liveSamples(),
+    outside,fieldPin,teleports: base.teleports, landmarks: landmarkMask(), padHere, objective: obj, samples: nav.blind ? [] : liveSamples(),
+    route: nav.blind ? [] : contractRoute(active), routeProgress: active?.progress || 0,
     danger: leakFixed ? null : { x: base.leakPoint.x, z: base.leakPoint.z, r: 15 },
   });
 }
@@ -257,22 +296,26 @@ function autoDetect() {
   const cores = navigator.hardwareConcurrency || 4;
   if (touch && cores <= 6) return 'std';
   if (/RTX 4|RTX 5|RX 7[9]|RX 9|Apple M[3-4]/i.test(gpu)) return 'hi';
-  if (touch) return 'std';
+  if (touch || /AMD Radeon\(TM\) (Graphics|610M)|Intel|SwiftShader/i.test(gpu)) return 'std';
   return cores >= 8 ? 'hi' : 'std';
 }
 
 async function boot() {
-  setBar(4, '校准地形高度场…'); await raf(); await raf();
+  setBar(4, '正在展开地形…'); await raf(); await raf();
   sky = createSky(scene);
-  setBar(22, ' sculpting 火星孤岛 · 300m 程序化沙丘…'); await raf();
+  setBar(22, '正在展开地形…'); await raf();
   terrain = createTerrain(scene);
-  setBar(44, '撞击坑与岩石风化场…'); await raf();
-  setBar(56, '载入 Blender 建模的星舰基地资产…'); await raf();
+  setBar(44, '正在连接地面站…'); await raf();
+  setBar(56, '正在连接地面站…'); await raf();
   base = await buildBase(scene, { particles: 1 });
   // The site plan cuts its footings into the analytic ground as props are placed, which happens
   // after the terrain mesh was built. Re-survey the mesh now so what is drawn matches what physics
   // and the props were seated on — otherwise every graded lot shows a slab of dune under it.
   terrain.regrade();
+  patrolFleet=await createPatrol(scene,base);
+  markers=createMarkers(scene);
+  outposts=await createOutposts(scene,base,SITES);
+  await createFrontierLandmarks(scene,base);
   // Boulders and gravel come after that survey for the same reason: `pavedAt` and `surfaceAt` only
   // describe the engineered ground once the plan exists, and a rock's seat has to be the ground the
   // player sees. Their measured footprints then join the collision set here — a boulder you can
@@ -285,21 +328,31 @@ async function boot() {
   // boot — the storm ledger adds to it later. Counting them beats keeping a constant in sync with the
   // site list by hand: nine anchors are authored, three are deliberately buried, and a hard-coded
   // total would go stale the first time a masked site surfaces.
-  missions[2].total = liveSamples().length;
+  missions[2].total = 4;
   // A buried site is dressed, not switched off: its sand mound has to be in the very first frame,
   // because the mound is what the player later watches the wind take away.
   base.samples.forEach(dressSample);
   UI.gridInit(base.teleports);
-  setBar(74, '装配漫游车 RD-6 …'); await raf();
-  rover = await createRover(scene);
-  setBar(82, '启动火星大气模拟…'); await raf();
+  setBar(74, '漫游车自检…'); await raf();
+  transit=createTransit(scene,base);
+  bays=createBays(scene,base);
+  fleet=await Promise.all([createRover(scene),createRover(scene,true)]);
+  setBar(82, '正在同步光照…'); await raf();
   phys = new RoverPhysics(START.pos[0], START.pos[1], START.heading);
   chase = new ChaseCamera(camera);
+  selectVehicle(isTruck());
   // the camera needs the same footprint data as physics, plus ground height so it
   // may still fly over a low prop when the terrain lifts it
   chase.setColliders(base.colliders.map(c => ({ x: c.x, z: c.z, r: c.r, y: surfaceAt(c.x, c.z), top: c.top })));
-  buildGates();
+  gates=createGates(scene,base,rover);
+  mail=radioMail(scene,base,freeLanding);
   addPadBeams();
+  // Remove any accidental proxy that slipped through a prop pass before the first menu frame. The
+  // warning list is intentionally visible in the development state contract so a future art pass
+  // cannot hide an anonymous primitive behind a green build.
+  geometryReport = enforceGeometryQuality(scene);
+  if (geometryReport.culled.length) console.warn('GEOMETRY_PROXY_CULLED', geometryReport.culled);
+  if (geometryReport.warnings.length) console.info('GEOMETRY_PRIMITIVE_REVIEW', geometryReport.warnings.length);
   // Nothing in the frame may be a dead pixel. An albedo under the Mars sky's luminance renders as
   // a flat black cut-out, which is what turned the industrial frames into silhouettes. Lift every
   // opaque, unlit surface proportionally to how close to black it was, so rubber and soot stay
@@ -326,31 +379,15 @@ async function boot() {
     });
   }
   buildTeleportUI();
-  radar = createRadar();
-  document.body.appendChild(radar.canvas);
+  guidance=makeGuidance(scene,base,$('scope'));
   drone = new Drone(scene, camera);
-  tutorial = new TutorialSystem();
-  window.__drone = drone;
-  setBar(92, '链路就绪 · 等待指令');
-  await raf();
-  $('loader').classList.add('hidden');
-  $('menu').classList.remove('hidden');
-  const rec = autoDetect();
-  $('auto-tip').textContent = `${t('已根据设备自动推荐：')}${t(QUALITIES[rec].label)} ${t('画质')} · ${t('自适应')}`;
-  document.querySelectorAll('.q-card').forEach(b => {
-    if (b.dataset.q === rec) b.classList.add('rec');
-    b.onclick = () => {
-      document.querySelectorAll('.q-card').forEach(x => x.classList.remove('sel'));
-      b.classList.add('sel'); qKey = b.dataset.q;
-      $('start-btn').disabled = false;
-    };
-    if (b.dataset.q === rec) { b.classList.add('sel'); qKey = b.dataset.q; $('start-btn').disabled = false; }
-  });
+  if(import.meta.env?.MODE!=='production') window.__drone=drone;
+  qKey=prefs.quality||autoDetect();
+  setBar(92,'等待出发…');await raf();
+  $('loader').classList.add('hidden');$('menu').classList.remove('hidden');
+  $('start-btn').focus({preventScroll:true});
 }
 
-// A frame costs pixels, not device ratios: 1.5× on a laptop and 1.5× on a 4K monitor differ by
-// four times in area while the table only ever said "1.5". Solve for the ratio that fits the
-// quality tier's pixel budget at this exact window size.
 let renderCap = 1;
 function solvePixelRatio() {
   const want = Math.min(devicePixelRatio, quality.pixelRatio * renderCap);
@@ -414,31 +451,501 @@ function applyQuality() {
 }
 
 // ───────────────────────── race gates & cones ─────────────────────────
-function buildGates() {
-  const ring = ['launch', 'watch', 'comms', 'industry', 'science', 'habitat'].map(k => ZONES[k].pos);
-  const pts = ring.map((a, i) => {
-    const b = ring[(i + 1) % ring.length];
-    return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+let guidance, gates, mail, shell, campaignTime=0, lastSave=-1, savedPose=null, stats=freshStats();
+let perks=new Set(), pinned=null, campaignActive=false, notice='', noticeT=0;
+let contractState=loadContracts(0);
+let contractNoticeT=0;
+let selectedSite=null, interactDown=false, tap=false, cinematic=false;
+let tuneClock=0, tuneLatch=false, tuneTarget=null, tunePrompt='';
+let raceReturn=null, resultsShown=false;
+let patrolFleet,markers,outposts;
+let outside=siteMask(),fieldPin=-1,atSite=-1,siteTime=0,fieldPrompt='',mapOuter=false;
+let fleet,transit,bays,pitPrompt='';
+function selectVehicle(truck,paint=equipped()){
+  const selected=fleet[+!!truck];
+  if(rover!==selected){
+    if(rover){
+      selected.group.position.copy(rover.group.position);
+      selected.group.quaternion.copy(rover.group.quaternion);
+      rover.setCargo?.(false);
+    }
+    rover=selected;
+    for(const car of fleet)car.group.visible=car===selected;
+    phys.truck=!!truck;
+    gates?.useVehicle(rover);
+    skids?.reset();
+    chase.reset=true;
+  }
+  rover.setLivery(paint);
+  rover.setDust(roverFilm);
+}
+const tracks=Array.from({length:6},()=>new THREE.Vector3());
+const lab=()=>import.meta.env?.MODE!=='production' && new URLSearchParams(location.search).has('film');
+const truckTracks=tracks.slice(0,4);
+const radiusFor=()=>race.active?(race.patrol?patrolRadius:race.dispatch?dockRadius:race.cargo?(race.gates[race.idx]?.x===-16?19:11):2):fieldPin>=0?8:mAct()==='grid'?LINK_RADIUS:mAct()==='leak'?12:mAct()==='watch'?19:perks.has('science')?8:5;
+function targetRig(){
+  const available=districtRigs().filter(r=>!r.online);
+  if(!available.length) return null;
+  const nearest=available.reduce((a,b)=>dist(phys,a)<=dist(phys,b)?a:b);
+  if(dist(phys,nearest)<LINK_RADIUS) return nearest;
+  let r=available.find(v=>v.key===pinned);
+  if(!r){r=grid.online===0?available.find(v=>v.key==='launch'):nearest;pinned=r.key;}
+  return r;
+}
+function targetSample(){
+  const open=liveSamples().filter(s=>!s.taken);
+  const exposed=open.filter(s=>s.buried<SAND.DEAD);
+  const list=exposed.length?exposed:open;
+  let current=list.find(s=>s.id===selectedSite);
+  const nearest=list.reduce((a,s)=>!a || dist(phys,s)<dist(phys,a)?s:a,null);
+  if(!current || (nearest && dist(phys,nearest)+25<dist(phys,current))) current=nearest;
+  selectedSite=current?.id;return current;
+}
+function objectiveTarget(){
+  if(race.active) return race.gates[race.idx];
+  const contract = activeContract(contractState);
+  if (contract?.targets?.[contract.progress]) return contract.targets[contract.progress];
+  if(fieldPin>=0)return SITES[fieldPin];
+  if(mAct()==='grid') return targetRig();
+  if(mAct()==='samples') return targetSample();
+  if(mAct()==='leak') return base.leakPoint;
+  if(mAct()==='watch') return base.watchPos;
+  return null;
+}
+function moveTo(x,z,yaw){
+  const [a,b]=freeLanding(x,z);
+  Object.assign(phys,new RoverPhysics(a,b,yaw));
+  phys.groundY=platformAt(base.colliders,a,b);phys.y=phys.groundY+RIDE;
+  chase.reset=true;demoPin=null;
+  rescue.phase='';rescue.stillT=rescue.markT=0;
+  input.clear();
+}
+function announce(msg,sec=3.4){notice=msg;noticeT=sec;}
+function storeRun(){
+  if(!campaignActive || launchDeckOn || race.active || raceReturn || lab()) return;
+  lastSave=campaignTime;
+  if(!grid.dead && !rescue.phase) savedPose=[phys.x,phys.z,phys.yaw];
+  saveGame({time:campaignTime,pose:savedPose||[START.pos[0],START.pos[1],START.heading],power:Math.max(.15,grid.battery),day:env.dayT,
+    rigs:districtRigs().filter(r=>r.online).map(r=>r.key),stats,fieldPin,leak:leakFixed,complete:launch.phase==='done',pinned,
+    samples:base.samples.map(s=>[s.taken,s.buried,s.seen]),film:base.gridRigs.map(r=>r.film),dust:roverFilm,
+    contracts: contractState,
+    weather:{gust:stormField.gust,gustEnv:stormField.gustEnv,tick:stormField.tick,veer:stormField.veer,
+      scheduled:stormField.scheduled,pendingLead:stormField.pendingLead,dustLoad:stormField.dustLoad,phase:stormField.phase,t:stormField.t,hold:stormField.hold,edge:stormField.edge,trail:stormField.trail,
+      amplitude:stormField.amplitude,speed:stormField.speed,heading:stormField.heading,h0:stormField.h0,wx:stormField.wx,wz:stormField.wz}});
+}
+function restoreRun(save){
+  stormField.holdSky();
+  campaignActive=true;
+  if(!save){storeRun();return;}
+  contractState = save.contracts ? { ...loadContracts(save.time), ...save.contracts } : loadContracts(save.time);
+  fieldPin=SITES[save.fieldPin]?save.fieldPin:-1;
+  campaignTime=save.time;stats={...freshStats(),...save.stats,burst:0,chain:0,combo:0};
+  perks=new Set(save.rigs);pinned=save.pinned;
+  base.gridRigs.forEach((r,i)=>{
+    r.online=r.tp.online=r.key==='hub'||perks.has(r.key);
+    r.power=+r.online;r.film=save.film?.[i]||0;
   });
-  const mat = new THREE.MeshBasicMaterial({ color: 0x33ff99, transparent: true, opacity: 0.65 });
-  for (const [x, z] of pts) {
-    const g = new THREE.Group();
-    // RETAINED RUNTIME PRIMITIVE — six rings, one per zone-pair midpoint, posed off `ZONES[*].pos` at
-    // boot. `updateRace` then animates two things per frame: the ring you are aimed at is set to
-    // opacity 0.9 and spun at 1.2 rad/s, the other five sit at opacity 0.15 and 0.2 rad/s. The
-    // profile is 8x30 = 480 tris of a perfect torus, which is the one silhouette a modelling pass
-    // cannot improve on; as an asset it would be one more boot request carrying no information the
-    // procedural ring does not already carry.
-    const rin = new THREE.Mesh(new THREE.TorusGeometry(6, 0.35, 8, 30), mat.clone());
-    g.add(rin);
-    g.position.set(x, surfaceAt(x, z) + 6.5, z);
-    g.rotation.y = Math.random() * 3;
-    g.visible = false;
-    scene.add(g);
-    race.gates.push({ x, z });
-    race.rings.push(g);
+  roverFilm=save.dust||0;
+  grid.online=missions[0].n=districtRigs().filter(r=>r.online).length;
+  grid.battery=save.power;missions[0].done=grid.online===GRID_COUNT;
+  leakFixed=missions[1].done=!!save.leak;
+  base.samples.forEach((s,i)=>{
+    if(!save.samples[i]) return;
+    [s.taken,s.buried,s.seen]=save.samples[i];s.group.visible=!s.taken;dressSample(s);
+  });
+  samplesTaken=missions[2].n=base.samples.filter(s=>s.taken).length;
+  missions[2].done=samplesTaken>=missions[2].total;
+  missions[3].done=!!save.complete;
+  activeMission=missions.findIndex(m=>!m.done);
+  if(activeMission<0) activeMission=missions.length;
+  launchArmed=mAct()==='watch';
+  if(save.complete){
+    unlock(4);launch.phase='done';resultsShown=true;dock(base.launchRig,true);stormField.freeSky();
+  } else if(save.weather) {
+    Object.assign(stormField,save.weather);
+    stormField.hold=save.weather.hold??Infinity;
+  }
+  env.dayT=save.day;moveTo(...save.pose);
+  announce(tr('行动记录已恢复','Expedition restored'),2);
+}
+function missionSummary(){
+  if(race.active) return row('赛段','Course',tr(...(race.cargo||race.route).name))+row('计时','Time',fmtTime(race.t));
+  return row('反应桩','Reactors',grid.online+' / '+GRID_COUNT)+row('样本','Samples',samplesTaken+' / '+missions[2].total)+
+    row('里程','Distance',Math.round(stats.distance)+' m')+row('最高速度','Top speed',Math.round(stats.max)+' km/h');
+}
+const contractBoard = createContractBoard({
+  getState: () => contractState,
+  onAccept: id => {
+    contractState = acceptContract(contractState, id);
+    if (contractState.active) {
+      const c = contractState.active;
+      UI.toast(tr(`委托已接取 · ${c.title[0]}`, `Contract accepted · ${c.title[1]}`), 2400);
+      audio.cue('sync');
+      shell?.close?.();
+      if (started && paused) resume();
+    }
+  },
+  onAbandon: () => {
+    contractState = abandonContract(contractState);
+    UI.toast(tr('委托已放弃 · 可重新选择路线', 'Contract abandoned · choose a new route'), 2200);
+    shell?.refresh?.();
+  },
+});
+function refreshContractSol(){
+  const next = loadContracts(campaignTime);
+  // Preserve a live contract while rotating the inactive offers at the next Sol.
+  contractState = next.active ? { ...contractState, sol: next.sol } : next;
+}
+function freeze(){
+  if(document.pointerLockElement){document.exitPointerLock();drone.mouseEnabled=false;}
+  paused=true;input.clear();audio.setPaused?.(true);document.body.classList.add('covered');storeRun();
+}
+function resume(){
+  paused=false;input.clear();audio.setPaused?.(false);document.body.classList.remove('covered');lastTs=performance.now();
+}
+function returnHome(){
+  storeRun();campaignActive=false;location.reload();
+}
+function beginTrial(index){
+  if(!raceReturn){
+    storeRun();
+    raceReturn={truck:phys.truck,pose:[phys.x,phys.z,phys.yaw],stats,day:env.dayT,hold:env.dayHold,field:{...stormField},perks,nav:{...nav}};
+  }
+  patrolFleet.reset();
+  const patrol=index===7?newPatrol():null;
+  const cargo=(index>=3&&index<=7)||index===9;
+  const dispatch=index===6?openShift():null;
+  const truck=!!dispatch||raceReturn.truck;
+  selectVehicle(truck);
+  rover.setCargo?.((index>=3&&index<6)||index===9);
+  board(dispatch,acceptOrder);
+  UI.countdown(null);
+  const mineRun=index===5&&atSite===2;
+  const course=patrol?rescueRoute:index===8?circuit:index===9?stormRelay:dispatch?nightShift:index>=3?(mineRun?mineHaul:freight(index-3)):courses[index];
+  Object.assign(race,{patrol,route:course,dispatch,truck,num:0,cargo:cargo?course:null,integrity:100,hold:0,hitDelay:0,course:index,active:true,idx:0,t:0,gates:course.path.map(([x,z])=>({x,z})),trace:[],splits:[],best:bestLap(index,truck),ready:dispatch||patrol?0:2.8,split:'',splitT:0});
+  stats=freshStats();perks=new Set();gates.apply({...race,active:false},null);
+  stormField.holdSky();stormField.amplitude=stormField.speed=stormField.dustLoad=0;
+  if(index===5||index===9)stormField.force('front');
+  Object.assign(nav,{lock:1,blind:false});env.dayT=course.day;env.dayHold=true;
+  const [x,z]=course.start;
+  moveTo(x,z,dispatch?Math.PI/2:Math.atan2(race.gates[0].x-x,race.gates[0].z-z));
+  document.body.classList.add('racing');
+  $('toast').classList.remove('show');noticeT=0;resume();
+}
+function leaveTrial(){
+  if(raceReturn){
+    patrolFleet.reset();race.active=false;race.cargo=race.dispatch=race.patrol=null;gates.apply(race,null);
+    board(null);rover.setCargo?.(false);
+    selectVehicle(raceReturn.truck);
+    outside=siteMask();stats=raceReturn.stats;perks=raceReturn.perks;
+    env.dayT=raceReturn.day;env.dayHold=raceReturn.hold;
+    Object.assign(stormField,raceReturn.field);Object.assign(nav,raceReturn.nav);
+    moveTo(...raceReturn.pose);raceReturn=null;noticeT=0;
+    document.body.classList.remove('racing');UI.countdown(null);
+    if(!campaignActive){returnHome();return;}
+  }
+  resume();
+}
+function acceptOrder(index){
+  if(!race.active||paused||!race.dispatch)return;
+  const to=takeOrder(race.dispatch,index,stats.drift);
+  if(!to)return;
+  race.gates=[to];
+  board(null);input.clear();tap=false;
+  audio.cue('sync');rover.setCargo?.(true);
+}
+onChange(()=>{if(race.active&&race.dispatch)board(race.dispatch,acceptOrder);});
+function updateShift(dt){
+  const s=race.dispatch;
+  if(!s.job)return;
+  const step=Math.min(dt,duration+s.extra-race.t);
+  race.t+=step;
+  env.dayT=nightShift.day+.145*race.t/duration;
+  const result=advanceShift(s,phys,stats.drift,step);
+  if(result){
+    if(result.firstTour)s.extra=8;
+    if(s.count===1)s.award=unlock(2);
+    for(const i of s.count===1?[0,s.at]:[s.at]){
+      const mark=stamp(i,unlock);
+      if(mark?.award){s.rare=mark.award;UI.toast(s.rare,2600);}
+    }
+    stats.boost=Math.min(1,stats.boost+.5);
+    audio.cue(result.earned?'checkpoint':'select');
+    race.gates=[];rover.setCargo?.(false);
+    input.clear();tap=false;
+    if(race.t<duration+s.extra)board(s,acceptOrder);
+  }
+  if(race.t<duration+s.extra)return;
+  race.active=false;
+  const pb=finishShift(s);
+  audio.cue(s.count?'win':'miss');
+  const bonus=[s.award,s.rare].filter(Boolean).join('　');
+  shell.report(`<h2>${s.score} PT　${tr('夜班结束','Shift over')}</h2>`+
+    row('完成委托','Orders delivered',s.count)+row('最长达标连击','Longest streak',s.bestChain)+
+    row('历史最高分','Personal best',Math.max(s.score,s.best))+
+    (pb||bonus?`<p>${pb?tr('刷新纪录','New record'):''}　${bonus}</p>`:'')+
+    `<button id="retry">${tr('再来一班','New shift')}</button>`);
+  resultActions('cargo');
+}
+function updatePatrol(dt){
+  const s=race.patrol,n=s.count,result=stepPatrol(race,phys,dt,stats,audio);
+  if(s.count>n)outside=siteMask();
+  env.dayT=rescueRoute.day+Math.min(.166,race.t*.0012);
+  patrolFleet.update(dt,elapsed,s,phys);
+  if(!result)return;
+  outside=siteMask();race.active=false;
+  audio.cue(result.won?'win':'miss');
+  const award=result.won?unlock(7):'';
+  shell.report(`<h2>${tr(...(result.won?['全员返航','All units safe']:['搜救结束','Patrol over']))}</h2>`+
+    row('安全返航','Recovered',s.count+' / 4')+row('剩余时间奖励','Time bonus',result.timeBonus+' PT')+
+    row('得分','Score',s.score+' PT')+row('最佳纪录','Best',Math.max(s.score,s.best)+' PT')+
+    (award?`<p>${award}</p>`:'')+
+    `<button id="retry">${tr('再次出发','Fly again')}</button>`);
+  resultActions('races');
+}
+function updateRace(dt){
+  if(!race.active) return;
+  if(race.patrol)return updatePatrol(dt);
+  if(race.dispatch)return updateShift(dt);
+  if(race.ready>0){
+    race.ready-=dt;const n=Math.ceil(race.ready);
+    if(n!==race.num){audio.cue();race.num=n;}
+    UI.countdown(n>0?n:null);if(!race.cargo)gates.apply(race,null);return;
+  }
+  race.t+=dt;race.splitT-=dt;
+  if(race.cargo){
+    const result=packageStep(race,phys,dt,audio);
+    if(result){
+      race.active=false;
+      audio.cue(result.failure?'miss':'win');
+      const mineRun=!result.failure&&race.course===5;
+      const stormPerfect=!result.failure&&race.course===9&&race.integrity>=100;
+      if(mineRun)result.score+=300;
+      if(stormPerfect)result.score+=450;
+      const award=result.failure?'':unlock(2);
+      const bonus=stormPerfect?tr('风暴无损转运奖励 +450 PT','Storm relay perfect bonus +450 PT'):mineRun?tr('深井矿石回收奖励 +300 PT','Mine ore recovery bonus +300 PT'):award;
+      shell.report(`<h2>${result.failure?tr('配送中断','Delivery failed'):tr('货物已送达','Delivered')}</h2>`+
+        row('委托','Job',tr(...race.cargo.name))+row('用时','Time',fmtTime(race.t))+
+        row('货物完好度','Integrity',Math.ceil(race.integrity)+'%')+row('得分','Score',result.score)+
+        `<p>${result.failure?(race.integrity<=0?tr('货物已损坏 · 转弯前减速','Cargo lost · brake before corners'):tr('已超时 · 用冲刺穿越直道','Out of time · boost on straights')):bonus}</p><button id="retry">${tr('再跑一次','Try again')}</button>`);
+      resultActions('cargo');
+    }
+    return;
+  }
+  const ghost=raceFrame(race,phys);
+  const target=race.gates[race.idx];
+  const prevGate=race.gates[race.idx-1],from=race.route.start;
+  const yaw=Math.atan2(target.x-(prevGate?.x??from[0]),target.z-(prevGate?.z??from[1]));
+  const dx=phys.x-target.x,dz=phys.z-target.z;
+  if(Math.abs(dx*Math.sin(yaw)+dz*Math.cos(yaw))<1.65 && Math.abs(dx*Math.cos(yaw)-dz*Math.sin(yaw))<5.95){
+    race.splits.push(race.t);stats.boost=Math.min(1,stats.boost+.21);
+    const prev=race.best?.splits?.[race.idx];
+    race.split=prev?((race.t>prev?'+':'')+(race.t-prev).toFixed(2)+' s'):fmtTime(race.t);
+    race.splitT=1.55;
+    race.idx++;if(race.idx<race.gates.length)audio.cue('checkpoint');
+    for(let i=0;i<22;i++) fx.spark.emit(phys.x,phys.y+1,phys.z,(Math.random()-.5)*9,Math.random()*6,(Math.random()-.5)*9,.65,1.4);
+    if(race.idx===race.gates.length){
+      race.active=false;
+      const pb=recordLap(race), c=race.route;
+      audio.cue('win');
+      const award=race.t<=c.par[0]?unlock(3):'';
+      shell.report(`<h2>${medal(c,race.t)}　${fmtTime(race.t)}</h2>`+
+        row('赛段','Course',tr(...c.name))+row('最佳纪录','Best time',fmtTime(pb?race.t:race.best.time))+
+        row('最高速度','Top speed',Math.round(stats.max)+' km/h')+row('漂移里程','Drift distance',Math.round(stats.drift)+' m')+
+        (award?`<p>${award}</p>`:'')+(pb?`<p>${tr('新的个人纪录 · 残影已更新','Personal best · ghost updated')}</p>`:'')+
+        `<button id="retry">${tr('再跑一次','Race again')}</button>`);
+      resultActions('races');
+    }
+  }
+  gates.apply(race,ghost && dist(ghost,phys)>2.6?ghost:null);
+}
+function resultActions(page){
+  $('continue').textContent=campaignActive?tr('返回行动','Return to expedition'):tr('选择挑战','Challenges');
+  if(!campaignActive)$('continue').onclick=()=>shell.open(page,'home');
+}
+function fieldService(dt){
+  const i=SITES.findIndex(site=>dist(phys,site)<8);
+  fieldPrompt='';
+  if(i!==atSite){atSite=i;siteTime=0;}
+  if(i<0){
+    // Authored landmarks carry a collision ring, so the rover can stop just outside the
+    // hardstand without clipping the telescope, dish, or crane. Keep the scan radius wider
+    // than that ring so every authored landmark remains reachable in normal driving.
+    const li=LANDMARKS.findIndex(lm=>dist(phys,lm)<12);
+    if(li<0){siteTime=0;return;}
+    if(siteTime<1){
+      siteTime=phys.speed<1.55?siteTime+dt:0;
+      if(siteTime<1){fieldPrompt=tr(...LANDMARKS[li].name)+tr('　空格停车扫描 ','　Space to stop and scan ')+Math.floor(100*siteTime)+'%';return;}
+    }
+    const known=landmarkMask()&(1<<li);
+    fieldPrompt=known?tr(...LANDMARKS[li].name)+tr('　已记录','　Recorded'):tr('E 扫描 '+LANDMARKS[li].name[0],'E Scan '+LANDMARKS[li].name[1]);
+    if(tap&&!shell.page&&!known){
+      if(scanLandmark(li)){
+        grid.battery=Math.min(1,grid.battery+.08);stats.boost=1;stats.chain++;
+        UI.toast(tr('✦ 地标记录完成　+8% 电力','✦ Landmark logged　+8% power'),1800);
+        audio.cue('checkpoint');
+      }
+      tap=false;
+    }
+    return;
+  }
+  const site=SITES[i];
+  if(siteTime<1){
+    siteTime=phys.speed<1.55?siteTime+dt:0;
+    if(siteTime<1){
+      fieldPrompt=tr(...site.name)+tr('　空格停靠 ','　Space to dock ')+Math.floor(100*siteTime)+'%';
+      return;
+    }
+    outside=visitSite(i);audio.cue('sync');
+    stats.boost=1;stats.cooling=false;
+    if(i===2)roverFilm=0;
+    if(fieldPin===i)fieldPin=-1;
+    grid.battery=Math.min(1,i===1?1:grid.battery+.28);
+    UI.toast(tr(...site.name)+tr('　跃迁已就绪','　Travel online'),1800);
+  }
+  grid.battery=Math.min(1,grid.battery+dt*.145);
+  fieldPrompt=i===0||i===3?tr('E 荒野救援　M 地图','E Lost signal　M Map'):i===2?tr('E 深井运输　M 地图','E Mine haul　M Map'):tr('E 环线计时　M 地图','E Rift circuit　M Map');
+  if(tap&&!shell.page)beginTrial(i===0||i===3?7:i===2?5:8);
+}
+function targetSite(i){
+  if(!SITES[i])return;
+  const p=SITES[i];
+  if((outside&(1<<i))&&dist(phys,p)<8)return;
+  if(!(outside&(1<<i))){
+    fieldPin=fieldPin===i?-1:i;
+    closeTeleport();noticeT=0;
+  }else{
+    fieldPin=-1;closeTeleport();
+    moveTo(p.x,p.z,Math.atan2(-p.z,p.x));audio.cue('sync');
+    announce(tr(...p.name),1.4);
   }
 }
+function targetPad(tp){
+  if(!tp) return;
+  fieldPin=-1;
+  if(tp.online===false){
+    pinned=tp.key;closeTeleport();announce(upgrade(tp.key),2.5);
+  }else teleportTo(tp,{atPad:true});
+}
+function mapLabels(){
+  teleEl.querySelector('.tp-title').textContent=tr('地面站　/　路线与跃迁','Stations / navigation');
+  teleEl.querySelector('.tp-tip').textContent=mapOuter?tr('按 1–4 选站，停稳后解锁跃迁。Tab 切换区域，Esc 返回。','1–4 select · Park to unlock · Tab region · Esc back'):tr('按 1–7 导航或跃迁。Tab 切换荒野外环，Esc 返回。','1–7 route or jump · Tab for Rift road · Esc back');
+}
+function tune(dt,key,repair=false){
+  if(tuneTarget!==key){tuneTarget=key;tuneClock=0;tuneLatch=false;}
+  tuneClock+=dt;if(tuneLatch && !repair){$('sync').hidden=true;return false;}
+  const n=repair?stats.fixes:0;
+  const mid=repair?[.33,.72,.5][n]:.58;
+  const half=repair?.155-n*.018:.155;
+  const u=1-Math.abs((tuneClock*(repair?.79+.09*n:.94))%2-1);
+  tunePrompt=repair?tr('锁定阀门','Lock valve')+'  '+(n+1)+' / 3':tr('精准并网','Quick sync');
+  $('tune').textContent=tunePrompt+'　·　'+tr('亮区按 E','Tap E on mint');
+  $('sync').hidden=false;
+  const bar=$('sync').querySelector('b');
+  bar.style.left=(mid-half)*100+'%';bar.style.width=2*half*100+'%';
+  $('sync').querySelector('i').style.left=u*100+'%';
+  if(!tap || tuneLatch)return false;
+  const hit=Math.abs(mid-u)<=half;
+  if(!repair) tuneLatch=true;
+  if(!hit){stats.miss++;audio.cue('miss');UI.toast(tr('偏离亮区','Off target'),750);}
+  else {audio.cue('sync');tuneClock=0;}
+  return hit;
+}
+function displayFlight(dt){
+  const target=objectiveTarget(), d=target?dist(phys,target):0;
+  const hide=launchDeckOn||photo.on||drone.active;
+  const searching=race.active&&race.patrol?.search&&!race.patrol.lock;
+  guidance.update({target:searching?null:target,phys,camera,time:elapsed,hide,racing:race.active,radius:radiusFor(),blind:nav.blind,cargo:!!race.cargo,assist:prefs.assist});
+  if(hide) {
+    $('controls').textContent=drone.active?tr('WASD 飞行　空格 / Shift 升降　右键转向　C 快门　V 回收','WASD move · Space / Shift altitude · RMB orbit · C shoot · V return'):'';
+    return;
+  }
+  let tag='',goal='',task='',help='',context='',progress=0;
+  const km=phys.speed*3.6;
+  if(race.active&&race.patrol){
+    ({tag,goal,task,help,context,progress}=patrolText(race,phys));
+  }else if(race.active&&race.dispatch){
+    ({tag,goal,task,help,context,progress}=shiftText(race,phys));
+  }else if(race.active && race.cargo){
+    ({tag,goal,task,help,context,progress}=freightText(race,phys));
+  }else if(race.active){
+    const c=race.route;
+    tag=tr(...c.name)+'  /  '+race.idx+' · '+race.gates.length;
+    goal=fmtTime(race.t);
+    task=tr('金牌目标  ','Gold  ')+fmtTime(c.par[0])+(race.splitT>0?'    /    '+race.split:'');
+    help=race.ready>0?tr('穿过金色门架 · 过门回充','Hit gold gates to recharge'):tr('Shift 冲刺　空格 漂移　R 重试','Shift boost　Space drift　R retry');
+    progress=race.idx/race.gates.length;
+  } else if(mAct()==='grid'){
+    tag=tr('01　恢复供电','01　RESTORE POWER')+'   '+grid.online+' / '+GRID_COUNT;
+    goal=target?t(target.name):tr('全区供电','Power restored');
+    task=grid.online===0?tr('驶进青圈刹停，给星舰供电','Stop in the mint circle to restore power'):target?upgrade(target.key):'';
+    progress=grid.online/GRID_COUNT;
+    if(grid.linkT>0){
+      context=tr('保持停车 · 自动并网 ','Stay parked · linking ')+Math.round(100*grid.linkT/LINK_TIME)+'%';
+      progress=grid.linkT/LINK_TIME;
+    }else if(grid.target && grid.battery<=LINK_MIN) context=tr('电量不足 · 按 M 跃迁补电','Low power · M to recharge');
+    else if(d<radiusFor()+Math.max(3,phys.speed*.4)) context=tr('按住空格刹停，连接反应桩','Hold Space to stop and link');
+    else if(!stats.started || !grid.online) help=tr('W 前进　A D 转向　空格 刹停','W drive　A D steer　Space stop');
+    else if(grid.online<3) help=tr('Shift 冲刺　空格 漂移蓄能','Shift boost　Space drift to recharge');
+  }else if(mAct()==='leak'){
+    tag=tr('02　推进剂泄漏','02　PROPELLANT LEAK');goal=tr('封闭三道阀门','Seal three valves');
+    task=tr('驶近白雾，刹停后按提示校准','Park at the white plume to calibrate');
+    progress=stats.fixes/3;
+    if(d<12)context=phys.speed>=1.6?tr('空格 刹停','Space to stop'):tr('跟随指针 · 每次锁定保留进度','Time each lock · progress is kept');
+  }else if(mAct()==='samples'){
+    tag=tr('03　回收晶体','03　COLLECT CRYSTALS')+'   '+samplesTaken+' / '+missions[2].total;
+    goal=target?siteName(target):tr('样本入库','Samples aboard');
+    task=tr('自选四处 · 连续采集可恢复电量','Choose four · chain pickups to recharge');
+    progress=samplesTaken/missions[2].total;
+    if(target?.buried>=SAND.DEAD)context=tr('靠近后长按 F 吹开覆沙','Hold F near the site to clear sand');
+    else if(stats.combo>0) help=tr('连采','Chain')+' ×'+stats.chain+'　 /　'+Math.ceil(stats.combo)+' s';
+  }else if(mAct()==='watch'){
+    tag=tr('04　最后的窗口','04　FINAL WINDOW');goal=tr('送达发射观礼台','Return to the deck');
+    task=tr('抵达后按 E 快进至发射窗口','Press E at the deck to launch');
+    if(d<19)context=tr('E　交付样本并发射','E　Deliver samples & launch');
+  }else if(mail.listening){
+    ({tag,goal,task,progress,context,help}=mail.hud(phys));
+  }else{
+    tag=tr('行动完成','EXPEDITION COMPLETE');goal=tr('自由探索','Free drive');
+    task=tr('R 计时挑战　V 无人机　P 拍照','R Trials　V Drone　P Photo');progress=1;
+  }
+  if(!race.active&&fieldPin>=0){
+    const site=SITES[fieldPin];
+    tag=tr('荒野外环　/　','RIFT　/　')+site.id;
+    goal=tr(...site.name);task=tr('停车激活跃迁点','Stop to unlock fast travel');
+    help=tr('M 更换路线　空格 刹停','M reroute　Space brake');
+    progress=atSite===fieldPin?Math.min(1,siteTime):0;context='';
+  }
+  const active = activeContract(contractState);
+  if (active && !race.active) {
+    const ct = contractText(active), target = active.targets[active.progress];
+    tag = tr('远征委托　/　', 'CONTRACT　/　') + ct.title;
+    goal = target ? tr(...target.name) : ct.title;
+    task = ct.brief;
+    progress = active.progress / active.targets.length;
+    help = target ? tr(`路线目标 ${active.progress + 1}/${active.targets.length}　M 查看地图`, `Route target ${active.progress + 1}/${active.targets.length}　M open map`) : '';
+    if (target && dist(phys, target) < (target.kind === 'landmark' ? 12 : 16)) {
+      context = active.mode === 'scan' ? tr('停车后按 E 扫描', 'Stop and press E to scan')
+        : active.mode === 'collect' ? tr('按 E 确认回收', 'Press E to collect')
+          : active.mode === 'storm' ? tr('在风暴中按 E 确认交付', 'Press E to confirm in the storm')
+            : tr('停稳后按 E 确认巡检', 'Stop and press E to confirm inspection');
+    }
+  }
+  if(!race.active&&fieldPrompt)context=fieldPrompt;
+  if(!race.active && !context && pitPrompt)context=pitPrompt;
+  if(!race.active && !context && padHere?.online && km<5)context=tr('正在充电　M 跃迁','Charging　M fast travel');
+  if(!race.active && !context && roverFilm>.08) help=tr('长按 F 清除积尘','Hold F to clear dust');
+  if(noticeT>0){noticeT-=dt;if(!context)context=notice;}
+  if(!help && !context && !race.active && lastInfoZone && km<5 && !grid.target)help=t(lastInfoZone.name)+'　 /　'+tr('P 拍照','P Photo');
+  const paint=(id,val)=>{const node=$(id);if(node.textContent!==val)node.textContent=val;};
+  paint('stage',tag);paint('goal',goal);paint('task',task);paint('controls',help);paint('context',context);
+  $('brief').querySelector('i').style.width=progress*100+'%';
+  $('jet').querySelector('i').style.width=stats.boost*100+'%';
+  $('jet').querySelector('span').textContent=stats.cooling?'COOL':phys.drifting?'DRIFT':'BOOST';
+  $('tele-fab').textContent=tr('M　地图','M　Map');
+  $('tele-fab').classList.remove('hidden');
+}
+
 // The pad's flood shafts. `fx/beams.js` poses them off the deck's own ring of lenses; what lives
 // here is only the coupling, because whether a beam is lit at all is a weather question and the
 // weather is this file's. Clean night air carries a faint column, and a sandstorm is the weather that
@@ -466,63 +973,23 @@ function renderMissions() {
 // so the last beat sends one across the pad and the countdown waits for it.
 // `lead` is the seconds of warning the top bar counts down before the wall commits, and it is generous
 // on purpose: the player has to be able to *choose* to be somewhere when it arrives.
-const STORM_BEAT = {
-  samples: { lead: 165, text: '▸ 气象预警：一场沙暴将在 {time} 后穿过基地 — 它会改写样本点' },
-  launch: { lead: 120, text: '▸ 最后一场沙暴 {time} 后压过基地 — 等发射窗口（晴空＋日落）开启，星舰才会点火' },
-};
 const stormBeat = { fired: [], at: 0 };
-function fireStormBeat(name) {
-  const beat = STORM_BEAT[name];
-  if (!beat) return;
-  stormBeat.fired.push(name);
-  stormBeat.at = elapsed;
-  stormField.arm(beat.lead);
-  // Two toasts cannot share one slot, so the forecast waits out the objective line it follows.
-  setTimeout(() => UI.toast(
-    t(beat.text).replace('{time}', mmss(beat.lead)), 5200), 3600);
-}
-
-function advanceMission() {
-  while (activeMission < missions.length && missions[activeMission].done) activeMission++;
+function advanceMission(){
+  while(activeMission<missions.length&&missions[activeMission].done)activeMission++;
   renderMissions();
-  const id = mAct();
-  if (id === 'leak') { UI.toast('▸ 新任务：储罐区检测到推进剂泄漏，靠近白雾长按 E'); audio.radio('beep'); }
-  if (id === 'samples') {
-    UI.toast(t('▸ 新任务：采集 {total} 块火星样本（发光晶体处）').replace('{total}', missions[2].total));
-    audio.radio('beep');
-    fireStormBeat('samples');
+  if(mAct()==='leak') UI.toast(tr('电网恢复 · 储罐区发来泄漏警报','Power restored · leak at the tank farm'));
+  if(mAct()==='samples'){
+    stormBeat.fired.push('samples');stormBeat.at=elapsed;
+    if(stormField.phase==='calm')stormField.arm(48);
+    UI.toast(tr('阀门锁定 · 在风暴中取回四份晶体','Valves sealed · retrieve four crystals'));
   }
-  if (id === 'watch') {
-    launchArmed = true;
-    UI.toast('▸ 任务链完成 — 发射窗口开启，返回观礼台');
-    audio.radio('good');
-    fireStormBeat('launch');
+  if(mAct()==='watch'){
+    launchArmed=true;
+    UI.toast(tr('载荷齐备 · 返回观礼台交付','Cargo secured · return to the viewing deck'));
   }
-  if (activeMission >= missions.length) UI.arrowAngle(phys, null);
-}
-function objectiveTarget() {
-  const id = mAct();
-  if (id === 'grid') {
-    const r = base.gridRigs.find(r => r.power < 0.99 && r.key !== 'hub');
-    return r ? new THREE.Vector3(r.x, surfaceAt(r.x, r.z) + 2, r.z) : null;
-  }
-  if (id === 'leak' && !leakFixed) return base.leakPoint;
-  if (id === 'samples') {
-    // The nearest site you can actually work, not the first one in the list: a front can put a drift
-    // over whichever crystal the chain would otherwise walk you to, and an arrow that parks you on a
-    // drift for two minutes is an arrow that is wrong. Buried ones stay in the running as a fallback,
-    // because uncovering one is a drive, not a wait.
-    const open = liveSamples().filter(s => !s.taken);
-    const nearest = list => list.reduce((a, s) => !a ||
-      Math.hypot(phys.x - s.x, phys.z - s.z) < Math.hypot(phys.x - a.x, phys.z - a.z) ? s : a, null);
-    const s = nearest(open.filter(x => x.buried < SAND.DEAD)) || nearest(open);
-    return s ? new THREE.Vector3(s.x, surfaceAt(s.x, s.z) + 1, s.z) : null;
-  }
-  if (id === 'watch') return base.watchPos;
-  return null;
+  storeRun();
 }
 
-// ───────────────────────── battery + grid simulation ─────────────────────────
 function districtRigs() { return base.gridRigs.filter(r => r.key !== 'hub'); }
 
 function updateGrid(dt, st) {
@@ -534,14 +1001,15 @@ function updateGrid(dt, st) {
   }
 
   // ── drain: the drivetrain, the lamps and the relay are all the same battery
-  let use = 0.0015 + 0.006 * phys.enginePower + 0.00012 * phys.speed;
-  if (st.nightF > 0.05) use += 0.0025 * st.nightF;
+  let use = (0.00055+0.004*phys.enginePower+0.00009*phys.speed)*(perks.has('industry')?.5:1);
+  if (st.nightF > 0.05) use += 0.0006 * st.nightF;
   if (grid.target && grid.linkT > 0) use += LINK_DRAIN;
+  if(race.active || launchDeckOn) use=0;
   grid.battery = Math.max(0, grid.battery - use * dt);
 
   // ── charge: the hub tap is mains power, the outer pads are solar and die with the dust
   const pad = padHere && padHere.online ? padHere : null;
-  if (pad && phys.speed < 1.4 && !grid.dead) {
+  if (pad && !race.active && phys.speed < 1.4 && !grid.dead) {
     // st.stormF alone was the dust sitting *on top of the panel*, which is zero while a front is
     // still a kilometre out — so an array in full view of a wall of dust kept generating at noon.
     // sunShade is the column between the panel and the sun, which is what actually sets the yield.
@@ -559,7 +1027,7 @@ function updateGrid(dt, st) {
   }
 
   if (grid.battery <= 0 && !grid.dead) {
-    grid.dead = true; grid.recover = 3; grid.linkT = 0;
+    stats.tows++;grid.dead = true; grid.recover = 3; grid.linkT = 0;
     UI.toast('⚡ 电力耗尽 — 自动回收程序已呼叫，3 秒后拖回中央广场');
     audio.radio('bad');
   }
@@ -587,16 +1055,18 @@ function updateGrid(dt, st) {
   // ── linking: park beside a dark tap and hold; walking away bleeds the progress back
   let tgt = null, bd = LINK_RADIUS;
   for (const r of rigs) {
-    if (r.online) continue;
+    if (r.online || race.active || drone.active) continue;
     const d = Math.hypot(phys.x - r.x, phys.z - r.z);
     if (d < bd) { bd = d; tgt = r; }
   }
   grid.target = tgt;
   const canHold = !grid.dead && !!tgt && phys.speed < 1.6 && grid.battery > LINK_MIN;
   if (canHold) {
-    grid.linkT = Math.min(LINK_TIME, grid.linkT + dt);
-    tgt.power = Math.max(tgt.power, grid.linkT / LINK_TIME);
-    if (tgt !== grid.link && !tgt.announced) { grid.link = tgt; tgt.announced = true; UI.toast(t('◈ 开始并网 — 停在{name}反应桩旁保持不动 4 秒').replace('{name}', t(tgt.name))); }
+    if(grid.link!==tgt){grid.link=tgt;grid.linkT=tgt.power*LINK_TIME;}
+    const quick=tune(dt,tgt.key);
+    grid.linkT=quick?LINK_TIME:Math.min(LINK_TIME,grid.linkT+dt);
+    tgt.power=grid.linkT/LINK_TIME;
+    if(quick){stats.perfect++;stats.boost=1;if(stats.perfect===3)announce(unlock(1));}
     if (grid.linkT >= LINK_TIME) {
       tgt.online = true; tgt.power = 1; tgt.announced = false; grid.linkT = 0; grid.link = null;
       tgt.tp.online = true;   // the rig lights the district's jump gate — the pad reads its state off tp.online
@@ -606,14 +1076,19 @@ function updateGrid(dt, st) {
         const a = Math.random() * 6.283, s = 3 + Math.random() * 6;
         fx.spark.emit(tgt.x, 0.8, tgt.z, Math.sin(a) * s, 2 + Math.random() * 4, Math.cos(a) * s, 0.9, 2);
       }
-      shockWave(tgt.x, surfaceAt(tgt.x, tgt.z) + 0.5, tgt.z);
-      UI.toast(t('✔ {name}已复电 — 光台跃迁解锁（{n}/{total}）').replace('{name}', t(tgt.name)).replace('{n}', done).replace('{total}', GRID_COUNT));
+      confirmArea(tgt.x, surfaceAt(tgt.x, tgt.z) + 0.5, tgt.z);
+      perks.add(tgt.key);pinned=null;
+      grid.online=done;tuneTarget=null;$('sync').hidden=true;
+      if(perks.has('launch'))grid.battery=Math.min(1,grid.battery+.18);
+      UI.toast((quick?tr('精准并网  /  ','Perfect  /  '):tr('已解锁  /  ','Unlocked  /  '))+upgrade(tgt.key));
+      storeRun();
       if (mAct() === 'grid') { missions[0].n = done; renderMissions(); }
       if (done >= GRID_COUNT) onGridComplete();
     }
   } else {
-    grid.linkT = Math.max(0, grid.linkT - dt * 1.6);
+    grid.linkT = 0;
     grid.link = null;
+    if(mAct()==='grid')tuneTarget=null;
     for (const r of rigs) if (!r.online) { r.power = Math.max(0, r.power - dt * 0.28); if (r.power < 0.05) r.announced = false; }
   }
 
@@ -833,7 +1308,8 @@ function dressSample(s) {
 function updateSand(dt) {
   for (const s of base.samples) {
     if (s.taken) continue;
-    let b = s.buried;
+    let b=s.buried;
+    if(input.inp.keys.has('KeyF') && dist(phys,s)<11 && grid.battery>FILM.LANCE_MIN)b-=dt*.7;
     // Wind strong enough to carry sand, at this exact ground: the storm's own finger pattern, so the
     // same crossing scours one site and drops load on the next one hundred metres along.
     const wind = stormField.local(s.x, s.z);
@@ -855,7 +1331,7 @@ function updateSand(dt) {
       // number of sites the field can actually yield, or the last leg is unreachable by definition.
       if (s.buried < SAND.DEAD) {
         s.seen = true;
-        if (!missions[2].done) { missions[2].total++; renderMissions(); }
+        if (!missions[2].done) renderMissions();
         UI.toast(t('✦ 沙暴刮开了{site}的覆沙 — 新的样本点露头了').replace('{site}', siteName(s)));
         audio.radio('good');
       }
@@ -990,6 +1466,7 @@ function updateNav(dt, st) {
     if (nav.wait >= NAV.HOLD) nav.lock = Math.min(1, nav.lock + dt * rate);
     nav.homing = nav.lock >= 1 ? 0 : Math.max(0, NAV.HOLD - nav.wait) + (1 - nav.lock) / rate;
   }
+  if(perks.has('comms'))nav.lock=1;
   nav.blind = nav.lock < NAV.BLIND;
   // Announce the loss, not the recovery: the recovery is the arrow visibly steadying, which needs no
   // permission slip, while the loss is the one moment the player's whole plan changes.
@@ -1035,542 +1512,85 @@ function launchWindowHold() {
 // while a vehicle is flying, the rover's speed and its battery have nothing to contribute to the frame.
 const telemetry = mountTelemetry();
 let launchDeckOn = false;
-function launchDeck(on) {
-  if (launchDeckOn === on) return;
-  launchDeckOn = on;
-  document.body.classList.toggle('launching', on);
+let flightDirector=null, previewFlight=false, qaFly=null;
+let savedFlight=null;
+const camSound=new THREE.Vector3();
+function startCountdown(real=false) {
+  if(!previewFlight)storeRun();
+  savedFlight={day:env.dayT,threshold:post.bloom.threshold};
+  stormField.holdSky();stormField.amplitude=0;stormField.edge=stormField.trail=-320;
+  env.dayHold=true;env.dayT=.714;
+  markers.group.visible=false;if(outposts)outposts.group.visible=false;transit.group.visible=false;launchDeckOn=true;launch.phase='countdown';launch.lastCd=0;
+  guidance.layer.visible=false;stormWall.visible=false;
+  document.body.classList.add('launching');
+  UI.countdown(null);input.clear();tap=false;
+  dock(base.launchRig,false);
+  flightDirector??=createDirector(scene,base.launchRig,camera,post);
+  launch.flight=createLaunch(base.launchRig,launch).start();
+  launch.flight.realtime=real;launch.flight.earth=previewFlight;
 }
-function startCountdown() {
-  if (race.active) { race.active = false; UI.raceShow(false); race.rings.forEach(r => r.visible = false); }
-  // One slot, one line: the weather note rides along inside the launch notice instead of overwriting it.
-  UI.toast(launch.held ? '✦ 发射窗口开启 — 星舰点火 · 请留在观礼台安全区' : '⚠ 发射程序启动 · 请留在观礼台安全区');
-  launch.held = false;
-  launch.phase = 'countdown'; launch.cd = 10.0;
-  // Hold the sun where it is for the rest of the finale. The cycle is 300 s long, so left running it
-  // climbs ~56 deg of elevation across the 46 s to SECO (see `dayHold` in world/environment.js for
-  // the measurement) — the tower would be backlit at T-5 and front-lit at MECO, and the deck cloud
-  // the whole sequence is lit by would change colour under its own smoke. The launch is gated on the
-  // sky it is standing in, so the honest fix is to keep that sky, not to pick a prettier one.
-  env.dayHold = true;
-  launchDeck(true);
-  telemetry?.countdown(launch.cd, 1);
-}
-// The finale fires two beats inside half a second of each other (boost MECO, then ship ignition), and
-// there is one toast slot. Showing them as they land would silently drop one, so the text goes through
-// a queue with a fixed gap while each beat's rings, flash and radio cue still fire the instant the
-// flight module reports it. The event log the HUD will read is unaffected either way.
-const launchQueue = [];
-let launchGap = 0;
-// Set by the QA hook `fly(t)`: the mission clock stops at that MET and stays there while the world
-// keeps running, so a frame of staging is the same state on every capture instead of whatever the wall
-// clock happened to be passing through.
-let qaFly = null;
-function updateLaunch(dt) {
-  if (launchGap > 0) {
-    launchGap -= dt;
-  } else if (launchQueue.length) {
-    UI.toast(launchQueue.shift(), 3600);
-    launchGap = 6;
+const flightAudio={ignition:'ignition',liftoff:'liftoff',meco:'meco',staging:'staging',boostback:'relight',
+  brake:'relight',catch:'landing',seco:'seco',landing:'relight',splash:'landing'};
+function updateLaunch(dt){
+  const f=launch.flight;
+  f.fast=input.inp.keys.has('Space');
+  if(qaFly===null)f.update(dt);
+  launch.phase=f.met<0?'countdown':'flight';
+  launch.cd=Math.ceil(-f.met);
+  const mix=!cinematic&&started&&audio.syncFilm(f);
+  if(!mix&&launch.cd>0&&launch.lastCd!==launch.cd&&qaFly===null){audio.cue();launch.lastCd=launch.cd;}
+  for(const e of f.drain())if(!mix&&flightAudio[e.id])audio.launchEvent(flightAudio[e.id],0);
+  if(!f.earth&&(f.met<21||(f.met>=400&&f.met<422))){
+    env.update(dt,rover.group.position,elapsed,renderer,camera.getWorldDirection(_viewDir));
+    if(scene.fog)scene.fog.density=f.met>=400?.00037:.00165;
   }
-  if (launch.phase === 'countdown') {
-    launch.cd -= dt;
-    telemetry?.countdown(launch.cd, dt);
-    const n = Math.ceil(launch.cd);
-    if (n !== launch.lastCd && n > 0) { launch.lastCd = n; UI.countdown(n); audio.cue(); }
-    if (n <= 0) {
-      UI.countdown(t('升空')); audio.radio('good');
-      launch.phase = 'flight';
-      // From here the flight module owns where the two vehicles are. What still lives down here is
-      // everything the game *does* about a launch: the notices, the rings, the particles, the shake.
-      launch.flight = createLaunch(base.launchRig, launch);
-      launch.flight.start();
-    }
+  flightDirector.show(f,dt,prefs.motion);
+  if(!f.earth&&f.mode==='pad')shadowBudget?.update(camera.position);
+  telemetry.update(f);
+  const r=f.met<422?f.bThr:f.uThr;
+  const air=f.heat*.98+(f.mode==='ocean'?.38:f.compression*.6);
+  const power=Math.min(1,r+(f.met>=159.5&&f.met<165?.55:0)+.55*air);
+  const dir=camera.getWorldDirection(_viewDir);
+  audio.update(dt,(audioIn={
+    drift:false,boost:0,brake:0,race:false,surfaceType:'paved',impact:0,
+    speed01:0,rpm:0,power:0,stormF:0,windLoad:air,windGust:0,wind01:air,dustHere:0,nightF:.4,
+    camPos:camera.position,camFwd:dir,camUp:camera.up,roverPos:rover.group.position,leakActive:false,
+    launchIntensity:power,launchThrust:power,launchAlt:0,launchProx:1,
+    padPos:camSound.copy(camera.position).addScaledVector(dir,10),blast:0,
+  }));
+  if(f.done&&qaFly===null)finishLaunch();
+}
+function leaveScreening(){
+  audio.syncFilm(null);flightDirector.exit();telemetry.hide();input.clear();tap=false;
+  markers.group.visible=true;if(outposts)outposts.group.visible=true;transit.group.visible=true;launchDeckOn=false;env.dayHold=false;stormField.freeSky();chase.reset=true;
+  env.dayT=savedFlight.day;post.bloom.threshold=savedFlight.threshold;
+  if(post.ssao)post.ssao.enabled=!!quality.ssao&&degradeLevel<2;
+  document.body.classList.remove('launching','clean-flight');
+}
+function finishLaunch(){
+  leaveScreening();launch.phase='done';launch.doneAt=elapsed;audio.cue('win');
+  const title=`<h2>${tr('飞行任务完成','Flight complete')}</h2><p>${tr('塔臂捕获助推器 · 星舰基地回收','Booster caught · Ship recovered at pad')}</p>`;
+  if(previewFlight){
+    shell.report(title+row('捕获','Capture','T+ 00:06:54')+row('基地回收','Pad recovery','T+ 01:05:40'));
+    $('continue').textContent=tr('再次观看','Watch again');
+    $('continue').onclick=()=>{shell.close();resume();startCountdown();};
     return;
   }
-  if (launch.phase === 'done') {
-    // Hold the last of the numbers on the panel for five seconds — apoapsis, the touch-down offset —
-    // and then give the frame back to the rover, because from here on the player is driving again.
-    if (launchDeckOn && elapsed - launch.doneAt > 5) { launchDeck(false); telemetry?.hide(); }
-    return;
-  }
-  const F = launch.flight;
-  if (!F || launch.phase !== 'flight') return;
-  if (qaFly === null) F.update(dt);
-  for (const b of F.drain()) launchBeat(b);
-  telemetry?.update(F, dt);
-  if (F.done) finishLaunch();
-  else {
-    seedPlumes(F, dt);
-    const prox = THREE.MathUtils.clamp(1 - Math.hypot(phys.x - base.launchPadPos.x, phys.z - base.launchPadPos.z) / 140, 0.12, 1);
-    chase.trauma = Math.max(chase.trauma, 0.25 + prox * 0.75 * launch.intensity);
-    launch.audioLevel = launch.intensity * prox;
-    // The ear needs the bell count, not the throttle of whichever vehicle happens to burn harder:
-    // sixteen bells at half throttle and three bells at full both read `intensity` = 0.5, and only
-    // one of them is a launch. Summed per lit engine, then given back the booster's full rig as 1.
-    // The height is averaged over those same weights, because after the split the two vehicles are
-    // kilometres apart: the ship's altitude alone would voice the booster's 16-bell landing burn as
-    // though it were still on the stack, and the booster's alone would mute the ship clearing the weather.
-    // `node.position.y` needs no datum removed: the stack group rests on the pad, so a body's local y
-    // *is* its height above the deck — the carry-over subtraction from the `launchPadPos` bug made the
-    // channel read exactly the pad's own 0.6 m low (MET 0.5: −0.6 against a true 0; MET 4: 2.95 against 3.6).
-    let thr = 0, thrAlt = 0;
-    for (const p of F.plumes) {
-      const c = p.engines * p.power;
-      thr += c;
-      thrAlt += c * p.body.node.position.y;
-    }
-    launch.audioThrust = Math.min(1, thr / F.engines.booster);
-    launch.audioAlt = thr > 0.02 ? thrAlt / thr : F.alt;
-    launch.audioProx = prox;
-  }
-  if (launch.flash > 0) launch.flash = Math.max(0, launch.flash - dt * 0.85);
+  resultsShown=true;missions[3].done=true;activeMission=4;renderMissions();storeRun();
+  const award=unlock(4);
+  shell.report(title+`<p>${tr('收到你的信号了，06 号。我们在基地留了六封信。跟着信号找找看。','Signal received, Six. Follow the radio signals to find six letters we left for you.')}</p>`+missionSummary()+(award?`<p>${award}</p>`:'')+
+    row('行动用时','Duration',fmtTime(campaignTime))+row('精准并网','Perfect links',stats.perfect+' / '+GRID_COUNT)+row('最佳连采','Best chain','× '+stats.best)+row('救援','Recoveries',stats.tows));
 }
 
-const _bp = new THREE.Vector3();
-let launchJets = null;
-let stageCollars = null;
-// One sound per beat, declared in a single place. The flight used to announce MECO, SECO, the ship's
-// own ignition and the three dramatic events with the same 880 Hz countdown pip — five different
-// moments of a launch, one UI blip, which is the tell that the audio was never written for this.
-const LAUNCH_BEAT_SFX = {
-  ignition: 'ignition', liftoff: 'liftoff', staging: 'staging',
-  meco: 'meco', shipignition: 'relight', boostback: 'relight', seco: 'seco',
-  boosterlanding: 'landing',
-};
-function launchBeat(b) {
-  const F = launch.flight, rig = base.launchRig;
-  const line = getLang() === 'en' ? b.en : b.zh;
-  launchQueue.push(`◦ ${line} · T+${b.label}s`);
-  const sfx = LAUNCH_BEAT_SFX[b.id];
-  // A beat that belongs to one vehicle is thinned by that vehicle's own height, not by the blended
-  // one the rumble uses: the blend weights by thrust, and at SECO the ship's throttle is already zero,
-  // so it reported `air` 0.90 — a shutdown at nine kilometres voiced like it happened on the deck.
-  if (sfx) audio.launchEvent(sfx, (b.id === 'seco' || b.id === 'shipignition') && F ? F.alt : undefined);
-  if (b.id === 'ignition') {
-    // The shock front, not the cloud. Overpressure crosses the deck faster than the condensed
-    // vapour it pushes, so this ring deliberately outruns `blast` in seedPlumes — the two reading
-    // at the same speed is what made the old deck effects look like one expanding disc.
-    const ring = shockWave(base.launchPadPos.x, surfaceAt(...ZONES.launch.pos) + 2.2, base.launchPadPos.z, 0xffe0b0, 12);
-    if (ring) ring.userData.grow = 20;
-    launch.flash = Math.max(launch.flash, 0.34);
-  } else if (b.id === 'liftoff') {
-    // The deck's own beat: the overpressure ring that used to be keyed to a timer is now the moment
-    // the thrust actually beats the weight, so it fires when the stack leaves, not when the clock says.
-    UI.countdown(null);
-    launch.flash = 1;
-    const ring = shockWave(base.launchPadPos.x, surfaceAt(...ZONES.launch.pos) + 2, base.launchPadPos.z, 0xffd8a0, 10);
-    if (ring) ring.userData.grow = 9;
-  } else if (b.id === 'staging') {
-    // The split's own light show, and deliberately not a `shockWave`: a deck ring stands where it was
-    // put, and the vehicle that made it is 270 m gone by the time the ring fades. `fx/staging.js` poses
-    // the collar off the booster's own rim every frame, normal to its own axis, and expands the band
-    // without fattening it.
-    stageCollars = stageCollars || createStageCollars(scene);
-    stageCollars.spawn(F, rig);
-    launch.flash = Math.max(launch.flash, 0.45);
-  } else if (b.id === 'boosterlanding') {
-    // Two vehicles, two returns: the booster coming home to the deck it left is the beat the whole
-    // guided descent exists to produce, so it gets the pad ring and the good news on the radio.
-    const s = F.point(_bp.set(0, 0, 0), 2);
-    const ring = shockWave(s.x, surfaceAt(...ZONES.launch.pos) + 1.5, s.z, 0x9fe8ff, 7);
-    if (ring) ring.userData.grow = 7;
-    launchQueue.unshift(`✦ ${t('助推级回到发射台')}`);
-    audio.radio('good');
-  } else if (b.id === 'seco') {
-    // The old sequence ended by declaring the ship out of the atmosphere at 2600 m; SECO is the same
-    // fact, said by the engine that stops pushing rather than by a height the camera can't resolve.
-    launchQueue.unshift(t('✦ 星舰已离开大气层 — 「愿它在群星间找到家」'));
-    missions[3].done = true; renderMissions(); stormField.freeSky(); audio.radio('good');
-  }
-}
-function finishLaunch() {
-  launch.phase = 'done'; launch.doneAt = elapsed;
-  // The hold was taken for the ascent, not for good. `startCountdown` freezes the sky so the climb
-  // keeps the light it was gated on; once the ship is gone the base has to keep living its own sol,
-  // otherwise the whole game stays permanently at dusk after the one event that used it.
-  env.dayHold = false;
-  // Only the ship leaves. The booster came home, and a booster standing on its own pad with the
-  // engines cold is the picture the whole sequence was built to arrive at — hiding the mount, as the
-  // old code did, erased it along with the vehicle that had already flown away.
-  base.launchRig.upper.visible = false;
-}
-
-const _pq = new THREE.Vector3(), _pr = new THREE.Vector3(), _pt = new THREE.Vector3(), _pv = new THREE.Vector3();
-const _pu = new THREE.Vector3();
-// Two roles, two pools, and each one sized to what the pool can actually hold.
-//
-// The flame pool used to *be* the plume: forty-odd sprites a frame, three to six metres across, laid
-// down along the swept path. That is two and a half times what the pool holds, and a ring buffer that
-// wraps under live particles does not simply get dimmer — it strobes, because the slots it recycles
-// are the oldest still-drawn puffs, so the trail came out as a string of pearls spaced on the wrap
-// cadence. The continuous column is fx/plume.js's job now. What sprites do better than any analytic
-// shell is flicker, so that is all they are asked for: short life, small disc, and no swept path —
-// which the last of those used to be a claim rather than a law, because the sprites were given the
-// exhaust's speed and not the vehicle's, so the vehicle swept the path anyway. See `_pu` below.
-//
-// The smoke is the thing genuinely left behind. Its rate is set from the pool (cap ÷ mean lifetime
-// ÷ 60) rather than from the bell count, which is the difference between a column and a banded wall
-// of overlapping discs.
-function seedPlumes(F, dt) {
-  // Below the pad's own dust cloud the exhaust is digging through gas thick enough to entrain
-  // something; by a few hundred metres there is nothing left to lift, and a trail that keeps its
-  // density all the way up is why the vehicle looked like it was towing a plume of fog.
-  const padF = THREE.MathUtils.clamp(1 - (F.alt - 12) / 120, 0, 1);
-  // Guard on the ratio, not the frame: two rAF callbacks can land on the same timestamp, and an
-  // infinite velocity would fling every flame sprite out of the scene in one frame.
-  const invDt = dt > 1e-4 ? 1 / dt : 0;
-  for (const p of F.plumes) {
-    if (p.power <= 0) continue;
-    // The ring of particles is laid out in the plane normal to that vehicle's own exhaust axis, so
-    // the plume follows the lean instead of assuming the rocket is standing up.
-    _pr.set(0, 1, 0);
-    if (Math.abs(p.axis.y) > 0.98) _pr.set(1, 0, 0);
-    _pt.crossVectors(p.axis, _pr).normalize();
-    _pr.crossVectors(_pt, p.axis).normalize();
-    // What the bell is doing to the air around it, in m/s, from the flight's own per-frame mouth
-    // positions. `emit` takes world velocities, so without this the sprite is born standing still
-    // over the pad and the vehicle climbs away from it: the chain it draws is then spaced on the
-    // *vehicle's* speed, which is a number nothing about a flame should depend on. Exhaust velocity
-    // is relative to the engine, so the carrier has to be added before the jet is.
-    _pu.copy(p.pos).sub(p.prev).multiplyScalar(invDt);
-    // The shell's own two numbers, from the law fx/plume.js poses with: the mouth radius scales on
-    // the cluster, the column length on the throttle. Everything seeded below is a fraction of these
-    // rather than a fixed number of metres — see the note above the trail.
-    const mouth = 1.30 * Math.sqrt(Math.max(1, p.engines));
-    const flame = mouth * (4.0 + 4.2 * p.power);
-    const n = Math.max(1, Math.round(0.55 * p.engines * quality.particles * (0.4 + p.power)));
-    for (let i = 0; i < n; i++) {
-      const a = Math.random() * 6.283, r = mouth * (0.30 + Math.random() * 0.55);
-      _pv.copy(_pt).multiplyScalar(Math.cos(a) * r).addScaledVector(_pr, Math.sin(a) * r);
-      fx.flame.emit(
-        p.pos.x + _pv.x + p.axis.x * 0.6, p.pos.y + _pv.y + p.axis.y * 0.6, p.pos.z + _pv.z + p.axis.z * 0.6,
-        _pu.x + p.axis.x * (9 + Math.random() * 5) + _pv.x * 1.4,
-        _pu.y + p.axis.y * (9 + Math.random() * 5) + _pv.y * 1.4,
-        _pu.z + p.axis.z * (9 + Math.random() * 5) + _pv.z * 1.4,
-        0.16 + Math.random() * 0.12, mouth * (0.45 + Math.random() * 0.55)
-      );
-    }
-    // Two different clouds, because the exhaust makes two different clouds. While the jet still
-    // reaches the deck it is turned sideways by the ground, and the visible mass rolls outward along
-    // the pad from the strike point — it does not rise with the vehicle. Once the deck is out of
-    // reach the only smoke left is the column the vehicle drags behind it.
-    const deckY = surfaceAt(p.pos.x, p.pos.z);
-    // The apron expands through its own *birth radius*, not through the velocity given to it. The
-    // old seeding threw sprites outward at 8–16 m/s and expected them to travel; the pool damps
-    // velocity by `drag^(dt·60)` = 0.975, which is ×0.22 a second, so a sprite's entire lifetime
-    // travel is v/1.51 — five to ten metres. A cloud whose front covers ten metres in seven seconds
-    // is a puddle, and that is why the hold-down read as a mist behind the tower legs. A blast front
-    // is a decelerating current, so the edge follows `R·(1 − e^(−age/τ))`.
-    // R is set by the camera, and this time the camera was measured rather than assumed. `framing()`
-    // on a real `demo=launch` run: the rig sits 165 m out at MET 0.3, closes to 98 m through the
-    // hold-down (MET 3.4-4.5), and pulls back to 137 m by MET 10 — at y 6-7 m through the whole
-    // hold-down, so the deck is framed from near ground level. With the rig's own 78.3° vertical fov
-    // that is 3.9 px per metre on a 696 px frame, and the 42.6 m stack spans 143 px of it. So a 48 m
-    // front was never "a 35 px smudge" — it is 376 px, 59 % of the frame. The wisp was density, not
-    // radius, and the previous note here got the radius wrong by sizing off a 147 m range that the
-    // camera never holds while the jet is on the deck.
-    // The upper bound is the camera itself. Sized at R = 120 with the sand outrunning it, the curtain
-    // reached 129 m — past the rig's own 98 m — and the launch camera ended up *inside* the cloud it
-    // was framing: 5 sand sprites over 8 m within 60 m of the lens, nearest at 35 m, and the frame
-    // came back a flat tan field. 54 m keeps the front at half the closest range, so the camera
-    // always watches the bank from outside it. A decelerating current, so the edge follows
-    // `R·(1 − e^(−age/τ))`.
-    const blast = 54 * (1 - Math.exp(-F.met / 6.4));
-    // The bank is the other half of the same defect and it was the worse one: the apron was at most
-    // ~8 m tall at the mount, and the launch camera frames the deck from y 6-7 m, so it was looking
-    // *along* an 8 m slab — a line on the sand, not a mass. Height is seeded directly for the same
-    // reason radius is (the pool's buoyancy tops out at gravity/drag = 1.06 m/s, ~8 m over a life),
-    // and it grows with the front because the column is fed continuously while its edge spreads.
-    // 34 m of bank over 54 m of front is the ~0.6 aspect an ignition cloud actually holds.
-    const bank = 8 + 26 * (1 - Math.exp(-F.met / 7));
-    const mPad = Math.round(7.0 * quality.particles * padF * (0.25 + 0.75 * p.power));
-    for (let k = 0; k < mPad; k++) {
-      const a = Math.random() * 6.283;
-      // Biased toward the mount, not spread evenly over the area. A uniform-in-area fill spends
-      // most of a fixed particle budget on the widening outer ring, and what the frame got was a
-      // handful of isolated lobes out by the gantries with bare sand between them. The opaque mass
-      // of a real launch sits on the mount; only its fingers reach out. The exponent loosens from
-      // 1.8 to 1.4 with the new radius: at R = 48 an `r^1.8` fill still landed half its sprites
-      // inside 15 m, which starved everything past the tower legs.
-      const rr = 6 + Math.pow(Math.random(), 1.4) * Math.max(0, blast - 6);
-      const ux = Math.cos(a), uz = Math.sin(a);
-      // Measured from the mount, not from the pad centre: `rr` never goes below the mount radius,
-      // so `rr/blast` would call the sprite 27% of the way to the front while it is still sitting on
-      // the hold-down ring, and the wedge below would flatten out exactly where it should be tallest.
-      const edge = blast > 6 ? Math.min(1, (rr - 6) / (blast - 6)) : 0;
-      // It boils up out of the trench by the mount and flattens to a skirt as it rolls: the cloud
-      // is a wedge, not a slab. The wedge steepens with age, because the jet keeps feeding the mount
-      // while the front is out on the sand. `r^1.7` keeps most of the mass in the lower third of the
-      // bank — a uniform fill would put the deck's own smoke at 30 m and the column would read as
-      // fog, not as a launch.
-      // The height is measured off the ground the sprite is actually sitting on, not off the pad.
-      // `deckY` is the graded fill under the mount, and the apron now reaches 60-90 m out, past the
-      // fill and down to the dune sand; seeding every sprite from the pad's datum drew the far half
-      // of the bank as a slab hanging several metres above the terrain it had rolled out over — the
-      // flat-bottomed-mushroom silhouette in the MET 4 wide frame.
-      const px = p.pos.x + ux * rr, pz = p.pos.z + uz * rr;
-      const y = surfaceAt(px, pz) + 0.7 + Math.pow(Math.random(), 1.7) * bank * (1.15 - 0.55 * edge);
-      // Birth sizes; the pool's `sizeGrow` 2.6 multiplies them by the end of life, so the mount band
-      // runs 4.5-8 m at birth → 12-21 m as it dies, and the front 8-17 m → 21-44 m. Puffs at the
-      // leading edge are the big ones: a current that has entrained 100× its own volume of air does
-      // not stay the size it was at the throat, and a 5 m sprite out at 50 m is the isolated-lobes
-      // defect again. The ceiling is the camera: the near side of the ring is 56 m from the lens at
-      // this radius, and a puff that projects over ~25° there is one disc covering a third of the
-      // frame — which is how the previous, larger fill blanked it. The largest puffs are also the
-      // dimmest, since they are late in life's clock and `fade` is already taking them.
-      const s = 4.5 + Math.random() * 3.5 + edge * (3.5 + Math.random() * 5.5);
-      fx.smoke.emit(
-        px, y, pz,
-        ux * (2 + 9 * edge), 1.5 + Math.random() * 3.5, uz * (2 + 9 * edge),
-        5.5 + Math.random() * 4.5, s
-      );
-    }
-    // The apron is one of three masses the deck makes, and it was the only one seeded. What the frame
-    // was missing at the moment of maximum drama — hold-down, jet on the pad, tower legs full of
-    // exhaust — was the white boil-off at the mount and the brown curtain running out ahead of the
-    // grey. Both ride the same `blast` clock as the apron, because all three are one event at three
-    // grain sizes: the trench boiling, the condensate rolling, the sand it sweeps.
-    // Water the deluge floods the trench with, turned to steam by a jet that is still hitting the
-    // deck. It is born *at* the mount and rises, so its radius stays a few mouths wide while the
-    // smoke is already out at the gantries — the two masses separate in the frame the way they do on
-    // a pad, instead of one grey blob doing both jobs.
-    const mDel = Math.round(2.4 * quality.particles * padF * (0.2 + 0.8 * p.power));
-    for (let k = 0; k < mDel; k++) {
-      const a = Math.random() * 6.283;
-      // Measured on the previous fill: `rMax 30.2 m` for a mass that is supposed to sit on a mount
-      // whose own radius is `mouth` = 1.3·√n ≈ 3 m, and 11.3 m after the band below. The old band
-      // reached 2.4·mouth plus a term that grew with `blast`, so the steam was sprayed to the same
-      // radius as the smoke apron — and the two masses, which were supposed to separate in the frame,
-      // just averaged into one veil. A boiled-off column leaves the trench within a couple of mount
-      // widths and only *rises* from there, which is what the buoyancy in the pool already does for
-      // it.
-      const rr = mouth * (0.35 + Math.pow(Math.random(), 2.2) * 1.25);
-      const ux = Math.cos(a), uz = Math.sin(a);
-      // Sizes span ~5× (2.5 → 12 m at birth, and the pool's `sizeGrow` 2.0 takes them to 5–24 m as
-      // they die) rather than the old 2:1 band, and the distribution is skewed by `rand^1.6` so the
-      // small end carries most of the count. The reason is structural, not stylistic: a volume reads
-      // as a volume only where *adjacent* puffs differ in optical depth, and two same-size puffs
-      // overlapping at any offset average to a flat wash, while a 3 m puff sitting inside a 12 m one
-      // leaves a visible core. What the buffer actually holds now is the reproducible number —
-      // `__RSB.plume().deck.deluge.size` reads the alive sprites' aSize quantiles as 3.76 / 7.38 /
-      // 12.14 / 15.37 m over 180 live sprites at MET 4 and 4.08 / 8.74 / 14.88 / 21.83 m over 262 at
-      // MET 8 (quality 'std', the launch camera at its 98 m closest and 130 m pulled back). Against
-      // the old fill's ~2:1 band that is a 4.1× spread at the mount and 5.4× by MET 8; re-sampling
-      // the same sequence moved each digit by under a metre and the counts by seven sprites, so the
-      // claim being made is the ratio, not the digits.
-      const s = 2.5 + Math.pow(Math.random(), 1.6) * 9.5;
-      fx.deluge.emit(
-        p.pos.x + ux * rr, deckY + 0.4 + Math.random() * 1.8, p.pos.z + uz * rr,
-        ux * (2.0 + 5.0 * Math.random()), 1.4 + 2.6 * Math.random(), uz * (2.0 + 5.0 * Math.random()),
-        2.6 + Math.random() * 2.2, s
-      );
-    }
-    // Sand outruns smoke: the blast front is a shallow, fast current and the condensate cloud behind
-    // it is deep and slow, which is why a real launch reads as a brown ring with a white wall inside
-    // it. So the front reaches further than `blast` (1.25x) and the fill is biased *outward*
-    // (`rand^0.55`, against the apron's inward `rand^1.4`) — the curtain is the leading edge, and the
-    // ground inside it has already been scoured. Height follows the same logic: shallow off the deck
-    // at the front, taller where the current is still turning the corner out of the mount.
-    // 1.25 rather than the 1.55 first written here, because that multiplier is what put the curtain
-    // outside the launch camera: 1.55 over a 54 m front is 80 m of radius, and the outrunning term on
-    // top of a 120 m `blast` reached 129 m — past the rig's own closest 98 m, so the camera was
-    // standing in the sand it was supposed to be filming.
-    const sFront = 6 + Math.max(0, blast - 6) * 1.25;
-    // The curtain's own depth, on the same decelerating clock: a wall of suspended grains is thin at
-    // the front and taller where the current is still turning out of the mount. The ceiling is the
-    // camera again — it frames the deck from y 6-7 m, so a 11 m wall standing between it and the pad
-    // occupies the whole lower third of the frame, which is the dramatic reading, and anything much
-    // taller starts hiding the stack itself.
-    const sandH = 2.2 + 9 * (1 - Math.exp(-F.met / 9));
-    const mSand = Math.round(3.5 * quality.particles * padF * (0.3 + 0.7 * p.power));
-    for (let k = 0; k < mSand; k++) {
-      const a = Math.random() * 6.283;
-      const rr = 6 + Math.pow(Math.random(), 0.55) * Math.max(0, sFront - 6);
-      const edge = sFront > 6 ? Math.min(1, (rr - 6) / (sFront - 6)) : 0;
-      const ux = Math.cos(a), uz = Math.sin(a);
-      // Same multi-scale spread as the steam, and the same reason, plus one that only shows up at
-      // range: a 3 m grain cloud out at 80 m projects to ~12 px at the launch camera and the curtain
-      // reads as a dotted line of specks. Sand grows as it is carried — the current picks up the
-      // whole surface it runs over — so size rides `edge` from 1.2-4.7 m at the mount to 3.2-10.2 m at
-      // the front. The front's ceiling is the near side of the ring, which at this radius is ~30 m
-      // from the lens: a 19 m puff there (the previous band's top) is one disc across a quarter of
-      // the frame, and five of them blanked it.
-      const s = 1.2 + Math.pow(Math.random(), 1.5) * 3.5 + edge * (2 + Math.random() * 5);
-      const px = p.pos.x + ux * rr, pz = p.pos.z + uz * rr;
-      fx.sandblast.emit(
-        px, surfaceAt(px, pz) + 0.25 + Math.pow(Math.random(), 2.2) * sandH * (1.2 - 0.5 * edge), pz,
-        ux * (3 + 12 * edge), 0.3 + 1.3 * Math.random(), uz * (3 + 12 * edge),
-        1.8 + Math.random() * 1.5, s
-      );
-    }
-    // The wake is born past the flame's tip, not at the mouth. It used to be seeded between `prev`
-    // and `pos` — one frame of travel, 1.2 m at 70 m/s — so every sprite appeared in the same annulus
-    // around the throat, and since a sprite is brightest at birth the vehicle flew with a luminous
-    // collar welded to its base in every frame of the ascent. Physically the exhaust only becomes
-    // smoke once the column has slowed and entrained enough to condense, which is downstream of where
-    // the shell's own emission has already died. `axis` is the path direction to within the few degrees
-    // of attack a rocket ever flies at, retrograde burns included, so it does not need the finite
-    // difference to know which way is behind.
-    const mTrail = Math.max(1, Math.round(quality.particles * (0.9 + 1.7 * (1 - padF)) * (0.4 + p.power)));
-    // Lifetime, not count, is what makes a trail continuous. The puffs are laid down at the vehicle's
-    // own speed, so the spacing between neighbours is fixed by that speed and no number of extra
-    // puffs buys it back — the doubled-rate experiment moved `plume().cover.trail.hole` only
-    // 0.38 → 0.31 and left `pmin` at 0, then saturated the shared pool at MET 8 (1 641 / 1 680),
-    // which is the wrap-strobing failure mode this file already documents. What closes a gap is each
-    // puff outliving the interval until the next one arrives, and the honest version of that is
-    // altitude-dependent: on the deck the smoke is a ground-hugging cloud that dissipates against the
-    // pad (1.4-2.4 s, unchanged), and high up it is a trail hanging in still air (3.4-5.8 s at
-    // padF 0). The side frame at MET 14 is what set the target — discrete 20 px balls with dark air
-    // between them for the whole lower two thirds of the column, i.e. a two-second ribbon of path at
-    // 60 m/s. Equilibrium at the far end is 3 puffs/frame × 5.8 s × 60 ≈ 1 040, inside the 1 680 cap.
-    const trailLife = (1.4 + Math.random()) * (1 + 1.4 * (1 - padF));
-    // The drawn flame is not the shell's length. `plume.js` stacks a core layer at 0.40 of the column
-    // and a barrel at 1.00, and the shell's own fragment shader multiplies its alpha by
-    // `1 - smoothstep(0.50, 1.0, s)`, so every layer stops emitting at half of its own length: the
-    // bright column the eye sees is 0.20 of the nominal one, and even the faint barrel is gone by 0.50.
-    // The offset below is measured from `core` for that reason. It used to be `flame * (0.52 + rand·0.72)`
-    // under a comment saying "born past the flame's tip" — but `flame` is the nominal length, so the
-    // first puff of the sheath appeared 2.6 flame tips below the last pixel of flame. That gap is the
-    // pearl chain: a bright stub, ~14 m of clear sky, then a string of grey puffs hanging underneath,
-    // which is what the MET 15 ascent frame actually showed.
-    const core = flame * 0.20;
-    for (let k = 0; k < mTrail; k++) {
-      const d = core * (1 + Math.random() * 4.6), dn = d / flame;
-      // Both of these are fractions of the mouth radius, and that is the fix: anything wrapped
-      // around a rocket has to be sized by the rocket. They used to be absolute metres, so one
-      // literal set of constants wrapped a 42.6 m booster column and an 18.5 m upper-stage column
-      // at the same scale. The numbers below are what `__RSB.plume().sheath` prints as
-      // `pctMean · pctMax` — the drawn pixel size of a live smoke puff, as a share of the drawn
-      // pixel length of the flame column it wraps. Same ruler for both bodies because the ratio is
-      // size/col at any camera range:
-      //   booster MET 15  absolute metres (was)   29 ·  97 %   ship MET 24    67 · 229 %
-      //   1.3–2.2 mouth   "                       44 · 118 %   "              44 · 146 %
-      //   0.6–1.15 mouth  "                       21 ·  74 %   "              22 ·  74 %
-      //   0.6–1.15 mouth  + focal build (now)     20 ·  36 % (colPx 94.7)   · 20 · 37 % (colPx 45.7)
-      // Proportional scaling alone only made the two bodies *equally* wrong, and the booster had
-      // been the tolerable one by luck: its 5.2 m mouth happened to sit near the old literal metres.
-      // The second line is what that change is for — until then one sheath puff could be drawn
-      // longer than the whole flame behind it. `pctMax` is a single oldest sprite, and the pool's
-      // `(1-t)` fade has that one near a tenth of its birth opacity, so `pctMean` is what carries.
-      // The last line is the same seeding re-read after the pool started drawing in its own metres
-      // (`uFocal`, see fx.smoke). It is the row that matters: the two bodies now agree to within a
-      // point of each other, which is what sizing by the mouth is supposed to produce, and the
-      // `pctMax` that used to reach 229 % is 37 %. The three rows above it are void as evidence —
-      // that ruler was the shader's `160` fudge, which shrank every puff by 3.8x against its own
-      // metres while leaving the column length projected correctly, so they were comparing a
-      // mis-scaled numerator to a correct denominator.
-      // The band broadens with distance because that is what an entraining plume does, and because the
-      // silhouette it has to cover broadens too: the core layer ends at 0.40 mouths of radius, the
-      // barrel at 1.00.
-      const a = Math.random() * 6.283, rr = mouth * (0.30 + Math.random() * (0.55 + 0.85 * dn));
-      _pv.copy(_pt).multiplyScalar(Math.cos(a) * rr).addScaledVector(_pr, Math.sin(a) * rr);
-      _pq.copy(p.pos).addScaledVector(p.axis, d);
-      if (_pq.y < deckY + 1) continue;
-      fx.smoke.emit(
-        _pq.x + _pv.x, _pq.y + _pv.y, _pq.z + _pv.z,
-        _pv.x * 0.7 + p.axis.x * 2, 0.6 + Math.random() * 1.4, _pv.z * 0.7 + p.axis.z * 2,
-        // Two numbers, two different failures. The lifetime is what makes the column continuous (see
-        // `trailLife` above); this band is what stops the continuous column reading as a stack of
-        // cotton balls. The close side frame at MET 14 said that exactly: no dark air between the
-        // puffs any more, but a scalloped silhouette, because `0.6-1.15 mouth` only lets a puff
-        // differ from its neighbour by 1.9×, and same-size puffs overlapping at any offset average to
-        // one flat mass. A volume needs a 2 m puff inside a 9 m one to leave a core at all, so the
-        // band is now a power law over 0.30-1.55 mouths — neighbours differ by up to 5×, and the mean
-        // birth size drops a little rather than a lot, which keeps `pctMax` (the drawn puff against
-        // the drawn flame column, 21 % here) well inside the ceiling the sheath was sized against.
-        trailLife, mouth * (0.30 + Math.pow(Math.random(), 1.7) * 1.25)
-      );
-    }
-  }
-}
-const shockRings = [];
-function shockWave(x, y, z, color = 0x8fe8ff, r = 5) {
-  // RETAINED RUNTIME PRIMITIVE — the radius is an argument, not a part: callers ask for 7 m at the
-  // booster's return to the deck, 10 m at liftoff and 12 m at ignition, and the default 5 m is the
-  // grid rig coming back online; each ring is then scaled by `1 + age * grow` (grow is overwritten
-  // per beat: 20/9/7 against the 1.7 default) and faded out across its 2.2 s of life. One GLB torus
-  // carries one radius; the tube here is `r * 0.14` precisely so the far beats do not read as a
-  // thin line.
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.14, 8, 40),
-    new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
-  ring.rotation.x = Math.PI / 2; ring.position.set(x, y, z);
-  scene.add(ring); ring.userData.born = elapsed; ring.userData.grow = 1.7;
-  shockRings.push(ring);
-  return ring;
+let feedback;
+function confirmArea(x,y,z,color=0x6efbe0,r=5){
+  feedback??=feedbackPool(scene);
+  feedback.fire(x,y,z,color,r);
 }
 let launchCamW = 0;                       // 0..1 blend into the launch framing
 const launchAim = new THREE.Vector3();
 const launchAir = { x: 0, y: 0, z: 0, w: 0 };   // held camera station for the ascent tracking shot
-const _lshot = new THREE.Vector3();
-const _laim = new THREE.Vector3();
-
-// ─── the launch shot list ────────────────────────────────────────────────────
-// The rig used to hold exactly one station — 122 m off the vehicle, 27 m below it — from the
-// hold-down to SECO. Measured against the real flight, the ship subtended 92–100 px of a 696 px
-// frame for fifty straight seconds and the booster left the frame at MET 24 and never came back,
-// so the flight happened *to* the camera rather than past it. Scale and subject are the only two
-// things a launch can move, and this table now moves both: each beat owns its own stand-off and
-// its own vehicle, and the numbers are the frame heights the flight actually reaches.
-//   t     mission second
-//   r     horizontal stand-off from the subject's own ground track, m
-//   drop  how far below `ref` the station hangs; large reads as a spectator on the deck
-//   ref   stack-local height whose world Y anchors the station (0 = the deck the subject stands on)
-//   aim   stack-local height the lens centres on
-//   pad   0..1 pull toward the pad, so the deck stays in frame while the subject comes to it
-const SHOTS = [
-  { t: 0, r: 165, drop: 4, ref: 0, aim: 40, pad: 1 },     // 全景：坪面、塔架、整枚组合体立在那里
-  { t: 4, r: 98, drop: 6, ref: 0, aim: 30, pad: 1 },      // 推近：离塔，发动机与导流槽压满下半幅
-  { t: 9, r: 132, drop: 30, ref: 0, aim: 36, pad: 0 },    // 拉开：箭体开始穿过画面而不是停在里面
-  { t: 15, r: 205, drop: 68, ref: 0, aim: 38, pad: 0 },   // 穿云：满屏收成三分之一，高度终于看得见
-  { t: 20, r: 120, drop: 22, ref: 0, aim: 38, pad: 0 },   // MECO：压回级间段，等分离那一下
-  { t: 24, r: 152, drop: 36, ref: 20, aim: 54, pad: 0 },  // 分离：两级同框，中间那段空的就是事件本身
-  // 归航 opens at 28 because the flip it is meant to follow now runs MET 22→31 and the relight is at 31
-  // (`tools/cdp-flip-schedule-probe.mjs`, green). With the old 3 s coast these beats were 24/30/41/46 and
-  // the lens arrived after the turn was already over; the schedule moved, so the stand-offs move with it.
-  { t: 28, r: 115, drop: 32, ref: 0, aim: 19, pad: 0 },   // 归航：跟住助推器的翻转和反推点火
-  // 入轨。The lens stays on the booster and lifts off it, rather than tilting up to chase the ship.
-  // Measured: at SECO the ship is 8.1 km out and the dust column between it and the deck erases it
-  // completely (`erase` = 1.000 at ground density), so the first version of this beat — `aim: 66`,
-  // the ship's own nose — photographed five flat seconds of empty haze with the landed booster 81°
-  // out of frame. What the deck can actually show at that second is the half that came back.
-  // Re-timed with the coast: the flip now runs MET 22→31 and the arrival is at 55.55, so at the 46th
-  // second that returning half is still aloft somewhere between its 2 252 m apex and the deck, which is
-  // a different picture from the one this row used to hold — the vehicle hanging over a spectator on the
-  // pad, not standing on it.
-  { t: 46, r: 108, drop: 3, ref: 0, aim: 27, pad: 1 },    // 入轨：坪面上的人仰头看还在往下掉的那半枚
-  // 落台：回到坪面高度，看它自己站住. Opens at 52 so the cross-fade is finished eleven seconds of
-  // frame before the measured touchdown at 55.55, and the hold `src/fx/launch.js` now keys to the
-  // arrival itself keeps the beat running four seconds past it.
-  { t: 52, r: 92, drop: 7, ref: 0, aim: 15, pad: 1 },
-];
-const SHOT_FADE = 2.6;       // s of cross-fade between beats — shorter and the camera snaps between
-                             // stations faster than the smoothing in `chase` can follow it
-// The highest the launch rig may lift. The sky dome is a 7 km sphere standing still at the world
-// origin and the camera's far plane is 9 km, so past ~2 km of AGL the dome's own far side crosses
-// that plane and the horizon becomes an arc sliced clean across the frame — which is precisely what
-// the first instrumented flight photographed at MET 44, with the chase cam at 7.1 km.
-const SHOT_CEIL = 1800;
-// How fast the dust column thins with height. `FogExp2` has one density for the whole scene, so a
-// camera that has climbed out of the column would still be told the far end of a 7 km line of sight
-// is opaque — the ship's last beat came back as a flat field of sky colour. The scale length is the
-// column, not the atmosphere: above ~1.5 km of AGL there is essentially no dust left underneath.
-const DUST_SCALE_HEIGHT = 900;
-function launchShot(t, top) {
-  const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  let i = 0;
-  while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].t) i++;
-  const a = SHOTS[i], b = SHOTS[Math.min(i + 1, SHOTS.length - 1)];
-  const span = b.t - a.t;
-  // Cross-fade centred on the boundary, so a beat is fully itself for the middle of its own span
-  // and only the hand-off between two is a move.
-  const w = span > 0 ? cl((t - a.t - (span - SHOT_FADE) / 2) / SHOT_FADE, 0, 1) : 1;
-  const e = w * w * (3 - 2 * w);
-  const mix = (k) => a[k] + (b[k] - a[k]) * e;
-  return { r: mix('r'), drop: mix('drop'), ref: mix('ref'), pad: mix('pad'),
-    aim: cl(mix('aim'), 0.2, top) };
-}
-
-// park the rover somewhere flat — used by the demo URLs and by the headless checks
+const DUST_SCALE_HEIGHT=900;
 function warpTo(wx, wz, facePad = false, search = 8) {
   let bx = wx, bz = wz, bs = Infinity;
   const solids = (base?.colliders || []).filter(c => c.floor === undefined);
@@ -1597,7 +1617,10 @@ function togglePhoto(on) {
   photo.on = on ?? !photo.on;
   $('photo-ui').classList.toggle('hidden', !photo.on);
   UI.setHudVisible(!photo.on);
-  if (photo.on) { photo.yaw = phys.yaw; photo.pitch = 0.22; photo.dist = 14; }
+  document.body.classList.toggle('camera-mode',photo.on);document.body.classList.remove('photo-clean');
+  audio.setPaused?.(photo.on);
+  if(window.desktop)$('photo-share').textContent=tr('保存照片','Save photo');
+  if (photo.on) { photo.yaw = phys.yaw; photo.pitch = 0.22; photo.dist = 8; }
 }
 addEventListener('pointerdown', e => { if (photo.on) { photo.dragging = true; photo.lx = e.clientX; photo.ly = e.clientY; } });
 addEventListener('pointerup', () => photo.dragging = false);
@@ -1618,19 +1641,35 @@ function updatePhotoCam(dt) {
   camera.lookAt(t.x, t.y + 1.3, t.z);
   if (Math.abs(camera.fov - 55) > 0.05) { camera.fov += (55 - camera.fov) * dt * 4; camera.updateProjectionMatrix(); }
 }
+let photoTimer;
+function shotNotice(msg){
+  const note=$('capture-note');
+  note.textContent=msg;
+  clearTimeout(photoTimer);photoTimer=setTimeout(()=>note.textContent='',3100);
+}
 function shoot() {
   const fl = document.createElement('div');
   fl.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:99;transition:opacity .4s';
   document.body.appendChild(fl);
   requestAnimationFrame(() => { fl.style.opacity = 0; setTimeout(() => fl.remove(), 450); });
   post.composer.render();
+  if(window.desktop){
+    renderer.domElement.toBlob(async blob=>{
+      try{
+        await window.desktop.photo(new Uint8Array(await blob.arrayBuffer()));
+        shotNotice(tr('照片已存入「图片」/ Red Starbase','Saved to Pictures / Red Starbase'));
+      }catch{shotNotice(tr('未能保存照片，请检查图片目录','Could not write to Pictures'));}
+    },'image/png');
+    return;
+  }
   const url = renderer.domElement.toDataURL('image/png');
   const a = document.createElement('a');
   a.href = url; a.download = `RED-STARBASE-${Date.now()}.png`; a.click();
   photo.lastShot = url;
-  UI.toast('✦ 已保存截图');
+  shotNotice(tr('已下载照片','Photo downloaded'));
 }
 $('photo-share').onclick = async () => {
+  if(window.desktop){shoot();return;}
   if (!photo.lastShot) { shoot(); }
   try {
     const blob = await (await fetch(photo.lastShot)).blob();
@@ -1641,37 +1680,6 @@ $('photo-share').onclick = async () => {
 };
 
 // ───────────────────────── leaderboard ─────────────────────────
-function loadBoard() { try { return JSON.parse(localStorage.getItem('rsb_board') || '[]'); } catch { return []; } }
-function saveBoard(score) {
-  const b = loadBoard(); b.push(score);
-  b.sort((x, y) => x.ms - y.ms);
-  localStorage.setItem('rsb_board', JSON.stringify(b.slice(0, 8)));
-}
-$('race-board-btn').onclick = () => UI.boardOpen(loadBoard());
-$('board-close').onclick = () => UI.boardClose();
-function updateRace(dt) {
-  if (!race.active) return;
-  race.t += dt;
-  const g = race.gates[race.idx];
-  if (g && Math.hypot(phys.x - g.x, phys.z - g.z) < 9) {
-    race.idx++; audio.radio('good');
-    if (race.idx >= race.gates.length) {
-      race.active = false;
-      const ms = race.t * 1000;
-      saveBoard({ name: `${t('漫游车')} ${new Date().toLocaleDateString('zh-CN')}`, time: fmtTime(race.t), ms, ts: Date.now() });
-      UI.toast(t('✦ 计时赛完成 {time} — 已记入排行榜').replace('{time}', fmtTime(race.t)));
-      UI.raceShow(false);
-      race.rings.forEach(r => r.visible = false);
-      return;
-    }
-  }
-  race.rings.forEach((r, i) => {
-    r.children[0].material.opacity = i === race.idx ? 0.9 : 0.15;
-    r.rotation.z += dt * (i === race.idx ? 1.2 : 0.2);
-  });
-  UI.raceShow(true, fmtTime(race.t), `${t('检查点')} ${race.idx}/${race.gates.length}`);
-}
-
 // ───────────────────────── runtime unstick ─────────────────────────
 // A2's scan says the base has no wedges left in it, so whatever still pins a rover is a case the
 // scan cannot see: a prop moved by a later commit, a slope that grabs the wheels, two discs whose
@@ -1999,12 +2007,12 @@ function rescuePedals(inp) {
   cmd.gas = rescue.reverse ? 0 : 0.8;
   cmd.brake = rescue.reverse ? 1 : 0;
   cmd.drift = 0;
-  // positive steer rotates yaw downwards, so closing a positive error takes a negative pedal.
+  // positive steer increases yaw in forward gear.
   // Except on an along-the-hull plan: steering there is the failure. A wedge pins the hull so hard
   // that physics.js's speed-scaled turn authority cannot rotate it, so the steer pedal buys scrub
   // instead of heading — the drive grinds sideways against the faces it is trying to leave.
   cmd.steer = rescue.straight ? 0
-    : Math.abs(inp.steer) > 0.25 ? inp.steer : -Math.sign(err) * Math.min(1, Math.abs(err) * 1.6);
+    : Math.abs(inp.steer) > 0.25 ? inp.steer : (rescue.reverse ? -1 : 1)*Math.sign(err) * Math.min(1, Math.abs(err) * 1.6);
   return cmd;
 }
 
@@ -2086,14 +2094,23 @@ function update(dt) {
   // tick() — which skipped the render call and froze the canvas for the rest of the session.
   const st = env.state;
   const inp = input.read(dt);
-  if (teleOpen) { inp.gas = inp.brake = inp.steer = inp.drift = inp.interact = 0; }
-  // Deposition, the lance and their battery bill run before the sag is read, so the frame the
-  // player spends charge cleaning is the same frame the motors notice it.
-  updateStormPlay(dt, st, inp);
-  updateNav(dt, st);
-  // drive physics — a flat battery kills the motors, and the last 20 % sags so that running
-  // dry is a slow, obvious slide into trouble rather than a sudden loss of control
-  const sag = grid.dead ? 0 : THREE.MathUtils.clamp((grid.battery - 0.06) / 0.16, 0.42, 1);
+  if(launchDeckOn){updateLaunch(dt);return;}
+  transit.update(dt,elapsed,st.nightF);
+  markers.update(st.nightF);
+  outposts?.update(dt,elapsed,st.nightF,outside);
+  $('sync').hidden=true;
+  tap=tap || (!!inp.interact && !interactDown);
+  interactDown=!!inp.interact;
+  const locked=drone.active||launchDeckOn||(race.active&&(race.ready>0||(race.dispatch&&!race.dispatch.job)));
+  if(locked) inp.gas=inp.brake=inp.steer=inp.drift=inp.interact=0;
+  if(!race.active&&!locked){
+    updateStormPlay(dt,st,inp);updateNav(dt,st);campaignTime+=dt;
+    if (!contractState.active && Math.floor(campaignTime / 300) !== contractState.sol) refreshContractSol();
+    if(campaignTime-lastSave>=4)storeRun();
+  }
+  if(!locked)drive(dt,inp,phys,stats,perks,!grid.dead,audio);
+  else stats.burst=0;
+  const sag = race.active ? 1 : grid.dead ? 0 : THREE.MathUtils.clamp((grid.battery - 0.06) / 0.16, 0.42, 1);
   // What the weather hands the vehicle. The air velocity is passed as velocity, never as a force:
   // ½ρCdA/m on a 260 kg boxy chassis in 0.020 kg/m³ air is 7.3e-5, so the force is the physics
   // module's own arithmetic and the mass and area stay next to the wheels that pay them. The storm
@@ -2108,13 +2125,15 @@ function update(dt) {
     gust: _wGust * _wHere,
   };
   lastWind = wind;
-  if (rescue.phase === 'jack') {
+  if (locked) {
+    phys.vx=phys.vz=phys.vy=phys.speed=phys.enginePower=phys.lateral=0;phys.drifting=false;
+  } else if (rescue.phase === 'jack') {
     rescueGlide(dt);
   } else {
     const cmd = rescuePedals(inp);
-    phys.update(dt, { gas: cmd.gas * sag, brake: cmd.brake, steer: cmd.steer, drift: cmd.drift * (grid.dead ? 0 : 1) }, base.colliders, wind);
+    phys.update(dt, { boost:stats.burst,gas: cmd.gas * sag, brake: cmd.brake, steer: cmd.steer, drift: cmd.drift * (grid.dead ? 0 : 1) }, base.colliders, wind);
   }
-  rescueWatch(inp, dt);
+  if(!locked)rescueWatch(inp,dt);
   // a demo warp parks the rover for the cinematic shot; the moment someone touches the
   // controls they own it again, otherwise ?demo=… leaves a player with a dead throttle
   if (demoPin && (inp.gas || inp.brake || inp.steer || inp.drift)) demoPin = null;
@@ -2138,32 +2157,16 @@ function update(dt) {
   // the modelled wheels show the angle the physics is actually using, so the tyres and the
   // arc through the corner agree instead of the wheels lagging a smoothed copy of the key
   const wa = phys.wheelAngle;
-  const track = [];
+  rover.update?.(dt,{time:elapsed,speed:phys.speed,brake:inp.brake,drift:inp.drift,boost:stats.burst,colliders:base.colliders});
+  const track=rover.wheels.length===4?truckTracks:tracks;
+  let wi=0;
   for (const w of rover.wheels) {
     const d = w.userData;
     w.rotation.y = d.row === 0 ? wa : (d.row === 2 ? -wa * 0.45 : 0);
     d.spin.rotation.x += omega * dt;
-    track.push(w.getWorldPosition(tmpV.set(0, 0, 0)));
+    w.getWorldPosition(track[wi++]);
   }
-  skids.update(dt, track, Math.abs(phys.lateral) + (inp.drift > 0.5 ? 2.2 : 0), pose.yaw);
-  // driving dust from wheels
-  if (phys.speed > 2 && phys.grounded) {
-    const rate = Math.min(6, phys.speed * 0.25) * quality.particles;
-    for (let i = 0; i < rate; i++) {
-      const d = rover.wheels[Math.floor(Math.random() * 6)].getWorldPosition(tmpV.set(0, 0, 0));
-      fx.dust.emit(d.x + (Math.random() - .5), d.y - 0.1, d.z + (Math.random() - .5),
-        -phys.vx * 0.25 + (Math.random() - .5) * 2, 1.2 + Math.random(), -phys.vz * 0.25 + (Math.random() - .5) * 2,
-        1.4 + Math.random(), 1.7 + Math.random() * 1.3);
-    }
-  }
-  if (phys.drifting) {
-    const lvl = audio.level();
-    for (let i = 0; i < 4 * quality.particles; i++) {
-      const d = rover.wheels[5].getWorldPosition(tmpV.set(0, 0, 0));
-      fx.driftSmoke.emit(d.x, 0.4, d.z, (Math.random() - .5) * 4, 1.4, (Math.random() - .5) * 4, 2.6, 3.6 + lvl * 6);
-    }
-  }
-  // audio-reactive engine glow dust
+  updateGroundFX(dt,fx,skids,track,phys,inp,stats.burst,st,base.colliders);
   const aLvl = audio.level();
 
   // info zones
@@ -2214,52 +2217,76 @@ function update(dt) {
 
   // missions
   const nearLeak = Math.hypot(phys.x - base.leakPoint.x, phys.z - base.leakPoint.z) < 12;
-  if (mAct() === 'leak' && !leakFixed) {
-    if (nearLeak && inp.interact > 0 && phys.speed < 1.5) {
-      repairHold += dt;
-      UI.showInfo({ ...lastInfoZone || base.infoZones.find(z => z.key === 'tanks'), hudAction: `${t('密封中…')} ${Math.min(100, Math.round(repairHold / 3 * 100))}%`, key: 'tanks' });
-      if (repairHold >= 3) {
-        leakFixed = true; missions[1].done = true;
-        UI.toast('✔ 泄漏已封堵 — 推进剂压力恢复'); audio.radio('good'); advanceMission();
+  if(!race.active&&!drone.active&&mAct()==='leak'&&!leakFixed){
+    if(nearLeak&&phys.speed<1.6){
+      if(tune(dt,'valve',true)){
+        stats.fixes++;
+        confirmArea(phys.x,phys.y,phys.z,0x5affa8,1.5);
+        if(stats.fixes>=3){
+          leakFixed=missions[1].done=true;
+          $('sync').hidden=true;audio.radio('good');advanceMission();
+        }
+        storeRun();
       }
-    } else if (!nearLeak) repairHold = 0;
+    }else tuneTarget=null;
   }
-  if (mAct() === 'samples') {
-    for (const s of liveSamples()) {
-      // Under a drift the crystal is not where the map put it, it is half a metre down the sand the
-      // front just dropped. It does not yield here — but the panel says why (see 覆沙 below), because
-      // the one thing that must never happen is the game going quiet on a player parked on the objective.
-      if (s.taken || s.buried >= SAND.DEAD || Math.hypot(phys.x - s.x, phys.z - s.z) >= 4.2) continue;
+  if(!race.active&&!drone.active&&mAct()==='samples'){
+    for(const s of liveSamples()){
+      if(s.taken||s.buried>=SAND.DEAD||dist(phys,s)>=radiusFor())continue;
+      stats.chain++;stats.combo=18;stats.best=Math.max(stats.best,stats.chain);
+      if(stats.chain>1)grid.battery=Math.min(1,grid.battery+.15);
+      stats.boost=1;audio.cue('checkpoint');
       s.taken = true; s.group.visible = false; syncSiteWall(s); samplesTaken++;
       missions[2].n = samplesTaken;
       renderMissions(); audio.radio('beep');
       UI.toast(t('✦ 样本 {n}/{total} 已入库').replace('{n}', samplesTaken).replace('{total}', missions[2].total));
-      for (let i = 0; i < 40; i++) fx.spark.emit(s.x, 1, s.z, (Math.random() - .5) * 8, 3 + Math.random() * 5, (Math.random() - .5) * 8, 0.8, 2);
-      if (samplesTaken >= missions[2].total) { missions[2].done = true; advanceMission(); }
+      const sampleY=surfaceAt(s.x,s.z)+.23;
+      confirmArea(s.x,sampleY,s.z,0xffb958,3.4);
+      for(let i=0;i<19;i++){
+        const a=i*2.4,r=1+Math.random()*2;
+        fx.spark.emit(s.x,sampleY+.4,s.z,Math.sin(a)*r,1.2+Math.random()*3,Math.cos(a)*r,.3+Math.random()*.4,.72);
+      }
+      if (samplesTaken >= missions[2].total) { missions[2].done = true; advanceMission(); break; }
+      storeRun();
     }
   }
-  if (launchArmed && launch.phase === 'idle' && mAct() === 'watch') {
-    // Ignition waits for the sky, and the gate sits on the trigger rather than only on the card: the
-    // countdown ring is 26 m wide while the info zone is smaller, so a player who drives through the
-    // deck during a front would otherwise start the sequence with dust still on the pad. `held` is
-    // recorded here because this is where the game actually knows it said no.
-    if (Math.hypot(phys.x - base.watchPos.x, phys.z - base.watchPos.z) < 26) {
-      if (launchWindowHold()) launch.held = true;
-      else startCountdown();
+  // Optional contracts reuse the same interaction verbs as the campaign. They are evaluated after
+  // the main mission so a single key press can finish a crystal or landmark and also advance the
+  // selected commission without creating a second input path.
+  if (campaignActive && !race.active && !drone.active && !paused) {
+    const cc = activeContract(contractState), ct = cc?.targets?.[cc.progress];
+    if (ct) {
+      const distance = Math.hypot(phys.x - ct.x, phys.z - ct.z);
+      const result = stepContract(contractState, {
+        distance, speed: phys.speed, radius: ct.kind === 'landmark' ? 12 : 16,
+        tap, collect: tap && ct.kind === 'sample', docked: !!(padHere && phys.speed < 1.4), storm: st.stormF > .42,
+      });
+      if (result.event) {
+        contractState = result.state;
+        const ev = result.event;
+        if (ev.type === 'complete') {
+          stats.boost = 1; grid.battery = Math.min(1, grid.battery + .20);
+          UI.toast(tr(`委托完成 · +${ev.reward} PT`, `Contract complete · +${ev.reward} PT`), 2800);
+          audio.cue('win');
+        } else {
+          stats.chain++; stats.boost = 1;
+          if (cc.mode === 'storm') grid.battery = Math.min(1, grid.battery + .08);
+          UI.toast(tr(`委托进度 ${ev.progress}/${ev.total}`, `Contract progress ${ev.progress}/${ev.total}`), 1400);
+          audio.cue('checkpoint');
+        }
+        storeRun();
+      }
     }
   }
-  updateLaunch(dt);
+  if(!race.active&&!drone.active&&launchArmed&&launch.phase==='idle'&&mAct()==='watch'&&dist(phys,base.watchPos)<19 && (tap || demoPin)){
+    stormField.holdSky();stormField.amplitude=0;stormField.edge=stormField.trail=-320;
+    env.dayT=.758;startCountdown();input.clear();
+  }
+  if(launchDeckOn){updateLaunch(dt);return;}
   updateRace(dt);
-  UI.arrowAngle(phys, objectiveTarget(), nav, elapsed);
 
-  // leak steam
-  if (!leakFixed) {
-    const lp = base.leakPoint;
-    for (let i = 0; i < 2 * quality.particles; i++) {
-      fx.steam.emit(lp.x + (Math.random() - .5), lp.y, lp.z + (Math.random() - .5),
-        2.5 + Math.random() * 2, 2.2 + Math.random(), (Math.random() - .5) * 2, 2.2 + Math.random(), 2.6);
-    }
-  }
+
+  if(!leakFixed)emitLeak(fx,dt,base.leakPoint);
   // welding sparks
   for (const sp of base.sparkPoints) {
     if (Math.random() < 0.016 * sp.rate * 60 * dt) {
@@ -2348,53 +2375,16 @@ function update(dt) {
   // night light show on ship rings
   if (showOn > 0) {
     showOn -= dt;
-    const beat = Math.sin(elapsed * 6) > 0 ? 5.5 : 1.2;
-    base.lightStrips.forEach((m, i) => { m.emissiveIntensity = beat * gp * (0.5 + 0.5 * Math.sin(elapsed * 4 + i * 1.7)); });
-    base.lightRings.forEach(r => r.visible = true);
-    base.showBeams.rotation.y += dt * 0.6;
-    // The drive is the shader's `uLevel`, not `opacity`: a ShaderMaterial has no use for the latter, so
-    // the five searchlights' old write did the one thing the cone could do and nothing else (#104).
-    // The amplitude cannot be carried across that swap, so it was matched — matched by whole-frame lift:
-    // the mean luminance of the same 16 000-px (160x100) sample with the layer present minus absent, the
-    // two renders taken inside one eval at a pinned camera, sky and uTime, both tabs on a 1303x532 buffer.
-    // tools/logs/beam-level-ladder-2026-09-27.txt prints the runs and anchors them with `node
-    // tools/anchor-hash.mjs src/main.js`: the sha256 of this file's executable text, so this comment may
-    // be reworded without invalidating the run and no line of code may. `tools/beam-level-ladder.mjs` ran
-    // over this text, `tools/legacy-beam-layer-probe.mjs` over a mirror of 79775a0 — the last build with
-    // the cones — driven at its shipped crest, 0.028.
-    // `node tools/beam-ladder-pool.mjs` re-pools every block of that log and is the reader of the parity
-    // claim. It passes only while both layers light the apron frame by at least 1.5 of 255 on average, so
-    // a swap that delivered nothing cannot pass, and only while the difference between the two means is
-    // smaller than the spread the layers show between their own blocks — which they do, by more than that
-    // difference. So parity is a comparison here, never a number to copy: any band printed in a comment
-    // would go red on a build that looks identical, and the fix would be to widen the band, which is not
-    // a judgement at all.
-    // Parity of brightness, then, and nothing else: the crest was set by the lift, the shape was left to
-    // change. The shape did — the cones touch about 13 % of the sample at ~+20 on those pixels, the
-    // shafts about 7 % at ~+36: about half the pixels at about twice the strength, which is the
-    // difference between a column and a veil. The raw multiply had to grow tenfold (0.16±0.12 where the
-    // cone wore 0.016±0.012) because the shaft shader spends most of it before the frame sees anything:
-    // grazing falloff at the silhouette, exp(-s·1.15) down the column, run-out instead of a cap. The
-    // per-shaft strobe, ×(0.55±0.45), is untouched.
-    // The ceiling is not what stopped it here, and the pool gates that as well: clip% matches the dark
-    // frame's own self% to within its 0.05 % tolerance at the crest and at rung 0.45 at every vantage
-    // measured, so this layer blows no pixel the scene was not already blowing. The numbers differ per
-    // build (0.1 % over this text at the plaza and the pad centre, up to 0.75 % on the mirror's plaza
-    // frame and 0.07 % on its pad centre, all 0 at the apron, where the frame is about four of 255
-    // brighter at 0.45 than its dark pair). Every frame the ladder drew over this text is under the
-    // sweep's 0.5 % gate; the mirror's 0.75 % is its own scene, and clip == self% is what says so.
-    // Reach is what moves: at the plaza 88 m out the same crest carries about double the light in the
-    // frame the show is meant to be watched from — the pool gates that as an ordering, every shaft block
-    // above every cone block, rather than as a ratio to quote.
-    // And one vantage serves neither layer: from the pad centre, looking up, these five shafts put exactly
-    // 0 in the frame at every rung to 0.45 — and so did the old cones; the pool fails if either ever
-    // stops reading 0 there. Nine rays across that frame reach no sky: six land on the booster's hull at
-    // 2.4–7.5 m and three on the high platform at 6.1–7.2 m. The ship itself stands between the audience
-    // and the ring there. That is a staging question, not an amplitude one, and it belongs to #75.
-    const beamA = (0.16 + 0.12 * Math.sin(elapsed * 2.4)) * st.nightF;
+    const fade=Math.min(1,(14-showOn)*1.5,Math.max(0,showOn));
+    base.lightStrips.forEach((m,i)=>{
+      const p=.5+.5*Math.cos(elapsed*1.72-i*.6);
+      m.emissiveIntensity=gp*(2.5+fade*(p*p*3.2-1.2));
+    });
+    base.showBeams.rotation.y+=dt*.26;
+    const beamA=(.26+.05*Math.cos(elapsed*1.16))*fade*st.nightF;
     base.showBeamMats.forEach((m, i) => {
       const u = m.uniforms;
-      u.uLevel.value = beamA * (0.55 + 0.45 * Math.sin(elapsed * 5 + i * 2.1));
+      u.uLevel.value = beamA * (0.75 + 0.25 * Math.sin(elapsed * 1.7 + i * 1.4));
       u.uTime.value = elapsed;
       u.uCam.value.copy(camera.position);
       u.uFogDen.value = scene.fog ? scene.fog.density : 0;
@@ -2406,39 +2396,30 @@ function update(dt) {
     }
   }
   // E at ship at night = light show
-  if (inp.interact > 0 && st.nightF > 0.5 && Math.hypot(phys.x - ZONES.launch.pos[0], phys.z - ZONES.launch.pos[1]) < 42 && showOn <= 0 && launch.phase === 'idle' && !padHere) {
+  if (!race.active && !grid.target && inp.interact > 0 && st.nightF > 0.5 && Math.hypot(phys.x - ZONES.launch.pos[0], phys.z - ZONES.launch.pos[1]) < 42 && showOn <= 0 && launch.phase === 'idle' && !padHere) {
     if (!photo.on) { showOn = 14; UI.toast('✦ 星舰灯光秀开始'); audio.radio('good'); }
   }
 
   // teleport pad presence — the pads are the map's fast-travel skeleton
   padHere = base.teleports.find(tp => Math.hypot(phys.x - tp.x, phys.z - tp.z) < 3.9) || null;
+  mail.update(!raceReturn && campaignActive && launch.phase==='done' && !launchDeckOn && !drone.active && !photo.on,phys,elapsed,tap,(id,all)=>{
+    audio.cue(all?'win':'sync');
+    const award=all?unlock(5):'';
+    shell.letter(id,award);
+  });
   updateGrid(dt, st);
-  const padHint = !!padHere && phys.speed < 2.5 && !teleOpen;
-  teleHint.classList.toggle('hidden', !padHint);
-  if (padHint) {
-    teleHint.innerHTML = padHere.online
-      ? input.isTouch
-        ? `◈ ${t(padHere.name)} ${t('光台已就绪 — 点左下的')}「${t('✦ 传送 · MAP')}」`
-        : `◈ ${t(padHere.name)} ${t('光台已就绪 — 按')} <kbd>G</kbd> ${t('跃迁')}（<kbd>M</kbd> ${t('全区地图')}）`
-      : `⛔ ${t(padHere.name)} ${t('光台无电 — 复电后才能成像跃迁')}`;
-  } else if (grid.target && phys.speed < 1.6 && !teleOpen) {
-    teleHint.classList.remove('hidden');
-    const pct = Math.round(grid.target.power * 100);
-    teleHint.innerHTML = grid.battery > LINK_MIN
-      ? `◈ ${t('并网中')} · ${t(grid.target.name)} <b>${pct}%</b> — ${t('保持停车直到反应桩亮起')}`
-      : `⚡ ${t('电量不足')}（${Math.round(grid.battery * 100)}%）— ${t('无法并网，先回光台补电')}`;
-  }
-  // One call to action per frame: the pad hint already names the way in (`按 G 跃迁（M 全区地图）`), so
-  // the teleport pill — which says 「✦ 传送 · MAP」 and does the same thing — steps back. It is keyed on
-  // *this* hint, not on "any hint": the grid-link hint below asks the player to stay parked, and there
-  // the pill is the map door rather than a duplicate. Touch keeps the pill either way — G is a keydown
-  // listener (`addEventListener` above), so on a phone it is the *only* door, and the hint is worded to
-  // point at it instead.
-  teleHint._fab.classList.toggle('hidden', teleOpen || photo.on || (padHint && !input.isTouch));
-  teleHint._mute.classList.toggle('hidden', photo.on);
-  if (teleOpen) drawTeleMap();
-
-  // environment — the sightline is what the fog's direction-dependent density is sampled along
+  if(!raceReturn&&!drone.active&&!grid.dead)fieldService(dt);
+  tap=false;
+  pitPrompt=bays.step(dt,phys,campaignActive&&!raceReturn&&!drone.active&&!grid.dead&&!photo.on,i=>{
+    const mark=stamp(i,unlock);
+    stats.boost=1;stats.cooling=false;
+    grid.battery=Math.min(1,grid.battery+.16);
+    roverFilm=0;
+    audio.cue('sync');
+    announce(tr('补给完成　','Resupplied　')+(mark?.award||mark?.progress||''),3);
+  });
+  teleHint.classList.add('hidden');
+  teleHint._fab.classList.toggle('hidden',photo.on||drone.active);
   camera.getWorldDirection(_viewDir);
   env.update(dt, rover.group.position, elapsed, renderer, _viewDir);
   const stormF = st.stormF;
@@ -2458,7 +2439,7 @@ function update(dt) {
   // and a storm cannot disagree about which way the weather is blowing.
   const breezeX = stormField.wx * stormField.speed * 0.13, breezeZ = stormField.wz * stormField.speed * 0.13;
   fx.dust.update(dt, breezeX, breezeZ, aLvl * 0.4);
-  fx.driftSmoke.update(dt, 0, 0, aLvl * 0.5);
+  fx.driftSmoke.update(dt, breezeX, breezeZ, aLvl * 0.5);
   fx.spark.update(dt, 0, 0, 0);
   fx.flame.update(dt, 0, 0, aLvl);
   // A pool that draws in its own metres has to be told what the camera's focal length is, and the
@@ -2474,60 +2455,34 @@ function update(dt) {
   fx.deluge.update(dt, breezeX * 2, breezeZ * 2, 0);
   fx.sandblast.update(dt, breezeX * 2, breezeZ * 2, 0);
 
-  // shockwave rings fade
-  for (let i = shockRings.length - 1; i >= 0; i--) {
-    const r = shockRings[i];
-    const age = elapsed - r.userData.born;
-    r.scale.setScalar(1 + age * (r.userData.grow ?? 22));
-    r.material.opacity = Math.max(0, 0.8 - age * 0.5);
-    if (age > 2.2) { scene.remove(r); shockRings.splice(i, 1); }
-  }
+  feedback?.step(dt);
 
   // camera
-  if (!photo.on) {
-    // the 120m stack only fits the frame if the chase cam lifts and tilts up for it
+  if(drone.active) drone.update(dt,inp);
+  else if (!photo.on) {
+    chase.reducedMotion=!prefs.motion;
+    chase.inspectMix=THREE.MathUtils.damp(chase.inspectMix||0,chase.inspect?1:0,6,dt);
+    const shift=race.dispatch;
+    const pod=race.active&&race.patrol?.search&&race.gates[race.idx];
+    const fixing=pod&&dist(phys,pod)<10&&phys.speed<3;
+    chase.dockYaw=shift&&!shift.job?[2.44,1.8,-.53,1.31][shift.at]:null;
+    if(fixing){
+      const rel=Math.atan2(pod.x-phys.x,pod.z-phys.z)-pose.yaw;
+      chase.dockYaw=pose.yaw+(Math.sin(rel)>0?-.68:.68);
+    }
+    chase.inspect=fixing?pod:null;
     const launching = launch.phase !== 'idle' && launch.phase !== 'done';
     // Standing at the pad for the light show has the same framing problem as the launch: the
     // chase cam looks at the rover and the 121 m stack leaves the top of the frame.
     const showFraming = !launching && showOn > 0;
     launchCamW = THREE.MathUtils.clamp(launchCamW + ((launching || showFraming) ? dt * 0.9 : -dt * 1.6), 0, 1);
     chase.aimW = launchCamW;
-    chase.raise = 5 * launchCamW;
-    chase.fovAdd = 14 * launchCamW;
-    if (launching) {
-      // A real point on the real vehicle. The mount the camera used to chase has not moved since the
-      // pad was built — the flight module moves the two bodies inside it — so following it would park
-      // the view above an empty tower. Before the count clears there is no flight object yet, and the
-      // stack is still the asset props.js authored, so the mount is what the shot list reads from.
-      const F = launch.flight;
-      const top = base.launchRig.h;
-      const padX = base.launchPadPos.x, padZ = base.launchPadPos.z;
-      const sh = launchShot(F ? F.met : 0, top);
-      // One bearing for the whole sequence: the far side of the rover, so whoever is watching from the
-      // deck has the pad between them and the lens rather than the lens buried in their own rover.
-      const az = Math.atan2(pose.x - padX, pose.z - padZ);
-      const s = Math.sin(az), cz = Math.cos(az);
-      const anchor = F ? F.point(_lshot.set(0, 0, 0), sh.ref) : base.shipGroup.position;
-      const aim = F ? F.point(_laim.set(0, 0, 0), sh.aim) : base.shipGroup.position;
-      // The station stands `r` off the subject's own ground track, except that `pad` drags that track
-      // back onto the launch mount. That pull is what keeps the deck in the bottom of the frame while
-      // the booster comes down onto it, and what turns the last beat into a spectator on the pad
-      // craning their neck instead of a chase cam 8 km up.
-      const gx = anchor.x + (padX - anchor.x) * sh.pad;
-      const gz = anchor.z + (padZ - anchor.z) * sh.pad;
-      const cx = gx + s * sh.r, cz2 = gz + cz * sh.r;
-      const gy = surfaceAt(cx, cz2);
-      launchAir.x = cx;
-      launchAir.z = cz2;
-      launchAir.y = Math.min(gy + SHOT_CEIL, Math.max(gy + 6, anchor.y - sh.drop));
-      launchAir.w = launchCamW;
-      launchAim.copy(aim);
-      chase.aim = launchAim;
-      chase.aimW = launchCamW;
-      // Wide where the vehicle is close. A 60° lens at 98 m makes the stack overhang the frame on
-      // purpose; the same lens at 205 m is what lets the eye read that it has gone a long way.
-      chase.fovAdd = 12 * launchCamW + 14 * THREE.MathUtils.clamp(1 - sh.r / 205, 0, 1);
-    } else if (showFraming) {
+    chase.raise = 5 * launchCamW+chase.inspectMix*1.68;
+    // Give the timing window a slow push-in, then gently release on sync.
+    const syncing=prefs.motion && !$('sync').hidden && !raceReturn && !launchDeckOn;
+    chase.linkFocus=THREE.MathUtils.damp(chase.linkFocus||0,syncing?1:0,syncing?.85:3.6,dt);
+    chase.fovAdd = 14 * launchCamW - 5.4 * chase.linkFocus;
+    if (showFraming) {
       // aim at the lit booster section: high enough that the stack reads as the subject,
       // low enough that the rover still sits at the bottom of the frame
       const sp = base.shipGroup.position;
@@ -2562,27 +2517,10 @@ function update(dt) {
       const agl = camera.position.y - surfaceAt(camera.position.x, camera.position.z);
       if (agl > 0) scene.fog.density *= Math.exp(-(agl * agl) / (DUST_SCALE_HEIGHT * DUST_SCALE_HEIGHT));
     }
-  } else if (drone && drone.active) {
-    drone.update(dt, input);
   } else updatePhotoCam(dt);
-
-  // Update tutorial system
-  if (tutorial) tutorial.update(dt);
-
-  // The jet shells are posed after the camera block, not with the rest of the launch effects: their
-  // extinction is computed in the shader from the fog density, and the density the frame actually
-  // renders with is the height-attenuated one written just above. Reading the ground value instead
-  // would snuff a 1.4 km plume out at the exact moment the camera has climbed above the dust it is
-  // flying through, which is the one shot where the plume is the subject.
-  if (launch.phase === 'flight' && launch.flight) {
-    launchJets = launchJets || createJetPlumes(scene, base.launchRig);
-    launchJets.update(launch.flight.plumes, elapsed, camera, scene.fog);
-    // Same frame, same reason: the collar is extinguished by the air it is sitting in, and after the
-    // split the vehicle is high enough that the height-attenuated density written above is several
-    // times smaller than the ground value.
-    if (stageCollars) stageCollars.update(dt, elapsed, camera, scene.fog, launch.flight, base.launchRig);
-  }
-  // Same reason as the shells directly above: a beam is extinguished by the air it is crossing, so it
+  camera.updateMatrixWorld();
+  displayFlight(dt);
+  // Pad illumination follows the visible air mass: a beam is extinguished by the air it is crossing, so it
   // has to read the density the frame actually renders with, not the ground value. `beams.js` poses
   // the shafts off the pad's own flood lenses; the only number here is how much light is in them.
   // 0.165 is measured, not chosen by eye. Two framings, each a paused frame with only this level
@@ -2615,7 +2553,7 @@ function update(dt) {
         const d = Math.hypot(cp.x + dx * t - oc.x, cp.z + dz * t - oc.z);
         const camD = Math.hypot(oc.x - cp.x, oc.z - cp.z);
         if (t > 0.03 && t < 0.97 && camD < 26 && d < oc.r * 2.6) {
-          want = 0.10 + 0.90 * THREE.MathUtils.smoothstep(d, oc.r * 0.5, oc.r * 2.6);
+          want = THREE.MathUtils.smoothstep(d, oc.r * 0.5, oc.r * 2.6);
         }
       }
       oc.f += (want - oc.f) * Math.min(1, dt * 7);
@@ -2641,6 +2579,7 @@ function update(dt) {
   // idle 0.012 (tools/logs/storm-audio-2026-09-29-005906.raw, row A5).
   const wPress = Math.min(1, stormField.speed / 26);
   audio.update(dt, (audioIn = {
+    train:transit.voice,truck:phys.truck,drift:phys.drifting,boost:stats.burst,brake:inp.brake,race:race.active,surfaceType:surfaceType(phys.x,phys.z),impact:phys.impact,
     speed01: Math.min(1, phys.speed / 28), rpm: 0.3 + phys.enginePower * 0.7, power: phys.enginePower,
     stormF, windLoad: wPress * wPress * (0.75 + 0.25 * _wHere), windGust: wind.gust,
     // Two terms the audio driver never used to separate: the air's own pressure and the dust that
@@ -2679,12 +2618,9 @@ function update(dt) {
   // `(1 - stormF)` deleted the one thing a low sun through a storm should do, so storms lost their
   // shafts entirely and the frame went flat. They now fade to a third instead of to zero.
   fu.uGodRay.value = quality.godrays && sunOnFrame ? (1 - stormF * 0.66) * st.dayF * THREE.MathUtils.clamp(camDir.dot(st.sunDir) * 2.2, 0, 1) : 0;
-  fu.uCA.value = 0.12 + Math.min(0.5, phys.speed / 60) + stormF * 0.2 + launch.flash * 0.9;
-  fu.uNight.value = st.nightF;
-  fu.uGrain.value = 0.028 + st.nightF * 0.006 + stormF * 0.03;
-  // 0.55 put the corners at 26% brightness, which turned any dark prop near the frame edge into
-  // a black hole. The tunnelling is now carried by the wall mesh and the layered fog, so the
-  // vignette only has to add the pressure on top of what is already in the frame.
+  fu.uCA.value=0;
+  fu.uNight.value=st.nightF;
+  fu.uGrain.value=.008;
   fu.uVignette.value = 0.26 + stormF * 0.22;
   // Lens grit reads as the storm passing *over* you, and the film that survives is the deposition
   // the array and the paint are wearing — a clear sky after a peak should still be dirty.
@@ -2692,7 +2628,7 @@ function update(dt) {
   fu.uFlash.value = launch.flash;
   // at night a full-strength bloom turns every lamp into a disc that lifts the whole
   // sky and erases the stars, so the night frames get a tighter bloom budget
-  post.bloom.strength = (quality.bloomStrength + (launch.audioLevel || 0) * 0.5) * (1 - st.nightF * 0.35);
+  post.bloom.strength = (degradeLevel>=2?.7:1)*(quality.bloomStrength + (launch.audioLevel || 0) * 0.5) * (1 - st.nightF * 0.35);
   // Bloom threshold is read against raw linear radiance, so the gate has to sit above the brightest
   // thing the sun lights — and that thing measured 3.39 (the `sun=` column of the map-wide clip
   // sweep, tools/logs/clip-sweep-2026-09-27*.log), not the ~3.0 the previous comment assumed. With the
@@ -2726,7 +2662,7 @@ function update(dt) {
   // fixed, the sunlit band still sat over the tone curve's white point — measured clip 2.4 % at the
   // motor pad and 0.7 % on the open dunes, of which the ground half was 0.51 % and 0.00 %. At 0.88
   // those become 1.7 % and 0.3 %, and the 192-223 band under the blow point halves (9.8 % -> 7.7 %).
-  renderer.toneMappingExposure = 1.02 - st.nightF * 0.09 - st.dayF * 0.14 + stormF * 0.11;
+  renderer.toneMappingExposure = 1.03 + st.nightF * .08 - st.dayF * .04;
 
   // HUD
   UI.setSpeed(phys.speed * 3.6);
@@ -2754,12 +2690,19 @@ function update(dt) {
 // ───────────────────────── loop & degrade ─────────────────────────
 let fpsSamples = [], fpsAvg = 60, lastTs = performance.now(), degradeChecked = 0, updateFaults = 0;
 function tick() {
+  if(cinematic) return;
+  if(paused||teleOpen) {lastTs=performance.now();return;}
+  if(started&&photo.on){
+    const now=performance.now();updatePhotoCam(Math.min(.05,(now-lastTs)/1000));lastTs=now;
+    guidance.layer.visible=false;post.composer.render();return;
+  }
   const now = performance.now();
-  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  const wall = Math.max(1e-4,(now-lastTs)/1000);
+  const dt = Math.min(launchDeckOn ? .25 : .05,wall);
   lastTs = now;
-  fpsSamples.push(1 / Math.max(dt, 1e-4));
+  fpsSamples.push(wall);
   if (fpsSamples.length > 60) fpsSamples.shift();
-  fpsAvg = fpsSamples.reduce((a, b) => a + b, 0) / fpsSamples.length;
+  fpsAvg = fpsSamples.length / fpsSamples.reduce((a, b) => a + b, 0);
   // A thrown HUD line used to escape from here and skip the render call at the bottom of tick,
   // which froze a perfectly drivable game. The frame is still reported, just never fatal.
   //
@@ -2776,7 +2719,9 @@ function tick() {
   // chunks; fps is judged by the frame ruler on a quiet box, so holding the sim costs nothing that
   // was being trusted here.
   if (started && !paused && !simHold()) {
-    try { update(dt); }
+    try {
+      update(dt);
+    }
     catch (e) { if (updateFaults++ === 0) console.error('UPDATE_FAIL', e); }
   } else { elapsed += 0; }
   // auto-degrade after 8s of low fps
@@ -2797,10 +2742,11 @@ function tick() {
       }
     }
   }
-  if (post) post.composer.render();
+  if (started && post) post.composer.render();
 }
 
 addEventListener('resize', () => {
+  if(!quality) return;
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(solvePixelRatio());
@@ -2809,81 +2755,117 @@ addEventListener('resize', () => {
   Object.values(fx).forEach(p => p.setPixelRatio(renderer.getPixelRatio()));
 });
 
-addEventListener('keydown', e => {
-  if (!started) return;
-  if (teleOpen && /^Digit[1-9]$/.test(e.code)) { const tp = base.teleports[+e.code.slice(5) - 1]; if (tp && tp.online !== false) teleportTo(tp); else if (tp) UI.toast('⛔ 该区电网未恢复 — 光台无法成像'); return; }
-  if (e.code === 'KeyG') {
-    if (teleOpen) closeTeleport();
-    else if (padHere) openTeleport();
-    else UI.toast('驶上传送光台后再按 G — 或按 M 打开全区地图直接跃迁');
+function selectTier(k){
+  qKey=k;
+  if(!post) return;
+  quality=QUALITIES[k];renderCap=1;degradeLevel=0;degradeChecked=performance.now();
+  renderer.setPixelRatio(solvePixelRatio());
+  post.setSize(innerWidth,innerHeight);if(post.ssao)post.ssao.enabled=quality.ssao;
+  env.q=quality;
+  const sh=env.sun.shadow;
+  if(sh.mapSize.x!==quality.shadow){sh.mapSize.setScalar(quality.shadow);sh.map?.dispose();sh.map=null;}
+  shadowBudget?.retune?.({big:quality.shadowBig,tall:quality.shadowTall,near:quality.shadowNear,far:quality.shadowNear+10});
+  Object.values(fx).forEach(p=>p.setPixelRatio(renderer.getPixelRatio()));
+}
+function failBoot(e){
+  console.error('BOOT_FAIL',e);
+  $('loader').classList.remove('hidden');$('menu').classList.add('hidden');
+  $('load-text').textContent=tr('启动失败，请重试。','Unable to start. Try again.');
+  $('reload').hidden=false;
+}
+$('reload').onclick=()=>location.reload();
+const startGame=async mode=>{
+  if(started){
+    if(typeof mode==='number') beginTrial(mode);
+    return;
   }
-  if (e.code === 'KeyM' && !photo.on) { if (teleOpen) closeTeleport(); else openTeleport(); }
-  if (e.code === 'KeyP') togglePhoto();
-  if (e.code === 'KeyV') {
-    if (drone.active) {
-      drone.deactivate();
-      UI.toast('🚁 无人机回收 - 返回漫游车模式');
-    } else {
-      drone.activate(phys ? new THREE.Vector3(phys.x, phys.y + 10, phys.z) : null);
-      UI.toast('🚁 无人机部署 - 自由飞行探索\n鼠标右键切换鼠标控制\nWASD 移动 · 空格上升 · Shift 下降');
-    }
-  }
-  if (e.code === 'KeyC' && photo.on) shoot();
-  if (e.code === 'KeyT') { env.toggleWeather(); UI.toast(env.weather === 'storm' ? '⚠ 沙尘暴来袭…' : '沙尘消散 · 天空恢复'); }
-  if (e.code === 'KeyN') { env.forceNight(); UI.toast('时间快进至深夜 — 银河可见'); }
-  if (e.code === 'KeyR' && !race.active) {
-    race.active = true; race.idx = 0; race.t = 0;
-    race.rings.forEach(r => r.visible = true);
-    UI.toast('环基地计时赛开始 — 依次穿越绿色星环（再按 R 取消）');
-  } else if (e.code === 'KeyR') {
-    race.active = false; UI.raceShow(false); race.rings.forEach(r => r.visible = false);
-  }
-  if (e.code === 'Escape') {
-    if (teleOpen) { closeTeleport(); return; }
-    paused = !paused;
-    UI.toast(paused ? '⏸ 已暂停（Esc 继续）' : '▶ 继续');
-  }
-});
-
-$('start-btn').onclick = async () => {
   $('menu').classList.add('hidden');
-  setBar(96, '载入渲染管线…');
   $('loader').classList.remove('hidden');
-  $('load-bar').style.width = '96%';
+  setBar(94,'正在同步光照…');
+  const sound=audio.init().catch(()=>{});
   await raf();
   applyQuality();
-  try { await Promise.race([audio.init(), new Promise(r => setTimeout(r, 2000))]); } catch { /* audio unavailable */ }
-  try { if (localStorage.getItem('rsb_muted') === '1') { audio.setMuted(true); } } catch { /* private mode */ }
+  audio.setMix?.(prefs.music,prefs.effects);
+  try{if(localStorage.getItem('rsb_muted')==='1') audio.setMuted(true);}catch{}
   teleHint._mute._draw();
-  // autoplay policy can leave the context suspended even after init resolved
-  const unlock = () => { if (audio.ctx?.state === 'suspended') audio.ctx.resume().catch(() => { }); };
-  addEventListener('pointerdown', unlock, { once: true });
-  addEventListener('keydown', unlock, { once: true });
-  $('loader').classList.add('hidden');
-  $('hud').classList.remove('hidden');
-  started = true;
-  startedAt = performance.now();
-  // The island keeps a clear sky until the mission chain asks for weather. A random front during the
-  // grid restart would take the sun away from the one thing the tutorial is teaching, and the first
-  // storm lands better as a deadline the objective line names than as something that happened to be
-  // due. `freeSky()` hands the dice back once the ship has gone.
-  stormField.holdSky();
+  if(typeof mode==='number')beginTrial(mode);
+  else if(mode==='flight'){previewFlight=true;startCountdown();}
+  else restoreRun(mode==='new'?null:loadGame());
   renderMissions();
-  UI.toast('欢迎来到 RED STARBASE — 基地断电中，驾驶漫游车重启电网');
-  audio.radio('beep');
-
-  // Start tutorial after a short delay
-  setTimeout(() => {
-    if (tutorial) tutorial.start();
-  }, 2000);
+  update(.001);
+  post.composer.render();
+  setBar(100,'等待出发…');
+  await Promise.race([sound,new Promise(r=>setTimeout(r,1500))]);
+  await raf();
+  $('loader').classList.add('hidden');$('hud').classList.remove('hidden');
+  document.body.classList.add('live');
+  started=true; startedAt=lastTs=degradeChecked=performance.now();fpsSamples=[];
+  if(!launchDeckOn)audio.radio('beep');
 };
-
-boot().catch(e => { console.error('BOOT_FAIL', e); $('load-text').textContent = t('启动失败：') + (e && e.message || e); });
+function start(mode){startGame(mode).catch(failBoot);}
+function pauseGame(){if(started&&!paused&&!teleOpen&&!photo.on)shell.pause();}
+audio.setMix?.(prefs.music,prefs.effects);
+shell=installShell({isFlight:()=>launchDeckOn,onEquip:(i,truck)=>selectVehicle(truck,i),audio,start,pause:freeze,resume,quit:returnHome,quality:()=>qKey,onQuality:selectTier,
+  retry:{active:()=>!!raceReturn,run:()=>beginTrial(race.course)},leave:leaveTrial,stats:missionSummary,
+  canRace:()=>!raceReturn && !launchDeckOn && !drone?.active && !photo.on && !grid.dead,
+  contracts: contractBoard,
+  tow(){stats.tows++;teleportTo(base.teleports[0],{atPad:true});grid.battery=Math.max(.42,grid.battery);grid.dead=false;resume();}});
+$('start-btn').onclick=()=>start('play');
+$('pause-btn').onclick=pauseGame;
+addEventListener('pagehide',storeRun);
+addEventListener('blur',()=>{if(!lab())pauseGame();});
+addEventListener('keydown',e=>{
+  if(!started||e.repeat||shell.page||paused) return;
+  const k=e.code;
+  if(teleOpen){
+    if(k==='Tab'){e.preventDefault();mapOuter=!mapOuter;openTeleport();}
+    if(/^Digit[1-7]$/.test(k)){
+      const index=+k.slice(-1)-1;
+      if(mapOuter)targetSite(index);else targetPad(base.teleports[index]);
+    }
+    if(['Escape','KeyG','KeyM'].includes(k))closeTeleport();
+    return;
+  }
+  if(photo.on){
+    if(k==='KeyC')shoot();
+    if(k==='KeyH')document.body.classList.toggle('photo-clean');
+    if(k==='KeyP'||k==='Escape'){togglePhoto(false);chase.reset=true;input.clear();}
+    return;
+  }
+  if(k==='Escape'){pauseGame();return;}
+  if(launchDeckOn){
+    const f=launch.flight;
+    if(k==='KeyH')document.body.classList.toggle('clean-flight');
+    if(k==='KeyL')f.realtime=!f.realtime;
+    if(k==='ArrowRight'||k==='ArrowLeft'){f.jump(k==='ArrowRight'?1:-1);e.preventDefault();}
+    return;
+  }
+  if(race.active){
+    if(k==='KeyE'&&race.patrol)ping(race,phys,audio);
+    else if(k==='KeyR')beginTrial(race.course);
+    else if(race.dispatch&&!race.dispatch.job){
+      if(/^(Digit|Numpad)[123]$/.test(k))acceptOrder(+k.slice(-1)-1);
+      else if(k==='KeyE')acceptOrder(0);
+    }
+    return;
+  }
+  if(k==='KeyV' && drone.mesh){
+    if(drone.active){drone.deactivate();chase.reset=true;input.clear();}
+    else drone.activate(new THREE.Vector3(phys.x,phys.y+4,phys.z));
+    document.body.classList.toggle('survey',drone.active);
+  }
+  if(drone.active){if(k==='KeyC')shoot();return;}
+  if(k==='KeyE')tap=true;
+  if(k==='KeyG'||k==='KeyM')openTeleport();
+  if(k==='KeyP'){togglePhoto(true);input.clear();}
+  if(k==='KeyT'){env.toggleWeather();announce(env.weather==='storm'?tr('风暴预警','Storm watch'):tr('天空转晴','Clearing'));}
+  if(k==='KeyN'){env.dayT=env.state.nightF>.3?.34:.02;}
+  if(k==='KeyR'&&!grid.dead){freeze();shell.open('races','pause');}
+});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();storeRun();failBoot(new Error('WebGL lost'));});
+boot().catch(failBoot);
 renderer.setAnimationLoop(tick);
 
-// ───────────────────────── test / demo hooks (URL params) ─────────────────────────
-// The autopilot audit is longer than any tool call may block for, so its state lives out here
-// between calls rather than inside one.
 let qaDrive = null;
 // True only while the audit's chunk loop is *inside* its synchronous drive. `qaDrive` alone means a
 // chunk is paused for the harness to think, which is the window `tick()` must not spend (`simHold`).
@@ -2906,10 +2888,23 @@ function interactivePoints() {
   ];
 }
 
-window.__RSB = {
+if(import.meta.env?.MODE!=='production') window.__RSB = {
+  sol:()=>({race,stats,target:objectiveTarget()&&[objectiveTarget().x,objectiveTarget().z],radius:radiusFor(),path:guidance?.path(phys),tuneClock,elapsed,campaignTime}),
+  direct(flag=true){cinematic=flag;},
+  THREE, clean(v=true){guidance.layer.visible=!v;},
+  trial:beginTrial,leaveTrial,
+  field:()=>({outside,fieldPin,atSite,siteTime}),
+  contracts:()=>({sol:contractState.sol,active:activeContract(contractState),offers:contractState.offers.map(o=>({id:o.id,type:o.type,reward:o.reward,progress:o.progress,complete:o.complete})),credits:contractState.credits,completed:contractState.completed}),
+  geometry:()=>geometryReport,
+  vehicle:(truck=true)=>selectVehicle(truck),
+  paint:i=>rover.setLivery(i),
+  filmBase:()=>base,mailSites:()=>mail.sites,
+  filmRender:()=>post.composer.render(),
+  shootFrame(dt=1/30){update(dt);post.composer.render();},
   chart: () => chart, openMap: () => openTeleport(),
   // A launch rumble is a filter cutoff and a gain, not a sprite anyone can photograph, so judging it
   // means reading the AudioParams the flight wrote last frame. Without this the voicing is unfalsifiable.
+  filmAudio:()=>audio.film?.map(({media})=>[media.readyState,media.currentTime,media.paused]),
   sound: () => audio.ready && {
     rumbleLowpass: +audio.rumbleF.frequency.value.toFixed(1),
     rumbleTone: +audio.rumbleTone.frequency.value.toFixed(2),
@@ -3140,32 +3135,8 @@ window.__RSB = {
   // and `touch` is what the booster's return actually cost, so a claim about the sequence can be
   // checked against numbers the sim produced rather than against the code that was meant to produce them.
   flight: () => {
-    const F = launch.flight;
-    if (!F) return null;
-    const t = F.tel, r3 = v => v.toArray().map(n => +n.toFixed(1));
-    return { phase: launch.phase, done: F.done, separated: F.separated, landed: F.landed,
-      tel: { met: +t.met.toFixed(1), alt: +t.alt.toFixed(0), vel: +t.vel.toFixed(1), accel: +t.accel.toFixed(1),
-        down: +t.down.toFixed(0), mach: +t.mach.toFixed(2), gamma: +t.gamma.toFixed(3),
-        litBooster: t.litBooster, litUpper: t.litUpper,
-        // Whether the return's field is actually burning, and both throttles. The whole point of the
-        // burn windows is that the fire in the frame and the lamps on the panel answer to the same
-        // clock, and a claim about that is only checkable if the frame carries the state out.
-        bBurn: F.bBurn, thr: [+F.bThr.toFixed(2), +F.uThr.toFixed(2)], bVs: +t.bVs.toFixed(1) },
-      // Stack-local, and it has to be said: `fx/launch.js` poses each body's `node.position` inside the
-      // stack, which itself hangs off the mount at the pad. Anything that wants the world has to call
-      // `body.at()` — comparing these against a world-space readout is a 60 m phantom.
-      bodies: { frame: 'stack', booster: r3(F.plumes[0].body.node.position), ship: r3(F.plumes[1].body.node.position) },
-      // Degrees off vertical, per body. A landed booster's position says nothing about whether it is
-      // standing up, and the one thing that makes a parked first stage read wrong is the lean.
-      lean: { booster: +(F.plumes[0].body.phi * 57.2958).toFixed(1), ship: +(F.plumes[1].body.phi * 57.2958).toFixed(1) },
-      mouths: F.plumes.map(p => +p.mouth.toFixed(1)),
-      // The panel's plot is drawn off `F.track`, so the claim "the curve has a booster arc in it" is a
-      // claim about this. Counts and extremes rather than the samples: the arrays run to hundreds of
-      // pairs, and the thing worth checking across the wire is whether the line exists and spans.
-      track: { ship: F.track.ship.length / 2, booster: F.track.booster.length / 2,
-        maxAlt: +F.track.maxAlt.toFixed(0), maxT: +F.track.maxT.toFixed(1),
-        sep: F.track.sep && F.track.sep.map(n => +n.toFixed(1)) },
-      touch: F.touch, log: F.log.map(e => [e.met.toFixed(1), e.id, e.alt, e.vel]) };
+    const f=launch.flight;
+    return f&&{done:f.done,separated:f.separated,landed:f.landed,phase:launch.phase,tel:f.tel,log:f.log,mode:f.mode,lens:f.lens};
   },
   // E1's 「分层密度与视差」 as the frame actually holds it. The seeding table in fx/particles.js cannot
   // prove that clause: between birth and the photographed frame the sprites advect, fall, bounce off
@@ -3259,378 +3230,19 @@ window.__RSB = {
   // fixed by tuning the shell until the shell is proven to be there — and the three ways it can fail
   // (never posed, too short, too faint at that range) look identical from a screenshot. `hide` takes
   // one layer out of the render so the pair of frames says which layer was doing the drawing.
-  plume: (hide = null) => {
-    const count = (pool) => {
-      if (!pool) return 0;
-      let n = 0;
-      for (let i = 0; i < pool.count; i++) if (pool.life[i] < 1) n++;
-      return n;
-    };
-    // What the particle sheath is *on screen*, read off the live pool instead of off the seeding
-    // formula. A claim like "one puff is smaller than the flame it sheathes" cannot be checked against
-    // the emit() arguments, because the pool multiplies every sprite's size after birth — so this walks
-    // the slots that are actually alive and reports their drawn pixel size under the vertex shader's own
-    // law, plus how far off the jet's axis each one sits. The window is the column itself: anything
-    // outside it is the deck cloud or an older flight's leftovers, not the sheath.
-    // Does the smoke sheath still read as a sheath. `pctMean` / `pctMax` answer it directly: the
-    // drawn pixel size of a live puff, as a share of the drawn pixel length of the flame column it
-    // wraps, over the sprites currently inside that column. Read the `lit` row — after staging, the
-    // other entry's `col` and `at` are whatever the shell last held, so its window catches the
-    // surviving particles at a range the eye is not looking at.
-    const ss = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-    const sheath = () => {
-      const F = launch.flight;
-      if (!launchJets || !F) return null;
-      const jets = launchJets.probe(camera), cp = camera.position, out = [];
-      // The sprite's radial profile, read from the pool that owns it. Copying the shader's constants
-      // into this probe is how it ended up measuring a render that no longer existed.
-      const smokeInner = fx.smoke.mat.uniforms.uInner.value;
-      const smokeOp = fx.smoke.mat.uniforms.uOpacity.value;
-      const smokeFi = fx.smoke.mat.uniforms.uFadeIn.value;
-      for (let i = 0; i < F.plumes.length; i++) {
-        const p = F.plumes[i], mouth = p.pos, ax = p.axis, col = jets[i].len;
-        // The column's drawn length is the ruler the puffs are measured against, so it has to be in the
-        // same unit as the puff sizes — real device pixels off the camera's own projection matrix. The
-        // `160` in the vertex shader is a point-sprite fudge for motes a metre across, not a focal
-        // length; using it here made a 42.6 m column read as 50 px when it projects to 168, i.e. every
-        // "the sheath is bigger than the flame" ratio this row produced was off by 3.3x.
-        const colPx = col * camera.projectionMatrix.elements[5] * (renderer.domElement.height / 2)
-          / cp.distanceTo(mouth);
-        const row = { col, at: jets[i].at, colPx: +colPx.toFixed(1), lit: jets[i].visible };
-        const mr = 1.30 * Math.sqrt(Math.max(1, p.engines));
-        const puffs = [];
-        // Which other bell sits further down this row's own axis, past its mouth. No far bound is
-        // applied: the chain is sampled without one, and the contamination this exists to catch sits
-        // exactly beyond the column window. While the stack is joined the two axes coincide, so the
-        // along-axis order of the mouths is the only thing that tells one vehicle's exhaust from the
-        // other's.
-        const other = F.plumes.map((q, k) => {
-          if (k === i) return null;
-          const vx = q.pos.x - mouth.x, vy = q.pos.y - mouth.y, vz = q.pos.z - mouth.z;
-          return { q, at: vx * ax.x + vy * ax.y + vz * ax.z,
-            mr: 1.30 * Math.sqrt(Math.max(1, q.engines)) * 1.3 };
-        }).filter(o => o && o.at > 0);
-        // Is this sprite the neighbour's after all: another bell lies between this mouth and the sprite,
-        // the sprite has left that bell's own throat, and it sits inside that bell's sheath — the same
-        // radius this row's own chain is cut at, so neither vehicle gets a wider excuse than the
-        // other's. The bound must be the neighbour's radius, not "as close to that axis as to this
-        // one": while the stack is joined both axes are one line, that test degenerates to `d <= d`
-        // and float noise decides which half of a 42 m column gets charged back — measured on the
-        // fixed build at MET 20.000 as 13 claimed against 14 left in this row's chain, on a row that
-        // reads lineOver 0.36 a quarter second later.
-        // The along side takes the same treatment: the throat is the neighbour's mouth plane widened
-        // by the sprite's own radius, not the plane itself. While the stack is joined `axisDot` reads
-        // 1.0000 and the bells are collinear, so the two columns are one cylinder and the mouth order
-        // is the only separator there is; measured at MET 20.02, all 62 sprites past 15 m on this row's
-        // axis sat within 6 m of the *booster's* bell at that same radius from it, and some sat 0.5 m
-        // above that bell because it moved after they were born. A boundary tighter than the disc it
-        // judges is not something the frame can show either way.
-        // Only the pearl chain is charged this way — the window's size and coverage readings below
-        // still see the whole cylinder, which is what their own comments say they are measuring.
-        const borrowed = (px, py, pz, along, size) => {
-          for (const o of other) {
-            if (along + size / 2 <= o.at) continue;
-            const q = o.q;
-            const dx = px - q.pos.x, dy = py - q.pos.y, dz = pz - q.pos.z;
-            const al2 = dx * q.axis.x + dy * q.axis.y + dz * q.axis.z;
-            if (al2 < -size / 2) continue;
-            if (Math.hypot(dx - q.axis.x * al2, dy - q.axis.y * al2, dz - q.axis.z * al2) <= o.mr) return true;
-          }
-          return false;
-        };
-        for (const key of ['flame', 'smoke']) {
-          const pool = fx[key], u = pool.mat.uniforms, cap = u.uMaxSize.value, pr = u.uPixelRatio.value;
-          // Same rule as the alpha envelope: the focal comes from the uniform, because a pool can be
-          // drawing in its own metres while a copied `160` still reports it 5.2x too small.
-          const focal = u.uFocal.value;
-          // The alpha envelope has to come from the pool's own uniforms. A hardcoded copy of the shader
-          // is how this probe ended up disagreeing with the frame it was measuring.
-          const fi = u.uFadeIn.value, op = u.uOpacity.value;
-          let n = 0, pxSum = 0, pxMax = 0, rrSum = 0, rrMax = 0, alSum = 0, aReach = -Infinity, stolen = 0;
-          const line = [], sizes = [], lineIn = [];
-          for (let s = 0; s < pool.count; s++) {
-            if (pool.life[s] >= 1) continue;
-            const i3 = s * 3;
-            const vx = pool.pos[i3] - mouth.x, vy = pool.pos[i3 + 1] - mouth.y, vz = pool.pos[i3 + 2] - mouth.z;
-            const along = vx * ax.x + vy * ax.y + vz * ax.z;
-            const rr = Math.hypot(vx - ax.x * along, vy - ax.y * along, vz - ax.z * along);
-            // `aReach` is the one reading taken from *outside* the window below. The window's far bound
-            // is 1.8 columns, and the sprite fall-behind this ruler exists to measure starts at about
-            // that much, so a max clipped by the window would pin at the clip and read as a pass — an
-            // instrument reporting its own blind spot. Only the along-axis reach is sampled this
-            // broadly; the pixel sizes and coverage stay inside the column they are ratios against.
-            if (rr <= col && along > -2) {
-              if (along > aReach) aReach = along;
-              // The pearl line is collected from the same outside-the-window sample: the chain this
-              // measures is the part that hangs *past* the column's tip, so a windowed sample would
-              // report a clean line for the only stretch that is visibly dotted.
-              if (key === 'flame' && rr <= mr * 1.3) {
-                if (borrowed(pool.pos[i3], pool.pos[i3 + 1], pool.pos[i3 + 2], along,
-                  pool.sizeArr[s])) stolen++;
-                else {
-                  line.push(along); sizes.push(pool.sizeArr[s]);
-                  if (along <= col * 1.8) lineIn.push(along);
-                }
-              }
-              if (along > col * 1.8) continue;
-            } else continue;
-            const d = Math.hypot(pool.pos[i3] - cp.x, pool.pos[i3 + 1] - cp.y, pool.pos[i3 + 2] - cp.z);
-            const px = Math.min(pool.sizeArr[s] * focal / d, cap) * pr;
-            n++; pxSum += px; rrSum += rr; alSum += along;
-            if (px > pxMax) pxMax = px;
-            if (rr > rrMax) rrMax = rr;
-            if (key === 'smoke') {
-              const t = pool.life[s];
-              puffs.push({ along, rr, size: pool.sizeArr[s], a: op * (1 - t) * ss(0, fi, t) });
-            }
-          }
-          // Is this pool a line or a row of dots. The spacing between neighbouring sprites is fixed by
-          // whatever carries each birth point away from the bell, so the defect is measurable without
-          // a camera and without a unit argument: neighbour gaps over the mean drawn diameter, all in
-          // live sprite metres. The median is reported because it is *not* that reading: several
-          // sprites are born at the same bell in the same frame, so at 12 births/frame the median sits
-          // inside a cluster (booster MET 10: median 0.05 m, widest gap 2 m) and only the max sees the
-          // chain. `beyond` counts the near-axis sprites sitting past the far window at all.
-          // Which of these numbers decides is argued once, at the verdict below.
-          let pearl = null;
-          if (line.length > 3) {
-            line.sort((a, b) => a - b);
-            const gaps = [];
-            for (let s = 1; s < line.length; s++) gaps.push(line[s] - line[s - 1]);
-            gaps.sort((a, b) => a - b);
-            const szMean = sizes.reduce((a, b) => a + b, 0) / sizes.length;
-            pearl = { ln: line.length, puff: +szMean.toFixed(2),
-              beyond: line.length - lineIn.length,
-              // What `borrowed` took out of the chain, and the chain itself. A reach the reader cannot
-              // open is a number, not evidence: every RED this file reports has to be inspectable
-              // without re-instrumenting the probe.
-              stolen, line: line.map(v => +v.toFixed(1)),
-              gap: +gaps[gaps.length >> 1].toFixed(2),
-              gmean: +((line[line.length - 1] - line[0]) / (line.length - 1)).toFixed(2),
-              gmax: +gaps[gaps.length - 1].toFixed(2) };
-            pearl.dots = +(pearl.gmax / szMean).toFixed(2);
-            // metres ÷ metres × pixels: the widest break, and the part of the *near-axis* chain
-            // hanging past the column's tip, both on the screen.
-            pearl.gmaxPx = +(pearl.gmax * colPx / col).toFixed(1);
-            pearl.lineOver = +(line[line.length - 1] / col).toFixed(2);
-            pearl.overPx = +(Math.max(0, line[line.length - 1] - col) * colPx / col).toFixed(1);
-          }
-          // The verdict, and the one condition under which this instrument is allowed to give it.
-          // `lineOver` is the reach of the near-axis chain against its own column and `overPx` puts
-          // that overhang on the screen, so the two together say "the flame ends past the flame".
-          // `amb` is the coarse half of the condition: while a *second firing bell* sits inside this
-          // row's own cylinder the window is full of the other vehicle's column. `borrowed` above is the
-          // fine half, and it is the one that has to exist — it charges each sprite of the chain to
-          // whichever bell it actually left, and while the stack is joined the two axes coincide, so
-          // the along-axis order of the two mouths is the only thing that tells them apart. Measured on
-          // the fixed build at MET 20.00: the booster's bell sat at perp 0 / along 38.6 on the ship's
-          // axis with `power` already 0, this row's own chain was 25 sprites reaching 7.8 m, and the 34
-          // sprites out past 38 m were the booster's 42.6 m column still fading — a firing-bell test
-          // cannot see a trail that outlives its engine by a quarter second, so `amb` alone left that
-          // row on trial for its neighbour's flame. `amb` is reported rather than applied silently for
-          // the same reason the rest of this probe reports what it cannot see.
-          // What the gate is *not*: `dots` (widest of ~25 gaps ÷ a puff) cannot decide anything,
-          // because for sprites born at a steady rate that statistic sits near 1 even for a continuum
-          // — the fixed build's MET 20-24 rows read `gmean` 0.20-0.25 of a puff against `dots`
-          // 0.86-1.20, and the broken build's against `dots` 1.35-5.97: the ranges meet at 1, where
-          // the reach test is at 0.4 against 1.5.
-          // The gate's polarity is measured rather than assumed, on the whole flight and in fast mode
-          // (`tools/cdp-plume-pearl.mjs`). Fixed build: 68 rows sampled, 14 read `amb`, 0 fail, and
-          // the upper-stage seconds this exists for (MET 20-24, plume #1, `amb` false) reach
-          // lineOver 0.38-0.45 at overPx 0 — a cone ending inside itself. With `_pu` zeroed (the
-          // pre-fix seeding) the same 68 rows give 22 named failures, all on plume #1, lineOver
-          // 1.50-5.28 at overPx 3.9-50.3. Nothing about the two states overlaps, which is why a reach,
-          // and not a spacing statistic, is what decides. The second reading is also what bounds the
-          // slack `borrowed` is given: the broken build's far reach still walks past the neighbour's
-          // bell and out of its own column *after* the attribution runs, so the sprite-radius give is
-          // not a threshold wide enough to hand the verdict away.
-          const amb = F.plumes.some((q, k) => {
-            if (k === i || q.power <= 0) return false;
-            const vx = q.pos.x - mouth.x, vy = q.pos.y - mouth.y, vz = q.pos.z - mouth.z;
-            const al = vx * ax.x + vy * ax.y + vz * ax.z;
-            return al > -2 && Math.hypot(vx - ax.x * al, vy - ax.y * al, vz - ax.z * al) < col;
-          });
-          const fail = !!pearl && !amb && pearl.lineOver > 1 && pearl.overPx >= 3;
-          row[key] = n ? { n, pctMean: +(100 * pxSum / n / colPx).toFixed(0),
-            pctMax: +(100 * pxMax / colPx).toFixed(0),
-            ...(pearl || {}),
-            amb, fail,
-            pxMean: +(pxSum / n).toFixed(1), pxMax: +pxMax.toFixed(1),
-            rrMean: +(rrSum / n).toFixed(1), rrMax: +rrMax.toFixed(1),
-            // How far down the axis anything in the column-width window reaches, in metres, against
-            // the column it is supposed to be inside. A sprite born at the bell and left in still air
-            // falls behind the vehicle by `speed x lifetime`, so this is the number that separates
-            // "flicker on the flame" from "a string of pearls laid along the flight path" — and
-            // unlike the frame it says which of the two it is at *any* speed, not only at the one
-            // being screenshotted. Sampled over the wide band, so after staging it reads the other
-            // vehicle's trail; `lineOver` above is the narrow-band one the verdict uses.
-            aMean: +(alSum / n).toFixed(1),
-            aMax: +(aReach === -Infinity ? 0 : aReach).toFixed(1),
-            aOver: +(aReach === -Infinity ? 0 : aReach / col).toFixed(2) } : { n: 0, amb, fail };
-        }
-        // Is the sheath one envelope or a chain of dots. Peak alpha on the 0.4-mouth ring is the
-        // detector that earned its keep: it caught every gap the frames showed, and the band it walks
-        // comes from the seeding law itself (`y0`/`y1`) because the first 0.20 of the column is shell
-        // only and past 1.12 columns the trail cannot reach — a probe that sampled those and called the
-        // zeros a defect is an instrument reading its own blind spot.
-        // Deleted alongside it: the *integrated* density profile and its coefficient of variation. They
-        // saturate. At the ~1,800 live puffs the MET 8 frame actually carries, `1-exp(-Σa)` reads 1.00 at
-        // every sample while the frame still shows a dotted line, so the number cannot gate anything and
-        // a passing reading from it is not evidence.
-        // The gate is a share of the pool's own brightest possible pixel, not an absolute alpha.
-        // `q.a` peaks at `opacity · (1 - fadeIn)`, so lowering either constant moves the ceiling: at
-        // 0.62 / 0.14 the peak was 0.53 and the old absolute 0.35 meant "two thirds lit", but after
-        // the opacity went to 0.26 the ceiling is 0.22 and a 0.35 gate sits above every value the pool
-        // can produce — `hole` then pinned at its maximum on a frame that was merely dimmer, not
-        // emptier, and the detector was measuring the opacity constant instead of the coverage.
-        const ceil = smokeOp * (1 - smokeFi);
-        const cover = (filt, y0, y1, r0) => {
-          const N = 24, R0 = r0;
-          const peak = [];
-          for (let k = 0; k < N; k++) {
-            const y = y0 + (y1 - y0) * (k + 0.5) / N;
-            let m = 0;
-            for (const q of puffs) {
-              if (!filt(q)) continue;
-              const d = Math.hypot(q.rr - R0, q.along - y) / q.size;
-              if (d >= 0.5) continue;
-              const h = q.a * ss(0.5, smokeInner, d);
-              if (h > m) m = h;
-            }
-            peak.push(m / ceil);
-          }
-          let hole = 0, run = 0;
-          for (const v of peak) { if (v >= 0.66) run = 0; else if (++run > hole) hole = run; }
-          return { pmin: +Math.min(...peak).toFixed(2),
-            hole: +(hole / N * (y1 - y0) / col).toFixed(2) };
-        };
-        // The deck cloud only exists inside the jet window while the stack is still on the pad; once the
-        // vehicle has climbed, every sprite from the trench is at `along` ≈ −70 and the ring's own filters
-        // discard it. Reporting that as zero coverage would be an instrument reading its own blind spot.
-        // Each row's ring sits where that row's mass actually is: the sheath hugs the axis, so it samples
-        // at 0.4 mouths, while the apron's own filter throws away everything inside 1.4 mouths, so it
-        // samples at that edge rather than asking for light at a radius the row had excluded.
-        // Read the apron row with care: it is NOT evidence about the pad cloud. Moving the ring from
-        // 0.4 to 1.4 mouths on a frame carrying 1,394 live puffs moved `hole` only 0.60 → 0.55, which is
-        // what ruled the ring out as the cause. The rest of it is the band: `cover` sweeps `along`, the
-        // axis the jet points down, while the apron is a skirt lying on the deck out to `blast`, so
-        // above ~8 m of `along` there is no apron to find and every one of those samples is the
-        // instrument walking past empty sky. The pad is judged on its frame, not on this row.
-        row.cover = {
-          trail: cover((q) => q.rr <= mr * 1.4, col * 0.20, col * 1.12, mr * 0.4),
-          apron: F.met < 5 ? cover((q) => q.rr > mr * 1.4, 0, col * 0.6, mr * 1.4) : null,
-          mr: +mr.toFixed(2),
-        };
-        out.push(row);
-      }
-      return out;
-    };
-    const DECK_POOLS = ['flame', 'smoke', 'deluge', 'sandblast'];
-    for (const k of DECK_POOLS) if (fx?.[k]) fx[k].points.visible = hide !== k;
-    // The deck census: what the four pools actually hold *right now*, in metres and device pixels,
-    // and how close each sprite comes to the lens. Two things make this a reading rather than a
-    // re-derivation of the seeding code. `sizeArr` is the grown size (the CPU update rewrites it every
-    // frame), so the quantiles are the multi-scale contract's test: a single-scale fill cannot produce
-    // a spread. And the pixel size comes from the vertex shader's own uniforms (`uFocal`, `uMaxSize`,
-    // `uPixelRatio`) against each sprite's real distance, so the ceiling — no puff large enough to
-    // veil the frame — is checkable without a screenshot.
-    const deck = {};
-    for (const k of DECK_POOLS) {
-      const pool = fx?.[k];
-      if (!pool) { deck[k] = { n: 0 }; continue; }
-      const u = pool.mat.uniforms, focal = u.uFocal.value, cap = u.uMaxSize.value, pr = u.uPixelRatio.value;
-      const sz = [];
-      let nearest = Infinity, lt60 = 0, pxMax = 0, yMax = -Infinity;
-      for (let i = 0; i < pool.count; i++) {
-        if (pool.life[i] >= 1) continue;
-        const x = pool.pos[i * 3], y = pool.pos[i * 3 + 1], z = pool.pos[i * 3 + 2];
-        sz.push(pool.sizeArr[i]);
-        const d = Math.hypot(x - camera.position.x, y - camera.position.y, z - camera.position.z);
-        if (d < nearest) nearest = d;
-        if (d < 60) lt60++;
-        pxMax = Math.max(pxMax, Math.min(pool.sizeArr[i] * focal / d, cap) * pr);
-        if (y > yMax) yMax = y;
-      }
-      if (!sz.length) { deck[k] = { n: 0 }; continue; }
-      sz.sort((a, b) => a - b);
-      const q = (p) => +sz[Math.min(sz.length - 1, Math.floor(p * sz.length))].toFixed(2);
-      deck[k] = {
-        n: sz.length,
-        size: [q(0.1), q(0.5), q(0.9), +sz[sz.length - 1].toFixed(2)],
-        nearest: +nearest.toFixed(1), lt60, pxMax: +pxMax.toFixed(0), yMax: +yMax.toFixed(1),
-      };
-    }
-    return {
-      hidden: hide, jets: launchJets ? launchJets.probe(camera) : null,
-      // The anchor for every row below: the deck census is meaningless without the MET it was read at,
-      // because `blast`, `bank` and `sandH` all grow on that clock.
-      met: launch.flight ? +launch.flight.met.toFixed(2) : null,
-      alive: Object.fromEntries(DECK_POOLS.map(k => [k, count(fx?.[k])])),
-      cap: Object.fromEntries(DECK_POOLS.map(k => [k, fx?.[k]?.count ?? 0])),
-      deck,
-      sheath: sheath(),
-    };
+  fly(t){
+    if(t===null){qaFly=null;return;}
+    if(!launchDeckOn)startCountdown();
+    qaFly=t;launch.flight.seek(t);updateLaunch(0);
   },
-  // Is the vehicle actually in the frame the player is looking at, and how much of it is there.
-  // Range alone cannot answer that: a camera that tracks the wrong point can sit 200 m from a rocket
-  // and still be aimed at the ground, which is precisely what a range-only probe reported at MET 36.
-  // So this reads the projection, not the distance — each body's own two ends in NDC, the angle off
-  // the view axis, and the FogExp2 extinction the camera's live fog value gives at that range.
-  // Per body, because after staging the "vehicle" is two things 9 km apart: a probe that spans both
-  // reports the falling booster as a framing failure when it is only the weather working correctly.
-  framing: () => {
-    const F = launch.flight;
-    if (!F) return null;
-    const seam = base.launchRig.seam, top = base.launchRig.h;
-    const px = renderer.domElement.height / 2;
-    const body = (a, b) => {
-      const pa = F.point(new THREE.Vector3(), a), pb = F.point(new THREE.Vector3(), b);
-      const na = pa.clone().project(camera), nb = pb.clone().project(camera);
-      const to = pa.clone().sub(camera.position), range = to.length();
-      return { range: +range.toFixed(0), spanPx: +(Math.abs(nb.y - na.y) * px).toFixed(0),
-        off: +(camera.getWorldDirection(new THREE.Vector3()).angleTo(to.normalize()) * 57.2958).toFixed(1),
-        in: Math.abs(na.x) < 1 && Math.abs(na.y) < 1 && Math.abs(nb.x) < 1 && Math.abs(nb.y) < 1,
-        erase: +(1 - Math.exp(-Math.pow(range * scene.fog.density, 2))).toFixed(3) };
-    };
-    return { met: +F.met.toFixed(1), alt: +F.alt.toFixed(0), camY: +camera.position.y.toFixed(0),
-      fov: +camera.fov.toFixed(1), fog: +scene.fog.density.toFixed(5), w: +launchCamW.toFixed(2),
-      airW: +launchAir.w.toFixed(2), sep: F.separated,
-      booster: body(0.4, seam - 0.1), ship: body(seam + 0.1, top),
-      // How far the separation collar has drifted from the seam it was thrown out of, in metres. Read
-      // against the *booster's* own seam rather than `F.point(seam)`: that call hands a height to
-      // whichever half owns it, and above the seam line that is the ship — so what it measures is the
-      // stage gap opening between two vehicles (0 → 71 m across one collar's life, measured), which
-      // says nothing about whether the band rides its own body or lies in the world where it was born.
-      // The old world-parked ring failed the second reading: 87 m at birth, 270 m by the frame it faded.
-      collar: stageCollars ? stageCollars.probe(camera, F.plumes[0].body.at(new THREE.Vector3(), seam)) : null };
+  filmAt(s,render=true,earth=true){
+    if(!launchDeckOn)startCountdown();
+    launch.flight.earth=earth;qaFly=s;launch.flight.seekScreen(s);updateLaunch(1/30);
+    if(render)post.composer.render();
   },
-  // Park the real flight at a chosen mission-clock second, then hold it there. It steps the actual
-  // integrator in fixed 1/60 s increments instead of writing a pose, so what a frame captures at
-  // MET 22 is the state the flight flies into at MET 22 — including the guidance the booster is under
-  // and the event log it has built to get there. `fly(null)` hands the clock back to wall time.
-  fly: (t) => {
-    if (t === null) { qaFly = null; return { held: null }; }
-    if (launch.phase !== 'flight' || !launch.flight) {
-      launch.phase = 'flight';
-      // `startCountdown` is what normally holds the sky, and this bypasses it, so the rig that writes
-      // the flight's clock has to write the sun's too.
-      env.dayHold = true;
-      launch.flight = createLaunch(base.launchRig, launch);
-      base.launchRig.upper.visible = true;
-      launch.flight.start();
-    }
-    const F = launch.flight;
-    for (let i = 0; F.met < t && !F.done && i < 7000; i++) { F.update(1 / 60); F.drain(); }
-    qaFly = t;
-    const pad = base.launchPadPos;
-    return { met: +F.met.toFixed(2), alt: +F.alt.toFixed(1), vel: +F.v.toFixed(1), down: +F.down.toFixed(1),
-      separated: F.separated, landed: F.landed, lit: [F.litBooster, F.litUpper],
-      camDist: +camera.position.distanceTo(F.shipAim).toFixed(1),
-      // Where a spectator standing 40 m off the deck would actually have the vehicle, so a capture can
-      // aim at the real line of sight instead of at a guess about which body is uppermost.
-      aim: F.shipAim.toArray().map(n => +n.toFixed(1)),
-      deck: [+pad.x.toFixed(1), +(surfaceAt(pad.x, pad.z) + 2).toFixed(1), +pad.z.toFixed(1)],
-      fog: +scene.fog.density.toFixed(5) };
+  endFilm(){
+    if(!launchDeckOn)return;
+    leaveScreening();launch.phase='idle';launch.flight=null;qaFly=null;dock(base.launchRig,false);
   },
   warp: (x, z, face, search) => warpTo(x, z, face, search ?? 8),
   // `warp` searches for a legal stance and de-penetrates, which is right for "stand me over there"
@@ -5542,7 +5154,7 @@ onChange(() => {
   if (teleOpen) { closeTeleport(); openTeleport(); }
 });
 
-{
+if(import.meta.env?.MODE!=='production'){
   const qp = new URLSearchParams(location.search);
   if (qp.get('auto')) {
     const tryStart = () => {
@@ -5569,20 +5181,5 @@ onChange(() => {
       }, 3000);
     };
     setTimeout(tryStart, 400);
-  }
-  const shot = qp.get('shot');
-  if (shot) {
-    const afterMs = Number(qp.get('after') || 12) * 1000;
-    const t0 = performance.now();
-    const iv = setInterval(() => {
-      if (!started || performance.now() - t0 < afterMs) return;
-      clearInterval(iv);
-      try {
-        fetch(`http://localhost:8123/${encodeURIComponent(shot)}.png`, {
-          method: 'POST', body: renderer.domElement.toDataURL('image/png'),
-        }).then(() => console.log('SHOT_UPLOADED ' + shot))
-          .catch(e => console.log('SHOT_FAIL ' + e.message));
-      } catch (e) { console.log('SHOT_FAIL ' + e.message); }
-    }, 500);
   }
 }

@@ -1,0 +1,38 @@
+CRANE_STAGE runway       tris=   208 parts=  12
+CRANE_STAGE end_trucks   tris=  3152 parts= 160
+CRANE_STAGE bridge       tris=  3712 parts= 206
+CRANE_STAGE trolley      tris=  4944 parts= 246
+CRANE_STAGE hook         tris=  5444 parts= 255
+CRANE_STAGE lights       tris=  5444 parts= 255
+CRANE_CONTACT components=1 largest=255
+CRANE_BBOX blender min=(-6.245, -2.000, -3.910) max=(6.245, 2.000, 1.220) size=(12.490, 4.000, 5.130)
+CRANE_MAT overhead_crane       tris=  1528 parts= 122
+CRANE_MAT overhead_crane_trim  tris=   536 parts=  22
+CRANE_MAT crane_decal          tris=     0 parts=   0
+CRANE_MAT crane_steel          tris=  2804 parts=  95
+CRANE_MAT crane_rubber         tris=   176 parts=   4
+CRANE_MAT crane_hazard         tris=   224 parts=   8
+CRANE_MAT light_amber          tris=   176 parts=   4
+CRANE_TOTAL tris=5444 parts=255 lod=1
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_meshopt_bridge.so
+13:22:49 | INFO: Starting glTF 2.0 export
+13:22:49 | INFO: Extracting primitive: stop_plate
+13:22:49 | INFO: Primitives created: 1
+13:22:49 | INFO: Extracting primitive: Cylinder.027
+13:22:49 | INFO: Primitives created: 1
+13:22:49 | INFO: Extracting primitive: track
+13:22:49 | INFO: Primitives created: 1
+13:22:49 | INFO: Extracting primitive: Cylinder.030
+13:22:49 | INFO: Primitives created: 1
+13:22:49 | INFO: Extracting primitive: runway
+13:22:49 | INFO: Primitives created: 1
+13:22:49 | INFO: Extracting primitive: tr_side
+13:22:49 | INFO: Primitives created: 1
+13:22:49 | INFO: Finished glTF 2.0 export in 0.05655550956726074 s
+
+EXPORTED overhead_crane_lod1.glb 1520704
+CRANE_DONE overhead_crane_lod1.glb lod 1 tris 5444
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

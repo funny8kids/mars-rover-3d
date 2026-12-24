@@ -1,0 +1,158 @@
+{
+ "status": "ok",
+ "checks": {
+  "P1_python_vs_js_original_random": {
+   "max_abs_diff": 0.0,
+   "mismatches": [],
+   "py_draws": 2,
+   "js_draws": 2,
+   "samples": 70,
+   "pass": true
+  },
+  "P2_js_patched_null_vs_original": {
+   "max_abs_diff": 0.0,
+   "mismatches": [],
+   "orig_draws": 2,
+   "patched_null_draws": 2,
+   "identical": true,
+   "pass": true
+  },
+  "P3_js_patched_slice_vs_python_golden": {
+   "phase_abs_diff_s": {
+    "watch": 3.333770024482874e-07,
+    "front": 3.332514495468786e-07,
+    "peak": 9.731593308970332e-11,
+    "clearing": 3.334543237087928e-07,
+    "aftermath": 3.331872733269847e-07,
+    "calm_end": 1.9608137336035725e-10
+   },
+   "probe_abs_diff": {
+    "habitat_pad": {
+     "dust": 3.3324766945952433e-07,
+     "clear": 3.334675966470968e-07,
+     "film": 2.421974465427468e-07
+    },
+    "science_pad": {
+     "dust": 3.3342080030251964e-07,
+     "clear": 1.3500311979441904e-10,
+     "film": 7.811710445171371e-08
+    },
+    "hub_pad": {
+     "dust": 3.3342129768243467e-07,
+     "clear": 3.3319693670819106e-07,
+     "film": 9.319798410789559e-08
+    },
+    "motor_pad": {
+     "dust": 8.927258932089899e-11,
+     "clear": 1.382431946694851e-10,
+     "film": 4.27553908388667e-07
+    },
+    "launch_pad": {
+     "dust": 3.334201181814933e-07,
+     "clear": 3.3347018302265496e-07,
+     "film": 4.077740922703299e-09
+    },
+    "comms_pad": {
+     "dust": 3.334248930286776e-07,
+     "clear": 3.3319363978989713e-07,
+     "film": 2.86835916685213e-07
+    },
+    "industry_pad": {
+     "dust": 8.94004870133358e-11,
+     "clear": 3.3346913141940604e-07,
+     "film": 4.585270432233557e-07
+    },
+    "greenhouse": {
+     "dust": 3.3341856919832935e-07,
+     "clear": 3.331993241317832e-07,
+     "film": 2.1683846651576744e-07
+    },
+    "refinery": {
+     "dust": 3.3342239191824774e-07,
+     "clear": 3.3346887562402117e-07,
+     "film": 4.878361365978634e-07
+    },
+    "port_A": {
+     "dust": 3.3324376147447765e-07,
+     "clear": 1.3807266441290267e-10,
+     "film": 4.341161345955413e-07
+    },
+    "night_watch": {
+     "dust": 3.3324253934097214e-07,
+     "clear": 1.3801582099404186e-10,
+     "film": 1.2207085653415106e-07
+    },
+    "watch_deck": {
+     "dust": 3.334213403149988e-07,
+     "clear": 3.3319636827400245e-07,
+     "film": 1.772112300235662e-07
+    },
+    "origin": {
+     "dust": 3.33244940975419e-07,
+     "clear": 3.331965103825496e-07,
+     "film": 4.927651968689162e-07
+    }
+   },
+   "max_probe_abs_diff": 4.927651968689162e-07,
+   "pass": true
+  },
+  "P4_determinism_two_seeds": {
+   "same_after_arm": true,
+   "pass": true
+  },
+  "P5_edge_cases": {
+   "heading_zero": {
+    "h0": 0,
+    "ok": true
+   },
+   "heading_null_draws": {
+    "before": 1,
+    "after": 2,
+    "phase": "watch",
+    "h0": 5.739647458966498
+   },
+   "holdSky_clears": true,
+   "freeSky_clears": true,
+   "force_clears": true,
+   "queued_heading": {
+    "h0first": 0.5,
+    "queued": {
+     "pendingLead": 60,
+     "pendingHeading": -0.7,
+     "phase": "watch"
+    },
+    "h0second": -0.7,
+    "sawNextWatch": true
+   },
+   "impact_unscheduled": -1,
+   "pass": true
+  },
+  "P6_nan_calm_hold_bug_and_fix": {
+   "js_nan_calm_hold": {
+    "ctorHoldNaN": true,
+    "freeHoldNaN": true,
+    "sandboxEntersStorm": false
+   },
+   "python_nan_calm_hold": {
+    "ctorHoldNaN": true,
+    "freeHoldNaN": true,
+    "sandboxEntersStorm": false
+   },
+   "timeToClear_at_arm_js": 172.1904761904762,
+   "timeToClear_at_arm_py": 172.19,
+   "impactAtArm_js": {
+    "hab": 94.1484131969926,
+    "watch": 99.78706532199612,
+    "origin": 97.14285714285714
+   },
+   "s02b_calm_fix": {
+    "ctorHold": 161.4902755850926,
+    "inRange": true,
+    "entered": true,
+    "at": 161.5
+   },
+   "pass": true,
+   "timeToClear_match": true
+  }
+ }
+}

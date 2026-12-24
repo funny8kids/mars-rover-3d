@@ -1,0 +1,13 @@
+rule_id,verb,target_class,modifier,tone,act_min,pool_size
+scan.L.N.mira,scan,L,N,mira,2,3
+scan.B.NIGHT.ye,scan,B,NIGHT,ye,1,4
+dock.D.N.an,dock,D,N,an,1,7
+dock.D.QUIET.an,dock,D,QUIET,an,1,7
+dock.D.PRECISE.lin,dock,D,PRECISE,lin,2,7
+collect.S.N.mo,collect,S,N,mo,2,9
+haul.P.INTACT.qiao,haul,P,INTACT,qiao,2,4
+haul.P.N.qiao,haul,P,N,qiao,1,4
+shift.P.NIGHT.qiao,shift,P,NIGHT,qiao,1,4
+repair.B.PRECISE.an,repair,B,PRECISE,an,1,4
+drift.R.STYLE.mira,drift,R,STYLE,mira,2,5
+dock.O.N.ye,dock,O,N,ye,1,4

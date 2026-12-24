@@ -11,20 +11,75 @@ const approach = (v, target, up, down, dt) =>
   target > v ? Math.min(target, v + up * dt) : Math.max(target, v - down * dt);
 const ramp = (v, target, rate, dt) => lerp(v, target, 1 - Math.exp(-rate * dt));
 
+// W3C standard-mapping data (https://w3c.github.io/gamepad/#remapping). Kept as
+// plain frozen tables and pure functions so the menu / photo mapping can be unit
+// tested in Node without a browser and without touching main.js.
+export const PAD_BUTTON = Object.freeze({
+  A: 0, B: 1, X: 2, Y: 3,
+  DRIFT: 0, BOOST: 1, INTERACT: 2, SHOOT: 3,
+  BACK: 8, PHOTO: 8, START: 9, PAUSE: 9,
+  UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15, MENU: 16,
+});
+export const PAD_AXIS = Object.freeze({ LEFT_X: 0, LEFT_Y: 1, RIGHT_X: 2, RIGHT_Y: 3, LT: 6, RT: 7 });
+export const PAD_INTENT = Object.freeze({ NONE: 0, PAUSE: 1, PHOTO: 2, CONFIRM: 4, BACK: 8 });
+
+// Smooth deadzone: a cubic ramp from 0.1 to 1.0, so the stick has a neutral centre
+// but full range is still reachable. Without this the first 12% of stick travel is dead.
+const padDeadzone = v => { const a = Math.abs(v); return a < 0.1 ? 0 : Math.sign(v) * ((a - 0.1) / 0.9) ** 1.4; };
+
+// Pure: turn one standard-mapping gamepad into the drive axes, or null when it is
+// parked inside the neutral band. Pass `out` to reuse an object (no per-frame alloc).
+export function gamepadState(gp, out) {
+  if (!gp || gp.mapping !== 'standard') return null;
+  const axes = gp.axes, a = gp.buttons;
+  if (!axes || !a) return null;
+  const lx = axes[PAD_AXIS.LEFT_X] || 0, ly = axes[PAD_AXIS.LEFT_Y] || 0;
+  const pressed = i => (a[i]?.pressed ? 1 : 0);
+  const sx = -padDeadzone(lx), rt = a[PAD_AXIS.RT]?.value || 0, lt = a[PAD_AXIS.LT]?.value || 0;
+  if (Math.abs(lx) > 0.12 || Math.abs(ly) > 0.12 || rt > 0.05 || lt > 0.05
+    || pressed(PAD_BUTTON.DRIFT) || pressed(PAD_BUTTON.BOOST)
+    || pressed(PAD_BUTTON.INTERACT) || pressed(PAD_BUTTON.SHOOT)) {
+    const st = out || {};
+    st.steer = sx; st.gas = rt; st.brake = lt;
+    st.drift = pressed(PAD_BUTTON.DRIFT);
+    st.boost = pressed(PAD_BUTTON.BOOST);
+    st.interact = pressed(PAD_BUTTON.INTERACT);
+    return st;
+  }
+  return null;
+}
+
+// Pure menu intent bitmask: Start pauses, Back/Select opens photo mode, A confirms,
+// B backs out. main.js can read the rising edge with gamepadMenuEdges().
+export function gamepadMenuMask(gp) {
+  if (!gp || gp.mapping !== 'standard' || !gp.buttons) return 0;
+  const a = gp.buttons, p = i => !!a[i]?.pressed;
+  let m = 0;
+  if (p(PAD_BUTTON.PAUSE)) m |= PAD_INTENT.PAUSE;
+  if (p(PAD_BUTTON.PHOTO)) m |= PAD_INTENT.PHOTO;
+  if (p(PAD_BUTTON.A)) m |= PAD_INTENT.CONFIRM;
+  if (p(PAD_BUTTON.B)) m |= PAD_INTENT.BACK;
+  return m;
+}
+export const gamepadMenuEdges = (mask, prevMask) => ((mask & ~prevMask) | 0);
+
+// Pure right-stick look delta for photo / drone orbit: returns [dx, dy] in the
+// same sense as mouse movement (`inp.mouseX += movementX * sens`). Pass `out`
+// array to avoid allocating on the (per-frame) look path.
+export function gamepadLook(gp, sens = 0.003, out) {
+  if (!gp || gp.mapping !== 'standard' || !gp.axes) return null;
+  const rx = padDeadzone(gp.axes[PAD_AXIS.RIGHT_X] || 0);
+  const ry = padDeadzone(gp.axes[PAD_AXIS.RIGHT_Y] || 0);
+  if (rx === 0 && ry === 0) return null;
+  const o = out || [0, 0];
+  o[0] = rx * sens; o[1] = ry * sens;
+  return o;
+}
+
+const _pad = { steer: 0, gas: 0, brake: 0, drift: 0, boost: 0, interact: 0 };
 function pollGamepad() {
   for (const gp of (navigator.getGamepads?.() || [])) {
-    if (!gp || gp.mapping !== 'standard') continue;
-    const [lx, ly] = gp.axes;
-    const a = gp.buttons;
-    if (!a) continue;
-    const pressed = i => (a[i]?.pressed ? 1 : 0);
-    // Smooth deadzone: a cubic ramp from 0.1 to 1.0, so the stick has a neutral centre
-    // but full range is still reachable. Without this the first 12% of stick travel is dead.
-    const dz = v => { const a = Math.abs(v); return a < 0.1 ? 0 : Math.sign(v) * ((a - 0.1) / 0.9) ** 1.4; };
-    const sx = -dz(lx), rt=a[7]?.value||0, lt=a[6]?.value||0;
-    if (Math.abs(lx) > 0.12 || Math.abs(ly) > 0.12 || rt > 0.05 || lt > 0.05 || pressed(0) || pressed(1) || pressed(2) || pressed(3)) {
-      return { steer: sx, gas: rt, brake: lt, drift: pressed(0), boost: pressed(1), interact: pressed(2) };
-    }
+    if (gamepadState(gp, _pad)) return _pad;
   }
   return null;
 }

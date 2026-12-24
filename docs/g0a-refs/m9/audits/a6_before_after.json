@@ -1,0 +1,361 @@
+{
+ "repo": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo",
+ "gate": "docs/GDD-refs/m14/art_budget_check.py",
+ "assets": {
+  "astronaut": {
+   "before": {
+    "cls": "npc",
+    "limits": {
+     "maxTris": 12000,
+     "maxVerts": 18000,
+     "maxKB": 2048,
+     "maxResPx": 1024,
+     "maxMats": 8,
+     "maxImgMB": 4
+    },
+    "tris": 48610,
+    "verts": 72110,
+    "kb": 2125.48,
+    "imgMB": 0.0,
+    "maxResPx": 0,
+    "mats": 8,
+    "matNames": [
+     "dark_panel",
+     "steel",
+     "light_cyan",
+     "hull_warm",
+     "hull_white",
+     "glass_pane",
+     "acc_orange",
+     "visor_gold"
+    ],
+    "ok": false,
+    "violations": [
+     "tris 48610>12000",
+     "verts 72110>18000",
+     "kb 2125>2048"
+    ]
+   },
+   "after": {
+    "cls": "npc",
+    "limits": {
+     "maxTris": 12000,
+     "maxVerts": 18000,
+     "maxKB": 2048,
+     "maxResPx": 1024,
+     "maxMats": 8,
+     "maxImgMB": 4
+    },
+    "tris": 11428,
+    "verts": 14984,
+    "kb": 465.77,
+    "imgMB": 0.0,
+    "maxResPx": 0,
+    "mats": 8,
+    "matNames": [
+     "dark_panel",
+     "steel",
+     "light_cyan",
+     "hull_warm",
+     "hull_white",
+     "glass_pane",
+     "acc_orange",
+     "visor_gold"
+    ],
+    "ok": true,
+    "violations": []
+   },
+   "delta": {
+    "tris_pct": -76.49,
+    "verts_pct": -79.22,
+    "kb_pct": -78.09,
+    "imgMB_pct": null,
+    "tris_abs": -37182,
+    "verts_abs": -57126
+   },
+   "fixed": true
+  },
+  "sol_rover": {
+   "before": {
+    "cls": "vehicle",
+    "limits": {
+     "maxTris": 45000,
+     "maxVerts": 55000,
+     "maxKB": 4096,
+     "maxResPx": 1024,
+     "maxMats": 16,
+     "maxImgMB": 6
+    },
+    "tris": 58456,
+    "verts": 91092,
+    "kb": 2485.18,
+    "imgMB": 0.0,
+    "maxResPx": 0,
+    "mats": 13,
+    "matNames": [
+     "sol_ivory",
+     "sol_graphite",
+     "sol_glass",
+     "sol_orange",
+     "sol_seal",
+     "sol_link",
+     "sol_alloy",
+     "sol_lamp",
+     "sol_nav",
+     "sol_brake",
+     "sol_cell",
+     "sol_boost",
+     "sol_tyre"
+    ],
+    "ok": false,
+    "violations": [
+     "tris 58456>45000",
+     "verts 91092>55000"
+    ]
+   },
+   "after": {
+    "cls": "vehicle",
+    "limits": {
+     "maxTris": 45000,
+     "maxVerts": 55000,
+     "maxKB": 4096,
+     "maxResPx": 1024,
+     "maxMats": 16,
+     "maxImgMB": 6
+    },
+    "tris": 31816,
+    "verts": 50772,
+    "kb": 1392.27,
+    "imgMB": 0.0,
+    "maxResPx": 0,
+    "mats": 13,
+    "matNames": [
+     "sol_ivory",
+     "sol_graphite",
+     "sol_glass",
+     "sol_orange",
+     "sol_seal",
+     "sol_link",
+     "sol_alloy",
+     "sol_lamp",
+     "sol_nav",
+     "sol_brake",
+     "sol_cell",
+     "sol_boost",
+     "sol_tyre"
+    ],
+    "ok": true,
+    "violations": []
+   },
+   "delta": {
+    "tris_pct": -45.57,
+    "verts_pct": -44.26,
+    "kb_pct": -43.98,
+    "imgMB_pct": null,
+    "tris_abs": -26640,
+    "verts_abs": -40320
+   },
+   "fixed": true
+  },
+  "starship_stack": {
+   "before": {
+    "cls": "landmark",
+    "limits": {
+     "maxTris": 45000,
+     "maxVerts": 70000,
+     "maxKB": 6144,
+     "maxResPx": 1024,
+     "maxMats": 16,
+     "maxImgMB": 8
+    },
+    "tris": 62996,
+    "verts": 76054,
+    "kb": 2155.54,
+    "imgMB": 0.0,
+    "maxResPx": 0,
+    "mats": 12,
+    "matNames": [
+     "sol_aft_steel",
+     "sol_alloy",
+     "sol_bare",
+     "sol_copper",
+     "sol_cryo",
+     "sol_inconel",
+     "sol_inox",
+     "sol_weld",
+     "sol_wire",
+     "sol_ablator",
+     "sol_ship_lip",
+     "sol_wing_carbon"
+    ],
+    "ok": false,
+    "violations": [
+     "tris 62996>45000",
+     "verts 76054>70000"
+    ]
+   },
+   "after": {
+    "cls": "landmark",
+    "limits": {
+     "maxTris": 45000,
+     "maxVerts": 70000,
+     "maxKB": 6144,
+     "maxResPx": 1024,
+     "maxMats": 16,
+     "maxImgMB": 8
+    },
+    "tris": 41700,
+    "verts": 53662,
+    "kb": 1521.34,
+    "imgMB": 0.0,
+    "maxResPx": 0,
+    "mats": 12,
+    "matNames": [
+     "sol_aft_steel",
+     "sol_alloy",
+     "sol_bare",
+     "sol_copper",
+     "sol_cryo",
+     "sol_inconel",
+     "sol_inox",
+     "sol_weld",
+     "sol_wire",
+     "sol_ablator",
+     "sol_ship_lip",
+     "sol_wing_carbon"
+    ],
+    "ok": true,
+    "violations": []
+   },
+   "delta": {
+    "tris_pct": -33.81,
+    "verts_pct": -29.44,
+    "kb_pct": -29.42,
+    "imgMB_pct": null,
+    "tris_abs": -21296,
+    "verts_abs": -22392
+   },
+   "fixed": true
+  },
+  "drum_crate": {
+   "before": {
+    "cls": "small_prop",
+    "limits": {
+     "maxTris": 25000,
+     "maxVerts": 30000,
+     "maxKB": 3072,
+     "maxResPx": 1024,
+     "maxMats": 8,
+     "maxImgMB": 6
+    },
+    "tris": 11664,
+    "verts": 11840,
+    "kb": 1838.97,
+    "imgMB": 16.242,
+    "maxResPx": 1000,
+    "mats": 7,
+    "matNames": [
+     "drum_yellow",
+     "steel",
+     "tap_iron",
+     "crate_dial",
+     "gate_dark",
+     "cryo_placard",
+     "crate_valve"
+    ],
+    "ok": false,
+    "violations": [
+     "tex 16.2>6"
+    ]
+   },
+   "after": {
+    "cls": "small_prop",
+    "limits": {
+     "maxTris": 25000,
+     "maxVerts": 30000,
+     "maxKB": 3072,
+     "maxResPx": 1024,
+     "maxMats": 8,
+     "maxImgMB": 6
+    },
+    "tris": 11664,
+    "verts": 11826,
+    "kb": 1185.01,
+    "imgMB": 5.729,
+    "maxResPx": 512,
+    "mats": 7,
+    "matNames": [
+     "drum_yellow",
+     "steel",
+     "tap_iron",
+     "crate_dial",
+     "gate_dark",
+     "cryo_placard",
+     "crate_valve"
+    ],
+    "ok": true,
+    "violations": []
+   },
+   "delta": {
+    "tris_pct": 0.0,
+    "verts_pct": -0.12,
+    "kb_pct": -35.56,
+    "imgMB_pct": -64.73,
+    "tris_abs": 0,
+    "verts_abs": -14
+   },
+   "fixed": true
+  }
+ },
+ "library": {
+  "assets": 41,
+  "fail_before": 18,
+  "fail_after_projected": 14,
+  "pass_before": 23,
+  "pass_after_projected": 27,
+  "fail_before_names": [
+   "astronaut",
+   "drum_crate",
+   "greenhouse",
+   "hab_link",
+   "hazard_sign",
+   "lamp",
+   "lander",
+   "lox_stand",
+   "overhead_crane",
+   "pipe_kit",
+   "portable_generator",
+   "rim_rock",
+   "sol_rover",
+   "spaceport_gate",
+   "starship_stack",
+   "telemetry_board",
+   "telescope",
+   "watch_deck"
+  ],
+  "fail_after_names": [
+   "greenhouse",
+   "hab_link",
+   "hazard_sign",
+   "lamp",
+   "lander",
+   "lox_stand",
+   "overhead_crane",
+   "pipe_kit",
+   "portable_generator",
+   "rim_rock",
+   "spaceport_gate",
+   "telemetry_board",
+   "telescope",
+   "watch_deck"
+  ],
+  "fixed": [
+   "astronaut",
+   "drum_crate",
+   "sol_rover",
+   "starship_stack"
+  ],
+  "note": "projection assumes the 4 out/*.glb replace public/assets/<name>.glb; repo untouched"
+ },
+ "all_4_fixed": true
+}

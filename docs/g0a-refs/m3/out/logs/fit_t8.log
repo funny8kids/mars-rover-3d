@@ -1,0 +1,75 @@
+13:06:02 | INFO: Data are loaded, start creating Blender stuff
+13:06:02 | INFO: Blender create Mesh node field_case
+13:06:02 | INFO: Blender create Mesh node T8_shell
+13:06:02 | INFO: Blender create Mesh node T8_wheel
+13:06:02 | INFO: glTF import finished in 0.24s
+FIT_T8_TRUCK runtime_tris 65472 audit_unique_tris 32720 field_case_tris 2228 hull T8_shell wheels ['T8_tread_0', 'T8_tread_1', 'T8_tread_2', 'T8_tread_3'] per_obj {'T8_shell': 18832, 'T8_tread_0': 11660, 'T8_tread_1': 11660, 'T8_tread_2': 11660, 'T8_tread_3': 11660}
+13:06:02 | INFO: Data are loaded, start creating Blender stuff
+13:06:02 | INFO: Blender create Mesh node decal_R
+13:06:02 | INFO: Blender create Mesh node seam_belt
+13:06:02 | INFO: Blender create Mesh node tub
+13:06:02 | INFO: Blender create Mesh node lock_lever
+13:06:02 | INFO: Blender create Mesh node status_led
+13:06:02 | INFO: Blender create Mesh node Cylinder
+13:06:02 | INFO: glTF import finished in 0.08s
+13:06:02 | INFO: Data are loaded, start creating Blender stuff
+13:06:02 | INFO: Blender create Mesh node Cube
+13:06:02 | INFO: Blender create Mesh node Cylinder.001
+13:06:02 | INFO: Blender create Mesh node Cube.009
+13:06:02 | INFO: Blender create Mesh node status_led
+13:06:02 | INFO: Blender create Mesh node Cylinder
+13:06:02 | INFO: Blender create Mesh node winch_decal
+13:06:02 | INFO: glTF import finished in 0.08s
+FIT_OVERLAP 0 0 0
+FIT_CLEARANCE 0.005 0.0055
+FIT_BOUNDS_CARGO [-0.699, 0.928, 1.075] [0.699, 2.044, 1.939]
+FIT_BOUNDS_WINCH [-0.486, -3.056, 0.451] [0.506, -2.392, 0.88]
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_meshopt_bridge.so
+13:06:03 | INFO: Starting glTF 2.0 export
+13:06:03 | INFO: Extracting primitive: decal_R
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: seam_belt
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: tub
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: lock_lever
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: status_led
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: Cylinder
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: T8_shell
+13:06:03 | INFO: Primitives created: 14
+13:06:03 | INFO: Extracting primitive: T8_wheel
+13:06:03 | INFO: Primitives created: 5
+13:06:03 | INFO: Extracting primitive: Cube.001
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: Cylinder.001
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: Cube.009
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: status_led.001
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: Cylinder.002
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Extracting primitive: winch_decal
+13:06:03 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:06:03 | INFO: Primitives created: 1
+13:06:03 | INFO: Finished glTF 2.0 export in 0.13929224014282227 s
+
+EXPORTED a4_fit_t8.glb 2407824
+FIT_T8_ASSEMBLED_TRIS 35286 runtime 70266 pass45k True
+FIT_T8_DONE
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

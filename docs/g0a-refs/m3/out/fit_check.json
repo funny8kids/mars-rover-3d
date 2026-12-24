@@ -1,0 +1,101 @@
+{
+ "asset": "a4_fit_t8",
+ "truck": "public/assets/sol_truck.glb",
+ "hardpoints_m4": {
+  "hp_bed_gltf": [
+   0.0,
+   1.06,
+   -1.49
+  ],
+  "hp_front_gltf": [
+   0.0,
+   0.62,
+   2.5
+  ]
+ },
+ "placement_blender": {
+  "cargo_pod": [
+   0.0,
+   1.49,
+   1.075
+  ],
+  "winch_module": [
+   0.0,
+   -2.5,
+   0.62
+  ]
+ },
+ "bed_shim_m": 0.015,
+ "bed_rib_top_z": 1.07,
+ "field_case_displaced": true,
+ "tris": {
+  "truck_audit_unique_with_field_case": 32720,
+  "field_case_displaced": 2228,
+  "truck_audit_unique_without_field_case": 30492,
+  "cargo_pod": 2440,
+  "winch_module": 2354,
+  "assembled_audit_unique": 35286,
+  "truck_runtime_with_wheel_instances": 65472,
+  "assembled_runtime_with_wheel_instances": 70266,
+  "m14_vehicle_cap_tris": 45000,
+  "assembled_audit_pass_45k": true
+ },
+ "bounds_world_m": {
+  "truck": [
+   [
+    -1.2865,
+    -2.4118,
+    0.0014
+   ],
+   [
+    1.2865,
+    2.458,
+    1.937
+   ]
+  ],
+  "cargo_pod": [
+   [
+    -0.6985,
+    0.928,
+    1.075
+   ],
+   [
+    0.6985,
+    2.044,
+    1.9395
+   ]
+  ],
+  "winch_module": [
+   [
+    -0.486,
+    -3.0561,
+    0.4508
+   ],
+   [
+    0.506,
+    -2.392,
+    0.88
+   ]
+  ]
+ },
+ "bvh_overlap_pairs": {
+  "truck_vs_cargo_pod": 0,
+  "truck_vs_winch_module": 0,
+  "cargo_pod_vs_winch_module": 0
+ },
+ "min_vertex_clearance_m": {
+  "cargo_pod_to_truck": 0.005,
+  "cargo_pod_nearest_point": [
+   -0.5355,
+   1.012,
+   1.075
+  ],
+  "winch_module_to_truck": 0.0055,
+  "winch_module_nearest_point": [
+   0.322,
+   -2.392,
+   0.533
+  ]
+ },
+ "assemble_pass": true
+}

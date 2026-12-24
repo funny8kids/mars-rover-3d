@@ -1,0 +1,21 @@
+13:23:31 | INFO: Data are loaded, start creating Blender stuff
+13:23:31 | INFO: Blender create Mesh node g_decal
+13:23:31 | INFO: Blender create Mesh node Cube.001
+13:23:31 | INFO: Blender create Mesh node Cylinder
+13:23:31 | INFO: Blender create Mesh node track
+13:23:31 | INFO: Blender create Mesh node Cylinder.127
+13:23:31 | INFO: Blender create Mesh node runway
+13:23:31 | INFO: Blender create Mesh node Cube.024
+13:23:31 | INFO: glTF import finished in 0.04s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/scripts/preview_palette.py:21: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if key in PALETTE and m.use_nodes:
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/scripts/preview_palette.py:60: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+00:03.522  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/crane_lod0_palette_crane_threeq.png'
+PALETTE_APPLIED overhead_crane (0.26, 0.255, 0.25)
+PALETTE_APPLIED overhead_crane_trim (0.468, 0.144, 0.032)
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/crane_lod0_palette_crane_threeq.png
+PREVIEW_DONE crane_lod0_palette meshes 7 tris 22780
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

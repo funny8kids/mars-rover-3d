@@ -1,0 +1,3241 @@
+{
+  "schema": "rsb.slice-spec.v2",
+  "meta": {
+    "title": "SOL 388 · 风墙 — 切片规格 v2 权威合并（W1 src/slice/firstNightData.js）",
+    "status": "canonical-for-W1",
+    "date": "2026-12-24",
+    "authority": "吸收 W0 裁决 D1/D2/D3/D4/D7/D8/D9/D10/D13；全部数值对照 docs/g0a-refs/{m1,m7,m8,m12,m14} 与 docs/GDD-refs/m1/draft-firstNightData.js",
+    "machine_readable": "docs/GDD/canon/slice-spec-v2.json",
+    "human_readable": "docs/GDD/canon/slice-spec-v2.md",
+    "scope_in": [
+      "firstNightData.js 字段级规格",
+      "B3 风暴时间线/13 探针/impactIn",
+      "B2 黄金表与评分（R05 双口径）",
+      "B4 LOADOUTS 数值与 inertial modifier",
+      "B6 六段脚本 168 s 与角色替换表",
+      "D3/D4/D7/D10/D13 最终口径"
+    ],
+    "scope_out": [
+      "unified diff / patch 实施（WP-16 W1-PATCH-KIT）",
+      "D1–D13 全量裁决登记（WP-01 W0-DECISIONS）",
+      "世界地图 v2 重算（WP-03）",
+      "资产入库/台账（WP-04/05）"
+    ],
+    "sources": [
+      "docs/GDD/G0-A-PACK.md:66-82 (D1–D13)",
+      "docs/GDD/W0-DECISIONS.md (WP-01 裁决登记册；D9 字段命名以此对齐)",
+      "docs/GDD/canon/w0-decisions.json",
+      "docs/GDD-refs/m1/draft-firstNightData.js:20-209",
+      "docs/GDD-refs/m1/REPORT.md:257-583,925-950",
+      "docs/GDD-refs/m1/verify_slice.py:62-68,108-141",
+      "docs/g0a-refs/m14/REPORT.md:48-115,164-340",
+      "docs/g0a-refs/m14/slice-storm-golden.json",
+      "docs/g0a-refs/m14/slice-forecast-contract.json",
+      "docs/g0a-refs/m7/REPORT.md:170-281",
+      "docs/g0a-refs/m7/outputs/slice-pulse-golden.json",
+      "docs/g0a-refs/m1/REPORT.md:128-190,196-211",
+      "docs/g0a-refs/m1/out/slice-loadout-golden.json",
+      "docs/g0a-refs/m1/out/loadouts-diff.json",
+      "docs/g0a-refs/m8/REPORT.md:153-180,238-367",
+      "docs/g0a-refs/m8/slice-contracts.json",
+      "docs/GDD-refs/m8/narrative-data.json:3137-3245",
+      "docs/g0a-refs/m12/REPORT.md:13-17,157-184,226"
+    ]
+  },
+  "decisions": {
+    "D1": {
+      "topic": "风暴时间线",
+      "ruling": "以 B3/m14 为准（真实 storm.js 含 WATCH_CREEP）；旧 131.41 s / 8:08 / 8:34 / 9:01 / 9:56 / 7:54.5 / 8:48.5 作废",
+      "values": {
+        "phase_abs_s": {
+          "watch": 423.016667,
+          "front": 465.033333,
+          "peak": 482.0,
+          "clearing": 508.016667,
+          "aftermath": 535.583333,
+          "calm_end": 590.6
+        },
+        "phase_mmss_round": {
+          "watch": "7:03",
+          "front": "7:45",
+          "peak": "8:02",
+          "clearing": "8:28",
+          "aftermath": "8:56",
+          "calm_end": "9:51"
+        },
+        "phase_clock_dotted": {
+          "watch": "7:03.0",
+          "front": "7:45.0",
+          "peak": "8:02.0",
+          "clearing": "8:28.0",
+          "aftermath": "8:56.0",
+          "calm": "9:51.0"
+        },
+        "front_to_calm_s": 125.5667,
+        "habitat_pad_dust_clock": "7:49.2",
+        "habitat_pad_clear_clock": "8:42.6",
+        "night_watch_dust_clock": "7:54.8",
+        "night_watch_clear_clock": "8:46.8"
+      },
+      "impactIn": "使用 B3 P-STORM impactIn（calm/watch/front/peak 四态 + 确定性 veer 闭式 + 6 步不动点；13 探针最大误差 0.046 s）",
+      "w1_action": "W1 落 firstNightData.js 后用 B3 时间线重跑 B2 黄金表与 A8/A12 期望值",
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:70",
+        "docs/GDD/G0-A-PACK.md:54-62",
+        "docs/g0a-refs/m14/REPORT.md:48-62",
+        "docs/g0a-refs/m14/REPORT.md:164-200",
+        "docs/g0a-refs/m14/slice-storm-golden.json#simulation"
+      ]
+    },
+    "D2": {
+      "topic": "R05 trust 评分双口径",
+      "ruling": "G0-a 验收夹具暂保留 85.3/63.3/68.7/31.5；R05 不一致按 B2 账本口径 62.5/67.9/31.9（纯算术）/ 62.5/67.1/29.7（真实动力学）记录；W1 统一事件表后重算",
+      "g0a_fixtures": [
+        {
+          "id": "design_pace",
+          "zh": "设计节奏（都做成）",
+          "R": 1.0,
+          "C": 1.0,
+          "D": 1.0,
+          "trust": 70.0,
+          "score": 85.3,
+          "grade": "A"
+        },
+        {
+          "id": "rescue_lost",
+          "zh": "救援失败，其余做成",
+          "R": 0.0,
+          "C": 1.0,
+          "D": 1.0,
+          "trust": 60.0,
+          "score": 63.3,
+          "grade": "B"
+        },
+        {
+          "id": "delivery_failed",
+          "zh": "冰芯失败，其余做成",
+          "R": 1.0,
+          "C": 0.0,
+          "D": 1.0,
+          "trust": 62.0,
+          "score": 68.7,
+          "grade": "B"
+        },
+        {
+          "id": "both_no_cleanup",
+          "zh": "双失败且不吹扫",
+          "R": 0.0,
+          "C": 0.0,
+          "D": 0.2,
+          "trust": 36.0,
+          "score": 31.5,
+          "grade": "C"
+        }
+      ],
+      "r05_ledger_arithmetic": [
+        {
+          "id": "design_pace",
+          "trust": 70.0,
+          "score": 85.3,
+          "grade": "A"
+        },
+        {
+          "id": "rescue_lost",
+          "trust": 56.0,
+          "score": 62.5,
+          "grade": "B"
+        },
+        {
+          "id": "delivery_failed",
+          "trust": 58.0,
+          "score": 67.9,
+          "grade": "B"
+        },
+        {
+          "id": "both_no_cleanup",
+          "trust": 38.0,
+          "score": 31.9,
+          "grade": "C"
+        },
+        {
+          "id": "both_no_cleanup+critical_once",
+          "trust": 34.0,
+          "score": 31.1,
+          "grade": "C"
+        }
+      ],
+      "r05_runtime_dynamics": [
+        {
+          "id": "design_pace",
+          "pulseAvg": 71.021,
+          "pulseMin": 42.54,
+          "R": 1.0,
+          "C": 1.0,
+          "D": 1.0,
+          "trust": 70.0,
+          "score": 85.3,
+          "grade": "A",
+          "trustApplied": {
+            "links": 6.0,
+            "delivery": 8.0,
+            "rescue_home": 10.0,
+            "cleaned": 6.0
+          }
+        },
+        {
+          "id": "rescue_lost",
+          "pulseAvg": 71.021,
+          "pulseMin": 42.54,
+          "R": 0.0,
+          "C": 1.0,
+          "D": 1.0,
+          "trust": 56.0,
+          "score": 62.5,
+          "grade": "B",
+          "trustApplied": {
+            "links": 6.0,
+            "delivery": 8.0,
+            "cleaned": 6.0,
+            "rescue_lost": -4.0
+          }
+        },
+        {
+          "id": "delivery_failed",
+          "pulseAvg": 68.172,
+          "pulseMin": 42.54,
+          "R": 1.0,
+          "C": 0.0,
+          "D": 1.0,
+          "trust": 58.0,
+          "score": 67.1,
+          "grade": "B",
+          "trustApplied": {
+            "links": 6.0,
+            "delivery_fail": -4.0,
+            "rescue_home": 10.0,
+            "cleaned": 6.0
+          }
+        },
+        {
+          "id": "both_no_cleanup",
+          "pulseAvg": 64.72,
+          "pulseMin": 42.54,
+          "R": 0.0,
+          "C": 0.0,
+          "D": 0.179,
+          "trust": 38.0,
+          "score": 29.7,
+          "grade": "C",
+          "trustApplied": {
+            "links": 6.0,
+            "delivery_fail": -4.0,
+            "rescue_lost": -4.0
+          }
+        }
+      ],
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:71",
+        "docs/g0a-refs/m7/REPORT.md:200-210",
+        "docs/g0a-refs/m7/REPORT.md:265",
+        "docs/g0a-refs/m7/outputs/slice-pulse-golden.json#m1.scoreFixtures",
+        "docs/g0a-refs/m7/outputs/slice-pulse-golden.json#m1.scoreLedgerArithmetic",
+        "docs/g0a-refs/m7/outputs/slice-pulse-golden.json#m1.runtimeScenarios",
+        "docs/g0a-refs/m12/REPORT.md:15,159"
+      ]
+    },
+    "D3": {
+      "topic": "并网 6/6",
+      "choice": "option_1_add_launch_to_onlineAtStart",
+      "ruling": "onlineAtStart 补 launch → ['hub','launch','motor','comms','industry']；district 在线 launch/motor/comms/industry=4 + links science/habitat=2 → 6/6；同时必须落 S-12 的 !slice 守卫",
+      "onlineAtStart": [
+        "hub",
+        "launch",
+        "motor",
+        "comms",
+        "industry"
+      ],
+      "links": [
+        "science",
+        "habitat"
+      ],
+      "districtRigs": [
+        "launch",
+        "habitat",
+        "industry",
+        "comms",
+        "science",
+        "motor"
+      ],
+      "gridCount": 6,
+      "reachable_before": "5/6（缺 launch）",
+      "reachable_after": "6/6",
+      "requiredCodeGuard": "src/main.js:1136-1141 onGridComplete() 必须加 !sliceActive 守卫（S-12），否则第 2 次并网触发「全区复电」toast 并 advanceMission()；main.js:90 GRID_COUNT=6（7 teleport−hub）；main.js:993 districtRigs() 排除 hub；config.js:58 launch",
+      "rejectedOption": "切片验收文案改 5/5（不采纳：A4 明确要求完成后 6/6，且 GRID_COUNT=6 是仓库真值；m12 X-01 建议补 launch）",
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:72",
+        "docs/g0a-refs/m12/REPORT.md:13,157,182,226",
+        "docs/GDD-refs/m1/draft-firstNightData.js:31-32",
+        "src/main.js:90",
+        "src/main.js:993",
+        "src/main.js:1086",
+        "src/main.js:1136-1141",
+        "src/config.js:58",
+        "docs/GDD/16-slice-15min.md:821",
+        "docs/GDD/16-slice-15min.md:934"
+      ]
+    },
+    "D4": {
+      "topic": "PULSE.states 顺序",
+      "ruling": "按 verify_slice.py:62-68 顺序：CRITICAL → THRIVING → STEADY → STRAINED（自上而下首匹配）",
+      "order": [
+        "CRITICAL",
+        "THRIVING",
+        "STEADY",
+        "STRAINED"
+      ],
+      "holds": {
+        "CRITICAL": 0,
+        "THRIVING": 3,
+        "STEADY": 3,
+        "STRAINED": 2
+      },
+      "rules": {
+        "CRITICAL": "min(P,W,O,H) < 15 || pulse < 35",
+        "THRIVING": "pulse >= 70 && min >= 50",
+        "STEADY": "pulse >= 55 && min >= 35",
+        "STRAINED": "otherwise"
+      },
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:73",
+        "docs/g0a-refs/m12/REPORT.md:14,158,183",
+        "docs/GDD-refs/m1/verify_slice.py:62-68",
+        "docs/GDD-refs/m1/draft-firstNightData.js:127-134"
+      ]
+    },
+    "D7": {
+      "topic": "hardStop / 慢档时钟",
+      "ruling": "hardStop=1080 s（18:00）；慢档 ≤18:00（1080 s），不再写 ≤22:00（1320 s）",
+      "hardStop": 1080,
+      "slowGearDeadline": 1080,
+      "deadlines": {
+        "linksDone": 300,
+        "iceRunFail": 480,
+        "rescueCall": 430,
+        "rescueFail": 625,
+        "letter": 760,
+        "report": 900,
+        "hardStop": 1080
+      },
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:76",
+        "docs/g0a-refs/m12/REPORT.md:17,165",
+        "docs/GDD-refs/m1/draft-firstNightData.js:37-45",
+        "docs/GDD/SLICE-PLAN.md:30",
+        "docs/GDD/16-slice-15min.md:945"
+      ]
+    },
+    "D8": {
+      "topic": "PA-102 时长 / 六段总长",
+      "ruling": "以 m8 slice.scripts 168 s 为准；m8 radio.PA-102.dur 25 → 18；修 m8 narrative-data.json radio 行",
+      "scriptTotalS": 168,
+      "durations": {
+        "PA-102": 18,
+        "WX-102": 20,
+        "INT-102a": 20,
+        "INT-102c": 15,
+        "SIX-102": 75,
+        "INT-102b": 20
+      },
+      "pa102": {
+        "old_radio_dur": 25,
+        "canonical_dur": 18
+      },
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:77",
+        "docs/g0a-refs/m8/REPORT.md:215-216,258-266",
+        "docs/g0a-refs/m12/REPORT.md:16,166",
+        "docs/GDD-refs/m8/narrative-data.json:1542",
+        "docs/GDD-refs/m8/narrative-data.json:3142"
+      ]
+    },
+    "D9": {
+      "topic": "LOADOUTS[1].apply / inertial modifier",
+      "ruling": "W1 必须实现 inertial 独立 modifier {navDecayMul:0.45, navLandMul:1.25}（禁止 perks.add('comms')）；G0-b 在 RigSpec 增 navLandMul（默认 1.0）；updateNav 乘 spec.navDecayMul / spec.navLandMul 与 slice.inertial.navDecayMul / navLandMul（W0-DECISIONS D9；m1 B4 C3 行文亦写作 decayMul/landMul，同值）",
+      "modifier": {
+        "navDecayMul": 0.45,
+        "navLandMul": 1.25
+      },
+      "runtimeState": {
+        "navDecayMul": 0.45,
+        "navLandMul": 1.25
+      },
+      "forbidden": "perks.add('comms')（main.js:1469 nav.lock=1 全免疫）",
+      "updateNav_reads": [
+        "NAV.DECAY * load * spec.navDecayMul * slice.inertial.navDecayMul",
+        "NAV.LAND_R * spec.navLandMul * slice.inertial.navLandMul"
+      ],
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:78",
+        "docs/g0a-refs/m1/REPORT.md:196-211",
+        "docs/g0a-refs/m1/out/loadouts-diff.json#conflicts C3/C4",
+        "docs/GDD-refs/m1/draft-firstNightData.js:60-68",
+        "src/main.js:1452,1462,1469",
+        "src/expedition.js:9,39"
+      ]
+    },
+    "D10": {
+      "topic": "A10 惯性导航阈值口径",
+      "choice": "option_1_from_load_exceeds_LOSS_ge_1.8x",
+      "ruling": "A10 改口径为：inertial 从 load>LOSS（dust 首次超过 LOSS=0.30）起算的首失锁时间 ≥ motor 的 1.8×；首尘口径 1.593× 仅作参考，不作验收",
+      "wording": "inertial 从 load>LOSS 起算的首失锁时间 ≥ motor 的 1.8×",
+      "values": {
+        "motor_load_to_blind_s": 1.55,
+        "inertial_load_to_blind_s": 2.85,
+        "ratio": 1.839
+      },
+      "reference": {
+        "from_first_dust_ratio": 1.593,
+        "instant_load_bound_ratio": 2.222,
+        "motor_from_dust_s": 2.192,
+        "inertial_from_dust_s": 3.492
+      },
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:79",
+        "docs/g0a-refs/m1/REPORT.md:170-183",
+        "docs/g0a-refs/m1/out/slice-loadout-golden.json#nav.verdicts",
+        "docs/g0a-refs/m1/out/slice-loadout-golden.json#nav.matrix",
+        "docs/GDD/16-slice-15min.md:940"
+      ]
+    },
+    "D13": {
+      "topic": "跳过键 / Tab",
+      "ruling": "跳过 = 点击 / E（播 ≥2 s 后）；Tab 保留给 Pulse 全屏（m10）；不抢空格",
+      "skip": {
+        "inputs": [
+          "click",
+          "KeyE"
+        ],
+        "minPlayedS": 2
+      },
+      "tab": "hold = Pulse full-screen (docs/GDD/10-ui-ux.md:169)",
+      "evidence": [
+        "docs/GDD/G0-A-PACK.md:82",
+        "docs/g0a-refs/m8/REPORT.md:34,180,244",
+        "docs/GDD/16-slice-15min.md:229",
+        "docs/GDD/10-ui-ux.md:169"
+      ]
+    }
+  },
+  "firstNightData": {
+    "SLICE": {
+      "id": "night01",
+      "canon": {
+        "sol": 388,
+        "act": 1,
+        "day": 2,
+        "title": [
+          "风墙",
+          "The Wall"
+        ]
+      },
+      "name": [
+        "SOL 388 · 风墙",
+        "SOL 388 · The Wall"
+      ],
+      "saveKey": "rsb.slice.v1",
+      "legacySaveKey": "rsb.slice.night01.v1",
+      "logKey": "rsb.slice.night01.log",
+      "T_DRIVE": 60,
+      "autoPickAt": 45,
+      "dayT": 0.905,
+      "spawn": {
+        "x": 1.5,
+        "z": -51.5,
+        "yaw": 0
+      },
+      "battery0": 0.72,
+      "onlineAtStart": [
+        "hub",
+        "launch",
+        "motor",
+        "comms",
+        "industry"
+      ],
+      "links": [
+        "science",
+        "habitat"
+      ],
+      "storm": {
+        "heading": -0.7853981633974483,
+        "lead": 90
+      },
+      "deadlines": {
+        "linksDone": 300,
+        "iceRunFail": 480,
+        "rescueCall": 430,
+        "rescueFail": 625,
+        "letter": 760,
+        "report": 900,
+        "hardStop": 1080
+      }
+    },
+    "LOADOUTS": [
+      {
+        "id": "motor",
+        "key": 1,
+        "name": [
+          "涡轮增压",
+          "Turbine"
+        ],
+        "sub": [
+          "整备场 · MOTOR POOL",
+          "MOTOR POOL · TURBINE"
+        ],
+        "desc": [
+          "冲刺持续 +50%",
+          "Boost lasts +50%"
+        ],
+        "detail": [
+          "perks.add(\"motor\") → stats.boost 消耗 1/3 → 1/4.5 per s",
+          "perks.add(\"motor\") → boost drain 1/3 → 1/4.5 per s"
+        ],
+        "site": "expedition.js:39 (perks.has(\"motor\"))",
+        "apply": "perks.add('motor')",
+        "mechanism": "perks.add('motor') → expedition.js:39 boost drain 1/3 → 1/4.5 per s"
+      },
+      {
+        "id": "inertial",
+        "key": 2,
+        "name": [
+          "惯性导航",
+          "Inertial nav"
+        ],
+        "sub": [
+          "通讯阵列 · COMMS ARRAY",
+          "COMMS ARRAY · INERTIAL"
+        ],
+        "desc": [
+          "沙暴中失锁速度 ×0.45 · 地标识别距离 +25%",
+          "Nav decay in dust ×0.45 · landmark reach +25%"
+        ],
+        "detail": [
+          "slice 修正：NAV.DECAY ×0.45，NAV.LAND_R ×1.25（不直接给 comms 全免疫）",
+          "slice modifier: NAV.DECAY ×0.45, NAV.LAND_R ×1.25 (not the full comms immunity)"
+        ],
+        "site": "main.js:1452,1462,1469 (NAV / perks.has(\"comms\"))",
+        "modifier": {
+          "navDecayMul": 0.45,
+          "navLandMul": 1.25
+        },
+        "runtimeState": {
+          "navDecayMul": 0.45,
+          "navLandMul": 1.25
+        },
+        "apply": "attach slice.inertial = {navDecayMul: 0.45, navLandMul: 1.25}; FORBIDDEN: perks.add('comms')",
+        "mechanism": "slice modifier: NAV.DECAY × 0.45, NAV.LAND_R × 1.25 (explicitly NOT perks.add('comms') which sets nav.lock=1)"
+      }
+    ],
+    "PULSE": {
+      "tick": 0.25,
+      "start": {
+        "P": 34,
+        "W": 42,
+        "O": 86,
+        "H": 62
+      },
+      "residents": 24,
+      "weights": {
+        "P": 0.35,
+        "W": 0.25,
+        "O": 0.2,
+        "H": 0.2
+      },
+      "power": {
+        "offlineDrain": 0.13,
+        "charge": 1.8,
+        "shed": 2.0,
+        "filmYield": 0.85
+      },
+      "water": {
+        "drain": 0.05,
+        "pump": 0.035,
+        "pumpMinP": 30
+      },
+      "oxygen": {
+        "scrubMinP": 25,
+        "gain": 0.06,
+        "drain": 0.08
+      },
+      "heat": {
+        "gain": 0.1,
+        "drain": 0.06,
+        "minP": 30
+      },
+      "trustStart": 40,
+      "trustMax": 100,
+      "trustEvents": {
+        "links": 6,
+        "delivery": 8,
+        "rescueHome": 10,
+        "cleaned": 6,
+        "criticalOnce": -4,
+        "deliveryFail": -4,
+        "rescueLost": -4,
+        "linkCatchup": -4
+      },
+      "gaugeBands": {
+        "ok": 0.6,
+        "warn": 0.35,
+        "crit": 0.15
+      },
+      "states": [
+        {
+          "id": "CRITICAL",
+          "zh": "危殆",
+          "en": "CRITICAL",
+          "tone": "#ff5a4a",
+          "rule": "min(P,W,O,H) < 15 || pulse < 35",
+          "hold": 0
+        },
+        {
+          "id": "THRIVING",
+          "zh": "安稳",
+          "en": "THRIVING",
+          "tone": "#71e6c8",
+          "rule": "pulse >= 70 && min >= 50",
+          "hold": 3
+        },
+        {
+          "id": "STEADY",
+          "zh": "维持",
+          "en": "STEADY",
+          "tone": "#5fd4e8",
+          "rule": "pulse >= 55 && min >= 35",
+          "hold": 3
+        },
+        {
+          "id": "STRAINED",
+          "zh": "告急",
+          "en": "STRAINED",
+          "tone": "#ffb140",
+          "rule": "otherwise",
+          "hold": 2
+        }
+      ]
+    },
+    "SPEAKERS": {
+      "echo": [
+        "回声",
+        "ECHO"
+      ],
+      "bai": [
+        "白",
+        "Bai"
+      ],
+      "sun": [
+        "隼",
+        "Sun"
+      ],
+      "lin": [
+        "林",
+        "Lin"
+      ],
+      "xiaoman": [
+        "小满",
+        "Xiaoman"
+      ],
+      "oldk": [
+        "老K",
+        "Old K"
+      ]
+    },
+    "PLAYER_NAME": [
+      "06 号",
+      "Unit 06 / Six"
+    ],
+    "SPEAKER_REPLACEMENTS": [
+      {
+        "id": "echo",
+        "m1Label": [
+          "基地自动播音",
+          "Base PA · Echo"
+        ],
+        "canonZh": "回声",
+        "canonEn": "ECHO",
+        "canonRoleZh": "基地自动播音",
+        "canonRoleEn": "Base PA system",
+        "canonVoice": "合成（TTS / 滤波）",
+        "changed": [
+          false,
+          true
+        ]
+      },
+      {
+        "id": "bai",
+        "m1Label": [
+          "气象台 · 白",
+          "Storm desk · Bai"
+        ],
+        "canonZh": "白",
+        "canonEn": "Bai",
+        "canonRoleZh": "深空气象学家",
+        "canonRoleEn": "Storm forecaster",
+        "canonVoice": "V2（兼）",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "sun",
+        "m1Label": [
+          "救援调度 · 隼",
+          "SAR dispatch · Sun"
+        ],
+        "canonZh": "隼",
+        "canonEn": "Sun",
+        "canonRoleZh": "救援机库调度",
+        "canonRoleEn": "SAR dispatcher",
+        "canonVoice": "V5（兼）",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "lin",
+        "m1Label": [
+          "通讯员 · 林",
+          "Radio · Lin"
+        ],
+        "canonZh": "林",
+        "canonEn": "Lin",
+        "canonRoleZh": "通信员",
+        "canonRoleEn": "Radio operator",
+        "canonVoice": "V5",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "xiaoman",
+        "m1Label": [
+          "夜班调度 · 小满",
+          "Night dispatch · Xiaoman"
+        ],
+        "canonZh": "小满",
+        "canonEn": "Xiaoman",
+        "canonRoleZh": "夜班调度 / 食堂",
+        "canonRoleEn": "Night-shift dispatcher",
+        "canonVoice": "V4（兼）",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "oldk",
+        "m1Label": [
+          "黎明号 · 老K",
+          "Dawn-7 · Old K"
+        ],
+        "canonZh": "老K",
+        "canonEn": "Old K",
+        "canonRoleZh": "黎明号幸存机械师",
+        "canonRoleEn": "Dawn-7 survivor",
+        "canonVoice": "V1（兼）",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "(player)",
+        "m1Label": [
+          "夜班司机 RD‑06",
+          "RD-06"
+        ],
+        "canonZh": "06 号",
+        "canonEn": "Unit 06 / Six",
+        "canonRoleZh": "夜班司机（被当作乘员的六轮车）",
+        "canonRoleEn": "night-shift driver (rover counted as crew)",
+        "canonVoice": "—",
+        "changed": [
+          true,
+          true
+        ],
+        "note": "RD‑06 stays an internal codename only; dialogue uses 06 号 / Unit 06 / Six per m8 PA-102/SIX-102"
+      }
+    ],
+    "CANON_SCRIPTS": [
+      {
+        "id": "PA-102",
+        "when": "loadout_open",
+        "dur": 18
+      },
+      {
+        "id": "WX-102",
+        "when": "sortie",
+        "dur": 20
+      },
+      {
+        "id": "INT-102a",
+        "when": "rescue_call",
+        "dur": 20
+      },
+      {
+        "id": "INT-102c",
+        "when": "aftermath",
+        "dur": 15
+      },
+      {
+        "id": "SIX-102",
+        "when": "letter",
+        "dur": 75
+      },
+      {
+        "id": "INT-102b",
+        "when": "wreck_optional",
+        "dur": 20
+      }
+    ],
+    "CANON_SCRIPTS_TOTAL_S": 168,
+    "SCORE": {
+      "weights": {
+        "pulseAvg": 0.3,
+        "rescue": 0.2,
+        "integrity": 0.15,
+        "dust": 0.15,
+        "trust": 0.2
+      },
+      "grades": [
+        [
+          92,
+          "S"
+        ],
+        [
+          78,
+          "A"
+        ],
+        [
+          62,
+          "B"
+        ],
+        [
+          0,
+          "C"
+        ]
+      ],
+      "formula": "score = round(100*(0.30*pulseAvg/100 + 0.20*R + 0.15*C + 0.15*D + 0.20*trust/100), 1)",
+      "terms": {
+        "R": "rescue === 'home' ? 1 : 0",
+        "C": "delivery.success ? integrity/100 : 0",
+        "D": "1 - clamp(max(hab.film, sci.film), 0, 1)",
+        "T": "trust/100 (trust 40..100)"
+      }
+    },
+    "UNCHANGED_FROM_DRAFT": {
+      "ICE_RUN": "docs/GDD-refs/m1/draft-firstNightData.js:72-89",
+      "RESCUE": "docs/GDD-refs/m1/draft-firstNightData.js:95-110",
+      "NUDGES": "docs/GDD-refs/m1/draft-firstNightData.js:159-168",
+      "K1_PREVIEW": "docs/GDD-refs/m1/draft-firstNightData.js:171-179",
+      "BEATS": "docs/GDD-refs/m1/draft-firstNightData.js:182-195",
+      "TELEMETRY": "docs/GDD-refs/m1/draft-firstNightData.js:198-202",
+      "header_comments": "docs/GDD-refs/m1/draft-firstNightData.js:1-18"
+    },
+    "NOTES": {
+      "saveKey": "m7 R01 判 canonical=rsb.slice.v1（docs/GDD/README.md:72 A8），legacy rsb.slice.night01.v1 只读迁移；W0 D1–D13 未单列此条，本规格采用 m7 R01（resolved-by-A8），若 W0 另有裁决以 W0 为准",
+      "logKey": "仅 dev/旧别名 rsb.slice.night01.log；G0-a 遥测默认内存 __RSB.slice()（m7 R01）",
+      "loadouts_apply": "apply 的第二个参数/挂载路径由 W1 接线决定；固定不变量 = modifier {navDecayMul:0.45, navLandMul:1.25}、运行态 slice.inertial {navDecayMul:0.45, navLandMul:1.25}（W0-DECISIONS D9；m1 B4 C3 亦写 decayMul/landMul 同值）、禁止 perks.add('comms')"
+    }
+  },
+  "storm_b3": {
+    "canonical": {
+      "dt": 0.016666666666666666,
+      "lead": 90.0,
+      "heading": -0.7853981633974483,
+      "t_arm": 375.0,
+      "rule": "canonical = actual storm.js phase machine + P-STORM heading pin + real veer, fixed 1/60 s step (the CDP __RSB.frame(dt) cadence)"
+    },
+    "constants": {
+      "HOLD": {
+        "calm": [
+          140.0,
+          230.0
+        ],
+        "watch": 42.0,
+        "peak": 26.0,
+        "aftermath": 55.0
+      },
+      "LEAD_SPEED": 21.0,
+      "TAIL_SPEED": 27.0,
+      "SPAWN": 320.0,
+      "SLAB_TAIL": 260.0,
+      "BAND": 46.0,
+      "FACE_AT_LAUNCH": 150.0,
+      "WATCH_CREEP": 2.9523809523809526,
+      "line_refs": {
+        "storm.js:23": "HOLD",
+        "storm.js:24": "LEAD_SPEED",
+        "storm.js:25": "TAIL_SPEED",
+        "storm.js:26": "SPAWN",
+        "storm.js:27": "SLAB_TAIL",
+        "storm.js:28": "BAND",
+        "storm.js:36": "FACE_AT_LAUNCH",
+        "storm.js:37": "WATCH_CREEP"
+      }
+    },
+    "watch_creep_derivation": "(SPAWN - BAND - FACE_AT_LAUNCH) / HOLD.watch = (320 - 46 - 150) / 42 = 124/42 = 2.9523809523809526 m/s; watch 42 s creep = 124 m; edge at front launch = -196 = -FACE_AT_LAUNCH - BAND",
+    "timeline": {
+      "rel_from_arm_s": {
+        "watch": 48.016667,
+        "front": 90.033333,
+        "peak": 107.0,
+        "clearing": 133.016667,
+        "aftermath": 160.583333,
+        "calm_end": 215.6
+      },
+      "abs_s": {
+        "watch": 423.016667,
+        "front": 465.033333,
+        "peak": 482.0,
+        "clearing": 508.016667,
+        "aftermath": 535.583333,
+        "calm_end": 590.6
+      },
+      "mmss_round": {
+        "watch": "7:03",
+        "front": "7:45",
+        "peak": "8:02",
+        "clearing": "8:28",
+        "aftermath": "8:56",
+        "calm_end": "9:51"
+      },
+      "front_to_peak_s": 16.9667,
+      "front_to_calm_s": 125.5667,
+      "clearing_len_s": 27.5667,
+      "phase_delta_vs_m1_spec_s": {
+        "watch": 0.0167,
+        "front": 0.0333,
+        "peak": -5.8571,
+        "clearing": -5.8405,
+        "aftermath": -5.8294,
+        "calm": -5.8127
+      }
+    },
+    "probes": {
+      "habitat_pad": {
+        "name": "habitat_pad",
+        "zh": "生活舱光台",
+        "x": -44.0,
+        "z": 62.0,
+        "source": "src/world/props.js:1966 (vx+16, vz+2)",
+        "dust_rel": 94.183333,
+        "dust_abs": 469.183333,
+        "clear_rel": 147.616667,
+        "clear_abs": 522.616667,
+        "l03_rel": 94.533333,
+        "l50_rel": 95.783333,
+        "lclear03_rel": 94.183333,
+        "max_local": 1.0,
+        "max_local_t": 131.316667,
+        "max_coverage": 1.0,
+        "max_coverage_t": 97.216667,
+        "film_016": 0.630261,
+        "film_at_aftermath": 0.630261,
+        "dust_mmss_abs": "7:49",
+        "clear_mmss_abs": "8:43",
+        "dust_clock": "7:49.2",
+        "clear_clock": "8:42.6"
+      },
+      "science_pad": {
+        "name": "science_pad",
+        "zh": "科研区光台",
+        "x": 4.0,
+        "z": 70.0,
+        "source": "src/world/props.js:2203 (sx+4, sz+10)",
+        "dust_rel": 96.166667,
+        "dust_abs": 471.166667,
+        "clear_rel": 148.45,
+        "clear_abs": 523.45,
+        "l03_rel": 96.483333,
+        "l50_rel": 97.7,
+        "lclear03_rel": 96.166667,
+        "max_local": 1.0,
+        "max_local_t": 99.2,
+        "max_coverage": 1.0,
+        "max_coverage_t": 99.183333,
+        "film_016": 0.608009,
+        "film_at_aftermath": 0.608009,
+        "dust_mmss_abs": "7:51",
+        "clear_mmss_abs": "8:43",
+        "dust_clock": "7:51.2",
+        "clear_clock": "8:43.5"
+      },
+      "hub_pad": {
+        "name": "hub_pad",
+        "zh": "广场光台",
+        "x": -6.77,
+        "z": 9.98,
+        "source": "src/world/props.js:1432 (hx-6.77, hz+9.98)",
+        "dust_rel": 96.716667,
+        "dust_abs": 471.716667,
+        "clear_rel": 149.983333,
+        "clear_abs": 524.983333,
+        "l03_rel": 97.05,
+        "l50_rel": 98.316667,
+        "lclear03_rel": 96.716667,
+        "max_local": 0.983669,
+        "max_local_t": 133.016667,
+        "max_coverage": 1.0,
+        "max_coverage_t": 99.766667,
+        "film_016": 0.595185,
+        "film_at_aftermath": 0.595185,
+        "dust_mmss_abs": "7:52",
+        "clear_mmss_abs": "8:45",
+        "dust_clock": "7:51.7",
+        "clear_clock": "8:44.0"
+      },
+      "motor_pad": {
+        "name": "motor_pad",
+        "zh": "整备场光台",
+        "x": 1.5,
+        "z": -51.5,
+        "source": "src/world/props.js:2235 (motorPad)",
+        "dust_rel": 98.15,
+        "dust_abs": 473.15,
+        "clear_rel": 152.0,
+        "clear_abs": 527.0,
+        "l03_rel": 98.483333,
+        "l50_rel": 99.766667,
+        "lclear03_rel": 98.15,
+        "max_local": 1.0,
+        "max_local_t": 105.083333,
+        "max_coverage": 1.0,
+        "max_coverage_t": 101.266667,
+        "film_016": 0.586209,
+        "film_at_aftermath": 0.586209,
+        "dust_mmss_abs": "7:53",
+        "clear_mmss_abs": "8:47",
+        "dust_clock": "7:53.1",
+        "clear_clock": "8:47.0"
+      },
+      "launch_pad": {
+        "name": "launch_pad",
+        "zh": "发射台光台",
+        "x": -56.0,
+        "z": -43.0,
+        "source": "src/world/props.js:1903 (px+4, pz+17)",
+        "dust_rel": 95.416667,
+        "dust_abs": 470.416667,
+        "clear_rel": 150.466667,
+        "clear_abs": 525.466667,
+        "l03_rel": 95.75,
+        "l50_rel": 97.033333,
+        "lclear03_rel": 95.416667,
+        "max_local": 1.0,
+        "max_local_t": 119.583333,
+        "max_coverage": 1.0,
+        "max_coverage_t": 98.533333,
+        "film_016": 0.629778,
+        "film_at_aftermath": 0.629778,
+        "dust_mmss_abs": "7:50",
+        "clear_mmss_abs": "8:45",
+        "dust_clock": "7:50.4",
+        "clear_clock": "8:45.5"
+      },
+      "comms_pad": {
+        "name": "comms_pad",
+        "zh": "通讯阵列光台",
+        "x": 51.0,
+        "z": -68.0,
+        "source": "src/world/props.js:2162 (cx2-9, cz2-8)",
+        "dust_rel": 100.666667,
+        "dust_abs": 475.666667,
+        "clear_rel": 153.583333,
+        "clear_abs": 528.583333,
+        "l03_rel": 101.0,
+        "l50_rel": 102.283333,
+        "lclear03_rel": 100.666667,
+        "max_local": 0.995885,
+        "max_local_t": 108.783333,
+        "max_coverage": 1.0,
+        "max_coverage_t": 103.783333,
+        "film_016": 0.5567,
+        "film_at_aftermath": 0.5567,
+        "dust_mmss_abs": "7:56",
+        "clear_mmss_abs": "8:49",
+        "dust_clock": "7:55.7",
+        "clear_clock": "8:48.6"
+      },
+      "industry_pad": {
+        "name": "industry_pad",
+        "zh": "工厂储罐光台",
+        "x": 57.0,
+        "z": 80.0,
+        "source": "src/world/props.js:2033 (ix-3, iz+20)",
+        "dust_rel": 98.3,
+        "dust_abs": 473.3,
+        "clear_rel": 149.316667,
+        "clear_abs": 524.316667,
+        "l03_rel": 98.616667,
+        "l50_rel": 99.8,
+        "lclear03_rel": 98.3,
+        "max_local": 1.0,
+        "max_local_t": 101.05,
+        "max_coverage": 1.0,
+        "max_coverage_t": 101.266667,
+        "film_016": 0.584233,
+        "film_at_aftermath": 0.584233,
+        "dust_mmss_abs": "7:53",
+        "clear_mmss_abs": "8:44",
+        "dust_clock": "7:53.3",
+        "clear_clock": "8:44.3"
+      },
+      "greenhouse": {
+        "name": "greenhouse",
+        "zh": "温室",
+        "x": -54.0,
+        "z": 64.0,
+        "source": "src/deliveries.js:8",
+        "dust_rel": 93.716667,
+        "dust_abs": 468.716667,
+        "clear_rel": 147.333333,
+        "clear_abs": 522.333333,
+        "l03_rel": 94.05,
+        "l50_rel": 95.316667,
+        "lclear03_rel": 93.716667,
+        "max_local": 1.0,
+        "max_local_t": 131.033333,
+        "max_coverage": 1.0,
+        "max_coverage_t": 96.75,
+        "film_016": 0.635319,
+        "film_at_aftermath": 0.635319,
+        "dust_mmss_abs": "7:49",
+        "clear_mmss_abs": "8:42",
+        "dust_clock": "7:48.7",
+        "clear_clock": "8:42.3"
+      },
+      "refinery": {
+        "name": "refinery",
+        "zh": "提纯站",
+        "x": 50.0,
+        "z": 85.0,
+        "source": "src/deliveries.js:14",
+        "dust_rel": 97.916667,
+        "dust_abs": 472.916667,
+        "clear_rel": 149.016667,
+        "clear_abs": 524.016667,
+        "l03_rel": 98.216667,
+        "l50_rel": 99.416667,
+        "lclear03_rel": 97.916667,
+        "max_local": 1.0,
+        "max_local_t": 100.633333,
+        "max_coverage": 1.0,
+        "max_coverage_t": 100.883333,
+        "film_016": 0.590111,
+        "film_at_aftermath": 0.590111,
+        "dust_mmss_abs": "7:53",
+        "clear_mmss_abs": "8:44",
+        "dust_clock": "7:52.9",
+        "clear_clock": "8:44.0"
+      },
+      "port_A": {
+        "name": "port_A",
+        "zh": "自动物流港 A",
+        "x": 16.0,
+        "z": -34.0,
+        "source": "src/dispatch.js:6",
+        "dust_rel": 98.483333,
+        "dust_abs": 473.483333,
+        "clear_rel": 151.8,
+        "clear_abs": 526.8,
+        "l03_rel": 98.816667,
+        "l50_rel": 100.083333,
+        "lclear03_rel": 98.483333,
+        "max_local": 0.977801,
+        "max_local_t": 106.033333,
+        "max_coverage": 1.0,
+        "max_coverage_t": 101.583333,
+        "film_016": 0.5783,
+        "film_at_aftermath": 0.5783,
+        "dust_mmss_abs": "7:53",
+        "clear_mmss_abs": "8:47",
+        "dust_clock": "7:53.5",
+        "clear_clock": "8:46.8"
+      },
+      "night_watch": {
+        "name": "night_watch",
+        "zh": "观星丘",
+        "x": 60.0,
+        "z": 0.0,
+        "source": "src/config.js:67 ZONES.night.pos",
+        "dust_rel": 99.833333,
+        "dust_abs": 474.833333,
+        "clear_rel": 151.75,
+        "clear_abs": 526.75,
+        "l03_rel": 100.15,
+        "l50_rel": 101.433333,
+        "lclear03_rel": 99.833333,
+        "max_local": 1.0,
+        "max_local_t": 104.083333,
+        "max_coverage": 1.0,
+        "max_coverage_t": 102.866667,
+        "film_016": 0.558223,
+        "film_at_aftermath": 0.558223,
+        "dust_mmss_abs": "7:55",
+        "clear_mmss_abs": "8:47",
+        "dust_clock": "7:54.8",
+        "clear_clock": "8:46.8"
+      },
+      "watch_deck": {
+        "name": "watch_deck",
+        "zh": "观礼台",
+        "x": -16.0,
+        "z": -17.0,
+        "source": "src/config.js:65 ZONES.watch.pos",
+        "dust_rel": 96.766667,
+        "dust_abs": 471.766667,
+        "clear_rel": 150.583333,
+        "clear_abs": 525.583333,
+        "l03_rel": 97.1,
+        "l50_rel": 98.366667,
+        "lclear03_rel": 96.766667,
+        "max_local": 0.985853,
+        "max_local_t": 112.133333,
+        "max_coverage": 1.0,
+        "max_coverage_t": 99.85,
+        "film_016": 0.59947,
+        "film_at_aftermath": 0.59947,
+        "dust_mmss_abs": "7:52",
+        "clear_mmss_abs": "8:46",
+        "dust_clock": "7:51.8",
+        "clear_clock": "8:45.6"
+      },
+      "origin": {
+        "name": "origin",
+        "zh": "广场中心",
+        "x": 0.0,
+        "z": 0.0,
+        "source": "src/config.js:55 ZONES.hub.pos",
+        "dust_rel": 97.183333,
+        "dust_abs": 472.183333,
+        "clear_rel": 150.433333,
+        "clear_abs": 525.433333,
+        "l03_rel": 97.516667,
+        "l50_rel": 98.783333,
+        "lclear03_rel": 97.183333,
+        "max_local": 0.97038,
+        "max_local_t": 133.016667,
+        "max_coverage": 1.0,
+        "max_coverage_t": 100.25,
+        "film_016": 0.589712,
+        "film_at_aftermath": 0.589712,
+        "dust_mmss_abs": "7:52",
+        "clear_mmss_abs": "8:45",
+        "dust_clock": "7:52.2",
+        "clear_clock": "8:45.4"
+      }
+    },
+    "impactIn": {
+      "signature": "StormField.impactIn(x, z) — pure read, seconds until first dust at (x,z) from now",
+      "return_semantics": {
+        "calm_scheduled": "toWatch + max(0, tw) via 6 fixed-point iterations",
+        "calm_unscheduled": -1,
+        "watch_front_peak": "max(0, tau) via 6 fixed-point iterations",
+        "clearing_aftermath": 0
+      },
+      "formula": [
+        "calm: toWatch=max(0,hold-t); tw=42+max(0,alongAt(x,z,42)+FACE_AT_LAUNCH)/LEAD_SPEED; repeat 6: v=min(tw,42); a=alongAt(x,z,v); if a <= -SPAWN+WATCH_CREEP*v+BAND: tw=max(0,(a-(-SPAWN+BAND))/WATCH_CREEP) else tw=42+(alongAt(x,z,tw)+FACE_AT_LAUNCH)/LEAD_SPEED; return toWatch+max(0,tw)",
+        "watch/front/peak: rem=(watch?max(0,42-t):0); eL=-FACE_AT_LAUNCH-BAND=-196; tau=max(0,(along(x,z)-(edge+BAND))/LEAD_SPEED); repeat 6: a=alongAt(x,z,veer+tau); if rem>0 && tau<=rem: tau=max(0,(a-(edge+BAND))/WATCH_CREEP) elif rem>0: tau=rem+max(0,(a-(eL+BAND))/LEAD_SPEED) else: tau=max(0,(a-(edge+BAND))/LEAD_SPEED); return max(0,tau)",
+        "alongAt(x,z,v) = x*cos(h(v)) + z*sin(h(v)); h' = 0.4*(h0 + 0.35*sin(0.045*v) + 0.2*sin(0.013*v) - h), h(0)=h0; _headingAt closed form: per term A*k*(k*sin(w*v) - w*cos(w*v) + w*exp(-k*v))/(k^2+w^2), k=0.4",
+        "clearing/aftermath: return 0; unscheduled calm: return -1"
+      ],
+      "validation": {
+        "probes_total": 13,
+        "max_abs_error_s": 0.0463,
+        "target_le_s": 0.1,
+        "impactHab_at_arm_s": 94.148,
+        "impactHab_at_arm_mmss": "1:34",
+        "per_probe": {
+          "habitat_pad": {
+            "max_abs_err": 0.0349,
+            "at_arm_err": -0.0349,
+            "n": 5650,
+            "pred_at_arm": 94.148,
+            "actual": 94.1833,
+            "worst_err": -0.0349,
+            "worst_at": [
+              15.783,
+              94.148
+            ]
+          },
+          "science_pad": {
+            "max_abs_err": 0.0377,
+            "at_arm_err": -0.0377,
+            "n": 5769,
+            "pred_at_arm": 96.129,
+            "actual": 96.1667,
+            "worst_err": -0.0377,
+            "worst_at": [
+              15.783,
+              96.129
+            ]
+          },
+          "hub_pad": {
+            "max_abs_err": 0.0457,
+            "at_arm_err": -0.0457,
+            "n": 5802,
+            "pred_at_arm": 96.671,
+            "actual": 96.7167,
+            "worst_err": -0.0457,
+            "worst_at": [
+              15.783,
+              96.671
+            ]
+          },
+          "motor_pad": {
+            "max_abs_err": 0.0379,
+            "at_arm_err": -0.0379,
+            "n": 5888,
+            "pred_at_arm": 98.112,
+            "actual": 98.15,
+            "worst_err": -0.0379,
+            "worst_at": [
+              16.033,
+              98.112
+            ]
+          },
+          "launch_pad": {
+            "max_abs_err": 0.0426,
+            "at_arm_err": -0.0426,
+            "n": 5724,
+            "pred_at_arm": 95.374,
+            "actual": 95.4167,
+            "worst_err": -0.0426,
+            "worst_at": [
+              15.783,
+              95.374
+            ]
+          },
+          "comms_pad": {
+            "max_abs_err": 0.0364,
+            "at_arm_err": -0.0364,
+            "n": 6039,
+            "pred_at_arm": 100.63,
+            "actual": 100.6667,
+            "worst_err": -0.0364,
+            "worst_at": [
+              15.783,
+              100.63
+            ]
+          },
+          "industry_pad": {
+            "max_abs_err": 0.0403,
+            "at_arm_err": -0.0403,
+            "n": 5897,
+            "pred_at_arm": 98.26,
+            "actual": 98.3,
+            "worst_err": -0.0403,
+            "worst_at": [
+              16.033,
+              98.26
+            ]
+          },
+          "greenhouse": {
+            "max_abs_err": 0.0443,
+            "at_arm_err": -0.0443,
+            "n": 5622,
+            "pred_at_arm": 93.672,
+            "actual": 93.7167,
+            "worst_err": -0.0443,
+            "worst_at": [
+              15.783,
+              93.672
+            ]
+          },
+          "refinery": {
+            "max_abs_err": 0.0433,
+            "at_arm_err": -0.0433,
+            "n": 5874,
+            "pred_at_arm": 97.873,
+            "actual": 97.9167,
+            "worst_err": -0.0433,
+            "worst_at": [
+              15.783,
+              97.873
+            ]
+          },
+          "port_A": {
+            "max_abs_err": 0.0334,
+            "at_arm_err": -0.0334,
+            "n": 5908,
+            "pred_at_arm": 98.45,
+            "actual": 98.4833,
+            "worst_err": -0.0334,
+            "worst_at": [
+              15.783,
+              98.45
+            ]
+          },
+          "night_watch": {
+            "max_abs_err": 0.0463,
+            "at_arm_err": -0.0463,
+            "n": 5989,
+            "pred_at_arm": 99.787,
+            "actual": 99.8333,
+            "worst_err": -0.0463,
+            "worst_at": [
+              15.783,
+              99.787
+            ]
+          },
+          "watch_deck": {
+            "max_abs_err": 0.0427,
+            "at_arm_err": -0.0427,
+            "n": 5805,
+            "pred_at_arm": 96.724,
+            "actual": 96.7667,
+            "worst_err": -0.0427,
+            "worst_at": [
+              15.783,
+              96.724
+            ]
+          },
+          "origin": {
+            "max_abs_err": 0.0405,
+            "at_arm_err": -0.0405,
+            "n": 5830,
+            "pred_at_arm": 97.143,
+            "actual": 97.1833,
+            "worst_err": -0.0405,
+            "worst_at": [
+              15.783,
+              97.143
+            ]
+          }
+        }
+      },
+      "m16_literal_impact_at_arm": {
+        "habitat_pad": {
+          "m16_impact_rel": 99.478,
+          "sim_dust_rel": 94.183333,
+          "delta_s": -5.295
+        },
+        "science_pad": {
+          "m16_impact_rel": 100.825,
+          "sim_dust_rel": 96.166667,
+          "delta_s": -4.659
+        },
+        "hub_pad": {
+          "m16_impact_rel": 102.484,
+          "sim_dust_rel": 96.716667,
+          "delta_s": -5.767
+        },
+        "motor_pad": {
+          "m16_impact_rel": 104.832,
+          "sim_dust_rel": 98.15,
+          "delta_s": -6.682
+        },
+        "launch_pad": {
+          "m16_impact_rel": 102.61,
+          "sim_dust_rel": 95.416667,
+          "delta_s": -7.193
+        },
+        "comms_pad": {
+          "m16_impact_rel": 107.055,
+          "sim_dust_rel": 100.666667,
+          "delta_s": -6.388
+        },
+        "industry_pad": {
+          "m16_impact_rel": 102.273,
+          "sim_dust_rel": 98.3,
+          "delta_s": -3.973
+        },
+        "greenhouse": {
+          "m16_impact_rel": 99.074,
+          "sim_dust_rel": 93.716667,
+          "delta_s": -5.358
+        },
+        "refinery": {
+          "m16_impact_rel": 101.869,
+          "sim_dust_rel": 97.916667,
+          "delta_s": -3.952
+        },
+        "port_A": {
+          "m16_impact_rel": 104.731,
+          "sim_dust_rel": 98.483333,
+          "delta_s": -6.248
+        },
+        "night_watch": {
+          "m16_impact_rel": 105.068,
+          "sim_dust_rel": 99.833333,
+          "delta_s": -5.235
+        },
+        "watch_deck": {
+          "m16_impact_rel": 103.081,
+          "sim_dust_rel": 96.766667,
+          "delta_s": -6.315
+        },
+        "origin": {
+          "m16_impact_rel": 103.048,
+          "sim_dust_rel": 97.183333,
+          "delta_s": -5.864
+        }
+      },
+      "p_storm_patch_anchors": [
+        "arm(lead=100, heading=null): pendingHeading=Number.isFinite(heading)?heading:null; if finite && phase==='calm' pin heading=targetHeading=h0=pendingHeading, veer=0, wx/wz=cos/sin",
+        "holdSky/freeSky/force: pendingHeading=null",
+        "_startEvent: fixed=pendingHeading; pendingHeading=null; targetHeading=heading=Number.isFinite(fixed)?fixed:Math.random()*2*PI (same RNG expression when null)",
+        "aftermath storm.js:289: this.arm(lead, hd) (queued beat keeps pendingHeading)",
+        "advance veer storm.js:305-308: freeze calm veer while pause when pendingHeading finite; heading=null unchanged",
+        "get state: add _headingAt(v), _alongAt(x,z,v), impactIn(x,z); state shape unchanged",
+        "heading=null bit-for-bit: JS A/B max|delta|=0, RNG draws 2==2 (js-parity.json P2)",
+        "heading=0 valid: Number.isFinite(0)=true; arm(90,null) draws +1 at watch start"
+      ],
+      "latent_1_4_notes": {
+        "D2_nan_hold": "lerp(...HOLD.calm) is NaN at storm.js:45,116,203,211,290 -> sandbox natural storms never come; optional S-02b (5 sites); not part of P-STORM",
+        "D3_timeToClear": "timeToClear() overstates by 5.7-11.6 s (arm: 172.19 vs true 160.583); slice does not depend on it; optional S-02c",
+        "D4_m1_film": "m1 SlicePulse film used coverage-only; real local() integral gives 0.630/0.608 at t=540 (vs m1 0.82/0.82)",
+        "source": "docs/g0a-refs/m14/REPORT.md:380-450"
+      },
+      "source_refs": [
+        "docs/g0a-refs/m14/REPORT.md:254-267 (P-STORM 8 anchors)",
+        "docs/g0a-refs/m14/REPORT.md:277-316 (impactIn design)",
+        "docs/g0a-refs/m14/REPORT.md:317-337 (impactIn validation)",
+        "docs/g0a-refs/m14/REPORT.md:82-90 (heading=null bit-for-bit + storm.js:289)",
+        "docs/g0a-refs/m14/storm_patch.diff"
+      ]
+    },
+    "forecast": {
+      "contract": "rsb.slice.forecast.v1",
+      "g0a_fields": [
+        "phase",
+        "scheduled",
+        "on",
+        "in",
+        "frontIn",
+        "frontInMmss",
+        "impactHab",
+        "impactHabMmss",
+        "impactFocus",
+        "bearingDeg",
+        "speedMs",
+        "load",
+        "visibilityM",
+        "visibilityLoS_M",
+        "progress"
+      ],
+      "g0b_fields": [
+        "leadSec",
+        "etaUncertainty",
+        "sigmaBearingDeg",
+        "sigmaI",
+        "coneDeg",
+        "pWindow",
+        "exact",
+        "stationLevel",
+        "bandMode"
+      ],
+      "at_arm_exact": {
+        "t_rel": 0.0,
+        "t_abs": 375.0,
+        "phase": "calm",
+        "scheduled": true,
+        "on": false,
+        "in": 48.0,
+        "frontIn": 90.0,
+        "frontInMmss": "1:30",
+        "impactHab": 94.148,
+        "impactHabMmss": "1:34",
+        "impactFocus": 94.148,
+        "bearingDeg": 135.0,
+        "speedMs": 1.706,
+        "load": 0.0,
+        "visibilityM": 125.2,
+        "visibilityLoS_M": 125.2,
+        "progress": 0.0,
+        "leadSec": 90.0,
+        "etaUncertainty": 12.0,
+        "sigmaBearingDeg": 6.05,
+        "sigmaI": 0.094,
+        "coneDeg": 9.95,
+        "pWindow": 0.7887,
+        "exact": true,
+        "stationLevel": 0,
+        "bandMode": "none"
+      },
+      "sample_snapshots": {
+        "at_arm_exact": {
+          "t_rel": 0.0,
+          "t_abs": 375.0,
+          "phase": "calm",
+          "scheduled": true,
+          "on": false,
+          "in": 48.0,
+          "frontIn": 90.0,
+          "frontInMmss": "1:30",
+          "impactHab": 94.148,
+          "impactHabMmss": "1:34",
+          "impactFocus": 94.148,
+          "bearingDeg": 135.0,
+          "speedMs": 1.706,
+          "load": 0.0,
+          "visibilityM": 125.2,
+          "visibilityLoS_M": 125.2,
+          "progress": 0.0,
+          "leadSec": 90.0,
+          "etaUncertainty": 12.0,
+          "sigmaBearingDeg": 6.05,
+          "sigmaI": 0.094,
+          "coneDeg": 9.95,
+          "pWindow": 0.7887,
+          "exact": true,
+          "stationLevel": 0,
+          "bandMode": "none"
+        },
+        "at_arm_first_frame": {
+          "t_rel": 0.017,
+          "t_abs": 375.017,
+          "phase": "calm",
+          "scheduled": true,
+          "on": false,
+          "in": 47.983333333333334,
+          "frontIn": 89.9833,
+          "frontInMmss": "1:29",
+          "impactHab": 94.132,
+          "impactHabMmss": "1:34",
+          "impactFocus": 94.132,
+          "bearingDeg": 135.0,
+          "speedMs": 1.703,
+          "load": 0.0,
+          "visibilityM": 125.2,
+          "visibilityLoS_M": 125.2,
+          "progress": 0.0,
+          "leadSec": 89.983,
+          "etaUncertainty": 12.0,
+          "sigmaBearingDeg": 6.05,
+          "sigmaI": 0.094,
+          "coneDeg": 9.95,
+          "pWindow": 0.7888,
+          "exact": true,
+          "stationLevel": 0,
+          "bandMode": "none"
+        },
+        "at_watch": {
+          "t_rel": 49.0,
+          "t_abs": 424.0,
+          "phase": "watch",
+          "scheduled": true,
+          "on": false,
+          "in": 41.016666666666666,
+          "frontIn": 41.0167,
+          "frontInMmss": "0:41",
+          "impactHab": 45.165,
+          "impactHabMmss": "0:45",
+          "impactFocus": 45.165,
+          "bearingDeg": 134.81,
+          "speedMs": 4.061,
+          "load": 0.0,
+          "visibilityM": 125.2,
+          "visibilityLoS_M": 125.2,
+          "progress": 0.0234,
+          "leadSec": 41.017,
+          "etaUncertainty": 7.1,
+          "sigmaBearingDeg": 3.85,
+          "sigmaI": 0.0646,
+          "coneDeg": 6.33,
+          "pWindow": 0.9653,
+          "exact": true,
+          "stationLevel": 0,
+          "bandMode": "none"
+        },
+        "at_front": {
+          "t_rel": 91.0,
+          "t_abs": 466.0,
+          "phase": "front",
+          "scheduled": true,
+          "on": false,
+          "in": 3.197068530293587,
+          "frontIn": 0.0,
+          "frontInMmss": "0:00",
+          "impactHab": 3.179,
+          "impactHabMmss": "0:03",
+          "impactFocus": 3.179,
+          "bearingDeg": 109.95,
+          "speedMs": 14.366,
+          "load": 0.0,
+          "visibilityM": 125.2,
+          "visibilityLoS_M": 125.2,
+          "progress": 0.2369,
+          "leadSec": 0.0,
+          "etaUncertainty": 3.0,
+          "sigmaBearingDeg": 2.0,
+          "sigmaI": 0.04,
+          "coneDeg": 3.29,
+          "pWindow": 1.0,
+          "exact": true,
+          "stationLevel": 0,
+          "bandMode": "none"
+        },
+        "at_peak": {
+          "t_rel": 107.0,
+          "t_abs": 482.0,
+          "phase": "peak",
+          "scheduled": true,
+          "on": true,
+          "in": 0.0,
+          "frontIn": 0.0,
+          "frontInMmss": "0:00",
+          "impactHab": 0.0,
+          "impactHabMmss": "0:00",
+          "impactFocus": 0.0,
+          "bearingDeg": 116.1,
+          "speedMs": 22.997,
+          "load": 0.106,
+          "visibilityM": 26.7,
+          "visibilityLoS_M": 26.8,
+          "progress": 0.0,
+          "leadSec": 0.0,
+          "etaUncertainty": 3.0,
+          "sigmaBearingDeg": 2.0,
+          "sigmaI": 0.04,
+          "coneDeg": 3.29,
+          "pWindow": 1.0,
+          "exact": true,
+          "stationLevel": 0,
+          "bandMode": "none"
+        }
+      },
+      "rules": {
+        "on_veto_phases": [
+          "watch",
+          "front",
+          "calm"
+        ],
+        "frontIn_calm": "(hold - t) + 42",
+        "frontIn_watch": "42 - t",
+        "impactHab": "impactIn(habitat_pad)"
+      },
+      "source_refs": [
+        "docs/g0a-refs/m14/slice-forecast-contract.json",
+        "docs/GDD-refs/m1/draft-firstNightData.js:477-491"
+      ]
+    },
+    "dt_sensitivity": {
+      "1/60": {
+        "phase_times_rel_from_arm": {
+          "watch": 48.016667,
+          "front": 90.033333,
+          "peak": 107.0,
+          "clearing": 133.016667,
+          "aftermath": 160.583333,
+          "calm_end": 215.6
+        },
+        "habitat_dust_rel": 94.183333,
+        "habitat_clear_rel": 147.616667,
+        "night_watch_dust_rel": 99.833333
+      },
+      "1/30": {
+        "phase_times_rel_from_arm": {
+          "watch": 48.033333,
+          "front": 90.033333,
+          "peak": 107.0,
+          "clearing": 133.0,
+          "aftermath": 160.566667,
+          "calm_end": 215.6
+        },
+        "habitat_dust_rel": 94.2,
+        "habitat_clear_rel": 147.6,
+        "night_watch_dust_rel": 99.833333
+      },
+      "0.05": {
+        "phase_times_rel_from_arm": {
+          "watch": 48.05,
+          "front": 90.1,
+          "peak": 107.05,
+          "clearing": 133.05,
+          "aftermath": 160.65,
+          "calm_end": 215.7
+        },
+        "habitat_dust_rel": 94.25,
+        "habitat_clear_rel": 147.65,
+        "night_watch_dust_rel": 99.9
+      }
+    },
+    "trace_digest_sha256": "5658267d73f52b626f28c58224b125cfc013fcfb856fe4b250ee533836583acd",
+    "rulings": [
+      "R1: canonical golden = actual storm.js phase machine + P-STORM heading pin + real veer at fixed dt=1/60. m1/16/SLICE-PLAN tables (peak 8:08, clearing 8:34, aftermath 9:01, calm 9:56, habitat dust 7:54.5, night watch 8:00) are 5.9 s late because verify_slice.py ignores WATCH_CREEP (124 m during watch). Correct values: 8:02 / 8:28 / 8:56 / 9:51, habitat 7:49.2, night watch 7:54.8; front->calm 125.567 s (analytic 125.508 s).",
+      "R2: m16 §3.3.2 impactIn formula is 4.0-7.2 s late; use the P-STORM veer-aware impactIn (max |err| 0.046 s across 13 probes). m16 §3.3.4 impactHab closed form likewise.",
+      "R3: arm(lead, heading=null) is bit-for-bit identical to 1.4 (JS A/B max|delta|=0, same RNG draws); queued beats keep pendingHeading via aftermath re-arm; holdSky/freeSky/force clear it; heading=0 is finite.",
+      "R4: storm.js latent bugs: (D2) lerp(...HOLD.calm) is NaN -> sandbox never gets natural storms (5 sites); S-02b one-line fix; (D3) timeToClear overstates by 5.7-11.6 s; (D4) m1 SlicePulse film used coverage-only; real local() integral gives 0.630/0.608 at t=540 vs m1 0.82/0.82.",
+      "R5: forecast ribbon contract = slice-forecast-contract.json (24 fields; G0-a 15, G0-b 9); conflicts FC-1..FC-6."
+    ]
+  },
+  "pulse_b2": {
+    "formula": {
+      "tick_s": 0.25,
+      "step": "acc += min(dt,0.25); while (acc >= 0.25) { step(0.25); acc -= 0.25; }",
+      "power": "if (habOnline) { cap = 100*(1-0.85*habFilm); P += clamp(cap-P,-2.0,+1.8)*h; } else P -= 0.13*h; P = clamp(P,0,100)",
+      "water": "pump = (habOnline && sciOnline && P>=30) ? (1-0.85*sciFilm) : 0; W += (-0.05 + 0.035*pump)*h; W = clamp(W,0,100)",
+      "oxygen": "O += (habOnline && P>=25 ? +0.06 : -0.08)*h; O = clamp(O,0,100)",
+      "heat": "H += (habOnline && P>=30 ? +0.10 : -0.06)*h; H = clamp(H,0,100)",
+      "pulse": "pulse = 0.35*P + 0.25*W + 0.20*O + 0.20*H"
+    },
+    "start": {
+      "P": 34,
+      "W": 42,
+      "O": 86,
+      "H": 62,
+      "trust": 40
+    },
+    "trustEvents": {
+      "links": 6,
+      "delivery": 8,
+      "rescueHome": 10,
+      "cleaned": 6,
+      "criticalOnce": -4,
+      "deliveryFail": -4,
+      "rescueLost": -4,
+      "linkCatchup": -4
+    },
+    "trust_full_path": {
+      "links": 6,
+      "delivery": 8,
+      "rescueHome": 10,
+      "cleaned": 6,
+      "total": 70
+    },
+    "golden_table": [
+      {
+        "t": 60,
+        "P": 34.0,
+        "W": 42.0,
+        "O": 86.0,
+        "H": 62.0,
+        "pulse": 52.0,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 40.0
+      },
+      {
+        "t": 90,
+        "P": 30.1,
+        "W": 40.5,
+        "O": 83.6,
+        "H": 60.2,
+        "pulse": 49.4,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 40.0
+      },
+      {
+        "t": 120,
+        "P": 26.2,
+        "W": 39.0,
+        "O": 81.2,
+        "H": 58.4,
+        "pulse": 46.8,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 40.0
+      },
+      {
+        "t": 150,
+        "P": 22.3,
+        "W": 37.5,
+        "O": 78.8,
+        "H": 56.6,
+        "pulse": 44.2,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 40.0
+      },
+      {
+        "t": 180,
+        "P": 38.2,
+        "W": 36.2,
+        "O": 77.4,
+        "H": 55.5,
+        "pulse": 49.0,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 46.0
+      },
+      {
+        "t": 210,
+        "P": 92.2,
+        "W": 35.7,
+        "O": 79.2,
+        "H": 58.5,
+        "pulse": 68.7,
+        "stateRaw": "STEADY",
+        "stateHyst": "STEADY",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 46.0
+      },
+      {
+        "t": 240,
+        "P": 100.0,
+        "W": 35.3,
+        "O": 81.0,
+        "H": 61.5,
+        "pulse": 72.3,
+        "stateRaw": "STEADY",
+        "stateHyst": "STEADY",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 46.0
+      },
+      {
+        "t": 270,
+        "P": 100.0,
+        "W": 34.8,
+        "O": 82.8,
+        "H": 64.5,
+        "pulse": 73.2,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 46.0
+      },
+      {
+        "t": 300,
+        "P": 100.0,
+        "W": 34.4,
+        "O": 84.6,
+        "H": 67.5,
+        "pulse": 74.0,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 46.0
+      },
+      {
+        "t": 330,
+        "P": 100.0,
+        "W": 33.9,
+        "O": 86.4,
+        "H": 70.5,
+        "pulse": 74.9,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 46.0
+      },
+      {
+        "t": 360,
+        "P": 100.0,
+        "W": 33.5,
+        "O": 88.2,
+        "H": 73.5,
+        "pulse": 75.7,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 46.0
+      },
+      {
+        "t": 390,
+        "P": 100.0,
+        "W": 63.0,
+        "O": 90.0,
+        "H": 76.5,
+        "pulse": 84.1,
+        "stateRaw": "THRIVING",
+        "stateHyst": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 54.0
+      },
+      {
+        "t": 420,
+        "P": 100.0,
+        "W": 62.6,
+        "O": 91.8,
+        "H": 79.5,
+        "pulse": 84.9,
+        "stateRaw": "THRIVING",
+        "stateHyst": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 54.0
+      },
+      {
+        "t": 450,
+        "P": 100.0,
+        "W": 62.1,
+        "O": 93.6,
+        "H": 82.5,
+        "pulse": 85.8,
+        "stateRaw": "THRIVING",
+        "stateHyst": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 54.0
+      },
+      {
+        "t": 480,
+        "P": 95.4,
+        "W": 61.7,
+        "O": 95.4,
+        "H": 85.5,
+        "pulse": 85.0,
+        "stateRaw": "THRIVING",
+        "stateHyst": "THRIVING",
+        "filmH": 0.07,
+        "filmS": 0.04,
+        "trust": 54.0
+      },
+      {
+        "t": 510,
+        "P": 54.6,
+        "W": 60.9,
+        "O": 97.2,
+        "H": 88.5,
+        "pulse": 71.5,
+        "stateRaw": "THRIVING",
+        "stateHyst": "THRIVING",
+        "filmH": 0.55,
+        "filmS": 0.52,
+        "trust": 54.0
+      },
+      {
+        "t": 540,
+        "P": 30.3,
+        "W": 59.8,
+        "O": 99.0,
+        "H": 91.5,
+        "pulse": 63.7,
+        "stateRaw": "STRAINED",
+        "stateHyst": "STRAINED",
+        "filmH": 0.82,
+        "filmS": 0.82,
+        "trust": 54.0
+      },
+      {
+        "t": 570,
+        "P": 39.7,
+        "W": 58.7,
+        "O": 100.0,
+        "H": 94.5,
+        "pulse": 67.5,
+        "stateRaw": "STEADY",
+        "stateHyst": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.82,
+        "trust": 64.0
+      },
+      {
+        "t": 600,
+        "P": 93.7,
+        "W": 57.5,
+        "O": 100.0,
+        "H": 97.5,
+        "pulse": 86.7,
+        "stateRaw": "THRIVING",
+        "stateHyst": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.82,
+        "trust": 64.0
+      },
+      {
+        "t": 630,
+        "P": 100.0,
+        "W": 56.5,
+        "O": 100.0,
+        "H": 100.0,
+        "pulse": 89.1,
+        "stateRaw": "THRIVING",
+        "stateHyst": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 70.0
+      },
+      {
+        "t": 660,
+        "P": 100.0,
+        "W": 56.1,
+        "O": 100.0,
+        "H": 100.0,
+        "pulse": 89.0,
+        "stateRaw": "THRIVING",
+        "stateHyst": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "trust": 70.0
+      }
+    ],
+    "golden_meta": {
+      "window_s": [
+        60.0,
+        670.0
+      ],
+      "nSteps": 2441,
+      "pulseAvg": 71.021,
+      "pulseAvgReport": 71.0,
+      "pulseMin": 42.54,
+      "pulseMinReport": 42.5,
+      "acceptanceA5Points": [
+        60,
+        150,
+        210,
+        270,
+        390,
+        540,
+        600,
+        660
+      ],
+      "max_abs_err_vs_m1_verify": 0.0
+    },
+    "hysteresis": {
+      "down": "immediate",
+      "holds_s": {
+        "CRITICAL": 0,
+        "STRAINED": 2,
+        "STEADY": 3,
+        "THRIVING": 3
+      },
+      "up_samples": {
+        "STEADY": 12,
+        "THRIVING": 12
+      },
+      "windows": [
+        {
+          "start": 189.25,
+          "end": 191.75,
+          "stateRaw": "STEADY",
+          "stateHyst": "STRAINED",
+          "duration_s": 2.75,
+          "steps": 11
+        },
+        {
+          "start": 375.0,
+          "end": 377.5,
+          "stateRaw": "THRIVING",
+          "stateHyst": "STRAINED",
+          "duration_s": 2.75,
+          "steps": 11
+        },
+        {
+          "start": 567.5,
+          "end": 570.0,
+          "stateRaw": "STEADY",
+          "stateHyst": "STRAINED",
+          "duration_s": 2.75,
+          "steps": 11
+        },
+        {
+          "start": 575.75,
+          "end": 578.25,
+          "stateRaw": "THRIVING",
+          "stateHyst": "STEADY",
+          "duration_s": 2.75,
+          "steps": 11
+        }
+      ],
+      "note": "m1 verify 表用 raw 状态；运行时用 stateHyst；30 s 网格仅 t=570 不同（STEADY vs STRAINED）"
+    },
+    "scores": {
+      "formula": "score = round(100*(0.30*pulseAvg/100 + 0.20*R + 0.15*C + 0.15*D + 0.20*trust/100), 1)",
+      "weights": {
+        "pulseAvg": 0.3,
+        "rescue": 0.2,
+        "integrity": 0.15,
+        "dust": 0.15,
+        "trust": 0.2
+      },
+      "grade_cutoffs": {
+        "S": 92,
+        "A": 78,
+        "B": 62,
+        "C": 0
+      },
+      "g0a_acceptance_fixtures": [
+        {
+          "id": "design_pace",
+          "zh": "设计节奏（都做成）",
+          "R": 1.0,
+          "C": 1.0,
+          "D": 1.0,
+          "trust": 70.0,
+          "score": 85.3,
+          "grade": "A"
+        },
+        {
+          "id": "rescue_lost",
+          "zh": "救援失败，其余做成",
+          "R": 0.0,
+          "C": 1.0,
+          "D": 1.0,
+          "trust": 60.0,
+          "score": 63.3,
+          "grade": "B"
+        },
+        {
+          "id": "delivery_failed",
+          "zh": "冰芯失败，其余做成",
+          "R": 1.0,
+          "C": 0.0,
+          "D": 1.0,
+          "trust": 62.0,
+          "score": 68.7,
+          "grade": "B"
+        },
+        {
+          "id": "both_no_cleanup",
+          "zh": "双失败且不吹扫",
+          "R": 0.0,
+          "C": 0.0,
+          "D": 0.2,
+          "trust": 36.0,
+          "score": 31.5,
+          "grade": "C"
+        }
+      ],
+      "r05_ledger_arithmetic": [
+        {
+          "id": "design_pace",
+          "trust": 70.0,
+          "score": 85.3,
+          "grade": "A"
+        },
+        {
+          "id": "rescue_lost",
+          "trust": 56.0,
+          "score": 62.5,
+          "grade": "B"
+        },
+        {
+          "id": "delivery_failed",
+          "trust": 58.0,
+          "score": 67.9,
+          "grade": "B"
+        },
+        {
+          "id": "both_no_cleanup",
+          "trust": 38.0,
+          "score": 31.9,
+          "grade": "C"
+        },
+        {
+          "id": "both_no_cleanup+critical_once",
+          "trust": 34.0,
+          "score": 31.1,
+          "grade": "C"
+        }
+      ],
+      "r05_runtime_dynamics": [
+        {
+          "id": "design_pace",
+          "pulseAvg": 71.021,
+          "pulseMin": 42.54,
+          "R": 1.0,
+          "C": 1.0,
+          "D": 1.0,
+          "trust": 70.0,
+          "score": 85.3,
+          "grade": "A",
+          "trustApplied": {
+            "links": 6.0,
+            "delivery": 8.0,
+            "rescue_home": 10.0,
+            "cleaned": 6.0
+          }
+        },
+        {
+          "id": "rescue_lost",
+          "pulseAvg": 71.021,
+          "pulseMin": 42.54,
+          "R": 0.0,
+          "C": 1.0,
+          "D": 1.0,
+          "trust": 56.0,
+          "score": 62.5,
+          "grade": "B",
+          "trustApplied": {
+            "links": 6.0,
+            "delivery": 8.0,
+            "cleaned": 6.0,
+            "rescue_lost": -4.0
+          }
+        },
+        {
+          "id": "delivery_failed",
+          "pulseAvg": 68.172,
+          "pulseMin": 42.54,
+          "R": 1.0,
+          "C": 0.0,
+          "D": 1.0,
+          "trust": 58.0,
+          "score": 67.1,
+          "grade": "B",
+          "trustApplied": {
+            "links": 6.0,
+            "delivery_fail": -4.0,
+            "rescue_home": 10.0,
+            "cleaned": 6.0
+          }
+        },
+        {
+          "id": "both_no_cleanup",
+          "pulseAvg": 64.72,
+          "pulseMin": 42.54,
+          "R": 0.0,
+          "C": 0.0,
+          "D": 0.179,
+          "trust": 38.0,
+          "score": 29.7,
+          "grade": "C",
+          "trustApplied": {
+            "links": 6.0,
+            "delivery_fail": -4.0,
+            "rescue_lost": -4.0
+          }
+        }
+      ],
+      "r05_note": "D2：G0-a 验收夹具暂保留 85.3/63.3/68.7/31.5；账本纯算术 62.5/67.9/31.9（+criticalOnce 31.1）；真实动力学 62.5/67.1/29.7；W1 统一事件表后重算"
+    },
+    "d1_film_reference": {
+      "source": "docs/g0a-refs/m14/slice-storm-golden.json#simulation.m1_film_table_at_abs_s（B3 时间线 + 真实 local() 积分的 film 参考）",
+      "at_abs_s": {
+        "480": {
+          "hab_film": 0.1397,
+          "sci_film": 0.1129
+        },
+        "510": {
+          "hab_film": 0.5792,
+          "sci_film": 0.5516
+        },
+        "540": {
+          "hab_film": 0.6303,
+          "sci_film": 0.608
+        },
+        "570": {
+          "hab_film": 0.6303,
+          "sci_film": 0.608
+        },
+        "600": {
+          "hab_film": 0.6303,
+          "sci_film": 0.608
+        },
+        "630": {
+          "hab_film": 0.6303,
+          "sci_film": 0.608
+        },
+        "660": {
+          "hab_film": 0.6303,
+          "sci_film": 0.608
+        }
+      },
+      "note": "B2 黄金表 filmH/filmS 是 m1 coverage-only 旧风暴口径；W1 落表后用 B3 重跑；t=540 旧 0.82/0.82 → B3 0.6303/0.6080；A12 的 2.8 s × 0.30 = 0.84 足够，但『降≥0.6』在 0.608 上擦线（m14 R4 建议阈值 ≥0.5 或 DEPOSIT 0.021，待 W0/W1 决）"
+    },
+    "source_refs": [
+      "docs/g0a-refs/m7/REPORT.md:170-219",
+      "docs/g0a-refs/m7/outputs/slice-pulse-golden.json",
+      "docs/GDD-refs/m1/REPORT.md:287-363",
+      "docs/GDD-refs/m1/REPORT.md:563-583",
+      "docs/GDD-refs/m1/verify_slice.py:62-68,108-141"
+    ]
+  },
+  "loadouts_b4": {
+    "cards": [
+      {
+        "id": "motor",
+        "key": 1,
+        "name": [
+          "涡轮增压",
+          "Turbine"
+        ],
+        "sub": [
+          "整备场 · MOTOR POOL",
+          "MOTOR POOL · TURBINE"
+        ],
+        "desc": [
+          "冲刺持续 +50%",
+          "Boost lasts +50%"
+        ],
+        "detail": [
+          "perks.add(\"motor\") → stats.boost 消耗 1/3 → 1/4.5 per s",
+          "perks.add(\"motor\") → boost drain 1/3 → 1/4.5 per s"
+        ],
+        "site": "expedition.js:39 (perks.has(\"motor\"))",
+        "apply": "perks.add('motor')",
+        "mechanism": "perks.add('motor') → expedition.js:39 boost drain 1/3 → 1/4.5 per s"
+      },
+      {
+        "id": "inertial",
+        "key": 2,
+        "name": [
+          "惯性导航",
+          "Inertial nav"
+        ],
+        "sub": [
+          "通讯阵列 · COMMS ARRAY",
+          "COMMS ARRAY · INERTIAL"
+        ],
+        "desc": [
+          "沙暴中失锁速度 ×0.45 · 地标识别距离 +25%",
+          "Nav decay in dust ×0.45 · landmark reach +25%"
+        ],
+        "detail": [
+          "slice 修正：NAV.DECAY ×0.45，NAV.LAND_R ×1.25（不直接给 comms 全免疫）",
+          "slice modifier: NAV.DECAY ×0.45, NAV.LAND_R ×1.25 (not the full comms immunity)"
+        ],
+        "site": "main.js:1452,1462,1469 (NAV / perks.has(\"comms\"))",
+        "modifier": {
+          "navDecayMul": 0.45,
+          "navLandMul": 1.25
+        },
+        "runtimeState": {
+          "navDecayMul": 0.45,
+          "navLandMul": 1.25
+        },
+        "apply": "attach slice.inertial = {navDecayMul: 0.45, navLandMul: 1.25}; FORBIDDEN: perks.add('comms')",
+        "mechanism": "slice modifier: NAV.DECAY × 0.45, NAV.LAND_R × 1.25 (explicitly NOT perks.add('comms') which sets nav.lock=1)"
+      }
+    ],
+    "motor": {
+      "mechanism": "perks.add('motor') → expedition.js:39 boost drain 1/3 → 1/4.5 per s",
+      "boost": {
+        "base": {
+          "first_burst_s": 3.008,
+          "bursts": [
+            3.008,
+            1.15,
+            1.15,
+            1.15,
+            1.15
+          ],
+          "duty_60s": 0.2226
+        },
+        "motor": {
+          "first_burst_s": 4.5,
+          "bursts": [
+            4.5,
+            1.717,
+            1.717,
+            1.717,
+            1.717
+          ],
+          "duty_60s": 0.3039
+        },
+        "first_burst_ratio": 1.496,
+        "duty_ratio": 1.3652
+      },
+      "travel_totals_s": {
+        "no_boost": 61.32,
+        "base_boost": 48.1,
+        "motor_boost": 46.23
+      },
+      "travel_delta_s": 1.87,
+      "travel_delta_pct": 3.89,
+      "travel_legs": [
+        {
+          "leg": "L1_motor_to_science",
+          "from": "motor_pad",
+          "to": "science_pad",
+          "distance_m": 121.5,
+          "t_stop_no_boost": 8.55,
+          "t_stop_base_boost": 6.8,
+          "t_stop_motor_boost": 6.367,
+          "t_cross_motor": 6.283,
+          "delta_motor_s": 0.433,
+          "boost_on_s_base": 3.3,
+          "boost_on_s_motor": 4.9,
+          "cumulative_delta_s": 0.433
+        },
+        {
+          "leg": "L2_science_to_habitat",
+          "from": "science_pad",
+          "to": "habitat_pad",
+          "distance_m": 48.7,
+          "t_stop_no_boost": 4.433,
+          "t_stop_base_boost": 3.433,
+          "t_stop_motor_boost": 3.433,
+          "t_cross_motor": 3.333,
+          "delta_motor_s": 0.0,
+          "boost_on_s_base": 2.567,
+          "boost_on_s_motor": 2.567,
+          "cumulative_delta_s": 0.433
+        },
+        {
+          "leg": "L3_habitat_to_coldstore",
+          "from": "habitat_pad",
+          "to": "science_pad",
+          "distance_m": 48.7,
+          "t_stop_no_boost": 4.433,
+          "t_stop_base_boost": 3.433,
+          "t_stop_motor_boost": 3.433,
+          "t_cross_motor": 3.333,
+          "delta_motor_s": 0.0,
+          "boost_on_s_base": 2.567,
+          "boost_on_s_motor": 2.567,
+          "cumulative_delta_s": 0.433
+        },
+        {
+          "leg": "L4_coldstore_to_portA",
+          "from": "science_pad",
+          "to": "port_A",
+          "distance_m": 104.7,
+          "t_stop_no_boost": 7.617,
+          "t_stop_base_boost": 5.917,
+          "t_stop_motor_boost": 5.683,
+          "t_cross_motor": 5.6,
+          "delta_motor_s": 0.234,
+          "boost_on_s_base": 3.317,
+          "boost_on_s_motor": 4.767,
+          "cumulative_delta_s": 0.667
+        },
+        {
+          "leg": "L5_portA_to_refinery",
+          "from": "port_A",
+          "to": "refinery",
+          "distance_m": 123.8,
+          "t_stop_no_boost": 8.683,
+          "t_stop_base_boost": 6.917,
+          "t_stop_motor_boost": 6.467,
+          "t_cross_motor": 6.383,
+          "delta_motor_s": 0.45,
+          "boost_on_s_base": 3.3,
+          "boost_on_s_motor": 4.883,
+          "cumulative_delta_s": 1.117
+        },
+        {
+          "leg": "L6_refinery_to_greenhouse",
+          "from": "refinery",
+          "to": "greenhouse",
+          "distance_m": 106.1,
+          "t_stop_no_boost": 7.7,
+          "t_stop_base_boost": 5.983,
+          "t_stop_motor_boost": 5.75,
+          "t_cross_motor": 5.65,
+          "delta_motor_s": 0.233,
+          "boost_on_s_base": 3.317,
+          "boost_on_s_motor": 4.8,
+          "cumulative_delta_s": 1.35
+        },
+        {
+          "leg": "L7_greenhouse_to_watch",
+          "from": "greenhouse",
+          "to": "night_watch",
+          "distance_m": 130.7,
+          "t_stop_no_boost": 9.067,
+          "t_stop_base_boost": 7.3,
+          "t_stop_motor_boost": 6.8,
+          "t_cross_motor": 6.717,
+          "delta_motor_s": 0.5,
+          "boost_on_s_base": 3.3,
+          "boost_on_s_motor": 4.867,
+          "cumulative_delta_s": 1.85
+        },
+        {
+          "leg": "L8_watch_to_hub",
+          "from": "night_watch",
+          "to": "hub_pad",
+          "distance_m": 67.5,
+          "t_stop_no_boost": 5.517,
+          "t_stop_base_boost": 4.233,
+          "t_stop_motor_boost": 4.217,
+          "t_cross_motor": 4.133,
+          "delta_motor_s": 0.016,
+          "boost_on_s_base": 3.283,
+          "boost_on_s_motor": 3.317,
+          "cumulative_delta_s": 1.866
+        },
+        {
+          "leg": "L9_hub_to_habitat",
+          "from": "hub_pad",
+          "to": "habitat_pad",
+          "distance_m": 64.0,
+          "t_stop_no_boost": 5.317,
+          "t_stop_base_boost": 4.083,
+          "t_stop_motor_boost": 4.083,
+          "t_cross_motor": 3.967,
+          "delta_motor_s": 0.0,
+          "boost_on_s_base": 3.183,
+          "boost_on_s_motor": 3.183,
+          "cumulative_delta_s": 1.866
+        }
+      ],
+      "link_slack": {
+        "science_earliest_base": 70.2,
+        "science_earliest_motor": 69.77,
+        "design_science_t": 120.0,
+        "slack_s_base": 49.8,
+        "slack_s_motor": 50.23,
+        "habitat_earliest_base": 77.03,
+        "habitat_earliest_motor": 76.6,
+        "design_habitat_t": 170.0,
+        "speedrun_floor_drive_total_base": 48.1,
+        "speedrun_floor_drive_total_motor": 46.23,
+        "m1_speedrun_floor_claim_s": 270.0
+      },
+      "timeline_shift": {
+        "assumption": "仅触发型 beat 随物理行驶时间平移：sci=120-d1, hab=170-(d1+d2), deliver/storm/clean/letter=375..-(d1..d6)；设计节奏非触发等待不变",
+        "d_sci_s": 0.433,
+        "d_hab_s": 0.433,
+        "d_deliver_s": 1.35,
+        "schedule_motor": {
+          "t_start": 60.0,
+          "sci_t": 119.567,
+          "hab_t": 169.567,
+          "deliver_t": 373.65,
+          "t_arm": 373.65,
+          "clean_hab": [
+            563.65,
+            566.4499999999999
+          ],
+          "clean_sci": [
+            618.65,
+            621.4499999999999
+          ],
+          "t_end": 668.65
+        },
+        "pulseAvg_design_pace": 71.021,
+        "pulseAvg_motor_shifted": 71.011,
+        "delta_pulseAvg": -0.01,
+        "score_design_pace": 85.3,
+        "score_motor_shifted": 85.3,
+        "delta_score": 0.0,
+        "note": "惯性导航不改变行驶物理 → 与 design pace 完全相同（delta 0）"
+      }
+    },
+    "inertial": {
+      "modifier": {
+        "navDecayMul": 0.45,
+        "navLandMul": 1.25
+      },
+      "runtimeState": {
+        "navDecayMul": 0.45,
+        "navLandMul": 1.25
+      },
+      "nav_constants": {
+        "LOSS": 0.3,
+        "DECAY": 0.62,
+        "HOLD": 1.8,
+        "REACQ": 0.34,
+        "LAND_MIN": 0.3,
+        "LAND_R": 58.0,
+        "BLIND": 0.34
+      },
+      "inertial_mul": {
+        "decay": 0.45,
+        "landR": 1.25
+      },
+      "verdicts": {
+        "instant_load_bound_s": {
+          "motor": 1.0645,
+          "inertial": 2.3656,
+          "ratio": 2.222
+        },
+        "time_to_blind_from_first_dust_ratio_fingers1": 1.593,
+        "time_to_blind_from_load_ratio_fingers1": 1.839,
+        "m1_claim_1_1s_from_dust": "m1 REPORT §3.4.4 / §3.5 says ~1.1 s after dust onset; that equals the instant-load bound 0.66/0.62 = 1.064 s; with the BAND=46 m smoothstep ramp the dense model gives 2.192 s (motor) / load-onset 1.55 s",
+        "a10_1_8x_from_first_dust": 1.593,
+        "a10_1_8x_from_load_onset": 1.839,
+        "reacquire_time_clear_to_lock_pads": {
+          "motor": 2.792,
+          "inertial": 2.792
+        },
+        "blind_seconds_pads": {
+          "motor": 48.36,
+          "inertial": 47.06
+        },
+        "blind_delta_inertial_minus_motor_s": -1.3,
+        "blind_seconds_fingers055": {
+          "motor": 37.71,
+          "inertial": 35.43
+        },
+        "lm_range_pads_fingers1": {
+          "min": 0,
+          "max": 3
+        },
+        "landR_note": "LAND_R 58->72.5 m 在设计节奏护送线上没有翻转任何地标计数（fingers=1.0 pads: 两车 reacquire 同为 530.883）; 仅 fingers=0.55 时 inertial 早 0.54 s 重锁 (520.608 vs 521.15)。"
+      },
+      "matrix": [
+        {
+          "fingers": 1.0,
+          "lm_mode": "pads",
+          "loadout": "motor",
+          "first_dust": 480.333,
+          "first_load": 480.975,
+          "first_blind": 482.525,
+          "time_to_blind": 2.192,
+          "time_load_to_blind": 1.55,
+          "reacquired": 530.883,
+          "time_to_reacquire": 48.358,
+          "dust_clear": 528.092,
+          "time_clear_to_reacquire": 2.792,
+          "blind_seconds": 48.36,
+          "min_lock": 0.0,
+          "lm_min": 0,
+          "lm_max": 3
+        },
+        {
+          "fingers": 1.0,
+          "lm_mode": "pads",
+          "loadout": "inertial",
+          "first_dust": 480.333,
+          "first_load": 480.975,
+          "first_blind": 483.825,
+          "time_to_blind": 3.492,
+          "time_load_to_blind": 2.85,
+          "reacquired": 530.883,
+          "time_to_reacquire": 47.058,
+          "dust_clear": 528.092,
+          "time_clear_to_reacquire": 2.792,
+          "blind_seconds": 47.06,
+          "min_lock": 0.0,
+          "lm_min": 0,
+          "lm_max": 3
+        },
+        {
+          "fingers": 1.0,
+          "lm_mode": "zero",
+          "loadout": "motor",
+          "first_dust": 480.333,
+          "first_load": 480.975,
+          "first_blind": 482.525,
+          "time_to_blind": 2.192,
+          "time_load_to_blind": 1.55,
+          "reacquired": 533.217,
+          "time_to_reacquire": 50.692,
+          "dust_clear": 528.092,
+          "time_clear_to_reacquire": 5.125,
+          "blind_seconds": 50.69,
+          "min_lock": 0.0,
+          "lm_min": 0,
+          "lm_max": 0
+        },
+        {
+          "fingers": 1.0,
+          "lm_mode": "zero",
+          "loadout": "inertial",
+          "first_dust": 480.333,
+          "first_load": 480.975,
+          "first_blind": 483.825,
+          "time_to_blind": 3.492,
+          "time_load_to_blind": 2.85,
+          "reacquired": 533.217,
+          "time_to_reacquire": 49.392,
+          "dust_clear": 528.092,
+          "time_clear_to_reacquire": 5.125,
+          "blind_seconds": 49.39,
+          "min_lock": 0.0,
+          "lm_min": 0,
+          "lm_max": 0
+        },
+        {
+          "fingers": 0.55,
+          "lm_mode": "pads",
+          "loadout": "motor",
+          "first_dust": 480.425,
+          "first_load": 481.358,
+          "first_blind": 483.442,
+          "time_to_blind": 3.017,
+          "time_load_to_blind": 2.083,
+          "reacquired": 521.15,
+          "time_to_reacquire": 37.708,
+          "dust_clear": 517.817,
+          "time_clear_to_reacquire": 3.333,
+          "blind_seconds": 37.71,
+          "min_lock": 0.0,
+          "lm_min": 0,
+          "lm_max": 3
+        },
+        {
+          "fingers": 0.55,
+          "lm_mode": "pads",
+          "loadout": "inertial",
+          "first_dust": 480.425,
+          "first_load": 481.358,
+          "first_blind": 485.175,
+          "time_to_blind": 4.75,
+          "time_load_to_blind": 3.817,
+          "reacquired": 520.608,
+          "time_to_reacquire": 35.433,
+          "dust_clear": 517.817,
+          "time_clear_to_reacquire": 2.792,
+          "blind_seconds": 35.43,
+          "min_lock": 0.0,
+          "lm_min": 0,
+          "lm_max": 4
+        },
+        {
+          "fingers": 0.55,
+          "lm_mode": "zero",
+          "loadout": "motor",
+          "first_dust": 480.425,
+          "first_load": 481.358,
+          "first_blind": 483.442,
+          "time_to_blind": 3.017,
+          "time_load_to_blind": 2.083,
+          "reacquired": 522.942,
+          "time_to_reacquire": 39.5,
+          "dust_clear": 517.817,
+          "time_clear_to_reacquire": 5.125,
+          "blind_seconds": 39.5,
+          "min_lock": 0.0,
+          "lm_min": 0,
+          "lm_max": 0
+        },
+        {
+          "fingers": 0.55,
+          "lm_mode": "zero",
+          "loadout": "inertial",
+          "first_dust": 480.425,
+          "first_load": 481.358,
+          "first_blind": 485.175,
+          "time_to_blind": 4.75,
+          "time_load_to_blind": 3.817,
+          "reacquired": 522.942,
+          "time_to_reacquire": 37.767,
+          "dust_clear": 517.817,
+          "time_clear_to_reacquire": 5.125,
+          "blind_seconds": 37.77,
+          "min_lock": 0.0,
+          "lm_min": 0,
+          "lm_max": 0
+        }
+      ],
+      "updateNav_reads": [
+        "NAV.DECAY * load * spec.navDecayMul * slice.inertial.navDecayMul",
+        "NAV.LAND_R * spec.navLandMul * slice.inertial.navLandMul"
+      ],
+      "forbidden": "perks.add('comms') (main.js:1469 sets nav.lock=1)"
+    },
+    "modifier_contract": {
+      "modifier_fields": {
+        "navDecayMul": 0.45,
+        "navLandMul": 1.25
+      },
+      "slice_runtime_fields": {
+        "navDecayMul": 0.45,
+        "navLandMul": 1.25
+      },
+      "rigspec_g0b_addition": "navLandMul default 1.0 (G0-b RigSpec); navDecayMul already exists (light parts, default 1.0)",
+      "apply_requirement": "LOADOUTS[1].apply must attach the modifier to slice state; draft-firstNightData.js:67 empty () => {} is invalid",
+      "draft_line": "docs/GDD-refs/m1/draft-firstNightData.js:67"
+    },
+    "conflicts": [
+      {
+        "id": "C1",
+        "topic": "切片整备页是什么",
+        "m1": "2 张 LOADOUTS 卡（motor vs inertial），无钱包/无磨损/无维修；写入 rsb.slice.night01.v1.lastLoadout",
+        "m4": "Rig 预览：9 槽（4 亮 5 灰）+ 免费 tyre1 + 400 PT 买 1 件（light1/cargo1/batt1）+ 风暴磨损 5.6% + 回厂 10 PT 维修",
+        "evidence": [
+          "docs/GDD-refs/m1/REPORT.md:536-543",
+          "docs/GDD-refs/m4/slice-riglab.md:11,29,38"
+        ],
+        "severity": "HIGH",
+        "decision": "两套不是同一件事但可叠加：m1 的 LOADOUTS 是开局面板（perks，零 UI 成本）；m4 的 Rig 预览是车库屏（equip + 钱包 + 磨损）。G0-a 15 分钟必须先保 m1 的 A3（2 卡可选、45 s 自动选），Rig 预览按 m4 §1 的 0:00–1:30 插入；若工期只够一个，取 m1 2 卡（A3 是切片验收项；Rig 预览是 P1 增量）。"
+      },
+      {
+        "id": "C2",
+        "topic": "motor 属于 perks 还是模块槽",
+        "m1": "perks.add('motor')（expedition.js:9 既有升级）",
+        "m4": "27 件模块表无 motor；RigSpec.boostDrainMul 公式里保留 (motor ? 2/3 : 1)；batt3.boostDrainMul=0.8 是唯一能改冲刺消耗的件",
+        "evidence": [
+          "docs/GDD/08-rig-lab.md:438",
+          "src/expedition.js:9",
+          "src/expedition.js:39"
+        ],
+        "severity": "LOW",
+        "decision": "一致：m4 把 motor 当 perk 乘进 RigSpec；切片 LOADOUTS 写 perks、Rig Lab 写 equip，两条入口互不冲突。数值已复算：3.0 s → 4.5 s（+50.0%）。"
+      },
+      {
+        "id": "C3",
+        "topic": "inertial 在 m4 数据模型里没有落点",
+        "m1": "NAV.DECAY×0.45 + NAV.LAND_R×1.25，且禁止用 comms 全免疫",
+        "m4": "RigSpec 只有 light.navDecayMul（0.88/0.75），无 land-range 字段；comms perk 直接把 nav.lock=1（main.js:1469）",
+        "evidence": [
+          "docs/GDD/08-rig-lab.md:444",
+          "docs/GDD/refs 无",
+          "src/main.js:1452,1462,1469"
+        ],
+        "severity": "HIGH",
+        "decision": "G0-b 在 RigSpec 增 `navLandMul`（默认 1.0，乘 main.js:1452 的 reach）；切片 inertial 走独立 modifier（不写 equip、不写 perks），apply 时把 modifier 挂到 slice state，updateNav 读 `NAV.DECAY * spec.navDecayMul * slice.inertial.decayMul` 与 `NAV.LAND_R * spec.navLandMul * slice.inertial.landMul`。"
+      },
+      {
+        "id": "C4",
+        "topic": "m1 LOADOUTS[1].apply 是空函数",
+        "m1": "draft-firstNightData.js:67 `apply: () => {}` —— 选 inertial 在 1.4 原生代码里没有任何效果（comms 才是既有实现，但被 m1 明确排除）",
+        "m4": "—",
+        "evidence": [
+          "docs/GDD-refs/m1/draft-firstNightData.js:60-68",
+          "docs/GDD-refs/m1/REPORT.md:541"
+        ],
+        "severity": "HIGH",
+        "decision": "必须在切片代码里实现 modifier（见 C3）；否则 A3/A10 的 inertial 分支永远等于 motor。"
+      }
+    ],
+    "scope": {
+      "G0-a": "只用 m1 两张 LOADOUTS 卡（motor/inertial）；无 400 PT 钱包、无 9 槽 Rig 预览（D5/D6）",
+      "G0-b": "m4 Rig 9 槽 + 400 PT 钱包整包移 G0-b（D6）；RigSpec 增 navLandMul（D9）"
+    },
+    "score_impact": {
+      "design_pace_score": 85.3,
+      "motor_shifted_score": 85.3,
+      "delta_score": 0.0,
+      "pulseAvg_design": 71.021,
+      "pulseAvg_motor_shifted": 71.011,
+      "inertial_delta": 0.0
+    },
+    "source_refs": [
+      "docs/g0a-refs/m1/REPORT.md:128-190",
+      "docs/g0a-refs/m1/REPORT.md:196-211",
+      "docs/g0a-refs/m1/out/slice-loadout-golden.json",
+      "docs/g0a-refs/m1/out/loadouts-diff.json",
+      "docs/GDD-refs/m1/draft-firstNightData.js:49-68",
+      "src/expedition.js:9,39",
+      "src/main.js:1434-1470"
+    ]
+  },
+  "scripts_b6": {
+    "total_s": 168,
+    "play_order": [
+      "PA-102",
+      "WX-102",
+      "INT-102a",
+      "INT-102c",
+      "SIX-102",
+      "INT-102b"
+    ],
+    "m8_catalog_order": [
+      "PA-102",
+      "WX-102",
+      "SIX-102",
+      "INT-102a",
+      "INT-102b",
+      "INT-102c"
+    ],
+    "order_note": "X-19: m8 slice.episodes 数组是清单序；切片播放按 m1 CANON_SCRIPTS.when 顺序（PA-102 → WX-102 → INT-102a → INT-102c → SIX-102 → INT-102b）",
+    "episodes": [
+      {
+        "id": "PA-102",
+        "channel": "CH-01",
+        "slot": "morning",
+        "slotDerived": false,
+        "priority": 70,
+        "speakerId": "echo",
+        "speakerZh": "回声",
+        "speakerEn": "ECHO",
+        "voice": "合成（TTS / 滤波）",
+        "roleZh": "基地自动播音",
+        "roleEn": "Base PA system",
+        "durS": 18,
+        "duckClass": "short",
+        "trigger": "loadout_open",
+        "nominalWindowS": [
+          0.0,
+          18.0
+        ],
+        "cjkZh": 50
+      },
+      {
+        "id": "WX-102",
+        "channel": "CH-02",
+        "slot": "weather",
+        "slotDerived": false,
+        "priority": 80,
+        "speakerId": "bai",
+        "speakerZh": "白",
+        "speakerEn": "Bai",
+        "voice": "V2 温暖（兼）",
+        "roleZh": "深空气象学家",
+        "roleEn": "Storm forecaster",
+        "durS": 20,
+        "duckClass": "short",
+        "trigger": "sortie",
+        "nominalWindowS": [
+          60.0,
+          80.0
+        ],
+        "cjkZh": 44
+      },
+      {
+        "id": "INT-102a",
+        "channel": "CH-03",
+        "slot": "interrupt",
+        "slotDerived": true,
+        "priority": 105,
+        "speakerId": "sun",
+        "speakerZh": "隼",
+        "speakerEn": "Sun",
+        "voice": "V5 俏皮（兼）",
+        "roleZh": "救援机库调度",
+        "roleEn": "SAR dispatcher",
+        "durS": 20,
+        "duckClass": "short",
+        "trigger": "rescue_call",
+        "nominalWindowS": [
+          410.0,
+          430.0
+        ],
+        "cjkZh": 39
+      },
+      {
+        "id": "INT-102c",
+        "channel": "CH-02",
+        "slot": "weather",
+        "slotDerived": true,
+        "priority": 80,
+        "speakerId": "bai",
+        "speakerZh": "白",
+        "speakerEn": "Bai",
+        "voice": "V2 温暖（兼）",
+        "roleZh": "深空气象学家",
+        "roleEn": "Storm forecaster",
+        "durS": 15,
+        "duckClass": "short",
+        "trigger": "aftermath",
+        "nominalWindowS": [
+          541.0,
+          556.0
+        ],
+        "cjkZh": 31
+      },
+      {
+        "id": "SIX-102",
+        "channel": "CH-03",
+        "slot": "evening",
+        "slotDerived": false,
+        "priority": 65,
+        "speakerId": "lin",
+        "speakerZh": "林",
+        "speakerEn": "Lin",
+        "voice": "V5 俏皮",
+        "roleZh": "通信员",
+        "roleEn": "Radio operator",
+        "durS": 75,
+        "duckClass": "long",
+        "trigger": "letter",
+        "nominalWindowS": [
+          670.0,
+          745.0
+        ],
+        "cjkZh": 73
+      },
+      {
+        "id": "INT-102b",
+        "channel": "CH-03",
+        "slot": "interrupt",
+        "slotDerived": true,
+        "priority": 105,
+        "speakerId": "oldk",
+        "speakerZh": "老K",
+        "speakerEn": "Old K",
+        "voice": "V1 低沉稳（兼）",
+        "roleZh": "黎明号幸存机械师",
+        "roleEn": "Dawn-7 survivor",
+        "durS": 20,
+        "duckClass": "short",
+        "trigger": "wreck_optional",
+        "nominalWindowS": null,
+        "cjkZh": 48
+      }
+    ],
+    "text_source": {
+      "path": "docs/GDD-refs/m8/narrative-data.json:3137+ (slice.scripts)",
+      "mirror": "docs/g0a-refs/m8/slice-contracts.json#narrative.episodes[].linesZh/linesEn",
+      "rule": "canon 文本一字不改；firstNightData.js 不复制文本（draft 注释 :147-148），集成时逐字取用"
+    },
+    "speaker_replacements": [
+      {
+        "id": "echo",
+        "m1Label": [
+          "基地自动播音",
+          "Base PA · Echo"
+        ],
+        "canonZh": "回声",
+        "canonEn": "ECHO",
+        "canonRoleZh": "基地自动播音",
+        "canonRoleEn": "Base PA system",
+        "canonVoice": "合成（TTS / 滤波）",
+        "changed": [
+          false,
+          true
+        ]
+      },
+      {
+        "id": "bai",
+        "m1Label": [
+          "气象台 · 白",
+          "Storm desk · Bai"
+        ],
+        "canonZh": "白",
+        "canonEn": "Bai",
+        "canonRoleZh": "深空气象学家",
+        "canonRoleEn": "Storm forecaster",
+        "canonVoice": "V2（兼）",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "sun",
+        "m1Label": [
+          "救援调度 · 隼",
+          "SAR dispatch · Sun"
+        ],
+        "canonZh": "隼",
+        "canonEn": "Sun",
+        "canonRoleZh": "救援机库调度",
+        "canonRoleEn": "SAR dispatcher",
+        "canonVoice": "V5（兼）",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "lin",
+        "m1Label": [
+          "通讯员 · 林",
+          "Radio · Lin"
+        ],
+        "canonZh": "林",
+        "canonEn": "Lin",
+        "canonRoleZh": "通信员",
+        "canonRoleEn": "Radio operator",
+        "canonVoice": "V5",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "xiaoman",
+        "m1Label": [
+          "夜班调度 · 小满",
+          "Night dispatch · Xiaoman"
+        ],
+        "canonZh": "小满",
+        "canonEn": "Xiaoman",
+        "canonRoleZh": "夜班调度 / 食堂",
+        "canonRoleEn": "Night-shift dispatcher",
+        "canonVoice": "V4（兼）",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "oldk",
+        "m1Label": [
+          "黎明号 · 老K",
+          "Dawn-7 · Old K"
+        ],
+        "canonZh": "老K",
+        "canonEn": "Old K",
+        "canonRoleZh": "黎明号幸存机械师",
+        "canonRoleEn": "Dawn-7 survivor",
+        "canonVoice": "V1（兼）",
+        "changed": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "(player)",
+        "m1Label": [
+          "夜班司机 RD‑06",
+          "RD-06"
+        ],
+        "canonZh": "06 号",
+        "canonEn": "Unit 06 / Six",
+        "canonRoleZh": "夜班司机（被当作乘员的六轮车）",
+        "canonRoleEn": "night-shift driver (rover counted as crew)",
+        "canonVoice": "—",
+        "changed": [
+          true,
+          true
+        ],
+        "note": "RD‑06 stays an internal codename only; dialogue uses 06 号 / Unit 06 / Six per m8 PA-102/SIX-102"
+      }
+    ],
+    "speakers_canon": {
+      "echo": [
+        "回声",
+        "ECHO"
+      ],
+      "bai": [
+        "白",
+        "Bai"
+      ],
+      "sun": [
+        "隼",
+        "Sun"
+      ],
+      "lin": [
+        "林",
+        "Lin"
+      ],
+      "xiaoman": [
+        "小满",
+        "Xiaoman"
+      ],
+      "oldk": [
+        "老K",
+        "Old K"
+      ]
+    },
+    "player_name": [
+      "06 号",
+      "Unit 06 / Six"
+    ],
+    "skip_rule": {
+      "inputs": [
+        "click",
+        "KeyE"
+      ],
+      "minPlayedS": 2,
+      "tab": "Pulse full-screen (m10:169)",
+      "space": "NOT used (brake/handbrake)"
+    },
+    "queue": {
+      "depth": 2,
+      "per_channel": 2,
+      "global": 4,
+      "source": "docs/g0a-refs/m8/REPORT.md:180 (CF-29)"
+    },
+    "priority": {
+      "formula": "PRIORITY[slot] + (ch === 'CH-03' ? 5 : 0)",
+      "values": {
+        "INT-102a": 105,
+        "INT-102b": 105,
+        "WX-102": 80,
+        "INT-102c": 80,
+        "PA-102": 70,
+        "SIX-102": 65
+      }
+    },
+    "subtitle_rule": "zh ≤18 宽（含标点）/ 屏，EN ≤36 字符/行，≤2 行/屏，每屏 ≥1.6 s；canon 文本不删字（m8 CF-04）",
+    "source_refs": [
+      "docs/g0a-refs/m8/REPORT.md:153-180",
+      "docs/g0a-refs/m8/REPORT.md:238-244",
+      "docs/g0a-refs/m8/REPORT.md:333-367",
+      "docs/g0a-refs/m8/slice-contracts.json#narrative",
+      "docs/g0a-refs/m8/slice-contracts.json#migrations.m1SpeakerReplacements",
+      "docs/GDD-refs/m8/narrative-data.json:3137-3245"
+    ]
+  }
+}

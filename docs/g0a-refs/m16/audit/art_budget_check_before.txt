@@ -1,0 +1,4 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+overhead_crane        cc0_hero        89964   30000   7156   25.2  1024    2  FAIL: tris 89964>30000; verts 77576>40000; kb 7156>5120; tex 25.2>6
+
+SUMMARY assets=1 pass=0 fail=1  (exit 1)

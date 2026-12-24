@@ -1,0 +1,184 @@
+{
+  "schema": "rsb.loadouts-diff.v1",
+  "sources": {
+    "m1_loadouts": "docs/GDD-refs/m1/draft-firstNightData.js:49-68",
+    "m1_report": "docs/GDD-refs/m1/REPORT.md:536-543",
+    "m4_data": "docs/GDD-refs/m4/riglab-data.json",
+    "m4_gdd": "docs/GDD/08-rig-lab.md:409-458 (RigSpec formula table), :881 (slot aliases)",
+    "m4_slice": "docs/GDD-refs/m4/slice-riglab.md:11,29,38,140",
+    "m10_catalog": "docs/GDD/10-ui-ux.md:536-549"
+  },
+  "m1_loadouts": [
+    {
+      "id": "motor",
+      "key": 1,
+      "name": [
+        "涡轮增压",
+        "Turbine"
+      ],
+      "js_lines": [
+        51,
+        57
+      ],
+      "mechanism": "perks.add('motor') -> expedition.js:39 boost drain 1/3 -> 1/4.5 per s",
+      "m4_equivalent": {
+        "kind": "perk (not a Rig Lab part)",
+        "field": "RigSpec.boostDrainMul = batt.boostDrainMul * (motor ? 2/3 : 1)",
+        "evidence": [
+          "docs/GDD/08-rig-lab.md:438",
+          "src/expedition.js:9",
+          "src/expedition.js:39"
+        ],
+        "numeric": {
+          "burn_s_base": 3.0,
+          "burn_s_motor": 4.5,
+          "delta_pct": 50.0
+        }
+      },
+      "status": "CONSISTENT — m4 already folds the motor perk into RigSpec.boostDrainMul (x2/3). No part-table entry needed; the m1 card writes perks, not equip."
+    },
+    {
+      "id": "inertial",
+      "key": 2,
+      "name": [
+        "惯性导航",
+        "Inertial nav"
+      ],
+      "js_lines": [
+        60,
+        67
+      ],
+      "mechanism": "slice modifier: NAV.DECAY * 0.45, NAV.LAND_R * 1.25 (explicitly NOT perks.add('comms') which sets nav.lock=1)",
+      "m4_equivalent": {
+        "kind": "NO RigSpec field matches both halves",
+        "closest": {
+          "light.navDecayMul": {
+            "light2": 0.88,
+            "light3": 0.75,
+            "source": "docs/GDD/08-rig-lab.md:444"
+          },
+          "comms_perk": "nav.lock = 1 (full immunity) — src/main.js:1469 — m1 forbids it",
+          "land_range": "no navLandMul field in m4 §5.2"
+        },
+        "gap": [
+          "navDecayMul 0.45 not reachable from any m4 part (best light3 = 0.75)",
+          "NAV.LAND_R * 1.25 has no RigSpec field at all",
+          "m1 LOADOUTS[1].apply is a no-op -> needs a slice modifier applied in updateNav (main.js:1452,1462)"
+        ]
+      },
+      "status": "GAP — needs a G0-b RigSpec addition `navLandMul` (default 1.0) and a slice-only modifier object `{navDecayMul:0.45, navLandMul:1.25}`; do not route through comms."
+    }
+  ],
+  "m4_slice_parts_verified": [
+    {
+      "id": "tyre1",
+      "price": 240,
+      "effect": {
+        "gripFactor": 1.12,
+        "topSpeed": 31.68,
+        "offroadMul": 1.08,
+        "dragMul": 1.06,
+        "softPenalty": 0.3
+      },
+      "matches_slice_riglab": true
+    },
+    {
+      "id": "light1",
+      "price": 220,
+      "effect": {
+        "lights": {
+          "distance": 108.0,
+          "intensity": 1.1,
+          "angle": 0.4608
+        },
+        "navDecayMul": 1.0
+      },
+      "matches_slice_riglab": true
+    },
+    {
+      "id": "cargo1",
+      "price": 280,
+      "effect": {
+        "cargoCap": 140,
+        "cargoArmor": 0.85,
+        "unloadMul": 1.1,
+        "hold_s": 1.2727,
+        "stormArmor": 1.0
+      },
+      "matches_slice_riglab": true
+    },
+    {
+      "id": "batt1",
+      "price": 360,
+      "effect": {
+        "capMul": 1.25,
+        "batteryDrainMul": 0.8,
+        "nightMul": 1.0,
+        "regenMul": 1.0
+      },
+      "matches_slice_riglab": true
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C1",
+      "topic": "切片整备页是什么",
+      "m1": "2 张 LOADOUTS 卡（motor vs inertial），无钱包/无磨损/无维修；写入 rsb.slice.night01.v1.lastLoadout",
+      "m4": "Rig 预览：9 槽（4 亮 5 灰）+ 免费 tyre1 + 400 PT 买 1 件（light1/cargo1/batt1）+ 风暴磨损 5.6% + 回厂 10 PT 维修",
+      "evidence": [
+        "docs/GDD-refs/m1/REPORT.md:536-543",
+        "docs/GDD-refs/m4/slice-riglab.md:11,29,38"
+      ],
+      "severity": "HIGH",
+      "decision": "两套不是同一件事但可叠加：m1 的 LOADOUTS 是开局面板（perks，零 UI 成本）；m4 的 Rig 预览是车库屏（equip + 钱包 + 磨损）。G0-a 15 分钟必须先保 m1 的 A3（2 卡可选、45 s 自动选），Rig 预览按 m4 §1 的 0:00–1:30 插入；若工期只够一个，取 m1 2 卡（A3 是切片验收项；Rig 预览是 P1 增量）。"
+    },
+    {
+      "id": "C2",
+      "topic": "motor 属于 perks 还是模块槽",
+      "m1": "perks.add('motor')（expedition.js:9 既有升级）",
+      "m4": "27 件模块表无 motor；RigSpec.boostDrainMul 公式里保留 (motor ? 2/3 : 1)；batt3.boostDrainMul=0.8 是唯一能改冲刺消耗的件",
+      "evidence": [
+        "docs/GDD/08-rig-lab.md:438",
+        "src/expedition.js:9",
+        "src/expedition.js:39"
+      ],
+      "severity": "LOW",
+      "decision": "一致：m4 把 motor 当 perk 乘进 RigSpec；切片 LOADOUTS 写 perks、Rig Lab 写 equip，两条入口互不冲突。数值已复算：3.0 s → 4.5 s（+50.0%）。"
+    },
+    {
+      "id": "C3",
+      "topic": "inertial 在 m4 数据模型里没有落点",
+      "m1": "NAV.DECAY×0.45 + NAV.LAND_R×1.25，且禁止用 comms 全免疫",
+      "m4": "RigSpec 只有 light.navDecayMul（0.88/0.75），无 land-range 字段；comms perk 直接把 nav.lock=1（main.js:1469）",
+      "evidence": [
+        "docs/GDD/08-rig-lab.md:444",
+        "docs/GDD/refs 无",
+        "src/main.js:1452,1462,1469"
+      ],
+      "severity": "HIGH",
+      "decision": "G0-b 在 RigSpec 增 `navLandMul`（默认 1.0，乘 main.js:1452 的 reach）；切片 inertial 走独立 modifier（不写 equip、不写 perks），apply 时把 modifier 挂到 slice state，updateNav 读 `NAV.DECAY * spec.navDecayMul * slice.inertial.decayMul` 与 `NAV.LAND_R * spec.navLandMul * slice.inertial.landMul`。"
+    },
+    {
+      "id": "C4",
+      "topic": "m1 LOADOUTS[1].apply 是空函数",
+      "m1": "draft-firstNightData.js:67 `apply: () => {}` —— 选 inertial 在 1.4 原生代码里没有任何效果（comms 才是既有实现，但被 m1 明确排除）",
+      "m4": "—",
+      "evidence": [
+        "docs/GDD-refs/m1/draft-firstNightData.js:60-68",
+        "docs/GDD-refs/m1/REPORT.md:541"
+      ],
+      "severity": "HIGH",
+      "decision": "必须在切片代码里实现 modifier（见 C3）；否则 A3/A10 的 inertial 分支永远等于 motor。"
+    }
+  ],
+  "numeric_checks": {
+    "motor_burn_s": {
+      "base": 3.008,
+      "motor": 4.5,
+      "ratio": 1.496
+    },
+    "assert_motor_ge_plus_40pct": true,
+    "inertial_first_blind_ratio_from_dust": 1.593,
+    "inertial_first_blind_ratio_from_load": 1.839
+  }
+}

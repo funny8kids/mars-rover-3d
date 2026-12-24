@@ -1,0 +1,4047 @@
+{
+ "anchors": {
+  "contracts": {
+   "avg_per_family": 12.5,
+   "capacity": 180,
+   "families": 12,
+   "is_rule_count_not_points": true,
+   "min_variants_per_family": 15,
+   "orders": 150
+  },
+  "density_at_5km2": 26.2,
+  "density_at_m12_area": 32.09,
+  "m12_capacity_density": [
+   28.9,
+   31.8
+  ],
+  "m12_capacity_gap_to_131": [
+   1,
+   13
+  ],
+  "m12_capacity_total": [
+   118,
+   130
+  ],
+  "m12_new_fixed_anchors": 33,
+  "m5_anchor_composition": {
+   "传送/补给": 35,
+   "信件": 21,
+   "吊舱": 16,
+   "地标": 24,
+   "样本点": 27,
+   "站点": 8
+  },
+  "m5_anchor_total": 131,
+  "m5_anchor_total_check": true,
+  "m5_density_3km2": 43.67,
+  "m5_line514_formula_4km2": 174.7,
+  "m5_required_anchors_at_m12_area": 178.3,
+  "old_anchor_area_m12_km2": 0.179,
+  "old_anchor_area_m5_km2": 0.181,
+  "old_anchor_density_m12": 206.7,
+  "old_anchor_density_m5": 204.4
+ },
+ "areas": {
+  "analytic_face_km2": 4.082814,
+  "analytic_skin_radius_km2": 4.071361,
+  "composition_analytic": {
+   "core_r260_km2": 0.212372,
+   "petal_centre_distance": 640.0,
+   "petal_gap_m": 200.0,
+   "petals_do_not_overlap": true,
+   "six_petals_km2": 0.912319,
+   "wild_biome_wedge_analytic_260_1140": 1.290147,
+   "wild_biome_wedge_analytic_380_1140": 1.209723,
+   "wild_km2": 2.958124
+  },
+  "grid4m": {
+   "biomes": {
+    "dune": {
+     "net_260_1140": 0.9855,
+     "net_380_1140": 0.905,
+     "petals_inside": 0.3037,
+     "raw_260_1140": 1.2891,
+     "raw_380_1140": 1.2087
+    },
+    "playa": {
+     "net_260_1140": 0.9878,
+     "net_380_1140": 0.9069,
+     "petals_inside": 0.3051,
+     "raw_260_1140": 1.2929,
+     "raw_380_1140": 1.212
+    },
+    "rift": {
+     "net_260_1140": 0.9855,
+     "net_380_1140": 0.905,
+     "petals_inside": 0.3037,
+     "raw_260_1140": 1.2891,
+     "raw_380_1140": 1.2087
+    }
+   },
+   "core_r260_km2": 0.2122,
+   "petal_each_km2": {
+    "N": 0.152,
+    "NE": 0.1521,
+    "NW": 0.1521,
+    "S": 0.152,
+    "SE": 0.1521,
+    "SW": 0.1521
+   },
+   "petals_union_km2": 0.9124,
+   "wild_km2": 2.9587,
+   "world_km2": 4.0833
+  },
+  "linear_radius_ratio": 4.782,
+  "m12_reported": {
+   "biome_net": [
+    0.985,
+    0.985,
+    0.988
+   ],
+   "biome_raw": [
+    1.289,
+    1.289,
+    1.293
+   ],
+   "core": 0.2122,
+   "petals": 0.9124,
+   "wild": 2.959,
+   "world": 4.083
+  },
+  "old_rim_face_240_km2": 0.180956,
+  "old_skin_238.4_km2": 0.178551,
+  "ratio_face_old_face": 22.563,
+  "ratio_skin_old_skin": 22.802
+ },
+ "assertions": {
+  "anchors_131_sum": {
+   "detail": "",
+   "pass_": true
+  },
+  "anchors_m12_capacity_118_130": {
+   "detail": "",
+   "pass_": true
+  },
+  "area_face_analytic_4p083": {
+   "detail": 4.082814,
+   "pass_": true
+  },
+  "c3_sample_max_364_min_80": {
+   "detail": "",
+   "pass_": true
+  },
+  "chunks_77": {
+   "detail": [
+    "c00",
+    "c08",
+    "c80",
+    "c88"
+   ],
+   "pass_": true
+  },
+  "chunks_core_9": {
+   "detail": "",
+   "pass_": true
+  },
+  "chunks_n_slice_6_0p39km2": {
+   "detail": "",
+   "pass_": true
+  },
+  "contracts_150_12x15": {
+   "detail": "",
+   "pass_": true
+  },
+  "core_0p212": {
+   "detail": "",
+   "pass_": true
+  },
+  "disc_radius_3km2_977": {
+   "detail": "",
+   "pass_": true
+  },
+  "fog_d50_815": {
+   "detail": 815.5,
+   "pass_": true
+  },
+  "fog_d50_old_146": {
+   "detail": "",
+   "pass_": true
+  },
+  "fog_d50_storm_26": {
+   "detail": "",
+   "pass_": true
+  },
+  "fog_t1100_3a_0p39": {
+   "detail": "",
+   "pass_": true
+  },
+  "fog_t500_3a_0p65": {
+   "detail": "",
+   "pass_": true
+  },
+  "gate_half_deg_6p54": {
+   "detail": "",
+   "pass_": true
+  },
+  "gate_opening_57p4": {
+   "detail": 57.28,
+   "pass_": true
+  },
+  "grid4m_total_4p083": {
+   "detail": 4.0833,
+   "pass_": true
+  },
+  "hubs_6_interior_536": {
+   "detail": "",
+   "pass_": true
+  },
+  "hubs_entry_r_local_46": {
+   "detail": "",
+   "pass_": true
+  },
+  "landmarks_20": {
+   "detail": "",
+   "pass_": true
+  },
+  "landmarks_reported_clearance_arith_ok": {
+   "detail": {
+    "L01": -10.3,
+    "L02": -11.3,
+    "L03": -12.3,
+    "L04": 27.0,
+    "L05": 29.0,
+    "L06": 27.0,
+    "L07": 27.0,
+    "L08": 26.0,
+    "L09": 27.0,
+    "L10": 27.0,
+    "L11": 26.0,
+    "L12": 28.0,
+    "L13": 26.0,
+    "L14": 29.0,
+    "L15": 26.0,
+    "L16": 100.0,
+    "L17": 68.0,
+    "L18": 107.0,
+    "L19": 59.0,
+    "L20": 103.0
+   },
+   "pass_": true
+  },
+  "nav_guidance_old_237169": {
+   "detail": "",
+   "pass_": true
+  },
+  "nav_guidance_world_2287sq": {
+   "detail": {
+    "N_if_world_face": 2287,
+    "N_old": 487,
+    "bytes_if_world_face": 62764428,
+    "bytes_old_3arrays": 2846028,
+    "len_for_claimed_2303sq": 5303809,
+    "len_if_world_face": 5230369,
+    "len_old": 237169,
+    "m12_claimed_bytes": 67108864,
+    "m12_claimed_len": 5303809,
+    "mid_for_2303": 1151,
+    "mid_if_world_face": 1143,
+    "mid_old": 243
+   },
+   "pass_": true
+  },
+  "nav_radar_blank_140": {
+   "detail": "",
+   "pass_": true
+  },
+  "p2aa_face_for_1p5km2": {
+   "detail": "",
+   "pass_": true
+  },
+  "paved_A_196550": {
+   "detail": 196550.4,
+   "pass_": true
+  },
+  "paved_B_48944": {
+   "detail": 48943.9,
+   "pass_": true
+  },
+  "paved_C_44694": {
+   "detail": 44693.9,
+   "pass_": true
+  },
+  "paved_D_3240": {
+   "detail": 3240.3,
+   "pass_": true
+  },
+  "petals_0p912": {
+   "detail": "",
+   "pass_": true
+  },
+  "reactors_6_r158_off_road": {
+   "detail": {
+    "HN": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-N"
+    },
+    "HNE": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-NE"
+    },
+    "HNW": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-NW"
+    },
+    "HS": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-S"
+    },
+    "HSE": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-SE"
+    },
+    "HSW": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-SW"
+    }
+   },
+   "pass_": true
+  },
+  "rim_discs_284": {
+   "detail": "",
+   "pass_": true
+  },
+  "rim_removed_44_remain_240": {
+   "detail": "",
+   "pass_": true
+  },
+  "rim_sealed_before_gates": {
+   "detail": "",
+   "pass_": true
+  },
+  "rim_veil_new_cols_2605": {
+   "detail": "",
+   "pass_": true
+  },
+  "rim_veil_old_cols_549": {
+   "detail": "",
+   "pass_": true
+  },
+  "roads_57_segs_6_loops_3_rings": {
+   "detail": "",
+   "pass_": true
+  },
+  "roads_A_10p92": {
+   "detail": "",
+   "pass_": true
+  },
+  "roads_B_4p08": {
+   "detail": "",
+   "pass_": true
+  },
+  "roads_C_5p59": {
+   "detail": "",
+   "pass_": true
+  },
+  "roads_D_0p54": {
+   "detail": "",
+   "pass_": true
+  },
+  "roads_total_21p12km": {
+   "detail": 21.125,
+   "pass_": true
+  },
+  "scale_980_area_3p017": {
+   "detail": "",
+   "pass_": true
+  },
+  "scale_c2_cuts_petals": {
+   "detail": "",
+   "pass_": true
+  },
+  "scale_outer_landmarks_outside": {
+   "detail": "",
+   "pass_": true
+  },
+  "slice_distances_match_m1": {
+   "detail": {},
+   "pass_": true
+  },
+  "slice_four_blocks_pads_inside": {
+   "detail": "",
+   "pass_": true
+  },
+  "slice_ice_run_334p6": {
+   "detail": 334.6,
+   "pass_": true
+  },
+  "slice_n_new_roads_1286": {
+   "detail": 1285.8,
+   "pass_": true
+  },
+  "slice_pads_match_m1": {
+   "detail": "",
+   "pass_": true
+  },
+  "slice_rim_clear": {
+   "detail": "",
+   "pass_": true
+  },
+  "slice_source_pins_all_pass": {
+   "detail": {
+    "config_START": true,
+    "deliveries_greenhouse": true,
+    "deliveries_labs_8_79": true,
+    "deliveries_refinery": true,
+    "dispatch_A_16_-34": true,
+    "frontier_landmarks_3": true,
+    "frontier_lanes_pm30": true,
+    "frontier_ring_175": true,
+    "frontier_sites_4": true,
+    "grid_count_6": true,
+    "props_habitat_expr": true,
+    "props_hub_expr": true,
+    "props_motor_expr": true,
+    "props_science_expr": true,
+    "streets_exact_match": true,
+    "zones_count_is_12": true,
+    "zones_exact_match": true,
+    "zones_teleport_7": true
+   },
+   "pass_": true
+  },
+  "source_claims_all_ok": {
+   "detail": [
+    {
+     "actual_first": 756,
+     "claimed": "753-755",
+     "file": "src/world/height.js",
+     "hits": [
+      756
+     ],
+     "id": "height.SURFACE_DRAG",
+     "status": "line_mismatch"
+    }
+   ],
+   "pass_": false
+  },
+  "travel_c3_corrected_values": {
+   "detail": {
+    "E": [
+     1003.1,
+     49.8
+    ],
+    "N": [
+     1091.5,
+     75.1
+    ],
+    "S": [
+     1151.5,
+     78.8
+    ],
+    "W": [
+     943.1,
+     46.1
+    ]
+   },
+   "pass_": true
+  },
+  "travel_core_N_577": {
+   "detail": {
+    "delta_m": 0.1,
+    "delta_s": 0.0,
+    "dist_m": 577.1,
+    "reported_m": 577,
+    "reported_s": 34.0,
+    "time_s": 34.0
+   },
+   "pass_": true
+  },
+  "travel_core_corrected_values": {
+   "detail": {
+    "N": [
+     577.1,
+     34.0
+    ],
+    "NE": [
+     836.1,
+     49.0
+    ],
+    "NW": [
+     776.1,
+     45.3
+    ],
+    "S": [
+     637.1,
+     37.8
+    ],
+    "SE": [
+     836.1,
+     49.0
+    ],
+    "SW": [
+     776.1,
+     45.3
+    ]
+   },
+   "pass_": true
+  },
+  "travel_hubpairs_match_report_except_2": {
+   "detail": {
+    "NE<->SW": -9.9,
+    "SE<->NW": -9.9
+   },
+   "pass_": true
+  },
+  "travel_report_discrepancy_matches": {
+   "detail": {
+    "NE": -138.9,
+    "NW": -198.9,
+    "SE": -198.9,
+    "SW": -214.9
+   },
+   "pass_": true
+  },
+  "travel_ring_laps_match": {
+   "detail": "",
+   "pass_": true
+  },
+  "wild_2p959": {
+   "detail": 2.958124,
+   "pass_": true
+  }
+ },
+ "chunks": {
+  "camera_chunk_counts_8m_grid": {
+   "within_330m": {
+    "at": [
+     -400.0,
+     -712.0
+    ],
+    "max": 14,
+    "positions_over_reported": 9280,
+    "samples": 63801
+   },
+   "within_600m": {
+    "at": [
+     -392.0,
+     -408.0
+    ],
+    "max": 32,
+    "positions_over_reported": 13780,
+    "samples": 63801
+   }
+  },
+  "camera_chunk_counts_petal_points": {
+   "NE_centre": {
+    "within_330": 10,
+    "within_600": 26
+   },
+   "NE_entry": {
+    "within_330": 9,
+    "within_600": 26
+   },
+   "NW_centre": {
+    "within_330": 10,
+    "within_600": 26
+   },
+   "NW_entry": {
+    "within_330": 9,
+    "within_600": 26
+   },
+   "N_centre": {
+    "within_330": 12,
+    "within_600": 23
+   },
+   "N_entry": {
+    "within_330": 12,
+    "within_600": 23
+   },
+   "SE_centre": {
+    "within_330": 10,
+    "within_600": 26
+   },
+   "SE_entry": {
+    "within_330": 9,
+    "within_600": 26
+   },
+   "SW_centre": {
+    "within_330": 10,
+    "within_600": 26
+   },
+   "SW_entry": {
+    "within_330": 9,
+    "within_600": 26
+   },
+   "S_centre": {
+    "within_330": 12,
+    "within_600": 23
+   },
+   "S_entry": {
+    "within_330": 12,
+    "within_600": 23
+   }
+  },
+  "chunk_area_m2": 65536.0,
+  "core_count": 9,
+  "count": 77,
+  "excluded": [
+   "c00",
+   "c08",
+   "c80",
+   "c88"
+  ],
+  "lod_vertices": {
+   "LOD0_121sq": 14641,
+   "LOD0_3x3": 131769,
+   "LOD1_121sq": 14641,
+   "LOD2_61sq": 3721,
+   "existing_365sq": 133225,
+   "existing_tris_2x364sq": 264992
+  },
+  "m12_reported": {
+   "count": 77,
+   "lod0_3x3_vertices": 131769,
+   "max_within_330": 12,
+   "max_within_600": 26,
+   "n_slice_area_km2": 0.39
+  },
+  "n_slice_area_km2": 0.3932,
+  "n_slice_chunks": [
+   "c31",
+   "c32",
+   "c41",
+   "c42",
+   "c51",
+   "c52"
+  ],
+  "petal_chunk_deltas": {
+   "N": {
+    "actual": [
+     "c31",
+     "c32",
+     "c41",
+     "c42",
+     "c51",
+     "c52"
+    ],
+    "actual_extra": [],
+    "reported_extra": []
+   },
+   "NE": {
+    "actual": [
+     "c52",
+     "c53",
+     "c62",
+     "c63",
+     "c64",
+     "c72",
+     "c73",
+     "c74"
+    ],
+    "actual_extra": [],
+    "reported_extra": [
+     "c54"
+    ]
+   },
+   "NW": {
+    "actual": [
+     "c12",
+     "c13",
+     "c14",
+     "c22",
+     "c23",
+     "c24",
+     "c32",
+     "c33"
+    ],
+    "actual_extra": [],
+    "reported_extra": [
+     "c34"
+    ]
+   },
+   "S": {
+    "actual": [
+     "c36",
+     "c37",
+     "c46",
+     "c47",
+     "c56",
+     "c57"
+    ],
+    "actual_extra": [],
+    "reported_extra": []
+   },
+   "SE": {
+    "actual": [
+     "c55",
+     "c56",
+     "c64",
+     "c65",
+     "c66",
+     "c74",
+     "c75",
+     "c76"
+    ],
+    "actual_extra": [],
+    "reported_extra": [
+     "c54"
+    ]
+   },
+   "SW": {
+    "actual": [
+     "c14",
+     "c15",
+     "c16",
+     "c24",
+     "c25",
+     "c26",
+     "c35",
+     "c36"
+    ],
+    "actual_extra": [],
+    "reported_extra": [
+     "c34"
+    ]
+   }
+  },
+  "petal_chunks": {
+   "N": [
+    "c31",
+    "c32",
+    "c41",
+    "c42",
+    "c51",
+    "c52"
+   ],
+   "NE": [
+    "c52",
+    "c53",
+    "c62",
+    "c63",
+    "c64",
+    "c72",
+    "c73",
+    "c74"
+   ],
+   "NW": [
+    "c12",
+    "c13",
+    "c14",
+    "c22",
+    "c23",
+    "c24",
+    "c32",
+    "c33"
+   ],
+   "S": [
+    "c36",
+    "c37",
+    "c46",
+    "c47",
+    "c56",
+    "c57"
+   ],
+   "SE": [
+    "c55",
+    "c56",
+    "c64",
+    "c65",
+    "c66",
+    "c74",
+    "c75",
+    "c76"
+   ],
+   "SW": [
+    "c14",
+    "c15",
+    "c16",
+    "c24",
+    "c25",
+    "c26",
+    "c35",
+    "c36"
+   ]
+  },
+  "petal_new_chunks_outside_core": {
+   "N": 6,
+   "NE": 7,
+   "NW": 7,
+   "S": 6,
+   "SE": 7,
+   "SW": 7
+  }
+ },
+ "findings": {
+  "items": [
+   {
+    "evidence": [
+     "docs/GDD/06-world-map.md:9-31 (4.083 km² 目标)",
+     "docs/GDD/06-world-map.md:669 (R1: R_PETAL 640→560 / R_C3 960→820 / face 1140→980 → 3.02 km²)",
+     "docs/GDD/15-risk-gates-redteam.md:6,29,197,446,471,495,599",
+     "docs/GDD/README.md:14,76,110 (A12)"
+    ],
+    "id": "F01",
+    "impact": "π·980²=3.0172 km² = 1.5 km² 上限的 2.01×；m12 整盘 4.083 km² = 2.72×",
+    "ruling": "裁决：1.0 默认按 m16 P2AA：≤1.5 km²、3 城区（旧核 0.181 km² + 2 区）＝圆盘 face≤691.0 m；m12 4.083 km² 与其 980 m 缩尺均为 P2/融资后（需先过 WP-09 3 km² 流式 spike）。980 m 缩尺不能直接当 1.0 盘。",
+    "severity": "high",
+    "title": "m12 4.083 km² 与 m16 1.0 默认盘「3 城区 ≤1.5 km²」冲突；m12 §9 R1 的 980 m 缩尺仍 3.02 km²"
+   },
+   {
+    "evidence": [
+     "docs/GDD/06-world-map.md:669 (只改了 3 个参数)",
+     "C2 r=380 vs 瓣内缘 560−220=340 → C2 环距瓣心 180 < 220，穿入瓣 40 m（含 A 级 grade collar -16.6 m）",
+     "外环地标 r=[1080.0, 1050.1, 1085.0, 1040.0, 1085.0] 全部 > 980（越界 [100.0, 70.1, 105.0, 60.0, 105.0] m）",
+     "blade-in 从 130 m 缩到 50 m；若按该缩尺落地，6 瓣 pad 会被 C2 整平覆盖、5 座外环地标落在世界外。"
+    ],
+    "id": "F02",
+    "impact": "980 m 缩尺只改 3 个常量 → 路网/地标/地貌没有同步缩；不能作为可执行 3 km² 方案。",
+    "ruling": "若要做 3 km² spike：改用修复版（C2=310、face=980、C3=820；外环地标 r=940/910/945/900/945，D 支路 120/90/125/80/125 从 C3 起算；见 golden.scale_2aa.repaired_3km2_variant）或按 m13/m12 §6 重新排布。",
+    "severity": "high",
+    "title": "m12 §9 R1 的 980 m 缩尺几何不成立：C2 穿透六瓣、5 座外环地标越出 face 980"
+   },
+   {
+    "evidence": [
+     "docs/GDD/06-world-map.md:64-76 (§1.3: 1.289/1.289/1.293 raw, 0.985/0.985/0.988 net)",
+     "docs/GDD/06-world-map.md:158-170 (§2.5 地貌表: 径向 380–1140)",
+     "verify_plan2.py: 用 core=R<=260 作为地貌起始"
+    ],
+    "id": "F03",
+    "impact": "解析面积：r∈(260,1140] 每扇区 1.2901 km²；r∈(380,1140] 每扇区 1.2097 km²（差 0.0804 km² = 260–380 环带的三分之一）。4 m 网格复算 raw=1.289/1.289/1.293 只在 260 起点成立。 面积表与地貌公式的径向定义不一致；按 380 起点时 三地貌净面积合计只有约 2.718 km²（不是 2.959）。",
+    "ruling": "统一为 r∈(260,1140]：260–380 作为 frontierGrade/旧 badlands → biome 的 120 m 混合过渡带，面积表不变；并把 §2.5 表的径向改为 260–1140（注过渡 260–380）。",
+    "severity": "medium",
+    "title": "m12 地貌面积表用 r∈(260,1140] 复算，但 §2.5 表中径向写「380–1140」"
+   },
+   {
+    "evidence": [
+     "docs/GDD-refs/m12/worldPlan.draft.js:152-196 (PAD_PRE=26; ring bbox = c ± (r+26); roadField 183)",
+     "L04 (170,−640)/L05 (−170,−640)/L10 (170,640)/L11 (−170,640) 距环心 170 m > 130+26=156 → bbox 剔除",
+     "out.landmarks.roadField_vs_table_failures 共 9 条"
+    ],
+    "id": "F04",
+    "impact": "roadField(L04/L05/L10/L11) 返回 {d:297.8, cls:'A', id:'C3'}（应为 loop-N/S d=40）；另外 L16–L20 返回 trail d=0（表列 120/90/125/80/125）、L01–L03 返回 C1 d=3.19（不是港湾 14.8），按 §8.4 探针「roadField 在 20 地标处与表一致」会失败 9/20。",
+    "ruling": "修：PAD_PRE 改为按最宽边界（或对 ring 预筛用 |hypot−r|≤PAD_PRE 不使用方形 bbox，改为 hypot ≤ r+PAD_PRE 的环形盒）；探针口径改为「clearance to through-road」，并对地标自身接入支路/港湾做白名单。",
+    "severity": "medium",
+    "title": "worldPlan.draft.js roadField() 的 PAD_PRE=26 方形预筛导致 4 座轴向瓣内地标返回错误道路（C3 d=297.8 而非瓣环 d=40）"
+   },
+   {
+    "evidence": [
+     "docs/GDD/06-world-map.md:355-373 (§6.2 表)",
+     "实际 clamp 距离：NE 8 块=['c52', 'c53', 'c62', 'c63', 'c64', 'c72', 'c73', 'c74']；SE 8 块=['c55', 'c56', 'c64', 'c65', 'c66', 'c74', 'c75', 'c76']；SW 8 块=['c14', 'c15', 'c16', 'c24', 'c25', 'c26', 'c35', 'c36']；NW 8 块=['c12', 'c13', 'c14', 'c22', 'c23', 'c24', 'c32', 'c33']（见 golden.chunks.petal_chunks）",
+     "四瓣的 reported_extra/actual_extra: {\"N\": {\"actual\": [\"c31\", \"c32\", \"c41\", \"c42\", \"c51\", \"c52\"], \"reported_extra\": [], \"actual_extra\": []}, \"NE\": {\"actual\": [\"c52\", \"c53\", \"c62\", \"c63\", \"c64\", \"c72\", \"c73\", \"c74\"], \"reported_extra\": [\"c54\"], \"actual_extra\": []}, \"SE\": {\"actual\": [\"c55\", \"c56\", \"c64\", \"c65\", \"c66\", \"c74\", \"c75\", \"c76\"], \"reported_extra\": [\"c54\"], \"actual_extra\": []}, \"S\": {\"actual\": [\"c36\", \"c37\", \"c46\", \"c47\", \"c56\", \"c57\"], \"reported_extra\": [], \"actual_extra\": []}, \"SW\": {\"actual\": [\"c14\", \"c15\", \"c16\", \"c24\", \"c25\", \"c26\", \"c35\", \"c36\"], \"reported_extra\": [\"c34\"], \"actual_extra\": []}, \"NW\": {\"actual\": [\"c12\", \"c13\", \"c14\", \"c22\", \"c23\", \"c24\", \"c32\", \"c33\"], \"reported_extra\": [\"c34\"], \"actual_extra\": []}}"
+    ],
+    "id": "F05",
+    "impact": "9×9=81→77 总块数仍对；但按报告清单去实例化会多建 4 个离瓣心最近点 256.4 m（超瓣半径 36.4 m）的块（c54 对 NE/SE、c34 对 SW/NW），并漏掉真实块 c52/c55/c35/c33。",
+    "ruling": "以 golden.chunks.petal_chunks 为准更新 §6.2 表；把 chunk-petal 相交做成可执行断言。",
+    "severity": "medium",
+    "title": "§6.2 对角瓣 chunk 表多算了 c54/c34（各瓣 8 块不是 9 块）"
+   },
+   {
+    "evidence": [
+     "docs/GDD/06-world-map.md:367,707 (§6.2 / §11)",
+     "golden.chunks.camera_chunk_counts_8m_grid: within330 max=14 @[-400.0, -712.0]；within600 max=32 @[-392.0, -408.0]",
+     "12/26 只在瓣中心/部分边界取得（N 瓣中心 12/23，NE 中心 10/26）；超过 12/26 的采样点占 within330 15%, within600 22%。"
+    ],
+    "id": "F06",
+    "impact": "该统计被用于论证内容流式负载；真实的常驻上限由 Chebyshev ≤2（5×5=25 块）决定，不受影响，但报告数字应按全局采样更正。",
+    "ruling": "改为「8 m 全域采样：≤330 m 最多 14 块、≤600 m 最多 32 块；5×5 激活上限 25 块不变」。",
+    "severity": "medium",
+    "title": "「≤330 m 最多 12 块、≤600 m 最多 26 块」不是全局最大值：8 m 采样为 14 / 32"
+   },
+   {
+    "evidence": [
+     "docs/GDD/06-world-map.md:250-278 (§4.1 表 最近路中心线距离 120/90/125/80/125)",
+     "worldPlan.draft.js TRAILS: to = 地标坐标；roadField(L16..L20)=[('L16', 'D', 0.0), ('L17', 'D', 0.0), ('L18', 'D', 0.0), ('L19', 'D', 0.0), ('L20', 'D', 0.0)]",
+     "golden.landmarks.rows[15:].audit_clearance.clearance_if_trail_counted_m = [-11.5, -13.5, -9.5, -12.5, -13.5]"
+    ],
+    "id": "F07",
+    "impact": "表里的「最近路中心线距离」不是 roadField 的最近路；D 支路终点就在地标（d=0），净空为 −11.5..−13.5（接入支路是死路，可接受但口径需写明）。",
+    "ruling": "裁决：净空定义改为「到非接入 through-road（C3）的距离」；D 支路在地标 pad 边缘截断或在数据里标 terminal=true；更新 §4.1 表脚注与 §8.4 探针。",
+    "severity": "medium",
+    "title": "外环 5 地标「净空 59–107 m」忽略了以地标为端点的 D 级支路（最近中心线距离实际为 0）"
+   },
+   {
+    "evidence": [
+     "src/world/rim_veil.js:45: ceil(2π·240/2.75)=549（m12 写 548）",
+     "src/world/height.js:755-756 SURFACE_GRIP/DRAG（m12 写 753-755）",
+     "m5 docs/GDD/13-content-volume.md:28 用 0.181 km²/204 密度；m12 §1.3 用 0.179 km²（37/0.179=206.7）",
+     "旧核 246 m 圆盘 vs RIM.face 240（可驾驶半径 238.4）；m12 表 4.083 用 face 1140，而可驾驶面积按 skin 1138.4=4.0714 km²（−0.28%）",
+     "§3.2 建成区路网密度写 17.6 km/km²；复算 21.12 / 1.1247 = 18.78 km/km²（全域 5.17 ✓）"
+    ],
+    "id": "F08",
+    "impact": "均为口径/笔误级，不改变设计结论。",
+    "ruling": "统一口径：世界面积主口径=「face 圆盘 πR²」（与 m5 的 0.181 km² 一致）；skin 面积作脚注；修正 COLS 与行号。",
+    "severity": "low",
+    "title": "m12 小数字/行号偏差（COLS 548→549、height.js:753-755→755-756、锚点面积 0.179 vs 0.181）"
+   },
+   {
+    "evidence": [
+     "docs/GDD/13-content-volume.md:18,28,267-275 (M 档 3 km²→131 锚点/44 km⁻²；5 km²→26)",
+     "docs/GDD/13-content-volume.md:514 (若 4 km² 需 175 锚点或接受 33 km⁻²)",
+     "docs/GDD/06-world-map.md:74-76 (m12: 118–130 锚点、29–32 km⁻²「落在 m5 的 M–H 档区间」)",
+     "golden.anchors: cap=[118, 130], density=[28.9, 31.8], gap_to_131=[1, 13], required_at_4.083=178.3"
+    ],
+    "id": "F09",
+    "impact": "m5 没有「M–H 档」这个正式档位：M=3 km²/44 km⁻²，H=5 km²/26 km⁻²；4.083 km² 要保 M 密度需 178 锚点（m12 规划上限 130，差 1）。「150 合同」是 12 族×≥15 变体=≥180 能力的规则单数（150 单/12 族=12.5 单/族），不是 150 个点位。 若 4.083 km² 落地而锚点只有 118–130，实际密度≈M 的 66–73%；内容时长/体量承诺需同步下调（或补锚点到 175）。",
+    "ruling": "裁决：G1 前把「4.083 km²」与「131 锚点」解耦：4.083 盘按 175 锚点排内容预算，或按 m16 P2AA 1.5 km² 配 66 锚点（m5 回落 2 km²=66/km²）；删除「M–H 档」表述；报告写清 150=合同规则单数。",
+    "severity": "medium",
+    "title": "m12 锚点容量 118–130 与 m5 的 131 锚点/44 km⁻² M 档冲突（4.083 km² 密度仅 29–32）"
+   },
+   {
+    "evidence": [
+     "src/config.js:73 START pos [-22,-33.6,0.6]",
+     "docs/GDD/06-world-map.md:221-236 (§3.4 表: 旧核出生点 (−30,−30) → N 577 m/34.0 s)",
+     "golden.travel.spawn_proxy: extra=11.6 m, N=588.7 m, time=34.7 s"
+    ],
+    "id": "F10",
+    "impact": "报告把出生点写成 (−30,−30) 是格点角；真实出生点在 z=−30 街南 3.6 m、x=−22，到角点约 11.6 m。G0-a 门 ±3%（≤594.3 m）仍通过。",
+    "ruling": "W-06 的 roadNav 从真实 START 起算；表脚注注明「格点角代理，+11.6 m 到真实出生点」。",
+    "severity": "low",
+    "title": "G0-a 旧核出生点用 (−30,−30) 代理 vs 真实 START (−22,−33.6)：N 路线 577.1 → 588.7 m（+2.0%，仍在 ±3% 门内）"
+   },
+   {
+    "evidence": [
+     "docs/GDD/16-slice-15min.md:103-122 (§2.1 坐标表/关键距离), :134 (B4 冰芯四站 210 s)",
+     "golden.slice_g0a.ice_run_legs_vs_hub_plaza = [{'leg': 'science_pad->port_A', 'min_dist_to_hub_centre': 12.0, 'crosses_hub_plaza_r22': True, 'closest_point': [11.92, 1.38]}, {'leg': 'port_A->refinery', 'min_dist_to_hub_centre': 24.72, 'crosses_hub_plaza_r22': False, 'closest_point': [23.77, -6.79]}, {'leg': 'refinery->greenhouse', 'min_dist_to_hub_centre': 73.42, 'crosses_hub_plaza_r22': False, 'closest_point': [-14.53, 71.97]}]",
+     "golden.slice_g0a.ice_run_road_route: 沿 4 街绕行总长 493.3 m（vs 直线 334.6 m，+47%）"
+    ],
+    "id": "F11",
+    "impact": "科研区 (4,70)→物流港 A (16,−34) 直线在 (11.9,1.4) 距广场中心 12.0 m，穿过中央广场 r=22（hub pad (−6.77,9.98) 也在广场内）；沿 4 街绕行约 +47% 路程。",
+    "ruling": "切片 beat 的 210 s 限时按直线 334.6 m 设计（160 s 余量 50 s）；建议 W-06 roadNav 用道路图路径（≈493 m 总长）复核 6:15 送达节奏（10 m/s 下 ≈49 s 驾驶，仍有余量），或在 beat sheet 注明「允许穿广场」但广场内设施/碰撞需实测。",
+    "severity": "low",
+    "title": "冰块线路直走会穿过中央广场 r=22（行人区）；直线 334.6 m 不是可驾驶最短路径"
+   },
+   {
+    "evidence": [
+     "docs/GDD/06-world-map.md:133 (footprint 1,232 m²)",
+     "docs/GDD/06-world-map.md:143-152 (interior 536 m² = 主厅 336 + 侧厅 120 + 门厅 80)",
+     "worldPlan.draft.js HUBS: foot:[44,28], interior_m2:536"
+    ],
+    "id": "F12",
+    "impact": "44×28=1232；536=336+120+80 自查 True；内切半径 26.08 < pad 46 True 数据层两个面积字段并存易被误读为矛盾；实际是 footprint vs 逻辑内景面积。",
+    "ruling": "改名为 footprint_m2=1232 与 interior_logic_m2=536；报告 §2.3/§2.4 已写清，无需改设计。",
+    "severity": "low",
+    "title": "hub 数据 foot 44×28=1232 m² vs interior_m2 536：不是同一量（需在字段名上消歧）"
+   },
+   {
+    "evidence": [
+     "worldPlan.draft.js PETALS.reactor SE=[595.1,472.6] vs 158·polar 推导 595.16；NW=[-595.1,-472.6] vs −595.16",
+     "golden.landmarks.nearest_neighbour_deltas: {'L01': 0.0, 'L02': 0.0, 'L03': 0.0, 'L04': 0.0, 'L05': 0.0, 'L06': 0.0, 'L07': 0.0, 'L08': 0.0, 'L09': 0.0, 'L10': 0.0, 'L11': 0.0, 'L12': 0.0, 'L13': 0.0, 'L14': 0.0, 'L15': 0.0, 'L16': 0.0, 'L17': 0.1, 'L18': -0.1, 'L19': 0.0, 'L20': 0.0}"
+    ],
+    "id": "F13",
+    "impact": "均为 0.1 m 级舍入；reactor r_local=158、离瓣环 28 m（净空 23 m）6 座一致。",
+    "ruling": "统一保留 1 位小数即可，不影响验收。",
+    "severity": "low",
+    "title": "m12 语义细节：hub reactor 坐标与 GDD 表/推导有四舍五入差 0.1 m；L17/L18 最近邻差 0.1 m"
+   },
+   {
+    "evidence": [
+     "docs/GDD-refs/m12/final_metrics.py:50-54 (c1_angles 只 add atan2(sy*INTERCHANGE, s*30) 的 4 个纵向角；漏掉 atan2(s*30, sy*INTERCHANGE) 的 4 个横向角)",
+     "docs/GDD-refs/m12/worldPlan.draft.js:101-105 (road inventory 有 8 条连接道，含 connE 4 条)",
+     "在 final_metrics.py 图上 C1@9.87 / 170.13 / 189.87 / 350.13 的度数=1（只连 grid 节点），不走环线",
+     "独立全 8 连接图复算：core→hub NE 836.1/49.0s（报 975/54.3）、SE 836.1/49.0s（报 1035/58.1）、SW 776.1/45.3s（报 991/58.1）、NW 776.1/45.3s（报 975/54.3）；core→C3 E 1003.1/49.8s（报 1218/63.2）、W 943.1/46.1s（报 1158/59.5）"
+    ],
+    "id": "F14",
+    "impact": "§3.4 表 6 个条目高估 139–215 m / 5.3–13.4 s；hub↔hub 的 NE↔SW、SE↔NW 也高估 9.9 m。真实最短路线比旧表短 NE 16.6%、SE 23.8%、NW 25.6%、SW 27.7%，超 G1「6 条 hub 时间与 §3.4 表偏差 ≤15%」——不修表 G1 会误判失败。",
+    "ruling": "以 golden.travel 为准重发 §3.4 表（N/S 和 N↔NE 等多数条目不变）；修复 final_metrics.py 的 c1_angles（补 4 个横向连接角）并把 travel 表纳入 world-plan-probe 断言。",
+    "severity": "high",
+    "title": "m12 §3.4 行驶时间表被 final_metrics.py 的 C1 连接点遗漏高估：4 个 E/W 连接角未接入环线"
+   },
+   {
+    "evidence": [
+     "src/ui/guidance.js:8 `const mid=Math.ceil(RIM.face)+3, N=2*mid+1, len=N*N;`",
+     "old: mid=243, N=487, len=237,169 (=m12) → 3 数组 12 B/格 = 2.85 MB",
+     "if RIM.face→WORLD.face=1140: mid=1143, N=2287, len=5,230,369 → 62.8 MB（m12 写 2303²=5,303,809 / ~64 MB，对应 mid=1151）",
+     "radar: RADAR_R=70 → plate 覆盖 ±70 m，rover 离原点 >140 m 后整张出画（m12 §7.6 一致）"
+    ],
+    "id": "F15",
+    "impact": "结论「必须换道路图」不变；只是 m12 的 2303²/64 MB 数字应为 2287²/5.23M 格/62.8 MB。",
+    "ruling": "改 §7.6 数字；roadNav 节点 ~1,100/边 ~2,200 的方案不变（routed Dijkstra <2 ms）。",
+    "severity": "low",
+    "title": "导航栅格若直改 WORLD.face：实际 len=2287²=5,230,369，不是 m12 §7.6 的 2303²=5,303,809；内存 62.8 MB 仍不可接受"
+   },
+   {
+    "evidence": [
+     "docs/GDD/13-content-volume.md:514 (131×4/3=175)",
+     "golden.anchors.m5_line514_formula_4km2=174.7, m5_required_anchors_at_m12_area=178.3",
+     "m5 用 face 半径 240 → 0.181 km²/204 密度；m12 §1.3 用 skin 238.4 → 0.179 km²",
+     "golden.areas: face 4.0828 / skin 4.0714 km²（差 0.28%%）"
+    ],
+    "id": "F16",
+    "impact": "两套半径口径混用；锚点密度差 2–3%。",
+    "ruling": "统一主口径 face πR²；在报告里标注 skin 面积脚注；锚点需求按面积线性算（4.083→178）。",
+    "severity": "low",
+    "title": "m12 对 m5 锚点密度的两个数字口径：4 km² 需 131×4/3=175（m5）vs 按 4.083 km² 为 178；旧核 0.179 vs 0.181 km²"
+   }
+  ]
+ },
+ "fog": {
+  "cases": {
+   "3a_day": {
+    "d50_m": 815.5,
+    "rho": 0.00085,
+    "t1100": 0.393,
+    "t500": 0.654
+   },
+   "3a_dusk_extra": {
+    "d50_m": 729.6,
+    "rho": 0.00095,
+    "t1100": 0.352,
+    "t500": 0.622
+   },
+   "3a_night": {
+    "d50_m": 660.1,
+    "rho": 0.00105,
+    "t1100": 0.315,
+    "t500": 0.592
+   },
+   "old_day": {
+    "d50_m": 145.9,
+    "rho": 0.00475,
+    "t1100": 0.005,
+    "t500": 0.093
+   },
+   "old_night": {
+    "d50_m": 104.2,
+    "rho": 0.00665,
+    "t1100": 0.001,
+    "t500": 0.036
+   },
+   "storm": {
+    "d50_m": 25.9,
+    "rho": 0.0268,
+    "t1100": 0.0,
+    "t500": 0.0
+   }
+  },
+  "derived_storm_full_3a": {
+   "d50_m": 25.6,
+   "rho": 0.02705
+  },
+  "m12_reported": {
+   "3a_day": [
+    815,
+    0.65,
+    0.39
+   ],
+   "3a_night": [
+    660,
+    0.59,
+    0.32
+   ],
+   "old_day": [
+    146,
+    0.09,
+    0.01
+   ],
+   "storm": [
+    26,
+    0.0,
+    0.0
+   ]
+  },
+  "old_storm_full": {
+   "d50_m": 21.2,
+   "rho": 0.03265
+  }
+ },
+ "gates": {
+  "arc_step_deg": 1.2676,
+  "chord_between_discs_m": 5.389,
+  "disc_diameter_m": 7.2,
+  "gate_half_deg": 6.536,
+  "m12_reported": {
+   "first_arc_m": 32.3,
+   "first_surviving_deg": 7.61,
+   "gate_half_deg": 6.54,
+   "half_clear_m": 28.7,
+   "per_gate_removed": 11,
+   "remaining": 240,
+   "rim_discs": 284
+  },
+  "per_gate": {
+   "-90": {
+    "car_centre_opening_m": 54.08,
+    "first_arc_m": 32.24,
+    "first_surviving_deg": 7.606,
+    "half_clear_m": 28.64,
+    "opening_m": 57.28,
+    "removed": 11
+   },
+   "0": {
+    "car_centre_opening_m": 54.08,
+    "first_arc_m": 32.24,
+    "first_surviving_deg": 7.606,
+    "half_clear_m": 28.64,
+    "opening_m": 57.28,
+    "removed": 11
+   },
+   "180": {
+    "car_centre_opening_m": 54.08,
+    "first_arc_m": 32.24,
+    "first_surviving_deg": 7.606,
+    "half_clear_m": 28.64,
+    "opening_m": 57.28,
+    "removed": 11
+   },
+   "90": {
+    "car_centre_opening_m": 54.08,
+    "first_arc_m": 32.24,
+    "first_surviving_deg": 7.606,
+    "half_clear_m": 28.64,
+    "opening_m": 57.28,
+    "removed": 11
+   }
+  },
+  "remaining": 240,
+  "removed_total": 44,
+  "rim_discs": 284,
+  "rim_veil": {
+   "m12_claimed_old_cols": 548,
+   "new_face_cols": 2605,
+   "new_vertices_rows13": 33878,
+   "old_face_cols_actual": 549,
+   "old_vertices_rows13": 7150,
+   "tall_deg_at_1km_new": 0.802,
+   "tall_deg_at_1km_old": 0.487
+  },
+  "sealed_before_gates": true
+ },
+ "hubs": {
+  "foot_diag_lt_pad": true,
+  "hubs": [
+   {
+    "centre": [
+     0.0,
+     -640.0
+    ],
+    "district": "N",
+    "entry": [
+     0.0,
+     -594.0
+    ],
+    "entry_r_local": 46.0,
+    "foot": [
+     44.0,
+     28.0
+    ],
+    "foot_m2": 1232.0,
+    "footprint_half_diag": 26.08,
+    "id": "HN",
+    "interior_m2": 536,
+    "interior_sum": 536,
+    "pad_r": 46.0,
+    "reactor": [
+     111.7,
+     -751.7
+    ],
+    "reactor_d_loop": 28.0,
+    "reactor_r_local": 158.0,
+    "reactor_roadField": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-N"
+    }
+   },
+   {
+    "centre": [
+     554.256,
+     -320.0
+    ],
+    "district": "NE",
+    "entry": [
+     514.4,
+     -297.0
+    ],
+    "entry_r_local": 46.0,
+    "foot": [
+     44.0,
+     28.0
+    ],
+    "foot_m2": 1232.0,
+    "footprint_half_diag": 26.08,
+    "id": "HNE",
+    "interior_m2": 536,
+    "interior_sum": 536,
+    "pad_r": 46.0,
+    "reactor": [
+     706.9,
+     -279.1
+    ],
+    "reactor_d_loop": 28.0,
+    "reactor_r_local": 158.0,
+    "reactor_roadField": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-NE"
+    }
+   },
+   {
+    "centre": [
+     554.256,
+     320.0
+    ],
+    "district": "SE",
+    "entry": [
+     514.4,
+     297.0
+    ],
+    "entry_r_local": 46.0,
+    "foot": [
+     44.0,
+     28.0
+    ],
+    "foot_m2": 1232.0,
+    "footprint_half_diag": 26.08,
+    "id": "HSE",
+    "interior_m2": 536,
+    "interior_sum": 536,
+    "pad_r": 46.0,
+    "reactor": [
+     595.1,
+     472.6
+    ],
+    "reactor_d_loop": 28.0,
+    "reactor_r_local": 158.0,
+    "reactor_roadField": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-SE"
+    }
+   },
+   {
+    "centre": [
+     0.0,
+     640.0
+    ],
+    "district": "S",
+    "entry": [
+     0.0,
+     594.0
+    ],
+    "entry_r_local": 46.0,
+    "foot": [
+     44.0,
+     28.0
+    ],
+    "foot_m2": 1232.0,
+    "footprint_half_diag": 26.08,
+    "id": "HS",
+    "interior_m2": 536,
+    "interior_sum": 536,
+    "pad_r": 46.0,
+    "reactor": [
+     -111.7,
+     751.7
+    ],
+    "reactor_d_loop": 28.0,
+    "reactor_r_local": 158.0,
+    "reactor_roadField": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-S"
+    }
+   },
+   {
+    "centre": [
+     -554.256,
+     320.0
+    ],
+    "district": "SW",
+    "entry": [
+     -514.4,
+     297.0
+    ],
+    "entry_r_local": 46.0,
+    "foot": [
+     44.0,
+     28.0
+    ],
+    "foot_m2": 1232.0,
+    "footprint_half_diag": 26.08,
+    "id": "HSW",
+    "interior_m2": 536,
+    "interior_sum": 536,
+    "pad_r": 46.0,
+    "reactor": [
+     -706.9,
+     279.1
+    ],
+    "reactor_d_loop": 28.0,
+    "reactor_r_local": 158.0,
+    "reactor_roadField": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-SW"
+    }
+   },
+   {
+    "centre": [
+     -554.256,
+     -320.0
+    ],
+    "district": "NW",
+    "entry": [
+     -514.4,
+     -297.0
+    ],
+    "entry_r_local": 46.0,
+    "foot": [
+     44.0,
+     28.0
+    ],
+    "foot_m2": 1232.0,
+    "footprint_half_diag": 26.08,
+    "id": "HNW",
+    "interior_m2": 536,
+    "interior_sum": 536,
+    "pad_r": 46.0,
+    "reactor": [
+     -595.1,
+     -472.6
+    ],
+    "reactor_d_loop": 28.0,
+    "reactor_r_local": 158.0,
+    "reactor_roadField": {
+     "cls": "C",
+     "d": 28.0,
+     "id": "loop-NW"
+    }
+   }
+  ],
+  "reactor_min_clearance_to_loop_m": 23.0
+ },
+ "inputs": {
+  "docs/GDD-refs/m1/draft-firstNightData.js": "a011c7d12ff9a51c7410ab4baad7d85a1013c5a88f87510a5dae3221d3114957",
+  "docs/GDD-refs/m1/verify_output.txt": "f066f72623c39b794d711982ed4c7ec600e6ab94f4bbc39b47a88651e2a40db8",
+  "docs/GDD-refs/m12/final_metrics.py": "1f777b26ec793e50e7d987095f61712f1c4ece320f01180fce1a1a9b75ca5d30",
+  "docs/GDD-refs/m12/report.md": "7953e4f017e90c0070a0b8984fd0b4d70246894f8afd5063af2816a099e9c847",
+  "docs/GDD-refs/m12/worldPlan.draft.js": "12c7039464c1ab8f3089d8b522ab6289e8e17b60df8f1da76e85dd1c036ff088",
+  "docs/GDD-refs/m16/README.md": "17e0b8bd6990a2faedf17ed208f9a737fda5cd3fb4eab71264a4a8649488e63f",
+  "docs/GDD-refs/m16/RISK-REGISTER-3A.md": "d1162639706eccd010f3967bdf7e47b50bf80947517cec84ab53bb717f0aabec",
+  "docs/GDD/06-world-map.md": "7953e4f017e90c0070a0b8984fd0b4d70246894f8afd5063af2816a099e9c847",
+  "docs/GDD/13-content-volume.md": "b8443a3e4bc165b8d352f708001927fe6f53d2b97670e45c1aee7859959ee680",
+  "docs/GDD/15-risk-gates-redteam.md": "d1162639706eccd010f3967bdf7e47b50bf80947517cec84ab53bb717f0aabec",
+  "docs/GDD/16-slice-15min.md": "4f47aa813f4955dd8478012cc8bea8271a23529860b6c64a0d0ac46c877c45ff",
+  "docs/GDD/README.md": "5d28dc98a687c2b64de521702c7c38651da4219e454388aaaaab94d2f27b1b1d",
+  "src/config.js": "cc2a5bd5cc030c652dd1ec943a8ed240fd49ed5d49e6c73d4746b3d26417bd7b",
+  "src/expedition.js": "7f9f1db7b8f56a4e21fd22376cdb55e011fec874fa757585b3e82d4c98a0fa47",
+  "src/vehicle/physics.js": "fa1e1ef3963d3bbed17f13ec9f36ba75acfa230d94db885f10e39a3f110ea7a0",
+  "src/world/environment.js": "6698aea39e260dd4f352e229b4dbaee8d74e42591a096da81cf1f5b16ef2cd9e",
+  "src/world/frontierPlan.js": "fdb28cea518e9c536df894d363b25b509369ebf4de69aa8c3d5a1e081b8a9c07",
+  "src/world/height.js": "5ad8ef63a28d3392a88de7d1228c6174c37e6917a53992c7b6f0edad83c8b4ed",
+  "src/world/outerTerrain.js": "586a4b7489ff61223cccd89f2bda2a2c8c6138b3d4a5d2dd339cbda2722bc968",
+  "src/world/plan.js": "275790d298fb6c74830cc9311d5fab5c8c883722a69afb701cc7d7bfce4e1a23",
+  "src/world/props.js": "b4e59a21245befa4b65081d12c7a61aa2b26399cc584765e8a99f1ae663b7e20",
+  "src/world/rim_veil.js": "ef87b27065a8076539975c6fe11f446e67f8944e1629607330385970dbd614d6",
+  "src/world/storm.js": "23aa2c10ed7dc9c13e7452f9be54cb75c01ca84f0abd60c10a15bdfacc59ab25",
+  "src/world/terrain.js": "aa9074bdbc17c2a3c0b599c5553d04f60e51e78ff4436d14a4edb12e598b195e"
+ },
+ "landmarks": {
+  "c3_30deg_max": 364.3,
+  "c3_30deg_min": 80.0,
+  "c3_30deg_nearest_landmark": [
+   {
+    "angle": 0,
+    "d": 364.3,
+    "nearest": "L06"
+   },
+   {
+    "angle": 30,
+    "d": 277.1,
+    "nearest": "L17"
+   },
+   {
+    "angle": 60,
+    "d": 277.1,
+    "nearest": "L17"
+   },
+   {
+    "angle": 90,
+    "d": 291.6,
+    "nearest": "L16"
+   },
+   {
+    "angle": 120,
+    "d": 364.3,
+    "nearest": "L11"
+   },
+   {
+    "angle": 150,
+    "d": 362.3,
+    "nearest": "L12"
+   },
+   {
+    "angle": 180,
+    "d": 125.0,
+    "nearest": "L20"
+   },
+   {
+    "angle": 210,
+    "d": 362.3,
+    "nearest": "L14"
+   },
+   {
+    "angle": 240,
+    "d": 125.0,
+    "nearest": "L18"
+   },
+   {
+    "angle": 270,
+    "d": 362.4,
+    "nearest": "L05"
+   },
+   {
+    "angle": 300,
+    "d": 80.0,
+    "nearest": "L19"
+   },
+   {
+    "angle": 330,
+    "d": 362.3,
+    "nearest": "L06"
+   }
+  ],
+  "m12_reported_clearance": {
+   "L01": 7.5,
+   "L02": 7.5,
+   "L03": 7.5,
+   "L04": 5.0,
+   "L05": 5.0,
+   "L06": 5.0,
+   "L07": 5.0,
+   "L08": 5.0,
+   "L09": 5.0,
+   "L10": 5.0,
+   "L11": 5.0,
+   "L12": 5.0,
+   "L13": 5.0,
+   "L14": 5.0,
+   "L15": 5.0,
+   "L16": 12.0,
+   "L17": 12.0,
+   "L18": 12.0,
+   "L19": 12.0,
+   "L20": 12.0
+  },
+  "nearest_neighbour_deltas": {
+   "L01": 0.0,
+   "L02": 0.0,
+   "L03": 0.0,
+   "L04": 0.0,
+   "L05": 0.0,
+   "L06": 0.0,
+   "L07": 0.0,
+   "L08": 0.0,
+   "L09": 0.0,
+   "L10": 0.0,
+   "L11": 0.0,
+   "L12": 0.0,
+   "L13": 0.0,
+   "L14": 0.0,
+   "L15": 0.0,
+   "L16": 0.0,
+   "L17": 0.1,
+   "L18": -0.1,
+   "L19": 0.0,
+   "L20": 0.0
+  },
+  "nearest_neighbour_m": {
+   "L01": 252.0,
+   "L02": 252.0,
+   "L03": 252.0,
+   "L04": 340.0,
+   "L05": 340.0,
+   "L06": 340.0,
+   "L07": 340.0,
+   "L08": 340.0,
+   "L09": 340.0,
+   "L10": 340.0,
+   "L11": 340.0,
+   "L12": 340.0,
+   "L13": 340.0,
+   "L14": 340.0,
+   "L15": 340.0,
+   "L16": 417.8,
+   "L17": 387.9,
+   "L18": 478.0,
+   "L19": 436.4,
+   "L20": 478.0
+  },
+  "outer_landmark_r": {
+   "L16": 1080.0,
+   "L17": 1050.1,
+   "L18": 1085.0,
+   "L19": 1040.0,
+   "L20": 1085.0
+  },
+  "roadField_vs_table_failures": [
+   {
+    "id": "L04",
+    "reported_d": 40.0,
+    "roadField_cls": "A",
+    "roadField_d": 297.81,
+    "roadField_id": "C3"
+   },
+   {
+    "id": "L05",
+    "reported_d": 40.0,
+    "roadField_cls": "A",
+    "roadField_d": 297.81,
+    "roadField_id": "C3"
+   },
+   {
+    "id": "L10",
+    "reported_d": 40.0,
+    "roadField_cls": "A",
+    "roadField_d": 297.81,
+    "roadField_id": "C3"
+   },
+   {
+    "id": "L11",
+    "reported_d": 40.0,
+    "roadField_cls": "A",
+    "roadField_d": 297.81,
+    "roadField_id": "C3"
+   },
+   {
+    "id": "L16",
+    "reported_d": 120.0,
+    "roadField_cls": "D",
+    "roadField_d": 0.0,
+    "roadField_id": "trail-L16"
+   },
+   {
+    "id": "L17",
+    "reported_d": 90.0,
+    "roadField_cls": "D",
+    "roadField_d": 0.0,
+    "roadField_id": "trail-L17"
+   },
+   {
+    "id": "L18",
+    "reported_d": 125.0,
+    "roadField_cls": "D",
+    "roadField_d": 0.0,
+    "roadField_id": "trail-L18"
+   },
+   {
+    "id": "L19",
+    "reported_d": 80.0,
+    "roadField_cls": "D",
+    "roadField_d": 0.0,
+    "roadField_id": "trail-L19"
+   },
+   {
+    "id": "L20",
+    "reported_d": 125.0,
+    "roadField_cls": "D",
+    "roadField_d": 0.0,
+    "roadField_id": "trail-L20"
+   }
+  ],
+  "rows": [
+   {
+    "audit_clearance": {
+     "layby_centreline_dist_m": 14.81,
+     "post_layby_clearance_m": 3.81,
+     "pre_layby_clearance_m": -10.31
+    },
+    "code": "WX",
+    "collider_r": 6.0,
+    "district": "D0",
+    "id": "L01",
+    "nearest_any": {
+     "cls": "B",
+     "d": 3.19,
+     "id": "C1"
+    },
+    "nearest_edge": {
+     "cls": "B",
+     "d": 3.19,
+     "id": "C1",
+     "margin": -2.81
+    },
+    "r_global": 178.19,
+    "reported_clearance": -10.3,
+    "reported_d": 3.2,
+    "reported_hw_sh": 7.5,
+    "roadField": {
+     "cls": "B",
+     "d": 3.191,
+     "deck": 1.0,
+     "grade": 1.0,
+     "hw": 6.0,
+     "id": "C1",
+     "sh": 1.5,
+     "trail": 0.0
+    },
+    "top": 16.0,
+    "x": -126.0,
+    "z": -126.0
+   },
+   {
+    "audit_clearance": {
+     "layby_centreline_dist_m": 14.81,
+     "post_layby_clearance_m": 2.81,
+     "pre_layby_clearance_m": -11.31
+    },
+    "code": "OR",
+    "collider_r": 7.0,
+    "district": "D0",
+    "id": "L02",
+    "nearest_any": {
+     "cls": "B",
+     "d": 3.19,
+     "id": "C1"
+    },
+    "nearest_edge": {
+     "cls": "B",
+     "d": 3.19,
+     "id": "C1",
+     "margin": -2.81
+    },
+    "r_global": 178.19,
+    "reported_clearance": -11.3,
+    "reported_d": 3.2,
+    "reported_hw_sh": 7.5,
+    "roadField": {
+     "cls": "B",
+     "d": 3.191,
+     "deck": 1.0,
+     "grade": 1.0,
+     "hw": 6.0,
+     "id": "C1",
+     "sh": 1.5,
+     "trail": 0.0
+    },
+    "top": 13.0,
+    "x": 126.0,
+    "z": -126.0
+   },
+   {
+    "audit_clearance": {
+     "layby_centreline_dist_m": 14.81,
+     "post_layby_clearance_m": 1.81,
+     "pre_layby_clearance_m": -12.31
+    },
+    "code": "CR",
+    "collider_r": 8.0,
+    "district": "D0",
+    "id": "L03",
+    "nearest_any": {
+     "cls": "B",
+     "d": 3.19,
+     "id": "C1"
+    },
+    "nearest_edge": {
+     "cls": "B",
+     "d": 3.19,
+     "id": "C1",
+     "margin": -2.81
+    },
+    "r_global": 178.19,
+    "reported_clearance": -12.3,
+    "reported_d": 3.2,
+    "reported_hw_sh": 7.5,
+    "roadField": {
+     "cls": "B",
+     "d": 3.191,
+     "deck": 1.0,
+     "grade": 1.0,
+     "hw": 6.0,
+     "id": "C1",
+     "sh": 1.5,
+     "trail": 0.0
+    },
+    "top": 15.0,
+    "x": 126.0,
+    "z": 126.0
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 27.0,
+     "petal_loop_dist_m": 40.0,
+     "r_local": 170.0
+    },
+    "code": "N-A",
+    "collider_r": 8.0,
+    "district": "N",
+    "id": "L04",
+    "nearest_any": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-N"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-N",
+     "margin": 36.0
+    },
+    "r_global": 662.19,
+    "reported_clearance": 27.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "A",
+     "d": 297.807,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 9.0,
+     "id": "C3",
+     "sh": 3.0,
+     "trail": 0.0
+    },
+    "top": 22.0,
+    "x": 170.0,
+    "z": -640.0
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 29.0,
+     "petal_loop_dist_m": 40.0,
+     "r_local": 170.0
+    },
+    "code": "N-B",
+    "collider_r": 6.0,
+    "district": "N",
+    "id": "L05",
+    "nearest_any": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-N"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-N",
+     "margin": 36.0
+    },
+    "r_global": 662.19,
+    "reported_clearance": 29.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "A",
+     "d": 297.807,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 9.0,
+     "id": "C3",
+     "sh": 3.0,
+     "trail": 0.0
+    },
+    "top": 18.0,
+    "x": -170.0,
+    "z": -640.0
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 27.0,
+     "petal_loop_dist_m": 40.0,
+     "r_local": 170.0
+    },
+    "code": "NE-A",
+    "collider_r": 8.0,
+    "district": "NE",
+    "id": "L06",
+    "nearest_any": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-NE"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-NE",
+     "margin": 36.0
+    },
+    "r_global": 662.24,
+    "reported_clearance": 27.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "C",
+     "d": 40.001,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 4.0,
+     "id": "loop-NE",
+     "sh": 1.0,
+     "trail": 0.0
+    },
+    "top": 14.0,
+    "x": 639.3,
+    "z": -172.8
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 26.96,
+     "petal_loop_dist_m": 39.96,
+     "r_local": 169.96
+    },
+    "code": "NE-B",
+    "collider_r": 8.0,
+    "district": "NE",
+    "id": "L07",
+    "nearest_any": {
+     "cls": "C",
+     "d": 39.96,
+     "id": "loop-NE"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 39.96,
+     "id": "loop-NE",
+     "margin": 35.96
+    },
+    "r_global": 662.21,
+    "reported_clearance": 27.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "C",
+     "d": 39.957,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 4.0,
+     "id": "loop-NE",
+     "sh": 1.0,
+     "trail": 0.0
+    },
+    "top": 18.0,
+    "x": 469.3,
+    "z": -467.2
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 26.0,
+     "petal_loop_dist_m": 40.0,
+     "r_local": 170.0
+    },
+    "code": "SE-A",
+    "collider_r": 9.0,
+    "district": "SE",
+    "id": "L08",
+    "nearest_any": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-SE"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-SE",
+     "margin": 36.0
+    },
+    "r_global": 662.24,
+    "reported_clearance": 26.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "C",
+     "d": 40.001,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 4.0,
+     "id": "loop-SE",
+     "sh": 1.0,
+     "trail": 0.0
+    },
+    "top": 16.0,
+    "x": 639.3,
+    "z": 172.8
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 26.96,
+     "petal_loop_dist_m": 39.96,
+     "r_local": 169.96
+    },
+    "code": "SE-B",
+    "collider_r": 8.0,
+    "district": "SE",
+    "id": "L09",
+    "nearest_any": {
+     "cls": "C",
+     "d": 39.96,
+     "id": "loop-SE"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 39.96,
+     "id": "loop-SE",
+     "margin": 35.96
+    },
+    "r_global": 662.21,
+    "reported_clearance": 27.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "C",
+     "d": 39.957,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 4.0,
+     "id": "loop-SE",
+     "sh": 1.0,
+     "trail": 0.0
+    },
+    "top": 26.0,
+    "x": 469.3,
+    "z": 467.2
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 27.0,
+     "petal_loop_dist_m": 40.0,
+     "r_local": 170.0
+    },
+    "code": "S-A",
+    "collider_r": 8.0,
+    "district": "S",
+    "id": "L10",
+    "nearest_any": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-S"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-S",
+     "margin": 36.0
+    },
+    "r_global": 662.19,
+    "reported_clearance": 27.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "A",
+     "d": 297.807,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 9.0,
+     "id": "C3",
+     "sh": 3.0,
+     "trail": 0.0
+    },
+    "top": 30.0,
+    "x": 170.0,
+    "z": 640.0
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 26.0,
+     "petal_loop_dist_m": 40.0,
+     "r_local": 170.0
+    },
+    "code": "S-B",
+    "collider_r": 9.0,
+    "district": "S",
+    "id": "L11",
+    "nearest_any": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-S"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-S",
+     "margin": 36.0
+    },
+    "r_global": 662.19,
+    "reported_clearance": 26.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "A",
+     "d": 297.807,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 9.0,
+     "id": "C3",
+     "sh": 3.0,
+     "trail": 0.0
+    },
+    "top": 12.0,
+    "x": -170.0,
+    "z": 640.0
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 28.0,
+     "petal_loop_dist_m": 40.0,
+     "r_local": 170.0
+    },
+    "code": "SW-A",
+    "collider_r": 7.0,
+    "district": "SW",
+    "id": "L12",
+    "nearest_any": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-SW"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-SW",
+     "margin": 36.0
+    },
+    "r_global": 662.24,
+    "reported_clearance": 28.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "C",
+     "d": 40.001,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 4.0,
+     "id": "loop-SW",
+     "sh": 1.0,
+     "trail": 0.0
+    },
+    "top": 24.0,
+    "x": -639.3,
+    "z": 172.8
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 25.96,
+     "petal_loop_dist_m": 39.96,
+     "r_local": 169.96
+    },
+    "code": "SW-B",
+    "collider_r": 9.0,
+    "district": "SW",
+    "id": "L13",
+    "nearest_any": {
+     "cls": "C",
+     "d": 39.96,
+     "id": "loop-SW"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 39.96,
+     "id": "loop-SW",
+     "margin": 35.96
+    },
+    "r_global": 662.21,
+    "reported_clearance": 26.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "C",
+     "d": 39.957,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 4.0,
+     "id": "loop-SW",
+     "sh": 1.0,
+     "trail": 0.0
+    },
+    "top": 16.0,
+    "x": -469.3,
+    "z": 467.2
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 29.0,
+     "petal_loop_dist_m": 40.0,
+     "r_local": 170.0
+    },
+    "code": "NW-A",
+    "collider_r": 6.0,
+    "district": "NW",
+    "id": "L14",
+    "nearest_any": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-NW"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 40.0,
+     "id": "loop-NW",
+     "margin": 36.0
+    },
+    "r_global": 662.24,
+    "reported_clearance": 29.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "C",
+     "d": 40.001,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 4.0,
+     "id": "loop-NW",
+     "sh": 1.0,
+     "trail": 0.0
+    },
+    "top": 28.0,
+    "x": -639.3,
+    "z": -172.8
+   },
+   {
+    "audit_clearance": {
+     "clearance_m": 25.96,
+     "petal_loop_dist_m": 39.96,
+     "r_local": 169.96
+    },
+    "code": "NW-B",
+    "collider_r": 9.0,
+    "district": "NW",
+    "id": "L15",
+    "nearest_any": {
+     "cls": "C",
+     "d": 39.96,
+     "id": "loop-NW"
+    },
+    "nearest_edge": {
+     "cls": "C",
+     "d": 39.96,
+     "id": "loop-NW",
+     "margin": 35.96
+    },
+    "r_global": 662.21,
+    "reported_clearance": 26.0,
+    "reported_d": 40.0,
+    "reported_hw_sh": 5.0,
+    "roadField": {
+     "cls": "C",
+     "d": 39.957,
+     "deck": 0.0,
+     "grade": 0.0,
+     "hw": 4.0,
+     "id": "loop-NW",
+     "sh": 1.0,
+     "trail": 0.0
+    },
+    "top": 14.0,
+    "x": -469.3,
+    "z": -467.2
+   },
+   {
+    "audit_clearance": {
+     "c3_dist_m": 119.99,
+     "clearance_if_trail_counted_m": -11.5,
+     "clearance_to_C3_m": 99.99,
+     "trail_endpoint_dist_m": 0.0
+    },
+    "code": "RF-1",
+    "collider_r": 8.0,
+    "district": "rift",
+    "id": "L16",
+    "nearest_any": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L16"
+    },
+    "nearest_edge": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L16",
+     "margin": -3.0
+    },
+    "r_global": 1079.99,
+    "reported_clearance": 100.0,
+    "reported_d": 120.0,
+    "reported_hw_sh": 12.0,
+    "roadField": {
+     "cls": "D",
+     "d": 0.0,
+     "deck": 0.0,
+     "grade": 1.0,
+     "hw": 3.0,
+     "id": "trail-L16",
+     "sh": 0.5,
+     "trail": 1.0
+    },
+    "top": 20.0,
+    "x": 279.5,
+    "z": 1043.2
+   },
+   {
+    "audit_clearance": {
+     "c3_dist_m": 90.05,
+     "clearance_if_trail_counted_m": -13.5,
+     "clearance_to_C3_m": 68.05,
+     "trail_endpoint_dist_m": 0.0
+    },
+    "code": "RF-2",
+    "collider_r": 10.0,
+    "district": "rift",
+    "id": "L17",
+    "nearest_any": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L17"
+    },
+    "nearest_edge": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L17",
+     "margin": -3.0
+    },
+    "r_global": 1050.05,
+    "reported_clearance": 68.0,
+    "reported_d": 90.0,
+    "reported_hw_sh": 12.0,
+    "roadField": {
+     "cls": "D",
+     "d": 0.0,
+     "deck": 0.0,
+     "grade": 1.0,
+     "hw": 3.0,
+     "id": "trail-L17",
+     "sh": 0.5,
+     "trail": 1.0
+    },
+    "top": 24.0,
+    "x": 742.5,
+    "z": 742.5
+   },
+   {
+    "audit_clearance": {
+     "c3_dist_m": 124.97,
+     "clearance_if_trail_counted_m": -9.5,
+     "clearance_to_C3_m": 106.97,
+     "trail_endpoint_dist_m": 0.0
+    },
+    "code": "DS-1",
+    "collider_r": 6.0,
+    "district": "dune",
+    "id": "L18",
+    "nearest_any": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L18"
+    },
+    "nearest_edge": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L18",
+     "margin": -3.0
+    },
+    "r_global": 1084.97,
+    "reported_clearance": 107.0,
+    "reported_d": 125.0,
+    "reported_hw_sh": 12.0,
+    "roadField": {
+     "cls": "D",
+     "d": 0.0,
+     "deck": 0.0,
+     "grade": 1.0,
+     "hw": 3.0,
+     "id": "trail-L18",
+     "sh": 0.5,
+     "trail": 1.0
+    },
+    "top": 26.0,
+    "x": -542.5,
+    "z": -939.6
+   },
+   {
+    "audit_clearance": {
+     "c3_dist_m": 80.03,
+     "clearance_if_trail_counted_m": -12.5,
+     "clearance_to_C3_m": 59.03,
+     "trail_endpoint_dist_m": 0.0
+    },
+    "code": "DS-2",
+    "collider_r": 9.0,
+    "district": "dune",
+    "id": "L19",
+    "nearest_any": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L19"
+    },
+    "nearest_edge": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L19",
+     "margin": -3.0
+    },
+    "r_global": 1040.03,
+    "reported_clearance": 59.0,
+    "reported_d": 80.0,
+    "reported_hw_sh": 12.0,
+    "roadField": {
+     "cls": "D",
+     "d": 0.0,
+     "deck": 0.0,
+     "grade": 1.0,
+     "hw": 3.0,
+     "id": "trail-L19",
+     "sh": 0.5,
+     "trail": 1.0
+    },
+    "top": 10.0,
+    "x": 520.0,
+    "z": -900.7
+   },
+   {
+    "audit_clearance": {
+     "c3_dist_m": 125.0,
+     "clearance_if_trail_counted_m": -13.5,
+     "clearance_to_C3_m": 103.0,
+     "trail_endpoint_dist_m": 0.0
+    },
+    "code": "PL-1",
+    "collider_r": 10.0,
+    "district": "playa",
+    "id": "L20",
+    "nearest_any": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L20"
+    },
+    "nearest_edge": {
+     "cls": "D",
+     "d": 0.0,
+     "id": "trail-L20",
+     "margin": -3.0
+    },
+    "r_global": 1085.0,
+    "reported_clearance": 103.0,
+    "reported_d": 125.0,
+    "reported_hw_sh": 12.0,
+    "roadField": {
+     "cls": "D",
+     "d": 0.0,
+     "deck": 0.0,
+     "grade": 1.0,
+     "hw": 3.0,
+     "id": "trail-L20",
+     "sh": 0.5,
+     "trail": 1.0
+    },
+    "top": 6.0,
+    "x": -1085.0,
+    "z": 0.0
+   }
+  ]
+ },
+ "nav": {
+  "disc_radii_for_area": {
+   "1p5km2_radius_m": 690.99,
+   "3km2_radius_m": 977.2,
+   "5km2_radius_m": 1261.6
+  },
+  "guidance": {
+   "N_if_world_face": 2287,
+   "N_old": 487,
+   "bytes_if_world_face": 62764428,
+   "bytes_old_3arrays": 2846028,
+   "len_for_claimed_2303sq": 5303809,
+   "len_if_world_face": 5230369,
+   "len_old": 237169,
+   "m12_claimed_bytes": 67108864,
+   "m12_claimed_len": 5303809,
+   "mid_for_2303": 1151,
+   "mid_if_world_face": 1143,
+   "mid_old": 243
+  },
+  "radar": {
+   "HALF": 75.0,
+   "RADAR_R": 70.0,
+   "SCALE": 1.0714,
+   "SIZE": 150.0,
+   "blank_beyond_m": 140.0,
+   "plate_extent_m": 140.0
+  }
+ },
+ "repo": "repo",
+ "roads": {
+  "built_area_km2": 1.1247,
+  "by_group": {
+   "C1": {
+    "len_m": 1099.56,
+    "n": 1
+   },
+   "C2": {
+    "len_m": 2387.61,
+    "n": 1
+   },
+   "C3": {
+    "len_m": 6031.86,
+    "n": 1
+   },
+   "arterial": {
+    "len_m": 2500.0,
+    "n": 6
+   },
+   "blade": {
+    "len_m": 1280.0,
+    "n": 8
+   },
+   "connector": {
+    "len_m": 659.28,
+    "n": 8
+   },
+   "core_street": {
+    "len_m": 720.0,
+    "n": 4
+   },
+   "fork": {
+    "len_m": 319.83,
+    "n": 8
+   },
+   "layby": {
+    "len_m": 181.85,
+    "n": 12
+   },
+   "petal_loop": {
+    "len_m": 4900.88,
+    "n": 6
+   },
+   "spur": {
+    "len_m": 504.0,
+    "n": 6
+   },
+   "trail": {
+    "len_m": 540.04,
+    "n": 5
+   }
+  },
+  "density_built_km_per_km2": 18.78,
+  "density_km_per_km2": 5.17,
+  "items_total": 66,
+  "length_km": {
+   "A": 10.919,
+   "B": 4.079,
+   "C": 5.587,
+   "D": 0.54
+  },
+  "length_m": {
+   "A": 10919.47,
+   "B": 4078.66,
+   "C": 5586.74,
+   "D": 540.04
+  },
+  "loop_count": 6,
+  "m12_reported": {
+   "A": 10.92,
+   "B": 4.08,
+   "C": 5.59,
+   "D": 0.54,
+   "paved": {
+    "A": 196550,
+    "B": 48944,
+    "C": 44694,
+    "D": 3240
+   },
+   "total": 21.12
+  },
+  "old_core_network_m": 2478.83,
+  "paved_area_km2": 0.2934,
+  "paved_area_m2": {
+   "A": 196550.4,
+   "B": 48943.9,
+   "C": 44693.9,
+   "D": 3240.3
+  },
+  "ratio_new_old": 8.52,
+  "ring_count": 3,
+  "seg_count_excl_rings_loops": 57,
+  "segments_by_class": {
+   "A": 8,
+   "B": 29,
+   "C": 24,
+   "D": 5
+  },
+  "total_km": 21.125,
+  "total_m": 21124.91
+ },
+ "scale_2aa": {
+  "m16_reported": {
+   "districts_1p0": 3,
+   "p2aa_area_cap_km2": 1.5,
+   "p3a_area": "3-5 km2"
+  },
+  "p2aa": {
+   "area_cap_km2": 1.5,
+   "core_plus_2_petals_km2": 0.5165,
+   "face_for_disc_km2_1p5": 690.99,
+   "m12_4p083_is_p3a": true
+  },
+  "repaired_3km2_variant": {
+   "C2": 310.0,
+   "R_C3": 820.0,
+   "R_PETAL": 560.0,
+   "blade_in_len_m": 120.0,
+   "c2_collar_clear_m": 6.6,
+   "c2_petal_clear_m": 30.0,
+   "face": 980.0,
+   "margin_to_face": 35.0,
+   "max_outer_r": 945.0,
+   "outer_landmark_r_target": 940.0,
+   "outer_landmark_rs": {
+    "L16": 940.0,
+    "L17": 910.0,
+    "L18": 945.0,
+    "L19": 900.0,
+    "L20": 945.0
+   },
+   "trails_m": {
+    "L16": 120,
+    "L17": 90,
+    "L18": 125,
+    "L19": 80,
+    "L20": 125
+   }
+  },
+  "scaled": {
+   "C2_CUTS_PETALS": true,
+   "R_C3": 820.0,
+   "R_PETAL": 560.0,
+   "all_outer_landmarks_outside": true,
+   "area_km2": 3.0172,
+   "blade_in_len_m": 50.0,
+   "blade_out_len_m": 130.0,
+   "c2_collar_inner_r": 356.6,
+   "c2_collar_overlap_petal_m": 16.6,
+   "c2_penetration_m": 40.0,
+   "c3_collar_clear_m": 16.6,
+   "c3_margin_to_petal_outer_m": 40.0,
+   "c3_to_face_band_m": 160.0,
+   "core_r260": 0.21237166338267002,
+   "face": 980.0,
+   "outer_landmarks_outside_face": {
+    "L16": 100.0,
+    "L17": 70.1,
+    "L18": 105.0,
+    "L19": 60.0,
+    "L20": 105.0
+   },
+   "overshoot_vs_1p5_km2": 2.01,
+   "petal_gap_m": 120.0,
+   "petal_inner_global_r": 340.0,
+   "petal_outer_global_r": 780.0,
+   "petals_6_km2": 0.9123
+  }
+ },
+ "schema": "rsb.audit.b7.world.v1",
+ "slice_g0a": {
+  "all_source_pins_pass": true,
+  "blocks": {
+   "habitat": {
+    "bounds": [
+     -90,
+     -30,
+     30,
+     90
+    ],
+    "pad": [
+     -44.0,
+     62.0
+    ],
+    "pad_in_block": true,
+    "pad_inside_zone": true,
+    "pad_to_zone_centre": 16.12,
+    "zone": "habitat",
+    "zone_pos": [
+     -60.0,
+     60.0
+    ],
+    "zone_radius": 22
+   },
+   "hub": {
+    "bounds": [
+     -30,
+     30,
+     -30,
+     30
+    ],
+    "pad": [
+     -6.77,
+     9.98
+    ],
+    "pad_in_block": true,
+    "pad_inside_zone": true,
+    "pad_to_zone_centre": 12.06,
+    "zone": "hub",
+    "zone_pos": [
+     0.0,
+     0.0
+    ],
+    "zone_radius": 22
+   },
+   "motor": {
+    "bounds": [
+     -30,
+     30,
+     -90,
+     -30
+    ],
+    "pad": [
+     1.5,
+     -51.5
+    ],
+    "pad_in_block": true,
+    "pad_inside_zone": true,
+    "pad_to_zone_centre": 8.63,
+    "zone": "motor",
+    "zone_pos": [
+     0.0,
+     -60.0
+    ],
+    "zone_radius": 20
+   },
+   "science": {
+    "bounds": [
+     -30,
+     30,
+     30,
+     90
+    ],
+    "pad": [
+     4.0,
+     70.0
+    ],
+    "pad_in_block": true,
+    "pad_inside_zone": true,
+    "pad_to_zone_centre": 10.77,
+    "zone": "science",
+    "zone_pos": [
+     0.0,
+     60.0
+    ],
+    "zone_radius": 20
+   }
+  },
+  "distances": {
+   "greenhouse->night_watch": {
+    "actual": 130.7,
+    "delta": 0.04,
+    "reported": 130.7
+   },
+   "habitat_pad->science_pad": {
+    "actual": 48.7,
+    "delta": -0.04,
+    "reported": 48.7
+   },
+   "hub_pad->habitat_pad": {
+    "actual": 64.0,
+    "delta": -0.03,
+    "reported": 64.0
+   },
+   "motor_pad->science_pad": {
+    "actual": 121.5,
+    "delta": 0.03,
+    "reported": 121.5
+   },
+   "night_watch->hub_pad": {
+    "actual": 67.5,
+    "delta": 0.01,
+    "reported": 67.5
+   },
+   "port_A->refinery": {
+    "actual": 123.8,
+    "delta": -0.04,
+    "reported": 123.8
+   },
+   "refinery->greenhouse": {
+    "actual": 106.1,
+    "delta": -0.0,
+    "reported": 106.1
+   },
+   "science_pad->habitat_pad": {
+    "actual": 48.7,
+    "delta": -0.04,
+    "reported": 48.7
+   },
+   "science_pad->port_A": {
+    "actual": 104.7,
+    "delta": -0.01,
+    "reported": 104.7
+   }
+  },
+  "g0a_n_slice": {
+   "chunk_area_km2": 0.3932,
+   "chunks": 6,
+   "n_route_from_corner_m": 577.1,
+   "new_roads_m": 1285.8,
+   "reported": 1286.0,
+   "reported_area_km2": 0.39
+  },
+  "hub_watch_overlap": {
+   "overlap_note": "watch (-16,-17,r11) lies inside hub r22 (existing 1.4.0 design: viewing deck on plaza)",
+   "zone": "hub/watch"
+  },
+  "ice_run_legs_vs_hub_plaza": [
+   {
+    "closest_point": [
+     11.92,
+     1.38
+    ],
+    "crosses_hub_plaza_r22": true,
+    "leg": "science_pad->port_A",
+    "min_dist_to_hub_centre": 12.0
+   },
+   {
+    "closest_point": [
+     23.77,
+     -6.79
+    ],
+    "crosses_hub_plaza_r22": false,
+    "leg": "port_A->refinery",
+    "min_dist_to_hub_centre": 24.72
+   },
+   {
+    "closest_point": [
+     -14.53,
+     71.97
+    ],
+    "crosses_hub_plaza_r22": false,
+    "leg": "refinery->greenhouse",
+    "min_dist_to_hub_centre": 73.42
+   }
+  ],
+  "ice_run_reported_m": 334.6,
+  "ice_run_road_route": {
+   "ice_run_legs": {
+    "port_A->refinery": {
+     "offroad_attach_m": 24.1,
+     "on_road_m": 130.0,
+     "total_m": 154.1
+    },
+    "refinery->greenhouse": {
+     "offroad_attach_m": 44.0,
+     "on_road_m": 150.0,
+     "total_m": 194.0
+    },
+    "science_pad->port_A": {
+     "offroad_attach_m": 30.1,
+     "on_road_m": 115.0,
+     "total_m": 145.1
+    }
+   },
+   "ice_run_road_total_m": 493.3
+  },
+  "ice_run_straight_total_m": 334.6,
+  "other_pads_recomputed": {
+   "comms": [
+    51.0,
+    -68.0
+   ],
+   "industry": [
+    57.0,
+    80.0
+   ],
+   "launch": [
+    -56.0,
+    -43.0
+   ]
+  },
+  "pads_match_m1": true,
+  "pads_recomputed": {
+   "habitat_pad": [
+    -44.0,
+    62.0
+   ],
+   "hub_pad": [
+    -6.77,
+    9.98
+   ],
+   "motor_pad": [
+    1.5,
+    -51.5
+   ],
+   "science_pad": [
+    4.0,
+    70.0
+   ]
+  },
+  "points": {
+   "greenhouse": {
+    "d_street": 24.0,
+    "inside_street_corridor": false,
+    "inside_street_hw": false,
+    "nearest_street": "west-avenue",
+    "r": 83.74,
+    "signed_clearance_to_rim_inner_m": 156.26,
+    "x": -54.0,
+    "z": 64.0,
+    "zones": [
+     "habitat"
+    ]
+   },
+   "habitat_pad": {
+    "d_street": 14.0,
+    "inside_street_corridor": false,
+    "inside_street_hw": false,
+    "nearest_street": "west-avenue",
+    "r": 76.03,
+    "signed_clearance_to_rim_inner_m": 163.97,
+    "x": -44.0,
+    "z": 62.0,
+    "zones": [
+     "habitat"
+    ]
+   },
+   "hub_pad": {
+    "d_street": 20.02,
+    "inside_street_corridor": false,
+    "inside_street_hw": false,
+    "nearest_street": "north-street",
+    "r": 12.06,
+    "signed_clearance_to_rim_inner_m": 227.94,
+    "x": -6.77,
+    "z": 9.98,
+    "zones": [
+     "hub"
+    ]
+   },
+   "motor_pad": {
+    "d_street": 21.5,
+    "inside_street_corridor": false,
+    "inside_street_hw": false,
+    "nearest_street": "south-street",
+    "r": 51.52,
+    "signed_clearance_to_rim_inner_m": 188.48,
+    "x": 1.5,
+    "z": -51.5,
+    "zones": [
+     "motor"
+    ]
+   },
+   "night_watch": {
+    "d_street": 30.0,
+    "inside_street_corridor": false,
+    "inside_street_hw": false,
+    "nearest_street": "east-avenue",
+    "r": 60.0,
+    "signed_clearance_to_rim_inner_m": 180.0,
+    "x": 60.0,
+    "z": 0.0,
+    "zones": [
+     "night"
+    ]
+   },
+   "port_A": {
+    "d_street": 4.0,
+    "inside_street_corridor": true,
+    "inside_street_hw": true,
+    "nearest_street": "south-street",
+    "r": 37.58,
+    "signed_clearance_to_rim_inner_m": 202.42,
+    "x": 16.0,
+    "z": -34.0,
+    "zones": []
+   },
+   "refinery": {
+    "d_street": 20.0,
+    "inside_street_corridor": false,
+    "inside_street_hw": false,
+    "nearest_street": "east-avenue",
+    "r": 98.62,
+    "signed_clearance_to_rim_inner_m": 141.38,
+    "x": 50.0,
+    "z": 85.0,
+    "zones": []
+   },
+   "science_pad": {
+    "d_street": 26.0,
+    "inside_street_corridor": false,
+    "inside_street_hw": false,
+    "nearest_street": "east-avenue",
+    "r": 70.11,
+    "signed_clearance_to_rim_inner_m": 169.89,
+    "x": 4.0,
+    "z": 70.0,
+    "zones": [
+     "science"
+    ]
+   },
+   "watch_deck": {
+    "d_street": 13.0,
+    "inside_street_corridor": false,
+    "inside_street_hw": false,
+    "nearest_street": "south-street",
+    "r": 23.35,
+    "signed_clearance_to_rim_inner_m": 216.65,
+    "x": -16.0,
+    "z": -17.0,
+    "zones": [
+     "watch"
+    ]
+   }
+  },
+  "rim_check": {
+   "block_max_r": 127.28,
+   "clear_of_rim": true,
+   "clearance_to_rim_inner_m": 141.4,
+   "farthest_slice_point_r": 98.6,
+   "nearest_disc_surface_m": 141.4
+  },
+  "source_pins": {
+   "config_START": true,
+   "deliveries_greenhouse": true,
+   "deliveries_labs_8_79": true,
+   "deliveries_refinery": true,
+   "dispatch_A_16_-34": true,
+   "frontier_landmarks_3": true,
+   "frontier_lanes_pm30": true,
+   "frontier_ring_175": true,
+   "frontier_sites_4": true,
+   "grid_count_6": true,
+   "props_habitat_expr": true,
+   "props_hub_expr": true,
+   "props_motor_expr": true,
+   "props_science_expr": true,
+   "streets_exact_match": true,
+   "zones_count_is_12": true,
+   "zones_exact_match": true,
+   "zones_teleport_7": true
+  },
+  "zone_circle_overlaps_ex_wild": [
+   {
+    "a": "hub",
+    "b": "watch",
+    "d": 23.35,
+    "sum_r": 33
+   }
+  ],
+  "zones_zero_change": {
+   "draft_imports": [
+    "import { WORLD } from '../config.js';",
+    "import { RING, LANES, LANDMARKS as OLD_LANDMARKS } from './frontierPlan.js';",
+    "import { STREETS } from './plan.js';"
+   ],
+   "draft_imports_zones": false,
+   "draft_mutates_zones": false,
+   "grid_count": 6,
+   "teleport_count": 7,
+   "world_plan_exists": false,
+   "zones_count": 12,
+   "zones_sha_pinned": "cc2a5bd5cc030c65"
+  }
+ },
+ "source_audit": {
+  "claims": [
+   {
+    "actual_first": 33,
+    "claimed": "33",
+    "file": "src/config.js",
+    "hits": [
+     33
+    ],
+    "id": "config.ISLAND",
+    "status": "ok"
+   },
+   {
+    "actual_first": 43,
+    "claimed": "42-52",
+    "file": "src/config.js",
+    "hits": [
+     43
+    ],
+    "id": "config.RIM",
+    "status": "ok"
+   },
+   {
+    "actual_first": 45,
+    "claimed": "42-52",
+    "file": "src/config.js",
+    "hits": [
+     45
+    ],
+    "id": "config.RIM.face",
+    "status": "ok"
+   },
+   {
+    "actual_first": 46,
+    "claimed": "42-52",
+    "file": "src/config.js",
+    "hits": [
+     46
+    ],
+    "id": "config.RIM.arc",
+    "status": "ok"
+   },
+   {
+    "actual_first": 54,
+    "claimed": "54-71",
+    "file": "src/config.js",
+    "hits": [
+     54
+    ],
+    "id": "config.ZONES",
+    "status": "ok"
+   },
+   {
+    "actual_first": 77,
+    "claimed": "77",
+    "file": "src/config.js",
+    "hits": [
+     77
+    ],
+    "id": "config.TERRAIN",
+    "status": "ok"
+   },
+   {
+    "actual_first": 13,
+    "claimed": "13-15",
+    "file": "src/world/plan.js",
+    "hits": [
+     13
+    ],
+    "id": "plan.STREET_HW",
+    "status": "ok"
+   },
+   {
+    "actual_first": 14,
+    "claimed": "13-15",
+    "file": "src/world/plan.js",
+    "hits": [
+     14
+    ],
+    "id": "plan.PAVEMENT",
+    "status": "ok"
+   },
+   {
+    "actual_first": 15,
+    "claimed": "13-15",
+    "file": "src/world/plan.js",
+    "hits": [
+     15
+    ],
+    "id": "plan.SETBACK",
+    "status": "ok"
+   },
+   {
+    "actual_first": 16,
+    "claimed": "16",
+    "file": "src/world/plan.js",
+    "hits": [
+     16
+    ],
+    "id": "plan.CORRIDOR",
+    "status": "ok"
+   },
+   {
+    "actual_first": 27,
+    "claimed": "27",
+    "file": "src/world/plan.js",
+    "hits": [
+     27
+    ],
+    "id": "plan.MOUTH",
+    "status": "ok"
+   },
+   {
+    "actual_first": 32,
+    "claimed": "32-37",
+    "file": "src/world/plan.js",
+    "hits": [
+     32
+    ],
+    "id": "plan.STREETS",
+    "status": "ok"
+   },
+   {
+    "actual_first": 43,
+    "claimed": "43-44",
+    "file": "src/world/plan.js",
+    "hits": [
+     43
+    ],
+    "id": "plan.frontageLimit",
+    "status": "ok"
+   },
+   {
+    "actual_first": 2,
+    "claimed": "2-17",
+    "file": "src/world/frontierPlan.js",
+    "hits": [
+     2
+    ],
+    "id": "frontierPlan.RING",
+    "status": "ok"
+   },
+   {
+    "actual_first": 3,
+    "claimed": "2-17",
+    "file": "src/world/frontierPlan.js",
+    "hits": [
+     3
+    ],
+    "id": "frontierPlan.LANES",
+    "status": "ok"
+   },
+   {
+    "actual_first": 4,
+    "claimed": "4-9",
+    "file": "src/world/frontierPlan.js",
+    "hits": [
+     4
+    ],
+    "id": "frontierPlan.SITES",
+    "status": "ok"
+   },
+   {
+    "actual_first": 10,
+    "claimed": "10",
+    "file": "src/world/frontierPlan.js",
+    "hits": [
+     10
+    ],
+    "id": "frontierPlan.PODS",
+    "status": "ok"
+   },
+   {
+    "actual_first": 13,
+    "claimed": "13-17",
+    "file": "src/world/frontierPlan.js",
+    "hits": [
+     13
+    ],
+    "id": "frontierPlan.LANDMARKS",
+    "status": "ok"
+   },
+   {
+    "actual_first": 17,
+    "claimed": "7-17",
+    "file": "src/world/outerTerrain.js",
+    "hits": [
+     17
+    ],
+    "id": "outerTerrain.DATUM",
+    "status": "ok"
+   },
+   {
+    "actual_first": 22,
+    "claimed": "22-31",
+    "file": "src/world/outerTerrain.js",
+    "hits": [
+     22
+    ],
+    "id": "outerTerrain.frontierDistance",
+    "status": "ok"
+   },
+   {
+    "actual_first": 30,
+    "claimed": "30-51",
+    "file": "src/world/outerTerrain.js",
+    "hits": [
+     30
+    ],
+    "id": "outerTerrain.frontierRoute",
+    "status": "ok"
+   },
+   {
+    "actual_first": 36,
+    "claimed": "36-51",
+    "file": "src/world/outerTerrain.js",
+    "hits": [
+     36
+    ],
+    "id": "outerTerrain.stationDeck",
+    "status": "ok"
+   },
+   {
+    "actual_first": 42,
+    "claimed": "42-51",
+    "file": "src/world/outerTerrain.js",
+    "hits": [
+     42
+    ],
+    "id": "outerTerrain.frontierGrade",
+    "status": "ok"
+   },
+   {
+    "actual_first": 60,
+    "claimed": "60-81",
+    "file": "src/world/outerTerrain.js",
+    "hits": [
+     60
+    ],
+    "id": "outerTerrain.badlands",
+    "status": "ok"
+   },
+   {
+    "actual_first": 83,
+    "claimed": "83-85",
+    "file": "src/world/outerTerrain.js",
+    "hits": [
+     83
+    ],
+    "id": "outerTerrain.railPass",
+    "status": "ok"
+   },
+   {
+    "actual_first": 677,
+    "claimed": "677-685",
+    "file": "src/world/props.js",
+    "hits": [
+     677
+    ],
+    "id": "props.rimDiscs",
+    "status": "ok"
+   },
+   {
+    "actual_first": 1157,
+    "claimed": "1157",
+    "file": "src/world/props.js",
+    "hits": [
+     1157
+    ],
+    "id": "props.teleports",
+    "status": "ok"
+   },
+   {
+    "actual_first": 3044,
+    "claimed": "3044-3070",
+    "file": "src/world/props.js",
+    "hits": [
+     3044
+    ],
+    "id": "props.rimRing",
+    "status": "ok"
+   },
+   {
+    "actual_first": 1052,
+    "claimed": "3044-3070",
+    "file": "src/world/props.js",
+    "hits": [
+     1052,
+     3066
+    ],
+    "id": "props.rimReport",
+    "status": "ok"
+   },
+   {
+    "actual_first": 4,
+    "claimed": "4",
+    "file": "src/vehicle/physics.js",
+    "hits": [
+     4
+    ],
+    "id": "physics.MAX_SPEED",
+    "status": "ok"
+   },
+   {
+    "actual_first": 12,
+    "claimed": "12-15",
+    "file": "src/vehicle/physics.js",
+    "hits": [
+     12
+    ],
+    "id": "physics.RIDE",
+    "status": "ok"
+   },
+   {
+    "actual_first": 13,
+    "claimed": "12-15",
+    "file": "src/vehicle/physics.js",
+    "hits": [
+     13
+    ],
+    "id": "physics.BODY_R",
+    "status": "ok"
+   },
+   {
+    "actual_first": 15,
+    "claimed": "12-15",
+    "file": "src/vehicle/physics.js",
+    "hits": [
+     15
+    ],
+    "id": "physics.ROOF",
+    "status": "ok"
+   },
+   {
+    "actual_first": 112,
+    "claimed": "112",
+    "file": "src/vehicle/physics.js",
+    "hits": [
+     112
+    ],
+    "id": "physics.topSpeed",
+    "status": "ok"
+   },
+   {
+    "actual_first": 252,
+    "claimed": "249-278",
+    "file": "src/vehicle/physics.js",
+    "hits": [
+     252
+    ],
+    "id": "physics.collidePad",
+    "status": "ok"
+   },
+   {
+    "actual_first": 290,
+    "claimed": "289-296",
+    "file": "src/vehicle/physics.js",
+    "hits": [
+     290
+    ],
+    "id": "physics.SOFT_R",
+    "status": "ok"
+   },
+   {
+    "actual_first": 65,
+    "claimed": "57-65",
+    "file": "src/world/environment.js",
+    "hits": [
+     65
+    ],
+    "id": "environment.fogInit",
+    "status": "ok"
+   },
+   {
+    "actual_first": 188,
+    "claimed": "188",
+    "file": "src/world/environment.js",
+    "hits": [
+     188
+    ],
+    "id": "environment.fogDensity",
+    "status": "ok"
+   },
+   {
+    "actual_first": 197,
+    "claimed": "197",
+    "file": "src/world/environment.js",
+    "hits": [
+     197
+    ],
+    "id": "environment.stormAdd",
+    "status": "ok"
+   },
+   {
+    "actual_first": 14,
+    "claimed": "14",
+    "file": "src/expedition.js",
+    "hits": [
+     14
+    ],
+    "id": "expedition.slot",
+    "status": "ok"
+   },
+   {
+    "actual_first": 26,
+    "claimed": "26",
+    "file": "src/expedition.js",
+    "hits": [
+     26
+    ],
+    "id": "expedition.poseGuard",
+    "status": "ok"
+   },
+   {
+    "actual_first": 29,
+    "claimed": "29",
+    "file": "src/expedition.js",
+    "hits": [
+     29
+    ],
+    "id": "expedition.saveGame",
+    "status": "ok"
+   },
+   {
+    "actual_first": 23,
+    "claimed": "23-28",
+    "file": "src/world/storm.js",
+    "hits": [
+     23
+    ],
+    "id": "storm.HOLD",
+    "status": "ok"
+   },
+   {
+    "actual_first": 24,
+    "claimed": "23-28",
+    "file": "src/world/storm.js",
+    "hits": [
+     24
+    ],
+    "id": "storm.LEAD_SPEED",
+    "status": "ok"
+   },
+   {
+    "actual_first": 26,
+    "claimed": "23-28",
+    "file": "src/world/storm.js",
+    "hits": [
+     26
+    ],
+    "id": "storm.SPAWN",
+    "status": "ok"
+   },
+   {
+    "actual_first": 27,
+    "claimed": "23-28",
+    "file": "src/world/storm.js",
+    "hits": [
+     27
+    ],
+    "id": "storm.SLAB_TAIL",
+    "status": "ok"
+   },
+   {
+    "actual_first": 28,
+    "claimed": "23-28",
+    "file": "src/world/storm.js",
+    "hits": [
+     28
+    ],
+    "id": "storm.BAND",
+    "status": "ok"
+   },
+   {
+    "actual_first": 45,
+    "claimed": "45",
+    "file": "src/world/rim_veil.js",
+    "hits": [
+     45
+    ],
+    "id": "rim_veil.COLS",
+    "status": "ok"
+   },
+   {
+    "actual_first": 90,
+    "claimed": "90",
+    "file": "src/world/rim_veil.js",
+    "hits": [
+     90
+    ],
+    "id": "rim_veil.create",
+    "status": "ok"
+   },
+   {
+    "actual_first": 28,
+    "claimed": "28-30",
+    "file": "src/ui/chart.js",
+    "hits": [
+     28
+    ],
+    "id": "chart.EXTENT",
+    "status": "ok"
+   },
+   {
+    "actual_first": 29,
+    "claimed": "28-30",
+    "file": "src/ui/chart.js",
+    "hits": [
+     29
+    ],
+    "id": "chart.GS",
+    "status": "ok"
+   },
+   {
+    "actual_first": 46,
+    "claimed": "46",
+    "file": "src/ui/chart.js",
+    "hits": [
+     46
+    ],
+    "id": "chart.heightAt",
+    "status": "ok"
+   },
+   {
+    "actual_first": 9,
+    "claimed": "8-12",
+    "file": "src/ui/radar.js",
+    "hits": [
+     9
+    ],
+    "id": "radar.RADAR_R",
+    "status": "ok"
+   },
+   {
+    "actual_first": 10,
+    "claimed": "8-12",
+    "file": "src/ui/radar.js",
+    "hits": [
+     10
+    ],
+    "id": "radar.SIZE",
+    "status": "ok"
+   },
+   {
+    "actual_first": 130,
+    "claimed": "130-165",
+    "file": "src/ui/radar.js",
+    "hits": [
+     130
+    ],
+    "id": "radar.bakePlate",
+    "status": "ok"
+   },
+   {
+    "actual_first": 8,
+    "claimed": "8-10",
+    "file": "src/ui/guidance.js",
+    "hits": [
+     8
+    ],
+    "id": "guidance.mid",
+    "status": "ok"
+   },
+   {
+    "actual_first": 16,
+    "claimed": "16-21",
+    "file": "src/frontier.js",
+    "hits": [
+     16
+    ],
+    "id": "frontier.landmarkMask",
+    "status": "ok"
+   },
+   {
+    "actual_first": 17,
+    "claimed": "17-21",
+    "file": "src/frontier.js",
+    "hits": [
+     17
+    ],
+    "id": "frontier.scanLandmark",
+    "status": "ok"
+   },
+   {
+    "actual_first": 9,
+    "claimed": "9",
+    "file": "src/contracts.js",
+    "hits": [
+     9
+    ],
+    "id": "contracts.SOL",
+    "status": "ok"
+   },
+   {
+    "actual_first": 21,
+    "claimed": "20-24",
+    "file": "src/contracts.js",
+    "hits": [
+     21
+    ],
+    "id": "contracts.landmarkPoints",
+    "status": "ok"
+   },
+   {
+    "actual_first": 26,
+    "claimed": "26-63",
+    "file": "src/contracts.js",
+    "hits": [
+     26
+    ],
+    "id": "contracts.TEMPLATES",
+    "status": "ok"
+   },
+   {
+    "actual_first": 55,
+    "claimed": "55",
+    "file": "src/main.js",
+    "hits": [
+     55
+    ],
+    "id": "main.camera",
+    "status": "ok"
+   },
+   {
+    "actual_first": 90,
+    "claimed": "90",
+    "file": "src/main.js",
+    "hits": [
+     90
+    ],
+    "id": "main.GRID_COUNT",
+    "status": "ok"
+   },
+   {
+    "actual_first": 774,
+    "claimed": "774",
+    "file": "src/main.js",
+    "hits": [
+     774
+    ],
+    "id": "main.scanDist12",
+    "status": "ok"
+   },
+   {
+    "actual_first": 844,
+    "claimed": "838-856",
+    "file": "src/world/terrain.js",
+    "hits": [
+     844
+    ],
+    "id": "terrain.PlaneGeometry",
+    "status": "ok"
+   },
+   {
+    "actual_first": 872,
+    "claimed": "872-885",
+    "file": "src/world/terrain.js",
+    "hits": [
+     872
+    ],
+    "id": "terrain.survey",
+    "status": "ok"
+   },
+   {
+    "actual_first": 1032,
+    "claimed": "1032-1034",
+    "file": "src/world/terrain.js",
+    "hits": [
+     1032
+    ],
+    "id": "terrain.SCATTER_R",
+    "status": "ok"
+   },
+   {
+    "actual_first": 1034,
+    "claimed": "1032-1034",
+    "file": "src/world/terrain.js",
+    "hits": [
+     1034
+    ],
+    "id": "terrain.SAND_R",
+    "status": "ok"
+   },
+   {
+    "actual_first": 281,
+    "claimed": "281-345",
+    "file": "src/world/height.js",
+    "hits": [
+     281
+    ],
+    "id": "height.rimWall",
+    "status": "ok"
+   },
+   {
+    "actual_first": 348,
+    "claimed": "348-380",
+    "file": "src/world/height.js",
+    "hits": [
+     348
+    ],
+    "id": "height.rawHeight",
+    "status": "ok"
+   },
+   {
+    "actual_first": 391,
+    "claimed": "391-392",
+    "file": "src/world/height.js",
+    "hits": [
+     391
+    ],
+    "id": "height.pads",
+    "status": "ok"
+   },
+   {
+    "actual_first": 447,
+    "claimed": "447",
+    "file": "src/world/height.js",
+    "hits": [
+     447
+    ],
+    "id": "height.roads",
+    "status": "ok"
+   },
+   {
+    "actual_first": 596,
+    "claimed": "596-755",
+    "file": "src/world/height.js",
+    "hits": [
+     596
+    ],
+    "id": "height.deckAt",
+    "status": "ok"
+   },
+   {
+    "actual_first": 670,
+    "claimed": "596-755",
+    "file": "src/world/height.js",
+    "hits": [
+     670
+    ],
+    "id": "height.pavedAt",
+    "status": "ok"
+   },
+   {
+    "actual_first": 687,
+    "claimed": "596-755",
+    "file": "src/world/height.js",
+    "hits": [
+     687
+    ],
+    "id": "height.roadAt",
+    "status": "ok"
+   },
+   {
+    "actual_first": 700,
+    "claimed": "596-755",
+    "file": "src/world/height.js",
+    "hits": [
+     700
+    ],
+    "id": "height.gradedAt",
+    "status": "ok"
+   },
+   {
+    "actual_first": 724,
+    "claimed": "596-755",
+    "file": "src/world/height.js",
+    "hits": [
+     724
+    ],
+    "id": "height.surfaceAt",
+    "status": "ok"
+   },
+   {
+    "actual_first": 747,
+    "claimed": "596-755",
+    "file": "src/world/height.js",
+    "hits": [
+     747
+    ],
+    "id": "height.surfaceType",
+    "status": "ok"
+   },
+   {
+    "actual_first": 755,
+    "claimed": "753-755",
+    "file": "src/world/height.js",
+    "hits": [
+     755
+    ],
+    "id": "height.SURFACE_GRIP",
+    "status": "ok"
+   },
+   {
+    "actual_first": 756,
+    "claimed": "753-755",
+    "file": "src/world/height.js",
+    "hits": [
+     756
+    ],
+    "id": "height.SURFACE_DRAG",
+    "status": "line_mismatch"
+   },
+   {
+    "actual_first": 7,
+    "claimed": "7-14",
+    "file": "src/world/districts.js",
+    "hits": [
+     7
+    ],
+    "id": "districts.FRONTAGES",
+    "status": "ok"
+   }
+  ],
+  "m1_line_checks": [
+   {
+    "claimed": 14,
+    "hits": [
+     8
+    ],
+    "note": "m1 draft says deliveries.js:14 for refinery [50,85]",
+    "ok": false,
+    "pattern": "[50,85,'提纯站'"
+   },
+   {
+    "claimed": 8,
+    "hits": [
+     8
+    ],
+    "note": "m1 draft says deliveries.js:8 for greenhouse [-54,64]",
+    "ok": true,
+    "pattern": "[-54,64,'温室'"
+   }
+  ],
+  "mismatches": [
+   {
+    "actual_first": 756,
+    "claimed": "753-755",
+    "file": "src/world/height.js",
+    "hits": [
+     756
+    ],
+    "id": "height.SURFACE_DRAG",
+    "status": "line_mismatch"
+   }
+  ],
+  "missing": [],
+  "summary": {
+   "line_mismatch": 1,
+   "missing": 0,
+   "ok": 80,
+   "total": 81
+  }
+ },
+ "summary": {
+  "assertions_fail": [
+   "source_claims_all_ok"
+  ],
+  "assertions_pass": 60,
+  "assertions_total": 61,
+  "findings_by_severity": {
+   "high": 3,
+   "low": 7,
+   "medium": 6
+  },
+  "findings_total": 16
+ },
+ "travel": {
+  "core_to_c3": {
+   "E": {
+    "delta_m": -214.9,
+    "delta_s": -13.4,
+    "dist_m": 1003.1,
+    "reported_m": 1218,
+    "reported_s": 63.2,
+    "time_s": 49.8
+   },
+   "N": {
+    "delta_m": -0.5,
+    "delta_s": -0.0,
+    "dist_m": 1091.5,
+    "reported_m": 1092,
+    "reported_s": 75.1,
+    "time_s": 75.1
+   },
+   "S": {
+    "delta_m": -0.5,
+    "delta_s": 0.0,
+    "dist_m": 1151.5,
+    "reported_m": 1152,
+    "reported_s": 78.8,
+    "time_s": 78.8
+   },
+   "W": {
+    "delta_m": -214.9,
+    "delta_s": -13.4,
+    "dist_m": 943.1,
+    "reported_m": 1158,
+    "reported_s": 59.5,
+    "time_s": 46.1
+   }
+  },
+  "core_to_hub": {
+   "N": {
+    "delta_m": 0.1,
+    "delta_s": 0.0,
+    "dist_m": 577.1,
+    "reported_m": 577,
+    "reported_s": 34.0,
+    "time_s": 34.0
+   },
+   "NE": {
+    "delta_m": -138.9,
+    "delta_s": -5.3,
+    "dist_m": 836.1,
+    "reported_m": 975,
+    "reported_s": 54.3,
+    "time_s": 49.0
+   },
+   "NW": {
+    "delta_m": -198.9,
+    "delta_s": -9.0,
+    "dist_m": 776.1,
+    "reported_m": 975,
+    "reported_s": 54.3,
+    "time_s": 45.3
+   },
+   "S": {
+    "delta_m": 0.1,
+    "delta_s": -0.0,
+    "dist_m": 637.1,
+    "reported_m": 637,
+    "reported_s": 37.8,
+    "time_s": 37.8
+   },
+   "SE": {
+    "delta_m": -198.9,
+    "delta_s": -9.1,
+    "dist_m": 836.1,
+    "reported_m": 1035,
+    "reported_s": 58.1,
+    "time_s": 49.0
+   },
+   "SW": {
+    "delta_m": -214.9,
+    "delta_s": -12.8,
+    "dist_m": 776.1,
+    "reported_m": 991,
+    "reported_s": 58.1,
+    "time_s": 45.3
+   }
+  },
+  "hub_pairs": {
+   "N<->NE": {
+    "delta_m": -0.1,
+    "delta_s": -0.1,
+    "dist_m": 825.9,
+    "reported_m": 826,
+    "reported_s": 49,
+    "time_s": 48.9
+   },
+   "N<->NW": {
+    "delta_m": -0.1,
+    "delta_s": -0.1,
+    "dist_m": 825.9,
+    "reported_m": 826,
+    "reported_s": 49,
+    "time_s": 48.9
+   },
+   "N<->S": {
+    "delta_m": 0.2,
+    "delta_s": -0.2,
+    "dist_m": 1214.2,
+    "reported_m": 1214,
+    "reported_s": 72,
+    "time_s": 71.8
+   },
+   "N<->SE": {
+    "delta_m": -0.1,
+    "delta_s": 0.0,
+    "dist_m": 1223.9,
+    "reported_m": 1224,
+    "reported_s": 67,
+    "time_s": 67.0
+   },
+   "N<->SW": {
+    "delta_m": -0.1,
+    "delta_s": 0.0,
+    "dist_m": 1223.9,
+    "reported_m": 1224,
+    "reported_s": 67,
+    "time_s": 67.0
+   },
+   "NE<->NW": {
+    "delta_m": -0.1,
+    "delta_s": 0.2,
+    "dist_m": 1223.9,
+    "reported_m": 1224,
+    "reported_s": 69,
+    "time_s": 69.2
+   },
+   "NE<->S": {
+    "delta_m": -0.1,
+    "delta_s": 0.0,
+    "dist_m": 1223.9,
+    "reported_m": 1224,
+    "reported_s": 67,
+    "time_s": 67.0
+   },
+   "NE<->SE": {
+    "delta_m": -0.1,
+    "delta_s": 0.1,
+    "dist_m": 825.9,
+    "reported_m": 826,
+    "reported_s": 51,
+    "time_s": 51.1
+   },
+   "NE<->SW": {
+    "delta_m": -9.9,
+    "delta_s": 0.3,
+    "dist_m": 1612.1,
+    "reported_m": 1622,
+    "reported_s": 87,
+    "time_s": 87.3
+   },
+   "S<->NW": {
+    "delta_m": -0.1,
+    "delta_s": 0.0,
+    "dist_m": 1223.9,
+    "reported_m": 1224,
+    "reported_s": 67,
+    "time_s": 67.0
+   },
+   "S<->SW": {
+    "delta_m": -0.1,
+    "delta_s": -0.1,
+    "dist_m": 825.9,
+    "reported_m": 826,
+    "reported_s": 49,
+    "time_s": 48.9
+   },
+   "SE<->NW": {
+    "delta_m": -9.9,
+    "delta_s": 0.3,
+    "dist_m": 1612.1,
+    "reported_m": 1622,
+    "reported_s": 87,
+    "time_s": 87.3
+   },
+   "SE<->S": {
+    "delta_m": -0.1,
+    "delta_s": -0.1,
+    "dist_m": 825.9,
+    "reported_m": 826,
+    "reported_s": 49,
+    "time_s": 48.9
+   },
+   "SE<->SW": {
+    "delta_m": -0.1,
+    "delta_s": 0.2,
+    "dist_m": 1223.9,
+    "reported_m": 1224,
+    "reported_s": 69,
+    "time_s": 69.2
+   },
+   "SW<->NW": {
+    "delta_m": -0.1,
+    "delta_s": 0.1,
+    "dist_m": 825.9,
+    "reported_m": 826,
+    "reported_s": 51,
+    "time_s": 51.1
+   }
+  },
+  "ring_laps": {
+   "C1": {
+    "len_m": 1099.6,
+    "reported_s": 68.7,
+    "speed": 16.0,
+    "time_s": 68.7
+   },
+   "C2": {
+    "len_m": 2387.6,
+    "reported_s": 108.5,
+    "speed": 22.0,
+    "time_s": 108.5
+   },
+   "C3": {
+    "len_m": 6031.9,
+    "reported_s": 274.2,
+    "speed": 22.0,
+    "time_s": 274.2
+   },
+   "petal_loop": {
+    "len_m": 816.8,
+    "speed": 10.0,
+    "time_s": 81.7
+   }
+  },
+  "spawn_proxy": {
+   "N_true_spawn_m": 588.7,
+   "N_true_spawn_time_s": 34.7,
+   "config_START": [
+    -22.0,
+    -33.6
+   ],
+   "gate_577_pct3_upper": 594.3,
+   "off_road_extra_m": 11.6,
+   "report_uses": [
+    -30.0,
+    -30.0
+   ],
+   "within_gate": true
+  }
+ }
+}

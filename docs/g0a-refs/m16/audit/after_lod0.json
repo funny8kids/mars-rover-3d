@@ -1,0 +1,196 @@
+{
+ "file": "overhead_crane.glb",
+ "path": "docs/g0a-refs/m16/out/overhead_crane.glb",
+ "bytes": 2157616,
+ "bytes_mb": 2.158,
+ "bytes_mib": 2.058,
+ "sha256": "90274fcb8a4c67eb49ff6e84452ee9696b87c766ce13d505797c54d74c3e0d95",
+ "tris": 22780,
+ "verts": 23472,
+ "primitives": 7,
+ "draw_calls_est": 7,
+ "images": 6,
+ "image_bytes": 1355574,
+ "tex_raw_mb": 5.505,
+ "max_res": 512,
+ "geo_bytes": 794136,
+ "geo_mb": 0.794,
+ "materials": [
+  "crane_decal",
+  "crane_hazard",
+  "crane_rubber",
+  "crane_steel",
+  "light_amber",
+  "overhead_crane",
+  "overhead_crane_trim"
+ ],
+ "material_count": 7,
+ "mesh_nodes": [
+  "crane_crane_decal",
+  "crane_crane_hazard",
+  "crane_crane_rubber",
+  "crane_crane_steel",
+  "crane_light_amber",
+  "crane_overhead_crane",
+  "crane_overhead_crane_trim"
+ ],
+ "mesh_count": 7,
+ "bbox_gltf": {
+  "min": [
+   -6.245,
+   -3.91,
+   -2.0
+  ],
+  "max": [
+   6.245,
+   1.22,
+   2.0
+  ],
+  "size": [
+   12.49,
+   5.13,
+   4.0
+  ]
+ },
+ "bbox_blender": {
+  "min": [
+   -6.245,
+   -2.0,
+   -3.91
+  ],
+  "max": [
+   6.245,
+   2.0,
+   1.22
+  ],
+  "size": [
+   12.49,
+   4.0,
+   5.13
+  ]
+ },
+ "images_detail": [
+  {
+   "name": "crane_decal",
+   "w": 512,
+   "h": 128,
+   "fmt": "png",
+   "bytes": 59917
+  },
+  {
+   "name": "truss_nrm",
+   "w": 512,
+   "h": 512,
+   "fmt": "png",
+   "bytes": 258948
+  },
+  {
+   "name": "truss_col",
+   "w": 512,
+   "h": 512,
+   "fmt": "png",
+   "bytes": 263077
+  },
+  {
+   "name": "paint_rgh",
+   "w": 512,
+   "h": 512,
+   "fmt": "png",
+   "bytes": 235406
+  },
+  {
+   "name": "trim_nrm",
+   "w": 512,
+   "h": 512,
+   "fmt": "png",
+   "bytes": 280495
+  },
+  {
+   "name": "trim_col",
+   "w": 512,
+   "h": 512,
+   "fmt": "png",
+   "bytes": 257731
+  }
+ ],
+ "shells": [
+  {
+   "node": "crane_crane_decal",
+   "material": "crane_decal",
+   "tris": 24,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "crane_crane_hazard",
+   "material": "crane_hazard",
+   "tris": 648,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "crane_crane_rubber",
+   "material": "crane_rubber",
+   "tris": 1908,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "crane_crane_steel",
+   "material": "crane_steel",
+   "tris": 11068,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "crane_light_amber",
+   "material": "light_amber",
+   "tris": 188,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "crane_overhead_crane",
+   "material": "overhead_crane",
+   "tris": 4504,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "crane_overhead_crane_trim",
+   "material": "overhead_crane_trim",
+   "tris": 4440,
+   "boundary_edges": 0,
+   "nonmanifold_edges": 0
+  }
+ ],
+ "boundary_edges_total": 0,
+ "nonmanifold_edges_total": 0,
+ "gates": {
+  "pass_": true,
+  "violations": [],
+  "gates": {
+   "cc0_hero": {
+    "maxTris": 30000,
+    "maxVerts": 40000,
+    "maxKB": 5120,
+    "maxResPx": 1024,
+    "maxMats": 8,
+    "maxImgMB": 6
+   },
+   "a5": {
+    "max_tris": 42000,
+    "max_bytes": 4194304,
+    "max_tex_raw_mb": 6.0
+   },
+   "landmark_reference": {
+    "maxTris": 45000,
+    "maxVerts": 70000,
+    "maxKB": 6144,
+    "maxResPx": 1024,
+    "maxMats": 16,
+    "maxImgMB": 8
+   }
+  }
+ }
+}

@@ -1,0 +1,2296 @@
+COMMIT|13f6340|2026-09-20|🥰Violet🤗Notes😘
+
+1	0	README.md
+COMMIT|8d03867|2026-09-20|funny8kids
+
+8	0	.gitignore
+170	0	README.md
+180	0	docs/VERIFICATION.md
+-	-	docs/screenshots/00-menu.png
+-	-	docs/screenshots/01-launch-pad.png
+-	-	docs/screenshots/02-sample-field.png
+-	-	docs/screenshots/03-night-lightshow.png
+-	-	docs/screenshots/04-storm.png
+-	-	docs/screenshots/05-time-trial.png
+-	-	docs/screenshots/06-roadster.png
+97	0	index.html
+1014	0	package-lock.json
+18	0	package.json
+133	0	src/audio/audio.js
+74	0	src/camera/chase.js
+25	0	src/config.js
+125	0	src/fx/particles.js
+132	0	src/fx/post.js
+53	0	src/input.js
+839	0	src/main.js
+116	0	src/styles.css
+81	0	src/ui.js
+39	0	src/utils/noise.js
+166	0	src/vehicle/physics.js
+91	0	src/vehicle/rover.js
+111	0	src/world/environment.js
+150	0	src/world/height.js
+668	0	src/world/props.js
+108	0	src/world/sky.js
+117	0	src/world/terrain.js
+118	0	tools/cdp-audio-audit.mjs
+263	0	tools/cdp-drive-test.mjs
+20	0	tools/cdp-eval.mjs
+181	0	tools/cdp-interaction-audit.mjs
+69	0	tools/cdp-launch-frames.mjs
+51	0	tools/cdp-phase-eval.mjs
+69	0	tools/cdp-phase-shot.mjs
+61	0	tools/cdp-probe-shot.mjs
+54	0	tools/cdp-shot.mjs
+106	0	tools/cdp-touch-audit.mjs
+24	0	tools/shot-server.mjs
+2	0	vite.config.js
+COMMIT|4078b2d|2026-09-20|funny8kids
+COMMIT|657b6c6|2026-09-20|funny8kids
+
+68	8	README.md
+56	0	docs/SHOWCASE_SUBMISSION.md
+-	-	docs/screenshots/00-menu.png
+-	-	docs/screenshots/01-launch-pad.png
+-	-	docs/screenshots/02-sample-field.png
+-	-	docs/screenshots/03-night-lightshow.png
+-	-	docs/screenshots/04-storm.png
+-	-	docs/screenshots/05-time-trial.png
+-	-	docs/screenshots/06-roadster.png
+8	0	index.html
+3	1	package.json
+-	-	public/assets/comm_dish.glb
+-	-	public/assets/cryo_tank.glb
+-	-	public/assets/crystal.glb
+-	-	public/assets/gate.glb
+-	-	public/assets/greenhouse.glb
+-	-	public/assets/habitat_dome.glb
+-	-	public/assets/lamp.glb
+-	-	public/assets/lander.glb
+-	-	public/assets/launch_tower.glb
+-	-	public/assets/rock_cluster.glb
+-	-	public/assets/rover.glb
+-	-	public/assets/solar_array.glb
+-	-	public/assets/starship.glb
+3	3	src/fx/post.js
+3	3	src/main.js
+25	79	src/vehicle/rover.js
+57	0	src/world/assets.js
+2	2	src/world/environment.js
+83	156	src/world/props.js
+5	5	src/world/sky.js
+461	0	tools/blender/build_assets.py
+31	0	tools/serve.py
+54155	0	vendor/three/build/three.module.js
+292	0	vendor/three/examples/jsm/Addons.js
+116	0	vendor/three/examples/jsm/animation/AnimationClipCreator.js
+484	0	vendor/three/examples/jsm/animation/CCDIKSolver.js
+1207	0	vendor/three/examples/jsm/animation/MMDAnimationHelper.js
+1406	0	vendor/three/examples/jsm/animation/MMDPhysics.js
+208	0	vendor/three/examples/jsm/cameras/CinematicCamera.js
+114	0	vendor/three/examples/jsm/capabilities/WebGL.js
+57	0	vendor/three/examples/jsm/capabilities/WebGPU.js
+3240	0	vendor/three/examples/jsm/controls/ArcballControls.js
+410	0	vendor/three/examples/jsm/controls/DragControls.js
+337	0	vendor/three/examples/jsm/controls/FirstPersonControls.js
+332	0	vendor/three/examples/jsm/controls/FlyControls.js
+28	0	vendor/three/examples/jsm/controls/MapControls.js
+1523	0	vendor/three/examples/jsm/controls/OrbitControls.js
+171	0	vendor/three/examples/jsm/controls/PointerLockControls.js
+849	0	vendor/three/examples/jsm/controls/TrackballControls.js
+1608	0	vendor/three/examples/jsm/controls/TransformControls.js
+384	0	vendor/three/examples/jsm/csm/CSM.js
+152	0	vendor/three/examples/jsm/csm/CSMFrustum.js
+193	0	vendor/three/examples/jsm/csm/CSMHelper.js
+295	0	vendor/three/examples/jsm/csm/CSMShader.js
+422	0	vendor/three/examples/jsm/curves/CurveExtras.js
+80	0	vendor/three/examples/jsm/curves/NURBSCurve.js
+52	0	vendor/three/examples/jsm/curves/NURBSSurface.js
+542	0	vendor/three/examples/jsm/curves/NURBSUtils.js
+62	0	vendor/three/examples/jsm/curves/NURBSVolume.js
+147	0	vendor/three/examples/jsm/effects/AnaglyphEffect.js
+263	0	vendor/three/examples/jsm/effects/AsciiEffect.js
+539	0	vendor/three/examples/jsm/effects/OutlineEffect.js
+125	0	vendor/three/examples/jsm/effects/ParallaxBarrierEffect.js
+153	0	vendor/three/examples/jsm/effects/PeppersGhostEffect.js
+60	0	vendor/three/examples/jsm/effects/StereoEffect.js
+52	0	vendor/three/examples/jsm/environments/DebugEnvironment.js
+144	0	vendor/three/examples/jsm/environments/RoomEnvironment.js
+269	0	vendor/three/examples/jsm/exporters/DRACOExporter.js
+587	0	vendor/three/examples/jsm/exporters/EXRExporter.js
+3389	0	vendor/three/examples/jsm/exporters/GLTFExporter.js
+300	0	vendor/three/examples/jsm/exporters/KTX2Exporter.js
+217	0	vendor/three/examples/jsm/exporters/MMDExporter.js
+288	0	vendor/three/examples/jsm/exporters/OBJExporter.js
+530	0	vendor/three/examples/jsm/exporters/PLYExporter.js
+199	0	vendor/three/examples/jsm/exporters/STLExporter.js
+764	0	vendor/three/examples/jsm/exporters/USDZExporter.js
+69	0	vendor/three/examples/jsm/geometries/BoxLineGeometry.js
+53	0	vendor/three/examples/jsm/geometries/ConvexGeometry.js
+359	0	vendor/three/examples/jsm/geometries/DecalGeometry.js
+174	0	vendor/three/examples/jsm/geometries/InstancedPointsGeometry.js
+254	0	vendor/three/examples/jsm/geometries/ParametricGeometries.js
+139	0	vendor/three/examples/jsm/geometries/ParametricGeometry.js
+155	0	vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js
+704	0	vendor/three/examples/jsm/geometries/TeapotGeometry.js
+65	0	vendor/three/examples/jsm/geometries/TextGeometry.js
+129	0	vendor/three/examples/jsm/helpers/LightProbeHelper.js
+65	0	vendor/three/examples/jsm/helpers/LightProbeHelperGPU.js
+73	0	vendor/three/examples/jsm/helpers/OctreeHelper.js
+109	0	vendor/three/examples/jsm/helpers/PositionalAudioHelper.js
+85	0	vendor/three/examples/jsm/helpers/RectAreaLightHelper.js
+237	0	vendor/three/examples/jsm/helpers/TextureHelper.js
+96	0	vendor/three/examples/jsm/helpers/VertexNormalsHelper.js
+88	0	vendor/three/examples/jsm/helpers/VertexTangentsHelper.js
+347	0	vendor/three/examples/jsm/helpers/ViewHelper.js
+570	0	vendor/three/examples/jsm/interactive/HTMLMesh.js
+106	0	vendor/three/examples/jsm/interactive/InteractiveGroup.js
+227	0	vendor/three/examples/jsm/interactive/SelectionBox.js
+104	0	vendor/three/examples/jsm/interactive/SelectionHelper.js
+822	0	vendor/three/examples/jsm/libs/ammo.wasm.js
+-	-	vendor/three/examples/jsm/libs/ammo.wasm.wasm
+46	0	vendor/three/examples/jsm/libs/basis/README.md
+19	0	vendor/three/examples/jsm/libs/basis/basis_transcoder.js
+-	-	vendor/three/examples/jsm/libs/basis/basis_transcoder.wasm
+141	0	vendor/three/examples/jsm/libs/chevrotain.module.min.js
+32	0	vendor/three/examples/jsm/libs/draco/README.md
+34	0	vendor/three/examples/jsm/libs/draco/draco_decoder.js
+-	-	vendor/three/examples/jsm/libs/draco/draco_decoder.wasm
+33	0	vendor/three/examples/jsm/libs/draco/draco_encoder.js
+117	0	vendor/three/examples/jsm/libs/draco/draco_wasm_wrapper.js
+33	0	vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.js
+-	-	vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm
+33	0	vendor/three/examples/jsm/libs/draco/gltf/draco_encoder.js
+116	0	vendor/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js
+1792	0	vendor/three/examples/jsm/libs/ecsy.module.js
+2672	0	vendor/three/examples/jsm/libs/fflate.module.js
+1	0	vendor/three/examples/jsm/libs/ktx-parse.module.js
+8	0	vendor/three/examples/jsm/libs/lil-gui.module.min.js
+14849	0	vendor/three/examples/jsm/libs/lottie_canvas.module.js
+178	0	vendor/three/examples/jsm/libs/meshopt_decoder.module.js
+128	0	vendor/three/examples/jsm/libs/mikktspace.module.js
+11530	0	vendor/three/examples/jsm/libs/mmdparser.module.js
+397	0	vendor/three/examples/jsm/libs/motion-controllers.module.js
+14506	0	vendor/three/examples/jsm/libs/opentype.module.js
+125	0	vendor/three/examples/jsm/libs/potpack.module.js
+21	0	vendor/three/examples/jsm/libs/rhino3dm/rhino3dm.js
+16	0	vendor/three/examples/jsm/libs/rhino3dm/rhino3dm.module.js
+-	-	vendor/three/examples/jsm/libs/rhino3dm/rhino3dm.wasm
+167	0	vendor/three/examples/jsm/libs/stats.module.js
+201	0	vendor/three/examples/jsm/libs/surfaceNet.js
+876	0	vendor/three/examples/jsm/libs/tween.module.js
+1665	0	vendor/three/examples/jsm/libs/utif.module.js
+1	0	vendor/three/examples/jsm/libs/zstddec.module.js
+300	0	vendor/three/examples/jsm/lights/LightProbeGenerator.js
+91	0	vendor/three/examples/jsm/lights/RectAreaLightTexturesLib.js
+24	0	vendor/three/examples/jsm/lights/RectAreaLightUniformsLib.js
+19	0	vendor/three/examples/jsm/lines/Line2.js
+79	0	vendor/three/examples/jsm/lines/LineGeometry.js
+603	0	vendor/three/examples/jsm/lines/LineMaterial.js
+376	0	vendor/three/examples/jsm/lines/LineSegments2.js
+241	0	vendor/three/examples/jsm/lines/LineSegmentsGeometry.js
+71	0	vendor/three/examples/jsm/lines/Wireframe.js
+24	0	vendor/three/examples/jsm/lines/WireframeGeometry2.js
+20	0	vendor/three/examples/jsm/lines/webgpu/Line2.js
+376	0	vendor/three/examples/jsm/lines/webgpu/LineSegments2.js
+1764	0	vendor/three/examples/jsm/loaders/3DMLoader.js
+1480	0	vendor/three/examples/jsm/loaders/3MFLoader.js
+521	0	vendor/three/examples/jsm/loaders/AMFLoader.js
+437	0	vendor/three/examples/jsm/loaders/BVHLoader.js
+4119	0	vendor/three/examples/jsm/loaders/ColladaLoader.js
+318	0	vendor/three/examples/jsm/loaders/DDSLoader.js
+615	0	vendor/three/examples/jsm/loaders/DRACOLoader.js
+2563	0	vendor/three/examples/jsm/loaders/EXRLoader.js
+4313	0	vendor/three/examples/jsm/loaders/FBXLoader.js
+183	0	vendor/three/examples/jsm/loaders/FontLoader.js
+261	0	vendor/three/examples/jsm/loaders/GCodeLoader.js
+4725	0	vendor/three/examples/jsm/loaders/GLTFLoader.js
+115	0	vendor/three/examples/jsm/loaders/HDRCubeTextureLoader.js
+337	0	vendor/three/examples/jsm/loaders/IESLoader.js
+130	0	vendor/three/examples/jsm/loaders/KMZLoader.js
+940	0	vendor/three/examples/jsm/loaders/KTX2Loader.js
+176	0	vendor/three/examples/jsm/loaders/KTXLoader.js
+2471	0	vendor/three/examples/jsm/loaders/LDrawLoader.js
+168	0	vendor/three/examples/jsm/loaders/LUT3dlLoader.js
+153	0	vendor/three/examples/jsm/loaders/LUTCubeLoader.js
+149	0	vendor/three/examples/jsm/loaders/LUTImageLoader.js
+1052	0	vendor/three/examples/jsm/loaders/LWOLoader.js
+77	0	vendor/three/examples/jsm/loaders/LottieLoader.js
+399	0	vendor/three/examples/jsm/loaders/MD2Loader.js
+102	0	vendor/three/examples/jsm/loaders/MDDLoader.js
+2295	0	vendor/three/examples/jsm/loaders/MMDLoader.js
+568	0	vendor/three/examples/jsm/loaders/MTLLoader.js
+871	0	vendor/three/examples/jsm/loaders/MaterialXLoader.js
+686	0	vendor/three/examples/jsm/loaders/NRRDLoader.js
+907	0	vendor/three/examples/jsm/loaders/OBJLoader.js
+468	0	vendor/three/examples/jsm/loaders/PCDLoader.js
+233	0	vendor/three/examples/jsm/loaders/PDBLoader.js
+774	0	vendor/three/examples/jsm/loaders/PLYLoader.js
+251	0	vendor/three/examples/jsm/loaders/PVRLoader.js
+450	0	vendor/three/examples/jsm/loaders/RGBELoader.js
+1081	0	vendor/three/examples/jsm/loaders/RGBMLoader.js
+411	0	vendor/three/examples/jsm/loaders/STLLoader.js
+3173	0	vendor/three/examples/jsm/loaders/SVGLoader.js
+1124	0	vendor/three/examples/jsm/loaders/TDSLoader.js
+517	0	vendor/three/examples/jsm/loaders/TGALoader.js
+36	0	vendor/three/examples/jsm/loaders/TIFFLoader.js
+214	0	vendor/three/examples/jsm/loaders/TTFLoader.js
+870	0	vendor/three/examples/jsm/loaders/USDZLoader.js
+583	0	vendor/three/examples/jsm/loaders/UltraHDRLoader.js
+318	0	vendor/three/examples/jsm/loaders/VOXLoader.js
+3537	0	vendor/three/examples/jsm/loaders/VRMLLoader.js
+1237	0	vendor/three/examples/jsm/loaders/VTKLoader.js
+107	0	vendor/three/examples/jsm/loaders/XYZLoader.js
+1217	0	vendor/three/examples/jsm/loaders/lwo/IFFParser.js
+414	0	vendor/three/examples/jsm/loaders/lwo/LWO2Parser.js
+373	0	vendor/three/examples/jsm/loaders/lwo/LWO3Parser.js
+432	0	vendor/three/examples/jsm/materials/MeshGouraudMaterial.js
+144	0	vendor/three/examples/jsm/materials/MeshPostProcessingMaterial.js
+82	0	vendor/three/examples/jsm/math/Capsule.js
+36	0	vendor/three/examples/jsm/math/ColorConverter.js
+1271	0	vendor/three/examples/jsm/math/ConvexHull.js
+71	0	vendor/three/examples/jsm/math/ImprovedNoise.js
+204	0	vendor/three/examples/jsm/math/Lut.js
+250	0	vendor/three/examples/jsm/math/MeshSurfaceSampler.js
+423	0	vendor/three/examples/jsm/math/OBB.js
+546	0	vendor/three/examples/jsm/math/Octree.js
+444	0	vendor/three/examples/jsm/math/SimplexNoise.js
+519	0	vendor/three/examples/jsm/misc/ConvexObjectBreaker.js
+430	0	vendor/three/examples/jsm/misc/GPUComputationRenderer.js
+66	0	vendor/three/examples/jsm/misc/Gyroscope.js
+276	0	vendor/three/examples/jsm/misc/MD2Character.js
+576	0	vendor/three/examples/jsm/misc/MD2CharacterComplex.js
+75	0	vendor/three/examples/jsm/misc/MorphAnimMesh.js
+322	0	vendor/three/examples/jsm/misc/MorphBlendMesh.js
+324	0	vendor/three/examples/jsm/misc/ProgressiveLightMap.js
+566	0	vendor/three/examples/jsm/misc/RollerCoaster.js
+128	0	vendor/three/examples/jsm/misc/Timer.js
+202	0	vendor/three/examples/jsm/misc/TubePainter.js
+473	0	vendor/three/examples/jsm/misc/Volume.js
+229	0	vendor/three/examples/jsm/misc/VolumeSlice.js
+346	0	vendor/three/examples/jsm/modifiers/CurveModifier.js
+233	0	vendor/three/examples/jsm/modifiers/CurveModifierGPU.js
+279	0	vendor/three/examples/jsm/modifiers/EdgeSplitModifier.js
+618	0	vendor/three/examples/jsm/modifiers/SimplifyModifier.js
+307	0	vendor/three/examples/jsm/modifiers/TessellateModifier.js
+50	0	vendor/three/examples/jsm/objects/GroundedSkybox.js
+21	0	vendor/three/examples/jsm/objects/InstancedPoints.js
+397	0	vendor/three/examples/jsm/objects/Lensflare.js
+322	0	vendor/three/examples/jsm/objects/LensflareMesh.js
+1176	0	vendor/three/examples/jsm/objects/MarchingCubes.js
+264	0	vendor/three/examples/jsm/objects/Reflector.js
+352	0	vendor/three/examples/jsm/objects/ReflectorForSSRPass.js
+327	0	vendor/three/examples/jsm/objects/Refractor.js
+80	0	vendor/three/examples/jsm/objects/ShadowMesh.js
+219	0	vendor/three/examples/jsm/objects/Sky.js
+187	0	vendor/three/examples/jsm/objects/SkyMesh.js
+333	0	vendor/three/examples/jsm/objects/Water.js
+361	0	vendor/three/examples/jsm/objects/Water2.js
+158	0	vendor/three/examples/jsm/objects/Water2Mesh.js
+101	0	vendor/three/examples/jsm/objects/WaterMesh.js
+45	0	vendor/three/examples/jsm/offscreen/jank.js
+8	0	vendor/three/examples/jsm/offscreen/offscreen.js
+86	0	vendor/three/examples/jsm/offscreen/scene.js
+306	0	vendor/three/examples/jsm/physics/AmmoPhysics.js
+281	0	vendor/three/examples/jsm/physics/JoltPhysics.js
+240	0	vendor/three/examples/jsm/physics/RapierPhysics.js
+104	0	vendor/three/examples/jsm/postprocessing/AfterimagePass.js
+172	0	vendor/three/examples/jsm/postprocessing/BloomPass.js
+141	0	vendor/three/examples/jsm/postprocessing/BokehPass.js
+46	0	vendor/three/examples/jsm/postprocessing/ClearPass.js
+85	0	vendor/three/examples/jsm/postprocessing/CubeTexturePass.js
+65	0	vendor/three/examples/jsm/postprocessing/DotScreenPass.js
+231	0	vendor/three/examples/jsm/postprocessing/EffectComposer.js
+64	0	vendor/three/examples/jsm/postprocessing/FilmPass.js
+582	0	vendor/three/examples/jsm/postprocessing/GTAOPass.js
+125	0	vendor/three/examples/jsm/postprocessing/GlitchPass.js
+79	0	vendor/three/examples/jsm/postprocessing/HalftonePass.js
+108	0	vendor/three/examples/jsm/postprocessing/LUTPass.js
+104	0	vendor/three/examples/jsm/postprocessing/MaskPass.js
+639	0	vendor/three/examples/jsm/postprocessing/OutlinePass.js
+97	0	vendor/three/examples/jsm/postprocessing/OutputPass.js
+95	0	vendor/three/examples/jsm/postprocessing/Pass.js
+99	0	vendor/three/examples/jsm/postprocessing/RenderPass.js
+235	0	vendor/three/examples/jsm/postprocessing/RenderPixelatedPass.js
+168	0	vendor/three/examples/jsm/postprocessing/RenderTransitionPass.js
+334	0	vendor/three/examples/jsm/postprocessing/SAOPass.js
+199	0	vendor/three/examples/jsm/postprocessing/SMAAPass.js
+230	0	vendor/three/examples/jsm/postprocessing/SSAARenderPass.js
+414	0	vendor/three/examples/jsm/postprocessing/SSAOPass.js
+641	0	vendor/three/examples/jsm/postprocessing/SSRPass.js
+79	0	vendor/three/examples/jsm/postprocessing/SavePass.js
+77	0	vendor/three/examples/jsm/postprocessing/ShaderPass.js
+188	0	vendor/three/examples/jsm/postprocessing/TAARenderPass.js
+67	0	vendor/three/examples/jsm/postprocessing/TexturePass.js
+415	0	vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js
+235	0	vendor/three/examples/jsm/renderers/CSS2DRenderer.js
+350	0	vendor/three/examples/jsm/renderers/CSS3DRenderer.js
+918	0	vendor/three/examples/jsm/renderers/Projector.js
+556	0	vendor/three/examples/jsm/renderers/SVGRenderer.js
+89	0	vendor/three/examples/jsm/shaders/ACESFilmicToneMappingShader.js
+58	0	vendor/three/examples/jsm/shaders/AfterimageShader.js
+29	0	vendor/three/examples/jsm/shaders/BasicShader.js
+61	0	vendor/three/examples/jsm/shaders/BleachBypassShader.js
+49	0	vendor/three/examples/jsm/shaders/BlendShader.js
+145	0	vendor/three/examples/jsm/shaders/BokehShader.js
+397	0	vendor/three/examples/jsm/shaders/BokehShader2.js
+56	0	vendor/three/examples/jsm/shaders/BrightnessContrastShader.js
+52	0	vendor/three/examples/jsm/shaders/ColorCorrectionShader.js
+50	0	vendor/three/examples/jsm/shaders/ColorifyShader.js
+103	0	vendor/three/examples/jsm/shaders/ConvolutionShader.js
+45	0	vendor/three/examples/jsm/shaders/CopyShader.js
+56	0	vendor/three/examples/jsm/shaders/DOFMipMapShader.js
+171	0	vendor/three/examples/jsm/shaders/DepthLimitedBlurShader.js
+101	0	vendor/three/examples/jsm/shaders/DigitalGlitch.js
+70	0	vendor/three/examples/jsm/shaders/DotScreenShader.js
+44	0	vendor/three/examples/jsm/shaders/ExposureShader.js
+286	0	vendor/three/examples/jsm/shaders/FXAAShader.js
+59	0	vendor/three/examples/jsm/shaders/FilmShader.js
+89	0	vendor/three/examples/jsm/shaders/FocusShader.js
+96	0	vendor/three/examples/jsm/shaders/FreiChenShader.js
+424	0	vendor/three/examples/jsm/shaders/GTAOShader.js
+43	0	vendor/three/examples/jsm/shaders/GammaCorrectionShader.js
+321	0	vendor/three/examples/jsm/shaders/GodRaysShader.js
+312	0	vendor/three/examples/jsm/shaders/HalftoneShader.js
+59	0	vendor/three/examples/jsm/shaders/HorizontalBlurShader.js
+63	0	vendor/three/examples/jsm/shaders/HorizontalTiltShiftShader.js
+67	0	vendor/three/examples/jsm/shaders/HueSaturationShader.js
+58	0	vendor/three/examples/jsm/shaders/KaleidoShader.js
+64	0	vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js
+48	0	vendor/three/examples/jsm/shaders/LuminosityShader.js
+134	0	vendor/three/examples/jsm/shaders/MMDToonShader.js
+56	0	vendor/three/examples/jsm/shaders/MirrorShader.js
+55	0	vendor/three/examples/jsm/shaders/NormalMapShader.js
+85	0	vendor/three/examples/jsm/shaders/OutputShader.js
+226	0	vendor/three/examples/jsm/shaders/PoissonDenoiseShader.js
+54	0	vendor/three/examples/jsm/shaders/RGBShiftShader.js
+179	0	vendor/three/examples/jsm/shaders/SAOShader.js
+466	0	vendor/three/examples/jsm/shaders/SMAAShader.js
+300	0	vendor/three/examples/jsm/shaders/SSAOShader.js
+370	0	vendor/three/examples/jsm/shaders/SSRShader.js
+52	0	vendor/three/examples/jsm/shaders/SepiaShader.js
+92	0	vendor/three/examples/jsm/shaders/SobelOperatorShader.js
+90	0	vendor/three/examples/jsm/shaders/SubsurfaceScatteringShader.js
+45	0	vendor/three/examples/jsm/shaders/TechnicolorShader.js
+326	0	vendor/three/examples/jsm/shaders/ToonShader.js
+74	0	vendor/three/examples/jsm/shaders/TriangleBlurShader.js
+47	0	vendor/three/examples/jsm/shaders/UnpackDepthRGBAShader.js
+130	0	vendor/three/examples/jsm/shaders/VelocityShader.js
+59	0	vendor/three/examples/jsm/shaders/VerticalBlurShader.js
+63	0	vendor/three/examples/jsm/shaders/VerticalTiltShiftShader.js
+51	0	vendor/three/examples/jsm/shaders/VignetteShader.js
+289	0	vendor/three/examples/jsm/shaders/VolumeShader.js
+95	0	vendor/three/examples/jsm/shaders/WaterRefractionShader.js
+40	0	vendor/three/examples/jsm/textures/FlakesTexture.js
+270	0	vendor/three/examples/jsm/transpiler/AST.js
+983	0	vendor/three/examples/jsm/transpiler/GLSLDecoder.js
+49	0	vendor/three/examples/jsm/transpiler/ShaderToyDecoder.js
+717	0	vendor/three/examples/jsm/transpiler/TSLEncoder.js
+18	0	vendor/three/examples/jsm/transpiler/Transpiler.js
+1373	0	vendor/three/examples/jsm/utils/BufferGeometryUtils.js
+73	0	vendor/three/examples/jsm/utils/CameraUtils.js
+554	0	vendor/three/examples/jsm/utils/GeometryCompressionUtils.js
+221	0	vendor/three/examples/jsm/utils/GeometryUtils.js
+202	0	vendor/three/examples/jsm/utils/LDrawUtils.js
+313	0	vendor/three/examples/jsm/utils/SceneUtils.js
+205	0	vendor/three/examples/jsm/utils/ShadowMapViewer.js
+201	0	vendor/three/examples/jsm/utils/ShadowMapViewerGPU.js
+442	0	vendor/three/examples/jsm/utils/SkeletonUtils.js
+163	0	vendor/three/examples/jsm/utils/SortUtils.js
+99	0	vendor/three/examples/jsm/utils/TextureUtils.js
+63	0	vendor/three/examples/jsm/utils/TextureUtilsGPU.js
+165	0	vendor/three/examples/jsm/utils/UVsDebug.js
+102	0	vendor/three/examples/jsm/utils/WorkerPool.js
+232	0	vendor/three/examples/jsm/webxr/ARButton.js
+110	0	vendor/three/examples/jsm/webxr/OculusHandModel.js
+413	0	vendor/three/examples/jsm/webxr/OculusHandPointerModel.js
+38	0	vendor/three/examples/jsm/webxr/Text2D.js
+233	0	vendor/three/examples/jsm/webxr/VRButton.js
+223	0	vendor/three/examples/jsm/webxr/XRButton.js
+312	0	vendor/three/examples/jsm/webxr/XRControllerModelFactory.js
+223	0	vendor/three/examples/jsm/webxr/XREstimatedLight.js
+114	0	vendor/three/examples/jsm/webxr/XRHandMeshModel.js
+107	0	vendor/three/examples/jsm/webxr/XRHandModelFactory.js
+103	0	vendor/three/examples/jsm/webxr/XRHandPrimitiveModel.js
+100	0	vendor/three/examples/jsm/webxr/XRPlanes.js
+COMMIT|06e2c80|2026-09-20|funny8kids
+
+2	2	README.md
+7	6	docs/SHOWCASE_SUBMISSION.md
+-	-	public/assets/arch.glb
+21	0	public/assets/audio/LICENSE.txt
+-	-	public/assets/audio/highDown.ogg
+-	-	public/assets/audio/highUp.ogg
+-	-	public/assets/audio/lowDown.ogg
+-	-	public/assets/audio/pepSound1.ogg
+-	-	public/assets/audio/pepSound2.ogg
+-	-	public/assets/audio/pepSound3.ogg
+-	-	public/assets/audio/powerUp1.ogg
+-	-	public/assets/audio/powerUp3.ogg
+-	-	public/assets/audio/spaceTrash1.ogg
+-	-	public/assets/audio/threeTone1.ogg
+-	-	public/assets/audio/threeTone2.ogg
+-	-	public/assets/audio/tone1.ogg
+-	-	public/assets/audio/twoTone1.ogg
+-	-	public/assets/audio/twoTone2.ogg
+-	-	public/assets/audio/zap1.ogg
+-	-	public/assets/audio/zapThreeToneUp.ogg
+-	-	public/assets/audio/zapTwoTone.ogg
+23	0	public/assets/kenney/LICENSE-nature.txt
+23	0	public/assets/kenney/LICENSE-space.txt
+-	-	public/assets/kenney/nature/cliff_blockCave_rock.glb
+-	-	public/assets/kenney/nature/cliff_blockSlope_rock.glb
+-	-	public/assets/kenney/nature/cliff_block_rock.glb
+-	-	public/assets/kenney/nature/cliff_corner_rock.glb
+-	-	public/assets/kenney/nature/rock_largeA.glb
+-	-	public/assets/kenney/nature/rock_largeB.glb
+-	-	public/assets/kenney/nature/rock_largeC.glb
+-	-	public/assets/kenney/nature/rock_largeD.glb
+-	-	public/assets/kenney/nature/rock_smallA.glb
+-	-	public/assets/kenney/nature/rock_smallB.glb
+-	-	public/assets/kenney/nature/rock_smallC.glb
+-	-	public/assets/kenney/nature/rock_smallD.glb
+-	-	public/assets/kenney/nature/rock_smallE.glb
+-	-	public/assets/kenney/nature/rock_smallF.glb
+-	-	public/assets/kenney/nature/rock_smallFlatA.glb
+-	-	public/assets/kenney/nature/rock_smallFlatB.glb
+-	-	public/assets/kenney/nature/rock_smallFlatC.glb
+-	-	public/assets/kenney/nature/rock_smallG.glb
+-	-	public/assets/kenney/nature/rock_smallH.glb
+-	-	public/assets/kenney/nature/rock_smallI.glb
+-	-	public/assets/kenney/space/alien.glb
+-	-	public/assets/kenney/space/astronautA.glb
+-	-	public/assets/kenney/space/barrel.glb
+-	-	public/assets/kenney/space/barrels.glb
+-	-	public/assets/kenney/space/barrels_rail.glb
+-	-	public/assets/kenney/space/corridor.glb
+-	-	public/assets/kenney/space/corridor_corner.glb
+-	-	public/assets/kenney/space/corridor_cross.glb
+-	-	public/assets/kenney/space/corridor_end.glb
+-	-	public/assets/kenney/space/corridor_roof.glb
+-	-	public/assets/kenney/space/corridor_split.glb
+-	-	public/assets/kenney/space/corridor_window.glb
+-	-	public/assets/kenney/space/craft_cargoA.glb
+-	-	public/assets/kenney/space/craft_speederA.glb
+-	-	public/assets/kenney/space/craterLarge.glb
+-	-	public/assets/kenney/space/desk_computer.glb
+-	-	public/assets/kenney/space/gate_complex.glb
+-	-	public/assets/kenney/space/gate_simple.glb
+-	-	public/assets/kenney/space/hangar_largeA.glb
+-	-	public/assets/kenney/space/hangar_largeB.glb
+-	-	public/assets/kenney/space/hangar_roundA.glb
+-	-	public/assets/kenney/space/hangar_smallA.glb
+-	-	public/assets/kenney/space/machine_generator.glb
+-	-	public/assets/kenney/space/machine_generatorLarge.glb
+-	-	public/assets/kenney/space/machine_wireless.glb
+-	-	public/assets/kenney/space/meteor_half.glb
+-	-	public/assets/kenney/space/monorail_trackStraight.glb
+-	-	public/assets/kenney/space/monorail_trackSupport.glb
+-	-	public/assets/kenney/space/monorail_trainFront.glb
+-	-	public/assets/kenney/space/pipe_corner.glb
+-	-	public/assets/kenney/space/pipe_split.glb
+-	-	public/assets/kenney/space/pipe_straight.glb
+-	-	public/assets/kenney/space/pipe_supportLow.glb
+-	-	public/assets/kenney/space/platform_center.glb
+-	-	public/assets/kenney/space/platform_corner.glb
+-	-	public/assets/kenney/space/platform_high.glb
+-	-	public/assets/kenney/space/platform_large.glb
+-	-	public/assets/kenney/space/platform_low.glb
+-	-	public/assets/kenney/space/platform_straight.glb
+-	-	public/assets/kenney/space/rail.glb
+-	-	public/assets/kenney/space/rail_corner.glb
+-	-	public/assets/kenney/space/rock_crystalsLargeA.glb
+-	-	public/assets/kenney/space/rock_largeA.glb
+-	-	public/assets/kenney/space/rock_largeB.glb
+-	-	public/assets/kenney/space/rocket_baseA.glb
+-	-	public/assets/kenney/space/rocket_baseB.glb
+-	-	public/assets/kenney/space/rocket_finsA.glb
+-	-	public/assets/kenney/space/rocket_finsB.glb
+-	-	public/assets/kenney/space/rocket_fuelA.glb
+-	-	public/assets/kenney/space/rocket_fuelB.glb
+-	-	public/assets/kenney/space/rocket_sidesA.glb
+-	-	public/assets/kenney/space/rocket_sidesB.glb
+-	-	public/assets/kenney/space/rocket_topA.glb
+-	-	public/assets/kenney/space/rocket_topB.glb
+-	-	public/assets/kenney/space/rocks_smallA.glb
+-	-	public/assets/kenney/space/rocks_smallB.glb
+-	-	public/assets/kenney/space/rover.glb
+-	-	public/assets/kenney/space/satelliteDish.glb
+-	-	public/assets/kenney/space/satelliteDish_detailed.glb
+-	-	public/assets/kenney/space/stairs.glb
+-	-	public/assets/kenney/space/structure.glb
+-	-	public/assets/kenney/space/structure_detailed.glb
+-	-	public/assets/kenney/space/supports_high.glb
+-	-	public/assets/kenney/space/supports_low.glb
+-	-	public/assets/kenney/space/terrain.glb
+-	-	public/assets/kenney/space/terrain_ramp.glb
+-	-	public/assets/kenney/space/terrain_rampLarge.glb
+-	-	public/assets/kenney/space/terrain_roadCorner.glb
+-	-	public/assets/kenney/space/terrain_roadStraight.glb
+-	-	public/assets/kenney/space/terrain_side.glb
+-	-	public/assets/kenney/space/turret_single.glb
+-	-	public/assets/rover.glb
+-	-	public/assets/teleport_pad.glb
+102	49	src/audio/audio.js
+23	14	src/config.js
+152	35	src/main.js
+29	0	src/styles.css
+4	2	src/world/assets.js
+6	4	src/world/environment.js
+47	79	src/world/height.js
+444	484	src/world/props.js
+46	61	src/world/terrain.js
+262	0	tools/blender/build_heroes.py
+COMMIT|905a48d|2026-09-20|funny8kids
+
+7	2	src/camera/chase.js
+60	0	src/fx/skids.js
+56	16	src/input.js
+15	4	src/main.js
+36	11	src/vehicle/physics.js
+3	2	src/world/props.js
+25	4	src/world/terrain.js
+COMMIT|cb7d214|2026-09-20|funny8kids
+
+11	8	src/fx/post.js
+2	1	src/main.js
+5	5	src/world/environment.js
+COMMIT|2905925|2026-09-20|funny8kids
+
+27	0	src/main.js
+34	1	src/world/props.js
+COMMIT|53c7718|2026-09-20|funny8kids
+
+5	0	index.html
+202	39	src/main.js
+16	0	src/styles.css
+30	0	src/ui.js
+11	7	src/world/environment.js
+49	1	src/world/props.js
+30	1	src/world/sky.js
+COMMIT|671698c|2026-09-20|funny8kids
+
+-	-	public/assets/arch.glb
+-	-	public/assets/rover.glb
+-	-	public/assets/teleport_pad.glb
+22	6	src/world/props.js
+COMMIT|48a7ed5|2026-09-21|funny8kids
+
+3	0	.gitignore
+-	-	public/assets/cryo_tank.glb
+-	-	public/assets/crystal.glb
+-	-	public/assets/greenhouse.glb
+-	-	public/assets/habitat_dome.glb
+-	-	public/assets/lamp.glb
+-	-	public/assets/lander.glb
+-	-	public/assets/launch_tower.glb
+-	-	public/assets/starship.glb
+16	8	src/fx/particles.js
+8	3	src/fx/post.js
+37	4	src/main.js
+7	3	src/world/environment.js
+103	40	src/world/props.js
+1	1	src/world/sky.js
+1353	0	tools/blender/build_base_showcase.py
+3430	0	tools/blender/build_base_v2.py
+1237	0	tools/blender/build_showcase.py
+COMMIT|220b0e3|2026-09-21|funny8kids
+
+77	0	src/world/merge.js
+23	4	src/world/props.js
+COMMIT|8034a90|2026-09-21|funny8kids
+
+2	2	src/main.js
+2	2	src/world/environment.js
+3	1	src/world/sky.js
+8	5	src/world/terrain.js
+COMMIT|948a6c1|2026-09-21|funny8kids
+
+17	0	src/main.js
+24	3	src/world/assets.js
+10	2	src/world/environment.js
+30	4	src/world/props.js
+3	1	src/world/terrain.js
+COMMIT|8cc8f80|2026-09-21|funny8kids
+
+-	-	public/assets/arch.glb
+-	-	public/assets/crystal.glb
+-	-	public/assets/gantry_service.glb
+-	-	public/assets/habitat_dome.glb
+6	4	src/config.js
+4	1	src/fx/particles.js
+41	19	src/fx/post.js
+21	3	src/fx/skids.js
+54	28	src/main.js
+20	4	src/world/assets.js
+21	13	src/world/environment.js
+14	0	src/world/height.js
+851	46	src/world/props.js
+50	1	src/world/sky.js
+114	0	src/world/surface_detail.js
+367	48	src/world/terrain.js
+433	0	tools/blender/build_gantry.py
+282	87	tools/blender/build_showcase.py
+COMMIT|fd720b3|2026-09-21|funny8kids
+
+29	7	src/world/terrain.js
+COMMIT|8053f98|2026-09-21|funny8kids
+
+4	1	src/main.js
+COMMIT|900c942|2026-09-21|funny8kids
+
+6	1	src/main.js
+22	0	src/vehicle/rover.js
+9	2	src/world/props.js
+COMMIT|6ed2c81|2026-09-21|funny8kids
+
+4	0	src/vehicle/rover.js
+1	0	src/world/props.js
+COMMIT|ee7fcd7|2026-09-21|funny8kids
+
+6	2	src/main.js
+1	1	src/world/props.js
+COMMIT|84e0d4b|2026-09-21|funny8kids
+
+10	2	src/main.js
+2	2	src/world/props.js
+COMMIT|3293839|2026-09-21|funny8kids
+
+3	0	src/main.js
+7	0	src/world/props.js
+COMMIT|67bea07|2026-09-21|funny8kids
+
+7	0	src/world/props.js
+COMMIT|4018511|2026-09-21|funny8kids
+
+2	0	src/main.js
+29	10	src/vehicle/physics.js
+COMMIT|24d8fb3|2026-09-21|funny8kids
+
+20	10	src/vehicle/physics.js
+COMMIT|cb7c41a|2026-09-21|funny8kids
+
+24	18	src/config.js
+2	0	src/main.js
+7	5	src/world/height.js
+119	0	src/world/plan.js
+287	114	src/world/props.js
+COMMIT|47aff1e|2026-09-21|funny8kids
+
+23	0	src/main.js
+21	25	src/world/props.js
+316	0	src/world/starship.js
+COMMIT|9186b1a|2026-09-21|funny8kids
+
+0	1	index.html
+22	18	src/main.js
+0	2	src/styles.css
+1	4	src/ui.js
+67	3	src/world/props.js
+210	0	src/world/vehicles.js
+COMMIT|837bc47|2026-09-21|funny8kids
+
+2	4	index.html
+6	4	src/config.js
+248	0	src/i18n.js
+43	33	src/main.js
+9	3	src/styles.css
+24	12	src/ui.js
+COMMIT|37d24da|2026-09-21|funny8kids
+
+5	1	src/world/props.js
+COMMIT|482ff0a|2026-09-21|funny8kids
+
+4	0	src/i18n.js
+17	6	src/main.js
+2	1	src/ui.js
+46	16	src/world/props.js
+COMMIT|89f2640|2026-09-21|funny8kids
+
+1	0	assets
+-	-	public/assets/astronaut.glb
+-	-	public/assets/starship.glb
+-	-	public/assets/starship_stack.glb
+21	23	src/world/props.js
+0	316	src/world/starship.js
+275	0	tools/blender/build_astronaut.py
+321	0	tools/blender/build_starship.py
+89	0	tools/blender/preview.py
+501	0	tools/blender/rsbkit.py
+204	0	tools/blender/rsbtex.py
+88	0	tools/pivot_audit.py
+COMMIT|cddf229|2026-09-21|funny8kids
+
+-	-	public/assets/crew_rover.glb
+-	-	public/assets/optimus_bot.glb
+14	18	src/world/props.js
+0	210	src/world/vehicles.js
+470	0	tools/blender/build_vehicles.py
+15	0	tools/blender/rsbkit.py
+64	2	tools/blender/rsbtex.py
+COMMIT|02bd4d2|2026-09-21|funny8kids
+
+-	-	public/assets/watch_deck.glb
+11	108	src/world/props.js
+264	0	tools/blender/build_watch_deck.py
+62	1	tools/blender/rsbtex.py
+COMMIT|ef8606d|2026-09-21|funny8kids
+
+-	-	public/assets/spaceport_gate.glb
+20	86	src/world/props.js
+210	0	tools/blender/build_gate.py
+6	0	tools/blender/rsbtex.py
+COMMIT|216ebef|2026-09-21|funny8kids
+
+-	-	public/assets/hub_plaza.glb
+13	23	src/world/props.js
+113	0	tools/blender/build_plaza.py
+4	0	tools/blender/rsbtex.py
+COMMIT|e7af4cd|2026-09-21|funny8kids
+
+-	-	public/assets/reactor_tap.glb
+12	54	src/world/props.js
+155	0	tools/blender/build_tap.py
+6	0	tools/blender/rsbtex.py
+COMMIT|7f818cb|2026-09-21|funny8kids
+
+-	-	public/assets/lox_stand.glb
+-	-	public/assets/roadster.glb
+10	54	src/world/props.js
+146	0	tools/blender/build_lox.py
+224	0	tools/blender/build_roadster.py
+10	0	tools/blender/rsbtex.py
+COMMIT|b840e98|2026-09-22|funny8kids
+
+224	4	src/main.js
+COMMIT|288b8ba|2026-09-22|funny8kids
+
+253	0	src/main.js
+14	4	src/world/props.js
+COMMIT|da3f615|2026-09-22|funny8kids
+
+3	0	src/i18n.js
+226	2	src/main.js
+COMMIT|deb93b9|2026-09-22|funny8kids
+
+80	13	src/main.js
+65	1	src/world/props.js
+COMMIT|5e29e7e|2026-09-22|funny8kids
+
+21	4	src/fx/post.js
+COMMIT|89f4c8b|2026-09-22|funny8kids
+
+17	0	src/vehicle/rover.js
+COMMIT|912f2ba|2026-09-22|funny8kids
+
+30	1	src/world/assets.js
+22	11	src/world/props.js
+COMMIT|58da021|2026-09-22|funny8kids
+
+11	2	src/world/surface_detail.js
+COMMIT|3f46f56|2026-09-22|funny8kids
+
+308	0	src/fx/depth_ao.js
+23	18	src/fx/post.js
+COMMIT|08ab2d4|2026-09-22|funny8kids
+
+-	-	public/assets/barrier_kit.glb
+28	11	src/world/props.js
+170	0	tools/blender/build_barriers.py
+56	3	tools/blender/rsbtex.py
+COMMIT|a2745af|2026-09-22|funny8kids
+
+-	-	public/assets/flag_mast.glb
+15	17	src/world/props.js
+152	0	tools/blender/build_flagmast.py
+COMMIT|9aa012c|2026-09-22|funny8kids
+
+-	-	public/assets/hazard_sign.glb
+21	8	src/world/props.js
+172	0	tools/blender/build_hazard_sign.py
+125	0	tools/blender/rsbtex.py
+COMMIT|3601a73|2026-09-22|funny8kids
+
+-	-	public/assets/telemetry_board.glb
+28	12	src/world/props.js
+226	0	tools/blender/build_telemetry_board.py
+COMMIT|e116085|2026-09-22|funny8kids
+
+-	-	public/assets/feeder_pillar.glb
+19	0	src/world/assets.js
+5	1	src/world/plan.js
+69	34	src/world/props.js
+203	0	tools/blender/build_feeder_pillar.py
+COMMIT|0620644|2026-09-22|funny8kids
+
+-	-	public/assets/hab_link.glb
+-	-	public/assets/habitat_dome.glb
+16	3	src/main.js
+160	3	src/world/height.js
+124	72	src/world/props.js
+71	39	src/world/terrain.js
+456	1	tools/blender/build_base_v2.py
+211	0	tools/blender/build_hab_link.py
+153	0	tools/door_bearing.py
+COMMIT|6da08ec|2026-09-22|funny8kids
+
+77	17	src/fx/particles.js
+11	1	src/fx/post.js
+61	17	src/main.js
+116	29	src/world/environment.js
+35	9	src/world/sky.js
+394	0	src/world/storm.js
+COMMIT|47b1e35|2026-09-22|funny8kids
+
+12	3	src/audio/audio.js
+47	4	src/main.js
+42	7	src/vehicle/physics.js
+40	1	src/vehicle/rover.js
+COMMIT|aca2b59|2026-09-22|funny8kids
+
+-	-	public/assets/rim_rock.glb
+8	1	src/world/assets.js
+53	0	src/world/plan.js
+102	7	src/world/props.js
+28	0	src/world/rim_rock.js
+293	0	tools/blender/build_rimrock.py
+101	0	tools/blender/rsbtex.py
+COMMIT|67ec15a|2026-09-22|funny8kids
+
+45	3	src/main.js
+COMMIT|7330697|2026-09-22|funny8kids
+
+-	-	public/assets/rim_rock.glb
+5	3	src/main.js
+18	3	src/world/rim_rock.js
+118	21	src/world/terrain.js
+82	24	tools/blender/build_rimrock.py
+COMMIT|92ec667|2026-09-22|funny8kids
+
+78	37	src/world/terrain.js
+COMMIT|cfb3dcc|2026-09-22|funny8kids
+
+28	10	src/world/terrain.js
+COMMIT|6c4ac9a|2026-09-22|funny8kids
+
+7	2	src/i18n.js
+31	33	src/main.js
+7	3	src/styles.css
+510	0	src/ui/chart.js
+COMMIT|f0a18a3|2026-09-22|funny8kids
+
+28	8	src/world/props.js
+COMMIT|86cdf1e|2026-09-22|funny8kids
+
+161	23	src/main.js
+COMMIT|6a6e906|2026-09-22|funny8kids
+
+7	0	index.html
+9	3	src/audio/audio.js
+15	1	src/i18n.js
+16	1	src/input.js
+174	11	src/main.js
+10	0	src/styles.css
+16	0	src/ui.js
+5	1	src/world/props.js
+28	5	src/world/storm.js
+COMMIT|e692d94|2026-09-22|funny8kids
+
+1	0	index.html
+10	1	src/i18n.js
+103	5	src/main.js
+12	0	src/styles.css
+32	4	src/ui.js
+53	14	src/world/storm.js
+COMMIT|13a22d0|2026-09-23|funny8kids
+
+25	7	src/world/surface_detail.js
+COMMIT|be8628f|2026-09-23|funny8kids
+
+0	1	src/config.js
+12	2	src/i18n.js
+190	19	src/main.js
+15	2	src/ui/chart.js
+111	10	src/world/props.js
+68	6	src/world/terrain.js
+COMMIT|0b78d27|2026-09-23|funny8kids
+
+31	5	src/i18n.js
+110	26	src/main.js
+100	6	src/world/storm.js
+COMMIT|15f0dfd|2026-09-23|funny8kids
+
+49	8	src/world/props.js
+COMMIT|30862f8|2026-09-23|funny8kids
+
+19	0	src/config.js
+2	1	src/i18n.js
+23	8	src/main.js
+6	2	src/ui/chart.js
+19	62	src/world/props.js
+226	0	src/world/rim_veil.js
+COMMIT|8fa481e|2026-09-23|funny8kids
+
+245	36	src/world/height.js
+151	42	src/world/terrain.js
+COMMIT|ac296e4|2026-09-23|funny8kids
+
+59	7	src/world/height.js
+5	4	src/world/terrain.js
+COMMIT|d8e9c63|2026-09-23|funny8kids
+
+21	6	src/world/height.js
+12	4	src/world/props.js
+205	34	src/world/terrain.js
+COMMIT|9ac49bc|2026-09-23|funny8kids
+
+96	11	src/world/height.js
+COMMIT|281c79f|2026-09-23|funny8kids
+
+86	13	src/world/terrain.js
+COMMIT|16fcade|2026-09-23|funny8kids
+
+50	5	src/world/terrain.js
+COMMIT|aefa03f|2026-09-23|funny8kids
+
+73	4	src/world/height.js
+COMMIT|cfb2397|2026-09-23|funny8kids
+
+49	33	src/world/height.js
+5	4	src/world/props.js
+6	2	src/world/terrain.js
+COMMIT|16b2db0|2026-09-23|funny8kids
+
+-	-	public/assets/starship_stack.glb
+28	0	src/main.js
+43	3	src/world/props.js
+44	3	tools/blender/build_starship.py
+COMMIT|62b2d8c|2026-09-23|funny8kids
+
+310	0	src/fx/launch.js
+1	0	src/i18n.js
+197	74	src/main.js
+26	3	src/world/props.js
+COMMIT|3dffa6c|2026-09-23|funny8kids
+
+22	2	src/fx/launch.js
+62	4	src/main.js
+COMMIT|880e73c|2026-09-23|funny8kids
+
+95	16	src/main.js
+COMMIT|49ef470|2026-09-23|funny8kids
+
+18	1	src/fx/launch.js
+COMMIT|1f15e30|2026-09-23|funny8kids
+
+207	0	src/fx/plume.js
+97	27	src/main.js
+COMMIT|98d65f2|2026-09-23|funny8kids
+
+5	0	src/fx/launch.js
+7	1	src/fx/particles.js
+38	6	src/main.js
+COMMIT|9894a0d|2026-09-23|funny8kids
+
+160	0	qa_boot.html
+COMMIT|8f5aecf|2026-09-23|funny8kids
+
+45	2	src/fx/launch.js
+12	0	src/i18n.js
+27	0	src/main.js
+60	0	src/styles.css
+290	0	src/ui/telemetry.js
+COMMIT|17308da|2026-09-23|funny8kids
+
+93	28	src/fx/launch.js
+1	1	src/i18n.js
+6	2	src/main.js
+6	6	src/ui/telemetry.js
+COMMIT|17a4d60|2026-09-23|funny8kids
+
+73	7	src/main.js
+COMMIT|c985c76|2026-09-23|funny8kids
+
+80	17	src/fx/particles.js
+112	12	src/main.js
+COMMIT|bcdc6fb|2026-09-23|funny8kids
+
+111	4	src/audio/audio.js
+50	5	src/main.js
+COMMIT|f2447db|2026-09-23|funny8kids
+
+220	0	src/fx/beams.js
+4	0	src/fx/plume.js
+60	16	src/main.js
+7	1	src/world/props.js
+COMMIT|767c691|2026-09-23|funny8kids
+
+18	1	src/fx/launch.js
+COMMIT|832d3b0|2026-09-23|funny8kids
+
+317	0	src/fx/staging.js
+20	4	src/main.js
+COMMIT|70b6ca9|2026-09-23|funny8kids
+
+4	1	src/main.js
+7	1	src/world/props.js
+COMMIT|e7ab307|2026-09-23|funny8kids
+
+50	1	src/fx/particles.js
+174	17	src/main.js
+COMMIT|6f7dd40|2026-09-23|funny8kids
+
+16	4	src/fx/particles.js
+COMMIT|58d91e3|2026-09-23|funny8kids
+
+7	1	src/world/sky.js
+COMMIT|6d4fb90|2026-09-23|funny8kids
+
+5	4	src/i18n.js
+46	9	src/main.js
+17	2	src/world/environment.js
+COMMIT|a3c9b2f|2026-09-23|funny8kids
+
+22	1	src/main.js
+COMMIT|d5e9d00|2026-09-23|funny8kids
+
+-	-	public/assets/starship_stack.glb
+8	1	tools/blender/rsbtex.py
+COMMIT|a91381f|2026-09-23|funny8kids
+
+-	-	public/assets/beacon_kit.glb
+44	10	src/world/props.js
+157	0	tools/blender/build_beacon.py
+COMMIT|8ed2bea|2026-09-24|funny8kids
+
+-	-	public/assets/telescope.glb
+15	12	src/world/props.js
+177	0	tools/blender/build_telescope.py
+COMMIT|2629d48|2026-09-24|funny8kids
+
+-	-	public/assets/site_kit.glb
+35	11	src/world/props.js
+207	0	tools/blender/build_site_kit.py
+COMMIT|1e4ca92|2026-09-24|funny8kids
+
+-	-	public/assets/site_kit.glb
+5	4	src/world/props.js
+37	0	tools/blender/build_site_kit.py
+COMMIT|33d549a|2026-09-24|funny8kids
+
+160	11	src/main.js
+203	0	tools/cdp-plume-pearl.mjs
+COMMIT|b6ce0aa|2026-09-24|funny8kids
+
+77	26	src/world/terrain.js
+COMMIT|75e1a33|2026-09-24|dominic-jamil
+
+59	0	src/world/assets.js
+191	0	tools/audit_double_sided.mjs
+COMMIT|4a60b85|2026-09-24|funny8kids
+
+451	84	src/main.js
+COMMIT|3e014a9|2026-09-24|funny8kids
+
+9	1	src/main.js
+54	0	tools/cdp-run.mjs
+74	0	tools/codec_control.py
+129	0	tools/grating_audit.py
+14	5	tools/shot-server.mjs
+COMMIT|0744218|2026-09-24|funny8kids
+
+4	0	docs/VERIFICATION.md
+207	0	tools/storm-aniso-probe.js
+COMMIT|d6e7b7a|2026-09-24|funny8kids
+
+9	0	docs/VERIFICATION.md
+22	4	src/fx/particles.js
+87	0	src/main.js
+6	0	tools/cdp-run.mjs
+290	0	tools/storm-layer-probe.js
+COMMIT|fcdc90f|2026-09-24|funny8kids
+
+216	0	docs/FRONTEND_BRUNO_SIMON_GAP.md
+10	0	docs/VERIFICATION.md
+406	0	tools/hud-audit-probe.js
+76	0	tools/ref-site-font-probe.mjs
+COMMIT|8b4ec65|2026-09-24|funny8kids
+
+26	0	docs/FRONTEND_BRUNO_SIMON_GAP.md
+21	0	docs/VERIFICATION.md
+124	0	src/fonts/LICENSES.md
+-	-	src/fonts/big-shoulders-600-800.woff2
+-	-	src/fonts/ibm-plex-sans-400-700.woff2
+-	-	src/fonts/jetbrains-mono-400-700.woff2
+-	-	src/fonts/noto-sans-sc-400-700.woff2
+57	7	src/styles.css
+364	0	tools/build_fonts.py
+353	8	tools/hud-audit-probe.js
+22	0	tools/lh-sweep-probe.js
+85	0	tools/wght-probe.js
+COMMIT|831009f|2026-09-24|funny8kids
+
+48	0	docs/FRONTEND_BRUNO_SIMON_GAP.md
+8	1	docs/VERIFICATION.md
+76	51	src/styles.css
+237	0	tools/cdp-type-click.mjs
+19	4	tools/hud-audit-probe.js
+COMMIT|2994043|2026-09-24|funny8kids
+
+26	0	docs/FRONTEND_BRUNO_SIMON_GAP.md
+8	1	docs/VERIFICATION.md
+69	17	src/styles.css
+36	0	tools/cdp-type-click.mjs
+88	0	tools/motion-landing-probe.js
+45	11	tools/ref-site-font-probe.mjs
+COMMIT|d5037d4|2026-09-24|funny8kids
+
+15	0	docs/FRONTEND_BRUNO_SIMON_GAP.md
+1	1	docs/VERIFICATION.md
+18	10	src/styles.css
+COMMIT|b3f9e2f|2026-09-24|funny8kids
+
+30	0	docs/FRONTEND_BRUNO_SIMON_GAP.md
+10	7	docs/VERIFICATION.md
+56	9	src/camera/chase.js
+5	0	src/main.js
+18	0	tools/cdp-camera-hold.mjs
+17	2	tools/hud-audit-probe.js
+COMMIT|d30884d|2026-09-25|funny8kids
+
+110	2	docs/FRONTEND_BRUNO_SIMON_GAP.md
+4	3	docs/VERIFICATION.md
+2	0	index.html
+2	0	qa_boot.html
+3	0	src/i18n.js
+10	2	src/main.js
+27	8	src/styles.css
+65	5	src/ui.js
+1	1	tools/cdp-interaction-audit.mjs
+192	6	tools/cdp-type-click.mjs
+191	8	tools/hud-audit-probe.js
+1	1	tools/motion-landing-probe.js
+COMMIT|4b39d35|2026-09-25|funny8kids
+
+2	2	src/world/assets.js
+3	0	tools/blender/preview.py
+26	0	tools/blender/split_node.py
+COMMIT|40a7e0b|2026-09-25|funny8kids
+
+11	6	src/world/props.js
+COMMIT|983f06a|2026-09-25|funny8kids
+
+26	17	src/fx/beams.js
+11	3	src/main.js
+39	6	src/world/props.js
+COMMIT|8d610a2|2026-09-25|funny8kids
+
+18	3	src/fx/post.js
+29	2	src/main.js
+29	5	src/world/environment.js
+COMMIT|0c47a9c|2026-09-25|funny8kids
+
+33	3	src/main.js
+COMMIT|4b0c9db|2026-09-25|funny8kids
+
+11	1	src/main.js
+10	1	src/vehicle/rover.js
+COMMIT|2739a07|2026-09-25|funny8kids
+
+15	2	src/world/props.js
+COMMIT|2b42ea4|2026-09-25|funny8kids
+
+6	2	src/main.js
+12	0	src/world/props.js
+COMMIT|0b57ef1|2026-09-25|funny8kids
+
+25	2	src/main.js
+COMMIT|744dd89|2026-09-25|funny8kids
+
+20	1	src/main.js
+COMMIT|d47f28d|2026-09-25|funny8kids
+
+-	-	public/assets/habitat_dome.glb
+99	38	tools/blender/build_base_v2.py
+COMMIT|0815b63|2026-09-25|funny8kids
+
+12	1	src/world/props.js
+COMMIT|d9e836b|2026-09-25|funny8kids
+
+-	-	public/assets/lox_stand.glb
+7	1	src/world/assets.js
+58	8	src/world/props.js
+139	10	tools/blender/build_lox.py
+COMMIT|cee3088|2026-09-25|funny8kids
+
+-	-	public/assets/launch_tower.glb
+23	12	src/world/props.js
+86	0	tools/glb_set_node_y.py
+COMMIT|87328a1|2026-09-25|funny8kids
+
+7	5	src/fx/beams.js
+116	26	src/world/props.js
+COMMIT|9735335|2026-09-25|funny8kids
+
+39	7	src/world/props.js
+COMMIT|d030959|2026-09-25|funny8kids
+
+16	0	src/world/plan.js
+175	55	src/world/props.js
+199	0	tools/cdp-seam-drive.mjs
+COMMIT|9726b12|2026-09-25|funny8kids
+
+-	-	public/assets/drum_crate.glb
+21	10	src/world/props.js
+297	0	tools/blender/build_crate.py
+91	0	tools/blender/rsbtex.py
+COMMIT|717d746|2026-09-25|funny8kids
+
+39	11	src/world/props.js
+COMMIT|53317b1|2026-09-25|funny8kids
+
+39	8	src/world/props.js
+COMMIT|85823b8|2026-09-25|funny8kids
+
+8	1	src/world/props.js
+COMMIT|c69d8d7|2026-09-25|funny8kids
+
+15	2	src/config.js
+24	1	src/main.js
+109	0	src/world/shadow_budget.js
+COMMIT|9e6c22a|2026-09-25|funny8kids
+
+33	11	docs/VERIFICATION.md
+468	0	tools/cdp-frame-cost.mjs
+256	0	tools/cdp-tour-audit.mjs
+COMMIT|c20d8ba|2026-09-25|funny8kids
+
+132	12	src/main.js
+26	2	src/vehicle/physics.js
+210	4	src/world/plan.js
+476	41	src/world/props.js
+141	36	src/world/terrain.js
+703	0	tools/disc-audit-probe.js
+143	0	tools/site-wall-probe.js
+COMMIT|82ae11b|2026-09-25|funny8kids
+
+11	5	tools/cdp-seam-drive.mjs
+COMMIT|0fb579f|2026-09-25|funny8kids
+
+6	9	src/main.js
+11	0	src/world/plan.js
+29	3	src/world/props.js
+COMMIT|d271bb2|2026-09-25|funny8kids
+
+83	29	src/world/props.js
+COMMIT|f623cec|2026-09-26|funny8kids
+
+-	-	public/assets/gantry_service.glb
+8	3	tools/blender/build_gantry.py
+COMMIT|e11d174|2026-09-26|funny8kids
+
+22	4	src/main.js
+COMMIT|89ff29e|2026-09-26|funny8kids
+
+72	23	tools/cdp-seam-drive.mjs
+COMMIT|db649db|2026-09-26|funny8kids
+
+220	38	src/world/props.js
+COMMIT|556eb85|2026-09-26|funny8kids
+
+423	46	src/main.js
+53	11	tools/cdp-tour-audit.mjs
+COMMIT|2fd80ac|2026-09-26|funny8kids
+
+34	6	src/world/props.js
+COMMIT|bc7f493|2026-09-26|funny8kids
+
+22	9	src/world/props.js
+COMMIT|70ce729|2026-09-26|funny8kids
+
+16	0	src/world/props.js
+COMMIT|befbc9e|2026-09-26|funny8kids
+
+23	1	src/world/props.js
+COMMIT|de40613|2026-09-26|funny8kids
+
+18	8	src/world/props.js
+COMMIT|2fcc8b0|2026-09-26|funny8kids
+
+18	5	src/main.js
+COMMIT|f46a6b7|2026-09-26|funny8kids
+
+75	19	src/world/props.js
+COMMIT|49cd175|2026-09-26|funny8kids
+
+28	2	src/main.js
+6	1	tools/cdp-tour-audit.mjs
+COMMIT|ec8620a|2026-09-26|funny8kids
+
+81	15	tools/blender/build_base_showcase.py
+79	19	tools/blender/build_base_v2.py
+108	9	tools/blender/build_rimrock.py
+COMMIT|0a29b41|2026-09-26|funny8kids
+
+11	5	src/input.js
+1	1	src/main.js
+COMMIT|8237186|2026-09-26|funny8kids
+
+149	20	src/main.js
+6	1	tools/cdp-tour-audit.mjs
+COMMIT|048f582|2026-09-26|funny8kids
+
+9	0	src/world/props.js
+COMMIT|f466aa9|2026-09-26|funny8kids
+
+6	0	.gitignore
+15	0	tools/logs/tour-180-sig-k.log
+14	0	tools/logs/tour-180-sig-l.log
+14	0	tools/logs/tour-180-sig-m.log
+13	0	tools/logs/tour-180-sig-n.log
+15	0	tools/logs/tour-180-sig-p.log
+15	0	tools/logs/tour-180-sig-q.log
+13	0	tools/logs/tour-180-sig-r.log
+13	0	tools/logs/tour-180-sig-s.log
+17	0	tools/logs/tour-300-hold-c.log
+18	0	tools/logs/tour-300-hold-d.log
+18	0	tools/logs/tour-300-hold-e.log
+19	0	tools/logs/tour-300-near.log
+18	0	tools/logs/tour-300-pin-f.log
+17	0	tools/logs/tour-300-pin-g.log
+18	0	tools/logs/tour-300-pin-h.log
+18	0	tools/logs/tour-300-seamfix2-a.log
+17	0	tools/logs/tour-300-seamfix2-b.log
+16	0	tools/logs/tour-300-sig-x.log
+16	0	tools/logs/tour-300-sig-y.log
+COMMIT|2d9f6d8|2026-09-27|funny8kids
+
+33	4	src/main.js
+15	0	tools/logs/tour-130-alignroom.log
+240	0	tools/logs/tour-130-decwin.log
+16	0	tools/logs/tour-130-yawprobe.log
+18	0	tools/logs/tour-300-align.log
+COMMIT|e1dbfa9|2026-09-27|funny8kids
+
+38	1	src/main.js
+16	3	tools/cdp-tour-audit.mjs
+20	0	tools/logs/tour-300-brakecap.log
+19	0	tools/logs/tour-300-shortchunk.log
+18	0	tools/logs/tour-300-slowlegs.log
+20	0	tools/logs/tour-300-stagestall.log
+COMMIT|da9ec7b|2026-09-27|funny8kids
+
+19	0	tools/logs/tour-300-sidekeep.log
+COMMIT|af6d728|2026-09-27|funny8kids
+
+12	1	src/main.js
+16	0	tools/logs/tour-300-streetdwell.log
+COMMIT|64061e7|2026-09-27|funny8kids
+
+14	0	tools/logs/tour-300-gpuhot.log
+13	0	tools/logs/tour-300-gpuquiet.log
+COMMIT|636d820|2026-09-27|funny8kids
+
+166	0	tools/cdp-live-cadence.mjs
+123	16	tools/cdp-tour-audit.mjs
+11	0	tools/logs/buf-ab-2026-09-27.log
+24	0	tools/logs/live-cadence-2026-09-27.log
+12	0	tools/logs/tour-300-tierpin-c.log
+12	0	tools/logs/tour-300-tierpin-d.log
+13	0	tools/logs/tour-300-tierpin-ema.log
+COMMIT|6676486|2026-09-27|dominic-jamil
+
+256	0	tools/cdp-clip-sweep.mjs
+84	0	tools/logs/clip-sweep-2026-09-27.log
+COMMIT|8488ae4|2026-09-27|dominic-jamil
+
+23	6	src/main.js
+12	1	src/world/sky.js
+85	0	tools/cdp-clip-attribution.mjs
+6	0	tools/logs/clip-attribution-2026-09-27.log
+78	0	tools/logs/clip-sweep-2026-09-27-bloomgate.log
+82	0	tools/logs/clip-sweep-2026-09-27-disc5.log
+79	0	tools/logs/clip-sweep-2026-09-27-final.log
+COMMIT|044e068|2026-09-27|dominic-jamil
+
+11	1	src/world/props.js
+2	0	tools/logs/disc-audit-2026-09-27-after-pipes.txt
+82	0	tools/logs/named-discs-2026-09-27.txt
+36	0	tools/logs/tour-2026-09-27-pipes.log
+COMMIT|c6bfd02|2026-09-27|dominic-jamil
+
+-	-	public/assets/pipe_kit.glb
+10	3	src/world/assets.js
+77	15	src/world/props.js
+83	0	staging/cc0/INTAKE.md
+241	0	tools/cc0-conform.mjs
+167	0	tools/gltf_to_glb.mjs
+6	0	tools/logs/cc0-conform-2026-09-26.txt
+571	0	tools/logs/disc-audit-2026-09-27-before-pipes.json
+-	-	tools/logs/duct-motor-0.png
+-	-	tools/logs/duct-motor-wide.png
+192	0	tools/retint_modular_industrial_pipes_01.py
+COMMIT|ca75ef2|2026-09-27|dominic-jamil
+
+17	0	docs/VERIFICATION.md
+4	0	src/fx/beams.js
+2	0	src/fx/particles.js
+5	0	src/fx/plume.js
+4	0	src/fx/skids.js
+5	0	src/fx/staging.js
+63	6	src/world/props.js
+4	0	src/world/rim_veil.js
+5	0	src/world/storm.js
+8	0	src/world/terrain.js
+83	0	tools/logs/primitive-census-2026-09-27.txt
+124	0	tools/primitive_census.mjs
+33	0	tools/sync_dist.sh
+COMMIT|c9ac99c|2026-09-27|dominic-jamil
+
+6	0	docs/VERIFICATION.md
+84	0	tools/blender/build_base_v2.py
+42	4	tools/blender/rsbkit.py
+164	0	tools/glb_repro_pair.py
+122	0	tools/logs/repro-uv-sphere-2026-09-27.log
+COMMIT|c37fdbb|2026-09-27|funny8kids
+
+11	0	.gitignore
+COMMIT|2be432d|2026-09-27|dominic-jamil
+
+6	2	tools/cdp-clip-sweep.mjs
+268	0	tools/clip-attribution-probe.mjs
+64	0	tools/glb-metal-band.mjs
+7	0	tools/shot-server.mjs
+COMMIT|cc1a9e4|2026-09-27|dominic-jamil
+
+12	0	src/main.js
+4	6	tools/primitive_census.mjs
+COMMIT|60a91b8|2026-09-27|dominic-jamil
+
+3	2	src/world/props.js
+COMMIT|d1cef8e|2026-09-27|dominic-jamil
+
+40	1	src/world/assets.js
+35	8	src/world/environment.js
+18	3	src/world/sky.js
+31	0	tools/code-digest.mjs
+2003	0	tools/logs/cell-attribution-2026-09-27.txt
+81	0	tools/logs/clip-sweep-2026-09-27-baseline-head.log
+77	0	tools/logs/clip-sweep-2026-09-27-working-after.log
+77	0	tools/logs/clip-sweep-2026-09-27-working-after2.log
+58	0	tools/pale-foil-scan.mjs
+COMMIT|d996fe2|2026-09-27|dominic-jamil
+
+10	0	src/world/sky.js
+88	0	tools/dome-direction-error.mjs
+27	0	tools/logs/dome-direction-error-2026-09-27.txt
+99	0	tools/logs/primitive-census-2026-09-27.txt
+3	3	tools/primitive_census.mjs
+COMMIT|79775a0|2026-09-27|dominic-jamil
+
+19	9	src/main.js
+19	0	src/world/props.js
+151	0	tools/emissive-ladder.mjs
+76	0	tools/logs/clip-sweep-2026-09-27-crystal-final2.log
+76	0	tools/logs/clip-sweep-2026-09-27-crystal070.log
+-	-	tools/logs/crystal-night-facet-shipped.png
+-	-	tools/logs/crystal-night-uniform-e070.png
+59	0	tools/logs/emissive-ladder-2026-09-27.txt
+67	0	tools/logs/primitive-census-2026-09-27.txt
+COMMIT|baed519|2026-09-27|dominic-jamil
+
+72	3	src/main.js
+24	15	src/world/props.js
+63	0	tools/anchor-hash.mjs
+203	0	tools/beam-ladder-pool.mjs
+210	0	tools/beam-level-ladder.mjs
+84	0	tools/beam-pool-mutants.mjs
+150	0	tools/legacy-beam-layer-probe.mjs
+2965	0	tools/logs/beam-level-ladder-2026-09-27.txt
+0	1	tools/primitive_census.mjs
+COMMIT|2bd96bb|2026-09-27|dominic-jamil
+
+34	6	tools/blender/build_base_v2.py
+272	0	tools/glb_datum_probe.py
+181	0	tools/logs/datum-launch-tower-2026-09-27.txt
+COMMIT|9d8efe3|2026-09-27|dominic-jamil
+
+13	4	src/main.js
+COMMIT|028775f|2026-09-27|dominic-jamil
+
+-	-	public/assets/flag_cloth.glb
+6	1	src/world/assets.js
+27	22	src/world/props.js
+6	3	src/world/surface_detail.js
+551	0	tools/blender/build_flag_cloth.py
+133	0	tools/blender/probe_flag_gates.py
+5	3	tools/primitive_census.mjs
+COMMIT|946e618|2026-09-27|dominic-jamil
+
+16	4	src/world/props.js
+2	0	tools/logs/census-2026-09-27-refactor.txt
+2	0	tools/logs/census-2026-09-27-work.txt
+46	0	tools/logs/offline-selfcheck-2026-09-27.txt
+226	0	tools/offline-world.mjs
+COMMIT|4f70072|2026-09-27|dominic-jamil
+
+9	13	src/main.js
+11	1	src/world/props.js
+COMMIT|fa97d84|2026-09-27|dominic-jamil
+
+80	0	tools/cdp-page-errors.mjs
+37	5	tools/cdp-run.mjs
+99	13	tools/disc-audit-probe.js
+3	0	tools/logs/disc-audit-2026-09-27-live.txt
+0	0	tools/logs/phantom-census-2026-09-27-final2.err
+118	0	tools/logs/phantom-census-2026-09-27-final2.log
+105	0	tools/logs/phantom-census-2026-09-27-full.log
+118	0	tools/logs/phantom-census-2026-09-27-writer.log
+1228	0	tools/logs/phantom-census-2026-09-27.json
+694	0	tools/logs/phantom-census-2026-09-27.tsv
+2	0	tools/logs/site-wall-2026-09-27-sinkYhost.log
+29	0	tools/offline-world.mjs
+1318	0	tools/phantom-census.mjs
+COMMIT|63a3b63|2026-09-27|dominic-jamil
+
+2	0	tools/logs/census-work.txt
+3601	0	tools/logs/rim-wall-census-2026-09-27.tsv
+54	0	tools/logs/rim-wall-probe-report-2026-09-27.txt
+426	0	tools/rim-wall-census-probe.mjs
+COMMIT|eeee6bc|2026-09-27|dominic-jamil
+
+11	3	src/world/props.js
+COMMIT|daa8e2c|2026-09-27|dominic-jamil
+
+101	0	tools/logs/rsb-park-63-plume.patch
+328	0	tools/plume-iso-probe.mjs
+COMMIT|729f65a|2026-09-27|dominic-jamil
+
+18	0	tools/logs/pad-deck-2026-09-27.txt
+183	0	tools/pad-deck-probe.mjs
+COMMIT|3f64f13|2026-09-27|dominic-jamil
+
+95	13	tools/blender/build_assets.py
+546	0	tools/logs/build-assets-repro-2026-09-27.a.out
+546	0	tools/logs/build-assets-repro-2026-09-27.b.out
+COMMIT|83411f4|2026-09-27|dominic-jamil
+
+373	0	tools/glb-owner-census.py
+COMMIT|fa3b0b6|2026-09-27|dominic-jamil
+
+68	7	tools/blender/build_heroes.py
+72	10	tools/blender/build_showcase.py
+11	1	tools/glb_repro_pair.py
+7	0	tools/logs/glb-repro-pair-rover-after-pin-2026-09-27.txt
+5	0	tools/logs/glb-repro-pair-showcase-crystal-2026-09-27.txt
+COMMIT|94a51a5|2026-09-27|dominic-jamil
+
+16	0	tools/logs/.commitmsg-plume-baseline.txt
+93	0	tools/logs/plume-iso-baseline-head-2026-09-27.txt
+COMMIT|68c80e3|2026-09-27|dominic-jamil
+
+6	0	src/main.js
+121	0	tools/storm-loop-probe.js
+COMMIT|503fde8|2026-09-28|funny8kids
+
+62	0	src/vehicle/physics.js
+134	0	tools/logs/A3-DEADLOCK-RESCUE-REPORT.md
+122	0	tools/logs/A4-ACCEPTANCE-REPORT.md
+184	0	tools/path-cruise-test.mjs
+COMMIT|f74eee9|2026-09-28|funny8kids
+
+7	0	src/world/assets.js
+23	1	staging/cc0/INTAKE.md
+4	0	tools/blender/build_astronaut.py
+4	0	tools/blender/build_barriers.py
+21	4	tools/blender/build_base_showcase.py
+23	5	tools/blender/build_base_v2.py
+4	0	tools/blender/build_beacon.py
+24	2	tools/blender/build_crate.py
+4	0	tools/blender/build_feeder_pillar.py
+4	0	tools/blender/build_flagmast.py
+71	6	tools/blender/build_gantry.py
+4	0	tools/blender/build_gate.py
+4	0	tools/blender/build_hab_link.py
+5	1	tools/blender/build_hazard_sign.py
+4	0	tools/blender/build_lox.py
+4	0	tools/blender/build_plaza.py
+4	0	tools/blender/build_roadster.py
+4	0	tools/blender/build_site_kit.py
+4	0	tools/blender/build_starship.py
+4	0	tools/blender/build_tap.py
+4	0	tools/blender/build_telemetry_board.py
+4	0	tools/blender/build_telescope.py
+4	0	tools/blender/build_vehicles.py
+4	0	tools/blender/build_watch_deck.py
+145	2	tools/blender/rsbkit.py
+1	1	tools/logs/phantom-census-2026-09-27.json
+COMMIT|e072191|2026-09-28|Qoder
+
+256	0	tools/crash-census.mjs
+COMMIT|1ede2cd|2026-09-28|Qoder
+
+7	2	tools/blender/build_assets.py
+7	6	tools/blender/build_showcase.py
+COMMIT|894d5cd|2026-09-28|Qoder
+
+204	0	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|99ce05a|2026-09-28|Qoder
+
+114	0	EVIDENCE_LEDGER.md
+16	9	RED_STARBASE_COMPLETION_AUDIT.md
+78	0	tools/logs/clip-sweep-2026-09-28.log
+36	0	tools/logs/tour-a4-2026-09-28.log
+COMMIT|6c1e4a5|2026-09-28|funny8kids
+
+2	2	EVIDENCE_LEDGER.md
+3	3	RED_STARBASE_COMPLETION_AUDIT.md
+2	1	tools/cdp-clip-attribution.mjs
+93	0	tools/cdp-clip-owner-probe.mjs
+6	0	tools/logs/clip-attribution-padlaunch-2026-09-28.log
+6	0	tools/logs/clip-owner-padlaunch-2026-09-28.log
+COMMIT|22b6924|2026-09-28|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+4	4	RED_STARBASE_COMPLETION_AUDIT.md
+8	1	src/world/sky.js
+76	0	tools/logs/clip-sweep-2026-09-28-sky-after.log
+36	0	tools/logs/tour-a4-2026-09-28-sky-after.log
+COMMIT|28cf328|2026-09-28|funny8kids
+
+35	0	RED_STARBASE_COMPLETION_AUDIT.md
+20	4	src/fx/launch.js
+14	5	src/main.js
+260	0	tools/cdp-flip-schedule-probe.mjs
+COMMIT|5103ecf|2026-09-28|funny8kids
+
+15	0	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|d613cc2|2026-09-28|funny8kids
+
+14	3	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|5f5ebe0|2026-09-28|funny8kids
+
+25	2	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|b3dde53|2026-09-28|funny8kids
+
+4	3	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|2507a4f|2026-09-28|funny8kids
+
+19	0	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|2a82d16|2026-09-28|funny8kids
+
+20	1	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|2b0880f|2026-09-28|funny8kids
+
+4	4	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|d96deb6|2026-09-28|funny8kids
+
+261	0	tools/cdp-subject-fraction-probe.mjs
+549	0	tools/logs/subject-fraction-s4.json
+633	0	tools/logs/subject-fraction-s5.json
+COMMIT|f5830bd|2026-09-28|funny8kids
+
+21	2	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|33f8e9c|2026-09-28|funny8kids
+
+11	9	RED_STARBASE_COMPLETION_AUDIT.md
+12	4	tools/cdp-subject-fraction-probe.mjs
+657	0	tools/logs/subject-fraction-s6.json
+COMMIT|2cdb2b6|2026-09-28|funny8kids
+
+15	5	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|9f6298e|2026-09-28|funny8kids
+
+6	0	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|50a886e|2026-09-28|funny8kids
+
+24	1	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|8ea224e|2026-09-28|funny8kids
+
+7	0	tools/cdp-run.mjs
+COMMIT|921c9cb|2026-09-28|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+248	56	tools/storm-loop-probe.js
+COMMIT|a7368c0|2026-09-28|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+2	0	tools/logs/storm-beat-2026-09-28-220152.log
+2	0	tools/logs/storm-beat-2026-09-28-220420.log
+188	0	tools/storm-beat-probe.js
+COMMIT|883d65c|2026-09-28|funny8kids
+
+3	3	EVIDENCE_LEDGER.md
+3	3	RED_STARBASE_COMPLETION_AUDIT.md
+2	0	tools/logs/storm-aniso-2026-09-28-225551.log
+2	0	tools/logs/storm-layer-2026-09-28-225522.log
+COMMIT|3a77a4d|2026-09-28|funny8kids
+
+5	1	EVIDENCE_LEDGER.md
+1	0	RED_STARBASE_COMPLETION_AUDIT.md
+10	0	tools/logs/.commitmsg-e1cdef.txt
+2	0	tools/logs/storm-grade-2026-09-28-231655.log
+133	0	tools/storm-grade-probe.js
+COMMIT|5a4c156|2026-09-28|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+11	0	tools/logs/.commitmsg-e1f-fix.txt
+2	0	tools/logs/storm-grade-2026-09-28-232353.log
+24	6	tools/storm-grade-probe.js
+COMMIT|7f4d34e|2026-09-28|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+7	0	tools/logs/.commitmsg-e1f-final.txt
+2	0	tools/logs/storm-grade-2026-09-28-233059.log
+2	0	tools/logs/storm-grade-2026-09-28-233220.log
+63	22	tools/storm-grade-probe.js
+COMMIT|1f4e522|2026-09-28|funny8kids
+
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|b54542b|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+17	1	src/main.js
+1	0	tools/logs/storm-hue-2026-09-28-234255.log
+2	0	tools/logs/storm-hue-2026-09-28-234622.log
+2	0	tools/logs/storm-hue-2026-09-28-234945.log
+2	0	tools/logs/storm-hue-2026-09-29-000232.log
+2	0	tools/logs/storm-hue-2026-09-29-000453.log
+2	0	tools/logs/storm-hue-mutate-2026-09-28-235308.log
+2	0	tools/logs/storm-hue-mutate-2026-09-28-235858.log
+114	0	tools/storm-hue-mutate.js
+209	0	tools/storm-hue-probe.js
+COMMIT|f187c7a|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+-	-	tools/logs/e1c-d46-buriedA.png
+-	-	tools/logs/e1c-d46-calmA.png
+-	-	tools/logs/e1c-d70-buriedA.png
+-	-	tools/logs/e1cm-M0a.png
+COMMIT|3d42cd9|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+2	0	tools/logs/storm-altitude-2026-09-29-001614.log
+2	0	tools/logs/storm-altitude-2026-09-29-001722.log
+127	0	tools/storm-altitude-probe.js
+COMMIT|75cf55c|2026-09-29|funny8kids
+
+2	0	tools/logs/storm-altitude-2026-09-29-run3-002359.log
+2	0	tools/logs/storm-altitude-2026-09-29-run4-002546.log
+37	10	tools/storm-altitude-probe.js
+COMMIT|771c35b|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+3	1	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|3a729da|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+-	-	tools/logs/e1d-godray-calm.png
+-	-	tools/logs/e1d-godray-storm.png
+2	0	tools/logs/storm-godray-2026-09-29-003701.log
+2	0	tools/logs/storm-godray-2026-09-29-003959.log
+2	0	tools/logs/storm-godray-2026-09-29-004224.log
+242	0	tools/storm-godray-probe.js
+COMMIT|a6cff5e|2026-09-29|funny8kids
+
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|aad27fb|2026-09-29|funny8kids
+
+5	4	src/audio/audio.js
+23	7	src/main.js
+2	0	tools/logs/storm-audio-2026-09-29-005321.raw
+2	0	tools/logs/storm-audio-2026-09-29-005906.raw
+2	0	tools/logs/storm-audio-2026-09-29-010629.raw
+310	0	tools/storm-audio-probe.js
+COMMIT|0fd3810|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|dc2e43a|2026-09-29|funny8kids
+
+41	0	src/main.js
+-	-	tools/logs/e1f-front-calm-2026-09-29.png
+-	-	tools/logs/e1f-front-framed-2026-09-29.png
+-	-	tools/logs/e1f-front-wallhidden-2026-09-29.png
+2	0	tools/logs/storm-front-2026-09-29-012501.raw
+2	0	tools/logs/storm-front-2026-09-29-012800.raw
+249	0	tools/storm-front-probe.js
+COMMIT|e9f2462|2026-09-29|funny8kids
+
+1	0	EVIDENCE_LEDGER.md
+2	1	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|b0ad7fe|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+17	2	src/world/storm.js
+76	0	tools/logs/clip-sweep-2026-09-29-014446.log
+-	-	tools/logs/e1f-front-calm-aftershoulder-2026-09-29.png
+-	-	tools/logs/e1f-front-framed-aftershoulder-2026-09-29.png
+-	-	tools/logs/e1f-front-wallhidden-aftershoulder-2026-09-29.png
+2	0	tools/logs/storm-front-2026-09-29-014057.raw
+2	0	tools/logs/storm-front-2026-09-29-014253.raw
+6	5	tools/storm-front-probe.js
+COMMIT|62efa2b|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+36	0	tools/logs/tour-a4-2026-09-29-newshader.log
+COMMIT|766f606|2026-09-29|funny8kids
+
+-	-	tools/logs/click-walk-2026-09-29/after-warp-2026-09-29.png
+-	-	tools/logs/click-walk-2026-09-29/hud-2026-09-29.png
+-	-	tools/logs/click-walk-2026-09-29/menu-2026-09-29.png
+-	-	tools/logs/click-walk-2026-09-29/race-board-2026-09-29.png
+192	0	tools/logs/click-walk-2026-09-29b.log
+COMMIT|59c4329|2026-09-29|funny8kids
+
+52	15	tools/cdp-type-click.mjs
+199	0	tools/logs/click-walk-2026-09-29d.log
+19	0	tools/logs/pad-leave-attribution-2026-09-29.log
+155	0	tools/pad-leave-attribution.mjs
+COMMIT|af2275f|2026-09-29|funny8kids
+
+13	0	EVIDENCE_LEDGER.md
+20	0	tools/cdp-type-click.mjs
+169	0	tools/frame-attribution.mjs
+197	0	tools/logs/click-walk-2026-09-29e.log
+27	0	tools/logs/frame-attribution-2026-09-29.log
+COMMIT|9fce42f|2026-09-29|funny8kids
+
+7	1	EVIDENCE_LEDGER.md
+130	0	tools/logs/pad-exit-2026-09-29.log
+98	0	tools/pad-exit-probe.mjs
+COMMIT|c315aba|2026-09-29|funny8kids
+
+5	1	EVIDENCE_LEDGER.md
+16	3	tools/cdp-type-click.mjs
+196	0	tools/logs/click-walk-2026-09-29f.log
+198	0	tools/logs/click-walk-2026-09-29g.log
+COMMIT|05d8a36|2026-09-29|funny8kids
+
+8	0	EVIDENCE_LEDGER.md
+30	3	src/main.js
+8	1	tools/cdp-type-click.mjs
+202	0	tools/logs/click-walk-2026-09-29h.log
+COMMIT|67152a7|2026-09-29|funny8kids
+
+4	0	EVIDENCE_LEDGER.md
+80	0	tools/logs/clip-sweep-2026-09-29-outward.log
+40	0	tools/logs/tour-a4-2026-09-29-outward.log
+COMMIT|60844a4|2026-09-29|funny8kids
+
+6	2	EVIDENCE_LEDGER.md
+11	1	tools/cdp-type-click.mjs
+204	0	tools/logs/click-walk-2026-09-29i.log
+COMMIT|51df389|2026-09-29|funny8kids
+
+5	0	EVIDENCE_LEDGER.md
+38	0	tools/logs/pad-leave-census-2026-09-29e.log
+113	0	tools/pad-leave-census.mjs
+COMMIT|e6eee9a|2026-09-29|funny8kids
+
+1	0	EVIDENCE_LEDGER.md
+COMMIT|1277ac2|2026-09-29|funny8kids
+
+37	0	public/assets/LICENSE-overhead_crane.txt
+34	0	public/assets/LICENSE-portable_generator.txt
+-	-	public/assets/overhead_crane.glb
+-	-	public/assets/portable_generator.glb
+COMMIT|bf383f8|2026-09-29|funny8kids
+
+110	0	tools/glb-orphan-scan.py
+81	0	tools/logs/glb-orphan-scan-2026-09-29a.log
+COMMIT|60fb3f6|2026-09-29|funny8kids
+
+2	1	EVIDENCE_LEDGER.md
+26	9	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|93fa16d|2026-09-29|funny8kids
+
+1	0	EVIDENCE_LEDGER.md
+5	1	RED_STARBASE_COMPLETION_AUDIT.md
+46	0	tools/logs/genset-76-repro.py
+37	0	tools/logs/tour-a4-2026-09-29-genset.log
+37	0	tools/logs/tour-a4-2026-09-29-genset2.log
+COMMIT|08752ab|2026-09-29|funny8kids
+
+3	1	EVIDENCE_LEDGER.md
+4	0	RED_STARBASE_COMPLETION_AUDIT.md
+16	3	src/main.js
+108	0	tools/cdp-pad-post-lane-probe.mjs
+8	0	tools/cdp-type-click.mjs
+200	0	tools/logs/click-walk-2026-09-29-lanesolids-run2.log
+200	0	tools/logs/click-walk-2026-09-29-lanesolids-run3.log
+2	0	tools/logs/click-walk-2026-09-29-lanesolids.log
+201	0	tools/logs/click-walk-2026-09-29-lanesolids2.log
+200	0	tools/logs/click-walk-2026-09-29-pristinehead1.log
+201	0	tools/logs/click-walk-2026-09-29-pristinehead2.log
+76	0	tools/logs/clip-sweep-2026-09-29-lanesolids.log
+13	0	tools/logs/pad-post-lane-2026-09-29.log
+21	0	tools/logs/recert-a13-2026-09-29-master.log
+36	0	tools/logs/tour-a4-2026-09-29-lanesolids.log
+17	0	tools/logs/tour-leg-comms-pad4-2026-09-29-fixedbytes.log
+20	0	tools/logs/tour-leg-comms-pad4-2026-09-29.log
+COMMIT|b82779d|2026-09-29|funny8kids
+
+1	1	EVIDENCE_LEDGER.md
+1	1	RED_STARBASE_COMPLETION_AUDIT.md
+15	5	tools/cdp-type-click.mjs
+1	1	tools/frame-attribution.mjs
+16	3	tools/hud-audit-probe.js
+207	0	tools/logs/ctrl-mutate-2026-09-29-M1.log
+207	0	tools/logs/ctrl-mutate-2026-09-29-M2.log
+200	0	tools/logs/ctrl-mutate-2026-09-29-clean-post.log
+200	0	tools/logs/ctrl-mutate-2026-09-29-clean-pre.log
+30	0	tools/logs/ctrl-mutate-2026-09-29-master.log
+14	0	tools/logs/flake-photo-exit-2026-09-29-master.log
+200	0	tools/logs/flake-photo-exit-2026-09-29-run1.log
+201	0	tools/logs/flake-photo-exit-2026-09-29-run2.log
+200	0	tools/logs/flake-photo-exit-2026-09-29-run3.log
+200	0	tools/logs/flake-photo-exit-2026-09-29-run4.log
+200	0	tools/logs/flake-photo-exit-2026-09-29-run5.log
+COMMIT|2f8be26|2026-09-29|funny8kids
+
+18	0	EVIDENCE_LEDGER.md
+11	1	RED_STARBASE_COMPLETION_AUDIT.md
+8	1	src/world/props.js
+204	0	tools/logs/click-walk-2026-09-29-genset76.log
+76	0	tools/logs/clip-sweep-2026-09-29-genset76.log
+67	0	tools/logs/glb-orphan-scan-2026-09-29-genset76.log
+14	0	tools/logs/recert-76-2026-09-29-master.log
+36	0	tools/logs/tour-a4-2026-09-29-genset76.log
+COMMIT|9767d9a|2026-09-29|funny8kids
+
+2	0	EVIDENCE_LEDGER.md
+COMMIT|81e3b5d|2026-09-29|funny8kids
+
+10	0	RED_STARBASE_COMPLETION_AUDIT.md
+25	1	src/world/props.js
+6	0	tools/logs/cert-chain-crane-2026-09-29.log
+21	0	tools/logs/cert-chain-crane.sh
+201	0	tools/logs/click-crane-2026-09-29.log
+77	0	tools/logs/clip-crane-2026-09-29.log
+12	0	tools/logs/crane-carried-check-2026-09-29.log
+66	0	tools/logs/crane-carried-check.mjs
+224	0	tools/logs/crane-frames-2026-09-29.json
+60	0	tools/logs/crane-frames-expr.js
+45	0	tools/logs/crane-survey-2026-09-27.txt
+66	0	tools/logs/glb-orphan-scan-2026-09-29-crane76.log
+21	0	tools/logs/scratch-crane-host-probe.mjs
+87	0	tools/logs/scratch-crane-openings.mjs
+44	0	tools/logs/scratch-crane-runway.mjs
+40	0	tools/logs/scratch-crane-slices.mjs
+57	0	tools/logs/scratch-crane-survey.mjs
+-	-	tools/logs/shots-crane-2026-09-29/crane-1-avenue-day.png
+-	-	tools/logs/shots-crane-2026-09-29/crane-2-close-day.png
+-	-	tools/logs/shots-crane-2026-09-29/crane-3-under-hook.png
+-	-	tools/logs/shots-crane-2026-09-29/crane-4-avenue-skyreal.png
+37	0	tools/logs/tour-crane-2026-09-29.log
+COMMIT|ba30177|2026-09-29|funny8kids
+
+4	0	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|68b289d|2026-09-29|funny8kids
+
+4	0	RED_STARBASE_COMPLETION_AUDIT.md
+19	0	src/world/props.js
+6	0	tools/logs/cert-chain-crane-palette-2026-09-29.log
+16	0	tools/logs/cert-chain-crane-palette.sh
+201	0	tools/logs/click-crane-2026-09-29-palette.log
+77	0	tools/logs/clip-crane-2026-09-29-palette.log
+12	0	tools/logs/crane-carried-check-2026-09-29-palette.log
+27	0	tools/logs/crane-palette-2026-09-29.log
+9	0	tools/logs/crane-palette-frames-2026-09-29.log
+170	0	tools/logs/crane-palette-frames.mjs
+78	0	tools/logs/crane-palette-probe.mjs
+-	-	tools/logs/shots-crane-palette-2026-09-29/crane-pal-1-avenue-day.png
+-	-	tools/logs/shots-crane-palette-2026-09-29/crane-pal-2-under-hook.png
+37	0	tools/logs/tour-crane-2026-09-29-palette.log
+COMMIT|8a18663|2026-09-29|funny8kids
+
+2	0	RED_STARBASE_COMPLETION_AUDIT.md
+COMMIT|f14b9ac|2026-09-29|funny8kids
+
+12	0	RED_STARBASE_COMPLETION_AUDIT.md
+43	5	src/world/terrain.js
+71	0	tools/gravel-frames.js
+176	0	tools/gravel-legibility-probe.js
+47	0	tools/gravel-on-paving-probe.js
+36	0	tools/logs/a4-cruise-gravel-2026-09-29.log
+200	0	tools/logs/clickwalk-gravel-2026-09-29.log
+76	0	tools/logs/clip-gravel-2026-09-29.log
+3	0	tools/logs/gravel-after-seat-2026-09-29.log
+2	0	tools/logs/gravel-after-seat2-2026-09-29.log
+3	0	tools/logs/gravel-after-seat3-2026-09-29.log
+COMMIT|8f58242|2026-09-29|funny8kids
+
+18	0	RED_STARBASE_COMPLETION_AUDIT.md
+64	2	src/world/terrain.js
+74	0	tools/boulder-spire-probe.mjs
+38	0	tools/logs/boulder-spire-2026-09-29-after.log
+38	0	tools/logs/boulder-spire-2026-09-29-final.log
+34	0	tools/logs/boulder-spire-2026-09-29.log
+8	0	tools/logs/chain-118.txt
+200	0	tools/logs/click-walk-118.log
+76	0	tools/logs/clip-sweep-118.log
+46	0	tools/logs/offline-selfcheck-2026-09-29-118.log
+2	0	tools/logs/sync-dist-118.log
+36	0	tools/logs/tour-a4-118.log
+13	0	tools/run-118-rulers.sh
+COMMIT|99f85e1|2026-09-29|funny8kids
+
+7	1	RED_STARBASE_COMPLETION_AUDIT.md
+-	-	tools/logs/spire-118/spire--101.55--11.62-low.png
+-	-	tools/logs/spire-118/spire--86.31-10.37-low.png
+-	-	tools/logs/spire-118/spire-11.52--86.82-low.png
+-	-	tools/logs/spire-118/spire-27-chase.png
+3	0	tools/logs/spire-frames-2026-09-29.txt
+59	0	tools/spire-frames.js
+COMMIT|c77bce5|2026-09-29|funny8kids
+
+9	1	RED_STARBASE_COMPLETION_AUDIT.md
+85	0	src/world/terrain.js
+121	4	tools/boulder-spire-probe.mjs
+50	0	tools/logs/boulder-spire-taper-1.log
+44	0	tools/logs/boulder-taper-2026-09-29c.log
+50	0	tools/logs/boulder-taper-2026-09-29e.log
+8	0	tools/logs/chain-118-taper-1.txt
+5	5	tools/logs/click-walk-118.log
+67	67	tools/logs/clip-sweep-118.log
+32	32	tools/logs/tour-a4-118.log
+4	3	tools/run-118-rulers.sh
+COMMIT|41e51ca|2026-09-29|funny8kids
+
+8	0	EVIDENCE_LEDGER.md
+COMMIT|48a4ee6|2026-09-29|funny8kids
+
+6	0	RED_STARBASE_COMPLETION_AUDIT.md
+67	0	tools/dist-request-check.py
+12	0	tools/glb-orphan-scan.py
+21	2	tools/sync_dist.sh
+COMMIT|d4ca478|2026-09-29|funny8kids
+
+2	0	EVIDENCE_LEDGER.md
+COMMIT|eaae3a5|2026-09-29|funny8kids
+
+4	0	RED_STARBASE_COMPLETION_AUDIT.md
+6	0	tools/glb-library-adjudication.txt
+39	3	tools/glb-orphan-scan.py
+69	0	tools/logs/glb-orphan-adjudicated-2026-09-29.log
+COMMIT|f7ae047|2026-09-29|funny8kids
+
+8	0	EVIDENCE_LEDGER.md
+6	0	tools/logs/storm-ground-detail-2026-09-29.log
+6	0	tools/logs/storm-ground-detail-2026-09-29b.log
+126	0	tools/storm-ground-detail.py
+COMMIT|e26137b|2026-09-29|funny8kids
+
+8	0	EVIDENCE_LEDGER.md
+13	0	tools/logs/storm-ground-detail-2026-09-29c.log
+13	0	tools/logs/storm-ground-detail-2026-09-29d.log
+81	92	tools/storm-ground-detail.py
+COMMIT|75cd1c5|2026-09-29|funny8kids
+
+2	2	EVIDENCE_LEDGER.md
+COMMIT|8532947|2026-09-29|funny8kids
+
+8	0	EVIDENCE_LEDGER.md
+COMMIT|685795e|2026-09-29|funny8kids
+
+16	0	EVIDENCE_LEDGER.md
+-	-	tools/logs/farband-2026-09-29/fb1-calm.png
+-	-	tools/logs/farband-2026-09-29/fb2-storm.png
+-	-	tools/logs/farband-2026-09-29/fb3-storm-nofog.png
+-	-	tools/logs/farband-2026-09-29/fb4-storm-nodust.png
+16	0	tools/logs/farband-2026-09-29/readings.txt
+51	0	tools/storm-farband-ablate.js
+COMMIT|e2aab65|2026-09-29|funny8kids
+
+8	0	EVIDENCE_LEDGER.md
+-	-	tools/logs/farband-2026-09-29/fc1-storm-no-veil.png
+-	-	tools/logs/farband-2026-09-29/fc3-storm-fog-at-calm.png
+2	0	tools/logs/storm-apparatus-2026-09-29.json
+49	0	tools/storm-farband-ablate2.js
+58	0	tools/storm-visual-apparatus.js
+COMMIT|765a024|2026-09-29|funny8kids
+
+2	2	EVIDENCE_LEDGER.md
+COMMIT|d48ef41|2026-09-29|funny8kids
+
+17	0	EVIDENCE_LEDGER.md
+-	-	tools/logs/farband-2026-09-29/fd1-storm-uStorm-zeroed.png
+34	0	tools/storm-farband-ablate4.js
+COMMIT|a996366|2026-09-29|funny8kids
+
+11	0	EVIDENCE_LEDGER.md
+COMMIT|f2fd94a|2026-09-29|funny8kids
+
+4	0	EVIDENCE_LEDGER.md
+24	0	tools/cc0-anchor-dump.mjs
+91	0	tools/logs/cc0-anchors-2026-09-29.txt
+COMMIT|2a17b7c|2026-12-09|funny8kids
+
+1	0	index.html
+-	-	public/assets/drone.glb
+-	-	public/assets/high_bay.glb
+-	-	public/assets/launch_tower.glb
+-	-	public/assets/olm.glb
+-	-	public/assets/production_tent.glb
+-	-	public/assets/tank_farm.glb
+10	7	src/audio/audio.js
+28	4	src/camera/chase.js
+3	2	src/config.js
+48	15	src/fx/depth_ao.js
+9	7	src/fx/launch.js
+2	12	src/fx/particles.js
+27	17	src/fx/post.js
+20	3	src/input.js
+28	0	src/main.js
+17	2	src/styles.css
+3	2	src/ui.js
+168	0	src/ui/radar.js
+353	0	src/ui/tutorial.js
+391	0	src/vehicle/drone.js
+31	13	src/vehicle/physics.js
+39	77	src/world/environment.js
+14	0	src/world/height.js
+8	1	src/world/props.js
+9	14	src/world/sky.js
+66	0	src/world/starbase.js
+1	1	src/world/storm.js
+5	5	src/world/terrain.js
+136	0	tools/blender/build_drone.py
+129	0	tools/blender/build_high_bay.py
+125	0	tools/blender/build_launch_tower.py
+105	0	tools/blender/build_olm.py
+109	0	tools/blender/build_production_tent.py
+169	0	tools/blender/build_starbase_layout.py
+129	0	tools/blender/build_tank_farm.py
+COMMIT|fe0115e|2026-12-24|funny8kids
+
+3	0	.gitignore
+26	0	README.md
+64	0	desktop/PLAY.txt
+60	0	desktop/build.mjs
+9	0	desktop/icon.svg
+60	0	desktop/main.cjs
+2	0	desktop/preload.cjs
+67	0	docs/Afterglow-release.md
+98	0	docs/SPEC-Sol.md
+55	0	docs/Store-copy.md
+29	36	index.html
+339	2	package-lock.json
+8	3	package.json
+-	-	public/afterglow.png
+-	-	public/assets/audio/sol-explore.ogg
+-	-	public/assets/audio/sol-race.ogg
+-	-	public/assets/sol_districts.glb
+-	-	public/assets/sol_kite.glb
+-	-	public/assets/sol_outposts.glb
+-	-	public/assets/sol_rover.glb
+-	-	public/assets/sol_tower.glb
+-	-	public/assets/sol_truck.glb
+-	-	public/assets/starship_stack.glb
+-	-	public/audio/flight-effects.ogg
+-	-	public/audio/flight-music.ogg
+187	0	src/afterglow.css
+301	82	src/audio/audio.js
+121	124	src/camera/chase.js
+11	10	src/config.js
+156	0	src/contracts.js
+63	0	src/deliveries.js
+91	0	src/dispatch.css
+99	0	src/dispatch.js
+76	0	src/expedition.js
+561	95	src/fonts/LICENSES.md
+-	-	src/fonts/oxanium.woff2
+-	-	src/fonts/zcoolqingkehuangyou.woff2
+108	0	src/frontier.js
+276	0	src/fx/combustion.js
+208	0	src/fx/director.js
+98	0	src/fx/feedback.js
+88	0	src/fx/ground.js
+763	0	src/fx/horizon.js
+121	489	src/fx/launch.js
+224	30	src/fx/particles.js
+29	49	src/fx/post.js
+137	0	src/fx/shore.js
+116	71	src/fx/skids.js
+7	4	src/i18n.js
+20	13	src/input.js
+990	1393	src/main.js
+23	2	src/styles.css
+2	2	src/ui.js
+68	33	src/ui/chart.js
+103	0	src/ui/garage.js
+67	0	src/ui/gates.js
+207	0	src/ui/guidance.js
+101	0	src/ui/letters.js
+206	0	src/ui/shell.js
+50	288	src/ui/telemetry.js
+44	20	src/vehicle/drone.js
+41	0	src/vehicle/livery.js
+113	166	src/vehicle/physics.js
+319	109	src/vehicle/rover.js
+79	1	src/world/assets.js
+65	0	src/world/bays.js
+146	0	src/world/catch.js
+142	0	src/world/districts.js
+58	70	src/world/environment.js
+271	0	src/world/escarpments.js
+25	0	src/world/frontierLandmarks.js
+17	0	src/world/frontierPlan.js
+33	0	src/world/geometryQuality.js
+36	14	src/world/height.js
+64	0	src/world/markers.js
+86	0	src/world/outerTerrain.js
+207	0	src/world/outposts.js
+138	0	src/world/patrol.js
+204	443	src/world/props.js
+4	4	src/world/rim_veil.js
+42	39	src/world/sky.js
+0	66	src/world/starbase.js
+6	0	src/world/storm.js
+163	90	src/world/terrain.js
+357	0	src/world/transit.js
+276	362	tools/blender/build_starship.py
+592	0	tools/blender/sol_districts.py
+171	0	tools/blender/sol_flight.py
+69	0	tools/blender/sol_kite.py
+645	0	tools/blender/sol_outposts.py
+317	0	tools/blender/sol_rover.py
+248	0	tools/blender/sol_tower.py
+436	0	tools/blender/sol_truck.py
+31	0	tools/sol/browser.mjs
+145	0	tools/sol/capture.mjs
+15	0	tools/sol/capture_map_native.mjs
+22	0	tools/sol/check_landmark.mjs
+15	0	tools/sol/check_store.py
+25	0	tools/sol/check_trailer.py
+102	0	tools/sol/drive.mjs
+27	0	tools/sol/export.py
+49	0	tools/sol/extras.mjs
+48	0	tools/sol/field.mjs
+33	0	tools/sol/film.mjs
+36	0	tools/sol/flight.mjs
+72	0	tools/sol/flight_export.py
+21	0	tools/sol/logo.py
+26	0	tools/sol/motor.mjs
+37	0	tools/sol/orders.mjs
+31	0	tools/sol/pack.py
+34	0	tools/sol/perf.mjs
+63	0	tools/sol/pit.mjs
+36	0	tools/sol/replay.mjs
+14	0	tools/sol/screen.mjs
+25	0	tools/sol/stills.mjs
+42	0	tools/sol/store.mjs
+31	0	tools/sol/type.py
+127	0	tools/sol/windows.mjs
+41	0	tools/sound/README.md
+140	0	tools/sound/check.mjs
+558	0	tools/sound/flight.py
+430	0	tools/sound/sol.py

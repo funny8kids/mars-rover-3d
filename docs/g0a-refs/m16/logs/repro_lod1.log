@@ -1,0 +1,4 @@
+REPRO_PAIR run=1 rc=0 1.8s bytes=1520704 sha256=c6a78a0aaaa4344c20d07fed973cfb4af14628a167d016b8d40fcaa9625b6e3f
+REPRO_PAIR run=2 rc=0 1.8s bytes=1520704 sha256=c6a78a0aaaa4344c20d07fed973cfb4af14628a167d016b8d40fcaa9625b6e3f
+REPRO_PAIR scratch=/tmp/rsb-repro-vcal_x23
+REPRO_PAIR_IDENTICAL run1.glb

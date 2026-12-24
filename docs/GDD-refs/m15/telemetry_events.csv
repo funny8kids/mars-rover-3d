@@ -1,0 +1,35 @@
+event,category,trigger,properties,sampling,derived_metric,target_band_or_rule,slice_minimum
+session_start,session,"boot completes, menu shown","lang,quality,version,device_class",1/session,session count by locale/quality; boot_ms companion,descriptive,yes
+session_end,session,return to title or quit,"reason,elapsed_s,act,day",1/session,session length p50/p90,slice p50 12-20 min; full game p50 18-35 min,yes
+campaign_start,funnel,click Start/Continue,"new,act,day,vehicle",100%,funnel base,>=95% of session_start reach it,yes
+beat_start,story,day-card beat begins,"beat_id,act,day,kind",100%,beat reach rate; order violations,0 order violations,yes
+beat_complete,story,beat condition met,"beat_id,act,day,kind,elapsed_s,retries",100%,beat duration vs estimate; retries,p50 duration within ±25% of est; retries p90 <=2,yes
+first_input,onboarding,first drive input,"method,elapsed_s",1/session,time to first control,p50 <=20 s from HUD visible,no
+first_link,progression,first grid link,"elapsed_s,day,vehicle,perfect",1/session,time to first link,"p50 <=150 s, p90 <=300 s",yes
+grid_progress,progression,every grid link,"online,of,elapsed_s,vehicle",100%,grid pacing,median gap 45-150 s,yes
+valve_fix,progression,valve sealed,"index,attempts,hold_ms",100%,repair friction,attempts p90 <=2,no
+sample_collect,progression,crystal collected,"site_id,count,elapsed_s",100%,collect pacing,descriptive,no
+launch_start,funnel,viewing deck launch,"elapsed_s,perfect_links,credits",100%,reach launch,>=70% of campaign_start in full game,no
+launch_complete,funnel,launch film ends/skip,"elapsed_s,skipped,watch_ratio",100%,finish rate; skip rate,finish >=50%; skip <=40%,no
+contract_board_view,contracts,contract board opened,"sol,offers,credits",100%,board engagement,descriptive,no
+contract_accept,contracts,accept an offer,"contract_id,template,reward,sol,day",100%,accept rate by template,55-90%,yes
+contract_progress,contracts,one target reached,"contract_id,target_index,total,elapsed_s",100%,target pacing,descriptive,no
+contract_complete,contracts,last target complete,"contract_id,template,reward,elapsed_s,retries",100%,completion rate per template; reward/hour,per template 55-85%; flag <40% or >95%,yes
+contract_abandon,contracts,abandon active contract,"contract_id,template,elapsed_s,progress",100%,abandon rate,<=25%,no
+trial_start,challenges,time trial start,"track_id,vehicle,weather",100%,attempt base,descriptive,no
+trial_complete,challenges,time trial finish,"track_id,vehicle,elapsed_s,medal,integrity",100%,medal distribution,"gold 20-40%, silver 25-35%, bronze 20-30%",no
+freight_complete,challenges,freight run ends,"run_id,elapsed_s,integrity,score,ok",100%,freight pass rate,ok >=60%,no
+order_accept,dispatch,night-shift order accepted,"kind,distance,limit,chain",100%,order choice by kind,descriptive,no
+order_complete,dispatch,night-shift order delivered,"earned,payout,chain,elapsed_s",100%,earned rate; payout/order,earned >=70%,no
+shift_end,dispatch,night shift ends,"score,orders,tour,elapsed_s",100%,score distribution,descriptive,no
+rescue_step,rescue,drone repaired or escorted,"phase,count,elapsed_s,health",100%,rescue completion,>=50% of started runs reach 4/4,no
+pulse_critical,city,a City Pulse meter enters critical,"meter,value,district,day",state change,crisis frequency per meter,<=1 crisis/day p95 (tune with d4),no
+pulse_recover,city,a meter returns above safe,"meter,value,elapsed_s",state change,recovery time,p90 <=180 s,no
+storm_warning,storm,forecast/radio warning fired,"lead_s,day,intensity",100%,warning lead time,p50 >=60 s before front,yes
+storm_enter,storm,player enters storm cell,"day,elapsed_s,intensity,shield",1/front,storm exposure; fail rate,<=35% of storm entries end in failure,no
+impact_damage,vehicle,impact above threshold,"speed,impact,integrity,zone",1 event / 2 s max,crash rate per 10 min,descriptive,no
+letter_found,narrative,letter picked up,"index,elapsed_s,after_launch",100%,letter discovery,>=40% find >=3 letters,no
+ui_error,quality,window error / unhandled rejection,"source,code_hash,count",100%,errors per session,0,yes
+stuck_probe,quality,speed<0.5 m/s with drive input for 30 s,"scene_id,elapsed_s",>=30 s once,stuck rate sessions,<=2%,yes
+perf_sample,quality,every 60 s while driving,"fps_p50,fps_p05,quality,draw_calls,boot_ms",1/60 s,frame-time distribution,std 1080p p05 >=45 fps; boot p90 <=15 s,yes
+settings_change,ux,settings changed,"key,enum_value,lang",100%,feature adoption,descriptive,no

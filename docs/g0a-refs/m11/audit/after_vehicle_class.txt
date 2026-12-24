@@ -1,0 +1,10 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+sol_rover             vehicle         58456   45000   2485    0.0     0   13  FAIL: tris 58456>45000; verts 91092>55000
+sol_truck             vehicle         32720   45000   1447    0.0     0   15  PASS
+crew_rover            vehicle         36106   45000   2345    4.8   372   10  PASS
+roadster              vehicle         10892   45000    930    4.1   540   10  PASS
+drone                 vehicle          5276   45000    138    0.0     0    8  PASS
+sol_kite              vehicle         10496   45000    462    0.0     0   14  PASS
+sol_kestrel           vehicle         23436   45000    448    0.0     0   14  PASS
+
+SUMMARY assets=7 pass=6 fail=1  (exit 1)

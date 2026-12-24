@@ -254,3 +254,14 @@ tools/               无头验证脚本（CDP），见 docs/VERIFICATION.md
 ![环基地计时赛](docs/screenshots/05-time-trial.png)
 
 </details>
+
+---
+
+## 3A 路线 GDD 与 G0-a 精工包
+
+与上方 1.4.0 可玩版并行的 3A 方向设计文档与 G0-a 垂直切片精工包（第四轮 Ultramath 收尾，2026-12-24）；不改动上文 1.4.0 的说明与边界。
+
+- [3A 路线 GDD 全稿（docs/GDD/README.md）](docs/GDD/README.md) — 17 章 GDD、切片计划、Backlog、Gates、三轮蜂群索引与收工状态。
+- [G0-a 精工包验收总结（docs/GDD/G0-A-PACK.md）](docs/GDD/G0-A-PACK.md) — 第三轮 `smy1jjz8j` 16/16 验收、8 个三维资产 + 8 个系统模型、权威修正与 W0 冲突清单（D1–D13）。
+- [W0 裁决登记册（docs/GDD/W0-DECISIONS.md）](docs/GDD/W0-DECISIONS.md) — D1–D13 的最终裁决、精确数值、影响文件与验收方式。
+- [G0-a 精工资产候选（docs/GDD-assets/README.md）](docs/GDD-assets/README.md) — 实建 GLB 与预览；完整报告、脚本与黄金 JSON 见 `docs/g0a-refs/`。

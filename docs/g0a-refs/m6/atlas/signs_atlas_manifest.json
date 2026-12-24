@@ -1,0 +1,735 @@
+{
+ "schema": "rsb.signs_atlas.v1",
+ "direction": "A3 招牌 atlas v1 + sign_panel",
+ "page": {
+  "file": "signs_atlas_2048.png",
+  "width": 2048,
+  "height": 2048,
+  "color_space": "sRGB",
+  "channels": "RGB",
+  "format_note": "PNG embedded into GLB; future KTX2 BC7 = 4.19 MB",
+  "raw_rgba_bytes": 16777216,
+  "bc7_bytes": 4194304,
+  "uv_origin": "Blender/OpenGL bottom-left in `uv`; glTF top-left in `gtlf_uv`",
+  "note": "中英同页分条: each entry has a zh strip and an en strip; language switch = UV V offset only, 0 texture reload (m12 §3.4 line 271).",
+  "sha256": "74cf67ceea8e0252af4b84d38e5fe49de125a8845abf93d37a0297b8dc0eed68",
+  "png_bytes": 3557571,
+  "emissive_mask_sha256": "e98b9a58b7a0ebf76be9fbee3771ffd062d3e109bcf8ba02eb4d778cb19d1ac3",
+  "coverage": {
+   "district_px": 1720320,
+   "storm_px": 786432,
+   "hardware_px": 1687552,
+   "total_px": 4194304
+  }
+ },
+ "source_refs": [
+  "src/world/districts.js:7-14 FRONTAGES (names, codes, labels, colours)",
+  "src/world/districts.js:16-54 signMaterial() legacy canvas 1024x160 / 256x160 (unlit, per-building)",
+  "src/world/districts.js:117 PlaneGeometry(7.831, 1.069) runtime fascia slot",
+  "docs/GDD/12-art-pipeline.md:268-273 §3.4 signs atlas + material sign_panel",
+  "docs/GDD/12-art-pipeline.md:567 §6.1 P0 row 3 (1 page 2048², 6 signs + storm 3 levels, ≤2 draw, zh/en 0 reload, night clip ≤0.5%)",
+  "docs/GDD/07-narrative.md:910 PA-102 canon (red alert / all outdoor shifts suspended)"
+ ],
+ "material": {
+  "name": "sign_panel",
+  "base_color": "atlas",
+  "emissive": "atlas RGB as emissiveMap (hardware swatches kept low-luminance)",
+  "emissive_mask_artifact": "signs_emissive_mask.png",
+  "single_page": true
+ },
+ "entries": [
+  {
+   "id": "district_cargo",
+   "family": "district",
+   "index": 1,
+   "code": "A",
+   "accent": "#ffb63a",
+   "label_zh": "自动物流港",
+   "label_en": "CARGO",
+   "sub_zh": "货运 · 仓储 · 装卸",
+   "sub_en": "FREIGHT · STORAGE · LOADING",
+   "panel_m": [
+    7.831,
+    1.069
+   ],
+   "panel_aspect": 7.3255,
+   "strip_aspect": 7.314285714285714,
+   "runtime_ref": "src/world/districts.js:117 PlaneGeometry(7.831,1.069)",
+   "zh": {
+    "rect_px": [
+     0,
+     0,
+     1024,
+     140
+    ],
+    "uv": [
+     0.0,
+     0.931641,
+     0.5,
+     1.0
+    ],
+    "gltf_uv": [
+     0.0,
+     0.0,
+     0.5,
+     0.068359
+    ]
+   },
+   "en": {
+    "rect_px": [
+     0,
+     140,
+     1024,
+     140
+    ],
+    "uv": [
+     0.0,
+     0.863281,
+     0.5,
+     0.931641
+    ],
+    "gltf_uv": [
+     0.0,
+     0.068359,
+     0.5,
+     0.136719
+    ]
+   }
+  },
+  {
+   "id": "district_ice",
+   "family": "district",
+   "index": 2,
+   "code": "B",
+   "accent": "#54d1ff",
+   "label_zh": "冰矿提炼厂",
+   "label_en": "ICE",
+   "sub_zh": "冰矿 · 提炼 · 储运",
+   "sub_en": "ICE REFINERY · MINING",
+   "panel_m": [
+    7.831,
+    1.069
+   ],
+   "panel_aspect": 7.3255,
+   "strip_aspect": 7.314285714285714,
+   "runtime_ref": "src/world/districts.js:117 PlaneGeometry(7.831,1.069)",
+   "zh": {
+    "rect_px": [
+     1024,
+     0,
+     1024,
+     140
+    ],
+    "uv": [
+     0.5,
+     0.931641,
+     1.0,
+     1.0
+    ],
+    "gltf_uv": [
+     0.5,
+     0.0,
+     1.0,
+     0.068359
+    ]
+   },
+   "en": {
+    "rect_px": [
+     1024,
+     140,
+     1024,
+     140
+    ],
+    "uv": [
+     0.5,
+     0.863281,
+     1.0,
+     0.931641
+    ],
+    "gltf_uv": [
+     0.5,
+     0.068359,
+     1.0,
+     0.136719
+    ]
+   }
+  },
+  {
+   "id": "district_farm",
+   "family": "district",
+   "index": 3,
+   "code": "C",
+   "accent": "#99e568",
+   "label_zh": "垂直农场",
+   "label_en": "FARM",
+   "sub_zh": "水培 · 育苗 · 收割",
+   "sub_en": "VERTICAL FARM · HYDROPONICS",
+   "panel_m": [
+    7.831,
+    1.069
+   ],
+   "panel_aspect": 7.3255,
+   "strip_aspect": 7.314285714285714,
+   "runtime_ref": "src/world/districts.js:117 PlaneGeometry(7.831,1.069)",
+   "zh": {
+    "rect_px": [
+     0,
+     280,
+     1024,
+     140
+    ],
+    "uv": [
+     0.0,
+     0.794922,
+     0.5,
+     0.863281
+    ],
+    "gltf_uv": [
+     0.0,
+     0.136719,
+     0.5,
+     0.205078
+    ]
+   },
+   "en": {
+    "rect_px": [
+     0,
+     420,
+     1024,
+     140
+    ],
+    "uv": [
+     0.0,
+     0.726562,
+     0.5,
+     0.794922
+    ],
+    "gltf_uv": [
+     0.0,
+     0.205078,
+     0.5,
+     0.273438
+    ]
+   }
+  },
+  {
+   "id": "district_hab",
+   "family": "district",
+   "index": 4,
+   "code": "D",
+   "accent": "#ff7751",
+   "label_zh": "中央公寓",
+   "label_en": "HAB",
+   "sub_zh": "居住 · 休整 · 医疗",
+   "sub_en": "CENTRAL HABITAT · CREW QUARTERS",
+   "panel_m": [
+    7.831,
+    1.069
+   ],
+   "panel_aspect": 7.3255,
+   "strip_aspect": 7.314285714285714,
+   "runtime_ref": "src/world/districts.js:117 PlaneGeometry(7.831,1.069)",
+   "zh": {
+    "rect_px": [
+     1024,
+     280,
+     1024,
+     140
+    ],
+    "uv": [
+     0.5,
+     0.794922,
+     1.0,
+     0.863281
+    ],
+    "gltf_uv": [
+     0.5,
+     0.136719,
+     1.0,
+     0.205078
+    ]
+   },
+   "en": {
+    "rect_px": [
+     1024,
+     420,
+     1024,
+     140
+    ],
+    "uv": [
+     0.5,
+     0.726562,
+     1.0,
+     0.794922
+    ],
+    "gltf_uv": [
+     0.5,
+     0.205078,
+     1.0,
+     0.273438
+    ]
+   }
+  },
+  {
+   "id": "district_arcade",
+   "family": "district",
+   "index": 5,
+   "code": "↗",
+   "accent": "#54d1ff",
+   "label_zh": "东街连廊",
+   "label_en": "EAST",
+   "sub_zh": "商铺 · 连廊 · 服务",
+   "sub_en": "EAST ARCADE · SHOPS & LINK",
+   "panel_m": [
+    7.831,
+    1.069
+   ],
+   "panel_aspect": 7.3255,
+   "strip_aspect": 7.314285714285714,
+   "runtime_ref": "src/world/districts.js:117 PlaneGeometry(7.831,1.069)",
+   "zh": {
+    "rect_px": [
+     0,
+     560,
+     1024,
+     140
+    ],
+    "uv": [
+     0.0,
+     0.658203,
+     0.5,
+     0.726562
+    ],
+    "gltf_uv": [
+     0.0,
+     0.273438,
+     0.5,
+     0.341797
+    ]
+   },
+   "en": {
+    "rect_px": [
+     0,
+     700,
+     1024,
+     140
+    ],
+    "uv": [
+     0.0,
+     0.589844,
+     0.5,
+     0.658203
+    ],
+    "gltf_uv": [
+     0.0,
+     0.341797,
+     0.5,
+     0.410156
+    ]
+   }
+  },
+  {
+   "id": "district_atrium",
+   "family": "district",
+   "index": 6,
+   "code": "◎",
+   "accent": "#ffb63a",
+   "label_zh": "中央广场",
+   "label_en": "PLAZA",
+   "sub_zh": "广场 · 集会 · 观测",
+   "sub_en": "CENTRAL PLAZA · ASSEMBLY",
+   "panel_m": [
+    7.831,
+    1.069
+   ],
+   "panel_aspect": 7.3255,
+   "strip_aspect": 7.314285714285714,
+   "runtime_ref": "src/world/districts.js:117 PlaneGeometry(7.831,1.069)",
+   "zh": {
+    "rect_px": [
+     1024,
+     560,
+     1024,
+     140
+    ],
+    "uv": [
+     0.5,
+     0.658203,
+     1.0,
+     0.726562
+    ],
+    "gltf_uv": [
+     0.5,
+     0.273438,
+     1.0,
+     0.341797
+    ]
+   },
+   "en": {
+    "rect_px": [
+     1024,
+     700,
+     1024,
+     140
+    ],
+    "uv": [
+     0.5,
+     0.589844,
+     1.0,
+     0.658203
+    ],
+    "gltf_uv": [
+     0.5,
+     0.341797,
+     1.0,
+     0.410156
+    ]
+   }
+  },
+  {
+   "id": "storm_l1",
+   "family": "storm",
+   "level": 1,
+   "accent": "#ffbe5c",
+   "key_zh": "沙尘注意",
+   "key_en": "DUST ADVISORY",
+   "line_zh": "预计 40 分钟内抵达",
+   "line_en": "FRONT ETA 40 MIN",
+   "panel_m": [
+    1.2,
+    0.6
+   ],
+   "panel_aspect": 2.0,
+   "strip_aspect": 2.0,
+   "runtime_ref": "docs/GDD/12-art-pipeline.md:272 family ④; 07-narrative.md:910 PA-102",
+   "zh": {
+    "rect_px": [
+     0,
+     840,
+     512,
+     256
+    ],
+    "uv": [
+     0.0,
+     0.464844,
+     0.25,
+     0.589844
+    ],
+    "gltf_uv": [
+     0.0,
+     0.410156,
+     0.25,
+     0.535156
+    ]
+   },
+   "en": {
+    "rect_px": [
+     0,
+     1096,
+     512,
+     256
+    ],
+    "uv": [
+     0.0,
+     0.339844,
+     0.25,
+     0.464844
+    ],
+    "gltf_uv": [
+     0.0,
+     0.535156,
+     0.25,
+     0.660156
+    ]
+   }
+  },
+  {
+   "id": "storm_l2",
+   "family": "storm",
+   "level": 2,
+   "accent": "#ff8a3c",
+   "key_zh": "沙暴警戒",
+   "key_en": "STORM WARNING",
+   "line_zh": "立即返回掩体",
+   "line_en": "SEEK SHELTER NOW",
+   "panel_m": [
+    1.2,
+    0.6
+   ],
+   "panel_aspect": 2.0,
+   "strip_aspect": 2.0,
+   "runtime_ref": "docs/GDD/12-art-pipeline.md:272 family ④; 07-narrative.md:910 PA-102",
+   "zh": {
+    "rect_px": [
+     512,
+     840,
+     512,
+     256
+    ],
+    "uv": [
+     0.25,
+     0.464844,
+     0.5,
+     0.589844
+    ],
+    "gltf_uv": [
+     0.25,
+     0.410156,
+     0.5,
+     0.535156
+    ]
+   },
+   "en": {
+    "rect_px": [
+     512,
+     1096,
+     512,
+     256
+    ],
+    "uv": [
+     0.25,
+     0.339844,
+     0.5,
+     0.464844
+    ],
+    "gltf_uv": [
+     0.25,
+     0.535156,
+     0.5,
+     0.660156
+    ]
+   }
+  },
+  {
+   "id": "storm_l3",
+   "family": "storm",
+   "level": 3,
+   "accent": "#ff7a62",
+   "key_zh": "红色警报",
+   "key_en": "RED ALERT",
+   "line_zh": "户外班次暂停",
+   "line_en": "OUTDOOR SHIFTS SUSPENDED",
+   "panel_m": [
+    1.2,
+    0.6
+   ],
+   "panel_aspect": 2.0,
+   "strip_aspect": 2.0,
+   "runtime_ref": "docs/GDD/12-art-pipeline.md:272 family ④; 07-narrative.md:910 PA-102",
+   "zh": {
+    "rect_px": [
+     1024,
+     840,
+     512,
+     256
+    ],
+    "uv": [
+     0.5,
+     0.464844,
+     0.75,
+     0.589844
+    ],
+    "gltf_uv": [
+     0.5,
+     0.410156,
+     0.75,
+     0.535156
+    ]
+   },
+   "en": {
+    "rect_px": [
+     1024,
+     1096,
+     512,
+     256
+    ],
+    "uv": [
+     0.5,
+     0.339844,
+     0.75,
+     0.464844
+    ],
+    "gltf_uv": [
+     0.5,
+     0.535156,
+     0.75,
+     0.660156
+    ]
+   }
+  }
+ ],
+ "hardware": {
+  "metal_dark": {
+   "rect_px": [
+    0,
+    1352,
+    1024,
+    348
+   ],
+   "uv": [
+    0.0,
+    0.169922,
+    0.5,
+    0.339844
+   ],
+   "gltf_uv": [
+    0.0,
+    0.660156,
+    0.5,
+    0.830078
+   ],
+   "span_m": 2.0,
+   "avg_srgb": [
+    26,
+    32,
+    40
+   ]
+  },
+  "paint_warm": {
+   "rect_px": [
+    1024,
+    1352,
+    1024,
+    348
+   ],
+   "uv": [
+    0.5,
+    0.169922,
+    1.0,
+    0.339844
+   ],
+   "gltf_uv": [
+    0.5,
+    0.660156,
+    1.0,
+    0.830078
+   ],
+   "span_m": 2.0,
+   "avg_srgb": [
+    62,
+    58,
+    52
+   ]
+  },
+  "steel_trim": {
+   "rect_px": [
+    1024,
+    1700,
+    1024,
+    348
+   ],
+   "uv": [
+    0.5,
+    0.0,
+    1.0,
+    0.169922
+   ],
+   "gltf_uv": [
+    0.5,
+    0.830078,
+    1.0,
+    1.0
+   ],
+   "span_m": 2.0,
+   "avg_srgb": [
+    69,
+    75,
+    82
+   ]
+  },
+  "hazard": {
+   "rect_px": [
+    0,
+    1700,
+    512,
+    348
+   ],
+   "uv": [
+    0.0,
+    0.0,
+    0.25,
+    0.169922
+   ],
+   "gltf_uv": [
+    0.0,
+    0.830078,
+    0.25,
+    1.0
+   ],
+   "span_m": 1.2,
+   "avg_srgb": [
+    66,
+    51,
+    23
+   ]
+  },
+  "gasket": {
+   "rect_px": [
+    512,
+    1700,
+    512,
+    348
+   ],
+   "uv": [
+    0.25,
+    0.0,
+    0.5,
+    0.169922
+   ],
+   "gltf_uv": [
+    0.25,
+    0.830078,
+    0.5,
+    1.0
+   ],
+   "span_m": 1.0,
+   "avg_srgb": [
+    15,
+    17,
+    20
+   ]
+  },
+  "back_plate": {
+   "rect_px": [
+    1536,
+    840,
+    512,
+    512
+   ],
+   "uv": [
+    0.75,
+    0.339844,
+    1.0,
+    0.589844
+   ],
+   "gltf_uv": [
+    0.75,
+    0.410156,
+    1.0,
+    0.660156
+   ],
+   "span_m": 1.2,
+   "avg_srgb": [
+    19,
+    22,
+    26
+   ]
+  }
+ },
+ "uv_switch_proof": {
+  "rule": "zh -> en is a V offset only (same U span, same width/height in px)",
+  "example_district_cargo_zh_uv": [
+   0.0,
+   0.931641,
+   0.5,
+   1.0
+  ],
+  "example_district_cargo_en_uv": [
+   0.0,
+   0.863281,
+   0.5,
+   0.931641
+  ],
+  "dv": -0.068359
+ }
+}

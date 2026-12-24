@@ -1,0 +1,314 @@
+{
+ "before": {
+  "note": "state before the A4 build: no cargo_pod / winch module GLB exists in the repo (public/assets/sol_modules.glb is not present); baseline is the shipped T-8",
+  "repo_public_assets_has_sol_modules_glb": false,
+  "repo_public_assets_has_cargo_pod_glb": false,
+  "repo_public_assets_has_winch_module_glb": false,
+  "sol_truck_glb": {
+   "file": "../../../public/assets/sol_truck.glb",
+   "bytes": 1481744,
+   "kb": 1447.0,
+   "tris": 32720,
+   "verts": 52704,
+   "primitives": 26,
+   "images": 0,
+   "img_bytes": 0,
+   "imgMB_raw_rgba": 0.0,
+   "max_res_px": 0,
+   "materials": 15,
+   "material_names": [
+    "sol_case",
+    "sol_seal",
+    "sol_graphite",
+    "sol_cell",
+    "sol_alloy",
+    "sol_stripe",
+    "sol_link",
+    "sol_orange",
+    "sol_ivory",
+    "sol_nav",
+    "sol_brake",
+    "sol_lamp",
+    "sol_glass",
+    "sol_boost",
+    "sol_tyre"
+   ],
+   "glb_sha256_prefix": null
+  },
+  "m14_baseline_note": "docs/GDD-refs/m4/GDD-RigLab.md \u00a78.4 quotes sol_truck.glb at 32,720 tris; the shipped 1.4.0 glb audits at 32720 tris"
+ },
+ "after": {
+  "modules": {
+   "cargo_pod": {
+    "file": "out/cargo_pod.glb",
+    "bytes": 811864,
+    "kb": 792.8,
+    "tris": 2440,
+    "verts": 3494,
+    "primitives": 6,
+    "images": 13,
+    "img_bytes": 677346,
+    "imgMB_raw_rgba": 5.526,
+    "max_res_px": 1024,
+    "materials": 6,
+    "material_names": [
+     "a4_decal",
+     "a4_crew_frame",
+     "a4_crew_paint",
+     "a4_drum_yellow",
+     "a4_emissive_led",
+     "a4_tap_iron"
+    ],
+    "glb_sha256_prefix": null,
+    "sha256": "15dad8fed417bc47",
+    "gates": [
+     {
+      "gate": "a4_slice<=2500tris (inherits m14 prop_kit)",
+      "limits": {
+       "maxTris": 2500,
+       "maxVerts": 30000,
+       "maxKB": 3072,
+       "maxResPx": 1024,
+       "maxMats": 12,
+       "maxImgMB": 6
+      },
+      "pass": true,
+      "violations": []
+     },
+     {
+      "gate": "m14_prop_kit",
+      "limits": {
+       "maxTris": 25000,
+       "maxVerts": 30000,
+       "maxKB": 3072,
+       "maxResPx": 1024,
+       "maxMats": 12,
+       "maxImgMB": 6
+      },
+      "pass": true,
+      "violations": []
+     }
+    ],
+    "pass": true
+   },
+   "winch_module": {
+    "file": "out/winch_module.glb",
+    "bytes": 817504,
+    "kb": 798.3,
+    "tris": 2354,
+    "verts": 3684,
+    "primitives": 6,
+    "images": 13,
+    "img_bytes": 677346,
+    "imgMB_raw_rgba": 5.526,
+    "max_res_px": 1024,
+    "materials": 6,
+    "material_names": [
+     "a4_crew_frame",
+     "a4_crew_paint",
+     "a4_drum_yellow",
+     "a4_emissive_led",
+     "a4_tap_iron",
+     "a4_decal"
+    ],
+    "glb_sha256_prefix": null,
+    "sha256": "3c39c4ef41148ff9",
+    "gates": [
+     {
+      "gate": "a4_slice<=2500tris (inherits m14 prop_kit)",
+      "limits": {
+       "maxTris": 2500,
+       "maxVerts": 30000,
+       "maxKB": 3072,
+       "maxResPx": 1024,
+       "maxMats": 12,
+       "maxImgMB": 6
+      },
+      "pass": true,
+      "violations": []
+     },
+     {
+      "gate": "m14_prop_kit",
+      "limits": {
+       "maxTris": 25000,
+       "maxVerts": 30000,
+       "maxKB": 3072,
+       "maxResPx": 1024,
+       "maxMats": 12,
+       "maxImgMB": 6
+      },
+      "pass": true,
+      "violations": []
+     }
+    ],
+    "pass": true
+   }
+  },
+  "fit_demo": {
+   "file": "out/a4_fit_t8.glb",
+   "bytes": 2407824,
+   "kb": 2351.4,
+   "tris": 35286,
+   "verts": 59602,
+   "primitives": 31,
+   "images": 13,
+   "img_bytes": 677346,
+   "imgMB_raw_rgba": 5.526,
+   "max_res_px": 1024,
+   "materials": 27,
+   "material_names": [
+    "a4_decal",
+    "a4_crew_frame",
+    "a4_crew_paint",
+    "a4_drum_yellow",
+    "a4_emissive_led",
+    "a4_tap_iron",
+    "sol_graphite",
+    "sol_seal",
+    "sol_alloy",
+    "sol_orange",
+    "sol_ivory",
+    "sol_nav",
+    "sol_brake",
+    "sol_lamp",
+    "sol_glass",
+    "sol_cell",
+    "sol_link",
+    "sol_boost",
+    "sol_stripe",
+    "sol_case",
+    "sol_tyre",
+    "a4_crew_frame.001",
+    "a4_crew_paint.001",
+    "a4_drum_yellow.001",
+    "a4_emissive_led.001",
+    "a4_tap_iron.001",
+    "a4_decal.001"
+   ],
+   "glb_sha256_prefix": null,
+   "sha256": "a1b3911356474e59",
+   "note": "preview-only assembly (T-8 + both modules); not a shipped asset class"
+  },
+  "fit_check": {
+   "asset": "a4_fit_t8",
+   "truck": "public/assets/sol_truck.glb",
+   "hardpoints_m4": {
+    "hp_bed_gltf": [
+     0.0,
+     1.06,
+     -1.49
+    ],
+    "hp_front_gltf": [
+     0.0,
+     0.62,
+     2.5
+    ]
+   },
+   "placement_blender": {
+    "cargo_pod": [
+     0.0,
+     1.49,
+     1.075
+    ],
+    "winch_module": [
+     0.0,
+     -2.5,
+     0.62
+    ]
+   },
+   "bed_shim_m": 0.015,
+   "bed_rib_top_z": 1.07,
+   "field_case_displaced": true,
+   "tris": {
+    "truck_audit_unique_with_field_case": 32720,
+    "field_case_displaced": 2228,
+    "truck_audit_unique_without_field_case": 30492,
+    "cargo_pod": 2440,
+    "winch_module": 2354,
+    "assembled_audit_unique": 35286,
+    "truck_runtime_with_wheel_instances": 65472,
+    "assembled_runtime_with_wheel_instances": 70266,
+    "m14_vehicle_cap_tris": 45000,
+    "assembled_audit_pass_45k": true
+   },
+   "bounds_world_m": {
+    "truck": [
+     [
+      -1.2865,
+      -2.4118,
+      0.0014
+     ],
+     [
+      1.2865,
+      2.458,
+      1.937
+     ]
+    ],
+    "cargo_pod": [
+     [
+      -0.6985,
+      0.928,
+      1.075
+     ],
+     [
+      0.6985,
+      2.044,
+      1.9395
+     ]
+    ],
+    "winch_module": [
+     [
+      -0.486,
+      -3.0561,
+      0.4508
+     ],
+     [
+      0.506,
+      -2.392,
+      0.88
+     ]
+    ]
+   },
+   "bvh_overlap_pairs": {
+    "truck_vs_cargo_pod": 0,
+    "truck_vs_winch_module": 0,
+    "cargo_pod_vs_winch_module": 0
+   },
+   "min_vertex_clearance_m": {
+    "cargo_pod_to_truck": 0.005,
+    "cargo_pod_nearest_point": [
+     -0.5355,
+     1.012,
+     1.075
+    ],
+    "winch_module_to_truck": 0.0055,
+    "winch_module_nearest_point": [
+     0.322,
+     -2.392,
+     0.533
+    ]
+   },
+   "assemble_pass": true
+  },
+  "delta_vs_sol_truck": {
+   "tris_added_by_both_modules": 4794,
+   "t8_audit_unique_tris": 32720,
+   "field_case_displaced_tris": 2228,
+   "assembled_audit_unique_tris": 35286,
+   "assembled_runtime_with_wheel_instances": 70266,
+   "m14_vehicle_cap_tris": 45000,
+   "pass_45k_audit_metric": true,
+   "note": "m14 glb_art_audit counts each unique mesh once (the 4 T-8 wheel nodes share one 11,660-tri mesh), so sol_truck = 32,720 audit tris. Fitting the cargo pod displaces the 2,228-tri field_case and adds 2,440 + 2,354 tris => 35,286 audit tris <= 45,000 PASS. Runtime instanced triangle count is higher: hull 18,832 + 4x wheel 46,640 + modules 4,794 = 70,266."
+  },
+  "summary": {
+   "cargo_pod_pass": true,
+   "winch_module_pass": true,
+   "fit_overlap_pairs": {
+    "truck_vs_cargo_pod": 0,
+    "truck_vs_winch_module": 0,
+    "cargo_pod_vs_winch_module": 0
+   },
+   "fit_zero_penetration": true
+  }
+ }
+}

@@ -1,0 +1,378 @@
+{
+ "1": [
+  {
+   "slot": "anchor",
+   "ruleId": null,
+   "story": true
+  },
+  {
+   "slot": "standard",
+   "ruleId": "repair.B.N.qiao",
+   "verb": "repair",
+   "targetClass": "B",
+   "modifier": "N",
+   "mods": [],
+   "twist": false,
+   "tone": "qiao",
+   "targets": [
+    [
+     "night",
+     60,
+     0,
+     "夜空观赏丘"
+    ],
+    [
+     "leak",
+     86,
+     44,
+     "储罐泄漏点"
+    ]
+   ],
+   "P": 141.1,
+   "reward": 437,
+   "timeLimit": 32,
+   "act": 1,
+   "day": 1
+  },
+  {
+   "slot": "stretch",
+   "ruleId": "dock.D.CHAIN.ye",
+   "verb": "dock",
+   "targetClass": "D",
+   "modifier": "CHAIN",
+   "mods": [
+    "CHAIN"
+   ],
+   "twist": false,
+   "tone": "ye",
+   "targets": [
+    [
+     "science",
+     0,
+     60,
+     "晶体科研区"
+    ],
+    [
+     "hub",
+     0,
+     0,
+     "中央广场"
+    ]
+   ],
+   "P": 150.0,
+   "reward": 488,
+   "timeLimit": 33,
+   "act": 1,
+   "day": 1
+  }
+ ],
+ "2": [
+  {
+   "slot": "story",
+   "ruleId": "repair.B.N.an",
+   "verb": "repair",
+   "targetClass": "B",
+   "modifier": "N",
+   "mods": [],
+   "twist": false,
+   "tone": "an",
+   "targets": [
+    [
+     "wreck",
+     -60,
+     0,
+     "残骸场"
+    ],
+    [
+     "watch",
+     -16,
+     -17,
+     "发射观礼台"
+    ]
+   ],
+   "P": 137.2,
+   "reward": 456,
+   "timeLimit": 32,
+   "act": 1,
+   "day": 1
+  },
+  {
+   "slot": "standard",
+   "ruleId": "dock.O.N.ye",
+   "verb": "dock",
+   "targetClass": "O",
+   "modifier": "N",
+   "mods": [],
+   "twist": false,
+   "tone": "ye",
+   "targets": [
+    [
+     "E",
+     175,
+     0,
+     "风力发电站"
+    ],
+    [
+     "S",
+     0,
+     175,
+     "深井矿场"
+    ],
+    [
+     "W",
+     -175,
+     0,
+     "救援机库"
+    ]
+   ],
+   "P": 585.0,
+   "reward": 550,
+   "timeLimit": 78,
+   "act": 1,
+   "day": 1
+  },
+  {
+   "slot": "stretch",
+   "ruleId": "haul.P.FRAGILE.qiao",
+   "verb": "haul",
+   "targetClass": "P",
+   "modifier": "FRAGILE",
+   "mods": [
+    "FRAGILE"
+   ],
+   "twist": false,
+   "tone": "qiao",
+   "targets": [
+    [
+     "depD",
+     -26,
+     0,
+     "中央公寓"
+    ],
+    [
+     "depA",
+     16,
+     -34,
+     "自动物流港"
+    ],
+    [
+     "depB",
+     34,
+     10,
+     "冰矿提炼厂"
+    ]
+   ],
+   "P": 191.6,
+   "reward": 772,
+   "timeLimit": 39,
+   "act": 1,
+   "day": 1
+  }
+ ],
+ "3": [
+  {
+   "slot": "story",
+   "ruleId": "collect.S.N.qiao",
+   "verb": "collect",
+   "targetClass": "S",
+   "modifier": "N",
+   "mods": [],
+   "twist": false,
+   "tone": "qiao",
+   "targets": [
+    [
+     "s5",
+     -90,
+     -35,
+     "样本带 F"
+    ],
+    [
+     "s3",
+     -30,
+     95,
+     "样本带 D"
+    ]
+   ],
+   "P": 233.2,
+   "reward": 568,
+   "timeLimit": 42,
+   "act": 1,
+   "day": 1
+  },
+  {
+   "slot": "standard",
+   "ruleId": "shift.P.N.qiao",
+   "verb": "shift",
+   "targetClass": "P",
+   "modifier": "N",
+   "mods": [],
+   "twist": false,
+   "tone": "qiao",
+   "targets": [
+    [
+     "depC",
+     14,
+     34,
+     "垂直农场"
+    ],
+    [
+     "depD",
+     -26,
+     0,
+     "中央公寓"
+    ],
+    [
+     "depB",
+     34,
+     10,
+     "冰矿提炼厂"
+    ]
+   ],
+   "P": 203.3,
+   "reward": 836,
+   "timeLimit": 40,
+   "act": 1,
+   "day": 1
+  },
+  {
+   "slot": "stretch",
+   "ruleId": "haul.O.NIGHT.city",
+   "verb": "haul",
+   "targetClass": "O",
+   "modifier": "NIGHT",
+   "mods": [
+    "NIGHT"
+   ],
+   "twist": false,
+   "tone": "city",
+   "targets": [
+    [
+     "N",
+     0,
+     -175,
+     "深空天文台"
+    ],
+    [
+     "W",
+     -175,
+     0,
+     "救援机库"
+    ],
+    [
+     "S",
+     0,
+     175,
+     "深井矿场"
+    ]
+   ],
+   "P": 585.0,
+   "reward": 740,
+   "timeLimit": 78,
+   "act": 1,
+   "day": 1
+  }
+ ],
+ "4": [
+  {
+   "slot": "story",
+   "ruleId": "scan.B.N.ye",
+   "verb": "scan",
+   "targetClass": "B",
+   "modifier": "N",
+   "mods": [],
+   "twist": false,
+   "tone": "ye",
+   "targets": [
+    [
+     "wreck",
+     -60,
+     0,
+     "残骸场"
+    ],
+    [
+     "leak",
+     86,
+     44,
+     "储罐泄漏点"
+    ]
+   ],
+   "P": 242.5,
+   "reward": 339,
+   "timeLimit": 43,
+   "act": 1,
+   "day": 1
+  },
+  {
+   "slot": "standard",
+   "ruleId": "haul.O.N.city",
+   "verb": "haul",
+   "targetClass": "O",
+   "modifier": "N",
+   "mods": [],
+   "twist": false,
+   "tone": "city",
+   "targets": [
+    [
+     "N",
+     0,
+     -175,
+     "深空天文台"
+    ],
+    [
+     "E",
+     175,
+     0,
+     "风力发电站"
+    ],
+    [
+     "S",
+     0,
+     175,
+     "深井矿场"
+    ]
+   ],
+   "P": 585.0,
+   "reward": 622,
+   "timeLimit": 78,
+   "act": 1,
+   "day": 1
+  },
+  {
+   "slot": "stretch",
+   "ruleId": "dock.D.QUIET.ye",
+   "verb": "dock",
+   "targetClass": "D",
+   "modifier": "QUIET",
+   "mods": [
+    "QUIET"
+   ],
+   "twist": false,
+   "tone": "ye",
+   "targets": [
+    [
+     "motor",
+     0,
+     -60,
+     "车辆整备场"
+    ],
+    [
+     "industry",
+     60,
+     60,
+     "工厂储罐区"
+    ],
+    [
+     "habitat",
+     -60,
+     60,
+     "生活舱区"
+    ]
+   ],
+   "P": 344.2,
+   "reward": 579,
+   "timeLimit": 54,
+   "act": 1,
+   "day": 1
+  }
+ ]
+}

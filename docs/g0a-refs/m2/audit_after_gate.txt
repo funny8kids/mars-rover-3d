@@ -1,0 +1,16 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+hub_ceiling           prop_kit         1240   25000    556    2.6   420    4  PASS
+hub_console           prop_kit         2252   25000    230    0.9   384    5  PASS
+hub_duct              prop_kit         1244   25000    184    0.5   200    3  PASS
+hub_floor             prop_kit          748   25000    410    2.6   420    4  PASS
+hub_lights            prop_kit         1652   25000    186    0.5   200    3  PASS
+hub_lounge            prop_kit         1736   25000    882    5.1   420    7  PASS
+hub_planter           prop_kit         1724   25000    615    2.6   420    6  PASS
+hub_portal            prop_kit         1856   25000    632    3.0   420    5  PASS
+hub_shell_v1          prop_kit        18052   25000   1578    5.1   420    8  PASS
+hub_storage           prop_kit         1832   25000    604    2.6   420    4  PASS
+hub_walls             prop_kit         1708   25000    626    2.6   420    4  PASS
+hub_wayfind           prop_kit          876   25000    445    3.0   420    5  PASS
+hub_window            prop_kit         1184   25000    576    2.6   420    4  PASS
+
+SUMMARY assets=13 pass=13 fail=0  (exit 0)

@@ -1,0 +1,159 @@
+{
+ "atlas_px": [
+  1024,
+  256
+ ],
+ "atlas_uv": {
+  "cargo": [
+   0.0,
+   0.125,
+   0.625,
+   0.875
+  ],
+  "winch": [
+   0.625,
+   0.3125,
+   1.0,
+   0.6875
+  ]
+ },
+ "fonts": {
+  "cjk": "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+  "latin_bold": "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
+  "latin_mono": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+ },
+ "cargo": {
+  "region": "cargo_decal",
+  "canvas_2x": [
+   1280,
+   384
+  ],
+  "final_px": [
+   640,
+   192
+  ],
+  "physical_m": [
+   0.5,
+   0.15
+  ],
+  "safe_rect_2x": [
+   36,
+   32,
+   1240,
+   352
+  ],
+  "hazard_block_2x": [
+   36,
+   36,
+   144,
+   348
+  ],
+  "blocks_2x": {
+   "line1_title": [
+    176,
+    53,
+    1218,
+    105
+   ],
+   "line2_cjk_kg": [
+    176,
+    173,
+    1092,
+    259
+   ],
+   "rule": [
+    176,
+    294,
+    1232,
+    301
+   ],
+   "line3_spec": [
+    176,
+    313,
+    1162,
+    346
+   ]
+  },
+  "autofit": {
+   "line1_px": 68,
+   "line1_track": 2,
+   "line2_cjk_px": 84,
+   "line2_latin_px": 78,
+   "line2_track": 3,
+   "line3_px": 34,
+   "line3_track": 1
+  },
+  "glyph_missing": [],
+  "overlaps": [],
+  "inside_safe": true
+ },
+ "winch": {
+  "region": "winch_decal",
+  "canvas_2x": [
+   768,
+   192
+  ],
+  "final_px": [
+   384,
+   96
+  ],
+  "physical_m": [
+   0.22,
+   0.055
+  ],
+  "safe_rect_2x": [
+   16,
+   12,
+   752,
+   180
+  ],
+  "opaque_plate": true,
+  "background_rgb": [
+   8,
+   10,
+   13
+  ],
+  "blocks_2x": {
+   "icon": [
+    20,
+    20,
+    128,
+    160
+   ],
+   "divider": [
+    136,
+    26,
+    142,
+    166
+   ],
+   "line1_title": [
+    160,
+    19,
+    717,
+    90
+   ],
+   "line2_spec": [
+    160,
+    104,
+    631,
+    159
+   ]
+  },
+  "autofit": {
+   "line1_px": 92,
+   "line1_track": 3,
+   "line2_px": 70,
+   "line2_track": 2
+  },
+  "glyph_missing": [],
+  "overlaps": [],
+  "inside_safe": true
+ },
+ "contrast_wcag": {
+  "cargo_title_ink_vs_crew_paint": 10.34,
+  "cargo_body_ink_vs_crew_paint": 6.93,
+  "winch_yellow_vs_plate": 12.95,
+  "winch_white_vs_plate": 17.73
+ },
+ "checks_pass": true
+}

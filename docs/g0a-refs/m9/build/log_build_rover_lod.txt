@@ -1,0 +1,15 @@
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_meshopt_bridge.so
+12:42:50 | INFO: Starting glTF 2.0 export
+12:42:50 | INFO: Extracting primitive: sensor_pan
+12:42:50 | INFO: Primitives created: 8
+12:42:50 | INFO: Extracting primitive: sol_chassis
+12:42:50 | INFO: Primitives created: 11
+12:42:50 | INFO: Extracting primitive: sol_roller
+12:42:50 | INFO: Primitives created: 5
+12:42:50 | INFO: Finished glTF 2.0 export in 0.03555130958557129 s
+
+RD-06 /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/out/sol_rover.glb 1425688 bytes
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

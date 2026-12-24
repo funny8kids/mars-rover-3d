@@ -1,0 +1,7 @@
+drum_crate.glb
+lamp.glb
+portable_generator.glb
+sol_districts.glb
+sol_tower.glb
+spaceport_gate.glb
+starship_stack.glb

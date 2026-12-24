@@ -1,0 +1,123 @@
+{
+ "schemaId": "rsb.slice.conformance.v1",
+ "rule": "gauges[power].st = ['ok','warn','crit','dead'][shedLevel]; others from m10 thresholds; worst = worst state",
+ "examples": [
+  {
+   "name": "night01_start_shed0",
+   "note": "m1 PULSE.start 34/42/86/62 (÷100) + trust 40/100; shedLevel 0 -> power ok despite v=.34 (special case)",
+   "input": {
+    "v": {
+     "power": 0.34,
+     "water": 0.42,
+     "oxygen": 0.86,
+     "heat": 0.62,
+     "trust": 0.4
+    },
+    "shedLevel": 0
+   },
+   "expected": {
+    "gauges": {
+     "power": {
+      "v": 0.34,
+      "st": "ok"
+     },
+     "water": {
+      "v": 0.42,
+      "st": "warn"
+     },
+     "oxygen": {
+      "v": 0.86,
+      "st": "ok"
+     },
+     "heat": {
+      "v": 0.62,
+      "st": "ok"
+     },
+     "trust": {
+      "v": 0.4,
+      "st": "warn"
+     }
+    },
+    "worst": "warn"
+   }
+  },
+  {
+   "name": "midnight_shed2",
+   "note": "shedLevel 2 -> power crit; water .10 dead -> worst dead",
+   "input": {
+    "v": {
+     "power": 0.18,
+     "water": 0.1,
+     "oxygen": 0.3,
+     "heat": 0.2,
+     "trust": 0.3
+    },
+    "shedLevel": 2
+   },
+   "expected": {
+    "gauges": {
+     "power": {
+      "v": 0.18,
+      "st": "crit"
+     },
+     "water": {
+      "v": 0.1,
+      "st": "dead"
+     },
+     "oxygen": {
+      "v": 0.3,
+      "st": "crit"
+     },
+     "heat": {
+      "v": 0.2,
+      "st": "crit"
+     },
+     "trust": {
+      "v": 0.3,
+      "st": "crit"
+     }
+    },
+    "worst": "dead"
+   }
+  },
+  {
+   "name": "clean_noon_shed0",
+   "note": "all gauges >= .60 -> worst ok",
+   "input": {
+    "v": {
+     "power": 0.78,
+     "water": 1.0,
+     "oxygen": 0.71,
+     "heat": 0.63,
+     "trust": 0.88
+    },
+    "shedLevel": 0
+   },
+   "expected": {
+    "gauges": {
+     "power": {
+      "v": 0.78,
+      "st": "ok"
+     },
+     "water": {
+      "v": 1.0,
+      "st": "ok"
+     },
+     "oxygen": {
+      "v": 0.71,
+      "st": "ok"
+     },
+     "heat": {
+      "v": 0.63,
+      "st": "ok"
+     },
+     "trust": {
+      "v": 0.88,
+      "st": "ok"
+     }
+    },
+    "worst": "ok"
+   }
+  }
+ ]
+}

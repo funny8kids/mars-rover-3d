@@ -1,0 +1,43 @@
+test_forecast_contract_json_written (__main__.TestForecastSubset.test_forecast_contract_json_written) ... ok
+test_m6_example_record (__main__.TestForecastSubset.test_m6_example_record) ... ok
+test_pWindow_definition (__main__.TestForecastSubset.test_pWindow_definition) ... ok
+test_sigma_matches_m6_table (__main__.TestForecastSubset.test_sigma_matches_m6_table) ... ok
+test_slice_forecast_fields_and_values (__main__.TestForecastSubset.test_slice_forecast_fields_and_values) ... ok
+test_station_levels (__main__.TestForecastSubset.test_station_levels) ... ok
+test_time_series_monotone_frontIn (__main__.TestForecastSubset.test_time_series_monotone_frontIn) ... ok
+test_visibility_law_at_night_clear (__main__.TestForecastSubset.test_visibility_law_at_night_clear) ... ok
+test_fixed_axis_closed_form_exact_to_step (__main__.TestImpactIn.test_fixed_axis_closed_form_exact_to_step) ... ok
+test_impactIn_error_below_0_1s (__main__.TestImpactIn.test_impactIn_error_below_0_1s) ... ok
+test_impactIn_phase_contract (__main__.TestImpactIn.test_impactIn_phase_contract) ... ok
+test_m16_literal_formula_is_late (__main__.TestImpactIn.test_m16_literal_formula_is_late) ... ok
+test_fbm_reference_values (__main__.TestJsMath.test_fbm_reference_values) ... ok
+test_number_is_finite (__main__.TestJsMath.test_number_is_finite) ... ok
+test_smoothstep_and_nan (__main__.TestJsMath.test_smoothstep_and_nan) ... ok
+test_m1_reproduces_verify_output (__main__.TestM1Model.test_m1_reproduces_verify_output) ... ok
+test_true_analytic_fixed_axis (__main__.TestM1Model.test_true_analytic_fixed_axis) ... ok
+test_verify_output_txt_strings (__main__.TestM1Model.test_verify_output_txt_strings) ... ok
+test_nan_hold_in_python_port (__main__.TestNanCalmBug.test_nan_hold_in_python_port) ... ok
+test_s02b_fix_restores_natural_calm (__main__.TestNanCalmBug.test_s02b_fix_restores_natural_calm) ... ok
+test_clear_paths (__main__.TestPatchHygienePython.test_clear_paths) ... ok
+test_finite_heading_freezes_calm_veer (__main__.TestPatchHygienePython.test_finite_heading_freezes_calm_veer) ... ok
+test_heading_null_rolls_once_at_watch (__main__.TestPatchHygienePython.test_heading_null_rolls_once_at_watch) ... ok
+test_heading_zero_is_finite (__main__.TestPatchHygienePython.test_heading_zero_is_finite) ... ok
+test_queued_beat_keeps_heading (__main__.TestPatchHygienePython.test_queued_beat_keeps_heading) ... ok
+test_constants_exist_in_repo_source (__main__.TestProvenance.test_constants_exist_in_repo_source) ... ok
+test_m1_draft_constants (__main__.TestProvenance.test_m1_draft_constants) ... ok
+test_probe_coordinates (__main__.TestProvenance.test_probe_coordinates) ... ok
+test_all_probes_resolved (__main__.TestSliceSimulation.test_all_probes_resolved) ... ok
+test_determinism_digest (__main__.TestSliceSimulation.test_determinism_digest) ... ok
+test_dt_sensitivity (__main__.TestSliceSimulation.test_dt_sensitivity) ... ok
+test_fixed_axis_sim_matches_closed_form (__main__.TestSliceSimulation.test_fixed_axis_sim_matches_closed_form) ... ok
+test_habitat_film_matches_m1_scale (__main__.TestSliceSimulation.test_habitat_film_matches_m1_scale) ... ok
+test_m1_dust_and_clear_deltas (__main__.TestSliceSimulation.test_m1_dust_and_clear_deltas) ... ok
+test_phase_delta_vs_m1_is_the_creep (__main__.TestSliceSimulation.test_phase_delta_vs_m1_is_the_creep) ... ok
+test_phase_times_canonical (__main__.TestSliceSimulation.test_phase_times_canonical) ... ok
+test_quoted_probe_numbers (__main__.TestSliceSimulation.test_quoted_probe_numbers) ... ok
+test_overestimate (__main__.TestTimeToClear.test_overestimate) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 15.822s
+
+OK

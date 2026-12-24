@@ -1,0 +1,16 @@
+key,version,writer_file_lines,reader_file_lines,shape,validation_today,migration_plan
+rsb.sol.v2,v2,src/main.js:524-534 (storeRun -> saveGame); src/expedition.js:29,src/expedition.js:22-28; src/main.js:536-570 (restoreRun),"{version:2,time,pose[3],power,day,rigs[],stats,fieldPin,leak,complete,pinned,samples[][3],film[],dust,contracts,weather{15 fields}}","version===2, arrays, finite time/power/day, pose len 3, |pose|<=RIM.face+1 (expedition.js:24-26); nested contracts/weather unchecked",v3 envelope; split nested contracts to single owner; weather sub-schema; golden v2 fixture
+rsb.contracts.v2,v2,src/contracts.js:88 (saveContracts),"src/contracts.js:80-86 (loadContracts), 82 version check","{version:2,sol,offers[3],active,credits,completed}",version===2 and offers is array; else resets to fresh board (data loss on version bump),v3 + migrate v2 offers; export makeOffers for snapshot tests
+rsb.cargo.0..4,none,src/deliveries.js:45,src/deliveries.js:25,number (best score),none,"wrap as {v:1,score} via keyed registry; read old number as v0"
+rsb.lap.0..2,none,src/expedition.js:60-63,src/expedition.js:58,"{time,trace[][3],splits[]}",time>0 && Array.isArray(trace) (expedition.js:58),v1 envelope; trace length cap (3600) validated
+rsb.lap.t8.0..2,none,src/expedition.js:57-63,src/expedition.js:58,same as rsb.lap.*,same as above,same as above
+rsb.nightshift.v1,v1,src/dispatch.js:68 (finishShift),src/dispatch.js:13 (shiftBest),number (best score),Number() || 0,keep; add v2 envelope if score breakdown needed
+rsb.frontier.v1,v1,"src/frontier.js:18-21,86-101",src/frontier.js:12-14,"{sites: bitmask, score: number}",Number(records().sites)&15,v2 with rescue history
+rsb.landmarks.v1,none,src/frontier.js:23 (scanLandmark),src/frontier.js:15-16 (landmarkMask),number bitmask (3 landmarks),mask & ((1<<len)-1),wrap into rsb.frontier.v2
+rsb.passport,none,src/world/bays.js:6-15,src/world/bays.js:8-10,number bitmask (4 depots),mask & 15,wrap into rsb.progress.v1
+rsb.hangar,none,"src/ui/garage.js:8-18,88",src/ui/garage.js:8-14 (getAwards/isTruck/equipped),"{paint?:int, truck?:bool, 0..7?:bool}",equipped() guards LIVERIES[a.paint] && a[a.paint],v1 envelope; explicit unlock map keyed by livery id
+rsb.mail,none,src/ui/letters.js:21-23 (and letter open flow),src/ui/letters.js:22-24,number bitmask (6 letters),mask & 63,v1 with read timestamps
+rsb.settings,none,"src/ui/shell.js:163,167,172",src/ui/shell.js:13-18,"{music,effects,assist,motion,fps,quality}",number() clamps 0..1; quality whitelist,v1 envelope; add telemetry opt-in flag
+rsb_lang,none,src/i18n.js:323,src/i18n.js:266,"""zh"" | ""en""","exact match to ""en"" else zh",none (keep raw for backwards compat)
+rsb_muted,none,src/audio/audio.js:529; src/main.js:2789,src/audio/audio.js:61,"""0"" | ""1""","=== ""1""",none (keep raw)
+rsb.telemetry.v1 (new),v1,src/analytics.js (new),src/analytics.js (new),"{v:1,enabled,installId?,ring:[{e,t,p}],summary:{counters},bytes}",opt-in default off; ring<=512; bytes<=200KB; prop whitelist,new in slice P0

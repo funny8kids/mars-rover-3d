@@ -1,0 +1,563 @@
+{
+ "generated_by": "audit_npc.py",
+ "source": "audit/npc_audit.json",
+ "before": [
+  {
+   "file": "public/assets/astronaut.glb",
+   "tris": 48610,
+   "verts": 72110,
+   "kb": 2125.5,
+   "height_m": 1.89,
+   "footprint_m": [
+    0.831,
+    0.679
+   ],
+   "materials": [
+    "dark_panel",
+    "steel",
+    "light_cyan",
+    "hull_warm",
+    "hull_white",
+    "glass_pane",
+    "acc_orange",
+    "visor_gold"
+   ],
+   "ok": false,
+   "violations": [
+    "slice tris 48610>8000",
+    "m14 tris 48610>12000",
+    "m14 verts 72110>18000",
+    "m14 kb 2125>2048",
+    "mats 8>3"
+   ]
+  },
+  {
+   "file": "public/assets/optimus_bot.glb",
+   "tris": 10988,
+   "verts": 14849,
+   "kb": 772.2,
+   "height_m": 1.66,
+   "footprint_m": [
+    1.021,
+    0.614
+   ],
+   "materials": [
+    "bot_joint",
+    "bot_shell",
+    "bot_poly",
+    "bot_accent",
+    "light_bot_eye",
+    "crew_metal",
+    "bot_glass"
+   ],
+   "ok": false,
+   "violations": [
+    "slice tris 10988>8000",
+    "mats 7>3"
+   ]
+  }
+ ],
+ "after": [
+  {
+   "file": "out/npc_stand_engineer_lod0.glb",
+   "tris": 7392,
+   "verts": 9040,
+   "kb": 329.4,
+   "height_m": 1.761,
+   "footprint_m": [
+    0.616,
+    0.393
+   ],
+   "materials": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.303,
+     0.0,
+     -0.204
+    ],
+    "max": [
+     0.313,
+     1.761,
+     0.189
+    ]
+   }
+  },
+  {
+   "file": "out/npc_stand_engineer_lod1.glb",
+   "tris": 1708,
+   "verts": 1974,
+   "kb": 75.1,
+   "height_m": 1.761,
+   "footprint_m": [
+    0.616,
+    0.389
+   ],
+   "materials": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.303,
+     0.0,
+     -0.204
+    ],
+    "max": [
+     0.313,
+     1.761,
+     0.185
+    ]
+   }
+  },
+  {
+   "file": "out/npc_stand_miner_lod0.glb",
+   "tris": 7608,
+   "verts": 9802,
+   "kb": 354.4,
+   "height_m": 1.771,
+   "footprint_m": [
+    0.616,
+    0.433
+   ],
+   "materials": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.303,
+     0.0,
+     -0.204
+    ],
+    "max": [
+     0.313,
+     1.771,
+     0.229
+    ]
+   }
+  },
+  {
+   "file": "out/npc_stand_miner_lod1.glb",
+   "tris": 1852,
+   "verts": 2426,
+   "kb": 90.1,
+   "height_m": 1.771,
+   "footprint_m": [
+    0.616,
+    0.423
+   ],
+   "materials": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.303,
+     0.0,
+     -0.204
+    ],
+    "max": [
+     0.313,
+     1.771,
+     0.219
+    ]
+   }
+  },
+  {
+   "file": "out/npc_wave_engineer_lod0.glb",
+   "tris": 7128,
+   "verts": 8848,
+   "kb": 321.8,
+   "height_m": 2.032,
+   "footprint_m": [
+    0.807,
+    0.4
+   ],
+   "materials": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.394,
+     0.0,
+     -0.215
+    ],
+    "max": [
+     0.413,
+     2.032,
+     0.185
+    ]
+   }
+  },
+  {
+   "file": "out/npc_wave_engineer_lod1.glb",
+   "tris": 1664,
+   "verts": 1974,
+   "kb": 74.8,
+   "height_m": 2.031,
+   "footprint_m": [
+    0.803,
+    0.396
+   ],
+   "materials": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.39,
+     0.0,
+     -0.215
+    ],
+    "max": [
+     0.413,
+     2.031,
+     0.181
+    ]
+   }
+  },
+  {
+   "file": "out/npc_wave_miner_lod0.glb",
+   "tris": 7344,
+   "verts": 9511,
+   "kb": 343.8,
+   "height_m": 2.032,
+   "footprint_m": [
+    0.807,
+    0.44
+   ],
+   "materials": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.394,
+     0.0,
+     -0.215
+    ],
+    "max": [
+     0.413,
+     2.032,
+     0.225
+    ]
+   }
+  },
+  {
+   "file": "out/npc_wave_miner_lod1.glb",
+   "tris": 1808,
+   "verts": 2380,
+   "kb": 88.4,
+   "height_m": 2.031,
+   "footprint_m": [
+    0.803,
+    0.43
+   ],
+   "materials": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.39,
+     0.0,
+     -0.215
+    ],
+    "max": [
+     0.413,
+     2.031,
+     0.215
+    ]
+   }
+  },
+  {
+   "file": "out/npc_carry_engineer_lod0.glb",
+   "tris": 7436,
+   "verts": 9278,
+   "kb": 337.1,
+   "height_m": 1.732,
+   "footprint_m": [
+    0.719,
+    0.661
+   ],
+   "materials": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.359,
+     0.0,
+     -0.436
+    ],
+    "max": [
+     0.359,
+     1.732,
+     0.225
+    ]
+   }
+  },
+  {
+   "file": "out/npc_carry_engineer_lod1.glb",
+   "tris": 1708,
+   "verts": 1974,
+   "kb": 75.1,
+   "height_m": 1.734,
+   "footprint_m": [
+    0.711,
+    0.651
+   ],
+   "materials": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.356,
+     0.0,
+     -0.43
+    ],
+    "max": [
+     0.356,
+     1.734,
+     0.221
+    ]
+   }
+  },
+  {
+   "file": "out/npc_carry_miner_lod0.glb",
+   "tris": 7652,
+   "verts": 9842,
+   "kb": 355.9,
+   "height_m": 1.742,
+   "footprint_m": [
+    0.719,
+    0.701
+   ],
+   "materials": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.359,
+     0.0,
+     -0.436
+    ],
+    "max": [
+     0.359,
+     1.742,
+     0.265
+    ]
+   }
+  },
+  {
+   "file": "out/npc_carry_miner_lod1.glb",
+   "tris": 1852,
+   "verts": 2428,
+   "kb": 90.2,
+   "height_m": 1.742,
+   "footprint_m": [
+    0.711,
+    0.685
+   ],
+   "materials": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.356,
+     0.0,
+     -0.43
+    ],
+    "max": [
+     0.356,
+     1.742,
+     0.255
+    ]
+   }
+  },
+  {
+   "file": "out/npc_point_engineer_lod0.glb",
+   "tris": 7128,
+   "verts": 8848,
+   "kb": 321.8,
+   "height_m": 1.75,
+   "footprint_m": [
+    0.612,
+    0.932
+   ],
+   "materials": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.323,
+     0.0,
+     -0.753
+    ],
+    "max": [
+     0.289,
+     1.75,
+     0.179
+    ]
+   }
+  },
+  {
+   "file": "out/npc_point_engineer_lod1.glb",
+   "tris": 1664,
+   "verts": 1974,
+   "kb": 74.8,
+   "height_m": 1.751,
+   "footprint_m": [
+    0.612,
+    0.93
+   ],
+   "materials": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.323,
+     0.0,
+     -0.751
+    ],
+    "max": [
+     0.29,
+     1.751,
+     0.179
+    ]
+   }
+  },
+  {
+   "file": "out/npc_point_miner_lod0.glb",
+   "tris": 7344,
+   "verts": 9508,
+   "kb": 343.7,
+   "height_m": 1.76,
+   "footprint_m": [
+    0.612,
+    0.956
+   ],
+   "materials": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.323,
+     0.0,
+     -0.753
+    ],
+    "max": [
+     0.289,
+     1.76,
+     0.203
+    ]
+   }
+  },
+  {
+   "file": "out/npc_point_miner_lod1.glb",
+   "tris": 1808,
+   "verts": 2380,
+   "kb": 88.4,
+   "height_m": 1.76,
+   "footprint_m": [
+    0.612,
+    0.944
+   ],
+   "materials": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "ok": true,
+   "violations": [],
+   "bounds_gltf": {
+    "min": [
+     -0.323,
+     0.0,
+     -0.751
+    ],
+    "max": [
+     0.29,
+     1.76,
+     0.193
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "assets": 16,
+  "pass_": 16,
+  "fail": 0,
+  "before_fail": 2,
+  "lod0_tris": [
+   7128,
+   7652
+  ],
+  "lod1_tris": [
+   1664,
+   1852
+  ],
+  "max_kb": 355.9,
+  "max_verts": 9842,
+  "max_height": 2.032,
+  "min_min_y": 0.0,
+  "materials_per_file": [
+   3
+  ]
+ }
+}

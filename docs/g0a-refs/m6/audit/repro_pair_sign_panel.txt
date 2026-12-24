@@ -1,0 +1,4 @@
+REPRO_PAIR run=1 rc=0 29.6s bytes=3737168 sha256=1955fec29496368f7cfaf24df6e387e69cbd29b1b1e359b03e12b744694bebf8
+REPRO_PAIR run=2 rc=0 19.1s bytes=3737168 sha256=1955fec29496368f7cfaf24df6e387e69cbd29b1b1e359b03e12b744694bebf8
+REPRO_PAIR scratch=/tmp/rsb-repro-r1hsm_by
+REPRO_PAIR_IDENTICAL run1.glb

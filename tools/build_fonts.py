@@ -42,6 +42,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'src' / 'fonts'
 CSS = ROOT / 'src' / 'styles.css'
+# dispatch.css declares two @font-face faces of its own (Oxanium, ZCOOL QingKe HuangYou) outside
+# the generated FONTS block; their woff2 files sit in src/fonts/ beside ours, so the cleanup pass
+# below must keep whatever that stylesheet references.
+DISPATCH_CSS = ROOT / 'src' / 'dispatch.css'
 MARK_START = '/* ===== FONTS:START ===== 由 tools/build_fonts.py 生成，不要手改这一段 ===== */'
 MARK_END = '/* ===== FONTS:END ===== */'
 UA = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) '
@@ -240,6 +244,17 @@ def css_faces(css):
     return faces
 
 
+def dispatch_fonts():
+    """Font files referenced by src/dispatch.css outside the generated FONTS block.
+
+    They are not rebuilt here (dispatch.css is hand-owned), but they live in the same directory as
+    the generated faces — deleting them would break that sheet's type, so they join the keep set.
+    """
+    if not DISPATCH_CSS.is_file():
+        return set()
+    return set(re.findall(r'url\(fonts/([^)]+)\)', DISPATCH_CSS.read_text(encoding='utf-8')))
+
+
 def guard(faces):
     """Two things that make the shipped font block a lie, checked on the faces themselves."""
     by_path = {}
@@ -297,8 +312,9 @@ def main():
         cjk_faces, covered = cjk_subset(''.join(sorted(hanzi | {c for c in extra if ord(c) > 0x2E7F})))
         faces += cjk_faces
         # This script owns src/fonts: a woff2 no face points at is a leftover of an earlier naming
-        # scheme, and it would ride into dist as dead weight the player never renders.
-        keep = {f['path'] for f in faces}
+        # scheme, and it would ride into dist as dead weight the player never renders. Files owned by
+        # src/dispatch.css are not ours to remove — include its references in the keep set.
+        keep = {f['path'] for f in faces} | dispatch_fonts()
         for p in sorted(OUT.glob('*.woff2')):
             if p.name not in keep:
                 p.unlink()

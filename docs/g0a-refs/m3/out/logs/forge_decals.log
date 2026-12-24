@@ -1,0 +1,7 @@
+ATLAS /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m3/tex/a4_decals.png (1024, 256) cargo_uv [0.0, 0.125, 0.625, 0.875] winch_uv [0.625, 0.3125, 1.0, 0.6875]
+CARGO_AUTOFIT {'line1_px': 68, 'line1_track': 2, 'line2_cjk_px': 84, 'line2_latin_px': 78, 'line2_track': 3, 'line3_px': 34, 'line3_track': 1} blocks {'line1_title': [176, 53, 1218, 105], 'line2_cjk_kg': [176, 173, 1092, 259], 'rule': [176, 294, 1232, 301], 'line3_spec': [176, 313, 1162, 346]}
+WINCH_AUTOFIT {'line1_px': 92, 'line1_track': 3, 'line2_px': 70, 'line2_track': 2} blocks {'icon': [20, 20, 128, 160], 'divider': [136, 26, 142, 166], 'line1_title': [160, 19, 717, 90], 'line2_spec': [160, 104, 631, 159]}
+GLYPH_MISSING [] [] OVERLAPS [] []
+CONTRAST {'cargo_title_ink_vs_crew_paint': 10.34, 'cargo_body_ink_vs_crew_paint': 6.93, 'winch_yellow_vs_plate': 12.95, 'winch_white_vs_plate': 17.73}
+CHECKS_PASS True
+A4_TEX_DONE

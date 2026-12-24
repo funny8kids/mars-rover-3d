@@ -18,14 +18,19 @@ export function openShift(){
   offers(s);
   return s;
 }
+// Pay levers: a fresh leg adds 85 over the raw distance, a first visit 40 more, while doubling straight
+// back costs 30. Rush orders must finish unloading inside ceil(4 + d/9) s, so the three kinds all bite.
+const freshPay=85,backPay=-30,firstPay=40;
 function offers(s){
-  // Rotate the challenge attached to each destination. Visiting another district pays more than shuttling back.
+  // Rotate the challenge attached to each destination. Going somewhere new beats doubling straight back,
+  // so covering all four stations out-earns shuttling between the closest pair.
   s.offers=[];
   for(let k=1;k<=3;k++){
     const to=(s.at+k)%4,src=depots[s.at],p=depots[to];
     const distance=Math.round(Math.hypot(p.x-src.x,p.z-src.z)),kind=(s.count+k-1)%3;
-    const base=distance+(to===s.previous?20:65)+(s.visited&(1<<to)?0:30);
-    s.offers.push({to,distance,kind,base,bonus:[85,60,110][kind]+Math.min(5,s.chain)*25,limit:Math.ceil(7+distance/7)});
+    const back=to===s.previous,first=!(s.visited&(1<<to));
+    const base=distance+(back?backPay:freshPay)+(first?firstPay:0);
+    s.offers.push({to,distance,kind,base,back,first,bonus:[85,60,110][kind]+Math.min(5,s.chain)*25,limit:Math.ceil(4+distance/9)});
   }
 }
 export function takeOrder(s,index,drift){
@@ -74,7 +79,7 @@ export function shiftText(race,car){
   const dest=depots[j?j.to:s.at];
   const tag=clock+'　/　'+s.score+' PT'+(s.chain?'　'+tr('连击 ','STREAK ')+s.chain:'');
   const goal=dest.id+'　'+tr(...dest.name);
-  if(!j)return {tag,goal,task:s.last?tr('本单 +','Delivered +')+s.last.payout+(s.last.firstTour?'　+8 s':s.last.earned?tr('　达标','　Bonus'):tr('　基础分','　Base pay')):tr('首轮跑遍四站加 8 秒','Visit all four for +8 s'),progress:left/(duration+s.extra),context:'',help:''};
+  if(!j)return {tag,goal,task:s.last?tr('本单 +','Delivered +')+s.last.payout+(s.last.firstTour?'　+8 s':s.last.earned?tr('　达标','　Bonus'):tr('　基础分','　Base pay')):tr('首轮跑遍四站 +8 秒　·　回头单低酬','Visit all four for +8 s　·　Backtracking pays little'),progress:left/(duration+s.extra),context:'',help:''};
   const near=Math.hypot(car.x-dest.x,car.z-dest.z)<dockRadius;
   const task=challenge(j,true)+(qualifies(j)||j.kind===2?'   +'+j.bonus+' PT':'  —');
   const context=near?tr('刹停卸货  ','Stop to unload  ')+Math.floor(100*j.hold/unload)+'%':'';
@@ -92,7 +97,7 @@ export function board(s,accept){
     const button=document.createElement('button');
     button.style.setProperty('--bay',bayColors[offer.to]);
     button.innerHTML=`<div><kbd>${i+1}</kbd><b>${p.id} ${tr(...p.name)}</b><em>${offer.distance} m</em></div>
-      <div><span>${tr(...p.load)}</span><strong>${offer.base} PT</strong></div>
+      <div><span>${tr(...p.load)}${offer.back?tr('　回头',' · Back'):offer.first?tr('　首访',' · New'):''}</span><strong>${offer.base} PT</strong></div>
       <div><span>${challenge(offer)}</span><strong>+${offer.bonus}</strong></div>`;
     button.onclick=()=>accept(i);host.append(button);
   });

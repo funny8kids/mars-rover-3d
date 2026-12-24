@@ -1,0 +1,54 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+arch                  prop_kit        49220   25000   1625    0.0     0    8  FAIL: tris 49220>25000; verts 41328>30000
+astronaut             npc             48610   12000   2125    0.0     0    8  FAIL: tris 48610>12000; verts 72110>18000; kb 2125>2048
+barrier_kit           small_prop       3468   25000    618    2.2   330    5  PASS
+beacon_kit            small_prop       7804   25000   1523    4.8   480    4  PASS
+comm_dish             small_prop        208   25000     14    0.0     0    5  PASS
+crew_rover            vehicle         36106   45000   2345    4.8   372   10  PASS
+cryo_tank             landmark        37324   45000   1666    0.0     0   16  PASS
+crystal               small_prop        798   25000     44    0.0     0    1  PASS
+drone                 vehicle          5276   45000    138    0.0     0    8  PASS
+drum_crate            small_prop      11664   25000   1839   16.2  1000    7  FAIL: tex 16.2>6
+feeder_pillar         landmark         3584   45000   1706    6.3   480    6  PASS
+flag_cloth            small_prop      13080   25000    895    0.0     0    1  PASS
+flag_mast             small_prop       4946   25000    215    0.0     0    3  PASS
+gantry_service        landmark        33712   45000   1604    0.0     0   13  PASS
+gate                  prop_kit          252   25000     17    0.0     0    5  PASS
+greenhouse            landmark        25360   45000   1351    0.0     0   20  FAIL: mats 20>16
+hab_link              prop_kit         7124   25000   1941    7.2   480    6  FAIL: tex 7.2>6
+habitat_dome          landmark        35376   45000   1639    0.0     0   15  PASS
+hazard_sign           small_prop       2548   25000   2443    7.1   924    5  FAIL: tex 7.1>6
+high_bay              prop_kit         5592   25000    129    0.0     0    5  PASS
+hub_plaza             landmark         8224   45000   2433    5.8   580    5  PASS
+lamp                  small_prop       9104   25000    457    0.0     0   15  FAIL: mats 15>8
+lander                landmark        19564   45000    911    0.0     0   18  FAIL: mats 18>16
+launch_tower          prop_kit        12984   25000    350    0.0     0    4  PASS
+lox_stand             landmark        21064   45000   3234    8.2   640    6  FAIL: tex 8.2>8
+olm                   prop_kit        12704   25000    264    0.0     0    5  PASS
+optimus_bot           npc             10988   12000    772    1.6   270    7  PASS
+overhead_crane        cc0_hero        89964   30000   7156   25.2  1024    2  FAIL: tris 89964>30000; verts 77576>40000; kb 7156>5120; tex 25.2>6
+pipe_kit              cc0_hero        12340   30000   4359   25.2  1024    2  FAIL: tex 25.2>6
+portable_generator    cc0_hero        26419   30000   4087   21.0  1024    2  FAIL: tex 21.0>6
+production_tent       prop_kit         7600   25000    176    0.0     0    4  PASS
+reactor_tap           landmark         8524   45000   1636    4.8   480    5  PASS
+rim_rock              small_prop       9396   25000   1523    7.1   768    1  FAIL: tex 7.1>6
+roadster              vehicle         10892   45000    930    4.1   540   10  PASS
+rock_cluster          prop_kit          100   25000     15    0.0     0    1  PASS
+rover                 prop_kit        38468   25000   1655    0.0     0   13  FAIL: tris 38468>25000; verts 43964>30000; mats 13>12
+site_kit              small_prop      20708   25000   1852    3.5   480    5  PASS
+sol_districts         building_kit    67460   70000   3435    0.0     0   20  PASS
+sol_kite              vehicle         10496   45000    462    0.0     0   14  PASS
+sol_outposts          building_kit    66298   70000   2988    0.0     0   12  PASS
+sol_rover             vehicle         58456   45000   2485    0.0     0   13  FAIL: tris 58456>45000; verts 91092>55000
+sol_tower             landmark        31052   45000   1522    0.0     0   10  PASS
+sol_truck             vehicle         32720   45000   1447    0.0     0   15  PASS
+solar_array           prop_kit          288   25000     28    0.0     0    6  PASS
+spaceport_gate        landmark        15660   45000   3384   12.0   660    8  FAIL: tex 12.0>8
+starship_stack        landmark        62996   45000   2156    0.0     0   12  FAIL: tris 62996>45000; verts 76054>70000
+tank_farm             prop_kit        29432   25000    604    0.0     0    6  FAIL: tris 29432>25000
+telemetry_board       small_prop       4148   25000   2953    9.1   720    5  FAIL: tex 9.1>6
+teleport_pad          small_prop       8660   25000    365    0.0     0    6  PASS
+telescope             small_prop      11812   25000   1916    6.1   480    5  FAIL: tex 6.1>6
+watch_deck            landmark        39746   45000   5321   10.5   720   11  FAIL: tex 10.5>8
+
+SUMMARY assets=51 pass=30 fail=21  (exit 1)

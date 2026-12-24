@@ -1,0 +1,6 @@
+m11 audio synthesis bench (this VM, 2026-12; repo untouched)
+Patched copy of tools/sound/sol.py -> bench/sol_bench.py (only FF=/opt/math/bin/ffmpeg, OUT=bench/out, AUDIO=bench/out changed).
+- python3 bench/sol_bench.py race    : 3.84 s wall, 321,356 kB max RSS -> sol-race.ogg 48.000 s, I=-19.0 LUFS, TP=-5.9 dBTP (matches repo asset)
+- python3 bench/sol_bench.py explore : 6.09 s wall, 457,368 kB max RSS -> sol-explore.ogg 100.000 s, I=-19.0 LUFS, TP=-6.3 dBTP
+Runtime: Python 3.12.14, numpy 2.5.3, scipy 1.18.1, ffmpeg /opt/math/bin/ffmpeg (imageio_ffmpeg not installed; FF patched).
+Generated wavs (57 MB) deleted after measurement; re-run the two commands above to rebuild.

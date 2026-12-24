@@ -1,0 +1,11 @@
+{
+ "a4_module": {
+  "match": "^(cargo_pod|winch_module)$",
+  "maxTris": 2500,
+  "maxVerts": 30000,
+  "maxKB": 3072,
+  "maxResPx": 1024,
+  "maxMats": 12,
+  "maxImgMB": 6
+ }
+}

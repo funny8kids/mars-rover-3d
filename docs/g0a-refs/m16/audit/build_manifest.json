@@ -1,0 +1,277 @@
+{
+ "member": "m16",
+ "direction": "A5 地标剪影升级：overhead_crane 精工返工",
+ "note": "build_manifest.json itself excluded",
+ "files": [
+  {
+   "path": ".ultramath/smy1jjz8j/m16/REPORT.md",
+   "bytes": 28040,
+   "sha256": "d925d452349acdc540f824c66e2a721ead5ac7714b03ae52bdd79978c95125e1"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/after_lod0.json",
+   "bytes": 3227,
+   "sha256": "8cacf3ed6a65524a1865dcbc84bddf95dc2ab911f9de29d2716a3e9dc1dce730"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/after_lod1.json",
+   "bytes": 2959,
+   "sha256": "a39864ab90097aff5def022597343841c02fd30099bbe0dae29ecd0d4da5a89f"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/art_budget_check_after.txt",
+   "bytes": 294,
+   "sha256": "5c5a0c3b63bc6172892ee865d0c341bb670ee4ff6239875b75e9646924ccfd99"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/art_budget_check_before.txt",
+   "bytes": 274,
+   "sha256": "6039f89c7b839a8c3aafc07cc28c4fab8a25607b64d2a146c4796f69d891a7d3"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/before.json",
+   "bytes": 2487,
+   "sha256": "1aaeef7f156a128a0097a49061838a7f3f3303021927e7664bbf3f0f2397b2d3"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/budget_audit.json",
+   "bytes": 12717,
+   "sha256": "0dbd0fec3d690303a70109c39f6923556eb2e134aa1889900400e4be2f73dec7"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/old_overhead_crane.glb",
+   "bytes": 7328244,
+   "sha256": "a946f89937e1bc47791877675cce6f5af459c673db8f4a841d77b28bc92cd229"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/old_tex/0_overhead_crane_trim_nor_gl.jpg",
+   "bytes": 799724,
+   "sha256": "a1bb588412ecd396b736eeb2b86ac47f9ea22a97c5e223c0b35b81f08413ff21"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/old_tex/1_overhead_crane_trim_diff.jpg",
+   "bytes": 519408,
+   "sha256": "280fe3810a52fd69468f8729012c343fedf9e0129fd5dffc865a0e35713a0e8c"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/old_tex/2_overhead_crane_trim_metal-overhead_crane_trim_rough.jpg",
+   "bytes": 759873,
+   "sha256": "425d751dd8d92ae715866eebc05abcf85af8cd92c8a744e22ebced6e81caaa2e"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/old_tex/3_overhead_crane_nor_gl.jpg",
+   "bytes": 819830,
+   "sha256": "10f4409d6fcc62e7a0913cfc5c942249c4870834745a67aa80f8cc3589c896b7"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/old_tex/4_overhead_crane_diff.jpg",
+   "bytes": 630084,
+   "sha256": "2eadaa0c07a8543ca4ac33133260b1ed315cdff7fb88d7367f60f702937b8423"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/old_tex/5_overhead_crane_metal-overhead_crane_rough.jpg",
+   "bytes": 771365,
+   "sha256": "8e9fed5c722536e1a264d80841041b42790b59b37ee6561b15eb4916cf96c73e"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/preview_manifest.json",
+   "bytes": 2611,
+   "sha256": "22e026f9e76f3e31931d822ccb1872cb649ac683254060bfbbfff6a4fc643c56"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/audit/silhouette_iou.json",
+   "bytes": 2182,
+   "sha256": "7ad0dc43b24b307414a41291e7c10e155fcfa3442180ad0c5a976f9b706c73c3"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/audit_run.log",
+   "bytes": 655,
+   "sha256": "a32f081c4cf97cb472f29fb5f15ac0922a7b25d2dd783b5d53c394c70e42580f"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/build_lod0.log",
+   "bytes": 2088,
+   "sha256": "939f82d13886725b1b9efb4fb36ae248a922d99f123027504bf86528da2b4e34"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/build_lod1.log",
+   "bytes": 2015,
+   "sha256": "36a743fec3388bf82b72d17916285c53b4b1b3381abeb9642a0cde516136ff0e"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/preview_lod0.log",
+   "bytes": 1792,
+   "sha256": "5f703fdbae4e2810d3c00ce3a3e5934ac503f5f789cd1a82f41d21ccb7be3481"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/preview_lod1.log",
+   "bytes": 1430,
+   "sha256": "e9237c894609034008d181ed69d1445f94c0b64ad42a84c2d28fa66c6dce1ad5"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/preview_old.log",
+   "bytes": 1587,
+   "sha256": "64617f6c0664b47d32fef45ef349429299ec8ea75b121a71a6b37948ddc80fbd"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/preview_palette.log",
+   "bytes": 1537,
+   "sha256": "391b3337fc95001b87af13030f32453f9111f6433cc877c19b8d6aa3a66cd0e9"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/repro_lod0.log",
+   "bytes": 301,
+   "sha256": "f7a827f3b202461297f355fd7c5e8e6a4f52383e1e1bfab6ab734eb597121ecc"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/logs/repro_lod1.log",
+   "bytes": 299,
+   "sha256": "8493ca23a99fee15ef67fcae9dc234c09bfcc3f0ffd9138a9799daabe53916cc"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/out/overhead_crane.glb",
+   "bytes": 2157616,
+   "sha256": "90274fcb8a4c67eb49ff6e84452ee9696b87c766ce13d505797c54d74c3e0d95"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/out/overhead_crane_lod1.glb",
+   "bytes": 1520704,
+   "sha256": "c6a78a0aaaa4344c20d07fed973cfb4af14628a167d016b8d40fcaa9625b6e3f"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/crane_lod0_crane_close.png",
+   "bytes": 763280,
+   "sha256": "12b05fddc07207e3cae31d052c8c73424eadd71fdd34662b81070e87f02408c5"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/crane_lod0_crane_front.png",
+   "bytes": 669586,
+   "sha256": "5674b303f9b14e0e81a23b4e0a95f48e5e1990b96ce1dc6032cfb5424ab19622"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/crane_lod0_crane_threeq.png",
+   "bytes": 691340,
+   "sha256": "7ba56d9c84d2fb3dc89590d211876470f3624154566d66634053b4b0cb2d9169"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/crane_lod0_palette_crane_threeq.png",
+   "bytes": 674284,
+   "sha256": "e89f53a6eed704b068841296e0b2dbafebbd17cd52abe562f739b3e0e26b598f"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/crane_lod1_crane_front.png",
+   "bytes": 661123,
+   "sha256": "637cc7cc3c9c17d8907afaa1bd1ccfd5e6e6fa769d12f60b932b1a75104d258e"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/crane_lod1_crane_threeq.png",
+   "bytes": 680651,
+   "sha256": "20fbf5c3bbc06ee9b267f3b0f8a44a07eb20ef18fd25a0d527b1a3e379bf00e8"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/old_crane_crane_close.png",
+   "bytes": 714927,
+   "sha256": "3eecb3bb8fca9c32ddae4b40d172029f1fe81100fb21a2e55787c0bdaaf1a54a"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/old_crane_crane_front.png",
+   "bytes": 639064,
+   "sha256": "c859fd03aebae8108125db957d6da0c1c0fa07ee048282b3e2db692e6870009b"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/previews/old_crane_crane_threeq.png",
+   "bytes": 643417,
+   "sha256": "cfdbe99bba7c0b753ccb84f4183db9a00aee56cf5af595bd2eb88276b8543543"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/audit_crane.py",
+   "bytes": 17508,
+   "sha256": "5a6e16accedf7bfc06298b141e6a71e9e289f78cd82fca794a6436394dc1a338"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/build_overhead_crane.py",
+   "bytes": 46901,
+   "sha256": "57660ba043c347cafbebef003bc453489ca2ccc737f54cf5884ed9345b61da8e"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/glb_ascii.py",
+   "bytes": 3518,
+   "sha256": "b8752dfef221e9b0de9e58f7e8f5caf34387b8e13d99c769c101618a3932d14f"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/glb_components.py",
+   "bytes": 3405,
+   "sha256": "1feed029bb0190d5195a38f95913b32e4bd832b0df7917ca43fbddebd3276775"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/glb_ortho.py",
+   "bytes": 4392,
+   "sha256": "97f6a52409ce8ea5f083671024e617d155e0365e1cbd6a043a33e8ffdedd0d78"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/inspect_old.py",
+   "bytes": 1690,
+   "sha256": "1447b4b54ddaf9556f335cb427f987ecdfef770e7aee7b576164654e1e0188d0"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/make_textures.py",
+   "bytes": 13286,
+   "sha256": "20458d1d0ff2308f96638cd69bae0f6773a8b056be3425835324b912ebd21749"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/png_ascii.py",
+   "bytes": 504,
+   "sha256": "241348b65eb55a031a544aed81e69b9a4eb16e22b3b939282783ec6f8b97369f"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/preview_cycles_wide.py",
+   "bytes": 4779,
+   "sha256": "c15616bc3720a3bd952570cd1905db54a4a175be8b872a20767b0914bbfbcde8"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/preview_palette.py",
+   "bytes": 5720,
+   "sha256": "3409ba05fed7b2ead4cab87f374e5815eed9ee0540bc2331089f2974f090c35c"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/probe_tris.py",
+   "bytes": 1181,
+   "sha256": "d17650f4857886566b0eb38eff9197602fe9050feb1840e6f4dfaef4422d0120"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/scripts/view_png.py",
+   "bytes": 1114,
+   "sha256": "b086f9c09ee99099a9a9512e2eea8dc820cbcdd49fd15ddeabb3db92b4004a1e"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/tex/crane_decal.png",
+   "bytes": 59917,
+   "sha256": "e5ae5e3df6480c6051f2a632f5c988628dd35838a0386cf625266baae0866091"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/tex/paint_rgh.png",
+   "bytes": 132981,
+   "sha256": "5831d7af70f9f27b9b8ba0c01f7d42c0bf2e07c57897613fa8e65ac6b40bab5e"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/tex/trim_col.png",
+   "bytes": 257731,
+   "sha256": "59e4232f2689e0435479453ffd9e76e18ca3127932aea5c566e595e3909af5ee"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/tex/trim_nrm.png",
+   "bytes": 280495,
+   "sha256": "504f91bdaab6a176941ca4a8dd740c689f70e13b387de99bec5a00c7b8aef1da"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/tex/truss_col.png",
+   "bytes": 263077,
+   "sha256": "f7b9455124831731639dfec6da7f3e03888bb514850c9d7859ca6f03bf47e7be"
+  },
+  {
+   "path": ".ultramath/smy1jjz8j/m16/tex/truss_nrm.png",
+   "bytes": 258948,
+   "sha256": "236e2aa33ff46bd98a30f634a9e8d51c101dc527b538ca3ae3ceb2e8658bed22"
+  }
+ ]
+}

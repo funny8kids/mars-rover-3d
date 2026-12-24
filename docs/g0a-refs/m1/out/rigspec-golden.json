@@ -1,0 +1,856 @@
+{
+  "schema": "rsb.rigspec-golden.v1",
+  "source": {
+    "riglab_data": "docs/GDD-refs/m4/riglab-data.json",
+    "sha256": "7e97ec299457778bb337ad1ac3406004a155c8e7182a6fc0ec7a8ea9b15471b5",
+    "gdd": "docs/GDD/08-rig-lab.md §5.2 (identical to docs/GDD-refs/m4/GDD-RigLab.md)"
+  },
+  "baseline": {
+    "rd06": {
+      "spec": {
+        "vehicle": "rd06",
+        "topSpeed": 32.0,
+        "accel": 13.4,
+        "boostAccel": 13.5,
+        "yawRate": 1.56,
+        "slideRate": 0.68,
+        "gripFactor": 1.0,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.6,
+        "spineHalf": 0,
+        "mass": 260,
+        "curbMass": 260,
+        "cdA": 1.9,
+        "springK": 46.0,
+        "springC": 8.5,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 60,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      },
+      "bars": {
+        "speed": 70,
+        "accel": 72,
+        "grip": 76,
+        "range": 56,
+        "cargo": 9,
+        "armor": 0
+      }
+    },
+    "t8": {
+      "spec": {
+        "vehicle": "t8",
+        "topSpeed": 38.0,
+        "accel": 15.9,
+        "boostAccel": 16.0,
+        "yawRate": 1.25,
+        "slideRate": 0.9,
+        "gripFactor": 0.86,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.24,
+        "spineHalf": 1.2,
+        "mass": 260,
+        "curbMass": 420,
+        "cdA": 1.9,
+        "springK": 46.0,
+        "springC": 8.5,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 140,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      },
+      "bars": {
+        "speed": 83,
+        "accel": 86,
+        "grip": 65,
+        "range": 56,
+        "cargo": 21,
+        "armor": 0
+      }
+    },
+    "ks2": {
+      "spec": {
+        "vehicle": "ks2",
+        "topSpeed": 42.0,
+        "accel": 17.6,
+        "boostAccel": 18.5,
+        "yawRate": 1.72,
+        "slideRate": 1.05,
+        "gripFactor": 0.78,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.3,
+        "spineHalf": 0,
+        "mass": 180,
+        "curbMass": 180,
+        "cdA": 1.2,
+        "springK": 52.0,
+        "springC": 9.5,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 30,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      },
+      "bars": {
+        "speed": 91,
+        "accel": 95,
+        "grip": 59,
+        "range": 56,
+        "cargo": 4,
+        "armor": 0
+      }
+    },
+    "m2": {
+      "spec": {
+        "vehicle": "m2",
+        "topSpeed": 25.0,
+        "accel": 12.2,
+        "boostAccel": 11.0,
+        "yawRate": 1.02,
+        "slideRate": 0.55,
+        "gripFactor": 0.95,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.48,
+        "spineHalf": 1.6,
+        "mass": 430,
+        "curbMass": 430,
+        "cdA": 3.1,
+        "springK": 42.0,
+        "springC": 8.5,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 420,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      },
+      "bars": {
+        "speed": 54,
+        "accel": 66,
+        "grip": 72,
+        "range": 56,
+        "cargo": 62,
+        "armor": 0
+      }
+    },
+    "b7": {
+      "spec": {
+        "vehicle": "b7",
+        "topSpeed": 29.0,
+        "accel": 14.2,
+        "boostAccel": 13.5,
+        "yawRate": 1.16,
+        "slideRate": 0.78,
+        "gripFactor": 0.92,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.36,
+        "spineHalf": 1.4,
+        "mass": 390,
+        "curbMass": 390,
+        "cdA": 2.7,
+        "springK": 44.0,
+        "springC": 9.0,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 200,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      },
+      "bars": {
+        "speed": 63,
+        "accel": 77,
+        "grip": 70,
+        "range": 56,
+        "cargo": 29,
+        "armor": 0
+      }
+    }
+  },
+  "stat_bars_expected": {
+    "rd06": "70/72/76/56/9/0",
+    "t8": "83/86/65/56/21/0",
+    "ks2": "91/95/59/56/4/0",
+    "m2": "54/66/72/56/62/0",
+    "b7": "63/77/70/56/29/0"
+  },
+  "stat_bars_got": {
+    "rd06": "70/72/76/56/9/0",
+    "t8": "83/86/65/56/21/0",
+    "ks2": "91/95/59/56/4/0",
+    "m2": "54/66/72/56/62/0",
+    "b7": "63/77/70/56/29/0"
+  },
+  "invariants": {
+    "bounds_zero_wear": {
+      "topSpeed": [
+        0.0,
+        44.0
+      ],
+      "gripFactor": [
+        0.35,
+        1.8
+      ],
+      "capMul": [
+        1.0,
+        2.2
+      ],
+      "springK": [
+        20.0,
+        80.0
+      ],
+      "springC": [
+        5.0,
+        16.0
+      ],
+      "impactMul": [
+        0.25,
+        2.0
+      ],
+      "cargoArmor": [
+        0.2,
+        2.0
+      ],
+      "repairMul": [
+        1.0,
+        2.2
+      ],
+      "unloadMul": [
+        1.0,
+        1.5
+      ],
+      "softPenalty": [
+        0.1,
+        0.6
+      ]
+    },
+    "bounds_wear_adjusted": {
+      "topSpeed": [
+        0.0,
+        44.0
+      ],
+      "gripFactor": [
+        0.35,
+        1.8
+      ],
+      "capMul": [
+        0.75,
+        2.2
+      ],
+      "springK": [
+        20.0,
+        80.0
+      ],
+      "springC": [
+        5.0,
+        16.0
+      ],
+      "impactMul": [
+        0.25,
+        2.0
+      ],
+      "cargoArmor": [
+        0.15,
+        2.0
+      ],
+      "repairMul": [
+        0.7,
+        2.2
+      ],
+      "unloadMul": [
+        1.0,
+        1.5
+      ],
+      "softPenalty": [
+        0.1,
+        0.6
+      ]
+    },
+    "sampled_combos": 200,
+    "literal_m4_5_5_violations_zero_wear_combos": [],
+    "literal_m4_5_5_violations_zero_wear_extremes": [
+      {
+        "vid": "m2",
+        "field": "cargoArmor",
+        "value": 0.1664,
+        "bounds": [
+          0.2,
+          2.0
+        ]
+      }
+    ],
+    "literal_m4_5_5_violations_due_to_wear": {
+      "count": 47,
+      "fields": [
+        "capMul",
+        "cargoArmor",
+        "repairMul"
+      ],
+      "examples": [
+        {
+          "i": 1,
+          "vid": "t8",
+          "field": "repairMul",
+          "value": 0.9414
+        },
+        {
+          "i": 6,
+          "vid": "t8",
+          "field": "capMul",
+          "value": 0.9461
+        },
+        {
+          "i": 11,
+          "vid": "t8",
+          "field": "repairMul",
+          "value": 0.9696
+        },
+        {
+          "i": 18,
+          "vid": "m2",
+          "field": "repairMul",
+          "value": 0.8812
+        },
+        {
+          "i": 20,
+          "vid": "rd06",
+          "field": "repairMul",
+          "value": 0.8473
+        }
+      ],
+      "note": "m4 §5.5 的 capMul∈[1,2.2] 与 repairMul∈[1,2.2] 只对 w=0 成立；§5.2 的磨损项 capMul×(1−0.25w)、repairMul×(1−0.30w) 在 w>0 时必然低于下界。裁决：不变量按 zero-wear 断言，wear 后使用 widened 下界 0.75/0.70。"
+    },
+    "violations_wear_adjusted": [],
+    "extremes": {
+      "rd06": {
+        "topSpeed": 30.72,
+        "gripFactor": 1.32,
+        "capMul": 1.8,
+        "cargoCap": 320,
+        "cargoArmor": 0.55,
+        "stormSet": true,
+        "softPenalty": 0.16000000000000003,
+        "stormArmor": 0.51
+      },
+      "t8": {
+        "topSpeed": 36.48,
+        "gripFactor": 1.1352,
+        "capMul": 1.8,
+        "cargoCap": 660,
+        "cargoArmor": 0.30250000000000005,
+        "stormSet": true,
+        "softPenalty": 0.16000000000000003,
+        "stormArmor": 0.306
+      },
+      "ks2": {
+        "topSpeed": 40.32,
+        "gripFactor": 1.0296,
+        "capMul": 1.8,
+        "cargoCap": 30,
+        "cargoArmor": 1.0,
+        "stormSet": false,
+        "softPenalty": 0.2,
+        "stormArmor": 1.0
+      },
+      "m2": {
+        "topSpeed": 24.0,
+        "gripFactor": 1.254,
+        "capMul": 1.8,
+        "cargoCap": 1200,
+        "cargoArmor": 0.16637500000000005,
+        "stormSet": true,
+        "softPenalty": 0.16000000000000003,
+        "stormArmor": 0.18359999999999999
+      },
+      "b7": {
+        "topSpeed": 27.84,
+        "gripFactor": 1.2144000000000001,
+        "capMul": 1.8,
+        "cargoCap": 720,
+        "cargoArmor": 0.30250000000000005,
+        "stormSet": true,
+        "softPenalty": 0.16000000000000003,
+        "stormArmor": 0.306
+      }
+    }
+  },
+  "worked_example_t8_storm_build": {
+    "equip": {
+      "tyre": "tyre2",
+      "susp": "susp2",
+      "batt": "batt3",
+      "light": "light2",
+      "cargo": "cargo2"
+    },
+    "topSpeed": [
+      37.24,
+      37.24
+    ],
+    "gripFactor": [
+      1.0492,
+      1.0492
+    ],
+    "springK": [
+      48.3,
+      48.3
+    ],
+    "springC": [
+      10.625,
+      10.625
+    ],
+    "impactMul": [
+      0.7,
+      0.7
+    ],
+    "cargoArmor": [
+      0.7,
+      0.7
+    ],
+    "stormArmor": [
+      0.85,
+      0.85
+    ],
+    "capMul": [
+      1.8,
+      1.8
+    ],
+    "boost_burn_s": [
+      3.75,
+      3.75
+    ],
+    "lights_distance": [
+      144.0,
+      144.0
+    ],
+    "lights_intensity": [
+      1.35,
+      1.35
+    ],
+    "lights_angle": [
+      0.2988,
+      0.2988
+    ],
+    "navDecayMul": [
+      0.88,
+      0.88
+    ],
+    "cargoCap": [
+      300,
+      300
+    ],
+    "unload_hold_s": [
+      1.1667,
+      1.1667
+    ],
+    "storm_damage_mult": [
+      0.4165,
+      0.4165
+    ],
+    "grip_at_soft_0_5": [
+      0.8918,
+      0.8918
+    ]
+  },
+  "worked_example_all_checks_ok": true,
+  "slice_builds": {
+    "rd06_base": {
+      "topSpeed": 32.0,
+      "gripFactor": 1.0,
+      "capMul": 1.0,
+      "cargoCap": 60
+    },
+    "tyre1": {
+      "gripFactor": 1.12,
+      "topSpeed": 31.68,
+      "offroadMul": 1.08,
+      "dragMul": 1.06,
+      "softPenalty": 0.3
+    },
+    "light1": {
+      "lights": {
+        "distance": 108.0,
+        "intensity": 1.1,
+        "angle": 0.4608
+      },
+      "navDecayMul": 1.0
+    },
+    "cargo1": {
+      "cargoCap": 140,
+      "cargoArmor": 0.85,
+      "unloadMul": 1.1,
+      "hold_s": 1.2727,
+      "stormArmor": 1.0
+    },
+    "batt1": {
+      "capMul": 1.25,
+      "batteryDrainMul": 0.8,
+      "nightMul": 1.0,
+      "regenMul": 1.0
+    },
+    "rd06_all4": {
+      "topSpeed": 31.68,
+      "gripFactor": 1.12,
+      "lights_distance": 108.0,
+      "cargoCap": 140,
+      "capMul": 1.25
+    }
+  },
+  "wear_example": {
+    "tyre_wear_75s_12ms_soft0_6": 0.0558,
+    "grip_loss_pct": 1.395,
+    "repair_pt": 10,
+    "batt_wear_15min": 0.027,
+    "in_slice_band_0_052_0_060": true
+  },
+  "gate_tests": {
+    "G1": {
+      "req": {
+        "anyVehicle": [
+          "t8"
+        ],
+        "or": [
+          {
+            "cargoCap": 140
+          }
+        ]
+      },
+      "legacyOpen": true,
+      "results": {
+        "rd06_stock": false,
+        "t8_stock": true,
+        "t8_cargo2": true,
+        "t8_cargo2_susp1": true,
+        "rd06_cargo3_susp1_tyre2_batt2": true,
+        "rd06_winch1": false,
+        "t8_cabin1": true,
+        "b7_stock": true
+      }
+    },
+    "G2": {
+      "req": {
+        "cargoCap": 220,
+        "minTier": {
+          "susp": 1
+        }
+      },
+      "legacyOpen": true,
+      "results": {
+        "rd06_stock": false,
+        "t8_stock": false,
+        "t8_cargo2": false,
+        "t8_cargo2_susp1": true,
+        "rd06_cargo3_susp1_tyre2_batt2": true,
+        "rd06_winch1": false,
+        "t8_cabin1": false,
+        "b7_stock": false
+      }
+    },
+    "G3": {
+      "req": {
+        "cargoCap": 320,
+        "anyTier": {
+          "tyre": 2,
+          "batt": 2
+        }
+      },
+      "legacyOpen": true,
+      "results": {
+        "rd06_stock": false,
+        "t8_stock": false,
+        "t8_cargo2": false,
+        "t8_cargo2_susp1": false,
+        "rd06_cargo3_susp1_tyre2_batt2": true,
+        "rd06_winch1": false,
+        "t8_cabin1": false,
+        "b7_stock": false
+      }
+    },
+    "G4": {
+      "req": {
+        "anyTier": {
+          "winch": 1,
+          "dock": 1
+        }
+      },
+      "legacyOpen": true,
+      "results": {
+        "rd06_stock": false,
+        "t8_stock": false,
+        "t8_cargo2": false,
+        "t8_cargo2_susp1": false,
+        "rd06_cargo3_susp1_tyre2_batt2": false,
+        "rd06_winch1": true,
+        "t8_cabin1": false,
+        "b7_stock": false
+      }
+    },
+    "G5": {
+      "req": {
+        "minTier": {
+          "susp": 2,
+          "cargo": 2
+        }
+      },
+      "legacyOpen": false,
+      "results": {
+        "rd06_stock": false,
+        "t8_stock": false,
+        "t8_cargo2": false,
+        "t8_cargo2_susp1": false,
+        "rd06_cargo3_susp1_tyre2_batt2": false,
+        "rd06_winch1": false,
+        "t8_cabin1": false,
+        "b7_stock": false
+      }
+    },
+    "G6": {
+      "req": {
+        "minTier": {
+          "cabin": 1
+        }
+      },
+      "legacyOpen": false,
+      "results": {
+        "rd06_stock": false,
+        "t8_stock": false,
+        "t8_cargo2": false,
+        "t8_cargo2_susp1": false,
+        "rd06_cargo3_susp1_tyre2_batt2": false,
+        "rd06_winch1": false,
+        "t8_cabin1": true,
+        "b7_stock": false
+      }
+    },
+    "G7": {
+      "req": {
+        "minTier": {
+          "dock": 2,
+          "tyre": 2
+        }
+      },
+      "legacyOpen": false,
+      "results": {
+        "rd06_stock": false,
+        "t8_stock": false,
+        "t8_cargo2": false,
+        "t8_cargo2_susp1": false,
+        "rd06_cargo3_susp1_tyre2_batt2": false,
+        "rd06_winch1": false,
+        "t8_cabin1": false,
+        "b7_stock": false
+      }
+    },
+    "G8": {
+      "req": {
+        "anyVehicle": [
+          "b7"
+        ],
+        "or": [
+          {
+            "minTier": {
+              "winch": 2,
+              "dock": 2,
+              "arm": 2
+            }
+          }
+        ]
+      },
+      "legacyOpen": false,
+      "results": {
+        "rd06_stock": false,
+        "t8_stock": false,
+        "t8_cargo2": false,
+        "t8_cargo2_susp1": false,
+        "rd06_cargo3_susp1_tyre2_batt2": false,
+        "rd06_winch1": false,
+        "t8_cabin1": false,
+        "b7_stock": true
+      }
+    }
+  }
+}

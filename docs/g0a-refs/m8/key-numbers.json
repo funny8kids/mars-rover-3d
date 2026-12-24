@@ -1,0 +1,288 @@
+{
+ "schemaId": "rsb.slice.keynumbers.v1",
+ "numbers": [
+  {
+   "id": "KN-01",
+   "label": "六段 canon 台词总时长",
+   "value": 168,
+   "unit": "s",
+   "method": "sum(episodes[].durS) = 18+20+75+20+20+15"
+  },
+  {
+   "id": "KN-02",
+   "label": "六段中文 CJK 总字数（含标点宽）",
+   "value": 285,
+   "unit": "宽",
+   "method": "sum(width_zh(linesZh))"
+  },
+  {
+   "id": "KN-03",
+   "label": "m8 slice.voSeconds（源文件旧值）",
+   "value": 150,
+   "unit": "s",
+   "method": "narrative-data.json"
+  },
+  {
+   "id": "KN-04",
+   "label": "GDD 16 风暴相位（秒）",
+   "value": {
+    "watch": 423.0,
+    "front": 465.0,
+    "peak": 487.857,
+    "clearing": 513.857,
+    "aftermath": 541.413,
+    "calm": 596.413
+   },
+   "unit": "s",
+   "method": "arm(375)+lead(90): watch=423, front=465, peak=487.857, clearing=513.857, aftermath=541.413, calm=596.413"
+  },
+  {
+   "id": "KN-05",
+   "label": "FRONT_LEN / CLEAR_LEN",
+   "value": [
+    22.857143,
+    27.555556
+   ],
+   "unit": "s",
+   "method": "(160+320)/21 ; (320+424)/27"
+  },
+  {
+   "id": "KN-06",
+   "label": "m11 fixture 转移数 / 检查点数",
+   "value": [
+    8,
+    9
+   ],
+   "unit": "",
+   "method": "run_slice 1/60"
+  },
+  {
+   "id": "KN-07",
+   "label": "GDD 16 remap 转移数",
+   "value": 6,
+   "unit": "",
+   "method": "Director re-anchored 1/60"
+  },
+  {
+   "id": "KN-08",
+   "label": "GDD 16 remap 转移时刻",
+   "value": [
+    60.03,
+    425.02,
+    465.03,
+    515.05,
+    597.57,
+    820.03
+   ],
+   "unit": "s",
+   "method": "audio.sliceModel.gdd16Remap.transitions"
+  },
+  {
+   "id": "KN-09",
+   "label": "duck 增益（storm/launch/boost/voShort/voLong/floor）",
+   "value": [
+    0.66,
+    0.62,
+    0.91,
+    0.45,
+    0.35,
+    0.25
+   ],
+   "unit": "",
+   "method": "1 - coefficient"
+  },
+  {
+   "id": "KN-10",
+   "label": "duck dB（20log10）",
+   "value": [
+    -3.61,
+    -4.15,
+    -0.82,
+    -6.94,
+    -9.12,
+    -12.04
+   ],
+   "unit": "dB",
+   "method": "20*log10(gain) 2dp"
+  },
+  {
+   "id": "KN-11",
+   "label": "bar 秒（96/84/78/72/88/108/120/90 BPM）",
+   "value": [
+    2.5,
+    2.857,
+    3.077,
+    3.333,
+    2.727,
+    2.222,
+    2.0,
+    2.667
+   ],
+   "unit": "s",
+   "method": "240/BPM"
+  },
+  {
+   "id": "KN-12",
+   "label": "PULSE 折叠/展开面积占比（1280×800）",
+   "value": [
+    0.335,
+    3.662
+   ],
+   "unit": "%",
+   "method": "w*h/1024000*100"
+  },
+  {
+   "id": "KN-13",
+   "label": "字幕超宽行数（>18 宽）",
+   "value": 9,
+   "unit": "行",
+   "method": "m8 scripts zh lines incl. CJK punct"
+  },
+  {
+   "id": "KN-14",
+   "label": "六段字幕屏数（zh）",
+   "value": {
+    "PA-102": 3,
+    "WX-102": 2,
+    "SIX-102": 3,
+    "INT-102a": 2,
+    "INT-102b": 3,
+    "INT-102c": 2
+   },
+   "unit": "",
+   "method": "wrap <=18 row, <=2 rows/screen"
+  },
+  {
+   "id": "KN-15",
+   "label": "最短字幕屏时长（zh）",
+   "value": 6.0,
+   "unit": "s",
+   "method": "dur/screens, must be >=1.6"
+  },
+  {
+   "id": "KN-16",
+   "label": "切片信任满路径",
+   "value": 70,
+   "unit": "",
+   "method": "trustStart 40 + links 6 + delivery 8 + rescueHome 10 + cleaned 6"
+  },
+  {
+   "id": "KN-17",
+   "label": "zoneIds（7）",
+   "value": [
+    "hub",
+    "launch",
+    "habitat",
+    "industry",
+    "comms",
+    "science",
+    "motor"
+   ],
+   "unit": "",
+   "method": "src/config.js teleport:true"
+  },
+  {
+   "id": "KN-18",
+   "label": "cause key 数",
+   "value": 11,
+   "unit": "",
+   "method": "GDD 03 §5.2 table expanded"
+  },
+  {
+   "id": "KN-19",
+   "label": "m1 SPEAKERS 需替换条目",
+   "value": 6,
+   "unit": "条",
+   "method": "6 ids + player name"
+  },
+  {
+   "id": "KN-20",
+   "label": "冲突总数",
+   "value": 32,
+   "unit": "",
+   "method": "conflicts[]"
+  },
+  {
+   "id": "KN-21",
+   "label": "major 级冲突数",
+   "value": 6,
+   "unit": "",
+   "method": "conflicts[] severity==major"
+  },
+  {
+   "id": "KN-22",
+   "label": "gauge 档位边界向量",
+   "value": {
+    "0.60": "ok",
+    "0.599": "warn",
+    "0.35": "warn",
+    "0.349": "crit",
+    "0.15": "crit",
+    "0.149": "dead"
+   },
+   "unit": "",
+   "method": "m10 S2"
+  },
+  {
+   "id": "KN-23",
+   "label": "duskSafe 校验",
+   "value": {
+    "0.65": "max shed level 1",
+    "0.66": "max shed level 0"
+   },
+   "unit": "",
+   "method": "citypulse_ref_output.txt night-safe dusk table"
+  },
+  {
+   "id": "KN-24",
+   "label": "m11 fixture 检查点状态",
+   "value": {
+    "30": "CRUISE",
+    "150": "WATCH",
+    "230": "STORM",
+    "300": "STORM",
+    "450": "AFTERMATH",
+    "600": "CRUISE",
+    "700": "CRUISE",
+    "870": "PAUSE",
+    "895": "PAUSE"
+   },
+   "unit": "",
+   "method": "audio_state_ref"
+  },
+  {
+   "id": "KN-25",
+   "label": "GDD 16 remap 在 m11 检查点的状态",
+   "value": {
+    "30": "MENU",
+    "150": "CRUISE",
+    "230": "CRUISE",
+    "300": "CRUISE",
+    "450": "WATCH",
+    "600": "CRUISE",
+    "700": "CRUISE",
+    "870": "PAUSE",
+    "895": "PAUSE"
+   },
+   "unit": "",
+   "method": "差异即需重基线"
+  },
+  {
+   "id": "KN-26",
+   "label": "front→calm 总长",
+   "value": 131.413,
+   "unit": "s",
+   "method": "(T_CALM - T_FRONT) = 131.413 == SLICE-PLAN 131.41"
+  },
+  {
+   "id": "KN-27",
+   "label": "GDD16 主路径 VO 合计 / 含可选 INT-102b",
+   "value": [
+    148,
+    168
+   ],
+   "unit": "s",
+   "method": "18+20+20+15+75=148; +20 optional=168"
+  }
+ ]
+}

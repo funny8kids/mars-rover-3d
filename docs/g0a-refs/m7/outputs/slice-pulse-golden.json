@@ -1,0 +1,1909 @@
+{
+  "schema": "rsb.slice-pulse-golden.v1",
+  "problem": "RED STARBASE G0-a · B2 City Pulse 精确模型（slice 5 量表 + m2 战役模型）",
+  "generator": "model/run_golden.py",
+  "inputs": {
+    "m1_report": "docs/GDD/16-slice-15min.md (== docs/GDD-refs/m1/REPORT.md)",
+    "m1_ref": "docs/GDD-refs/m1/verify_slice.py + verify_output.txt + draft-firstNightData.js",
+    "m2_gdd": "docs/GDD/03-city-pulse.md (== docs/GDD-refs/m2/CITY_PULSE_GDD.md)",
+    "m2_ref": "docs/GDD-refs/m2/citypulse_ref.py + citypulse_ref_output.txt"
+  },
+  "unified": {
+    "tick_s": 0.25,
+    "fixed_step": true,
+    "total_order_note": "0.25 s 固定子步；外部帧 dt 只通过累加器进入，状态推进与帧率无关",
+    "dayLength_default_s": 300.0,
+    "dayLength_campaign_s": 1200.0,
+    "k": "k = 300 / dayLength; 所有 /s 流量 × k；BANK_CAP = 420 / k；瞬时 pu 不变",
+    "trust": {
+      "slice": {
+        "start": 40.0,
+        "max": 100.0,
+        "fullPath": 70.0,
+        "ledger": {
+          "links": 6,
+          "delivery": 8,
+          "rescue_home": 10,
+          "cleaned": 6,
+          "critical_once": -4,
+          "delivery_fail": -4,
+          "rescue_lost": -4,
+          "link_catchup": -4
+        }
+      },
+      "campaign": {
+        "start": 50.0,
+        "calmCap": 60.0,
+        "continuous": {
+          "water_lt_25": -0.02,
+          "water_le_0": -0.03,
+          "oxy_lt_15": -0.04,
+          "heat_lt_25": -0.03,
+          "shed_l2": -0.015,
+          "calm": 0.005
+        }
+      }
+    },
+    "powerGauge": {
+      "slice": {
+        "P": "0..100",
+        "cap": "100*(1-0.85*habFilm)",
+        "charge": 1.8,
+        "drop": -2.0,
+        "offline_drain": -0.13,
+        "hmi": "m10 0.60/0.35/0.15"
+      },
+      "campaign": {
+        "bank": "0..420/k pu.s",
+        "v": "bank/bankCap",
+        "st": "shedLevel 0/1/2/3 -> ok/warn/crit/dead"
+      }
+    },
+    "scoreChannels": {
+      "sliceReportScore": {
+        "weights": {
+          "pulseAvg": 0.3,
+          "rescue": 0.2,
+          "integrity": 0.15,
+          "dust": 0.15,
+          "trust": 0.2
+        },
+        "grades": {
+          "S": 92,
+          "A": 78,
+          "B": 62,
+          "C": 0
+        }
+      },
+      "solShiftScore": {
+        "weights": {
+          "bank01": 0.3,
+          "water": 0.2,
+          "oxy": 0.2,
+          "heat": 0.2,
+          "trust": 0.1
+        },
+        "grades": {
+          "卓越": 80,
+          "稳定": 65,
+          "吃紧": 50,
+          "告急": 0
+        }
+      }
+    }
+  },
+  "constants": {
+    "slice": {
+      "tick": 0.25,
+      "start": {
+        "P": 34.0,
+        "W": 42.0,
+        "O": 86.0,
+        "H": 62.0,
+        "T": 40.0
+      },
+      "weights": {
+        "P": 0.35,
+        "W": 0.25,
+        "O": 0.2,
+        "H": 0.2
+      },
+      "p_charge": 1.8,
+      "p_drop": 2.0,
+      "p_offline_drain": 0.13,
+      "film_yield": 0.85,
+      "w_drain": 0.05,
+      "w_pump": 0.035,
+      "w_pump_min_p": 30.0,
+      "o_gain": 0.06,
+      "o_drain": 0.08,
+      "o_min_p": 25.0,
+      "h_gain": 0.1,
+      "h_drain": 0.06,
+      "h_min_p": 30.0,
+      "film_deposit": 0.016,
+      "lance_tap": 0.3,
+      "clean_done": 0.1,
+      "state_hold": {
+        "CRITICAL": 0.0,
+        "STRAINED": 2.0,
+        "STEADY": 3.0,
+        "THRIVING": 3.0
+      },
+      "trust_start": 40.0,
+      "trust_max": 100.0,
+      "trust_events": {
+        "links": 6.0,
+        "delivery": 8.0,
+        "rescue_home": 10.0,
+        "cleaned": 6.0,
+        "critical_once": -4.0,
+        "delivery_fail": -4.0,
+        "rescue_lost": -4.0,
+        "link_catchup": -4.0
+      },
+      "score_weights": {
+        "pulseAvg": 0.3,
+        "rescue": 0.2,
+        "integrity": 0.15,
+        "dust": 0.15,
+        "trust": 0.2
+      },
+      "grades": [
+        [
+          92.0,
+          "S"
+        ],
+        [
+          78.0,
+          "A"
+        ],
+        [
+          62.0,
+          "B"
+        ],
+        [
+          0.0,
+          "C"
+        ]
+      ]
+    },
+    "storm": {
+      "spawn": 320.0,
+      "band": 46.0,
+      "lead_speed": 21.0,
+      "tail_speed": 27.0,
+      "peak": 26.0,
+      "aftermath": 55.0,
+      "slab_tail": 260.0,
+      "lead": 90.0,
+      "heading": -0.7853981633974483,
+      "t_arm": 375.0
+    },
+    "pads": {
+      "motor_pad": [
+        1.5,
+        -51.5
+      ],
+      "hub_pad": [
+        -6.77,
+        9.98
+      ],
+      "science_pad": [
+        4.0,
+        70.0
+      ],
+      "habitat_pad": [
+        -44.0,
+        62.0
+      ],
+      "greenhouse": [
+        -54.0,
+        64.0
+      ],
+      "refinery": [
+        50.0,
+        85.0
+      ],
+      "port_A": [
+        16.0,
+        -34.0
+      ],
+      "night_watch": [
+        60.0,
+        0.0
+      ],
+      "watch_deck": [
+        -16.0,
+        -17.0
+      ]
+    },
+    "m2": {
+      "tick": 0.25,
+      "sol": 300.0,
+      "hubGen": 1.1,
+      "rtgBase": 0.2,
+      "rigRated": 1.0,
+      "rigFloor": 0.357,
+      "filmYield": 0.85,
+      "stormShade": 0.8,
+      "bankCap": 420.0,
+      "bankChargeMax": 3.0,
+      "bankDischargeMax": 2.2,
+      "v2gPu": 1.2,
+      "v2gDrain": 0.02,
+      "v2gMin": 0.15,
+      "waterMax": 100.0,
+      "waterCrew": 0.1,
+      "waterFarm": 0.05,
+      "waterIce": 0.2,
+      "waterAtm": 0.04,
+      "electrolysis": 0.08,
+      "oxyMax": 100.0,
+      "oxyCrew": 0.06,
+      "oxyLeak": 0.1,
+      "heatMax": 100.0,
+      "heatBase": 0.15,
+      "heatNightGain": 0.45,
+      "heatWaste": 0.05,
+      "heatSolar": 0.02,
+      "heatLossBase": 0.2,
+      "heatLossNight": 0.35,
+      "heatLossStorm": 0.4,
+      "trust0": 50.0,
+      "trustCalmCap": 60.0
+    },
+    "demand": {
+      "hub": {
+        "day": 0.45,
+        "night": 0.7,
+        "s1": 0.2,
+        "s2": 0.8,
+        "s3": 0.0
+      },
+      "launch": {
+        "day": 0.4,
+        "night": 0.4,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 1.0
+      },
+      "habitat": {
+        "day": 0.95,
+        "night": 1.2,
+        "s1": 0.0,
+        "s2": 0.0,
+        "s3": 0.4
+      },
+      "industry": {
+        "day": 1.2,
+        "night": 1.2,
+        "s1": 0.55,
+        "s2": 0.45,
+        "s3": 0.0
+      },
+      "comms": {
+        "day": 0.6,
+        "night": 0.6,
+        "s1": 0.3,
+        "s2": 0.7,
+        "s3": 0.0
+      },
+      "science": {
+        "day": 0.85,
+        "night": 0.85,
+        "s1": 0.2,
+        "s2": 0.8,
+        "s3": 0.0
+      },
+      "motor": {
+        "day": 0.3,
+        "night": 0.3,
+        "s1": 0.2,
+        "s2": 0.8,
+        "s3": 0.0
+      }
+    },
+    "zones": [
+      "hub",
+      "launch",
+      "habitat",
+      "industry",
+      "comms",
+      "science",
+      "motor"
+    ],
+    "zoneOwns": {
+      "hub": [
+        "trust"
+      ],
+      "launch": [
+        "heat",
+        "oxy"
+      ],
+      "habitat": [
+        "oxy",
+        "heat"
+      ],
+      "industry": [
+        "water"
+      ],
+      "comms": [
+        "trust"
+      ],
+      "science": [
+        "water"
+      ],
+      "motor": []
+    }
+  },
+  "m1": {
+    "goldenRun": {
+      "window": [
+        60.0,
+        670.0
+      ],
+      "nSteps": 2441,
+      "pulseAvg": 71.021,
+      "pulseAvgReport": 71.0,
+      "pulseMin": 42.54,
+      "pulseMinReport": 42.5,
+      "trustStart": 40.0,
+      "trustEnd": 70.0,
+      "trustApplied": {
+        "links": 6.0,
+        "delivery": 8.0,
+        "rescue_home": 10.0,
+        "cleaned": 6.0
+      },
+      "rows": [
+        {
+          "t": 60,
+          "P": 34.0,
+          "W": 42.0,
+          "O": 86.0,
+          "H": 62.0,
+          "pulse": 52.0,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 40.0
+        },
+        {
+          "t": 90,
+          "P": 30.1,
+          "W": 40.5,
+          "O": 83.6,
+          "H": 60.2,
+          "pulse": 49.4,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 40.0
+        },
+        {
+          "t": 120,
+          "P": 26.2,
+          "W": 39.0,
+          "O": 81.2,
+          "H": 58.4,
+          "pulse": 46.8,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 40.0
+        },
+        {
+          "t": 150,
+          "P": 22.3,
+          "W": 37.5,
+          "O": 78.8,
+          "H": 56.6,
+          "pulse": 44.2,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 40.0
+        },
+        {
+          "t": 180,
+          "P": 38.2,
+          "W": 36.2,
+          "O": 77.4,
+          "H": 55.5,
+          "pulse": 49.0,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 210,
+          "P": 92.2,
+          "W": 35.7,
+          "O": 79.2,
+          "H": 58.5,
+          "pulse": 68.7,
+          "stateRaw": "STEADY",
+          "stateHyst": "STEADY",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 240,
+          "P": 100.0,
+          "W": 35.3,
+          "O": 81.0,
+          "H": 61.5,
+          "pulse": 72.3,
+          "stateRaw": "STEADY",
+          "stateHyst": "STEADY",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 270,
+          "P": 100.0,
+          "W": 34.8,
+          "O": 82.8,
+          "H": 64.5,
+          "pulse": 73.2,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 300,
+          "P": 100.0,
+          "W": 34.4,
+          "O": 84.6,
+          "H": 67.5,
+          "pulse": 74.0,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 330,
+          "P": 100.0,
+          "W": 33.9,
+          "O": 86.4,
+          "H": 70.5,
+          "pulse": 74.9,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 360,
+          "P": 100.0,
+          "W": 33.5,
+          "O": 88.2,
+          "H": 73.5,
+          "pulse": 75.7,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 390,
+          "P": 100.0,
+          "W": 63.0,
+          "O": 90.0,
+          "H": 76.5,
+          "pulse": 84.1,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 54.0
+        },
+        {
+          "t": 420,
+          "P": 100.0,
+          "W": 62.6,
+          "O": 91.8,
+          "H": 79.5,
+          "pulse": 84.9,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 54.0
+        },
+        {
+          "t": 450,
+          "P": 100.0,
+          "W": 62.1,
+          "O": 93.6,
+          "H": 82.5,
+          "pulse": 85.8,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 54.0
+        },
+        {
+          "t": 480,
+          "P": 95.4,
+          "W": 61.7,
+          "O": 95.4,
+          "H": 85.5,
+          "pulse": 85.0,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.07,
+          "filmS": 0.04,
+          "trust": 54.0
+        },
+        {
+          "t": 510,
+          "P": 54.6,
+          "W": 60.9,
+          "O": 97.2,
+          "H": 88.5,
+          "pulse": 71.5,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.55,
+          "filmS": 0.52,
+          "trust": 54.0
+        },
+        {
+          "t": 540,
+          "P": 30.3,
+          "W": 59.8,
+          "O": 99.0,
+          "H": 91.5,
+          "pulse": 63.7,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.82,
+          "filmS": 0.82,
+          "trust": 54.0
+        },
+        {
+          "t": 570,
+          "P": 39.7,
+          "W": 58.7,
+          "O": 100.0,
+          "H": 94.5,
+          "pulse": 67.5,
+          "stateRaw": "STEADY",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.82,
+          "trust": 64.0
+        },
+        {
+          "t": 600,
+          "P": 93.7,
+          "W": 57.5,
+          "O": 100.0,
+          "H": 97.5,
+          "pulse": 86.7,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.82,
+          "trust": 64.0
+        },
+        {
+          "t": 630,
+          "P": 100.0,
+          "W": 56.5,
+          "O": 100.0,
+          "H": 100.0,
+          "pulse": 89.1,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 70.0
+        },
+        {
+          "t": 660,
+          "P": 100.0,
+          "W": 56.1,
+          "O": 100.0,
+          "H": 100.0,
+          "pulse": 89.0,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 70.0
+        }
+      ],
+      "acceptanceA5Points": [
+        60,
+        150,
+        210,
+        270,
+        390,
+        540,
+        600,
+        660
+      ],
+      "acceptanceA5Rows": [
+        {
+          "t": 60,
+          "P": 34.0,
+          "W": 42.0,
+          "O": 86.0,
+          "H": 62.0,
+          "pulse": 52.0,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 40.0
+        },
+        {
+          "t": 150,
+          "P": 22.3,
+          "W": 37.5,
+          "O": 78.8,
+          "H": 56.6,
+          "pulse": 44.2,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 40.0
+        },
+        {
+          "t": 210,
+          "P": 92.2,
+          "W": 35.7,
+          "O": 79.2,
+          "H": 58.5,
+          "pulse": 68.7,
+          "stateRaw": "STEADY",
+          "stateHyst": "STEADY",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 270,
+          "P": 100.0,
+          "W": 34.8,
+          "O": 82.8,
+          "H": 64.5,
+          "pulse": 73.2,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 46.0
+        },
+        {
+          "t": 390,
+          "P": 100.0,
+          "W": 63.0,
+          "O": 90.0,
+          "H": 76.5,
+          "pulse": 84.1,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 54.0
+        },
+        {
+          "t": 540,
+          "P": 30.3,
+          "W": 59.8,
+          "O": 99.0,
+          "H": 91.5,
+          "pulse": 63.7,
+          "stateRaw": "STRAINED",
+          "stateHyst": "STRAINED",
+          "filmH": 0.82,
+          "filmS": 0.82,
+          "trust": 54.0
+        },
+        {
+          "t": 600,
+          "P": 93.7,
+          "W": 57.5,
+          "O": 100.0,
+          "H": 97.5,
+          "pulse": 86.7,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.82,
+          "trust": 64.0
+        },
+        {
+          "t": 660,
+          "P": 100.0,
+          "W": 56.1,
+          "O": 100.0,
+          "H": 100.0,
+          "pulse": 89.0,
+          "stateRaw": "THRIVING",
+          "stateHyst": "THRIVING",
+          "filmH": 0.0,
+          "filmS": 0.0,
+          "trust": 70.0
+        }
+      ],
+      "hysteresisSteps": 44,
+      "hysteresisWindows": [
+        {
+          "start": 189.25,
+          "end": 191.75,
+          "stateRaw": "STEADY",
+          "stateHyst": "STRAINED",
+          "duration_s": 2.75,
+          "steps": 11
+        },
+        {
+          "start": 375.0,
+          "end": 377.5,
+          "stateRaw": "THRIVING",
+          "stateHyst": "STRAINED",
+          "duration_s": 2.75,
+          "steps": 11
+        },
+        {
+          "start": 567.5,
+          "end": 570.0,
+          "stateRaw": "STEADY",
+          "stateHyst": "STRAINED",
+          "duration_s": 2.75,
+          "steps": 11
+        },
+        {
+          "start": 575.75,
+          "end": 578.25,
+          "stateRaw": "THRIVING",
+          "stateHyst": "STEADY",
+          "duration_s": 2.75,
+          "steps": 11
+        }
+      ],
+      "stateEvents": [
+        {
+          "t": 192.0,
+          "k": "pulse_state",
+          "state": "STEADY",
+          "raw": "STEADY",
+          "immediate": false
+        },
+        {
+          "t": 257.0,
+          "k": "pulse_state",
+          "state": "STRAINED",
+          "raw": "STRAINED",
+          "immediate": true
+        },
+        {
+          "t": 377.75,
+          "k": "pulse_state",
+          "state": "THRIVING",
+          "raw": "THRIVING",
+          "immediate": false
+        },
+        {
+          "t": 513.5,
+          "k": "pulse_state",
+          "state": "STEADY",
+          "raw": "STEADY",
+          "immediate": true
+        },
+        {
+          "t": 524.5,
+          "k": "pulse_state",
+          "state": "STRAINED",
+          "raw": "STRAINED",
+          "immediate": true
+        },
+        {
+          "t": 570.25,
+          "k": "pulse_state",
+          "state": "STEADY",
+          "raw": "STEADY",
+          "immediate": false
+        },
+        {
+          "t": 578.5,
+          "k": "pulse_state",
+          "state": "THRIVING",
+          "raw": "THRIVING",
+          "immediate": false
+        }
+      ],
+      "trustEvents": [
+        {
+          "t": 170.0,
+          "k": "trust",
+          "id": "links",
+          "delta": 6.0,
+          "T": 46.0,
+          "T_before": 40.0
+        },
+        {
+          "t": 375.0,
+          "k": "trust",
+          "id": "delivery",
+          "delta": 8.0,
+          "T": 54.0,
+          "T_before": 46.0
+        },
+        {
+          "t": 545.0,
+          "k": "trust",
+          "id": "rescue_home",
+          "delta": 10.0,
+          "T": 64.0,
+          "T_before": 54.0
+        },
+        {
+          "t": 622.25,
+          "k": "trust",
+          "id": "cleaned",
+          "delta": 6.0,
+          "T": 70.0,
+          "T_before": 64.0
+        }
+      ]
+    },
+    "stormTimeline": {
+      "t_arm": 375.0,
+      "watch_start_s": 48.0,
+      "watch_dur_s": 42.0,
+      "front_s": 90.0,
+      "front_len": 22.857142857142858,
+      "peak_len": 26.0,
+      "clear_len": 27.555555555555557,
+      "aftermath_len": 55.0,
+      "t_front": 465.0,
+      "t_peak": 487.85714285714283,
+      "t_clear": 513.8571428571429,
+      "t_after": 541.4126984126984,
+      "t_calm": 596.4126984126984,
+      "total_front_to_calm": 131.41269841269843,
+      "trail_at_clearing": -424.0,
+      "pads": {
+        "habitat_pad": {
+          "s": -74.953,
+          "dust_s": 99.478,
+          "clear_s": 153.489,
+          "dust_abs": 474.478,
+          "clear_abs": 528.489
+        },
+        "greenhouse": {
+          "s": -83.439,
+          "dust_s": 99.074,
+          "clear_s": 153.174,
+          "dust_abs": 474.074,
+          "clear_abs": 528.174
+        },
+        "science_pad": {
+          "s": -46.669,
+          "dust_s": 100.825,
+          "clear_s": 154.536,
+          "dust_abs": 475.825,
+          "clear_abs": 529.536
+        },
+        "hub_pad": {
+          "s": -11.844,
+          "dust_s": 102.484,
+          "clear_s": 155.826,
+          "dust_abs": 477.484,
+          "clear_abs": 530.826
+        },
+        "night_watch": {
+          "s": 42.426,
+          "dust_s": 105.068,
+          "clear_s": 157.836,
+          "dust_abs": 480.068,
+          "clear_abs": 532.836
+        },
+        "motor_pad": {
+          "s": 37.477,
+          "dust_s": 104.832,
+          "clear_s": 157.653,
+          "dust_abs": 479.832,
+          "clear_abs": 532.653
+        }
+      }
+    },
+    "scoreFixtures": [
+      {
+        "id": "design_pace",
+        "zh": "设计节奏（都做成）",
+        "R": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "trust": 70.0,
+        "score": 85.3,
+        "grade": "A"
+      },
+      {
+        "id": "rescue_lost",
+        "zh": "救援失败，其余做成",
+        "R": 0.0,
+        "C": 1.0,
+        "D": 1.0,
+        "trust": 60.0,
+        "score": 63.3,
+        "grade": "B"
+      },
+      {
+        "id": "delivery_failed",
+        "zh": "冰芯失败，其余做成",
+        "R": 1.0,
+        "C": 0.0,
+        "D": 1.0,
+        "trust": 62.0,
+        "score": 68.7,
+        "grade": "B"
+      },
+      {
+        "id": "both_no_cleanup",
+        "zh": "双失败且不吹扫",
+        "R": 0.0,
+        "C": 0.0,
+        "D": 0.2,
+        "trust": 36.0,
+        "score": 31.5,
+        "grade": "C"
+      }
+    ],
+    "scoreFixturesWithActualPulseAvg": [
+      {
+        "id": "design_pace",
+        "zh": "设计节奏（都做成）",
+        "R": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "trust": 70.0,
+        "score": 85.3,
+        "grade": "A"
+      },
+      {
+        "id": "rescue_lost",
+        "zh": "救援失败，其余做成",
+        "R": 0.0,
+        "C": 1.0,
+        "D": 1.0,
+        "trust": 60.0,
+        "score": 63.3,
+        "grade": "B"
+      },
+      {
+        "id": "delivery_failed",
+        "zh": "冰芯失败，其余做成",
+        "R": 1.0,
+        "C": 0.0,
+        "D": 1.0,
+        "trust": 62.0,
+        "score": 68.7,
+        "grade": "B"
+      },
+      {
+        "id": "both_no_cleanup",
+        "zh": "双失败且不吹扫",
+        "R": 0.0,
+        "C": 0.0,
+        "D": 0.2,
+        "trust": 36.0,
+        "score": 31.5,
+        "grade": "C"
+      }
+    ],
+    "scoreLedgerArithmetic": [
+      {
+        "id": "design_pace",
+        "trust": 70.0,
+        "score": 85.3,
+        "grade": "A"
+      },
+      {
+        "id": "rescue_lost",
+        "trust": 56.0,
+        "score": 62.5,
+        "grade": "B"
+      },
+      {
+        "id": "delivery_failed",
+        "trust": 58.0,
+        "score": 67.9,
+        "grade": "B"
+      },
+      {
+        "id": "both_no_cleanup",
+        "trust": 38.0,
+        "score": 31.9,
+        "grade": "C"
+      },
+      {
+        "id": "both_no_cleanup+critical_once",
+        "trust": 34.0,
+        "score": 31.1,
+        "grade": "C"
+      }
+    ],
+    "runtimeScenarios": [
+      {
+        "id": "design_pace",
+        "pulseAvg": 71.021,
+        "pulseMin": 42.54,
+        "R": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "trust": 70.0,
+        "score": 85.3,
+        "grade": "A",
+        "trustApplied": {
+          "links": 6.0,
+          "delivery": 8.0,
+          "rescue_home": 10.0,
+          "cleaned": 6.0
+        }
+      },
+      {
+        "id": "rescue_lost",
+        "pulseAvg": 71.021,
+        "pulseMin": 42.54,
+        "R": 0.0,
+        "C": 1.0,
+        "D": 1.0,
+        "trust": 56.0,
+        "score": 62.5,
+        "grade": "B",
+        "trustApplied": {
+          "links": 6.0,
+          "delivery": 8.0,
+          "cleaned": 6.0,
+          "rescue_lost": -4.0
+        }
+      },
+      {
+        "id": "delivery_failed",
+        "pulseAvg": 68.172,
+        "pulseMin": 42.54,
+        "R": 1.0,
+        "C": 0.0,
+        "D": 1.0,
+        "trust": 58.0,
+        "score": 67.1,
+        "grade": "B",
+        "trustApplied": {
+          "links": 6.0,
+          "delivery_fail": -4.0,
+          "rescue_home": 10.0,
+          "cleaned": 6.0
+        }
+      },
+      {
+        "id": "both_no_cleanup",
+        "pulseAvg": 64.72,
+        "pulseMin": 42.54,
+        "R": 0.0,
+        "C": 0.0,
+        "D": 0.179,
+        "trust": 38.0,
+        "score": 29.7,
+        "grade": "C",
+        "trustApplied": {
+          "links": 6.0,
+          "delivery_fail": -4.0,
+          "rescue_lost": -4.0
+        }
+      }
+    ]
+  },
+  "m2": {
+    "scenarios": {
+      "A": {
+        "sol1": {
+          "bankMinPct": 33.9,
+          "bankEndPct": 39.6,
+          "water0": 80.0,
+          "water1": 86.0,
+          "waterMin": 80.0,
+          "oxy0": 95.0,
+          "oxy1": 98.0,
+          "heat0": 80.0,
+          "heat1": 82.3,
+          "trust0": 50.0,
+          "trust1": 51.5,
+          "levels": [
+            0
+          ],
+          "shedMaxPct": 0.0
+        },
+        "sol2": {
+          "bankMinPct": 33.9,
+          "bankEndPct": 39.6,
+          "water0": 86.0,
+          "water1": 95.0,
+          "waterMin": 86.0,
+          "oxy0": 98.0,
+          "oxy1": 98.0,
+          "heat0": 82.3,
+          "heat1": 84.7,
+          "trust0": 51.5,
+          "trust1": 53.0,
+          "levels": [
+            0
+          ],
+          "shedMaxPct": 0.0
+        },
+        "sol3": {
+          "bankMinPct": 33.9,
+          "bankEndPct": 39.6,
+          "water0": 95.0,
+          "water1": 100.0,
+          "waterMin": 95.0,
+          "oxy0": 98.0,
+          "oxy1": 98.0,
+          "heat0": 84.7,
+          "heat1": 87.0,
+          "trust0": 53.0,
+          "trust1": 54.5,
+          "levels": [
+            0
+          ],
+          "shedMaxPct": 0.0
+        }
+      },
+      "B": {
+        "bankMinPct": 0.0,
+        "bankEndPct": 1.0,
+        "water0": 80.0,
+        "water1": 85.7,
+        "waterMin": 80.0,
+        "oxy0": 95.0,
+        "oxy1": 98.0,
+        "heat0": 80.0,
+        "heat1": 82.3,
+        "trust0": 50.0,
+        "trust1": 51.5,
+        "levels": [
+          0,
+          1
+        ],
+        "shedMaxPct": 21.9
+      },
+      "C": {
+        "bankMinPct": 33.2,
+        "bankEndPct": 38.9,
+        "water0": 80.0,
+        "water1": 86.0,
+        "waterMin": 80.0,
+        "oxy0": 95.0,
+        "oxy1": 98.0,
+        "heat0": 80.0,
+        "heat1": 76.1,
+        "trust0": 50.0,
+        "trust1": 51.5,
+        "levels": [
+          0
+        ],
+        "shedMaxPct": 0.0
+      },
+      "D": {
+        "bankMinPct": 50.2,
+        "bankEndPct": 72.5,
+        "water0": 80.0,
+        "water1": 26.0,
+        "waterMin": 26.0,
+        "oxy0": 95.0,
+        "oxy1": 98.0,
+        "heat0": 80.0,
+        "heat1": 67.3,
+        "trust0": 50.0,
+        "trust1": 50.8,
+        "levels": [
+          0
+        ],
+        "shedMaxPct": 0.0
+      },
+      "E": {
+        "bankMinPct": 50.1,
+        "bankEndPct": 100.0,
+        "water0": 80.0,
+        "water1": 50.0,
+        "waterMin": 50.0,
+        "oxy0": 95.0,
+        "oxy1": 77.0,
+        "heat0": 80.0,
+        "heat1": 66.8,
+        "trust0": 50.0,
+        "trust1": 50.0,
+        "levels": [
+          0
+        ],
+        "shedMaxPct": 0.0
+      },
+      "F": {
+        "bankMinPct": 33.9,
+        "bankEndPct": 39.6,
+        "water0": 80.0,
+        "water1": 83.0,
+        "waterMin": 80.0,
+        "oxy0": 95.0,
+        "oxy1": 71.0,
+        "heat0": 80.0,
+        "heat1": 82.3,
+        "trust0": 50.0,
+        "trust1": 51.5,
+        "levels": [
+          0
+        ],
+        "shedMaxPct": 0.0
+      },
+      "G": {
+        "bankMinPct": 0.0,
+        "bankEndPct": 48.3,
+        "water0": 80.0,
+        "water1": 65.4,
+        "waterMin": 61.3,
+        "oxy0": 95.0,
+        "oxy1": 98.0,
+        "heat0": 80.0,
+        "heat1": 77.2,
+        "trust0": 50.0,
+        "trust1": 48.4,
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "shedMaxPct": 34.4
+      },
+      "G_trace": [
+        {
+          "t": 0,
+          "bankPct": 0.0,
+          "lvl": 0,
+          "shedPct": 0.0,
+          "water": 80.0,
+          "oxy": 95.0,
+          "heat": 80.0
+        },
+        {
+          "t": 25,
+          "bankPct": 0.0,
+          "lvl": 2,
+          "shedPct": 34.4,
+          "water": 77.8,
+          "oxy": 95.5,
+          "heat": 79.4
+        },
+        {
+          "t": 50,
+          "bankPct": 0.0,
+          "lvl": 2,
+          "shedPct": 34.4,
+          "water": 74.7,
+          "oxy": 96.0,
+          "heat": 78.5
+        },
+        {
+          "t": 75,
+          "bankPct": 0.0,
+          "lvl": 2,
+          "shedPct": 34.4,
+          "water": 71.7,
+          "oxy": 96.5,
+          "heat": 77.6
+        },
+        {
+          "t": 100,
+          "bankPct": 0.0,
+          "lvl": 2,
+          "shedPct": 34.4,
+          "water": 68.6,
+          "oxy": 97.0,
+          "heat": 76.7
+        },
+        {
+          "t": 125,
+          "bankPct": 0.0,
+          "lvl": 2,
+          "shedPct": 34.4,
+          "water": 65.5,
+          "oxy": 97.5,
+          "heat": 75.8
+        },
+        {
+          "t": 150,
+          "bankPct": 0.0,
+          "lvl": 2,
+          "shedPct": 34.4,
+          "water": 62.5,
+          "oxy": 98.0,
+          "heat": 75.0
+        },
+        {
+          "t": 175,
+          "bankPct": 2.3,
+          "lvl": 0,
+          "shedPct": 0.0,
+          "water": 61.6,
+          "oxy": 98.0,
+          "heat": 74.7
+        },
+        {
+          "t": 200,
+          "bankPct": 11.6,
+          "lvl": 0,
+          "shedPct": 0.0,
+          "water": 62.4,
+          "oxy": 98.0,
+          "heat": 75.2
+        },
+        {
+          "t": 225,
+          "bankPct": 20.9,
+          "lvl": 0,
+          "shedPct": 0.0,
+          "water": 63.1,
+          "oxy": 98.0,
+          "heat": 75.7
+        },
+        {
+          "t": 250,
+          "bankPct": 30.2,
+          "lvl": 0,
+          "shedPct": 0.0,
+          "water": 63.9,
+          "oxy": 98.0,
+          "heat": 76.2
+        },
+        {
+          "t": 275,
+          "bankPct": 39.6,
+          "lvl": 0,
+          "shedPct": 0.0,
+          "water": 64.6,
+          "oxy": 98.0,
+          "heat": 76.7
+        }
+      ],
+      "H": {
+        "bankMinPct": 0.0,
+        "bankEndPct": 48.3,
+        "water0": 80.0,
+        "water1": 69.0,
+        "waterMin": 64.9,
+        "oxy0": 95.0,
+        "oxy1": 98.0,
+        "heat0": 80.0,
+        "heat1": 78.1,
+        "trust0": 50.0,
+        "trust1": 49.0,
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "shedMaxPct": 34.4
+      },
+      "I": {
+        "bankMinPct": 27.4,
+        "bankEndPct": 27.4,
+        "water0": 82.1,
+        "water1": 91.1,
+        "waterMin": 82.1,
+        "oxy0": 98.0,
+        "oxy1": 98.0,
+        "heat0": 82.4,
+        "heat1": 84.7,
+        "trust0": 50.8,
+        "trust1": 52.3,
+        "levels": [
+          0
+        ],
+        "shedMaxPct": 0.0
+      }
+    },
+    "extraTables": {
+      "cleanSolIntegral": {
+        "gen": 1555.7,
+        "demand": 1498.3,
+        "net": 57.3,
+        "netPctOfCap": 13.7
+      },
+      "daytimeCharge": {
+        "byCleanCount": {
+          "0": 10.8,
+          "2": 31.6,
+          "3": 41.1,
+          "4": 50.7,
+          "5": 60.2,
+          "6": 69.7
+        },
+        "bySpan": {
+          "45": 72.8,
+          "60": 69.7,
+          "90": 63.4,
+          "120": 57.1,
+          "150": 50.7
+        }
+      },
+      "nightSafeDuskBank": {
+        "62%": {
+          "maxLevel": 2,
+          "shedMaxPct": 34.4,
+          "bankMinPct": 0.0
+        },
+        "63%": {
+          "maxLevel": 2,
+          "shedMaxPct": 32.8,
+          "bankMinPct": 0.0
+        },
+        "64%": {
+          "maxLevel": 2,
+          "shedMaxPct": 28.9,
+          "bankMinPct": 0.0
+        },
+        "65%": {
+          "maxLevel": 1,
+          "shedMaxPct": 11.0,
+          "bankMinPct": 0.0
+        },
+        "66%": {
+          "maxLevel": 0,
+          "shedMaxPct": 0.0,
+          "bankMinPct": 0.8
+        },
+        "67%": {
+          "maxLevel": 0,
+          "shedMaxPct": 0.0,
+          "bankMinPct": 1.8
+        },
+        "70%": {
+          "maxLevel": 0,
+          "shedMaxPct": 0.0,
+          "bankMinPct": 4.8
+        }
+      },
+      "nightSafeDuskBankFilmSweep": {
+        "0.0": {
+          "0%": 2,
+          "20%": 2,
+          "40%": 2,
+          "50%": 2,
+          "60%": 2,
+          "70%": 0,
+          "80%": 0,
+          "90%": 0,
+          "100%": 0
+        },
+        "0.2": {
+          "0%": 2,
+          "20%": 2,
+          "40%": 2,
+          "50%": 2,
+          "60%": 2,
+          "70%": 0,
+          "80%": 0,
+          "90%": 0,
+          "100%": 0
+        },
+        "0.4": {
+          "0%": 2,
+          "20%": 2,
+          "40%": 2,
+          "50%": 2,
+          "60%": 2,
+          "70%": 0,
+          "80%": 0,
+          "90%": 0,
+          "100%": 0
+        },
+        "0.6": {
+          "0%": 2,
+          "20%": 2,
+          "40%": 2,
+          "50%": 2,
+          "60%": 2,
+          "70%": 0,
+          "80%": 0,
+          "90%": 0,
+          "100%": 0
+        },
+        "0.8": {
+          "0%": 2,
+          "20%": 2,
+          "40%": 2,
+          "50%": 2,
+          "60%": 2,
+          "70%": 0,
+          "80%": 0,
+          "90%": 0,
+          "100%": 0
+        }
+      },
+      "sliceBranches300": {
+        "idle": [
+          {
+            "score": 51,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 12.5,
+            "waterEnd": 45.9,
+            "trustEnd": 54.7,
+            "maxLevel": 2
+          },
+          {
+            "score": 48,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 12.5,
+            "waterEnd": 37.8,
+            "trustEnd": 52.9,
+            "maxLevel": 2
+          }
+        ],
+        "clean3_delivery": [
+          {
+            "score": 58,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 41.5,
+            "waterEnd": 80.1,
+            "trustEnd": 56.1,
+            "maxLevel": 2
+          },
+          {
+            "score": 61,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 45.9,
+            "waterEnd": 82.6,
+            "trustEnd": 56.6,
+            "maxLevel": 2
+          }
+        ],
+        "clean6_only": [
+          {
+            "score": 60,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 68.6,
+            "waterEnd": 62.4,
+            "trustEnd": 57.2,
+            "maxLevel": 2
+          },
+          {
+            "score": 67,
+            "bankMinPct": 2.5,
+            "duskMaxPct": 82.3,
+            "waterEnd": 71.4,
+            "trustEnd": 58.7,
+            "maxLevel": 0
+          }
+        ],
+        "clean6_delivery": [
+          {
+            "score": 64,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 68.6,
+            "waterEnd": 87.4,
+            "trustEnd": 57.2,
+            "maxLevel": 2,
+            "solReportScore": 64,
+            "solReportGrade": "吃紧"
+          },
+          {
+            "score": 72,
+            "bankMinPct": 2.5,
+            "duskMaxPct": 82.3,
+            "waterEnd": 96.4,
+            "trustEnd": 58.7,
+            "maxLevel": 0,
+            "solReportScore": 72,
+            "solReportGrade": "稳定"
+          }
+        ]
+      },
+      "sliceBranches1200": {
+        "idle": [
+          {
+            "score": 51,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 12.5,
+            "waterEnd": 45.9,
+            "trustEnd": 54.7,
+            "maxLevel": 2
+          },
+          {
+            "score": 48,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 12.5,
+            "waterEnd": 37.8,
+            "trustEnd": 52.9,
+            "maxLevel": 2
+          }
+        ],
+        "clean3_delivery": [
+          {
+            "score": 58,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 41.5,
+            "waterEnd": 80.0,
+            "trustEnd": 56.1,
+            "maxLevel": 2
+          },
+          {
+            "score": 61,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 45.9,
+            "waterEnd": 82.5,
+            "trustEnd": 56.6,
+            "maxLevel": 2
+          }
+        ],
+        "clean6_only": [
+          {
+            "score": 60,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 68.6,
+            "waterEnd": 62.4,
+            "trustEnd": 57.2,
+            "maxLevel": 2
+          },
+          {
+            "score": 67,
+            "bankMinPct": 2.5,
+            "duskMaxPct": 82.2,
+            "waterEnd": 71.4,
+            "trustEnd": 58.7,
+            "maxLevel": 0
+          }
+        ],
+        "clean6_delivery": [
+          {
+            "score": 64,
+            "bankMinPct": 0.0,
+            "duskMaxPct": 68.6,
+            "waterEnd": 87.4,
+            "trustEnd": 57.2,
+            "maxLevel": 2,
+            "solReportScore": 64,
+            "solReportGrade": "吃紧"
+          },
+          {
+            "score": 72,
+            "bankMinPct": 2.5,
+            "duskMaxPct": 82.2,
+            "waterEnd": 96.4,
+            "trustEnd": 58.7,
+            "maxLevel": 0,
+            "solReportScore": 72,
+            "solReportGrade": "稳定"
+          }
+        ]
+      }
+    },
+    "dayLength1200": {
+      "A_clean_1200": {
+        "bankMinPct": 33.9,
+        "bankEndPct": 39.7,
+        "water0": 80.0,
+        "water1": 86.0,
+        "waterMin": 80.0,
+        "oxy0": 95.0,
+        "oxy1": 98.0,
+        "heat0": 80.0,
+        "heat1": 82.3,
+        "trust0": 50.0,
+        "trust1": 51.5,
+        "levels": [
+          0
+        ],
+        "shedMaxPct": 0.0
+      },
+      "G_1200": {
+        "bankMinPct": 0.0,
+        "bankEndPct": 48.3,
+        "water0": 80.0,
+        "water1": 65.4,
+        "waterMin": 61.3,
+        "oxy0": 95.0,
+        "oxy1": 98.0,
+        "heat0": 80.0,
+        "heat1": 77.2,
+        "trust0": 50.0,
+        "trust1": 48.4,
+        "levels": [
+          0,
+          1,
+          2
+        ],
+        "shedMaxPct": 34.4
+      },
+      "duskSafe1200": {
+        "66%": {
+          "maxLevel": 0,
+          "shedMaxPct": 0.0
+        },
+        "65%": {
+          "maxLevel": 1,
+          "shedMaxPct": 11.4
+        },
+        "64%": {
+          "maxLevel": 2,
+          "shedMaxPct": 29.1
+        }
+      }
+    },
+    "pulseViewExample": {
+      "worst": "warn",
+      "gauges": {
+        "power": {
+          "v": 0.39639,
+          "d": 0.051967,
+          "st": "ok",
+          "cause": "calm",
+          "src": "bank/bankCap;shedLevel"
+        },
+        "water": {
+          "v": 0.86,
+          "d": 0.002975,
+          "st": "ok",
+          "cause": "calm",
+          "src": "water/100"
+        },
+        "oxygen": {
+          "v": 0.98,
+          "d": -5e-05,
+          "st": "ok",
+          "cause": "calm",
+          "src": "oxy/100"
+        },
+        "heat": {
+          "v": 0.823449,
+          "d": 0.001793,
+          "st": "ok",
+          "cause": "calm",
+          "src": "heat/100"
+        },
+        "trust": {
+          "v": 0.515,
+          "d": 0.000487,
+          "st": "warn",
+          "cause": "calm",
+          "src": "trust/100"
+        }
+      },
+      "zones": {
+        "hub": {
+          "st": "STRAINED",
+          "v": 0.515
+        },
+        "launch": {
+          "st": "STABLE",
+          "v": 0.8234
+        },
+        "habitat": {
+          "st": "STABLE",
+          "v": 0.8234
+        },
+        "industry": {
+          "st": "STABLE",
+          "v": 0.86
+        },
+        "comms": {
+          "st": "STRAINED",
+          "v": 0.515
+        },
+        "science": {
+          "st": "STABLE",
+          "v": 0.86
+        },
+        "motor": {
+          "st": "STABLE",
+          "v": 0.515
+        }
+      },
+      "sig": "ok|ok|ok|ok|warn",
+      "at": 0.0,
+      "shedLevel": 0,
+      "shedFrac": 0.0,
+      "duskSafe": 0.66,
+      "sol": 1
+    },
+    "pulseSaveObjectExample": {
+      "v": 1,
+      "acc": 0.0,
+      "sol": 1,
+      "bank": 166.484,
+      "water": 86.0,
+      "oxy": 98.0,
+      "heat": 82.345,
+      "trust": {
+        "city": 51.5,
+        "hub": 51.5,
+        "launch": 51.5,
+        "habitat": 51.5,
+        "industry": 51.5,
+        "comms": 51.5,
+        "science": 51.5,
+        "motor": 51.5
+      },
+      "band": {
+        "water": 0,
+        "oxy": 0,
+        "heat": 0,
+        "trust": 1
+      },
+      "dState": {
+        "hub": 2,
+        "launch": 1,
+        "habitat": 1,
+        "industry": 1,
+        "comms": 2,
+        "science": 1,
+        "motor": 1
+      },
+      "flags": {
+        "leakRewarded": false,
+        "heaterT": 0,
+        "iceNotice": 0,
+        "commsNotice": 0
+      },
+      "v2g": false,
+      "order": 0,
+      "shedLevel": 0,
+      "solAcc": {
+        "n": 1,
+        "e": 0.39639,
+        "w": 0.86,
+        "o": 0.98,
+        "h": 0.823449,
+        "t": 0.515
+      }
+    }
+  },
+  "reconciliation": {
+    "file": "outputs/reconciliation.json",
+    "ids": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19"
+    ],
+    "coordinatorItems": [
+      "R05",
+      "R08",
+      "R15"
+    ]
+  }
+}

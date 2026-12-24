@@ -1,0 +1,69 @@
+== City Pulse reference runs (0.25 s tick, 300 s = 1 Sol, dayT0 0.313) ==
+A clean all-online Sol 1               bank min  33.9 end  39.6%  W  80.0-> 86.0 (min  80.0)  O  95.0-> 98.0  H  80.0-> 82.3  Tr 50.0->51.5  lvl [0]  shedMax  0.0%
+A clean all-online Sol 2               bank min  33.9 end  39.6%  W  86.0-> 95.0 (min  86.0)  O  98.0-> 98.0  H  82.3-> 84.7  Tr 51.5->53.0  lvl [0]  shedMax  0.0%
+A clean all-online Sol 3               bank min  33.9 end  39.6%  W  95.0->100.0 (min  95.0)  O  98.0-> 98.0  H  84.7-> 87.0  Tr 53.0->54.5  lvl [0]  shedMax  0.0%
+B film 0.6, 1 Sol                      bank min   0.0 end   1.0%  W  80.0-> 85.7 (min  80.0)  O  95.0-> 98.0  H  80.0-> 82.3  Tr 50.0->51.5  lvl [0, 1]  shedMax 21.9%
+C storm at t=60 (no film left)         bank min  33.2 end  38.9%  W  80.0-> 86.0 (min  80.0)  O  95.0-> 98.0  H  80.0-> 76.1  Tr 50.0->51.5  lvl [0]  shedMax  0.0%
+D industry offline, 1 Sol              bank min  50.2 end  72.5%  W  80.0-> 26.0 (min  26.0)  O  95.0-> 98.0  H  80.0-> 67.3  Tr 50.0->50.8  lvl [0]  shedMax  0.0%
+E new game hub-only (grace Sol0)       bank min  50.1 end 100.0%  W  80.0-> 50.0 (min  50.0)  O  95.0-> 77.0  H  80.0-> 66.8  Tr 50.0->50.0  lvl [0]  shedMax  0.0%
+F leak unfixed, 1 Sol                  bank min  33.9 end  39.6%  W  80.0-> 83.0 (min  80.0)  O  95.0-> 71.0  H  80.0-> 82.3  Tr 50.0->51.5  lvl [0]  shedMax  0.0%
+G bank 0 at sunset film .3             bank min   0.0 end  48.3%  W  80.0-> 65.4 (min  61.3)  O  95.0-> 98.0  H  80.0-> 77.2  Tr 50.0->48.4  lvl [0, 1, 2]  shedMax 34.4%
+   G trace (t, bank%, lvl, shed%, water, oxy, heat):
+    0 0.0 0 0.0 80.0 95.0 80.0
+    25 0.0 2 34.4 77.8 95.5 79.4
+    50 0.0 2 34.4 74.7 96.0 78.5
+    75 0.0 2 34.4 71.7 96.5 77.6
+    100 0.0 2 34.4 68.6 97.0 76.7
+    125 0.0 2 34.4 65.5 97.5 75.8
+    150 0.0 2 34.4 62.5 98.0 75.0
+    175 2.3 0 0.0 61.6 98.0 74.7
+    200 11.6 0 0.0 62.4 98.0 75.2
+    225 20.9 0 0.0 63.1 98.0 75.7
+    250 30.2 0 0.0 63.9 98.0 76.2
+    275 39.6 0 0.0 64.6 98.0 76.7
+H as G + V2G when bank<5%              bank min   0.0 end  48.3%  W  80.0-> 69.0 (min  64.9)  O  95.0-> 98.0  H  80.0-> 78.1  Tr 50.0->49.0  lvl [0, 1, 2]  shedMax 34.4%
+I storm then film .65 (Sol+1)          bank min  27.4 end  27.4%  W  82.1-> 91.1 (min  82.1)  O  98.0-> 98.0  H  82.4-> 84.7  Tr 50.8->52.3  lvl [0]  shedMax  0.0%
+--- night-safe bank at dusk (all online): max shed level over next 300s ---
+ film 0.0: 0:2 20:2 40:2 50:2 60:2 70:0 80:0 90:0 100:0
+ film 0.2: 0:2 20:2 40:2 50:2 60:2 70:0 80:0 90:0 100:0
+ film 0.4: 0:2 20:2 40:2 50:2 60:2 70:0 80:0 90:0 100:0
+ film 0.6: 0:2 20:2 40:2 50:2 60:2 70:0 80:0 90:0 100:0
+ film 0.8: 0:2 20:2 40:2 50:2 60:2 70:0 80:0 90:0 100:0
+--- analytic time-to-threshold from 100 / 50 at given net rate ---
+ water, industry off (approx) rate -0.1900/s -> 100->50  263s, 50->25  131s, 100->0  526s
+ water, L2 partial (approx) rate -0.1000/s -> 100->50  500s, 50->25  250s, 100->0 1000s
+ oxygen, electrolysis off   rate -0.0600/s -> 100->50  833s, 50->25  416s, 100->0 1666s
+ oxygen, leak + electrolysis on rate -0.0800/s -> 100->50  625s, 50->25  312s, 100->0 1250s
+ oxygen, leak + electrolysis off rate -0.1600/s -> 100->50  312s, 50->25  156s, 100->0  625s
+ heat, night clear ok       rate -0.0025/s -> 100->50 20000s, 50->25 10000s, 100->0 40000s
+ heat, night+storm          rate -0.0820/s -> 100->50  609s, 50->25  304s, 100->0 1219s
+ heat, heater fault         rate -0.1500/s -> 100->50  333s, 50->25  166s, 100->0  666s
+--- clean Sol integral (all online, film 0, dayT .313 start): gen 1555.7 demand 1498.3 net 57.3 pu.s = 13.7% of BANK_CAP ---
+--- daytime charge, bank 0 at dawn dayT .25, all online, film .65 ---
+ clean 0/6 within 60s -> dusk bank  10.8%
+ clean 2/6 within 60s -> dusk bank  31.6%
+ clean 3/6 within 60s -> dusk bank  41.1%
+ clean 4/6 within 60s -> dusk bank  50.7%
+ clean 5/6 within 60s -> dusk bank  60.2%
+ clean 6/6 within 60s -> dusk bank  69.7%
+ clean 6/6 spread over  45s -> dusk bank  72.8%
+ clean 6/6 spread over  60s -> dusk bank  69.7%
+ clean 6/6 spread over  90s -> dusk bank  63.4%
+ clean 6/6 spread over 120s -> dusk bank  57.1%
+ clean 6/6 spread over 150s -> dusk bank  50.7%
+--- night-safe dusk bank (all online) ---
+ dusk bank 62% -> max shed level 2 shedMax 34.4% minbank  0.0%
+ dusk bank 63% -> max shed level 2 shedMax 32.8% minbank  0.0%
+ dusk bank 64% -> max shed level 2 shedMax 28.9% minbank  0.0%
+ dusk bank 65% -> max shed level 1 shedMax 11.0% minbank  0.0%
+ dusk bank 66% -> max shed level 0 shedMax  0.0% minbank  0.8%
+ dusk bank 67% -> max shed level 0 shedMax  0.0% minbank  1.8%
+ dusk bank 70% -> max shed level 0 shedMax  0.0% minbank  4.8%
+--- 15-min slice branches: start at dawn after the storm night (bank 0, water 58, O 94, heat 66, trust 55.8, film .65) ---
+ idle            | Sol+0: score  51 bankmin   0.0% duskmax  12.5% W-> 45.9 Tr->54.7 maxlvl 2 | Sol+1: score  48 bankmin   0.0% duskmax  12.5% W-> 37.8 Tr->52.9 maxlvl 2
+ clean3+delivery | Sol+0: score  58 bankmin   0.0% duskmax  41.5% W-> 80.1 Tr->56.1 maxlvl 2 | Sol+1: score  61 bankmin   0.0% duskmax  45.9% W-> 82.6 Tr->56.6 maxlvl 2
+ clean6 only     | Sol+0: score  60 bankmin   0.0% duskmax  68.6% W-> 62.4 Tr->57.2 maxlvl 2 | Sol+1: score  67 bankmin   2.5% duskmax  82.3% W-> 71.4 Tr->58.7 maxlvl 0
+ clean6+delivery | Sol+0: score  64 bankmin   0.0% duskmax  68.6% W-> 87.4 Tr->57.2 maxlvl 2 | Sol+1: score  72 bankmin   2.5% duskmax  82.3% W-> 96.4 Tr->58.7 maxlvl 0
+--- same two Sols at campaign dayLength=1200 s (m8 canon: 1 narrative Sol=1200s; flows x1/4, bank cap x4) ---
+ idle            | day+0: score  51 bankmin   0.0% duskmax  12.5% W-> 45.9 Tr->54.7 maxlvl 2 | day+1: score  48 bankmin   0.0% duskmax  12.5% W-> 37.8 Tr->52.9 maxlvl 2
+ clean6+delivery | day+0: score  64 bankmin   0.0% duskmax  68.6% W-> 87.4 Tr->57.2 maxlvl 2 | day+1: score  72 bankmin   2.5% duskmax  82.2% W-> 96.4 Tr->58.7 maxlvl 0

@@ -1,0 +1,1911 @@
+{
+  "baseline": {
+    "area_km2_current": 0.180956,
+    "assets": {
+      "kenney": {
+        "bytes": 1014196,
+        "bytes_mb": 1.01,
+        "files": 91,
+        "geo_bytes": 775992,
+        "images": 0,
+        "img_bytes": 0,
+        "material_names": 12,
+        "prims": 316,
+        "raw_rgba_bytes": 0,
+        "raw_rgba_mb": 0.0,
+        "tris": 13306,
+        "verts": 58073,
+        "with_mips_mb": 0.0
+      },
+      "m14_cross_check": {
+        "audit_loaded_bytes": 81812412,
+        "audit_loaded_images": 209,
+        "audit_loaded_tris": 933679,
+        "audit_root_bytes": 86793208,
+        "audit_root_tris": 1090319,
+        "derived_loaded_files": 41,
+        "loaded_set_equal": true,
+        "m14_loaded_bytes": 81812412,
+        "m14_loaded_files": 41,
+        "m14_loaded_images": 209,
+        "m14_loaded_tris": 933679,
+        "m14_root_bytes": 86793208,
+        "m14_root_tris": 1090319
+      },
+      "root_loaded": {
+        "bytes": 81812412,
+        "bytes_mb": 81.81,
+        "files": 41,
+        "geo_bytes": 79935286,
+        "images": 209,
+        "img_bytes": 40269720,
+        "material_names": 198,
+        "prims": 2282,
+        "raw_rgba_bytes": 192604832,
+        "raw_rgba_mb": 192.6,
+        "tris": 933679,
+        "verts": 1261367,
+        "with_mips_mb": 256.81
+      },
+      "root_unloaded": {
+        "bytes": 4980796,
+        "bytes_mb": 4.98,
+        "files": 10,
+        "geo_bytes": 4291600,
+        "images": 0,
+        "img_bytes": 0,
+        "material_names": 44,
+        "prims": 992,
+        "raw_rgba_bytes": 0,
+        "raw_rgba_mb": 0.0,
+        "tris": 156640,
+        "verts": 139942,
+        "with_mips_mb": 0.0
+      },
+      "top_raw_rgba": [
+        {
+          "images": 6,
+          "max_res": 1024,
+          "name": "overhead_crane",
+          "raw_rgba_mb": 25.17
+        },
+        {
+          "images": 6,
+          "max_res": 1024,
+          "name": "pipe_kit",
+          "raw_rgba_mb": 25.17
+        },
+        {
+          "images": 5,
+          "max_res": 1024,
+          "name": "portable_generator",
+          "raw_rgba_mb": 20.97
+        },
+        {
+          "images": 15,
+          "max_res": 1000,
+          "name": "drum_crate",
+          "raw_rgba_mb": 16.24
+        },
+        {
+          "images": 9,
+          "max_res": 660,
+          "name": "spaceport_gate",
+          "raw_rgba_mb": 11.96
+        },
+        {
+          "images": 9,
+          "max_res": 720,
+          "name": "watch_deck",
+          "raw_rgba_mb": 10.55
+        },
+        {
+          "images": 12,
+          "max_res": 720,
+          "name": "telemetry_board",
+          "raw_rgba_mb": 9.09
+        },
+        {
+          "images": 12,
+          "max_res": 640,
+          "name": "lox_stand",
+          "raw_rgba_mb": 8.22
+        }
+      ],
+      "top_tris": [
+        {
+          "bytes": 7328244,
+          "name": "overhead_crane",
+          "tris": 89964
+        },
+        {
+          "bytes": 3516996,
+          "name": "sol_districts",
+          "tris": 67460
+        },
+        {
+          "bytes": 3059812,
+          "name": "sol_outposts",
+          "tris": 66298
+        },
+        {
+          "bytes": 2207272,
+          "name": "starship_stack",
+          "tris": 62996
+        },
+        {
+          "bytes": 2544820,
+          "name": "sol_rover",
+          "tris": 58456
+        },
+        {
+          "bytes": 1664076,
+          "name": "arch",
+          "tris": 49220
+        },
+        {
+          "bytes": 2176488,
+          "name": "astronaut",
+          "tris": 48610
+        },
+        {
+          "bytes": 5448848,
+          "name": "watch_deck",
+          "tris": 39746
+        }
+      ]
+    },
+    "calibration": {
+      "armed": {
+        "draws": 2265,
+        "fps": 47.1,
+        "frame_ms": 21.23
+      },
+      "armed_shadow_draws": 1234,
+      "budgeted": {
+        "draws": 1673,
+        "fps": 53.4,
+        "frame_ms": 18.73,
+        "shadow_draws": 517
+      },
+      "casters_intent": 1506,
+      "linear_fit": {
+        "a_ms": 10.222,
+        "b_ms_per_draw": 0.004915,
+        "b_us_per_draw": 4.92,
+        "r2": 0.9914
+      },
+      "shadow_off": {
+        "draws": 1202,
+        "fps": 62.6,
+        "frame_ms": 15.97
+      },
+      "us_per_draw": [
+        4.23,
+        5.84
+      ],
+      "us_per_draw_plan": 5.0
+    },
+    "census": {
+      "cast": {
+        "max": 440,
+        "mean": 318.757,
+        "min": 200,
+        "n": 428,
+        "p50": 319,
+        "p90": 399,
+        "p95": 417
+      },
+      "draws": {
+        "max": 1304,
+        "mean": 337.614,
+        "min": 66,
+        "n": 428,
+        "p50": 226,
+        "p90": 866,
+        "p95": 998
+      },
+      "meshes": {
+        "max": 1743,
+        "mean": 1733.537,
+        "min": 1716,
+        "n": 428,
+        "p50": 1735,
+        "p90": 1740,
+        "p95": 1742
+      },
+      "parts_values": [
+        7930
+      ],
+      "pools_values": [
+        11
+      ],
+      "prog": {
+        "max": 69,
+        "mean": 67.129,
+        "min": 65,
+        "n": 428,
+        "p50": 67,
+        "p90": 69,
+        "p95": 69
+      },
+      "tex": {
+        "max": 259,
+        "mean": 228.603,
+        "min": 148,
+        "n": 428,
+        "p50": 248,
+        "p90": 259,
+        "p95": 259
+      },
+      "tris": {
+        "max": 1523458,
+        "mean": 511256.012,
+        "min": 195926,
+        "n": 428,
+        "p50": 395952,
+        "p90": 1075331,
+        "p95": 1189938
+      }
+    },
+    "census_rows": 428,
+    "physics": {
+      "camera_clearance": {
+        "clearance_line": 40,
+        "file": "src/camera/chase.js",
+        "loop_line": 45
+      },
+      "collider_discs_log": {
+        "histogram": {
+          "692": 10,
+          "693": 7,
+          "695": 1
+        },
+        "max": 695,
+        "min": 692,
+        "n_records": 18,
+        "sources": [
+          "tools/logs/clip-crane-2026-09-29-palette.log",
+          "tools/logs/clip-crane-2026-09-29.log",
+          "tools/logs/clip-gravel-2026-09-29.log",
+          "tools/logs/clip-sweep-118.log",
+          "tools/logs/clip-sweep-2026-09-27-baseline-head.log",
+          "tools/logs/clip-sweep-2026-09-27-bloomgate.log",
+          "tools/logs/clip-sweep-2026-09-27-crystal-final2.log",
+          "tools/logs/clip-sweep-2026-09-27-crystal070.log"
+        ]
+      },
+      "dt_acc_clamp_s": 0.25,
+      "file": "src/vehicle/physics.js",
+      "lines": {
+        "acc_clamp": 69,
+        "collision_for_lines": [
+          249
+        ],
+        "collision_loop": 249,
+        "platform_at": 23,
+        "step_ground": 186,
+        "substep_h": 70,
+        "substep_while": 72,
+        "update": 67
+      },
+      "max_substeps": 8,
+      "substep_hz": 120
+    },
+    "terrain": {
+      "cell_inner_m": 1.071429,
+      "cell_outer_m": 2.142857,
+      "cpu_surface_bytes": 532900,
+      "gpu_bytes_56_12": 10206224,
+      "gpu_mb": 10.21,
+      "height_evaluations_boot": 179146,
+      "inner_cells_per_side": 98,
+      "outer_cells_per_side": 84,
+      "quads_kept": 114401,
+      "quads_total": 132496,
+      "regrade_verts_r140": 45921,
+      "tris": 228802,
+      "verts": 133225
+    }
+  },
+  "budget": {
+    "capabilities": {
+      "files_with_either": 20,
+      "onbeforecompile_files": [
+        "src/vehicle/rover.js",
+        "src/world/catch.js",
+        "src/world/districts.js",
+        "src/world/escarpments.js",
+        "src/world/props.js",
+        "src/world/surface_detail.js",
+        "src/world/terrain.js"
+      ],
+      "onbeforecompile_sites": 9,
+      "shader_material_files": [
+        "src/fx/beams.js",
+        "src/fx/depth_ao.js",
+        "src/fx/horizon.js",
+        "src/fx/particles.js",
+        "src/fx/plume.js",
+        "src/fx/skids.js",
+        "src/fx/staging.js",
+        "src/vehicle/rover.js",
+        "src/world/outposts.js",
+        "src/world/patrol.js",
+        "src/world/props.js",
+        "src/world/rim_veil.js",
+        "src/world/sky.js",
+        "src/world/storm.js",
+        "src/world/transit.js"
+      ],
+      "shader_material_sites": 21,
+      "webgpu_note": "three.js manual: ShaderMaterial/RawShaderMaterial/onBeforeCompile are not supported by WebGPURenderer; porting to node materials/TSL required (verified at threejs.org/manual/pages/webgpurenderer)."
+    },
+    "draw_bottom_up": {
+      "beauty_busy_peak": 313,
+      "beauty_subtotal_max": 241,
+      "beauty_subtotal_min": 160,
+      "post_passes": 6,
+      "rows": [
+        {
+          "beauty_draw_max": 48,
+          "beauty_draw_min": 27,
+          "category": "terrain_chunks",
+          "note": "4.083 km² 模拟：LOD0 4–16 + LOD1 0–14 + LOD2 8–21（p50 27 / max 48 块）"
+        },
+        {
+          "beauty_draw_max": 63,
+          "beauty_draw_min": 45,
+          "category": "static_props_chunk_x_atlas",
+          "note": "LOD0/LOD1 块 × ≤3 张图集材质"
+        },
+        {
+          "beauty_draw_max": 20,
+          "beauty_draw_min": 12,
+          "category": "instanced_sets",
+          "note": "灯/护栏/招牌/碎石/植被 InstancedMesh"
+        },
+        {
+          "beauty_draw_max": 5,
+          "beauty_draw_min": 5,
+          "category": "sky_storm_rim_horizon",
+          "note": "天空穹顶、风暴墙、边环幕、地平线层"
+        },
+        {
+          "beauty_draw_max": 24,
+          "beauty_draw_min": 20,
+          "category": "player_plus_second_vehicle",
+          "note": "每辆合并后 ~10–12 draw"
+        },
+        {
+          "beauty_draw_max": 20,
+          "beauty_draw_min": 10,
+          "category": "traffic_patrol_npc",
+          "note": "车流 2 实例 + 4 巡检机×2 + NPC 2–4"
+        },
+        {
+          "beauty_draw_max": 25,
+          "beauty_draw_min": 15,
+          "category": "interactive_beacons_gates",
+          "note": "信标、光束、门、标记"
+        },
+        {
+          "beauty_draw_max": 11,
+          "beauty_draw_min": 11,
+          "category": "particles_points",
+          "note": "11 个 CPU 点池（std 7,930 点）"
+        },
+        {
+          "beauty_draw_max": 25,
+          "beauty_draw_min": 15,
+          "category": "transparent_decals",
+          "note": "玻璃 + 贴花，需排序"
+        }
+      ],
+      "shadow_pass_draw_max": 200,
+      "total_design_point": 600,
+      "total_hard_cap": 1200,
+      "verdict": "设计点 ≤600（最忙 beauty ≤330 + shadow ≤200 + post 6 + 余量）；硬上限 1,200 = 5 µs/draw 下 6.0 ms 提交"
+    },
+    "frame_time_60fps": {
+      "auto_degrade": {
+        "fps_below": 30,
+        "levels": 2,
+        "render_cap": 0.72,
+        "src": "src/main.js:2728-2743",
+        "window_ms": 8000
+      },
+      "design_rows_ms": [
+        {
+          "item": "draw_submit_600",
+          "ms": 3.0
+        },
+        {
+          "item": "physics_120hz_spatial_hash",
+          "ms": 0.5
+        },
+        {
+          "item": "sim_pulse_weather_contracts",
+          "ms": 1.0
+        },
+        {
+          "item": "presentation_js_particles_rover_ui4hz",
+          "ms": 1.5
+        },
+        {
+          "item": "gpu_beauty_shadow_post",
+          "ms": 8.0
+        },
+        {
+          "item": "headroom",
+          "ms": 2.5
+        }
+      ],
+      "design_total_ms": 16.5,
+      "frame_ms": 16.67,
+      "hard_cap_note": "1,200 draw 是绝对上限：6.0 ms 提交只留下约 10.7 ms 给物理+sim+JS+GPU；任何机位超过 1,200 必须在发布前降档/降质",
+      "hard_cap_submit_ms_1200": 6.0,
+      "target_fps": 60
+    },
+    "gates": {
+      "m14_per_tier": {
+        "conflict": "m14 hi=1,900 draw 超出 m13 硬上限 1,200 达 1.58×；按 4.2–5.9 µs/draw 单提交就要 8.0–11.2 ms（标定机上约 50–52 fps）。",
+        "hi": {
+          "fps_min": 60,
+          "shadow_draws": 450,
+          "total_draws": 1900,
+          "tris_m": 2.0
+        },
+        "ruling": "硬门保持 1,200 总 draw（hi，1080p）与 1.6 M 可见三角；m14 的 1,900/2.0 M 作为「ultra/美术愿望上限」，只有 G2 的 12 机位 benchmark 在目标硬件上证明 ≥60 fps 才允许；std 1,100 ≤1,200 直接接受。",
+        "source": "docs/GDD-refs/m14/budgets_3a.json per_frame_budget",
+        "std": {
+          "fps_min": 50,
+          "shadow_draws": 250,
+          "total_draws": 1100,
+          "tris_m": 1.0
+        },
+        "ultra": {
+          "fps_min": 60,
+          "shadow_draws": 650,
+          "total_draws": 2600,
+          "tris_m": 3.2
+        }
+      },
+      "slice_g0a": {
+        "baseline_1_4_hi_draws_budgeted": 1673,
+        "baseline_1_4_hi_fps": 53.4,
+        "busy_draw_max": 1400,
+        "dom_nodes_increment_max": 40,
+        "draw_increment_max": 2,
+        "fps_hi_rtx3060_min": 60,
+        "fps_std_irisxe_min": 55,
+        "memory_increment_pct_max": 5,
+        "p99_ms_max": 50,
+        "source": "docs/GDD/GATES.md G0 + SLICE-PLAN.md §8.1 + 16-slice-15min.md S-17",
+        "visible_tris_max": 1600000
+      },
+      "world_kernel_1_0": {
+        "busy_draw_design": 600,
+        "busy_draw_hard": 1200,
+        "cold_start_s_max": 10,
+        "dist_mb_max": 600,
+        "hot_start_s_max": 3,
+        "js_heap_mb_max": 400,
+        "kernel_sim_design_tris_pass": true,
+        "kernel_sim_hard_caps_pass": true,
+        "no_frame_over_50ms": true,
+        "p99_frame_ms_max": 22,
+        "process_memory_mb_max": 2000,
+        "resident_chunks_max": 64,
+        "resident_verts_max": 500000,
+        "source": "docs/GDD/15-risk-gates-redteam.md:832 + 06-world-map.md:385-393 + 12-art-pipeline.md",
+        "texture_pages_max": 40,
+        "unique_material_names_max": 80,
+        "visible_tris_absolute_ceiling": 2000000,
+        "visible_tris_design": 1000000,
+        "visible_tris_gate": 1600000,
+        "vram_mb_max": 1200
+      },
+      "wp09_to_g2": "G2-4 硬门（docs/GDD/GATES.md:41）：3 km² 原型 RTX 3060 级 1080p hi ≥60 fps、冷启 ≤10 s、内存 ≤2 GB、60 min soak；m13 追加 draw ≤1,200、tris ≤1.6 M、p99 ≤22 ms、热启 ≤3 s。"
+    },
+    "load": {
+      "current": {
+        "await_raf_calls": 7,
+        "boot_stages": 19,
+        "cold_boot_ms_swiftshader": 10042,
+        "first_payload_gzip_kb": 169,
+        "glb_loaded_files": 41,
+        "glb_loaded_mb": 81.81,
+        "src": "docs/VERIFICATION.md:176 (SwiftShader software raster; not a GPU number)",
+        "terrain_height_evaluations": 179146,
+        "terrain_regrade_verts": 45921,
+        "terrain_survey_verts": 133225,
+        "warm_boot_ms": 1204
+      },
+      "kernel_target": {
+        "build_budget_ms_per_frame": 4.0,
+        "cold_start_s_max": 10,
+        "first_playable_lod0_3x3_chunks": 9,
+        "first_playable_lod0_3x3_tris": 259200,
+        "first_playable_lod0_3x3_verts": 131769,
+        "first_playable_ratio_vs_current": 0.989,
+        "note": "首帧只等 LOD0 3×3（131,769 顶点 ≈ 今天 133,225）→ 启动时间不随世界面积增长",
+        "upload_budget_ms": 2.0,
+        "upload_per_frame_max": 1,
+        "warm_start_s_max": 3,
+        "worker_chunk_build_ms_target": 400
+      }
+    },
+    "memory": {
+      "conflict": "G2-4 硬门写内存 ≤2 GB（docs/GDD/GATES.md:41）；m14 budgets_3a.json 的 memory_budget_mb.hi.rss=2200。裁决：G2-4 的 2,000 MB 进程 RSS 为硬门，m14 的 2,200 只是设计上限，不得用来过门。",
+      "g2_4_process_memory_max_mb": 2000,
+      "js_heap_60s_mb_max": 400,
+      "m14_design_rss_mb": 2200,
+      "vram_mb_max": 1200
+    },
+    "vram": {
+      "current_loaded_textures": {
+        "bc5_ktx2_mb_estimate": 32.1,
+        "bc7_ktx2_mb_estimate": 64.2,
+        "bc7_ratio_vs_raw": 0.333,
+        "images": 209,
+        "raw_rgba_mb": 192.6,
+        "with_mips_mb": 256.81
+      },
+      "geometry_loaded_mb": 79.9,
+      "m14_target_1_0_mb": {
+        "geometry": 120,
+        "render_targets": 120,
+        "rss": 2200,
+        "source": "docs/GDD-refs/m14/budgets_3a.json memory_budget_mb",
+        "textures": 161,
+        "total_vram": 1200
+      },
+      "reconciliation": "m14 1.0 hi textures=161 MB (KTX2), geometry=120 MB, RT=120 MB → ~401 MB used vs 1,200 MB VRAM budget; current 1.4 hi ≈ tex 257 + geo 80 + RT ~106 = 443 MB (measured/estimated).",
+      "render_targets": {
+        "hi": {
+          "components_mb": {
+            "bloom_half_mips": 7.99,
+            "composer_2x_depth24": 24.0,
+            "composer_2x_rgba16f": 48.0,
+            "depthAO_half": 6.0,
+            "env_cube_128_half_float": 0.79,
+            "pmrem_estimate": 2.1,
+            "shadow_map": 16.78
+          },
+          "pixels": 3000000,
+          "shadow_map": 2048,
+          "total_mb": 105.7
+        },
+        "std": {
+          "components_mb": {
+            "bloom_half_mips": 4.26,
+            "composer_2x_depth24": 12.8,
+            "composer_2x_rgba16f": 25.6,
+            "depthAO_half": 3.2,
+            "env_cube_128_half_float": 0.79,
+            "pmrem_estimate": 2.1,
+            "shadow_map": 4.19
+          },
+          "pixels": 1600000,
+          "shadow_map": 1024,
+          "total_mb": 52.9
+        },
+        "ultra": {
+          "components_mb": {
+            "bloom_half_mips": 11.99,
+            "composer_2x_depth24": 36.0,
+            "composer_2x_rgba16f": 72.0,
+            "depthAO_half": 9.0,
+            "env_cube_128_half_float": 0.79,
+            "pmrem_estimate": 2.1,
+            "shadow_map": 67.11
+          },
+          "pixels": 4500000,
+          "shadow_map": 4096,
+          "total_mb": 199.0
+        }
+      }
+    }
+  },
+  "constants": {
+    "kernel": {
+      "build_budget_ms_per_frame": 4.0,
+      "cells": {
+        "0": 120,
+        "1": 120,
+        "2": 60
+      },
+      "chunk_m": {
+        "0": 128,
+        "1": 256,
+        "2": 512
+      },
+      "design_visible_tris": 1000000,
+      "gate_visible_tris": 1600000,
+      "hard_visible_tris": 2000000,
+      "max_resident_chunks": 64,
+      "max_resident_verts": 500000,
+      "rings_m": {
+        "0": 192,
+        "1": 448,
+        "2": 1400
+      },
+      "save_v3_envelope": "{v, ts, seed, clock, player, pulse, weather, contracts, frontier, mail, garage, stats}",
+      "skirt_m": 6,
+      "upload_budget_ms": 2.0,
+      "upload_per_frame": 1,
+      "worker_pool": "clamp(hardwareConcurrency-1, 1, 4)"
+    },
+    "quality_tiers": {
+      "hi": {
+        "bloom": true,
+        "bloomStrength": 0.48,
+        "envUpdateHz": 1.5,
+        "godrays": true,
+        "label": "高质量",
+        "maxPixels": 3000000.0,
+        "particles": 1.2,
+        "pixelRatio": 1.5,
+        "shadow": 2048,
+        "shadowBig": 4,
+        "shadowNear": 40,
+        "shadowTall": 3.0,
+        "ssao": true,
+        "stormParticles": 5000
+      },
+      "std": {
+        "bloom": true,
+        "bloomStrength": 0.4,
+        "envUpdateHz": 2.0,
+        "godrays": true,
+        "label": "标准",
+        "maxPixels": 1600000.0,
+        "particles": 0.7,
+        "pixelRatio": 1.0,
+        "shadow": 1024,
+        "shadowBig": 6,
+        "shadowNear": 25,
+        "shadowTall": 6,
+        "ssao": true,
+        "stormParticles": 2400
+      },
+      "ultra": {
+        "bloom": true,
+        "bloomStrength": 0.55,
+        "envUpdateHz": 1.0,
+        "godrays": true,
+        "label": "极致",
+        "maxPixels": 4500000.0,
+        "particles": 1.6,
+        "pixelRatio": 1.75,
+        "shadow": 4096,
+        "shadowBig": 2,
+        "shadowNear": 50,
+        "shadowTall": 2.0,
+        "ssao": true,
+        "stormParticles": 8000
+      }
+    },
+    "terrain": {
+      "bytes_per_tri_u16": 6,
+      "bytes_per_tri_u32": 12,
+      "bytes_per_vertex": 56,
+      "core": 98,
+      "seg": 364,
+      "size": 570,
+      "step": 1.0714285714285714
+    }
+  },
+  "g0a_change_set": {
+    "items": [
+      {
+        "anchor": "docs/GDD-refs/m1/draft-firstNightData.js",
+        "change": "SLICE / LOADOUTS / ICE_RUN / RESCUE / PULSE / NUDGES / K1_PREVIEW / BEATS / SCORE + m8 CANON_SCRIPTS（中英双语）",
+        "file": "src/slice/firstNightData.js",
+        "id": "S-01",
+        "kind": "new",
+        "pd": 0.5
+      },
+      {
+        "anchor": "arm(lead=100):95; eta():350; advance():226",
+        "change": "arm(lead, heading) + impactIn()；heading=null 时与原版逐帧等价",
+        "file": "src/world/storm.js",
+        "id": "S-02",
+        "kind": "modify",
+        "pd": 0.25
+      },
+      {
+        "anchor": "纯模块：不 import three/DOM",
+        "change": "SlicePulse 5 量表 + snapshot() 0..1 + 事件回调；4 Hz 累加器；7 条单测",
+        "file": "src/slice/pulse.js",
+        "id": "S-03",
+        "kind": "new",
+        "pd": 1.0
+      },
+      {
+        "anchor": "复用 deliveries.packageStep（src/deliveries.js:30）",
+        "change": "冰芯 4 站：hold 1.4 s / 半径 11 m / 限时 210 s / 撞击扣完好度",
+        "file": "src/slice/delivery.js",
+        "id": "S-04",
+        "kind": "new",
+        "pd": 1.0
+      },
+      {
+        "anchor": "src/world/patrol.js:44 / src/frontier.js:39-88",
+        "change": "K–01 无人机状态 + ping 4 s 冷/8 s 锁；修复后跟随 ≤8 m",
+        "file": "src/slice/drone.js",
+        "id": "S-05",
+        "kind": "new",
+        "pd": 1.0
+      },
+      {
+        "anchor": "src/frontier.js:43,49-88",
+        "change": "救援 FSM idle/search/repaired/escort2/home/lost；34 m 锁，8.5 m/1.2 s 修复",
+        "file": "src/slice/rescue.js",
+        "id": "S-06",
+        "kind": "new",
+        "pd": 1.0
+      },
+      {
+        "anchor": "节拍时刻来自 m1 draft-firstNightData",
+        "change": "导演 FSM + 6 条兜底路径 + 评分 85.3/63.3/68.7/31.5 + 遥测（≤400 行）",
+        "file": "src/slice/firstNight.js",
+        "id": "S-07",
+        "kind": "new",
+        "pd": 1.5
+      },
+      {
+        "anchor": "#brief (index.html); UI.setTop (src/ui.js:146); 4 Hz (src/main.js:2669)",
+        "change": "#pulse-hud 并入 #brief + #forecast 条；≤5% HUD 预算；0 新 draw call",
+        "file": "src/slice/sliceUi.js + slice.css + index.html",
+        "id": "S-08",
+        "kind": "new+modify",
+        "pd": 1.0
+      },
+      {
+        "anchor": "队列 ≤3、SIX-102 翻页、K1 预演卡",
+        "change": "电台队列 ≤3 + SIX-102 翻页 + K1 预演卡（只记遥测）",
+        "file": "src/slice/sliceUi.js",
+        "id": "S-09",
+        "kind": "modify",
+        "pd": 0.5
+      },
+      {
+        "anchor": "shell.open / 切片入口卡；?slice=night01",
+        "change": "赛道页入口卡、暂停、报告页（不加第 12 个主菜单按钮）",
+        "file": "src/ui/shell.js + src/slice/*",
+        "id": "S-10",
+        "kind": "modify",
+        "pd": 0.5
+      },
+      {
+        "anchor": "imports:1-47; boot():303; update(dt):2090; beginTrial():609; updatePatrol():690; storeRun():524; restoreRun():536; weatherLabel():1192; updateNav():1447; __RSB:2891",
+        "change": "7 个切片挂钩：startSlice()、update(dt) 内 step、救援呼叫钩子、存档隔离守卫、天气/预报标签、__RSB.slice（dev-only）；main.js 净增 ≤20 行",
+        "file": "src/main.js",
+        "id": "S-11",
+        "kind": "modify",
+        "pd": 1.0
+      },
+      {
+        "anchor": "onGridComplete():1136; fieldService():766; storeRun():524",
+        "change": "切片守卫：campaignActive=false、不弹「全区复电」toast、4 个战役存档键进入前后逐字节相等",
+        "file": "src/main.js",
+        "id": "S-12",
+        "kind": "modify",
+        "pd": 0.5
+      },
+      {
+        "anchor": "localStorage 键 rsb.slice.night01.v1",
+        "change": "只存 best/重开；损坏 JSON 回退；不写 rsb.sol.v2",
+        "file": "src/slice/firstNight.js",
+        "id": "S-13",
+        "kind": "new",
+        "pd": 0.25
+      },
+      {
+        "anchor": "所有字符串 [zh,en]",
+        "change": "中英文案校对，EN ≤2 行",
+        "file": "src/slice/firstNightData.js + src/i18n.js",
+        "id": "S-14",
+        "kind": "modify",
+        "pd": 0.25
+      },
+      {
+        "anchor": "CDP 固定步进，~260 行；__RSB.slice dev 钩子",
+        "change": "A1–A17 自动 15 分钟运行、exit 0、8 张关键帧、<90 s 墙钟",
+        "file": "tools/sol/slice.mjs",
+        "id": "S-15",
+        "kind": "new",
+        "pd": 1.5
+      },
+      {
+        "anchor": "__RSB.slice() + 遥测导出",
+        "change": "盲测遥测 JSON + 协议（阈值预注册）",
+        "file": "tools/sol/slice.mjs + src/slice/firstNight.js",
+        "id": "S-16",
+        "kind": "new",
+        "pd": 0.5
+      },
+      {
+        "anchor": "cdp-frame-cost / sol/perf 方法",
+        "change": "1080p hi/std 性能：std ≥55 fps、hi ≥60 fps、p95 ≤25 ms、draw +≤2、DOM +<40、内存 +≤5%",
+        "file": "tools/sol/slice.mjs / perf harness",
+        "id": "S-17",
+        "kind": "modify",
+        "pd": 0.25
+      }
+    ],
+    "not_changed": [
+      "src/fx/post.js（6-pass 链不动）",
+      "src/fx/particles.js",
+      "src/world/terrain.js",
+      "src/world/props.js",
+      "src/world/sky.js",
+      "src/world/environment.js",
+      "src/vehicle/physics.js",
+      "src/camera/chase.js",
+      "src/ui/garage.js",
+      "渲染器选项（main.js:51）"
+    ],
+    "person_days_total": 12.5
+  },
+  "kernel": {
+    "first_frame": {
+      "current_terrain_verts": 133225,
+      "lod0_3x3_chunks": 9,
+      "lod0_3x3_tris": 259200,
+      "lod0_3x3_verts": 131769,
+      "note": "docs/GDD/06-world-map.md:345 — first playable waits only for LOD0 3×3 = 131,769 verts (same order as today 133,225)",
+      "ratio_vs_current": 0.9891
+    },
+    "height_bytes_per_chunk": {
+      "0": 58564,
+      "1": 58564,
+      "2": 14884
+    },
+    "lods": [
+      {
+        "cell_m": 1.066667,
+        "cells_per_side": 120,
+        "chunk_m": 128,
+        "gpu_bytes_u16_per_chunk": 992696,
+        "gpu_bytes_u32_per_chunk": 1165496,
+        "height_bytes_per_chunk": 58564,
+        "lod": 0,
+        "ring_m": 192,
+        "tris_per_chunk": 28800,
+        "verts_per_chunk": 14641
+      },
+      {
+        "cell_m": 2.133333,
+        "cells_per_side": 120,
+        "chunk_m": 256,
+        "gpu_bytes_u16_per_chunk": 992696,
+        "gpu_bytes_u32_per_chunk": 1165496,
+        "height_bytes_per_chunk": 58564,
+        "lod": 1,
+        "ring_m": 448,
+        "tris_per_chunk": 28800,
+        "verts_per_chunk": 14641
+      },
+      {
+        "cell_m": 8.533333,
+        "cells_per_side": 60,
+        "chunk_m": 512,
+        "gpu_bytes_u16_per_chunk": 251576,
+        "gpu_bytes_u32_per_chunk": 294776,
+        "height_bytes_per_chunk": 14884,
+        "lod": 2,
+        "ring_m": 1400,
+        "tris_per_chunk": 7200,
+        "verts_per_chunk": 3721
+      }
+    ],
+    "nominal_claim": {
+      "chunks": 35,
+      "draws_terrain": 35,
+      "lod_counts": [
+        9,
+        12,
+        14
+      ],
+      "reconciliation": {
+        "sim_4p083_chunks_max": 48,
+        "sim_4p083_chunks_p50": 27,
+        "sim_4p083_origin_lod_counts": [
+          16,
+          12,
+          20
+        ],
+        "sim_4p083_tris_max": 950400,
+        "sim_4p083_tris_p50": 496800,
+        "sim_4p083_verts_max": 484368,
+        "sim_4p083_verts_p50": 253347,
+        "verdict": "m12's '~360k verts / ~700k tris / ~35 draw' sits inside the simulated envelope (p50 27 chunks / 253347 verts / 496800 tris → max 48 chunks / 484368 verts / 950400 tris at 4.083 km²; origin (256 m grid corner) is the worst legal spot: 16 LOD0 + 12 LOD1 + 20 LOD2). Hard caps ≤64 chunks / ≤500k verts / gate ≤1.6M tris (absolute 2.0M) hold at every radius up to 5 km² when the LOD2 1400 m ring is enforced. Nominal '9/12/14' is a mid-envelope estimate, not the worst case; the 9 LOD0 figure holds only away from 256 m chunk corners."
+      },
+      "source": "docs/GDD/06-world-map.md:340,385-391 quotes '~360k verts / ~700k tris / ~35 draw / ≤64 chunk' from m13 §3.2",
+      "tris": 705600,
+      "verts": 359555
+    },
+    "rules": {
+      "cell_m": {
+        "lod0": 1.066667,
+        "lod1": 2.133333,
+        "lod2": 8.533333
+      },
+      "cell_note": "m12 quotes 1.0714/2.1429/8.5714 m cells from the legacy 15/14 step. Exact 128/256/512 m chunks that tile the 256 m content chunks require 128/120=1.066667, 256/120=2.133333, 512/60=8.533333 m: 0.44% finer than legacy, so physics fidelity does not regress. Keep 120/120/60 cells so the vertex counts cited in GDD (14,641 / 14,641 / 3,721) stay exact.",
+      "prefetch_lead_m": 150,
+      "quadtree": "LOD2 512 m chunk splits into 4 LOD1 when centre-to-player ≤ 448 m; a LOD1 chunk splits into 4 LOD0 when centre-to-player ≤ 192 m; only chunks whose AABB intersects the world disc exist",
+      "skirt_m": 6,
+      "state_machine": "unloaded→queued→building(worker)→ready→resident≤1 upload/frame→evicted (LRU / outside desired+1 ring)",
+      "surface_at": "surfaceAt reads resident chunk surface Float32Array (O(1)); fallback heightAt when not resident; wheels always inside LOD0",
+      "warp_clear_queue": true
+    },
+    "simulation": {
+      "1.5": {
+        "area_km2": 1.5,
+        "caps_pass": true,
+        "chunks": {
+          "max": 36,
+          "mean": 24.15,
+          "p50": 24,
+          "p90": 30,
+          "p95": 30
+        },
+        "draws_terrain": {
+          "max": 36,
+          "p50": 24
+        },
+        "gpu_bytes_u16_at_worst": 29808096,
+        "gpu_mb_u16_at_worst": 29.81,
+        "height_bytes_at_worst": 1758864,
+        "origin": {
+          "chunks": 36,
+          "lod_counts": [
+            16,
+            12,
+            8
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 864000,
+          "verts": 439716
+        },
+        "radius_m": 691.0,
+        "sample_step_m": 64,
+        "samples": 365,
+        "top_configs": [
+          {
+            "chunks": 24,
+            "lod_counts": [
+              8,
+              6,
+              10
+            ],
+            "samples": 112
+          },
+          {
+            "chunks": 27,
+            "lod_counts": [
+              8,
+              10,
+              9
+            ],
+            "samples": 40
+          },
+          {
+            "chunks": 24,
+            "lod_counts": [
+              4,
+              11,
+              9
+            ],
+            "samples": 36
+          },
+          {
+            "chunks": 21,
+            "lod_counts": [
+              4,
+              7,
+              10
+            ],
+            "samples": 32
+          },
+          {
+            "chunks": 23,
+            "lod_counts": [
+              8,
+              6,
+              9
+            ],
+            "samples": 24
+          },
+          {
+            "chunks": 22,
+            "lod_counts": [
+              8,
+              6,
+              8
+            ],
+            "samples": 20
+          }
+        ],
+        "tris": {
+          "max": 864000,
+          "mean": 495596.7,
+          "p50": 475200,
+          "p90": 648000,
+          "p95": 691200
+        },
+        "verts": {
+          "max": 439716,
+          "mean": 252508.1,
+          "p50": 242184,
+          "p90": 330030,
+          "p95": 351870
+        },
+        "worst": {
+          "chunks": 36,
+          "lod_counts": [
+            16,
+            12,
+            8
+          ],
+          "pos": [
+            -512,
+            0
+          ],
+          "tris": 864000,
+          "verts": 439716
+        }
+      },
+      "3.0": {
+        "area_km2": 3.0,
+        "caps_pass": true,
+        "chunks": {
+          "max": 40,
+          "mean": 24.8,
+          "p50": 24,
+          "p90": 30,
+          "p95": 32
+        },
+        "draws_terrain": {
+          "max": 40,
+          "p50": 24
+        },
+        "gpu_bytes_u16_at_worst": 30814400,
+        "gpu_mb_u16_at_worst": 30.81,
+        "height_bytes_at_worst": 1818400,
+        "origin": {
+          "chunks": 40,
+          "lod_counts": [
+            16,
+            12,
+            12
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 892800,
+          "verts": 454600
+        },
+        "radius_m": 977.2,
+        "sample_step_m": 64,
+        "samples": 741,
+        "top_configs": [
+          {
+            "chunks": 23,
+            "lod_counts": [
+              8,
+              6,
+              9
+            ],
+            "samples": 96
+          },
+          {
+            "chunks": 24,
+            "lod_counts": [
+              8,
+              6,
+              10
+            ],
+            "samples": 56
+          },
+          {
+            "chunks": 27,
+            "lod_counts": [
+              8,
+              6,
+              13
+            ],
+            "samples": 56
+          },
+          {
+            "chunks": 20,
+            "lod_counts": [
+              4,
+              7,
+              9
+            ],
+            "samples": 40
+          },
+          {
+            "chunks": 28,
+            "lod_counts": [
+              8,
+              6,
+              14
+            ],
+            "samples": 40
+          },
+          {
+            "chunks": 20,
+            "lod_counts": [
+              8,
+              2,
+              10
+            ],
+            "samples": 32
+          }
+        ],
+        "tris": {
+          "max": 892800,
+          "mean": 484391.9,
+          "p50": 475200,
+          "p90": 612000,
+          "p95": 698400
+        },
+        "verts": {
+          "max": 454600,
+          "mean": 246895.7,
+          "p50": 242184,
+          "p90": 311911,
+          "p95": 355591
+        },
+        "worst": {
+          "chunks": 40,
+          "lod_counts": [
+            16,
+            12,
+            12
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 892800,
+          "verts": 454600
+        }
+      },
+      "3.02": {
+        "area_km2": 3.02,
+        "caps_pass": true,
+        "chunks": {
+          "max": 40,
+          "mean": 24.72,
+          "p50": 24,
+          "p90": 30,
+          "p95": 32
+        },
+        "draws_terrain": {
+          "max": 40,
+          "p50": 24
+        },
+        "gpu_bytes_u16_at_worst": 30814400,
+        "gpu_mb_u16_at_worst": 30.81,
+        "height_bytes_at_worst": 1818400,
+        "origin": {
+          "chunks": 40,
+          "lod_counts": [
+            16,
+            12,
+            12
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 892800,
+          "verts": 454600
+        },
+        "radius_m": 980.4,
+        "sample_step_m": 64,
+        "samples": 749,
+        "top_configs": [
+          {
+            "chunks": 23,
+            "lod_counts": [
+              8,
+              6,
+              9
+            ],
+            "samples": 96
+          },
+          {
+            "chunks": 24,
+            "lod_counts": [
+              8,
+              6,
+              10
+            ],
+            "samples": 56
+          },
+          {
+            "chunks": 27,
+            "lod_counts": [
+              8,
+              6,
+              13
+            ],
+            "samples": 56
+          },
+          {
+            "chunks": 20,
+            "lod_counts": [
+              4,
+              7,
+              9
+            ],
+            "samples": 40
+          },
+          {
+            "chunks": 28,
+            "lod_counts": [
+              8,
+              6,
+              14
+            ],
+            "samples": 40
+          },
+          {
+            "chunks": 17,
+            "lod_counts": [
+              4,
+              3,
+              10
+            ],
+            "samples": 32
+          }
+        ],
+        "tris": {
+          "max": 892800,
+          "mean": 482140.5,
+          "p50": 475200,
+          "p90": 612000,
+          "p95": 698400
+        },
+        "verts": {
+          "max": 454600,
+          "mean": 245750.8,
+          "p50": 242184,
+          "p90": 311911,
+          "p95": 355591
+        },
+        "worst": {
+          "chunks": 40,
+          "lod_counts": [
+            16,
+            12,
+            12
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 892800,
+          "verts": 454600
+        }
+      },
+      "4.083": {
+        "area_km2": 4.083,
+        "caps_pass": true,
+        "chunks": {
+          "max": 48,
+          "mean": 27.89,
+          "p50": 27,
+          "p90": 34,
+          "p95": 36
+        },
+        "draws_terrain": {
+          "max": 48,
+          "p50": 27
+        },
+        "gpu_bytes_u16_at_worst": 32827008,
+        "gpu_mb_u16_at_worst": 32.83,
+        "height_bytes_at_worst": 1937472,
+        "origin": {
+          "chunks": 48,
+          "lod_counts": [
+            16,
+            12,
+            20
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 950400,
+          "verts": 484368
+        },
+        "radius_m": 1140.0,
+        "sample_step_m": 64,
+        "samples": 997,
+        "top_configs": [
+          {
+            "chunks": 26,
+            "lod_counts": [
+              8,
+              6,
+              12
+            ],
+            "samples": 112
+          },
+          {
+            "chunks": 27,
+            "lod_counts": [
+              8,
+              6,
+              13
+            ],
+            "samples": 80
+          },
+          {
+            "chunks": 25,
+            "lod_counts": [
+              8,
+              6,
+              11
+            ],
+            "samples": 56
+          },
+          {
+            "chunks": 31,
+            "lod_counts": [
+              8,
+              6,
+              17
+            ],
+            "samples": 56
+          },
+          {
+            "chunks": 21,
+            "lod_counts": [
+              4,
+              7,
+              10
+            ],
+            "samples": 32
+          },
+          {
+            "chunks": 29,
+            "lod_counts": [
+              8,
+              10,
+              11
+            ],
+            "samples": 32
+          }
+        ],
+        "tris": {
+          "max": 950400,
+          "mean": 514702.5,
+          "p50": 496800,
+          "p90": 655200,
+          "p95": 720000
+        },
+        "verts": {
+          "max": 484368,
+          "mean": 262469.9,
+          "p50": 253347,
+          "p90": 334237,
+          "p95": 367240
+        },
+        "worst": {
+          "chunks": 48,
+          "lod_counts": [
+            16,
+            12,
+            20
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 950400,
+          "verts": 484368
+        }
+      },
+      "5.0": {
+        "area_km2": 5.0,
+        "caps_pass": true,
+        "chunks": {
+          "max": 48,
+          "mean": 30.1,
+          "p50": 29,
+          "p90": 36,
+          "p95": 39
+        },
+        "draws_terrain": {
+          "max": 48,
+          "p50": 29
+        },
+        "gpu_bytes_u16_at_worst": 32827008,
+        "gpu_mb_u16_at_worst": 32.83,
+        "height_bytes_at_worst": 1937472,
+        "origin": {
+          "chunks": 48,
+          "lod_counts": [
+            16,
+            12,
+            20
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 950400,
+          "verts": 484368
+        },
+        "radius_m": 1261.6,
+        "sample_step_m": 64,
+        "samples": 1217,
+        "top_configs": [
+          {
+            "chunks": 29,
+            "lod_counts": [
+              8,
+              6,
+              15
+            ],
+            "samples": 112
+          },
+          {
+            "chunks": 26,
+            "lod_counts": [
+              8,
+              6,
+              12
+            ],
+            "samples": 72
+          },
+          {
+            "chunks": 30,
+            "lod_counts": [
+              8,
+              6,
+              16
+            ],
+            "samples": 64
+          },
+          {
+            "chunks": 33,
+            "lod_counts": [
+              8,
+              6,
+              19
+            ],
+            "samples": 56
+          },
+          {
+            "chunks": 25,
+            "lod_counts": [
+              8,
+              6,
+              11
+            ],
+            "samples": 48
+          },
+          {
+            "chunks": 28,
+            "lod_counts": [
+              8,
+              6,
+              14
+            ],
+            "samples": 40
+          }
+        ],
+        "tris": {
+          "max": 950400,
+          "mean": 536266.9,
+          "p50": 518400,
+          "p90": 691200,
+          "p95": 741600
+        },
+        "verts": {
+          "max": 484368,
+          "mean": 273550.8,
+          "p50": 264510,
+          "p90": 352356,
+          "p95": 377917
+        },
+        "worst": {
+          "chunks": 48,
+          "lod_counts": [
+            16,
+            12,
+            20
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "tris": 950400,
+          "verts": 484368
+        }
+      }
+    }
+  },
+  "meta": {
+    "audit_sha256": "6526a1b8699f29105249bc3d1efc0b771de266e127e52b9d92d5c7205223d4c9",
+    "deterministic": true,
+    "no_node": true,
+    "repo_version": "1.4.0",
+    "three_revision": "169",
+    "tool": "budget_model.py"
+  },
+  "scale_curves": {
+    "areas": [
+      {
+        "area_km2": 0.180956,
+        "label": "1.4.0 disc (r=240)",
+        "radius_m": 240
+      },
+      {
+        "area_km2": 1.5,
+        "label": "2AA 3 districts",
+        "radius_m": 691.0
+      },
+      {
+        "area_km2": 3.0,
+        "label": "WP-09 spike",
+        "radius_m": 977.2
+      },
+      {
+        "area_km2": 3.02,
+        "label": "2AA scaled (m16)",
+        "radius_m": 980.5
+      },
+      {
+        "area_km2": 4.083,
+        "label": "m12 3A world",
+        "radius_m": 1140.0
+      },
+      {
+        "area_km2": 5.0,
+        "label": "3–5 km² upper",
+        "radius_m": 1261.6
+      }
+    ],
+    "collision_extrapolation": {
+      "current_density_per_km2": 3832.4,
+      "current_discs": {
+        "max": 695,
+        "mean": 693.5,
+        "min": 692,
+        "records": 18
+      },
+      "m12_claim": "32 m cell, 3×3 query, 10–30 discs/query (docs/GDD/06-world-map.md:378,390)",
+      "max_substeps": 8,
+      "passes_per_substep": {
+        "collision": 3,
+        "platform": 1
+      },
+      "rows": [
+        {
+          "area_km2": 1.5,
+          "discs_linear": 5749,
+          "naive_ms_20fps_lo_hi": [
+            0.72,
+            2.16
+          ],
+          "naive_tests_per_frame_20fps": 143716,
+          "naive_tests_per_frame_60fps": 51738
+        },
+        {
+          "area_km2": 3.0,
+          "discs_linear": 11497,
+          "naive_ms_20fps_lo_hi": [
+            1.44,
+            4.31
+          ],
+          "naive_tests_per_frame_20fps": 287432,
+          "naive_tests_per_frame_60fps": 103476
+        },
+        {
+          "area_km2": 4.083,
+          "discs_linear": 15648,
+          "naive_ms_20fps_lo_hi": [
+            1.96,
+            5.87
+          ],
+          "naive_tests_per_frame_20fps": 391195,
+          "naive_tests_per_frame_60fps": 140830
+        },
+        {
+          "area_km2": 5.0,
+          "discs_linear": 19162,
+          "naive_ms_20fps_lo_hi": [
+            2.4,
+            7.19
+          ],
+          "naive_tests_per_frame_20fps": 479054,
+          "naive_tests_per_frame_60fps": 172459
+        }
+      ],
+      "spatial_hash_grid": {
+        "16": {
+          "cells_per_disc_density": 0.98,
+          "expected_3x3_candidates_all_discs": 8.8,
+          "expected_3x3_candidates_solid_70pct": 6.2
+        },
+        "24": {
+          "cells_per_disc_density": 2.21,
+          "expected_3x3_candidates_all_discs": 19.9,
+          "expected_3x3_candidates_solid_70pct": 13.9
+        },
+        "32": {
+          "cells_per_disc_density": 3.92,
+          "expected_3x3_candidates_all_discs": 35.3,
+          "expected_3x3_candidates_solid_70pct": 24.7
+        }
+      },
+      "substep_hz": 120,
+      "substeps_at_20fps": 6,
+      "substeps_at_60fps": 2,
+      "verdict": "32 m × 3×3 在 4 km² 期望约 24.7–35.3 枚候选（3,832 枚/km²，70–100% 实心）；24 m 为 13.9–19.9；16 m 为 6.2–8.8。保留 m12 的 32 m，预算 p99 ≤48 枚并在 WP-09 实测；p99 超线则把 CELL 改 24 m（单一常量）。"
+    },
+    "draw_extrapolation": {
+      "baseline_area_km2": 0.180956,
+      "baseline_draws_budgeted_hi": 1673,
+      "draws_per_km2": 9245.4,
+      "draws_per_km2_armed": 12516.9,
+      "m16_quote": "27.7k–46.2k draw for 3–5 km² at the same density (docs/GDD/15-risk-gates-redteam.md:394)",
+      "rows": [
+        {
+          "area_km2": 1.5,
+          "implied_fps_if_only_submit": 14.4,
+          "linear_draws_armed": 18775,
+          "linear_draws_budgeted": 13868,
+          "submit_ms_armed_at_5us": 93.9,
+          "submit_ms_budgeted_at_5us": 69.3
+        },
+        {
+          "area_km2": 3.0,
+          "implied_fps_if_only_submit": 7.2,
+          "linear_draws_armed": 37551,
+          "linear_draws_budgeted": 27736,
+          "submit_ms_armed_at_5us": 187.8,
+          "submit_ms_budgeted_at_5us": 138.7
+        },
+        {
+          "area_km2": 4.083,
+          "implied_fps_if_only_submit": 5.3,
+          "linear_draws_armed": 51106,
+          "linear_draws_budgeted": 37749,
+          "submit_ms_armed_at_5us": 255.5,
+          "submit_ms_budgeted_at_5us": 188.7
+        },
+        {
+          "area_km2": 5.0,
+          "implied_fps_if_only_submit": 4.3,
+          "linear_draws_armed": 62584,
+          "linear_draws_budgeted": 46227,
+          "submit_ms_armed_at_5us": 312.9,
+          "submit_ms_budgeted_at_5us": 231.1
+        }
+      ]
+    },
+    "uniform_terrain": [
+      {
+        "area_km2": 0.180956,
+        "gpu_bytes_u16": 10763553,
+        "gpu_bytes_u32": 12655146,
+        "gpu_mb_u16": 10.8,
+        "gpu_mb_u32": 12.7,
+        "label": "1.4.0 disc (r=240)",
+        "radius_m": 240.0,
+        "ratio_verts_vs_current": 1.19,
+        "side_m": 425.39,
+        "tris": 315266,
+        "verts": 158428
+      },
+      {
+        "area_km2": 1.5,
+        "gpu_bytes_u16": 88981416,
+        "gpu_bytes_u32": 104661416,
+        "gpu_mb_u16": 89.0,
+        "gpu_mb_u32": 104.7,
+        "label": "2AA 3 districts",
+        "radius_m": 690.99,
+        "ratio_verts_vs_current": 9.83,
+        "side_m": 1224.74,
+        "tris": 2613333,
+        "verts": 1308954
+      },
+      {
+        "area_km2": 3.0,
+        "gpu_bytes_u16": 177887780,
+        "gpu_bytes_u32": 209247780,
+        "gpu_mb_u16": 177.9,
+        "gpu_mb_u32": 209.2,
+        "label": "WP-09 spike",
+        "radius_m": 977.21,
+        "ratio_verts_vs_current": 19.64,
+        "side_m": 1732.05,
+        "tris": 5226667,
+        "verts": 2616567
+      },
+      {
+        "area_km2": 3.02,
+        "gpu_bytes_u16": 179073093,
+        "gpu_bytes_u32": 210642160,
+        "gpu_mb_u16": 179.1,
+        "gpu_mb_u32": 210.6,
+        "label": "2AA scaled (m16)",
+        "radius_m": 980.46,
+        "ratio_verts_vs_current": 19.77,
+        "side_m": 1737.81,
+        "tris": 5261511,
+        "verts": 2634000
+      },
+      {
+        "area_km2": 4.083,
+        "gpu_bytes_u16": 242070054,
+        "gpu_bytes_u32": 284751014,
+        "gpu_mb_u16": 242.1,
+        "gpu_mb_u32": 284.8,
+        "label": "m12 3A world",
+        "radius_m": 1140.03,
+        "ratio_verts_vs_current": 26.73,
+        "side_m": 2020.64,
+        "tris": 7113493,
+        "verts": 3560520
+      },
+      {
+        "area_km2": 5.0,
+        "gpu_bytes_u16": 296411577,
+        "gpu_bytes_u32": 348678244,
+        "gpu_mb_u16": 296.4,
+        "gpu_mb_u32": 348.7,
+        "label": "3–5 km² upper",
+        "radius_m": 1261.57,
+        "ratio_verts_vs_current": 32.72,
+        "side_m": 2236.07,
+        "tris": 8711111,
+        "verts": 4359731
+      }
+    ]
+  },
+  "wp09_plan": {
+    "buffer_pd": 3,
+    "decision_matrix": [
+      {
+        "action": "保留 Three.js/WebGL2 + World Kernel；G2 可进入 P3A 3 km²（或按范围选择 2AA 1.5 km²）；冻结预算常数",
+        "condition": "全部硬阈值通过",
+        "route": "A-green"
+      },
+      {
+        "action": "缩世界：2.5 km² 或密度 −30%，或采用 2AA 3 城区 ≤1.5 km²（m16 §7）；P5 重跑一次",
+        "condition": "合批完成后 1–2 项指标超线 ≤1.2×",
+        "route": "A-yellow"
+      },
+      {
+        "action": "评估 Three r169 WebGPURenderer 移植（25–40 pd + 视觉重验；21 处 ShaderMaterial + 9 处 onBeforeCompile 需改 TSL）",
+        "condition": "核心指标（fps 或 draw）超线 >1.2× 且 draw ≤1,200 已达成",
+        "route": "B-red"
+      },
+      {
+        "action": "只有立项 2–3 年全量 3A 制作才换引擎（4–8 人月）；否则停在 2AA ≤1.5 km²",
+        "condition": "核心指标超线 >1.2× 且瓶颈在 GPU 填充/逻辑，WebGPU 收益不足",
+        "route": "C-red"
+      }
+    ],
+    "deliverables": [
+      "tools/cdp-kernel-bench.mjs",
+      "spike 分支 src/world/kernel/*（不合并进 main）",
+      "tools/logs/kernel-bench-<date>.log",
+      "docs/kernel-spike.md（决策报告，3 机 × 12 机位 × 3 档表）",
+      "更新 budgets_3a.json 的 draw/tri 常数"
+    ],
+    "hypothesis": "Three.js r169 WebGL2 + Electron 45 配 m13 World Kernel 能否承载 3 km²（R=977 m）多城区世界：RTX 3060 级 GPU 1080p hi ≥60 fps、冷启 ≤10 s、进程内存 ≤2 GB、busy draw ≤1,200（设计 ≤600）、visible tris ≤1.6 M、p99 ≤22 ms、热启 ≤3 s。",
+    "id": "WP-09",
+    "name": "3 km² 流式/渲染 spike",
+    "person_days": 25,
+    "person_days_sum": 25,
+    "phases": [
+      {
+        "dep": "WP-08",
+        "dod": "cdp-kernel-bench.mjs 跑 12 机位 × 3 档；1.4 基线日志归档",
+        "id": "P0",
+        "name": "bench 工具 + 同机重录 1.4 基线",
+        "pd": 2
+      },
+      {
+        "dep": "P0",
+        "dod": "首帧只等 9 块 LOD0（131,769 verts）；≤64 chunk / ≤500k verts；__RSB.ground 8 个接缝点 ≤0.02 m",
+        "id": "P1",
+        "name": "ChunkManager + 3 级地形 chunk + Worker + ChunkMap surfaceAt + 6 m 裙边",
+        "pd": 5
+      },
+      {
+        "dep": "P1",
+        "dod": "12 机位最忙 draw ≤600 设计 / ≤1,200 硬上限；visible tris ≤1.6 M",
+        "id": "P2",
+        "name": "chunk 级图集合批 + 240 栋建筑/道具 InstancedMesh 注册表",
+        "pd": 4
+      },
+      {
+        "dep": "P1",
+        "dod": "20k 随机查询 == 暴力扫描；offline-world --selfcheck 0 差异；物理 ≤0.5 ms；tour PASS",
+        "id": "P3",
+        "name": "SolidIndex / FloorIndex 空间哈希 + physics/chase/nearSolids/gapFrom 接线",
+        "pd": 2
+      },
+      {
+        "dep": "P1,P2",
+        "dod": "3 km² 可达；每 chunk manifest 确定性；车流/NPC ≤ 6 draw",
+        "id": "P4",
+        "name": "bench 地图内容密度（6 城区、240 楼、24 车流、40 NPC）走 chunk manifest",
+        "pd": 4
+      },
+      {
+        "dep": "P2,P3,P4",
+        "dod": "3 机 × 12 机位 × 3 档读数表归档 tools/logs/kernel-bench-*.log",
+        "id": "P5",
+        "name": "测量：冷/热启、60 s 驾驶 p99、60 min soak、RSS/heap/VRAM、draw/tris/verts",
+        "pd": 3
+      },
+      {
+        "dep": "P5",
+        "dod": "pass/fail 矩阵 + 路线 A/B/C 建议；预算常数冻结给 G2",
+        "id": "P6",
+        "name": "分析、成本/收益、引擎路线决策报告",
+        "pd": 2
+      }
+    ],
+    "risks": [
+      "接缝裂缝 / surfaceAt 不一致 → 6 m 裙边 + __RSB.ground 8 点 ≤0.02 m 闸门",
+      "Worker 卡顿 / 帧尖刺 → 每帧 ≤1 上传、≤2 ms 上传、≤4 ms 构建预算、优先级 d²−k·dot(v,dir)",
+      "图集 UV 重写破坏材质观感 → 保留 noMerge/透明白名单；12 机位 A/B 对照",
+      "benchmark 噪声（太阳漂移使 shadow draw 1,213→437）→ 钉太阳 el=18°、同 buffer、同机位、3 轮交错",
+      "参考机不可用 → P0 之前预订 3 台机器；每条日志带 GPU 字符串 + 频率"
+    ],
+    "scale": "XL",
+    "scope_in": [
+      "一次性 bench 地图：3 km²（R=977 m），3 级 LOD chunk 地形（128/256/512 m），6 个占位城区，240 栋实例化建筑，环线 + 2 条大道，24 辆实例化车流，40 个 NPC 替身，2 次沙暴过境",
+      "最小 kernel：ChunkManager + terrainChunks + terrainWorker + chunk 图集合批 + InstancedMesh 注册表 + SolidIndex/FloorIndex 空间哈希",
+      "benchmark 工具：12 个固定机位 × 3 档（std/hi/ultra）× 3 台机器；钉太阳；固定 buffer；冷/热启；60 s 驾驶 p99；60 min soak"
+    ],
+    "scope_out": [
+      "CSM / 4K 阴影",
+      "KTX2/meshopt 管线（只做可选 stub）",
+      "存档 v3 envelope",
+      "玩法/内容/音频",
+      "超出 1D 跟随模型的车流 AI"
+    ],
+    "source": "docs/GDD/15-risk-gates-redteam.md:718（15–25 pd，DoD：能/不能/代价；RTX 3060 1080p hi 60 fps、冷启 ≤10 s、内存 ≤2 GB）",
+    "team": "2 名引擎程序 × 3 周（30 容量人日覆盖 25 pd 含缓冲）+ 0.5 QA 跑 P5",
+    "thresholds_hard": {
+      "busy_draw_design": 600,
+      "busy_draw_max": 1200,
+      "cold_start_s_max": 10,
+      "ground_seam_error_m_max": 0.02,
+      "hot_start_s_max": 3,
+      "p99_frame_ms_max": 22,
+      "process_memory_gb_max": 2.0,
+      "resident_chunks_max": 64,
+      "resident_verts_max": 500000,
+      "rtx3060_1080p_hi_fps_min": 60,
+      "single_frame_over_50ms": 0,
+      "soak_minutes": 60,
+      "visible_tris_absolute_ceiling": 2000000,
+      "visible_tris_gate": 1600000,
+      "worker_chunk_build_ms_max": 400
+    }
+  }
+}

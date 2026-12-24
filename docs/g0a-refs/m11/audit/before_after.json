@@ -1,0 +1,159 @@
+{
+ "generator": "audit/make_before_after.py",
+ "note": "art_budget_check.py (m14) run unmodified; vehicle class = maxTris 45000 / maxVerts 55000 / maxKB 4096 / maxResPx 1024 / maxMats 16 / maxImgMB 6",
+ "before": {
+  "repo_all_assets_summary": "SUMMARY assets=51 pass=30 fail=21  (exit 1)",
+  "vehicle_class": {
+   "sol_rover": {
+    "name": "sol_rover",
+    "cls": "vehicle",
+    "tris": 58456,
+    "limit": 45000,
+    "kb": 2485.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 13,
+    "verdict": "FAIL: tris 58456>45000; verts 91092>55000"
+   },
+   "sol_truck": {
+    "name": "sol_truck",
+    "cls": "vehicle",
+    "tris": 32720,
+    "limit": 45000,
+    "kb": 1447.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 15,
+    "verdict": "PASS"
+   },
+   "crew_rover": {
+    "name": "crew_rover",
+    "cls": "vehicle",
+    "tris": 36106,
+    "limit": 45000,
+    "kb": 2345.0,
+    "texMB": 4.8,
+    "res": 372,
+    "mats": 10,
+    "verdict": "PASS"
+   },
+   "roadster": {
+    "name": "roadster",
+    "cls": "vehicle",
+    "tris": 10892,
+    "limit": 45000,
+    "kb": 930.0,
+    "texMB": 4.1,
+    "res": 540,
+    "mats": 10,
+    "verdict": "PASS"
+   },
+   "drone": {
+    "name": "drone",
+    "cls": "vehicle",
+    "tris": 5276,
+    "limit": 45000,
+    "kb": 138.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 8,
+    "verdict": "PASS"
+   },
+   "sol_kite": {
+    "name": "sol_kite",
+    "cls": "vehicle",
+    "tris": 10496,
+    "limit": 45000,
+    "kb": 462.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 14,
+    "verdict": "PASS"
+   }
+  },
+  "kestrel_present": false
+ },
+ "after": {
+  "vehicle_class_plus_kestrel": {
+   "sol_rover": {
+    "name": "sol_rover",
+    "cls": "vehicle",
+    "tris": 58456,
+    "limit": 45000,
+    "kb": 2485.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 13,
+    "verdict": "FAIL: tris 58456>45000; verts 91092>55000"
+   },
+   "sol_truck": {
+    "name": "sol_truck",
+    "cls": "vehicle",
+    "tris": 32720,
+    "limit": 45000,
+    "kb": 1447.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 15,
+    "verdict": "PASS"
+   },
+   "crew_rover": {
+    "name": "crew_rover",
+    "cls": "vehicle",
+    "tris": 36106,
+    "limit": 45000,
+    "kb": 2345.0,
+    "texMB": 4.8,
+    "res": 372,
+    "mats": 10,
+    "verdict": "PASS"
+   },
+   "roadster": {
+    "name": "roadster",
+    "cls": "vehicle",
+    "tris": 10892,
+    "limit": 45000,
+    "kb": 930.0,
+    "texMB": 4.1,
+    "res": 540,
+    "mats": 10,
+    "verdict": "PASS"
+   },
+   "drone": {
+    "name": "drone",
+    "cls": "vehicle",
+    "tris": 5276,
+    "limit": 45000,
+    "kb": 138.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 8,
+    "verdict": "PASS"
+   },
+   "sol_kite": {
+    "name": "sol_kite",
+    "cls": "vehicle",
+    "tris": 10496,
+    "limit": 45000,
+    "kb": 462.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 14,
+    "verdict": "PASS"
+   },
+   "sol_kestrel": {
+    "name": "sol_kestrel",
+    "cls": "vehicle",
+    "tris": 23436,
+    "limit": 45000,
+    "kb": 448.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 14,
+    "verdict": "PASS"
+   }
+  },
+  "kestrel_verdict": "PASS"
+ },
+ "budgets_file": "budgets_3a_with_kestrel.json"
+}

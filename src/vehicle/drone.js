@@ -5,6 +5,7 @@ import {surfaceAt} from '../world/height.js';
 // Separate physics, camera, and input handling from rover
 import * as THREE from 'three';
 import { loadModel, cloneModel } from '../world/assets.js';
+import { DroneView } from '../camera/chase.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export class Drone {
@@ -36,6 +37,7 @@ export class Drone {
     this.cameraPitch = 0.3;
     this.cameraDistance = 12;
     this.cameraSensitivity = 0.003;
+    this.view = new DroneView();
     
     // Input state
     this.inputState = {
@@ -161,6 +163,7 @@ export class Drone {
     // Reset camera angles
     this.cameraYaw = 0;
     this.cameraPitch = 0.3;
+    this.view.resetView();
     
     this.showHUD();
     this.showControls();
@@ -287,7 +290,7 @@ export class Drone {
     }
     
     // Update camera
-    this.updateCamera();
+    this.updateCamera(dt);
     
     // Update speed
     this.speed = this.velocity.length();
@@ -320,27 +323,18 @@ export class Drone {
     }
   }
   
-  updateCamera() {
-    // Calculate target camera position based on yaw and pitch
-    const targetCamX = this.position.x + Math.sin(this.cameraYaw) * Math.cos(this.cameraPitch) * this.cameraDistance;
-    const targetCamY = this.position.y + Math.sin(this.cameraPitch) * this.cameraDistance + 2; // Offset up for better view
-    const targetCamZ = this.position.z + Math.cos(this.cameraYaw) * Math.cos(this.cameraPitch) * this.cameraDistance;
-    
-    // Smooth camera follow with lerp
-    const smoothFactor = 0.12;
-    this.camera.position.x += (targetCamX - this.camera.position.x) * smoothFactor;
-    this.camera.position.y += (targetCamY - this.camera.position.y) * smoothFactor;
-    this.camera.position.z += (targetCamZ - this.camera.position.z) * smoothFactor;
-    
-    // Look at drone with slight offset for better framing
-    const lookTarget = this.position.clone();
-    lookTarget.y += 1; // Look slightly above drone center
-    this.camera.lookAt(lookTarget);
-    
-    // Dynamic FOV based on speed
-    const targetFov = 60 + (this.speed / this.maxSpeed) * 15; // 60-75 FOV range
-    this.camera.fov += (targetFov - this.camera.fov) * 0.05;
-    this.camera.updateProjectionMatrix();
+  updateCamera(dt = 0) {
+    // Frame-rate independent rig (WP-F6): exact exponential followers in DroneView instead
+    // of the old per-frame lerp (0.12 position / 0.05 FOV) that moved at different speeds
+    // at 30 vs 120 Hz. Same target point (yaw/pitch orbit + 2 m up, look 1 m above the
+    // drone, 60–75° by speed) plus speed bank/pitch, distance tuck and shot kick.
+    const v = this.velocity;
+    this.view.step(dt, {
+      x: this.position.x, y: this.position.y, z: this.position.z,
+      cameraYaw: this.cameraYaw, cameraPitch: this.cameraPitch,
+      vx: v.x, vz: v.z, speed: v.length(), maxSpeed: this.maxSpeed,
+    });
+    this.view.apply(this.camera);
   }
   
   showHUD() {

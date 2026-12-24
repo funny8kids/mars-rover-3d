@@ -1,0 +1,2820 @@
+{
+ "schema": "red-starbase.gdd-assets-manifest/v1",
+ "description": "G0-a 精工资产台账：docs/GDD-assets/**/*.glb 的 sha256/字节/tris/verts/材质数/类别/来源 WP/入库方式。",
+ "generated_by": "docs/GDD-assets/build_manifest.py",
+ "scope": "docs/GDD-assets/**/*.glb (46 files)",
+ "parser": "docs/GDD-refs/m14/glb_art_audit.py::asset_stub",
+ "field_notes": {
+  "path": "repo-root-relative path (posix separators)",
+  "source_wp": "third-round G0-a work package id (A1..A8)",
+  "source_member": "third-round swarm member id",
+  "source_path": "byte-identical member output copy under docs/g0a-refs/<member>/out/",
+  "source_report": "member REPORT.md with design/audit/wiring evidence",
+  "category": "hub-shell | hub-prefab | landmark | vehicle | vehicle-lod1 | vehicle-deployed | module | assembly-demo | npc | sign-prefab | sign-kit | budget-fix",
+  "budget_class": "budget class used by the member audit (docs/g0a-refs/.../budgets*.json; m14 defaults where noted)",
+  "integration": "drop-in = overwrite public/assets/<same name>, no code change | needs-wiring = not referenced by src/ yet, see INTEGRATION.md",
+  "drop_in_target": "public/assets/<name>.glb for drop-in assets else null",
+  "sha256": "sha256 of the GLB bytes stored in docs/GDD-assets",
+  "bytes": "file size in bytes",
+  "tris": "triangles from m14 asset_stub (accessor counts summed over meshes/primitives; unique mesh definitions, NOT node-instanced)",
+  "verts": "POSITION accessor count summed over primitives (unique mesh definitions, NOT node-instanced)",
+  "materials": "material count = len(gltf.materials)",
+  "material_names": "material names in glTF order",
+  "prims": "mesh primitive count",
+  "images": "embedded image count",
+  "img_bytes": "embedded image payload bytes",
+  "max_res": "max image width in px",
+  "geo_bytes": "geometry buffer bytes excluding images",
+  "bbox_gltf_min/max": "world-space bbox from POSITION accessor min/max + node transforms (glTF Y-up, metres)",
+  "recentre_shift_xz": "bbox centre x/z = amount src/world/assets.js recentre() subtracts from children; [0,0] means recentre() is a no-op",
+  "verify.source_copy_sha256_match": "docs/GDD-assets copy == docs/g0a-refs/<member>/out copy",
+  "verify.member_reported": "tris/verts/materials reported in the member audit JSON",
+  "verify.m14_parser_matches_member": "asset_stub() output == member-reported values"
+ },
+ "directory_summary": {
+  "note": "payload only: excludes MANIFEST.json / INTEGRATION.md / build_manifest.py",
+  "glb_files": 46,
+  "glb_bytes": 43507748,
+  "other_files": 26,
+  "other_bytes": 21568731,
+  "total_files": 72,
+  "total_bytes": 65076479,
+  "max_file_bytes": 5281328,
+  "max_file_path": "docs/GDD-assets/signs/signs_kit.glb",
+  "files_over_100MB": []
+ },
+ "totals": {
+  "files": 46,
+  "bytes": 43507748,
+  "tris": 393545,
+  "verts": 554439,
+  "materials": 259,
+  "drop_in": 5,
+  "needs_wiring": 41,
+  "source_copy_sha256_match": 46,
+  "m14_parser_matches_member": 46,
+  "by_group": {
+   "hub": {
+    "files": 13,
+    "bytes": 7704356,
+    "tris": 36104,
+    "verts": 50888,
+    "materials": 62,
+    "drop_in": 0,
+    "needs_wiring": 13,
+    "source_wp": [
+     "A1"
+    ],
+    "source_member": [
+     "m2"
+    ]
+   },
+   "crane": {
+    "files": 2,
+    "bytes": 3678320,
+    "tris": 28224,
+    "verts": 29940,
+    "materials": 13,
+    "drop_in": 1,
+    "needs_wiring": 1,
+    "source_wp": [
+     "A5"
+    ],
+    "source_member": [
+     "m16"
+    ]
+   },
+   "vehicles": {
+    "files": 4,
+    "bytes": 3475220,
+    "tris": 87493,
+    "verts": 118872,
+    "materials": 53,
+    "drop_in": 0,
+    "needs_wiring": 4,
+    "source_wp": [
+     "A7",
+     "A8"
+    ],
+    "source_member": [
+     "m10",
+     "m11"
+    ]
+   },
+   "modules": {
+    "files": 3,
+    "bytes": 4037192,
+    "tris": 40080,
+    "verts": 66780,
+    "materials": 39,
+    "drop_in": 0,
+    "needs_wiring": 3,
+    "source_wp": [
+     "A4"
+    ],
+    "source_member": [
+     "m3"
+    ]
+   },
+   "npc": {
+    "files": 16,
+    "bytes": 3445744,
+    "tris": 73096,
+    "verts": 92187,
+    "materials": 48,
+    "drop_in": 0,
+    "needs_wiring": 16,
+    "source_wp": [
+     "A2"
+    ],
+    "source_member": [
+     "m4"
+    ]
+   },
+   "signs": {
+    "files": 4,
+    "bytes": 16492972,
+    "tris": 31940,
+    "verts": 64528,
+    "materials": 4,
+    "drop_in": 0,
+    "needs_wiring": 4,
+    "source_wp": [
+     "A3"
+    ],
+    "source_member": [
+     "m6"
+    ]
+   },
+   "budget-fixes": {
+    "files": 4,
+    "bytes": 4673944,
+    "tris": 96608,
+    "verts": 131244,
+    "materials": 40,
+    "drop_in": 4,
+    "needs_wiring": 0,
+    "source_wp": [
+     "A6"
+    ],
+    "source_member": [
+     "m9"
+    ]
+   }
+  }
+ },
+ "drop_in_ingest": [
+  {
+   "name": "overhead_crane",
+   "candidate": "docs/GDD-assets/crane/overhead_crane.glb",
+   "target": "public/assets/overhead_crane.glb",
+   "candidate_sha256": "90274fcb8a4c67eb49ff6e84452ee9696b87c766ce13d505797c54d74c3e0d95",
+   "target_sha256": "90274fcb8a4c67eb49ff6e84452ee9696b87c766ce13d505797c54d74c3e0d95",
+   "target_bytes": 2157616,
+   "target_matches_candidate": true
+  },
+  {
+   "name": "astronaut",
+   "candidate": "docs/GDD-assets/budget-fixes/astronaut.glb",
+   "target": "public/assets/astronaut.glb",
+   "candidate_sha256": "d787eb1529103acc80a1de8e19dfd9a0dcb2b8fa56d01a7281f0b475180e64c8",
+   "target_sha256": "d787eb1529103acc80a1de8e19dfd9a0dcb2b8fa56d01a7281f0b475180e64c8",
+   "target_bytes": 476952,
+   "target_matches_candidate": true
+  },
+  {
+   "name": "drum_crate",
+   "candidate": "docs/GDD-assets/budget-fixes/drum_crate.glb",
+   "target": "public/assets/drum_crate.glb",
+   "candidate_sha256": "91fea243f9fd0d7e1213deaf0ca9be598228f2be2b2378e3382348bfa63d4234",
+   "target_sha256": "91fea243f9fd0d7e1213deaf0ca9be598228f2be2b2378e3382348bfa63d4234",
+   "target_bytes": 1213448,
+   "target_matches_candidate": true
+  },
+  {
+   "name": "sol_rover",
+   "candidate": "docs/GDD-assets/budget-fixes/sol_rover.glb",
+   "target": "public/assets/sol_rover.glb",
+   "candidate_sha256": "d0fd0b47fc7e7a1ab309594542c3b6a1102c9dfaa62e2efcc47dc6fcc5bfebbd",
+   "target_sha256": "d0fd0b47fc7e7a1ab309594542c3b6a1102c9dfaa62e2efcc47dc6fcc5bfebbd",
+   "target_bytes": 1425688,
+   "target_matches_candidate": true
+  },
+  {
+   "name": "starship_stack",
+   "candidate": "docs/GDD-assets/budget-fixes/starship_stack.glb",
+   "target": "public/assets/starship_stack.glb",
+   "candidate_sha256": "e3a506cb0d7a28e67917762d58cf96626ca57d01c1c368694d31123b5690b151",
+   "target_sha256": "e3a506cb0d7a28e67917762d58cf96626ca57d01c1c368694d31123b5690b151",
+   "target_bytes": 1557856,
+   "target_matches_candidate": true
+  }
+ ],
+ "assets": [
+  {
+   "path": "docs/GDD-assets/hub/hub_ceiling.glb",
+   "group": "hub",
+   "file": "hub_ceiling.glb",
+   "name": "hub_ceiling",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_ceiling.glb",
+   "category": "hub-prefab",
+   "role": "prefab: ceiling",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "0b663f20575c3b45874806c01fdb8e5f8ccb456e29e4790e34d9911dd196e6bb",
+   "bytes": 569284,
+   "tris": 1240,
+   "verts": 1700,
+   "materials": 4,
+   "material_names": [
+    "hub_steel",
+    "hub_wall",
+    "hub_warm",
+    "hub_rubber"
+   ],
+   "prims": 40,
+   "images": 6,
+   "img_bytes": 488044,
+   "max_res": 420,
+   "geo_bytes": 51040,
+   "bbox_gltf_min": [
+    -9.3,
+    -0.28,
+    -6.3
+   ],
+   "bbox_gltf_max": [
+    9.3,
+    0.22,
+    6.3
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.0
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1240,
+     "verts": 1700,
+     "materials": 4
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_console.glb",
+   "group": "hub",
+   "file": "hub_console.glb",
+   "name": "hub_console",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_console.glb",
+   "category": "hub-prefab",
+   "role": "prefab: relay control console",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "06453b3a03dbf5ed2ac850f23484567de97300485ec7e9da1d2075808475e16c",
+   "bytes": 235520,
+   "tris": 2252,
+   "verts": 3034,
+   "materials": 5,
+   "material_names": [
+    "hub_steel",
+    "hub_screen",
+    "hub_amber",
+    "hub_warm",
+    "hub_rubber"
+   ],
+   "prims": 59,
+   "images": 4,
+   "img_bytes": 96814,
+   "max_res": 384,
+   "geo_bytes": 92496,
+   "bbox_gltf_min": [
+    -1.82,
+    0.0,
+    -1.2
+   ],
+   "bbox_gltf_max": [
+    1.82,
+    4.2,
+    0.86
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.17
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 2252,
+     "verts": 3034,
+     "materials": 5
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_duct.glb",
+   "group": "hub",
+   "file": "hub_duct.glb",
+   "name": "hub_duct",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_duct.glb",
+   "category": "hub-prefab",
+   "role": "prefab: ceiling duct",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "cf4268e4bfd2af45c85d03c9484a07bb0d88eeae6a36fb6b7f9e922084a066ea",
+   "bytes": 187936,
+   "tris": 1244,
+   "verts": 2048,
+   "materials": 3,
+   "material_names": [
+    "hub_steel",
+    "hub_rubber",
+    "hub_amber"
+   ],
+   "prims": 59,
+   "images": 3,
+   "img_bytes": 76223,
+   "max_res": 200,
+   "geo_bytes": 65200,
+   "bbox_gltf_min": [
+    -4.2,
+    -0.785,
+    -2.75
+   ],
+   "bbox_gltf_max": [
+    4.2,
+    0.08,
+    1.0
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.875
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1244,
+     "verts": 2048,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_floor.glb",
+   "group": "hub",
+   "file": "hub_floor.glb",
+   "name": "hub_floor",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_floor.glb",
+   "category": "hub-prefab",
+   "role": "prefab: floor deck",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "eb263e7dc846062810aaf29f1bd7ed3422f780a16c8b2ab120efa90f1fe7df77",
+   "bytes": 420264,
+   "tris": 748,
+   "verts": 1296,
+   "materials": 4,
+   "material_names": [
+    "hub_deck",
+    "hub_steel",
+    "hub_rubber",
+    "hub_amber"
+   ],
+   "prims": 41,
+   "images": 6,
+   "img_bytes": 349892,
+   "max_res": 420,
+   "geo_bytes": 39576,
+   "bbox_gltf_min": [
+    -9.0,
+    -0.14,
+    -6.0
+   ],
+   "bbox_gltf_max": [
+    9.0,
+    0.035,
+    6.0
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.0
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 748,
+     "verts": 1296,
+     "materials": 4
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_lights.glb",
+   "group": "hub",
+   "file": "hub_lights.glb",
+   "name": "hub_lights",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_lights.glb",
+   "category": "hub-prefab",
+   "role": "prefab: ceiling lights",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "df7e4aeded5736909609a48957696b0efb5eb895d30352f6c69b6f26a56dc042",
+   "bytes": 190788,
+   "tris": 1652,
+   "verts": 2278,
+   "materials": 3,
+   "material_names": [
+    "hub_steel",
+    "hub_amber",
+    "hub_warm"
+   ],
+   "prims": 54,
+   "images": 3,
+   "img_bytes": 76223,
+   "max_res": 200,
+   "geo_bytes": 71728,
+   "bbox_gltf_min": [
+    -8.95,
+    -1.055,
+    -5.3731
+   ],
+   "bbox_gltf_max": [
+    8.96,
+    0.0005,
+    5.965
+   ],
+   "recentre_shift_xz": [
+    0.005,
+    0.2959
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1652,
+     "verts": 2278,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_lounge.glb",
+   "group": "hub",
+   "file": "hub_lounge.glb",
+   "name": "hub_lounge",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_lounge.glb",
+   "category": "hub-prefab",
+   "role": "prefab: lounge",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "8e4c3a9659ffa5041dfc186ca25cc944a3da533081bf38f5c3bc16bcd8b17965",
+   "bytes": 903528,
+   "tris": 1736,
+   "verts": 2452,
+   "materials": 7,
+   "material_names": [
+    "hub_amber",
+    "hub_steel",
+    "hub_deck",
+    "hub_wall",
+    "hub_warm",
+    "hub_rubber",
+    "hub_screen"
+   ],
+   "prims": 56,
+   "images": 10,
+   "img_bytes": 782304,
+   "max_res": 420,
+   "geo_bytes": 75928,
+   "bbox_gltf_min": [
+    -1.88,
+    0.0,
+    -1.15
+   ],
+   "bbox_gltf_max": [
+    2.27,
+    2.58,
+    0.997
+   ],
+   "recentre_shift_xz": [
+    0.195,
+    -0.0765
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1736,
+     "verts": 2452,
+     "materials": 7
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_planter.glb",
+   "group": "hub",
+   "file": "hub_planter.glb",
+   "name": "hub_planter",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_planter.glb",
+   "category": "hub-prefab",
+   "role": "prefab: planter",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "7b147935eb6840d82fca9726916abeded0f7a55a0113e6e13aff4178a2acea2c",
+   "bytes": 629824,
+   "tris": 1724,
+   "verts": 2784,
+   "materials": 6,
+   "material_names": [
+    "hub_steel",
+    "hub_amber",
+    "hub_warm",
+    "hub_leaf",
+    "hub_rubber",
+    "hub_wall"
+   ],
+   "prims": 89,
+   "images": 6,
+   "img_bytes": 488044,
+   "max_res": 420,
+   "geo_bytes": 75480,
+   "bbox_gltf_min": [
+    -1.5561,
+    0.0,
+    -0.435
+   ],
+   "bbox_gltf_max": [
+    1.546,
+    1.8,
+    0.3367
+   ],
+   "recentre_shift_xz": [
+    -0.005,
+    -0.0491
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1724,
+     "verts": 2784,
+     "materials": 6
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_portal.glb",
+   "group": "hub",
+   "file": "hub_portal.glb",
+   "name": "hub_portal",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_portal.glb",
+   "category": "hub-prefab",
+   "role": "prefab: entrance portal",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "9f0b5e6047b4ff935be877f7b84c38a7d65416b3cad807335f675d5aeb163477",
+   "bytes": 647064,
+   "tris": 1856,
+   "verts": 2772,
+   "materials": 5,
+   "material_names": [
+    "hub_steel",
+    "hub_warm",
+    "hub_amber",
+    "hub_wall",
+    "hub_screen"
+   ],
+   "prims": 64,
+   "images": 7,
+   "img_bytes": 508635,
+   "max_res": 420,
+   "geo_bytes": 87936,
+   "bbox_gltf_min": [
+    -2.5,
+    0.0,
+    -1.77
+   ],
+   "bbox_gltf_max": [
+    2.68,
+    3.935,
+    0.24
+   ],
+   "recentre_shift_xz": [
+    0.09,
+    -0.765
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1856,
+     "verts": 2772,
+     "materials": 5
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_shell_v1.glb",
+   "group": "hub",
+   "file": "hub_shell_v1.glb",
+   "name": "hub_shell_v1",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_shell_v1.glb",
+   "category": "hub-shell",
+   "role": "composite room shell (atrium relay control room 18×12×4.2 m, 8 draw)",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "efffd7e285b29d53007cb39e5ad1aedfb27c6fb321c2f19b8eaa04f7b45cf1c3",
+   "bytes": 1615508,
+   "tris": 18052,
+   "verts": 23452,
+   "materials": 8,
+   "material_names": [
+    "hub_amber",
+    "hub_deck",
+    "hub_leaf",
+    "hub_rubber",
+    "hub_screen",
+    "hub_steel",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "prims": 8,
+   "images": 10,
+   "img_bytes": 782304,
+   "max_res": 420,
+   "geo_bytes": 822984,
+   "bbox_gltf_min": [
+    -9.3,
+    -0.14,
+    -7.92
+   ],
+   "bbox_gltf_max": [
+    9.3,
+    4.42,
+    6.3
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.81
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 18052,
+     "verts": 23452,
+     "materials": 8
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_storage.glb",
+   "group": "hub",
+   "file": "hub_storage.glb",
+   "name": "hub_storage",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_storage.glb",
+   "category": "hub-prefab",
+   "role": "prefab: storage",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "a81d36e4d0fd29b9e0d799d031b079a25331c36d9a6fe3a33803b3bb0b163668",
+   "bytes": 618372,
+   "tris": 1832,
+   "verts": 2796,
+   "materials": 4,
+   "material_names": [
+    "hub_wall",
+    "hub_amber",
+    "hub_steel",
+    "hub_rubber"
+   ],
+   "prims": 55,
+   "images": 6,
+   "img_bytes": 488044,
+   "max_res": 420,
+   "geo_bytes": 87728,
+   "bbox_gltf_min": [
+    -1.635,
+    0.0,
+    -0.77
+   ],
+   "bbox_gltf_max": [
+    1.61,
+    2.23,
+    0.33
+   ],
+   "recentre_shift_xz": [
+    -0.0125,
+    -0.22
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1832,
+     "verts": 2796,
+     "materials": 4
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_walls.glb",
+   "group": "hub",
+   "file": "hub_walls.glb",
+   "name": "hub_walls",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_walls.glb",
+   "category": "hub-prefab",
+   "role": "prefab: walls + door/window openings",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "7c00797aded72552948ece841d32f80bc9b291a7da79be5a05c6c854db8ec19e",
+   "bytes": 641220,
+   "tris": 1708,
+   "verts": 2832,
+   "materials": 4,
+   "material_names": [
+    "hub_steel",
+    "hub_amber",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "prims": 79,
+   "images": 6,
+   "img_bytes": 488044,
+   "max_res": 420,
+   "geo_bytes": 91584,
+   "bbox_gltf_min": [
+    -9.3,
+    0.0,
+    -6.3
+   ],
+   "bbox_gltf_max": [
+    9.3,
+    4.2,
+    6.3
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.0
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1708,
+     "verts": 2832,
+     "materials": 4
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_wayfind.glb",
+   "group": "hub",
+   "file": "hub_wayfind.glb",
+   "name": "hub_wayfind",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_wayfind.glb",
+   "category": "hub-prefab",
+   "role": "prefab: wayfinding lightbox",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "8f47595d988a6679f76faf0cf8b984e00788dd1a094d378aa0bd9fd3273a72e8",
+   "bytes": 455420,
+   "tris": 876,
+   "verts": 1568,
+   "materials": 5,
+   "material_names": [
+    "hub_amber",
+    "hub_steel",
+    "hub_screen",
+    "hub_deck",
+    "hub_warm"
+   ],
+   "prims": 49,
+   "images": 7,
+   "img_bytes": 370483,
+   "max_res": 420,
+   "geo_bytes": 46984,
+   "bbox_gltf_min": [
+    -2.85,
+    0.0,
+    -0.318
+   ],
+   "bbox_gltf_max": [
+    2.85,
+    4.2,
+    0.91
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.296
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 876,
+     "verts": 1568,
+     "materials": 5
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/hub/hub_window.glb",
+   "group": "hub",
+   "file": "hub_window.glb",
+   "name": "hub_window",
+   "source_wp": "A1",
+   "source_member": "m2",
+   "source_report": "docs/g0a-refs/m2/REPORT.md",
+   "source_path": "docs/g0a-refs/m2/out/hub_window.glb",
+   "category": "hub-prefab",
+   "role": "prefab: warm window",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "9cfa4384b9b7e03411988aebc2ed97bdd45e34fc64efb71947136fb1c68d3141",
+   "bytes": 589628,
+   "tris": 1184,
+   "verts": 1876,
+   "materials": 4,
+   "material_names": [
+    "hub_steel",
+    "hub_wall",
+    "hub_amber",
+    "hub_warm"
+   ],
+   "prims": 56,
+   "images": 6,
+   "img_bytes": 488044,
+   "max_res": 420,
+   "geo_bytes": 58336,
+   "bbox_gltf_min": [
+    -3.15,
+    1.375,
+    -0.71
+   ],
+   "bbox_gltf_max": [
+    3.15,
+    3.4759,
+    0.3
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.205
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m2/audit_after.json",
+    "member_reported": {
+     "tris": 1184,
+     "verts": 1876,
+     "materials": 4
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/crane/overhead_crane.glb",
+   "group": "crane",
+   "file": "overhead_crane.glb",
+   "name": "overhead_crane",
+   "source_wp": "A5",
+   "source_member": "m16",
+   "source_report": "docs/g0a-refs/m16/REPORT.md",
+   "source_path": "docs/g0a-refs/m16/out/overhead_crane.glb",
+   "category": "landmark",
+   "role": "LOD0 landmark; drop-in replacement (same filename as old CC0 crane)",
+   "budget_class": "cc0_hero",
+   "integration": "drop-in",
+   "drop_in_target": "public/assets/overhead_crane.glb",
+   "sha256": "90274fcb8a4c67eb49ff6e84452ee9696b87c766ce13d505797c54d74c3e0d95",
+   "bytes": 2157616,
+   "tris": 22780,
+   "verts": 23472,
+   "materials": 7,
+   "material_names": [
+    "crane_decal",
+    "crane_hazard",
+    "crane_rubber",
+    "crane_steel",
+    "light_amber",
+    "overhead_crane",
+    "overhead_crane_trim"
+   ],
+   "prims": 7,
+   "images": 6,
+   "img_bytes": 1355574,
+   "max_res": 512,
+   "geo_bytes": 794136,
+   "bbox_gltf_min": [
+    -6.245,
+    -3.91,
+    -2.0
+   ],
+   "bbox_gltf_max": [
+    6.245,
+    1.22,
+    2.0
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.0
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m16/audit/after_lod0.json",
+    "member_reported": {
+     "tris": 22780,
+     "verts": 23472,
+     "materials": 7
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/crane/overhead_crane_lod1.glb",
+   "group": "crane",
+   "file": "overhead_crane_lod1.glb",
+   "name": "overhead_crane_lod1",
+   "source_wp": "A5",
+   "source_member": "m16",
+   "source_report": "docs/g0a-refs/m16/REPORT.md",
+   "source_path": "docs/g0a-refs/m16/out/overhead_crane_lod1.glb",
+   "category": "landmark",
+   "role": "LOD1 (5,444 tris = 23.9% of LOD0); not referenced by src/ (G0-b LOD band)",
+   "budget_class": "prop_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "c6a78a0aaaa4344c20d07fed973cfb4af14628a167d016b8d40fcaa9625b6e3f",
+   "bytes": 1520704,
+   "tris": 5444,
+   "verts": 6468,
+   "materials": 6,
+   "material_names": [
+    "crane_hazard",
+    "crane_rubber",
+    "crane_steel",
+    "light_amber",
+    "overhead_crane",
+    "overhead_crane_trim"
+   ],
+   "prims": 6,
+   "images": 5,
+   "img_bytes": 1295657,
+   "max_res": 512,
+   "geo_bytes": 218264,
+   "bbox_gltf_min": [
+    -6.245,
+    -3.91,
+    -2.0
+   ],
+   "bbox_gltf_max": [
+    6.245,
+    1.22,
+    2.0
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.0
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m16/audit/after_lod1.json",
+    "member_reported": {
+     "tris": 5444,
+     "verts": 6468,
+     "materials": 6
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/vehicles/sol_kestrel.glb",
+   "group": "vehicles",
+   "file": "sol_kestrel.glb",
+   "name": "sol_kestrel",
+   "source_wp": "A7",
+   "source_member": "m11",
+   "source_report": "docs/g0a-refs/m11/REPORT.md",
+   "source_path": "docs/g0a-refs/m11/out/sol_kestrel.glb",
+   "category": "vehicle",
+   "role": "KS-2 Kestrel 4-wheel race hero (23,436 unique tris; 4 wheelpivots)",
+   "budget_class": "vehicle",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "971e916a0506de7506954e36ba553886b2a89c605e7a201fd7ffff44cdb6f09d",
+   "bytes": 458296,
+   "tris": 23436,
+   "verts": 12442,
+   "materials": 14,
+   "material_names": [
+    "sol_alloy",
+    "sol_graphite",
+    "sol_seal",
+    "sol_boost",
+    "sol_orange",
+    "sol_ivory",
+    "sol_nav",
+    "sol_lamp",
+    "sol_stripe",
+    "sol_cell",
+    "sol_link",
+    "sol_glass",
+    "sol_brake",
+    "sol_tyre"
+   ],
+   "prims": 22,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 439224,
+   "bbox_gltf_min": [
+    -1.008,
+    0.0008,
+    -1.4365
+   ],
+   "bbox_gltf_max": [
+    1.008,
+    1.6267,
+    1.4258
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.0054
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m11/audit/kestrel_audit.json",
+    "member_reported": {
+     "tris": 23436,
+     "verts": 12442,
+     "materials": 14
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/vehicles/sol_mule.glb",
+   "group": "vehicles",
+   "file": "sol_mule.glb",
+   "name": "sol_mule",
+   "source_wp": "A8",
+   "source_member": "m10",
+   "source_report": "docs/g0a-refs/m10/REPORT.md",
+   "source_path": "docs/g0a-refs/m10/out/sol_mule.glb",
+   "category": "vehicle",
+   "role": "M-2 6-wheel cargo hero (LOD0; 6 wheelpivots, 9 slot anchors, 7 hardpoints)",
+   "budget_class": "vehicle",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "67e970422a368657aa0fcddc0298890fb238c538f9024e5ebe9657411f36e11e",
+   "bytes": 1170196,
+   "tris": 25732,
+   "verts": 41100,
+   "materials": 13,
+   "material_names": [
+    "sol_case",
+    "sol_graphite",
+    "sol_alloy",
+    "sol_orange",
+    "sol_stripe",
+    "sol_ivory",
+    "sol_seal",
+    "sol_cell",
+    "sol_glass",
+    "sol_nav",
+    "sol_lamp",
+    "sol_brake",
+    "sol_tyre"
+   ],
+   "prims": 40,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 1139616,
+   "bbox_gltf_min": [
+    -1.416,
+    -0.001,
+    -2.698
+   ],
+   "bbox_gltf_max": [
+    1.416,
+    2.2984,
+    2.697
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.0005
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m10/audit/sol_mule_after.json",
+    "member_reported": {
+     "tris": 25732,
+     "verts": 41100,
+     "materials": 13
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/vehicles/sol_mule_deployed.glb",
+   "group": "vehicles",
+   "file": "sol_mule_deployed.glb",
+   "name": "sol_mule_deployed",
+   "source_wp": "A8",
+   "source_member": "m10",
+   "source_report": "docs/g0a-refs/m10/REPORT.md",
+   "source_path": "docs/g0a-refs/m10/out/sol_mule_deployed.glb",
+   "category": "vehicle-deployed",
+   "role": "M-2 crane deployed work pose (envelope demo; not for driving)",
+   "budget_class": "vehicle",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "91d7cfed21feb75303d7e6c92584b87a84e60179df8f2908851961da52762d38",
+   "bytes": 1170228,
+   "tris": 25732,
+   "verts": 41100,
+   "materials": 13,
+   "material_names": [
+    "sol_case",
+    "sol_graphite",
+    "sol_alloy",
+    "sol_orange",
+    "sol_stripe",
+    "sol_ivory",
+    "sol_seal",
+    "sol_cell",
+    "sol_glass",
+    "sol_nav",
+    "sol_lamp",
+    "sol_brake",
+    "sol_tyre"
+   ],
+   "prims": 40,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 1139616,
+   "bbox_gltf_min": [
+    -1.416,
+    -0.001,
+    -2.7719
+   ],
+   "bbox_gltf_max": [
+    1.416,
+    3.1941,
+    2.697
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.0374
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m10/audit/sol_mule_after.json",
+    "member_reported": {
+     "tris": 25732,
+     "verts": 41100,
+     "materials": 13
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/vehicles/sol_mule_lod1.glb",
+   "group": "vehicles",
+   "file": "sol_mule_lod1.glb",
+   "name": "sol_mule_lod1",
+   "source_wp": "A8",
+   "source_member": "m10",
+   "source_report": "docs/g0a-refs/m10/REPORT.md",
+   "source_path": "docs/g0a-refs/m10/out/sol_mule_lod1.glb",
+   "category": "vehicle-lod1",
+   "role": "M-2 LOD1 (12,593 mesh-def tris)",
+   "budget_class": "vehicle",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "490422dca1dabf5cd430b1899739837bdceb82b9991802758a002d7fde9ec12f",
+   "bytes": 676500,
+   "tris": 12593,
+   "verts": 24230,
+   "materials": 13,
+   "material_names": [
+    "sol_case",
+    "sol_graphite",
+    "sol_alloy",
+    "sol_orange",
+    "sol_stripe",
+    "sol_ivory",
+    "sol_seal",
+    "sol_cell",
+    "sol_glass",
+    "sol_nav",
+    "sol_lamp",
+    "sol_brake",
+    "sol_tyre"
+   ],
+   "prims": 75,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 628968,
+   "bbox_gltf_min": [
+    -1.416,
+    -0.001,
+    -2.698
+   ],
+   "bbox_gltf_max": [
+    1.416,
+    2.3007,
+    2.6978
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.0001
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m10/audit/sol_mule_after.json",
+    "member_reported": {
+     "tris": 12593,
+     "verts": 24230,
+     "materials": 13
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/modules/a4_fit_t8.glb",
+   "group": "modules",
+   "file": "a4_fit_t8.glb",
+   "name": "a4_fit_t8",
+   "source_wp": "A4",
+   "source_member": "m3",
+   "source_report": "docs/g0a-refs/m3/REPORT.md",
+   "source_path": "docs/g0a-refs/m3/out/a4_fit_t8.glb",
+   "category": "assembly-demo",
+   "role": "T-8 + cargo pod + winch assembly fit-check demo (reference only, not a runtime asset)",
+   "budget_class": "n/a (fit-check demo, not gated)",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "a1b3911356474e59fae200c17372d0296ee6e7dc64c725fd8a6cdb68bc0dfdab",
+   "bytes": 2407824,
+   "tris": 35286,
+   "verts": 59602,
+   "materials": 27,
+   "material_names": [
+    "a4_decal",
+    "a4_crew_frame",
+    "a4_crew_paint",
+    "a4_drum_yellow",
+    "a4_emissive_led",
+    "a4_tap_iron",
+    "sol_graphite",
+    "sol_seal",
+    "sol_alloy",
+    "sol_orange",
+    "sol_ivory",
+    "sol_nav",
+    "sol_brake",
+    "sol_lamp",
+    "sol_glass",
+    "sol_cell",
+    "sol_link",
+    "sol_boost",
+    "sol_stripe",
+    "sol_case",
+    "sol_tyre",
+    "a4_crew_frame.001",
+    "a4_crew_paint.001",
+    "a4_drum_yellow.001",
+    "a4_emissive_led.001",
+    "a4_tap_iron.001",
+    "a4_decal.001"
+   ],
+   "prims": 31,
+   "images": 13,
+   "img_bytes": 677346,
+   "max_res": 1024,
+   "geo_bytes": 1699548,
+   "bbox_gltf_min": [
+    -1.2865,
+    0.0014,
+    -2.458
+   ],
+   "bbox_gltf_max": [
+    1.2865,
+    1.9395,
+    3.0561
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.299
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m3/out/audit_a4_after.json",
+    "member_reported": {
+     "tris": 35286,
+     "verts": 59602,
+     "materials": 27
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/modules/cargo_pod.glb",
+   "group": "modules",
+   "file": "cargo_pod.glb",
+   "name": "cargo_pod",
+   "source_wp": "A4",
+   "source_member": "m3",
+   "source_report": "docs/g0a-refs/m3/REPORT.md",
+   "source_path": "docs/g0a-refs/m3/out/cargo_pod.glb",
+   "category": "module",
+   "role": "cargo pod module (T-8 hp_bed mount)",
+   "budget_class": "a4_module",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "15dad8fed417bc47eb2504e315614a97d1b509bf0e09acdfc0ca0d0b663ff1a6",
+   "bytes": 811864,
+   "tris": 2440,
+   "verts": 3494,
+   "materials": 6,
+   "material_names": [
+    "a4_decal",
+    "a4_crew_frame",
+    "a4_crew_paint",
+    "a4_drum_yellow",
+    "a4_emissive_led",
+    "a4_tap_iron"
+   ],
+   "prims": 6,
+   "images": 13,
+   "img_bytes": 677346,
+   "max_res": 1024,
+   "geo_bytes": 126256,
+   "bbox_gltf_min": [
+    -0.6985,
+    0.0,
+    -0.554
+   ],
+   "bbox_gltf_max": [
+    0.6985,
+    0.8645,
+    0.562
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.004
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m3/out/audit_a4_after.json",
+    "member_reported": {
+     "tris": 2440,
+     "verts": 3494,
+     "materials": 6
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/modules/winch_module.glb",
+   "group": "modules",
+   "file": "winch_module.glb",
+   "name": "winch_module",
+   "source_wp": "A4",
+   "source_member": "m3",
+   "source_report": "docs/g0a-refs/m3/REPORT.md",
+   "source_path": "docs/g0a-refs/m3/out/winch_module.glb",
+   "category": "module",
+   "role": "winch module (32 kN / 20 m class)",
+   "budget_class": "a4_module",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "3c39c4ef41148ff990e8051acde722c8d06eba59df5e55c37ea834b23c44c7ef",
+   "bytes": 817504,
+   "tris": 2354,
+   "verts": 3684,
+   "materials": 6,
+   "material_names": [
+    "a4_crew_frame",
+    "a4_crew_paint",
+    "a4_drum_yellow",
+    "a4_emissive_led",
+    "a4_tap_iron",
+    "a4_decal"
+   ],
+   "prims": 6,
+   "images": 13,
+   "img_bytes": 677346,
+   "max_res": 1024,
+   "geo_bytes": 131820,
+   "bbox_gltf_min": [
+    -0.486,
+    -0.1692,
+    -0.108
+   ],
+   "bbox_gltf_max": [
+    0.506,
+    0.26,
+    0.5561
+   ],
+   "recentre_shift_xz": [
+    0.01,
+    0.2241
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m3/out/audit_a4_after.json",
+    "member_reported": {
+     "tris": 2354,
+     "verts": 3684,
+     "materials": 6
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_carry_engineer_lod0.glb",
+   "group": "npc",
+   "file": "npc_carry_engineer_lod0.glb",
+   "name": "npc_carry_engineer_lod0",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_carry_engineer_lod0.glb",
+   "category": "npc",
+   "role": "NPC carry engineer lod0",
+   "budget_class": "npc_lod0",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "3e315a8391f04187ef1d83132acc2fa48b3cd6ee7cec6cbe4791ceb1ae179632",
+   "bytes": 345164,
+   "tris": 7436,
+   "verts": 9278,
+   "materials": 3,
+   "material_names": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 341512,
+   "bbox_gltf_min": [
+    -0.3595,
+    0.0,
+    -0.436
+   ],
+   "bbox_gltf_max": [
+    0.3595,
+    1.7322,
+    0.225
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.1055
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 7436,
+     "verts": 9278,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_carry_engineer_lod1.glb",
+   "group": "npc",
+   "file": "npc_carry_engineer_lod1.glb",
+   "name": "npc_carry_engineer_lod1",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_carry_engineer_lod1.glb",
+   "category": "npc",
+   "role": "NPC carry engineer lod1",
+   "budget_class": "npc_lod1",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "dbe68ee534e582b00101b9202b6fc5e5404de3803f433c6f1f4b34514f5f6b61",
+   "bytes": 76908,
+   "tris": 1708,
+   "verts": 1974,
+   "materials": 3,
+   "material_names": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 73416,
+   "bbox_gltf_min": [
+    -0.3555,
+    0.0,
+    -0.43
+   ],
+   "bbox_gltf_max": [
+    0.3555,
+    1.7342,
+    0.221
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.1045
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 1708,
+     "verts": 1974,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_carry_miner_lod0.glb",
+   "group": "npc",
+   "file": "npc_carry_miner_lod0.glb",
+   "name": "npc_carry_miner_lod0",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_carry_miner_lod0.glb",
+   "category": "npc",
+   "role": "NPC carry miner lod0",
+   "budget_class": "npc_lod0",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "c65d01ed2ae5285a822f324a6ad3358cf3616bad1c856e779c3d949a67e6f413",
+   "bytes": 364488,
+   "tris": 7652,
+   "verts": 9842,
+   "materials": 3,
+   "material_names": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 360856,
+   "bbox_gltf_min": [
+    -0.3595,
+    0.0,
+    -0.436
+   ],
+   "bbox_gltf_max": [
+    0.3595,
+    1.7418,
+    0.265
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.0855
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 7652,
+     "verts": 9842,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_carry_miner_lod1.glb",
+   "group": "npc",
+   "file": "npc_carry_miner_lod1.glb",
+   "name": "npc_carry_miner_lod1",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_carry_miner_lod1.glb",
+   "category": "npc",
+   "role": "NPC carry miner lod1",
+   "budget_class": "npc_lod1",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "6e68ad592a327a4d7ab207530f13144b96c7aa66c9c76c58851cc34702af18a5",
+   "bytes": 92340,
+   "tris": 1852,
+   "verts": 2428,
+   "materials": 3,
+   "material_names": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 88808,
+   "bbox_gltf_min": [
+    -0.3555,
+    0.0,
+    -0.43
+   ],
+   "bbox_gltf_max": [
+    0.3555,
+    1.7418,
+    0.255
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.0875
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 1852,
+     "verts": 2428,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_point_engineer_lod0.glb",
+   "group": "npc",
+   "file": "npc_point_engineer_lod0.glb",
+   "name": "npc_point_engineer_lod0",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_point_engineer_lod0.glb",
+   "category": "npc",
+   "role": "NPC point engineer lod0",
+   "budget_class": "npc_lod0",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "b2ec7ff1914704988565c63c7d0ba3a4681bb00da115546fbf6997d56ee109da",
+   "bytes": 329552,
+   "tris": 7128,
+   "verts": 8848,
+   "materials": 3,
+   "material_names": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 325904,
+   "bbox_gltf_min": [
+    -0.3228,
+    0.0,
+    -0.7531
+   ],
+   "bbox_gltf_max": [
+    0.2895,
+    1.7505,
+    0.1792
+   ],
+   "recentre_shift_xz": [
+    -0.0166,
+    -0.2869
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 7128,
+     "verts": 8848,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_point_engineer_lod1.glb",
+   "group": "npc",
+   "file": "npc_point_engineer_lod1.glb",
+   "name": "npc_point_engineer_lod1",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_point_engineer_lod1.glb",
+   "category": "npc",
+   "role": "NPC point engineer lod1",
+   "budget_class": "npc_lod1",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "87fdeeb2a19bc0003c6eb5c0cdff82b99767a4d1649345c2f6327b91c6768e08",
+   "bytes": 76640,
+   "tris": 1664,
+   "verts": 1974,
+   "materials": 3,
+   "material_names": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 73152,
+   "bbox_gltf_min": [
+    -0.3228,
+    0.0,
+    -0.7511
+   ],
+   "bbox_gltf_max": [
+    0.2896,
+    1.7513,
+    0.1792
+   ],
+   "recentre_shift_xz": [
+    -0.0166,
+    -0.2859
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 1664,
+     "verts": 1974,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_point_miner_lod0.glb",
+   "group": "npc",
+   "file": "npc_point_miner_lod0.glb",
+   "name": "npc_point_miner_lod0",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_point_miner_lod0.glb",
+   "category": "npc",
+   "role": "NPC point miner lod0",
+   "budget_class": "npc_lod0",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "49f27a8faec1c5e8c3fab3667ab9b4617878b31319e3225d6e4d4023fcdc65da",
+   "bytes": 351952,
+   "tris": 7344,
+   "verts": 9508,
+   "materials": 3,
+   "material_names": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 348320,
+   "bbox_gltf_min": [
+    -0.3228,
+    0.0,
+    -0.7531
+   ],
+   "bbox_gltf_max": [
+    0.2895,
+    1.7603,
+    0.203
+   ],
+   "recentre_shift_xz": [
+    -0.0166,
+    -0.2751
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 7344,
+     "verts": 9508,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_point_miner_lod1.glb",
+   "group": "npc",
+   "file": "npc_point_miner_lod1.glb",
+   "name": "npc_point_miner_lod1",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_point_miner_lod1.glb",
+   "category": "npc",
+   "role": "NPC point miner lod1",
+   "budget_class": "npc_lod1",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "10eaf1c51197d13b113eafafe0b7c2de72af3f62adecf3d44862b4424acfed73",
+   "bytes": 90536,
+   "tris": 1808,
+   "verts": 2380,
+   "materials": 3,
+   "material_names": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 87008,
+   "bbox_gltf_min": [
+    -0.3228,
+    0.0,
+    -0.7511
+   ],
+   "bbox_gltf_max": [
+    0.2896,
+    1.7603,
+    0.193
+   ],
+   "recentre_shift_xz": [
+    -0.0166,
+    -0.2791
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 1808,
+     "verts": 2380,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_stand_engineer_lod0.glb",
+   "group": "npc",
+   "file": "npc_stand_engineer_lod0.glb",
+   "name": "npc_stand_engineer_lod0",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_stand_engineer_lod0.glb",
+   "category": "npc",
+   "role": "NPC stand engineer lod0",
+   "budget_class": "npc_lod0",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "49a3a3a5a20eb2fb57d1df3b46e25bffebe80653578b83e6f91d9160029419ee",
+   "bytes": 337288,
+   "tris": 7392,
+   "verts": 9040,
+   "materials": 3,
+   "material_names": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 333632,
+   "bbox_gltf_min": [
+    -0.3032,
+    0.0,
+    -0.2044
+   ],
+   "bbox_gltf_max": [
+    0.3127,
+    1.7608,
+    0.189
+   ],
+   "recentre_shift_xz": [
+    0.0047,
+    -0.0077
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 7392,
+     "verts": 9040,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_stand_engineer_lod1.glb",
+   "group": "npc",
+   "file": "npc_stand_engineer_lod1.glb",
+   "name": "npc_stand_engineer_lod1",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_stand_engineer_lod1.glb",
+   "category": "npc",
+   "role": "NPC stand engineer lod1",
+   "budget_class": "npc_lod1",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "72c4ae8cb9858c5dda95912b025f9a12d83fdb2d9e16b28809b859a413b315fc",
+   "bytes": 76904,
+   "tris": 1708,
+   "verts": 1974,
+   "materials": 3,
+   "material_names": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 73416,
+   "bbox_gltf_min": [
+    -0.3032,
+    0.0,
+    -0.2044
+   ],
+   "bbox_gltf_max": [
+    0.3127,
+    1.7612,
+    0.185
+   ],
+   "recentre_shift_xz": [
+    0.0047,
+    -0.0097
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 1708,
+     "verts": 1974,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_stand_miner_lod0.glb",
+   "group": "npc",
+   "file": "npc_stand_miner_lod0.glb",
+   "name": "npc_stand_miner_lod0",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_stand_miner_lod0.glb",
+   "category": "npc",
+   "role": "NPC stand miner lod0",
+   "budget_class": "npc_lod0",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "44f34566ee67d7e0e1efc01557288e9edb150a71c28e85e1bb637fa005fb24a9",
+   "bytes": 362944,
+   "tris": 7608,
+   "verts": 9802,
+   "materials": 3,
+   "material_names": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 359312,
+   "bbox_gltf_min": [
+    -0.3032,
+    0.0,
+    -0.2044
+   ],
+   "bbox_gltf_max": [
+    0.3127,
+    1.7707,
+    0.229
+   ],
+   "recentre_shift_xz": [
+    0.0047,
+    0.0123
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 7608,
+     "verts": 9802,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_stand_miner_lod1.glb",
+   "group": "npc",
+   "file": "npc_stand_miner_lod1.glb",
+   "name": "npc_stand_miner_lod1",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_stand_miner_lod1.glb",
+   "category": "npc",
+   "role": "NPC stand miner lod1",
+   "budget_class": "npc_lod1",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "0b5ac2a66a7e66294f4ea1a984ee209f27c92976b916fc36345e002e1b4ec13c",
+   "bytes": 92276,
+   "tris": 1852,
+   "verts": 2426,
+   "materials": 3,
+   "material_names": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 88744,
+   "bbox_gltf_min": [
+    -0.3032,
+    0.0,
+    -0.2044
+   ],
+   "bbox_gltf_max": [
+    0.3127,
+    1.7707,
+    0.219
+   ],
+   "recentre_shift_xz": [
+    0.0047,
+    0.0073
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 1852,
+     "verts": 2426,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_wave_engineer_lod0.glb",
+   "group": "npc",
+   "file": "npc_wave_engineer_lod0.glb",
+   "name": "npc_wave_engineer_lod0",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_wave_engineer_lod0.glb",
+   "category": "npc",
+   "role": "NPC wave engineer lod0",
+   "budget_class": "npc_lod0",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "93dc860ef8016652c59b684d2f0c7158e772de06eefe4a5f94d2decce5263bbc",
+   "bytes": 329548,
+   "tris": 7128,
+   "verts": 8848,
+   "materials": 3,
+   "material_names": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 325904,
+   "bbox_gltf_min": [
+    -0.3945,
+    0.0,
+    -0.2147
+   ],
+   "bbox_gltf_max": [
+    0.4127,
+    2.0325,
+    0.185
+   ],
+   "recentre_shift_xz": [
+    0.0091,
+    -0.0149
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 7128,
+     "verts": 8848,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_wave_engineer_lod1.glb",
+   "group": "npc",
+   "file": "npc_wave_engineer_lod1.glb",
+   "name": "npc_wave_engineer_lod1",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_wave_engineer_lod1.glb",
+   "category": "npc",
+   "role": "NPC wave engineer lod1",
+   "budget_class": "npc_lod1",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "78bb9cec2ba8ef5d737b1973fa5e3e35416ff6b0ca7ae219783c714bf14420fa",
+   "bytes": 76632,
+   "tris": 1664,
+   "verts": 1974,
+   "materials": 3,
+   "material_names": [
+    "npc_eng_cloth",
+    "npc_eng_gear",
+    "npc_eng_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 73152,
+   "bbox_gltf_min": [
+    -0.39,
+    0.0,
+    -0.2147
+   ],
+   "bbox_gltf_max": [
+    0.4127,
+    2.0313,
+    0.181
+   ],
+   "recentre_shift_xz": [
+    0.0113,
+    -0.0169
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 1664,
+     "verts": 1974,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_wave_miner_lod0.glb",
+   "group": "npc",
+   "file": "npc_wave_miner_lod0.glb",
+   "name": "npc_wave_miner_lod0",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_wave_miner_lod0.glb",
+   "category": "npc",
+   "role": "NPC wave miner lod0",
+   "budget_class": "npc_lod0",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "1fe7bbeea21cb9ef159cd38c1a8ecea3df60dc38f3da7f6ee72606ca289201a8",
+   "bytes": 352040,
+   "tris": 7344,
+   "verts": 9511,
+   "materials": 3,
+   "material_names": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 348416,
+   "bbox_gltf_min": [
+    -0.3945,
+    0.0,
+    -0.2147
+   ],
+   "bbox_gltf_max": [
+    0.4127,
+    2.0325,
+    0.225
+   ],
+   "recentre_shift_xz": [
+    0.0091,
+    0.0052
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 7344,
+     "verts": 9511,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/npc/npc_wave_miner_lod1.glb",
+   "group": "npc",
+   "file": "npc_wave_miner_lod1.glb",
+   "name": "npc_wave_miner_lod1",
+   "source_wp": "A2",
+   "source_member": "m4",
+   "source_report": "docs/g0a-refs/m4/REPORT.md",
+   "source_path": "docs/g0a-refs/m4/out/npc_wave_miner_lod1.glb",
+   "category": "npc",
+   "role": "NPC wave miner lod1",
+   "budget_class": "npc_lod1",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "2df3b6e7f26bed3117552796cfd80fbd69f4043e0903a4fc4f1398551848651c",
+   "bytes": 90532,
+   "tris": 1808,
+   "verts": 2380,
+   "materials": 3,
+   "material_names": [
+    "npc_min_cloth",
+    "npc_min_gear",
+    "npc_min_skin"
+   ],
+   "prims": 3,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 87008,
+   "bbox_gltf_min": [
+    -0.39,
+    0.0,
+    -0.2147
+   ],
+   "bbox_gltf_max": [
+    0.4127,
+    2.0313,
+    0.215
+   ],
+   "recentre_shift_xz": [
+    0.0113,
+    0.0001
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m4/audit/npc_audit.json",
+    "member_reported": {
+     "tris": 1808,
+     "verts": 2380,
+     "materials": 3
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/signs/sign_panel.glb",
+   "group": "signs",
+   "file": "sign_panel.glb",
+   "name": "sign_panel",
+   "source_wp": "A3",
+   "source_member": "m6",
+   "source_report": "docs/g0a-refs/m6/REPORT.md",
+   "source_path": "docs/g0a-refs/m6/out/sign_panel.glb",
+   "category": "sign-prefab",
+   "role": "7.831×1.069 m front sign prefab (zh); matches districts.js:117 plane",
+   "budget_class": "sign_prefab",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "1955fec29496368f7cfaf24df6e387e69cbd29b1b1e359b03e12b744694bebf8",
+   "bytes": 3737168,
+   "tris": 2520,
+   "verts": 5092,
+   "materials": 1,
+   "material_names": [
+    "sign_panel"
+   ],
+   "prims": 1,
+   "images": 1,
+   "img_bytes": 3557571,
+   "max_res": 2048,
+   "geo_bytes": 178064,
+   "bbox_gltf_min": [
+    -4.0265,
+    -0.945,
+    -0.5704
+   ],
+   "bbox_gltf_max": [
+    4.0265,
+    0.7176,
+    0.0
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.2852
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m6/audit/after.json",
+    "member_reported": {
+     "tris": 2520,
+     "verts": 5092,
+     "materials": 1
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/signs/sign_panel_en.glb",
+   "group": "signs",
+   "file": "sign_panel_en.glb",
+   "name": "sign_panel_en",
+   "source_wp": "A3",
+   "source_member": "m6",
+   "source_report": "docs/g0a-refs/m6/REPORT.md",
+   "source_path": "docs/g0a-refs/m6/out/sign_panel_en.glb",
+   "category": "sign-prefab",
+   "role": "sign_panel with English UV strip (16 bytes differ, same geometry)",
+   "budget_class": "sign_prefab",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "b49d292b4c840674a871118a4691188ef40a5bc9119f43aba8782dc1f836abb7",
+   "bytes": 3737176,
+   "tris": 2520,
+   "verts": 5092,
+   "materials": 1,
+   "material_names": [
+    "sign_panel"
+   ],
+   "prims": 1,
+   "images": 1,
+   "img_bytes": 3557571,
+   "max_res": 2048,
+   "geo_bytes": 178064,
+   "bbox_gltf_min": [
+    -4.0265,
+    -0.945,
+    -0.5704
+   ],
+   "bbox_gltf_max": [
+    4.0265,
+    0.7176,
+    0.0
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.2852
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m6/audit/after.json",
+    "member_reported": {
+     "tris": 2520,
+     "verts": 5092,
+     "materials": 1
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/signs/signs_kit.glb",
+   "group": "signs",
+   "file": "signs_kit.glb",
+   "name": "signs_kit",
+   "source_wp": "A3",
+   "source_member": "m6",
+   "source_report": "docs/g0a-refs/m6/REPORT.md",
+   "source_path": "docs/g0a-refs/m6/out/signs_kit.glb",
+   "category": "sign-kit",
+   "role": "9-sign display/batch kit (459 parts -> 1 mesh); not for per-sign runtime placement",
+   "budget_class": "sign_kit",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "f3e393b465cbe96c4a5216c465577885e7b89a38af977e8f4b21f5a816d0f6e7",
+   "bytes": 5281328,
+   "tris": 24380,
+   "verts": 49248,
+   "materials": 1,
+   "material_names": [
+    "sign_panel"
+   ],
+   "prims": 1,
+   "images": 1,
+   "img_bytes": 3557571,
+   "max_res": 2048,
+   "geo_bytes": 1722216,
+   "bbox_gltf_min": [
+    -4.4185,
+    0.0,
+    -1.6601
+   ],
+   "bbox_gltf_max": [
+    4.4185,
+    10.6,
+    0.28
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.69
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m6/audit/after.json",
+    "member_reported": {
+     "tris": 24380,
+     "verts": 49248,
+     "materials": 1
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/signs/storm_panel.glb",
+   "group": "signs",
+   "file": "storm_panel.glb",
+   "name": "storm_panel",
+   "source_wp": "A3",
+   "source_member": "m6",
+   "source_report": "docs/g0a-refs/m6/REPORT.md",
+   "source_path": "docs/g0a-refs/m6/out/storm_panel.glb",
+   "category": "sign-prefab",
+   "role": "1.2×0.6 m storm-warning level sign prefab",
+   "budget_class": "sign_prefab",
+   "integration": "needs-wiring",
+   "drop_in_target": null,
+   "sha256": "84b00122effe9b5fb71fa7f5fa2962342711f3a6b8d6f36ad8c1059738ed5ade",
+   "bytes": 3737300,
+   "tris": 2520,
+   "verts": 5096,
+   "materials": 1,
+   "material_names": [
+    "sign_panel"
+   ],
+   "prims": 1,
+   "images": 1,
+   "img_bytes": 3557571,
+   "max_res": 2048,
+   "geo_bytes": 178192,
+   "bbox_gltf_min": [
+    -0.6623,
+    -0.5304,
+    -0.3201
+   ],
+   "bbox_gltf_max": [
+    0.6623,
+    0.4028,
+    0.0
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    -0.16
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m6/audit/after.json",
+    "member_reported": {
+     "tris": 2520,
+     "verts": 5096,
+     "materials": 1
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/budget-fixes/astronaut.glb",
+   "group": "budget-fixes",
+   "file": "astronaut.glb",
+   "name": "astronaut",
+   "source_wp": "A6",
+   "source_member": "m9",
+   "source_report": "docs/g0a-refs/m9/REPORT.md",
+   "source_path": "docs/g0a-refs/m9/out/astronaut.glb",
+   "category": "budget-fix",
+   "role": "drop-in replacement: 48,610 -> 11,428 tris (8 materials, 101 nodes unchanged)",
+   "budget_class": "npc",
+   "integration": "drop-in",
+   "drop_in_target": "public/assets/astronaut.glb",
+   "sha256": "d787eb1529103acc80a1de8e19dfd9a0dcb2b8fa56d01a7281f0b475180e64c8",
+   "bytes": 476952,
+   "tris": 11428,
+   "verts": 14984,
+   "materials": 8,
+   "material_names": [
+    "dark_panel",
+    "steel",
+    "light_cyan",
+    "hull_warm",
+    "hull_white",
+    "glass_pane",
+    "acc_orange",
+    "visor_gold"
+   ],
+   "prims": 100,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 407296,
+   "bbox_gltf_min": [
+    -0.4157,
+    0.001,
+    -0.4355
+   ],
+   "bbox_gltf_max": [
+    0.4112,
+    1.8914,
+    0.2433
+   ],
+   "recentre_shift_xz": [
+    -0.0023,
+    -0.0961
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m9/audits/after_four.json",
+    "member_reported": {
+     "tris": 11428,
+     "verts": 14984,
+     "materials": 8
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/budget-fixes/drum_crate.glb",
+   "group": "budget-fixes",
+   "file": "drum_crate.glb",
+   "name": "drum_crate",
+   "source_wp": "A6",
+   "source_member": "m9",
+   "source_report": "docs/g0a-refs/m9/REPORT.md",
+   "source_path": "docs/g0a-refs/m9/out/drum_crate.glb",
+   "category": "budget-fix",
+   "role": "drop-in replacement: tex 16.24 -> 5.73 MB raw RGBA; 11,664 tris unchanged",
+   "budget_class": "small_prop",
+   "integration": "drop-in",
+   "drop_in_target": "public/assets/drum_crate.glb",
+   "sha256": "91fea243f9fd0d7e1213deaf0ca9be598228f2be2b2378e3382348bfa63d4234",
+   "bytes": 1213448,
+   "tris": 11664,
+   "verts": 11826,
+   "materials": 7,
+   "material_names": [
+    "drum_yellow",
+    "steel",
+    "tap_iron",
+    "crate_dial",
+    "gate_dark",
+    "cryo_placard",
+    "crate_valve"
+   ],
+   "prims": 18,
+   "images": 15,
+   "img_bytes": 781068,
+   "max_res": 512,
+   "geo_bytes": 413520,
+   "bbox_gltf_min": [
+    -0.9812,
+    -0.0,
+    -0.5758
+   ],
+   "bbox_gltf_max": [
+    0.9812,
+    1.85,
+    0.5758
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.0
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m9/audits/after_four.json",
+    "member_reported": {
+     "tris": 11664,
+     "verts": 11826,
+     "materials": 7
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/budget-fixes/sol_rover.glb",
+   "group": "budget-fixes",
+   "file": "sol_rover.glb",
+   "name": "sol_rover",
+   "source_wp": "A6",
+   "source_member": "m9",
+   "source_report": "docs/g0a-refs/m9/REPORT.md",
+   "source_path": "docs/g0a-refs/m9/out/sol_rover.glb",
+   "category": "budget-fix",
+   "role": "drop-in replacement: 58,456 -> 31,816 tris (13 materials unchanged)",
+   "budget_class": "vehicle",
+   "integration": "drop-in",
+   "drop_in_target": "public/assets/sol_rover.glb",
+   "sha256": "d0fd0b47fc7e7a1ab309594542c3b6a1102c9dfaa62e2efcc47dc6fcc5bfebbd",
+   "bytes": 1425688,
+   "tris": 31816,
+   "verts": 50772,
+   "materials": 13,
+   "material_names": [
+    "sol_ivory",
+    "sol_graphite",
+    "sol_glass",
+    "sol_orange",
+    "sol_seal",
+    "sol_link",
+    "sol_alloy",
+    "sol_lamp",
+    "sol_nav",
+    "sol_brake",
+    "sol_cell",
+    "sol_boost",
+    "sol_tyre"
+   ],
+   "prims": 24,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 1406520,
+   "bbox_gltf_min": [
+    -1.353,
+    0.0036,
+    -1.5864
+   ],
+   "bbox_gltf_max": [
+    1.353,
+    2.69,
+    1.5864
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.0
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m9/audits/after_four.json",
+    "member_reported": {
+     "tris": 31816,
+     "verts": 50772,
+     "materials": 13
+    },
+    "m14_parser_matches_member": true
+   }
+  },
+  {
+   "path": "docs/GDD-assets/budget-fixes/starship_stack.glb",
+   "group": "budget-fixes",
+   "file": "starship_stack.glb",
+   "name": "starship_stack",
+   "source_wp": "A6",
+   "source_member": "m9",
+   "source_report": "docs/g0a-refs/m9/REPORT.md",
+   "source_path": "docs/g0a-refs/m9/out/starship_stack.glb",
+   "category": "budget-fix",
+   "role": "drop-in replacement: 62,996 -> 41,700 tris (hot_ring node retained)",
+   "budget_class": "landmark",
+   "integration": "drop-in",
+   "drop_in_target": "public/assets/starship_stack.glb",
+   "sha256": "e3a506cb0d7a28e67917762d58cf96626ca57d01c1c368694d31123b5690b151",
+   "bytes": 1557856,
+   "tris": 41700,
+   "verts": 53662,
+   "materials": 12,
+   "material_names": [
+    "sol_aft_steel",
+    "sol_alloy",
+    "sol_bare",
+    "sol_copper",
+    "sol_cryo",
+    "sol_inconel",
+    "sol_inox",
+    "sol_weld",
+    "sol_wire",
+    "sol_ablator",
+    "sol_ship_lip",
+    "sol_wing_carbon"
+   ],
+   "prims": 63,
+   "images": 0,
+   "img_bytes": 0,
+   "max_res": 0,
+   "geo_bytes": 1517508,
+   "bbox_gltf_min": [
+    -7.0301,
+    0.0,
+    -8.87
+   ],
+   "bbox_gltf_max": [
+    7.0301,
+    121.0,
+    8.87
+   ],
+   "recentre_shift_xz": [
+    0.0,
+    0.0
+   ],
+   "verify": {
+    "source_copy_sha256_match": true,
+    "member_audit_json": "docs/g0a-refs/m9/audits/after_four.json",
+    "member_reported": {
+     "tris": 41700,
+     "verts": 53662,
+     "materials": 12
+    },
+    "m14_parser_matches_member": true
+   }
+  }
+ ]
+}

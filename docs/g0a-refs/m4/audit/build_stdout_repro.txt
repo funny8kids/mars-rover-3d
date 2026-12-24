@@ -1,0 +1,198 @@
+NPC_CONNECT stand_engineer_lod0 parts=105 clusters=1 stray=[]
+NPC_STATS stand_engineer_lod0 tris=7392 verts=3894 mats=3 npc_eng_cloth,npc_eng_gear,npc_eng_skin
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_meshopt_bridge.so
+13:15:00 | INFO: Starting glTF 2.0 export
+13:15:00 | INFO: Extracting primitive: Cube.061
+13:15:00 | INFO: Primitives created: 1
+13:15:00 | INFO: Extracting primitive: Cube.050
+13:15:00 | INFO: Primitives created: 1
+13:15:00 | INFO: Extracting primitive: Sphere.002
+13:15:00 | INFO: Primitives created: 1
+13:15:00 | INFO: Finished glTF 2.0 export in 0.013607978820800781 s
+
+EXPORTED npc_stand_engineer_lod0.glb 337288
+NPC_CONNECT stand_engineer_lod1 parts=38 clusters=1 stray=[]
+NPC_STATS stand_engineer_lod1 tris=1708 verts=930 mats=3 npc_eng_cloth,npc_eng_gear,npc_eng_skin
+13:15:01 | INFO: Starting glTF 2.0 export
+13:15:01 | INFO: Extracting primitive: collar_stand_engineer_lod1
+13:15:01 | INFO: Primitives created: 1
+13:15:01 | INFO: Extracting primitive: belt_stand_engineer_lod1
+13:15:01 | INFO: Primitives created: 1
+13:15:01 | INFO: Extracting primitive: Cylinder
+13:15:01 | INFO: Primitives created: 1
+13:15:01 | INFO: Finished glTF 2.0 export in 0.006436824798583984 s
+
+EXPORTED npc_stand_engineer_lod1.glb 76904
+NPC_CONNECT stand_miner_lod0 parts=109 clusters=1 stray=[]
+NPC_STATS stand_miner_lod0 tris=7608 verts=4006 mats=3 npc_min_cloth,npc_min_gear,npc_min_skin
+13:15:02 | INFO: Starting glTF 2.0 export
+13:15:02 | INFO: Extracting primitive: Cylinder
+13:15:02 | INFO: Primitives created: 1
+13:15:02 | INFO: Extracting primitive: Cube.047
+13:15:02 | INFO: Primitives created: 1
+13:15:02 | INFO: Extracting primitive: Sphere.002
+13:15:02 | INFO: Primitives created: 1
+13:15:02 | INFO: Finished glTF 2.0 export in 0.01055908203125 s
+
+EXPORTED npc_stand_miner_lod0.glb 362944
+NPC_CONNECT stand_miner_lod1 parts=43 clusters=1 stray=[]
+NPC_STATS stand_miner_lod1 tris=1852 verts=1012 mats=3 npc_min_cloth,npc_min_gear,npc_min_skin
+13:15:02 | INFO: Starting glTF 2.0 export
+13:15:02 | INFO: Extracting primitive: Cylinder
+13:15:02 | INFO: Primitives created: 1
+13:15:02 | INFO: Extracting primitive: belt_stand_miner_lod1
+13:15:02 | INFO: Primitives created: 1
+13:15:02 | INFO: Extracting primitive: Cylinder.004
+13:15:02 | INFO: Primitives created: 1
+13:15:02 | INFO: Finished glTF 2.0 export in 0.007375478744506836 s
+
+EXPORTED npc_stand_miner_lod1.glb 92276
+NPC_CONNECT wave_engineer_lod0 parts=99 clusters=1 stray=[]
+NPC_STATS wave_engineer_lod0 tris=7128 verts=3750 mats=3 npc_eng_cloth,npc_eng_gear,npc_eng_skin
+13:15:03 | INFO: Starting glTF 2.0 export
+13:15:03 | INFO: Extracting primitive: Cube.055
+13:15:03 | INFO: Primitives created: 1
+13:15:03 | INFO: Extracting primitive: Cube.044
+13:15:03 | INFO: Primitives created: 1
+13:15:03 | INFO: Extracting primitive: Sphere.002
+13:15:03 | INFO: Primitives created: 1
+13:15:03 | INFO: Finished glTF 2.0 export in 0.009235858917236328 s
+
+EXPORTED npc_wave_engineer_lod0.glb 329548
+NPC_CONNECT wave_engineer_lod1 parts=37 clusters=1 stray=[]
+NPC_STATS wave_engineer_lod1 tris=1664 verts=906 mats=3 npc_eng_cloth,npc_eng_gear,npc_eng_skin
+13:15:04 | INFO: Starting glTF 2.0 export
+13:15:04 | INFO: Extracting primitive: collar_wave_engineer_lod1
+13:15:04 | INFO: Primitives created: 1
+13:15:04 | INFO: Extracting primitive: belt_wave_engineer_lod1
+13:15:04 | INFO: Primitives created: 1
+13:15:04 | INFO: Extracting primitive: Cylinder
+13:15:04 | INFO: Primitives created: 1
+13:15:04 | INFO: Finished glTF 2.0 export in 0.006276130676269531 s
+
+EXPORTED npc_wave_engineer_lod1.glb 76632
+NPC_CONNECT wave_miner_lod0 parts=103 clusters=1 stray=[]
+NPC_STATS wave_miner_lod0 tris=7344 verts=3862 mats=3 npc_min_cloth,npc_min_gear,npc_min_skin
+13:15:05 | INFO: Starting glTF 2.0 export
+13:15:05 | INFO: Extracting primitive: Cylinder
+13:15:05 | INFO: Primitives created: 1
+13:15:05 | INFO: Extracting primitive: Cube.041
+13:15:05 | INFO: Primitives created: 1
+13:15:05 | INFO: Extracting primitive: Sphere.002
+13:15:05 | INFO: Primitives created: 1
+13:15:05 | INFO: Finished glTF 2.0 export in 0.00997471809387207 s
+
+EXPORTED npc_wave_miner_lod0.glb 352040
+NPC_CONNECT wave_miner_lod1 parts=42 clusters=1 stray=[]
+NPC_STATS wave_miner_lod1 tris=1808 verts=988 mats=3 npc_min_cloth,npc_min_gear,npc_min_skin
+13:15:05 | INFO: Starting glTF 2.0 export
+13:15:05 | INFO: Extracting primitive: Cylinder
+13:15:05 | INFO: Primitives created: 1
+13:15:05 | INFO: Extracting primitive: belt_wave_miner_lod1
+13:15:05 | INFO: Primitives created: 1
+13:15:05 | INFO: Extracting primitive: Cylinder.004
+13:15:05 | INFO: Primitives created: 1
+13:15:05 | INFO: Finished glTF 2.0 export in 0.006704807281494141 s
+
+EXPORTED npc_wave_miner_lod1.glb 90532
+NPC_CONNECT carry_engineer_lod0 parts=106 clusters=1 stray=[]
+NPC_STATS carry_engineer_lod0 tris=7436 verts=3918 mats=3 npc_eng_cloth,npc_eng_gear,npc_eng_skin
+13:15:06 | INFO: Starting glTF 2.0 export
+13:15:06 | INFO: Extracting primitive: Cube.062
+13:15:06 | INFO: Primitives created: 1
+13:15:06 | INFO: Extracting primitive: Cube.055
+13:15:06 | INFO: Primitives created: 1
+13:15:06 | INFO: Extracting primitive: Sphere.002
+13:15:06 | INFO: Primitives created: 1
+13:15:06 | INFO: Finished glTF 2.0 export in 0.01067209243774414 s
+
+EXPORTED npc_carry_engineer_lod0.glb 345164
+NPC_CONNECT carry_engineer_lod1 parts=38 clusters=1 stray=[]
+NPC_STATS carry_engineer_lod1 tris=1708 verts=930 mats=3 npc_eng_cloth,npc_eng_gear,npc_eng_skin
+13:15:07 | INFO: Starting glTF 2.0 export
+13:15:07 | INFO: Extracting primitive: collar_carry_engineer_lod1
+13:15:07 | INFO: Primitives created: 1
+13:15:07 | INFO: Extracting primitive: belt_carry_engineer_lod1
+13:15:07 | INFO: Primitives created: 1
+13:15:07 | INFO: Extracting primitive: Cylinder
+13:15:07 | INFO: Primitives created: 1
+13:15:07 | INFO: Finished glTF 2.0 export in 0.00638890266418457 s
+
+EXPORTED npc_carry_engineer_lod1.glb 76908
+NPC_CONNECT carry_miner_lod0 parts=110 clusters=1 stray=[]
+NPC_STATS carry_miner_lod0 tris=7652 verts=4030 mats=3 npc_min_cloth,npc_min_gear,npc_min_skin
+13:15:08 | INFO: Starting glTF 2.0 export
+13:15:08 | INFO: Extracting primitive: Cylinder
+13:15:08 | INFO: Primitives created: 1
+13:15:08 | INFO: Extracting primitive: Cube.052
+13:15:08 | INFO: Primitives created: 1
+13:15:08 | INFO: Extracting primitive: Sphere.002
+13:15:08 | INFO: Primitives created: 1
+13:15:08 | INFO: Finished glTF 2.0 export in 0.010103702545166016 s
+
+EXPORTED npc_carry_miner_lod0.glb 364488
+NPC_CONNECT carry_miner_lod1 parts=43 clusters=1 stray=[]
+NPC_STATS carry_miner_lod1 tris=1852 verts=1012 mats=3 npc_min_cloth,npc_min_gear,npc_min_skin
+13:15:08 | INFO: Starting glTF 2.0 export
+13:15:08 | INFO: Extracting primitive: Cylinder
+13:15:08 | INFO: Primitives created: 1
+13:15:08 | INFO: Extracting primitive: belt_carry_miner_lod1
+13:15:08 | INFO: Primitives created: 1
+13:15:08 | INFO: Extracting primitive: Cylinder.004
+13:15:08 | INFO: Primitives created: 1
+13:15:08 | INFO: Finished glTF 2.0 export in 0.006517648696899414 s
+
+EXPORTED npc_carry_miner_lod1.glb 92340
+NPC_CONNECT point_engineer_lod0 parts=99 clusters=1 stray=[]
+NPC_STATS point_engineer_lod0 tris=7128 verts=3750 mats=3 npc_eng_cloth,npc_eng_gear,npc_eng_skin
+13:15:09 | INFO: Starting glTF 2.0 export
+13:15:09 | INFO: Extracting primitive: Cube.055
+13:15:09 | INFO: Primitives created: 1
+13:15:09 | INFO: Extracting primitive: Cube.044
+13:15:09 | INFO: Primitives created: 1
+13:15:09 | INFO: Extracting primitive: Sphere.002
+13:15:09 | INFO: Primitives created: 1
+13:15:09 | INFO: Finished glTF 2.0 export in 0.009287118911743164 s
+
+EXPORTED npc_point_engineer_lod0.glb 329552
+NPC_CONNECT point_engineer_lod1 parts=37 clusters=1 stray=[]
+NPC_STATS point_engineer_lod1 tris=1664 verts=906 mats=3 npc_eng_cloth,npc_eng_gear,npc_eng_skin
+13:15:09 | INFO: Starting glTF 2.0 export
+13:15:09 | INFO: Extracting primitive: collar_point_engineer_lod1
+13:15:09 | INFO: Primitives created: 1
+13:15:09 | INFO: Extracting primitive: belt_point_engineer_lod1
+13:15:09 | INFO: Primitives created: 1
+13:15:09 | INFO: Extracting primitive: Cylinder
+13:15:09 | INFO: Primitives created: 1
+13:15:10 | INFO: Finished glTF 2.0 export in 0.006350278854370117 s
+
+EXPORTED npc_point_engineer_lod1.glb 76640
+NPC_CONNECT point_miner_lod0 parts=103 clusters=1 stray=[]
+NPC_STATS point_miner_lod0 tris=7344 verts=3862 mats=3 npc_min_cloth,npc_min_gear,npc_min_skin
+13:15:11 | INFO: Starting glTF 2.0 export
+13:15:11 | INFO: Extracting primitive: Cylinder
+13:15:11 | INFO: Primitives created: 1
+13:15:11 | INFO: Extracting primitive: Cube.041
+13:15:11 | INFO: Primitives created: 1
+13:15:11 | INFO: Extracting primitive: Sphere.002
+13:15:11 | INFO: Primitives created: 1
+13:15:11 | INFO: Finished glTF 2.0 export in 0.01062917709350586 s
+
+EXPORTED npc_point_miner_lod0.glb 351952
+NPC_CONNECT point_miner_lod1 parts=42 clusters=1 stray=[]
+NPC_STATS point_miner_lod1 tris=1808 verts=988 mats=3 npc_min_cloth,npc_min_gear,npc_min_skin
+13:15:11 | INFO: Starting glTF 2.0 export
+13:15:11 | INFO: Extracting primitive: Cylinder
+13:15:11 | INFO: Primitives created: 1
+13:15:11 | INFO: Extracting primitive: belt_point_miner_lod1
+13:15:11 | INFO: Primitives created: 1
+13:15:11 | INFO: Extracting primitive: Cylinder.004
+13:15:11 | INFO: Primitives created: 1
+13:15:11 | INFO: Finished glTF 2.0 export in 0.007113218307495117 s
+
+EXPORTED npc_point_miner_lod1.glb 90536
+NPC_ALL_DONE 16
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

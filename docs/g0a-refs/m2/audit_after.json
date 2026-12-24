@@ -1,0 +1,441 @@
+{
+ "gate": {
+  "class_": "prop_kit",
+  "maxTris": 25000,
+  "maxVerts": 30000,
+  "maxKB": 3072,
+  "maxResPx": 1024,
+  "maxMats": 12,
+  "maxImgMB": 6
+ },
+ "gdd_6_1": {
+  "module_max_tris": 2500,
+  "combined_max_draws": 8,
+  "tex_max_px": 2048
+ },
+ "assets": [
+  {
+   "file": "hub_floor.glb",
+   "bytes": 420264,
+   "kb": 410.4,
+   "tris": 748,
+   "verts": 1296,
+   "images": 6,
+   "imgMB": 2.597,
+   "maxResPx": 420,
+   "mats": 4,
+   "matNames": [
+    "hub_deck",
+    "hub_steel",
+    "hub_rubber",
+    "hub_amber"
+   ],
+   "draws": 41,
+   "meshnodes": 41,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_walls.glb",
+   "bytes": 641220,
+   "kb": 626.2,
+   "tris": 1708,
+   "verts": 2832,
+   "images": 6,
+   "imgMB": 2.597,
+   "maxResPx": 420,
+   "mats": 4,
+   "matNames": [
+    "hub_steel",
+    "hub_amber",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "draws": 79,
+   "meshnodes": 79,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_ceiling.glb",
+   "bytes": 569284,
+   "kb": 555.9,
+   "tris": 1240,
+   "verts": 1700,
+   "images": 6,
+   "imgMB": 2.597,
+   "maxResPx": 420,
+   "mats": 4,
+   "matNames": [
+    "hub_steel",
+    "hub_wall",
+    "hub_warm",
+    "hub_rubber"
+   ],
+   "draws": 40,
+   "meshnodes": 40,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_portal.glb",
+   "bytes": 647064,
+   "kb": 631.9,
+   "tris": 1856,
+   "verts": 2772,
+   "images": 7,
+   "imgMB": 2.99,
+   "maxResPx": 420,
+   "mats": 5,
+   "matNames": [
+    "hub_steel",
+    "hub_warm",
+    "hub_amber",
+    "hub_wall",
+    "hub_screen"
+   ],
+   "draws": 64,
+   "meshnodes": 64,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_window.glb",
+   "bytes": 589628,
+   "kb": 575.8,
+   "tris": 1184,
+   "verts": 1876,
+   "images": 6,
+   "imgMB": 2.597,
+   "maxResPx": 420,
+   "mats": 4,
+   "matNames": [
+    "hub_steel",
+    "hub_wall",
+    "hub_amber",
+    "hub_warm"
+   ],
+   "draws": 56,
+   "meshnodes": 56,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_wayfind.glb",
+   "bytes": 455420,
+   "kb": 444.7,
+   "tris": 876,
+   "verts": 1568,
+   "images": 7,
+   "imgMB": 2.99,
+   "maxResPx": 420,
+   "mats": 5,
+   "matNames": [
+    "hub_amber",
+    "hub_steel",
+    "hub_screen",
+    "hub_deck",
+    "hub_warm"
+   ],
+   "draws": 49,
+   "meshnodes": 49,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_console.glb",
+   "bytes": 235520,
+   "kb": 230.0,
+   "tris": 2252,
+   "verts": 3034,
+   "images": 4,
+   "imgMB": 0.873,
+   "maxResPx": 384,
+   "mats": 5,
+   "matNames": [
+    "hub_steel",
+    "hub_screen",
+    "hub_amber",
+    "hub_warm",
+    "hub_rubber"
+   ],
+   "draws": 59,
+   "meshnodes": 59,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_lounge.glb",
+   "bytes": 903528,
+   "kb": 882.4,
+   "tris": 1736,
+   "verts": 2452,
+   "images": 10,
+   "imgMB": 5.107,
+   "maxResPx": 420,
+   "mats": 7,
+   "matNames": [
+    "hub_amber",
+    "hub_steel",
+    "hub_deck",
+    "hub_wall",
+    "hub_warm",
+    "hub_rubber",
+    "hub_screen"
+   ],
+   "draws": 56,
+   "meshnodes": 56,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_storage.glb",
+   "bytes": 618372,
+   "kb": 603.9,
+   "tris": 1832,
+   "verts": 2796,
+   "images": 6,
+   "imgMB": 2.597,
+   "maxResPx": 420,
+   "mats": 4,
+   "matNames": [
+    "hub_wall",
+    "hub_amber",
+    "hub_steel",
+    "hub_rubber"
+   ],
+   "draws": 55,
+   "meshnodes": 55,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_planter.glb",
+   "bytes": 629824,
+   "kb": 615.1,
+   "tris": 1724,
+   "verts": 2784,
+   "images": 6,
+   "imgMB": 2.597,
+   "maxResPx": 420,
+   "mats": 6,
+   "matNames": [
+    "hub_steel",
+    "hub_amber",
+    "hub_warm",
+    "hub_leaf",
+    "hub_rubber",
+    "hub_wall"
+   ],
+   "draws": 89,
+   "meshnodes": 89,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_lights.glb",
+   "bytes": 190788,
+   "kb": 186.3,
+   "tris": 1652,
+   "verts": 2278,
+   "images": 3,
+   "imgMB": 0.48,
+   "maxResPx": 200,
+   "mats": 3,
+   "matNames": [
+    "hub_steel",
+    "hub_amber",
+    "hub_warm"
+   ],
+   "draws": 54,
+   "meshnodes": 54,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_duct.glb",
+   "bytes": 187936,
+   "kb": 183.5,
+   "tris": 1244,
+   "verts": 2048,
+   "images": 3,
+   "imgMB": 0.48,
+   "maxResPx": 200,
+   "mats": 3,
+   "matNames": [
+    "hub_steel",
+    "hub_rubber",
+    "hub_amber"
+   ],
+   "draws": 59,
+   "meshnodes": 59,
+   "ok": true,
+   "violations": []
+  },
+  {
+   "file": "hub_shell_v1.glb",
+   "bytes": 1615508,
+   "kb": 1577.6,
+   "tris": 18052,
+   "verts": 23452,
+   "images": 10,
+   "imgMB": 5.107,
+   "maxResPx": 420,
+   "mats": 8,
+   "matNames": [
+    "hub_amber",
+    "hub_deck",
+    "hub_leaf",
+    "hub_rubber",
+    "hub_screen",
+    "hub_steel",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "draws": 8,
+   "meshnodes": 8,
+   "ok": true,
+   "violations": []
+  }
+ ],
+ "module_checks": [
+  {
+   "name": "hub_floor",
+   "tris": 748,
+   "le2500": true,
+   "anchor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw_deg": 0.0
+  },
+  {
+   "name": "hub_walls",
+   "tris": 1708,
+   "le2500": true,
+   "anchor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw_deg": 0.0
+  },
+  {
+   "name": "hub_ceiling",
+   "tris": 1240,
+   "le2500": true,
+   "anchor": [
+    0.0,
+    0.0,
+    4.2
+   ],
+   "yaw_deg": 0.0
+  },
+  {
+   "name": "hub_portal",
+   "tris": 1856,
+   "le2500": true,
+   "anchor": [
+    0.0,
+    6.15,
+    0.0
+   ],
+   "yaw_deg": 0.0
+  },
+  {
+   "name": "hub_window",
+   "tris": 1184,
+   "le2500": true,
+   "anchor": [
+    -5.7,
+    6.15,
+    0.0
+   ],
+   "yaw_deg": 0.0
+  },
+  {
+   "name": "hub_wayfind",
+   "tris": 876,
+   "le2500": true,
+   "anchor": [
+    5.7,
+    6.15,
+    0.0
+   ],
+   "yaw_deg": 0.0
+  },
+  {
+   "name": "hub_console",
+   "tris": 2252,
+   "le2500": true,
+   "anchor": [
+    0.0,
+    -4.35,
+    0.0
+   ],
+   "yaw_deg": 0.0
+  },
+  {
+   "name": "hub_lounge",
+   "tris": 1736,
+   "le2500": true,
+   "anchor": [
+    -7.9,
+    1.0,
+    0.0
+   ],
+   "yaw_deg": -90.0
+  },
+  {
+   "name": "hub_storage",
+   "tris": 1832,
+   "le2500": true,
+   "anchor": [
+    -8.35,
+    -4.2,
+    0.0
+   ],
+   "yaw_deg": -90.0
+  },
+  {
+   "name": "hub_planter",
+   "tris": 1724,
+   "le2500": true,
+   "anchor": [
+    -5.7,
+    5.45,
+    0.0
+   ],
+   "yaw_deg": 180.0
+  },
+  {
+   "name": "hub_lights",
+   "tris": 1652,
+   "le2500": true,
+   "anchor": [
+    0.0,
+    0.0,
+    4.2
+   ],
+   "yaw_deg": 0.0
+  },
+  {
+   "name": "hub_duct",
+   "tris": 1244,
+   "le2500": true,
+   "anchor": [
+    0.0,
+    0.0,
+    4.2
+   ],
+   "yaw_deg": 0.0
+  }
+ ],
+ "combined_checks": {
+  "draws<=8": true,
+  "tex<=2048": true,
+  "one_material_per_draw": true
+ },
+ "all_ok": true
+}

@@ -1,0 +1,90 @@
+13:00:49 | INFO: Data are loaded, start creating Blender stuff
+13:00:49 | INFO: Blender create Mesh node KS2_chassis
+13:00:49 | INFO: Blender create Mesh node KS2_shell
+13:00:49 | INFO: Blender create Mesh node KS2_wheel
+13:00:49 | INFO: glTF import finished in 0.03s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("ground"); gm.use_nodes = True
+00:06.375  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/previews/kestrel_threeq.png'
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/previews/kestrel_threeq.png dist=9.42
+PREVIEW_DONE meshes 7
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit
+13:00:56 | INFO: Data are loaded, start creating Blender stuff
+13:00:56 | INFO: Blender create Mesh node KS2_chassis
+13:00:56 | INFO: Blender create Mesh node KS2_shell
+13:00:56 | INFO: Blender create Mesh node KS2_wheel
+13:00:56 | INFO: glTF import finished in 0.03s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("ground"); gm.use_nodes = True
+00:05.362  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/previews/kestrel_low34.png'
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/previews/kestrel_low34.png dist=9.31
+PREVIEW_DONE meshes 7
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit
+13:01:01 | INFO: Data are loaded, start creating Blender stuff
+13:01:01 | INFO: Blender create Mesh node KS2_chassis
+13:01:01 | INFO: Blender create Mesh node KS2_shell
+13:01:01 | INFO: Blender create Mesh node KS2_wheel
+13:01:01 | INFO: glTF import finished in 0.03s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("ground"); gm.use_nodes = True
+00:06.422  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/previews/kestrel_back.png'
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/previews/kestrel_back.png dist=8.90
+PREVIEW_DONE meshes 7
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit
+13:01:08 | INFO: Data are loaded, start creating Blender stuff
+13:01:08 | INFO: Blender create Mesh node KS2_chassis
+13:01:08 | INFO: Blender create Mesh node KS2_shell
+13:01:08 | INFO: Blender create Mesh node KS2_wheel
+13:01:08 | INFO: glTF import finished in 0.04s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("ground"); gm.use_nodes = True
+00:01.375  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/dbg/kestrel_threeq.png'
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/dbg/kestrel_threeq.png dist=9.48
+PREVIEW_DONE meshes 7
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit
+13:01:09 | INFO: Data are loaded, start creating Blender stuff
+13:01:09 | INFO: Blender create Mesh node KS2_chassis
+13:01:09 | INFO: Blender create Mesh node KS2_shell
+13:01:09 | INFO: Blender create Mesh node KS2_wheel
+13:01:09 | INFO: glTF import finished in 0.03s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("ground"); gm.use_nodes = True
+00:01.280  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/dbg/kestrel_low34.png'
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/dbg/kestrel_low34.png dist=9.36
+PREVIEW_DONE meshes 7
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit
+13:01:11 | INFO: Data are loaded, start creating Blender stuff
+13:01:11 | INFO: Blender create Mesh node KS2_chassis
+13:01:11 | INFO: Blender create Mesh node KS2_shell
+13:01:11 | INFO: Blender create Mesh node KS2_wheel
+13:01:11 | INFO: glTF import finished in 0.03s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:44: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/render_kestrel.py:64: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new("ground"); gm.use_nodes = True
+00:01.286  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/dbg/kestrel_back.png'
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m11/dbg/kestrel_back.png dist=8.95
+PREVIEW_DONE meshes 7
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

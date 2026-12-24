@@ -1,0 +1,2 @@
+15dad8fed417bc47eb2504e315614a97d1b509bf0e09acdfc0ca0d0b663ff1a6  out_repro/cargo_pod.glb
+3c39c4ef41148ff990e8051acde722c8d06eba59df5e55c37ea834b23c44c7ef  out_repro/winch_module.glb

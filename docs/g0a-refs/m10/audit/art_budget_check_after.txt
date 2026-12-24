@@ -1,0 +1,6 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+sol_mule              vehicle         25732   45000   1143    0.0     0   13  PASS
+sol_mule_lod1         vehicle         12593   45000    661    0.0     0   13  PASS
+sol_mule_deployed     vehicle         25732   45000   1143    0.0     0   13  PASS
+
+SUMMARY assets=3 pass=3 fail=0  (exit 0)

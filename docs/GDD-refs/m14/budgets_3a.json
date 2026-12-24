@@ -1,0 +1,217 @@
+{
+  "_comment": "RED STARBASE 3A art & production pipeline budgets (direction 12, m14). Machine-readable companion to REPORT.md. Coordinates with d9 (world map) and d12 (tech).",
+  "baseline_1_4_0": {
+    "drivable_area_km2": 0.181,
+    "root_glb_loaded": {
+      "files": 41,
+      "bytes_mb": 81.81,
+      "tris": 933679,
+      "verts": 1261367,
+      "images": 209,
+      "raw_rgba_mb": 192.6,
+      "with_mips_mb": 256.8
+    },
+    "root_glb_never_loaded": {
+      "files": 10,
+      "bytes_mb": 4.98,
+      "tris": 156640
+    },
+    "kenney_loaded": {
+      "files": 17,
+      "tris": 3462
+    },
+    "draws_armed_hi": 2265,
+    "shadow_draws_armed_hi": 1234,
+    "draws_budgeted_hi": 1673,
+    "shadow_draws_budgeted_hi": 517,
+    "scene_tris_double_drawn_before_cull": 1862694,
+    "scene_tris_after_cull": 1094620
+  },
+  "target_world": {
+    "area_km2": 4.0,
+    "area_range_km2": [
+      3.0,
+      5.0
+    ],
+    "districts": 6,
+    "interior_hubs": 6,
+    "outer_biomes": 3,
+    "landmarks": 20,
+    "buildings": 60,
+    "stream_cell_m": 128,
+    "resident_cells": 25,
+    "prefetch_ring_cells": 49,
+    "view_distance_m_hi": 520
+  },
+  "lod": {
+    "bands_m": [
+      [
+        0,
+        35,
+        "LOD0"
+      ],
+      [
+        35,
+        100,
+        "LOD1"
+      ],
+      [
+        100,
+        250,
+        "LOD2"
+      ],
+      [
+        250,
+        520,
+        "HLOD/impostor"
+      ]
+    ],
+    "tri_ratio": {
+      "LOD0": 1.0,
+      "LOD1": 0.3,
+      "LOD2": 0.08,
+      "HLOD": 0.01
+    },
+    "switch_hysteresis_m": 5.0,
+    "stone_reference": {
+      "cell_m": 47,
+      "lod_m": 45,
+      "cull_m": 132,
+      "count": 8900
+    }
+  },
+  "per_asset_classes": {
+    "building_kit": {
+      "maxTris": 70000,
+      "maxVerts": 130000,
+      "maxKB": 4096,
+      "maxResPx": 0,
+      "maxMats": 24,
+      "maxImgMB": 0
+    },
+    "landmark": {
+      "maxTris": 45000,
+      "maxVerts": 70000,
+      "maxKB": 6144,
+      "maxResPx": 1024,
+      "maxMats": 16,
+      "maxImgMB": 8
+    },
+    "cc0_hero": {
+      "maxTris": 30000,
+      "maxVerts": 40000,
+      "maxKB": 5120,
+      "maxResPx": 1024,
+      "maxMats": 8,
+      "maxImgMB": 6
+    },
+    "vehicle": {
+      "maxTris": 45000,
+      "maxVerts": 55000,
+      "maxKB": 4096,
+      "maxResPx": 1024,
+      "maxMats": 16,
+      "maxImgMB": 6
+    },
+    "npc": {
+      "maxTris": 12000,
+      "maxVerts": 18000,
+      "maxKB": 2048,
+      "maxResPx": 1024,
+      "maxMats": 8,
+      "maxImgMB": 4
+    },
+    "prop_kit": {
+      "maxTris": 25000,
+      "maxVerts": 30000,
+      "maxKB": 3072,
+      "maxResPx": 1024,
+      "maxMats": 12,
+      "maxImgMB": 6
+    },
+    "small_prop": {
+      "maxTris": 25000,
+      "maxVerts": 30000,
+      "maxKB": 3072,
+      "maxResPx": 1024,
+      "maxMats": 8,
+      "maxImgMB": 6
+    }
+  },
+  "per_frame_budget": {
+    "std": {
+      "total_draws": 1100,
+      "shadow_draws": 250,
+      "tris_m": 1.0,
+      "fps_min": 50,
+      "target_res": "1280x800 / 1920x1080"
+    },
+    "hi": {
+      "total_draws": 1900,
+      "shadow_draws": 450,
+      "tris_m": 2.0,
+      "fps_min": 60,
+      "target_res": "1920x1080 / 2560x1440"
+    },
+    "ultra": {
+      "total_draws": 2600,
+      "shadow_draws": 650,
+      "tris_m": 3.2,
+      "fps_min": 60,
+      "target_res": "3840x2160"
+    }
+  },
+  "memory_budget_mb": {
+    "std": {
+      "textures": 64,
+      "geometry": 60,
+      "render_targets": 70,
+      "total_vram": 700,
+      "rss": 1500
+    },
+    "hi": {
+      "textures": 161,
+      "geometry": 120,
+      "render_targets": 120,
+      "total_vram": 1200,
+      "rss": 2200
+    },
+    "ultra": {
+      "textures": 161,
+      "geometry": 140,
+      "render_targets": 220,
+      "total_vram": 2000,
+      "rss": 2600
+    }
+  },
+  "disk_budget_mb": {
+    "geometry_compressed": 31,
+    "textures_ktx2": 161,
+    "art_total": 192,
+    "note": "audio/video/fonts excluded (see d11)"
+  },
+  "streaming_budget": {
+    "initial_payload_mb": 18,
+    "cell_payload_mb": 1.2,
+    "cell_decode_ms": 60,
+    "frame_hitch_ms": 16,
+    "boot_cold_s": 8,
+    "boot_warm_s": 2.5
+  },
+  "acceptance": {
+    "clip_pct_max": 0.5,
+    "contrast_below_45": 0,
+    "subject_height_pct_rest": 12.4,
+    "subject_pct_lost_max": 15,
+    "horizon_delta_pct_max": 2,
+    "unique_material_names_max": 80,
+    "texture_pages_max": 40,
+    "texture_max_px": 2048
+  },
+  "effort_person_days": {
+    "slice_p0": 15.0,
+    "vertical_slice_p1": 60.0,
+    "milestone_1_0_art": 489.4,
+    "fallback_2a": 180.0
+  }
+}

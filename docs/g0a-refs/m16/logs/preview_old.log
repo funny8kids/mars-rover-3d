@@ -1,0 +1,17 @@
+13:23:03 | INFO: Data are loaded, start creating Blender stuff
+13:23:03 | INFO: Blender create Mesh node Cube.009
+13:23:03 | INFO: Blender create Mesh node Cylinder.009
+13:23:04 | INFO: Blender create Mesh node Cube.014
+13:23:04 | INFO: glTF import finished in 0.10s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/scripts/preview_cycles_wide.py:45: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+00:03.262  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/old_crane_crane_threeq.png'
+00:06.158  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/old_crane_crane_front.png'
+00:09.830  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/old_crane_crane_close.png'
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/old_crane_crane_threeq.png
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/old_crane_crane_front.png
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/old_crane_crane_close.png
+PREVIEW_DONE old_crane meshes 3 tris 89964
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

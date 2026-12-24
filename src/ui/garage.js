@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {createRover} from '../vehicle/rover.js';
-import {stamps} from '../world/bays.js';
-import {LIVERIES} from '../vehicle/livery.js';
+import {LIVERIES, LIVERY_UNLOCKS} from '../vehicle/livery.js';
 import {tr,read,write} from '../expedition.js';
 
 const getAwards=()=>read('rsb.hangar',{})||{};
@@ -48,10 +47,9 @@ export async function mountGarage(onEquip,motion){
   host.onpointermove=e=>{if(dragging){angle+=(e.clientX-lastX)*.02;lastX=e.clientX;}};
   host.onlostpointercapture=()=>dragging=false;
   const awards=getAwards();
-  const steps=[['初始涂装','Standard paint'],['一次行动内精准并网 3 次','Make 3 perfect links in one expedition'],
-    ['完成任意货运委托','Complete any delivery'],['任意赛段获得金牌','Win gold on any course'],['完成发射与回收','Launch the ship and recover the booster'],['找齐留给 06 号的六封信','Find all six letters for RD–06'],
-    ['停靠四个补给位　'+stamps(),'Visit all four pit stops　'+stamps()],
-    ['在荒野救援中护送四架巡检机返航','Return all four drones in Lost signal']];
+  // Single source of truth: the badge text is the same condition the gate in
+  // expedition.write('rsb.hangar') enforces (WP-F4).
+  const steps=LIVERY_UNLOCKS.map(u=>u.goal);
   function choose(i){
     pick=i;rover.setLivery(i);
     for(const [j,b] of [...$('swatches').children].entries())b.classList.toggle('chosen',i===j);

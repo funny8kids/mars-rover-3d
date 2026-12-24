@@ -29,3 +29,32 @@ staging/cc0/*
 
 release/
 .film/
+
+# ── Ultramath round-3 G0-a work archive (`docs/g0a-refs/`) ────────────────────────
+# 2+ GB of Blender scenes, downloads and render scratch from the three Ultramath rounds — never committed.
+.scratch/
+# Ultramath agent work dirs (already self-ignored by `.ultramath/.gitignore` = `*`; belt and braces at root)
+.ultramath/
+
+# Per-member build outputs under docs/g0a-refs/<m>/out/ and previews/:
+#   * heavy binaries are ignored — 46 out/*.glb (43.5 MB; every one byte-identical to its curated
+#     copy under docs/GDD-assets/, sha256 46/46, table in docs/GDD/PUSH-MANIFEST.md) + 82 PNG
+#     renders (50.4 MB);
+#   * the small JSON/log/txt metadata in those same dirs stays tracked (0.29 MB) because member
+#     audit scripts read it (hub_layout.json, fit_check.json, sol_mule_build.json …) and the
+#     WP rule "do not ignore docs/g0a-refs reports/JSON/scripts" applies.
+# git cannot re-include a file whose parent dir stays excluded, so the two dir rules are followed
+# by re-open lines and the binaries are excluded by pattern instead.
+docs/g0a-refs/*/out/
+docs/g0a-refs/*/previews/
+!docs/g0a-refs/*/out/
+!docs/g0a-refs/*/previews/
+docs/g0a-refs/*/out/**/*.glb
+docs/g0a-refs/*/out/**/*.png
+docs/g0a-refs/*/previews/**/*.png
+# Exception: m11/out/sol_kestrel.glb (458 KB) is the default `--glb` of docs/g0a-refs/m11/audit/audit_kestrel.py
+!docs/g0a-refs/m11/out/sol_kestrel.glb
+# Evidence logs from the round-3 builds are deliverables too (same rationale as `!tools/logs/*.log`
+# above; the global `*.log` would otherwise swallow them): 33 files, 60,201 B — */logs/,
+# m3/out/logs/, m11/out/build.log, m11/audit/before_after.log, m11/previews/render.log.
+!docs/g0a-refs/**/*.log

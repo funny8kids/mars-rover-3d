@@ -1,0 +1,5 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+cargo_pod             a4_module        2440    2500    793    5.5  1024    6  PASS
+winch_module          a4_module        2354    2500    798    5.5  1024    6  PASS
+
+SUMMARY assets=2 pass=2 fail=0  (exit 0)

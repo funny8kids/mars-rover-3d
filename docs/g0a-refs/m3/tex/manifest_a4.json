@@ -1,0 +1,37 @@
+{
+ "atlas": {
+  "maps": {
+   "decal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m3/tex/a4_decals.png"
+  },
+  "px": [
+   1024,
+   256
+  ]
+ },
+ "cargo_decal": {
+  "maps": {
+   "decal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m3/tex/a4_decals.png"
+  },
+  "u_m": 0.5,
+  "v_m": 0.15,
+  "uv": [
+   0.0,
+   0.125,
+   0.625,
+   0.875
+  ]
+ },
+ "winch_decal": {
+  "maps": {
+   "decal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m3/tex/a4_decals.png"
+  },
+  "u_m": 0.22,
+  "v_m": 0.055,
+  "uv": [
+   0.625,
+   0.3125,
+   1.0,
+   0.6875
+  ]
+ }
+}

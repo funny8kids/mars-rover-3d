@@ -1,0 +1,727 @@
+{
+  "items": [
+    {
+      "checks": [
+        {
+          "detail": "主菜单按钮数 = 11（要求 11）",
+          "evidence": [
+            "index.html:23"
+          ],
+          "id": "A1.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "SLICE.id=night01 canon={'sol': 388, 'act': 1, 'day': 2, 'title': ['风墙', 'The Wall']} 与 m8 slice 388/2/1 一致",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:21"
+          ],
+          "id": "A1.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "切片入口 data-slice / ?slice=night01 未接线（S-10；当前 确认缺失）",
+          "evidence": [
+            "docs/GDD/16-slice-15min.md:860"
+          ],
+          "id": "A1.3",
+          "status": "PENDING"
+        },
+        {
+          "detail": "CDP：点击 [data-slice] ≤3 s 出整备页 + pageErrors 0 error/0 warning（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A1.4",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A1",
+      "pending": 2,
+      "ref": "docs/GDD/16-slice-15min.md:931",
+      "title": "冷启动入口",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "切片 key rsb.slice.night01.v1 / rsb.slice.night01.log 与 5 个战役 key 不冲突",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:24"
+          ],
+          "id": "A2.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "5 个战役 key 均在 src 中出现: {'rsb.sol.v2': True, 'rsb.contracts.v2': True, 'rsb.passport': True, 'rsb.frontier.v1': True, 'rsb.landmarks.v1': True}",
+          "evidence": [],
+          "id": "A2.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "CDP：进入→暂停→退出→重开后 5 个战役 key 逐字节相等（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A2.3",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A2",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:932",
+      "title": "战役存档隔离",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "LOADOUTS = ['motor', 'inertial'] keys=[1, 2]",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:49"
+          ],
+          "id": "A3.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "motor 冲刺耗电 1/3→1/4.5 ⇒ 时长 ×1.50（+50%，A3 要求 +40%~+55%）；源码命中=True",
+          "evidence": [
+            "src/expedition.js:39"
+          ],
+          "id": "A3.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "inertial NAV.DECAY ×0.45 ⇒ 首次失锁时间 ×2.22（要求 ≥1.8×）；LAND_R 58→72.5 m",
+          "evidence": [
+            "src/main.js:1434",
+            "docs/GDD/16-slice-15min.md:541"
+          ],
+          "id": "A3.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "inertial 不调用 perks.add('comms')（comms 在 main.js:1469 会给 nav.lock=1 全免疫）；apply='{}'",
+          "evidence": [
+            "src/main.js:1469"
+          ],
+          "id": "A3.4",
+          "status": "PASS"
+        },
+        {
+          "detail": "autoPickAt = 45.0 s（A3 要求 45 s）",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:27"
+          ],
+          "id": "A3.5",
+          "status": "PASS"
+        },
+        {
+          "detail": "CDP：1/2/点击可选 + 同遭遇下 inertial 首失锁 ≥1.8× motor 实测（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A3.6",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A3",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:933",
+      "title": "整备两卡",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "LINK_RADIUS=11.0 LINK_TIME=3.4",
+          "evidence": [
+            "src/main.js:112"
+          ],
+          "id": "A4.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "district rigs=6（launch/habitat/industry/comms/science/motor）；onlineAtStart 中 district=['motor', 'comms', 'industry'] + links=['science', 'habitat'] ⇒ 5/6，缺 ['launch']（见 crosscheck X-01）",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:31",
+            "src/main.js:90",
+            "src/main.js:993"
+          ],
+          "id": "A4.2",
+          "status": "FAIL"
+        },
+        {
+          "detail": "m1 数据表不含战役文案\"全区复电\"与 advanceMission 调用（守卫仍需 S-12 在 main.js 落盘）",
+          "evidence": [
+            "src/main.js:1138"
+          ],
+          "id": "A4.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "CDP：科研/生活舱任意顺序停稳 3.4 s 或 E 亮区并网；__RSB.state.gridOnline==6；无战役 toast（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A4.4",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A4",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:934",
+      "title": "双并网",
+      "verdict": "FAIL"
+    },
+    {
+      "checks": [
+        {
+          "detail": "初值 P/W/O/H={'P': 34.0, 'W': 42.0, 'O': 86.0, 'H': 62.0} trust=40.0，权重和=1.00，pulse0=52.0",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:115"
+          ],
+          "id": "A5.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "21 行 60–660 s 黄金表重算 vs verify_output：max|Δ|=0.000（要求 ≤1.0）",
+          "evidence": [
+            "docs/GDD-refs/m1/verify_output.txt"
+          ],
+          "id": "A5.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "pulseAvg=71.0 pulseMin=42.5",
+          "evidence": [],
+          "id": "A5.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "t=210 P=92.2（≥60）；t=540 filmH=0.82（≥0.5）P=30.3（≤60）；t=660 P=100.0（≥80）",
+          "evidence": [],
+          "id": "A5.4",
+          "status": "PASS"
+        },
+        {
+          "detail": "运行时：snapshot() 0..1 五键 + delta10 + causeKey（m10 契约）（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A5.5",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A5",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:935",
+      "title": "Pulse 公式（5 量表）",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "四态阈值/hold 与 16-slice §3.1.4 一致: {'CRITICAL': ('min(P,W,O,H) < 15 || pulse < 35', 0), 'STRAINED': ('otherwise', 2), 'STEADY': ('pulse >= 55 && min >= 35', 3), 'THRIVING': ('pulse >= 70 && min >= 50', 3)}",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:129"
+          ],
+          "id": "A6.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "states 顺序 = ['CRITICAL', 'STRAINED', 'STEADY', 'THRIVING']；STRAINED=\"otherwise\" 位于 index 1，与\"Evaluated top-down; first match wins\"矛盾（见 X-02：会吞掉 STEADY/THRIVING）",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:127"
+          ],
+          "id": "A6.2",
+          "status": "FAIL"
+        },
+        {
+          "detail": "21 行黄金表状态标签按 CRITICAL→THRIVING→STEADY→STRAINED 判定，与 verify_output 不一致=0",
+          "evidence": [],
+          "id": "A6.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "CDP：状态切换只播 1 次 pulse_state 遥测；#pulse-state 文案/符号/色；单条读数 0.60/0.35/0.15 上色（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A6.4",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A6",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:936",
+      "title": "Pulse 状态机",
+      "verdict": "FAIL"
+    },
+    {
+      "checks": [
+        {
+          "detail": "ICE_RUN 常数 hold=1.4 radius=11.0 maxSpeed=1.55 fragile=4.0 hitThreshold=3.0 hitCooldown=0.55 ⇔ deliveries.js {'impact': True, 'fragile': True, 'cooldown': True, 'speed': True, 'hold': True, 'radius': True}",
+          "evidence": [
+            "src/deliveries.js:33",
+            "src/deliveries.js:40"
+          ],
+          "id": "A7.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "四站坐标 = {'pickup': (4.0, 70.0), 'portA': (16.0, -34.0), 'refinery': (50.0, 85.0), 'greenhouse': (-54.0, 64.0)}（科研光台/物流港A/提纯站/温室）",
+          "evidence": [
+            "src/world/props.js:2203",
+            "src/dispatch.js:6",
+            "src/deliveries.js:8"
+          ],
+          "id": "A7.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "impact=5 ⇒ (5−2)×4 = 12（要求 12）；limit=210.0；onDeliver={'addWater': 30, 'trust': 8} onFail={'addWater': 10, 'trust': -4}",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:87"
+          ],
+          "id": "A7.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "四站路径总长 334.6 m（要求 334.6）",
+          "evidence": [],
+          "id": "A7.4",
+          "status": "PASS"
+        },
+        {
+          "detail": "单测+CDP：停车 1.4 s 才推进、撞一次扣 12、超时失败继续（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A7.5",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A7",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:937",
+      "title": "冰芯派送",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "arm(90,−π/4) 相对时刻 watch=48.00±0.5, front=90.00±0.5, peak=112.86±0.6, clearing=138.86±0.6, aftermath=166.41±0.8, calm=221.41±1.0",
+          "evidence": [
+            "src/world/storm.js:23",
+            "src/world/storm.js:24"
+          ],
+          "id": "A8.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "生活舱起尘 +99.48 s（99.5±0.6）；观星丘 +105.07 s（105.1±0.6）",
+          "evidence": [],
+          "id": "A8.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "storm.js 仍为 arm(lead = 100)（S-02 尚未落盘：需 arm(lead, heading)+impactIn，heading=null 与原版逐帧等价）",
+          "evidence": [
+            "src/world/storm.js:95"
+          ],
+          "id": "A8.3",
+          "status": "PENDING"
+        },
+        {
+          "detail": "CDP 固定步进：读 __RSB.storm()/slice.log 六相位时刻（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A8.4",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A8",
+      "pending": 2,
+      "ref": "docs/GDD/16-slice-15min.md:938",
+      "title": "风暴时间表",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "#tb-weather 存在于 index.html",
+          "evidence": [
+            "index.html:64"
+          ],
+          "id": "A9.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "切片天气文案「风暴前沿 mm:ss · 生活舱 mm:ss」/「沙暴前沿」/「沙暴过境」未落盘（slice Ui 未建）",
+          "evidence": [],
+          "id": "A9.2",
+          "status": "PENDING"
+        },
+        {
+          "detail": "CDP 每相位读 #tb-weather；且 calm 不出现 0:48 误导倒计时（需运行时断言）",
+          "evidence": [],
+          "id": "A9.3",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A9",
+      "pending": 2,
+      "ref": "docs/GDD/16-slice-15min.md:939",
+      "title": "风暴可读性",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "NAV = {'LOSS': 0.3, 'DECAY': 0.62, 'HOLD': 1.8, 'REACQ': 0.34, 'LAND_MIN': 0.3, 'LAND_R': 58.0, 'BLIND': 0.34}",
+          "evidence": [
+            "src/main.js:1434"
+          ],
+          "id": "A10.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "inertial 失锁时间比 1/0.45 = 2.22 ≥ 1.8",
+          "evidence": [],
+          "id": "A10.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "#nav-chip 存在于 index.html",
+          "evidence": [
+            "index.html:69"
+          ],
+          "id": "A10.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "CDP：满尘后 ≤3 s nav.blind=true 且 #nav-chip 可见；尘散 3–8 s 重锁；inertial ≥1.8×（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A10.4",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A10",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:940",
+      "title": "导航失锁",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "RESCUE ping=4.0/8.0 lock=34.0 radius=8.5 repair=1.2/1.5 ⇔ frontier.js {'patrolRadius': True, 'ping': True, 'lockRange': True, 'repairSpeed': True, 'repairHold': True}",
+          "evidence": [
+            "src/frontier.js:46",
+            "src/frontier.js:62",
+            "src/frontier.js:67"
+          ],
+          "id": "A11.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "护送两段 (60,0)→(-6.77,9.98) 67.5 m + →(-44,62) 64.0 m = 131.5 m（131.5）",
+          "evidence": [
+            "src/world/props.js:1432",
+            "src/world/props.js:1966"
+          ],
+          "id": "A11.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "rescueFail=625（625）；onHome={'trust': 10} onLost={'trust': -4}",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:41"
+          ],
+          "id": "A11.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "K–01 位置 (60,0)=ZONES.night 观星丘 vs m8「低洼地」为已记录差异（X-11，m1 REPORT §1.5 裁决保留）",
+          "evidence": [
+            "docs/GDD-refs/m1/REPORT.md:95"
+          ],
+          "id": "A11.4",
+          "status": "PASS"
+        },
+        {
+          "detail": "单测+CDP：ping 4 s 冷/8 s 锁、8.5 m+1.2 s 修复、deadline→lost、home/lost 进结算（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A11.5",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A11",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:941",
+      "title": "救援 K–01",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "FILM DEPOSIT=0.016 LANCE_TAP=0.3 YIELD=0.85 LANCE_R=9.0",
+          "evidence": [
+            "src/main.js:1167"
+          ],
+          "id": "A12.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "2.8 s ×0.30/s = 0.84 ≥0.6；t=540 filmH=0.82 filmS=0.82；t=660 P=100.0≥80",
+          "evidence": [],
+          "id": "A12.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "#film-row 存在于 index.html",
+          "evidence": [
+            "index.html:57"
+          ],
+          "id": "A12.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "CDP：__RSB.lance(true)+__RSB.film() 实测 2.8 s 内 film 降 ≥0.6 与 P 上限回升（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A12.4",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A12",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:942",
+      "title": "尘埃账单与吹扫",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "m1 CANON_SCRIPTS {'PA-102': 18, 'WX-102': 20, 'INT-102a': 20, 'INT-102c': 15, 'SIX-102': 75, 'INT-102b': 20} = m8 slice.scripts，合计 168 s（168）",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:149"
+          ],
+          "id": "A13.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "m8 radio.PA-102 dur=25 ≠ slice.scripts/m1 的 18（见 X-10；切片按 18 播，需修 m8 radio 行）",
+          "evidence": [
+            "docs/GDD-refs/m8/narrative-data.json:1542"
+          ],
+          "id": "A13.2",
+          "status": "FAIL"
+        },
+        {
+          "detail": "NUDGES 8 条，说话人⊂m8 18 角色，hold=max(3.5,0.16×zh+2) = [4.88, 4.56, 4.56, 4.08, 4.4, 4.08, 6.32, 5.04]",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:159"
+          ],
+          "id": "A13.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "K1_PREVIEW 选项 ['heat', 'greenhouse', 'comms'] = m8 K1 ['heat', 'greenhouse', 'comms']；note 数值一致（热+6/信任+2、水+4/信任+1、信任+2）",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:171"
+          ],
+          "id": "A13.4",
+          "status": "PASS"
+        },
+        {
+          "detail": "CDP：6 段按 dur 播放、队列不重叠、2 s 后可跳、EN 无中文残字、SIX-102 两行可翻页、K1 只写 k1_preview（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A13.5",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A13",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:943",
+      "title": "电台 / SIX-102 / K1",
+      "verdict": "FAIL"
+    },
+    {
+      "checks": [
+        {
+          "detail": "SCORE 权重和=1.00；grades=[(92, 'S'), (78, 'A'), (62, 'B'), (0, 'C')]",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:206"
+          ],
+          "id": "A14.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "四场景评分 = [85.3, 63.3, 68.7, 31.5]，评级 = ['A', 'B', 'B', 'C']（期望 A/B/B/C）",
+          "evidence": [
+            "docs/GDD/16-slice-15min.md:580"
+          ],
+          "id": "A14.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "场景 T 输入 70/60/62/36 vs trustEvents 推导 ({'rescue_lost': 56.0, 'delivery_failed': 58.0, 'both_no_critical': 38.0, 'both_critical': 34.0}) 不一致（见 X-03）",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:123"
+          ],
+          "id": "A14.3",
+          "status": "FAIL"
+        },
+        {
+          "detail": "单测+CDP：重开本夜 1 帧内清空 pulse/film/storm/drone/radio 并回整备页（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A14.4",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A14",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:944",
+      "title": "结算与重开",
+      "verdict": "FAIL"
+    },
+    {
+      "checks": [
+        {
+          "detail": "deadlines 7 项齐全 = {'linksDone': 300, 'iceRunFail': 480, 'rescueCall': 430, 'rescueFail': 625, 'letter': 760, 'report': 900, 'hardStop': 1080}；autoPickAt=45.0",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:37"
+          ],
+          "id": "A15.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "A15 慢档要求 ≤22:00（1320 s）但 m1 hardStop=1080（18:00），SLICE-PLAN 又写\"硬上限 18:00，22 min 必结算\"（见 X-09）",
+          "evidence": [
+            "docs/GDD-refs/m1/draft-firstNightData.js:44",
+            "docs/GDD/16-slice-15min.md:945"
+          ],
+          "id": "A15.2",
+          "status": "FAIL"
+        },
+        {
+          "detail": "CDP：快档 ≤5:30 到报告、慢档 ≤22:00 到报告、6 条兜底路径都有遥测事件（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A15.3",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A15",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:945",
+      "title": "兜底无软锁",
+      "verdict": "FAIL"
+    },
+    {
+      "checks": [
+        {
+          "detail": "m1 数据表不引用任何新 GLB/资产（切片不新增场景 GLB，复用 1.4）",
+          "evidence": [],
+          "id": "A16.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "性能/预算：{'median_fps': 55, 'p95_ms': 25, 'draw_delta': 2, 'dom_delta': 40, 'first_screen_s': 3, 'new_shader': 0} —— 需运行时 renderer.info 与 DOM 计数（tools/cdp-frame-cost.mjs 同法）",
+          "evidence": [
+            "docs/GDD/16-slice-15min.md:957"
+          ],
+          "id": "A16.2",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A16",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:946",
+      "title": "性能预算",
+      "verdict": "PENDING"
+    },
+    {
+      "checks": [
+        {
+          "detail": "主菜单按钮数 = 11（仍为 11）",
+          "evidence": [
+            "index.html:23"
+          ],
+          "id": "A17.1",
+          "status": "PASS"
+        },
+        {
+          "detail": "#power-hud 存在于 index.html（切片需隐藏：body.slice-night #power-hud{display:none}）",
+          "evidence": [
+            "index.html:54"
+          ],
+          "id": "A17.2",
+          "status": "PASS"
+        },
+        {
+          "detail": "输入键位在 src 中均可找到；缺失=无",
+          "evidence": [
+            "src/input.js:37"
+          ],
+          "id": "A17.3",
+          "status": "PASS"
+        },
+        {
+          "detail": "CDP：驾驶中 T/N/R/V 无效、M 地图只读、暂停仅 3 项、#power-hud 隐藏、返回标题菜单正常（切片源码/运行时未落盘，需 CDP；见 SLICE-PLAN §10 新增文件清单）",
+          "evidence": [
+            "docs/GDD/SLICE-PLAN.md:211"
+          ],
+          "id": "A17.4",
+          "status": "PENDING"
+        }
+      ],
+      "id": "A17",
+      "pending": 1,
+      "ref": "docs/GDD/16-slice-15min.md:947",
+      "title": "输入与边界",
+      "verdict": "PENDING"
+    }
+  ],
+  "meta": {
+    "checklist": "16-slice-15min.md §7.1 A1–A17（A18 画面关键帧为主美/主设人工评审，不在此脚本）",
+    "gate": "G0-a",
+    "note": "静态+数据断言已全部可执行；PENDING=需 slice 运行时/CDP 的断言（切片源码尚未落盘）。--strict 时遇 FAIL 返回 1。",
+    "phase": "pre-slice-build (W0 baseline)",
+    "repo_version": "1.4.0",
+    "slice_files_present": {
+      "src/slice/delivery.js": false,
+      "src/slice/drone.js": false,
+      "src/slice/firstNight.js": false,
+      "src/slice/firstNightData.js": false,
+      "src/slice/pulse.js": false,
+      "src/slice/rescue.js": false,
+      "src/slice/slice.css": false,
+      "src/slice/sliceUi.js": false,
+      "tools/sol/slice.mjs": false
+    }
+  },
+  "schema": "rsb.g0a.acceptance.v1",
+  "summary": {
+    "checks": 69,
+    "checks_fail": 5,
+    "checks_pass": 44,
+    "checks_pending": 20,
+    "items": 17,
+    "items_fail": 5,
+    "items_static_ok": 12,
+    "verdict": "G0-a STATIC BLOCKERS: 5 item(s) FAIL -> see crosscheck.json"
+  }
+}

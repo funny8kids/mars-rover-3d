@@ -1,0 +1,7 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+astronaut             npc             48610   12000   2125    0.0     0    8  FAIL: tris 48610>12000; verts 72110>18000; kb 2125>2048
+sol_rover             vehicle         58456   45000   2485    0.0     0   13  FAIL: tris 58456>45000; verts 91092>55000
+starship_stack        landmark        62996   45000   2156    0.0     0   12  FAIL: tris 62996>45000; verts 76054>70000
+drum_crate            small_prop      11664   25000   1839   16.2  1000    7  FAIL: tex 16.2>6
+
+SUMMARY assets=4 pass=0 fail=4  (exit 1)

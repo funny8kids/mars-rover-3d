@@ -1,0 +1,97 @@
+{
+ "asset": "M-2 Mule / sol_mule",
+ "public_asset": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/public/assets/sol_mule.glb",
+ "public_asset_exists": false,
+ "before": {
+  "exists": false,
+  "bytes": 0,
+  "tris": 0,
+  "note": "new G0-a asset; no shipped GLB to replace"
+ },
+ "m4_contract": {
+  "model": "sol_mule",
+  "dims": [
+   2.2,
+   5.4,
+   2.1
+  ],
+  "wheelbase": 3.2,
+  "track": 2.3,
+  "wheels": 6,
+  "cargoBase": 420,
+  "slotCaps": {
+   "tyre": 1,
+   "susp": 1,
+   "batt": 1,
+   "light": 1,
+   "winch": 1,
+   "cargo": 3,
+   "cabin": 1,
+   "arm": 0,
+   "dock": 0
+  },
+  "slotPoints": 9,
+  "spec": {
+   "topSpeed": 25,
+   "accel": 12.2,
+   "boostAccel": 11.0,
+   "yawRate": 1.02,
+   "slideRate": 0.55,
+   "gripFactor": 0.95,
+   "bodyR": 1.48,
+   "spineHalf": 1.6,
+   "mass": 430,
+   "cdA": 3.1,
+   "springK": 42,
+   "springC": 8.5,
+   "curbMass": 430
+  },
+  "tri_target_lod0_m14": 42000,
+  "tri_target_lod1_m14": 12600,
+  "budget_vehicle": {
+   "maxTris": 45000,
+   "maxVerts": 55000,
+   "maxKB": 4096,
+   "maxResPx": 1024,
+   "maxMats": 16,
+   "maxImgMB": 6
+  }
+ },
+ "m4_contract_missing_fields": [],
+ "repo_audit_reference": {
+  "sol_truck": {
+   "bytes": 1481744,
+   "tris_mesh_defs": 32720,
+   "tris_instanced": 67700,
+   "verts_mesh_defs": 52704,
+   "materials": 15,
+   "images": 0,
+   "img_mb_raw": 0.0,
+   "bbox_gltf_dims": [
+    2.5729,
+    1.9355,
+    4.8698
+   ]
+  },
+  "sol_rover": {
+   "bytes": 2544820,
+   "tris_mesh_defs": 58456,
+   "tris_instanced": 94596,
+   "verts_mesh_defs": 91092,
+   "materials": 13,
+   "images": 0,
+   "img_mb_raw": 0.0,
+   "bbox_gltf_dims": [
+    2.706,
+    2.6864,
+    3.1728
+   ]
+  }
+ },
+ "parser_crosscheck": {
+  "sol_truck_reported_m14_tris": 32720,
+  "sol_truck_parser_tris": 32720,
+  "sol_rover_reported_m14_tris": 58456,
+  "sol_rover_parser_tris": 58456
+ }
+}

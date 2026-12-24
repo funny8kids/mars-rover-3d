@@ -1,0 +1,40 @@
+CRANE_STAGE runway       tris=  1904 parts=  76
+CRANE_STAGE end_trucks   tris= 11040 parts= 376
+CRANE_STAGE bridge       tris= 15644 parts= 620
+CRANE_STAGE trolley      tris= 21184 parts= 753
+CRANE_STAGE hook         tris= 22756 parts= 775
+CRANE_STAGE lights       tris= 22780 parts= 777
+CRANE_CONTACT components=1 largest=777
+CRANE_BBOX blender min=(-6.245, -2.000, -3.910) max=(6.245, 2.000, 1.220) size=(12.490, 4.000, 5.130)
+CRANE_MAT overhead_crane       tris=  4504 parts= 191
+CRANE_MAT overhead_crane_trim  tris=  4440 parts=  86
+CRANE_MAT crane_decal          tris=    24 parts=   2
+CRANE_MAT crane_steel          tris= 11068 parts= 446
+CRANE_MAT crane_rubber         tris=  1908 parts=  21
+CRANE_MAT crane_hazard         tris=   648 parts=  26
+CRANE_MAT light_amber          tris=   188 parts=   5
+CRANE_TOTAL tris=22780 parts=777 lod=0
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_meshopt_bridge.so
+13:22:43 | INFO: Starting glTF 2.0 export
+13:22:43 | INFO: Extracting primitive: g_decal
+13:22:43 | INFO: Primitives created: 1
+13:22:43 | INFO: Extracting primitive: Cube.001
+13:22:43 | INFO: Primitives created: 1
+13:22:43 | INFO: Extracting primitive: Cylinder
+13:22:43 | INFO: Primitives created: 1
+13:22:43 | INFO: Extracting primitive: track
+13:22:43 | INFO: Primitives created: 1
+13:22:43 | INFO: Extracting primitive: Cylinder.127
+13:22:43 | INFO: Primitives created: 1
+13:22:43 | INFO: Extracting primitive: runway
+13:22:43 | INFO: Primitives created: 1
+13:22:43 | INFO: Extracting primitive: Cube.024
+13:22:43 | INFO: Primitives created: 1
+13:22:43 | INFO: Finished glTF 2.0 export in 0.06735897064208984 s
+
+EXPORTED overhead_crane.glb 2157616
+CRANE_DONE overhead_crane.glb lod 0 tris 22780
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

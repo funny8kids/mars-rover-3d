@@ -1,0 +1,2509 @@
+{
+  "schema": "rsb.rigcatalog.v1",
+  "source": "docs/GDD-refs/m4/riglab-data.json + m10 §4.4 + m4 §9.5 aliases",
+  "slotOrder": [
+    "tyre",
+    "susp",
+    "batt",
+    "light",
+    "winch",
+    "cargo",
+    "cabin",
+    "arm",
+    "dock"
+  ],
+  "slotAliases": {
+    "tyre": "tire",
+    "susp": "suspension",
+    "batt": "battery",
+    "light": "lamp",
+    "winch": "winch",
+    "cargo": "cargo",
+    "cabin": "cabin",
+    "arm": "arm",
+    "dock": "droneDock"
+  },
+  "slots": [
+    {
+      "id": "tyre",
+      "uiId": "tire",
+      "name": [
+        "轮胎",
+        "Tyre"
+      ],
+      "stack": false,
+      "tiers": [
+        "tyre1",
+        "tyre2",
+        "tyre3"
+      ],
+      "prices": [
+        240,
+        680,
+        1600
+      ],
+      "wearRate": "0.0015/km paved · 0.006/km offroad · 0.012/km storm · +0.0010/s × soft",
+      "hook": "physics.js:152-153 gripFactor; 78 surfaceGrip/Drag; 112 topSpeed"
+    },
+    {
+      "id": "susp",
+      "uiId": "suspension",
+      "name": [
+        "悬挂",
+        "Suspension"
+      ],
+      "stack": false,
+      "tiers": [
+        "susp1",
+        "susp2",
+        "susp3"
+      ],
+      "prices": [
+        320,
+        860,
+        2000
+      ],
+      "wearRate": "0.010 × max(0, impact-2.5) per landing · 0.0015/km offroad",
+      "hook": "physics.js:192 springK/C; 212 landMin; rover.js:323 travel clamp; deliveries.js:34; frontier.js:58"
+    },
+    {
+      "id": "batt",
+      "uiId": "battery",
+      "name": [
+        "电池",
+        "Battery"
+      ],
+      "stack": false,
+      "tiers": [
+        "batt1",
+        "batt2",
+        "batt3"
+      ],
+      "prices": [
+        360,
+        980,
+        2400
+      ],
+      "wearRate": "0.00003/s powered",
+      "hook": "main.js:1004-1026 drain/charge; expedition.js:39 boost"
+    },
+    {
+      "id": "light",
+      "uiId": "lamp",
+      "name": [
+        "灯",
+        "Lights"
+      ],
+      "stack": false,
+      "tiers": [
+        "light1",
+        "light2",
+        "light3"
+      ],
+      "prices": [
+        220,
+        620,
+        1500
+      ],
+      "wearRate": "0.00002/s night driving",
+      "hook": "rover.js:235-241 SpotLight; main.js:2351 intensity; main.js:1463 NAV.DECAY"
+    },
+    {
+      "id": "winch",
+      "uiId": "winch",
+      "name": [
+        "绞盘",
+        "Winch"
+      ],
+      "stack": false,
+      "tiers": [
+        "winch1",
+        "winch2",
+        "winch3"
+      ],
+      "prices": [
+        420,
+        1100,
+        2600
+      ],
+      "wearRate": "0.006/s reeling",
+      "hook": "方向 9 Tether（m9 §9.2）：新 src/vehicle/tether.js；KeyQ 点按挂钩/按住收缆；K=8000/C=800/T_MAX=spec.winch.tmaxKN"
+    },
+    {
+      "id": "cargo",
+      "uiId": "cargo",
+      "name": [
+        "货舱",
+        "Cargo"
+      ],
+      "stack": true,
+      "tiers": [
+        "cargo1",
+        "cargo2",
+        "cargo3"
+      ],
+      "prices": [
+        280,
+        740,
+        1900
+      ],
+      "wearRate": "0.0012/km loaded · 0.010 × max(0, impact-3)",
+      "hook": "rover.js:216 setCargo; deliveries.js:34/40; dispatch.js:14/53; frontier patrol"
+    },
+    {
+      "id": "cabin",
+      "uiId": "cabin",
+      "name": [
+        "载客舱",
+        "Cabin"
+      ],
+      "stack": false,
+      "tiers": [
+        "cabin1",
+        "cabin2",
+        "cabin3"
+      ],
+      "prices": [
+        240,
+        600,
+        1600
+      ],
+      "wearRate": "0.0008/km · 0.004/s in storm",
+      "hook": "new src/rig/passenger.js → City Pulse trust (direction 4/City Pulse)"
+    },
+    {
+      "id": "arm",
+      "uiId": "arm",
+      "name": [
+        "维修臂",
+        "Repair Arm"
+      ],
+      "stack": false,
+      "tiers": [
+        "arm1",
+        "arm2",
+        "arm3"
+      ],
+      "prices": [
+        340,
+        900,
+        2200
+      ],
+      "wearRate": "0.008/repair action · 0.002/s lance",
+      "hook": "main.js:842 tune half-width; frontier.js:67 hold 1.2; main.js:1312/1389 lance"
+    },
+    {
+      "id": "dock",
+      "uiId": "droneDock",
+      "name": [
+        "无人机坞",
+        "Drone Dock"
+      ],
+      "stack": false,
+      "tiers": [
+        "dock1",
+        "dock2",
+        "dock3"
+      ],
+      "prices": [
+        400,
+        1000,
+        2500
+      ],
+      "wearRate": "0.004/min drone flight",
+      "hook": "vehicle/drone.js:28 maxSpeed; main.js:2852 KeyV; frontier.js:62 lock d<34"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "rd06",
+      "code": "RD-06",
+      "name": [
+        "六轮探测车",
+        "Survey Rover"
+      ],
+      "class": "rover",
+      "price": 0,
+      "unlock": "starter",
+      "minAct": 0,
+      "wheels": 6,
+      "dims": [
+        1.63,
+        2.95,
+        1.94
+      ],
+      "wheelbase": 2.26,
+      "track": 2.156,
+      "cargoBase": 60,
+      "model": "sol_rover",
+      "slotCaps": {
+        "tire": 1,
+        "suspension": 1,
+        "battery": 1,
+        "lamp": 1,
+        "winch": 1,
+        "cargo": 1,
+        "cabin": 0,
+        "arm": 1,
+        "droneDock": 0
+      },
+      "slots": {
+        "tire": null,
+        "suspension": null,
+        "battery": null,
+        "lamp": null,
+        "winch": null,
+        "cargo": [
+          null
+        ],
+        "cabin": null,
+        "arm": null,
+        "droneDock": null
+      },
+      "stats": {
+        "speed": 70,
+        "accel": 72,
+        "grip": 76,
+        "range": 56,
+        "cargo": 9,
+        "armor": 0
+      },
+      "spec": {
+        "vehicle": "rd06",
+        "topSpeed": 32.0,
+        "accel": 13.4,
+        "boostAccel": 13.5,
+        "yawRate": 1.56,
+        "slideRate": 0.68,
+        "gripFactor": 1.0,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.6,
+        "spineHalf": 0,
+        "mass": 260,
+        "curbMass": 260,
+        "cdA": 1.9,
+        "springK": 46.0,
+        "springC": 8.5,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 60,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      }
+    },
+    {
+      "id": "t8",
+      "code": "T-8",
+      "name": [
+        "电动皮卡",
+        "Pickup"
+      ],
+      "class": "truck",
+      "price": 1000,
+      "unlock": "sol390_or_perks>=2",
+      "minAct": 1,
+      "wheels": 4,
+      "dims": [
+        2.03,
+        4.9,
+        1.91
+      ],
+      "wheelbase": 2.98,
+      "track": 1.94,
+      "cargoBase": 140,
+      "model": "sol_truck",
+      "slotCaps": {
+        "tire": 1,
+        "suspension": 1,
+        "battery": 1,
+        "lamp": 1,
+        "winch": 1,
+        "cargo": 2,
+        "cabin": 1,
+        "arm": 0,
+        "droneDock": 0
+      },
+      "slots": {
+        "tire": null,
+        "suspension": null,
+        "battery": null,
+        "lamp": null,
+        "winch": null,
+        "cargo": [
+          null,
+          null
+        ],
+        "cabin": null,
+        "arm": null,
+        "droneDock": null
+      },
+      "stats": {
+        "speed": 83,
+        "accel": 86,
+        "grip": 65,
+        "range": 56,
+        "cargo": 21,
+        "armor": 0
+      },
+      "spec": {
+        "vehicle": "t8",
+        "topSpeed": 38.0,
+        "accel": 15.9,
+        "boostAccel": 16.0,
+        "yawRate": 1.25,
+        "slideRate": 0.9,
+        "gripFactor": 0.86,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.24,
+        "spineHalf": 1.2,
+        "mass": 260,
+        "curbMass": 420,
+        "cdA": 1.9,
+        "springK": 46.0,
+        "springC": 8.5,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 140,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      }
+    },
+    {
+      "id": "ks2",
+      "code": "KS-2",
+      "name": [
+        "红隼",
+        "Kestrel"
+      ],
+      "class": "rover",
+      "price": 3400,
+      "unlock": "sol398_act2_and_gold_medal",
+      "minAct": 2,
+      "wheels": 4,
+      "dims": [
+        1.55,
+        2.6,
+        1.5
+      ],
+      "wheelbase": 1.9,
+      "track": 1.7,
+      "cargoBase": 30,
+      "model": "sol_kestrel",
+      "slotCaps": {
+        "tire": 1,
+        "suspension": 1,
+        "battery": 1,
+        "lamp": 1,
+        "winch": 0,
+        "cargo": 0,
+        "cabin": 0,
+        "arm": 0,
+        "droneDock": 0
+      },
+      "slots": {
+        "tire": null,
+        "suspension": null,
+        "battery": null,
+        "lamp": null,
+        "winch": null,
+        "cargo": null,
+        "cabin": null,
+        "arm": null,
+        "droneDock": null
+      },
+      "stats": {
+        "speed": 91,
+        "accel": 95,
+        "grip": 59,
+        "range": 56,
+        "cargo": 4,
+        "armor": 0
+      },
+      "spec": {
+        "vehicle": "ks2",
+        "topSpeed": 42.0,
+        "accel": 17.6,
+        "boostAccel": 18.5,
+        "yawRate": 1.72,
+        "slideRate": 1.05,
+        "gripFactor": 0.78,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.3,
+        "spineHalf": 0,
+        "mass": 180,
+        "curbMass": 180,
+        "cdA": 1.2,
+        "springK": 52.0,
+        "springC": 9.5,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 30,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      }
+    },
+    {
+      "id": "m2",
+      "code": "M-2",
+      "name": [
+        "驮运车",
+        "Mule"
+      ],
+      "class": "heavy",
+      "price": 4600,
+      "unlock": "sol402_act3_heavy",
+      "minAct": 2,
+      "wheels": 6,
+      "dims": [
+        2.2,
+        5.4,
+        2.1
+      ],
+      "wheelbase": 3.2,
+      "track": 2.3,
+      "cargoBase": 420,
+      "model": "sol_mule",
+      "slotCaps": {
+        "tire": 1,
+        "suspension": 1,
+        "battery": 1,
+        "lamp": 1,
+        "winch": 1,
+        "cargo": 3,
+        "cabin": 1,
+        "arm": 0,
+        "droneDock": 0
+      },
+      "slots": {
+        "tire": null,
+        "suspension": null,
+        "battery": null,
+        "lamp": null,
+        "winch": null,
+        "cargo": [
+          null,
+          null,
+          null
+        ],
+        "cabin": null,
+        "arm": null,
+        "droneDock": null
+      },
+      "stats": {
+        "speed": 54,
+        "accel": 66,
+        "grip": 72,
+        "range": 56,
+        "cargo": 62,
+        "armor": 0
+      },
+      "spec": {
+        "vehicle": "m2",
+        "topSpeed": 25.0,
+        "accel": 12.2,
+        "boostAccel": 11.0,
+        "yawRate": 1.02,
+        "slideRate": 0.55,
+        "gripFactor": 0.95,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.48,
+        "spineHalf": 1.6,
+        "mass": 430,
+        "curbMass": 430,
+        "cdA": 3.1,
+        "springK": 42.0,
+        "springC": 8.5,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 420,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      }
+    },
+    {
+      "id": "b7",
+      "code": "B-7",
+      "name": [
+        "野牛",
+        "Bison"
+      ],
+      "class": "heavy",
+      "price": 6800,
+      "unlock": "sol406_final_prep",
+      "minAct": 3,
+      "wheels": 6,
+      "dims": [
+        2.1,
+        5.2,
+        2.2
+      ],
+      "wheelbase": 3.0,
+      "track": 2.2,
+      "cargoBase": 200,
+      "model": "sol_bison",
+      "slotCaps": {
+        "tire": 1,
+        "suspension": 1,
+        "battery": 1,
+        "lamp": 1,
+        "winch": 1,
+        "cargo": 2,
+        "cabin": 1,
+        "arm": 1,
+        "droneDock": 1
+      },
+      "slots": {
+        "tire": null,
+        "suspension": null,
+        "battery": null,
+        "lamp": null,
+        "winch": null,
+        "cargo": [
+          null,
+          null
+        ],
+        "cabin": null,
+        "arm": null,
+        "droneDock": null
+      },
+      "stats": {
+        "speed": 63,
+        "accel": 77,
+        "grip": 70,
+        "range": 56,
+        "cargo": 29,
+        "armor": 0
+      },
+      "spec": {
+        "vehicle": "b7",
+        "topSpeed": 29.0,
+        "accel": 14.2,
+        "boostAccel": 13.5,
+        "yawRate": 1.16,
+        "slideRate": 0.78,
+        "gripFactor": 0.92,
+        "softPenalty": 0.3,
+        "offroadMul": 1.0,
+        "dragMul": 1.0,
+        "bodyR": 1.36,
+        "spineHalf": 1.4,
+        "mass": 390,
+        "curbMass": 390,
+        "cdA": 2.7,
+        "springK": 44.0,
+        "springC": 9.0,
+        "travelMul": 1.0,
+        "impactMul": 1.0,
+        "traumaMul": 1.0,
+        "landMin": -4.0,
+        "capMul": 1.0,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0,
+        "driftRegen": 0.3,
+        "batteryDrainMul": 1.0,
+        "lights": {
+          "distance": 90.0,
+          "intensity": 1.0,
+          "angle": 0.36
+        },
+        "navDecayMul": 1.0,
+        "winch": {
+          "len": 0.0,
+          "pull": 0.0,
+          "tmaxKN": 0.0,
+          "power": 0.0,
+          "towKg": 0
+        },
+        "cargoCap": 200,
+        "cargoArmor": 1.0,
+        "stormArmor": 1.0,
+        "unloadMul": 1.0,
+        "repairMul": 1.0,
+        "lanceMul": 1.0,
+        "patch": 0,
+        "radiusMul": 1.0,
+        "seats": 0,
+        "comfort": 0.0,
+        "scrubber": 0.0,
+        "droneSpeed": 1.0,
+        "tether": 0.0,
+        "scanMul": 1.0,
+        "autoTag": 0,
+        "relay": 0,
+        "stormSet": false
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "tyre1",
+      "slot": "tyre",
+      "uiSlot": "tire",
+      "tier": 1,
+      "price": 240,
+      "name": [
+        "砂地胎",
+        "Sand Grip"
+      ],
+      "blurb": [
+        "砂地胎 · 砂地抓地",
+        "Sand Grip · sand grip"
+      ],
+      "fx": {
+        "gripMul": 1.12,
+        "offroadMul": 1.08,
+        "dragMul": 1.06,
+        "speedMul": 0.99,
+        "softPenalty": 0.3
+      },
+      "delta": {
+        "gripPct": 12,
+        "speedPct": -1,
+        "offroadPct": 8,
+        "dragPct": 6,
+        "softPenalty": 0.3
+      },
+      "act": 1
+    },
+    {
+      "id": "tyre2",
+      "slot": "tyre",
+      "uiSlot": "tire",
+      "tier": 2,
+      "price": 680,
+      "name": [
+        "全地形胎",
+        "All-Terrain"
+      ],
+      "blurb": [
+        "全地形胎 · 砂地抓地",
+        "All-Terrain · sand grip"
+      ],
+      "fx": {
+        "gripMul": 1.22,
+        "offroadMul": 1.16,
+        "dragMul": 1.1,
+        "speedMul": 0.98,
+        "softPenalty": 0.3
+      },
+      "delta": {
+        "gripPct": 22,
+        "speedPct": -2,
+        "offroadPct": 16,
+        "dragPct": 10,
+        "softPenalty": 0.3
+      },
+      "act": 2
+    },
+    {
+      "id": "tyre3",
+      "slot": "tyre",
+      "uiSlot": "tire",
+      "tier": 3,
+      "price": 1600,
+      "name": [
+        "风暴钉胎",
+        "Storm Studs"
+      ],
+      "blurb": [
+        "风暴钉胎 · 砂地抓地",
+        "Storm Studs · sand grip"
+      ],
+      "fx": {
+        "gripMul": 1.32,
+        "offroadMul": 1.24,
+        "dragMul": 1.14,
+        "speedMul": 0.96,
+        "softPenalty": 0.2
+      },
+      "delta": {
+        "gripPct": 32,
+        "speedPct": -4,
+        "offroadPct": 24,
+        "dragPct": 14,
+        "softPenalty": 0.2
+      },
+      "act": 3
+    },
+    {
+      "id": "susp1",
+      "slot": "susp",
+      "uiSlot": "suspension",
+      "tier": 1,
+      "price": 320,
+      "name": [
+        "长行程悬挂",
+        "Long-Travel"
+      ],
+      "blurb": [
+        "长行程悬挂 · 悬挂行程",
+        "Long-Travel · suspension travel"
+      ],
+      "fx": {
+        "springK": 0.82,
+        "springC": 1.0,
+        "travelMul": 1.25,
+        "impactMul": 0.85,
+        "traumaMul": 0.9,
+        "landMin": -4.0
+      },
+      "delta": {
+        "springK": 0.82,
+        "springC": 1.0,
+        "travelMul": 1.25,
+        "impactMul": 0.85,
+        "landMin": -4.0
+      },
+      "act": 1
+    },
+    {
+      "id": "susp2",
+      "slot": "susp",
+      "uiSlot": "suspension",
+      "tier": 2,
+      "price": 860,
+      "name": [
+        "液压稳态悬挂",
+        "Hydraulic"
+      ],
+      "blurb": [
+        "液压稳态悬挂 · 悬挂行程",
+        "Hydraulic · suspension travel"
+      ],
+      "fx": {
+        "springK": 1.05,
+        "springC": 1.25,
+        "travelMul": 1.35,
+        "impactMul": 0.7,
+        "traumaMul": 0.75,
+        "landMin": -4.5
+      },
+      "delta": {
+        "springK": 1.05,
+        "springC": 1.25,
+        "travelMul": 1.35,
+        "impactMul": 0.7,
+        "landMin": -4.5
+      },
+      "act": 2
+    },
+    {
+      "id": "susp3",
+      "slot": "susp",
+      "uiSlot": "suspension",
+      "tier": 3,
+      "price": 2000,
+      "name": [
+        "主动地形补偿",
+        "Active Terrain"
+      ],
+      "blurb": [
+        "主动地形补偿 · 悬挂行程",
+        "Active Terrain · suspension travel"
+      ],
+      "fx": {
+        "springK": 1.1,
+        "springC": 1.55,
+        "travelMul": 1.5,
+        "impactMul": 0.55,
+        "traumaMul": 0.6,
+        "landMin": -5.2
+      },
+      "delta": {
+        "springK": 1.1,
+        "springC": 1.55,
+        "travelMul": 1.5,
+        "impactMul": 0.55,
+        "landMin": -5.2
+      },
+      "act": 3
+    },
+    {
+      "id": "batt1",
+      "slot": "batt",
+      "uiSlot": "battery",
+      "tier": 1,
+      "price": 360,
+      "name": [
+        "扩容电芯",
+        "Capacity Cell"
+      ],
+      "blurb": [
+        "扩容电芯 · 电池容量",
+        "Capacity Cell · battery capacity"
+      ],
+      "fx": {
+        "capMul": 1.25,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0
+      },
+      "delta": {
+        "capMul": 1.25,
+        "nightMul": 1.0,
+        "regenMul": 1.0,
+        "boostDrainMul": 1.0
+      },
+      "act": 1
+    },
+    {
+      "id": "batt2",
+      "slot": "batt",
+      "uiSlot": "battery",
+      "tier": 2,
+      "price": 980,
+      "name": [
+        "耐寒电芯",
+        "Cold-Rated Cell"
+      ],
+      "blurb": [
+        "耐寒电芯 · 电池容量",
+        "Cold-Rated Cell · battery capacity"
+      ],
+      "fx": {
+        "capMul": 1.5,
+        "nightMul": 0.6,
+        "regenMul": 1.15,
+        "boostDrainMul": 1.0
+      },
+      "delta": {
+        "capMul": 1.5,
+        "nightMul": 0.6,
+        "regenMul": 1.15,
+        "boostDrainMul": 1.0
+      },
+      "act": 2
+    },
+    {
+      "id": "batt3",
+      "slot": "batt",
+      "uiSlot": "battery",
+      "tier": 3,
+      "price": 2400,
+      "name": [
+        "风暴电芯",
+        "Storm Cell"
+      ],
+      "blurb": [
+        "风暴电芯 · 电池容量",
+        "Storm Cell · battery capacity"
+      ],
+      "fx": {
+        "capMul": 1.8,
+        "nightMul": 0.6,
+        "regenMul": 1.25,
+        "boostDrainMul": 0.8
+      },
+      "delta": {
+        "capMul": 1.8,
+        "nightMul": 0.6,
+        "regenMul": 1.25,
+        "boostDrainMul": 0.8
+      },
+      "act": 3
+    },
+    {
+      "id": "light1",
+      "slot": "light",
+      "uiSlot": "lamp",
+      "tier": 1,
+      "price": 220,
+      "name": [
+        "泛光灯",
+        "Flood Lamp"
+      ],
+      "blurb": [
+        "泛光灯 · 灯光距离",
+        "Flood Lamp · lamp reach"
+      ],
+      "fx": {
+        "rangeMul": 1.2,
+        "intensityMul": 1.1,
+        "angleMul": 1.28,
+        "navDecayMul": 1.0
+      },
+      "delta": {
+        "rangeM": 108.0,
+        "intensityMul": 1.1,
+        "angleRad": 0.461,
+        "navDecayMul": 1.0
+      },
+      "act": 1
+    },
+    {
+      "id": "light2",
+      "slot": "light",
+      "uiSlot": "lamp",
+      "tier": 2,
+      "price": 620,
+      "name": [
+        "远光灯",
+        "Long Beam"
+      ],
+      "blurb": [
+        "远光灯 · 灯光距离",
+        "Long Beam · lamp reach"
+      ],
+      "fx": {
+        "rangeMul": 1.6,
+        "intensityMul": 1.35,
+        "angleMul": 0.83,
+        "navDecayMul": 0.88
+      },
+      "delta": {
+        "rangeM": 144.0,
+        "intensityMul": 1.35,
+        "angleRad": 0.299,
+        "navDecayMul": 0.88
+      },
+      "act": 2
+    },
+    {
+      "id": "light3",
+      "slot": "light",
+      "uiSlot": "lamp",
+      "tier": 3,
+      "price": 1500,
+      "name": [
+        "风暴探照灯",
+        "Storm IR"
+      ],
+      "blurb": [
+        "风暴探照灯 · 灯光距离",
+        "Storm IR · lamp reach"
+      ],
+      "fx": {
+        "rangeMul": 2.0,
+        "intensityMul": 1.6,
+        "angleMul": 1.0,
+        "navDecayMul": 0.75
+      },
+      "delta": {
+        "rangeM": 180.0,
+        "intensityMul": 1.6,
+        "angleRad": 0.36,
+        "navDecayMul": 0.75
+      },
+      "act": 3
+    },
+    {
+      "id": "winch1",
+      "slot": "winch",
+      "uiSlot": "winch",
+      "tier": 1,
+      "price": 420,
+      "name": [
+        "手动绞盘",
+        "Hand Winch"
+      ],
+      "blurb": [
+        "手动绞盘 · 绞盘拉力",
+        "Hand Winch · winch pull"
+      ],
+      "fx": {
+        "len": 12,
+        "pull": 4.5,
+        "tmaxKN": 26,
+        "power": 0.03,
+        "towKg": 0
+      },
+      "delta": {
+        "lenM": 12,
+        "pullMs": 4.5,
+        "tmaxKN": 26,
+        "towKg": 0
+      },
+      "act": 1
+    },
+    {
+      "id": "winch2",
+      "slot": "winch",
+      "uiSlot": "winch",
+      "tier": 2,
+      "price": 1100,
+      "name": [
+        "电动绞盘",
+        "Power Winch"
+      ],
+      "blurb": [
+        "电动绞盘 · 绞盘拉力",
+        "Power Winch · winch pull"
+      ],
+      "fx": {
+        "len": 20,
+        "pull": 6.0,
+        "tmaxKN": 32,
+        "power": 0.04,
+        "towKg": 0
+      },
+      "delta": {
+        "lenM": 20,
+        "pullMs": 6.0,
+        "tmaxKN": 32,
+        "towKg": 0
+      },
+      "act": 2
+    },
+    {
+      "id": "winch3",
+      "slot": "winch",
+      "uiSlot": "winch",
+      "tier": 3,
+      "price": 2600,
+      "name": [
+        "双鼓绞盘",
+        "Dual-Drum Winch"
+      ],
+      "blurb": [
+        "双鼓绞盘 · 绞盘拉力",
+        "Dual-Drum Winch · winch pull"
+      ],
+      "fx": {
+        "len": 30,
+        "pull": 8.0,
+        "tmaxKN": 38,
+        "power": 0.05,
+        "towKg": 1500
+      },
+      "delta": {
+        "lenM": 30,
+        "pullMs": 8.0,
+        "tmaxKN": 38,
+        "towKg": 1500
+      },
+      "act": 3
+    },
+    {
+      "id": "cargo1",
+      "slot": "cargo",
+      "uiSlot": "cargo",
+      "tier": 1,
+      "price": 280,
+      "name": [
+        "货架",
+        "Rack"
+      ],
+      "blurb": [
+        "货架 · 货舱容量",
+        "Rack · cargo capacity"
+      ],
+      "fx": {
+        "capAdd": 80,
+        "armor": 0.85,
+        "unloadMul": 1.1,
+        "stormArmor": 1.0
+      },
+      "delta": {
+        "capAddKg": 80,
+        "armor": 0.85,
+        "unloadMul": 1.1,
+        "stormArmor": 1.0
+      },
+      "act": 1
+    },
+    {
+      "id": "cargo2",
+      "slot": "cargo",
+      "uiSlot": "cargo",
+      "tier": 2,
+      "price": 740,
+      "name": [
+        "锁固货舱",
+        "Locked Bed"
+      ],
+      "blurb": [
+        "锁固货舱 · 货舱容量",
+        "Locked Bed · cargo capacity"
+      ],
+      "fx": {
+        "capAdd": 160,
+        "armor": 0.7,
+        "unloadMul": 1.2,
+        "stormArmor": 0.85
+      },
+      "delta": {
+        "capAddKg": 160,
+        "armor": 0.7,
+        "unloadMul": 1.2,
+        "stormArmor": 0.85
+      },
+      "act": 2
+    },
+    {
+      "id": "cargo3",
+      "slot": "cargo",
+      "uiSlot": "cargo",
+      "tier": 3,
+      "price": 1900,
+      "name": [
+        "增压货舱",
+        "Pressurized"
+      ],
+      "blurb": [
+        "增压货舱 · 货舱容量",
+        "Pressurized · cargo capacity"
+      ],
+      "fx": {
+        "capAdd": 260,
+        "armor": 0.55,
+        "unloadMul": 1.3,
+        "stormArmor": 0.6
+      },
+      "delta": {
+        "capAddKg": 260,
+        "armor": 0.55,
+        "unloadMul": 1.3,
+        "stormArmor": 0.6
+      },
+      "act": 3
+    },
+    {
+      "id": "cabin1",
+      "slot": "cabin",
+      "uiSlot": "cabin",
+      "tier": 1,
+      "price": 240,
+      "name": [
+        "副驾座椅",
+        "Co-driver Seat"
+      ],
+      "blurb": [
+        "副驾座椅 · 载客座舱",
+        "Co-driver Seat · passenger cabin"
+      ],
+      "fx": {
+        "seats": 1,
+        "comfort": 0.6,
+        "scrubber": 0.0
+      },
+      "delta": {
+        "seats": 1,
+        "comfort": 0.6,
+        "scrubber": 0.0
+      },
+      "act": 1
+    },
+    {
+      "id": "cabin2",
+      "slot": "cabin",
+      "uiSlot": "cabin",
+      "tier": 2,
+      "price": 600,
+      "name": [
+        "双排座舱",
+        "Twin Row"
+      ],
+      "blurb": [
+        "双排座舱 · 载客座舱",
+        "Twin Row · passenger cabin"
+      ],
+      "fx": {
+        "seats": 2,
+        "comfort": 0.8,
+        "scrubber": 0.5
+      },
+      "delta": {
+        "seats": 2,
+        "comfort": 0.8,
+        "scrubber": 0.5
+      },
+      "act": 2
+    },
+    {
+      "id": "cabin3",
+      "slot": "cabin",
+      "uiSlot": "cabin",
+      "tier": 3,
+      "price": 1600,
+      "name": [
+        "生命维持舱",
+        "Life-Support Pod"
+      ],
+      "blurb": [
+        "生命维持舱 · 载客座舱",
+        "Life-Support Pod · passenger cabin"
+      ],
+      "fx": {
+        "seats": 3,
+        "comfort": 1.0,
+        "scrubber": 1.0
+      },
+      "delta": {
+        "seats": 3,
+        "comfort": 1.0,
+        "scrubber": 1.0
+      },
+      "act": 3
+    },
+    {
+      "id": "arm1",
+      "slot": "arm",
+      "uiSlot": "arm",
+      "tier": 1,
+      "price": 340,
+      "name": [
+        "机械臂",
+        "Manipulator"
+      ],
+      "blurb": [
+        "机械臂 · 维修机械臂",
+        "Manipulator · repair arm"
+      ],
+      "fx": {
+        "repairMul": 1.18,
+        "lanceMul": 1.15,
+        "patch": 0,
+        "radiusMul": 1.0
+      },
+      "delta": {
+        "repairMul": 1.18,
+        "lanceMul": 1.15,
+        "patch": 0
+      },
+      "act": 1
+    },
+    {
+      "id": "arm2",
+      "slot": "arm",
+      "uiSlot": "arm",
+      "tier": 2,
+      "price": 900,
+      "name": [
+        "焊接臂",
+        "Welding Arm"
+      ],
+      "blurb": [
+        "焊接臂 · 维修机械臂",
+        "Welding Arm · repair arm"
+      ],
+      "fx": {
+        "repairMul": 1.43,
+        "lanceMul": 1.35,
+        "patch": 1,
+        "radiusMul": 1.15
+      },
+      "delta": {
+        "repairMul": 1.43,
+        "lanceMul": 1.35,
+        "patch": 1
+      },
+      "act": 2
+    },
+    {
+      "id": "arm3",
+      "slot": "arm",
+      "uiSlot": "arm",
+      "tier": 3,
+      "price": 2200,
+      "name": [
+        "多关节工程臂",
+        "Articulated Arm"
+      ],
+      "blurb": [
+        "多关节工程臂 · 维修机械臂",
+        "Articulated Arm · repair arm"
+      ],
+      "fx": {
+        "repairMul": 1.82,
+        "lanceMul": 1.6,
+        "patch": 1,
+        "radiusMul": 1.3
+      },
+      "delta": {
+        "repairMul": 1.82,
+        "lanceMul": 1.6,
+        "patch": 1
+      },
+      "act": 3
+    },
+    {
+      "id": "dock1",
+      "slot": "dock",
+      "uiSlot": "droneDock",
+      "tier": 1,
+      "price": 400,
+      "name": [
+        "单机坞",
+        "Single Dock"
+      ],
+      "blurb": [
+        "单机坞 · 无人机坞",
+        "Single Dock · drone dock"
+      ],
+      "fx": {
+        "droneSpeed": 1.15,
+        "tether": 120,
+        "scanMul": 1.25,
+        "autoTag": 0,
+        "relay": 0
+      },
+      "delta": {
+        "droneSpeed": 1.15,
+        "tetherM": 120,
+        "scanMul": 1.25
+      },
+      "act": 1
+    },
+    {
+      "id": "dock2",
+      "slot": "dock",
+      "uiSlot": "droneDock",
+      "tier": 2,
+      "price": 1000,
+      "name": [
+        "双机坞",
+        "Dual Dock"
+      ],
+      "blurb": [
+        "双机坞 · 无人机坞",
+        "Dual Dock · drone dock"
+      ],
+      "fx": {
+        "droneSpeed": 1.3,
+        "tether": 200,
+        "scanMul": 1.5,
+        "autoTag": 1,
+        "relay": 0
+      },
+      "delta": {
+        "droneSpeed": 1.3,
+        "tetherM": 200,
+        "scanMul": 1.5
+      },
+      "act": 2
+    },
+    {
+      "id": "dock3",
+      "slot": "dock",
+      "uiSlot": "droneDock",
+      "tier": 3,
+      "price": 2500,
+      "name": [
+        "系留坞",
+        "Tethered Dock"
+      ],
+      "blurb": [
+        "系留坞 · 无人机坞",
+        "Tethered Dock · drone dock"
+      ],
+      "fx": {
+        "droneSpeed": 1.5,
+        "tether": 320,
+        "scanMul": 1.8,
+        "autoTag": 1,
+        "relay": 1
+      },
+      "delta": {
+        "droneSpeed": 1.5,
+        "tetherM": 320,
+        "scanMul": 1.8
+      },
+      "act": 3
+    }
+  ],
+  "tree": [
+    {
+      "id": "tyre1",
+      "slot": "tyre",
+      "uiSlot": "tire",
+      "tier": 1,
+      "cost": 240,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "tyre2"
+      ]
+    },
+    {
+      "id": "tyre2",
+      "slot": "tyre",
+      "uiSlot": "tire",
+      "tier": 2,
+      "cost": 680,
+      "requires": [
+        "tyre1",
+        "act2"
+      ],
+      "next": [
+        "tyre3"
+      ]
+    },
+    {
+      "id": "tyre3",
+      "slot": "tyre",
+      "uiSlot": "tire",
+      "tier": 3,
+      "cost": 1600,
+      "requires": [
+        "tyre2",
+        "act3"
+      ],
+      "next": []
+    },
+    {
+      "id": "susp1",
+      "slot": "susp",
+      "uiSlot": "suspension",
+      "tier": 1,
+      "cost": 320,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "susp2"
+      ]
+    },
+    {
+      "id": "susp2",
+      "slot": "susp",
+      "uiSlot": "suspension",
+      "tier": 2,
+      "cost": 860,
+      "requires": [
+        "susp1",
+        "act2"
+      ],
+      "next": [
+        "susp3"
+      ]
+    },
+    {
+      "id": "susp3",
+      "slot": "susp",
+      "uiSlot": "suspension",
+      "tier": 3,
+      "cost": 2000,
+      "requires": [
+        "susp2",
+        "act3"
+      ],
+      "next": []
+    },
+    {
+      "id": "batt1",
+      "slot": "batt",
+      "uiSlot": "battery",
+      "tier": 1,
+      "cost": 360,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "batt2"
+      ]
+    },
+    {
+      "id": "batt2",
+      "slot": "batt",
+      "uiSlot": "battery",
+      "tier": 2,
+      "cost": 980,
+      "requires": [
+        "batt1",
+        "act2"
+      ],
+      "next": [
+        "batt3"
+      ]
+    },
+    {
+      "id": "batt3",
+      "slot": "batt",
+      "uiSlot": "battery",
+      "tier": 3,
+      "cost": 2400,
+      "requires": [
+        "batt2",
+        "act3"
+      ],
+      "next": []
+    },
+    {
+      "id": "light1",
+      "slot": "light",
+      "uiSlot": "lamp",
+      "tier": 1,
+      "cost": 220,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "light2"
+      ]
+    },
+    {
+      "id": "light2",
+      "slot": "light",
+      "uiSlot": "lamp",
+      "tier": 2,
+      "cost": 620,
+      "requires": [
+        "light1",
+        "act2"
+      ],
+      "next": [
+        "light3"
+      ]
+    },
+    {
+      "id": "light3",
+      "slot": "light",
+      "uiSlot": "lamp",
+      "tier": 3,
+      "cost": 1500,
+      "requires": [
+        "light2",
+        "act3"
+      ],
+      "next": []
+    },
+    {
+      "id": "winch1",
+      "slot": "winch",
+      "uiSlot": "winch",
+      "tier": 1,
+      "cost": 420,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "winch2"
+      ]
+    },
+    {
+      "id": "winch2",
+      "slot": "winch",
+      "uiSlot": "winch",
+      "tier": 2,
+      "cost": 1100,
+      "requires": [
+        "winch1",
+        "act2"
+      ],
+      "next": [
+        "winch3"
+      ]
+    },
+    {
+      "id": "winch3",
+      "slot": "winch",
+      "uiSlot": "winch",
+      "tier": 3,
+      "cost": 2600,
+      "requires": [
+        "winch2",
+        "act3"
+      ],
+      "next": []
+    },
+    {
+      "id": "cargo1",
+      "slot": "cargo",
+      "uiSlot": "cargo",
+      "tier": 1,
+      "cost": 280,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "cargo2"
+      ]
+    },
+    {
+      "id": "cargo2",
+      "slot": "cargo",
+      "uiSlot": "cargo",
+      "tier": 2,
+      "cost": 740,
+      "requires": [
+        "cargo1",
+        "act2"
+      ],
+      "next": [
+        "cargo3"
+      ]
+    },
+    {
+      "id": "cargo3",
+      "slot": "cargo",
+      "uiSlot": "cargo",
+      "tier": 3,
+      "cost": 1900,
+      "requires": [
+        "cargo2",
+        "act3"
+      ],
+      "next": []
+    },
+    {
+      "id": "cabin1",
+      "slot": "cabin",
+      "uiSlot": "cabin",
+      "tier": 1,
+      "cost": 240,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "cabin2"
+      ]
+    },
+    {
+      "id": "cabin2",
+      "slot": "cabin",
+      "uiSlot": "cabin",
+      "tier": 2,
+      "cost": 600,
+      "requires": [
+        "cabin1",
+        "act2"
+      ],
+      "next": [
+        "cabin3"
+      ]
+    },
+    {
+      "id": "cabin3",
+      "slot": "cabin",
+      "uiSlot": "cabin",
+      "tier": 3,
+      "cost": 1600,
+      "requires": [
+        "cabin2",
+        "act3"
+      ],
+      "next": []
+    },
+    {
+      "id": "arm1",
+      "slot": "arm",
+      "uiSlot": "arm",
+      "tier": 1,
+      "cost": 340,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "arm2"
+      ]
+    },
+    {
+      "id": "arm2",
+      "slot": "arm",
+      "uiSlot": "arm",
+      "tier": 2,
+      "cost": 900,
+      "requires": [
+        "arm1",
+        "act2"
+      ],
+      "next": [
+        "arm3"
+      ]
+    },
+    {
+      "id": "arm3",
+      "slot": "arm",
+      "uiSlot": "arm",
+      "tier": 3,
+      "cost": 2200,
+      "requires": [
+        "arm2",
+        "act3"
+      ],
+      "next": []
+    },
+    {
+      "id": "dock1",
+      "slot": "dock",
+      "uiSlot": "droneDock",
+      "tier": 1,
+      "cost": 400,
+      "requires": [
+        "act1"
+      ],
+      "next": [
+        "dock2"
+      ]
+    },
+    {
+      "id": "dock2",
+      "slot": "dock",
+      "uiSlot": "droneDock",
+      "tier": 2,
+      "cost": 1000,
+      "requires": [
+        "dock1",
+        "act2"
+      ],
+      "next": [
+        "dock3"
+      ]
+    },
+    {
+      "id": "dock3",
+      "slot": "dock",
+      "uiSlot": "droneDock",
+      "tier": 3,
+      "cost": 2500,
+      "requires": [
+        "dock2",
+        "act3"
+      ],
+      "next": []
+    }
+  ],
+  "sets": [
+    {
+      "id": "storm",
+      "zh": "风暴三件套",
+      "en": "Storm Runner",
+      "requires": [
+        "tyre3",
+        "batt3",
+        "cargo3"
+      ],
+      "fx": {
+        "softPenalty": 0.8,
+        "stormArmor": 0.85,
+        "nightMul": 0.85
+      }
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "zh": "夜班调度",
+      "en": "Night shift",
+      "req": {
+        "anyVehicle": [
+          "t8"
+        ],
+        "or": [
+          {
+            "cargoCap": 140
+          }
+        ]
+      },
+      "hook": "dispatch.js:14",
+      "legacyOpen": true
+    },
+    {
+      "id": "G2",
+      "zh": "深井矿石·加固",
+      "en": "Mine haul+",
+      "req": {
+        "cargoCap": 220,
+        "minTier": {
+          "susp": 1
+        }
+      },
+      "hook": "deliveries.js:17",
+      "legacyOpen": true
+    },
+    {
+      "id": "G3",
+      "zh": "风暴转运·加压",
+      "en": "Storm relay+",
+      "req": {
+        "cargoCap": 320,
+        "anyTier": {
+          "tyre": 2,
+          "batt": 2
+        }
+      },
+      "hook": "deliveries.js:21",
+      "legacyOpen": true
+    },
+    {
+      "id": "G4",
+      "zh": "荒野救援·牵引",
+      "en": "Lost signal+",
+      "req": {
+        "anyTier": {
+          "winch": 1,
+          "dock": 1
+        }
+      },
+      "hook": "frontier.js:33",
+      "legacyOpen": true
+    },
+    {
+      "id": "G5",
+      "zh": "易碎品·急救",
+      "en": "Fragile run",
+      "req": {
+        "minTier": {
+          "susp": 2,
+          "cargo": 2
+        }
+      },
+      "hook": "deliveries.js:12 (job 2)",
+      "legacyOpen": false
+    },
+    {
+      "id": "G6",
+      "zh": "载客通勤",
+      "en": "Crew ride",
+      "req": {
+        "minTier": {
+          "cabin": 1
+        }
+      },
+      "hook": "new contracts.js type 'ride'",
+      "legacyOpen": false
+    },
+    {
+      "id": "G7",
+      "zh": "风暴眼采样",
+      "en": "Storm-eye survey",
+      "req": {
+        "minTier": {
+          "dock": 2,
+          "tyre": 2
+        }
+      },
+      "hook": "new contracts.js type 'eye'",
+      "legacyOpen": false
+    },
+    {
+      "id": "G8",
+      "zh": "全城总动员",
+      "en": "All-hands finale",
+      "req": {
+        "anyVehicle": [
+          "b7"
+        ],
+        "or": [
+          {
+            "minTier": {
+              "winch": 2,
+              "dock": 2,
+              "arm": 2
+            }
+          }
+        ]
+      },
+      "hook": "Act III finale",
+      "legacyOpen": false
+    }
+  ],
+  "gateMatrix": {
+    "G1": {
+      "rd06": false,
+      "t8": true,
+      "ks2": false,
+      "m2": true,
+      "b7": true
+    },
+    "G2": {
+      "rd06": false,
+      "t8": false,
+      "ks2": false,
+      "m2": false,
+      "b7": false
+    },
+    "G3": {
+      "rd06": false,
+      "t8": false,
+      "ks2": false,
+      "m2": false,
+      "b7": false
+    },
+    "G4": {
+      "rd06": false,
+      "t8": false,
+      "ks2": false,
+      "m2": false,
+      "b7": false
+    },
+    "G5": {
+      "rd06": false,
+      "t8": false,
+      "ks2": false,
+      "m2": false,
+      "b7": false
+    },
+    "G6": {
+      "rd06": false,
+      "t8": false,
+      "ks2": false,
+      "m2": false,
+      "b7": false
+    },
+    "G7": {
+      "rd06": false,
+      "t8": false,
+      "ks2": false,
+      "m2": false,
+      "b7": false
+    },
+    "G8": {
+      "rd06": false,
+      "t8": false,
+      "ks2": false,
+      "m2": false,
+      "b7": true
+    }
+  },
+  "statBars": {
+    "speed": {
+      "div": 46
+    },
+    "accel": {
+      "div": 18.5
+    },
+    "grip": {
+      "div": 1.32
+    },
+    "range": {
+      "div": 1.8
+    },
+    "cargo": {
+      "div": 680
+    },
+    "armor": {
+      "damageRef": 0.75
+    }
+  },
+  "wear": {
+    "repairFrac": 0.25,
+    "resellFrac": 0.2,
+    "warn": 0.8,
+    "fail": 1.0,
+    "effect": {
+      "tyre": {
+        "grip": [
+          1,
+          -0.25
+        ],
+        "speed": [
+          1,
+          -0.1
+        ],
+        "failSpeed": 0.75,
+        "failSoft": 0.15
+      },
+      "susp": {
+        "springC": [
+          1,
+          -0.35
+        ],
+        "impact": [
+          1,
+          0.35
+        ],
+        "failK": 0.6
+      },
+      "batt": {
+        "cap": [
+          1,
+          -0.25
+        ],
+        "regen": [
+          1,
+          -0.2
+        ]
+      },
+      "light": {
+        "intensity": [
+          1,
+          -0.4
+        ],
+        "failIntensity": 0.5
+      },
+      "winch": {
+        "len": [
+          1,
+          -0.4
+        ],
+        "pull": [
+          1,
+          -0.3
+        ]
+      },
+      "cargo": {
+        "armor": [
+          1,
+          0.4
+        ],
+        "failUnload": 1.5
+      },
+      "cabin": {
+        "comfort": [
+          1,
+          -0.3
+        ],
+        "scrubber": [
+          1,
+          -0.5
+        ]
+      },
+      "arm": {
+        "repair": [
+          1,
+          -0.3
+        ],
+        "lance": [
+          1,
+          -0.3
+        ]
+      },
+      "dock": {
+        "tether": [
+          1,
+          -0.2
+        ],
+        "droneSpeed": [
+          1,
+          -0.15
+        ]
+      }
+    }
+  },
+  "economy": {
+    "contractBase": [
+      420,
+      520,
+      600,
+      760
+    ],
+    "solBonus": 18,
+    "solCap": 5,
+    "actMul": [
+      1.0,
+      1.1,
+      1.2
+    ],
+    "mainlineContractMin": 73.5,
+    "ptPerMin": 230,
+    "mainlineIncome": 16900,
+    "sideContractMin": 375,
+    "sideIncome": 86250,
+    "pbOneOffTotal": 8000,
+    "repairEstimate": 9000,
+    "targetMainlineShare": [
+      0.35,
+      0.55
+    ],
+    "floatBuffer": 0.18,
+    "pbFaucets": {
+      "nightshift": {
+        "div": 8,
+        "cap": 500
+      },
+      "rescue": {
+        "div": 10,
+        "cap": 600
+      },
+      "freight": {
+        "div": 5,
+        "cap": 400
+      },
+      "trialGold": 300,
+      "trialSilver": 180,
+      "trialBronze": 100
+    }
+  },
+  "slice": {
+    "rig": "rd06",
+    "wallet0": 400,
+    "litSlots": [
+      "tyre",
+      "batt",
+      "light",
+      "cargo"
+    ],
+    "lockedSlots": [
+      "susp",
+      "winch",
+      "cabin",
+      "arm",
+      "dock"
+    ],
+    "freePart": "tyre1",
+    "buyChoices": [
+      "light1",
+      "cargo1",
+      "batt1"
+    ],
+    "shopLocked": [
+      "tyre2",
+      "tyre3",
+      "light2",
+      "light3",
+      "cargo2",
+      "cargo3",
+      "batt2",
+      "batt3"
+    ],
+    "tierGate": {
+      "1": 1,
+      "2": 2,
+      "3": 3
+    },
+    "repairFormula": "ceil(price*0.25*wear/10)*10",
+    "wearInit": {
+      "tyre": 0.0,
+      "batt": 0.0
+    },
+    "cards": [
+      {
+        "order": 0,
+        "slot": "tyre",
+        "uiSlot": "tire",
+        "name": [
+          "轮胎",
+          "Tyre"
+        ],
+        "state": "lit",
+        "lockedText": "",
+        "t1Part": "tyre1",
+        "t1Price": 240,
+        "t2Part": "tyre2",
+        "t2Price": 680,
+        "t3Part": "tyre3",
+        "t3Price": 1600,
+        "freeTrial": "tyre1",
+        "buyChoice": false
+      },
+      {
+        "order": 1,
+        "slot": "susp",
+        "uiSlot": "suspension",
+        "name": [
+          "悬挂",
+          "Suspension"
+        ],
+        "state": "locked",
+        "lockedText": "ACT",
+        "t1Part": "susp1",
+        "t1Price": 320,
+        "t2Part": "susp2",
+        "t2Price": 860,
+        "t3Part": "susp3",
+        "t3Price": 2000,
+        "freeTrial": null,
+        "buyChoice": false
+      },
+      {
+        "order": 2,
+        "slot": "batt",
+        "uiSlot": "battery",
+        "name": [
+          "电池",
+          "Battery"
+        ],
+        "state": "lit",
+        "lockedText": "",
+        "t1Part": "batt1",
+        "t1Price": 360,
+        "t2Part": "batt2",
+        "t2Price": 980,
+        "t3Part": "batt3",
+        "t3Price": 2400,
+        "freeTrial": null,
+        "buyChoice": true
+      },
+      {
+        "order": 3,
+        "slot": "light",
+        "uiSlot": "lamp",
+        "name": [
+          "灯",
+          "Lights"
+        ],
+        "state": "lit",
+        "lockedText": "",
+        "t1Part": "light1",
+        "t1Price": 220,
+        "t2Part": "light2",
+        "t2Price": 620,
+        "t3Part": "light3",
+        "t3Price": 1500,
+        "freeTrial": null,
+        "buyChoice": true
+      },
+      {
+        "order": 4,
+        "slot": "winch",
+        "uiSlot": "winch",
+        "name": [
+          "绞盘",
+          "Winch"
+        ],
+        "state": "locked",
+        "lockedText": "ACT",
+        "t1Part": "winch1",
+        "t1Price": 420,
+        "t2Part": "winch2",
+        "t2Price": 1100,
+        "t3Part": "winch3",
+        "t3Price": 2600,
+        "freeTrial": null,
+        "buyChoice": false
+      },
+      {
+        "order": 5,
+        "slot": "cargo",
+        "uiSlot": "cargo",
+        "name": [
+          "货舱",
+          "Cargo"
+        ],
+        "state": "lit",
+        "lockedText": "",
+        "t1Part": "cargo1",
+        "t1Price": 280,
+        "t2Part": "cargo2",
+        "t2Price": 740,
+        "t3Part": "cargo3",
+        "t3Price": 1900,
+        "freeTrial": null,
+        "buyChoice": true
+      },
+      {
+        "order": 6,
+        "slot": "cabin",
+        "uiSlot": "cabin",
+        "name": [
+          "载客舱",
+          "Cabin"
+        ],
+        "state": "locked",
+        "lockedText": "ACT",
+        "t1Part": "cabin1",
+        "t1Price": 240,
+        "t2Part": "cabin2",
+        "t2Price": 600,
+        "t3Part": "cabin3",
+        "t3Price": 1600,
+        "freeTrial": null,
+        "buyChoice": false
+      },
+      {
+        "order": 7,
+        "slot": "arm",
+        "uiSlot": "arm",
+        "name": [
+          "维修臂",
+          "Repair Arm"
+        ],
+        "state": "locked",
+        "lockedText": "ACT",
+        "t1Part": "arm1",
+        "t1Price": 340,
+        "t2Part": "arm2",
+        "t2Price": 900,
+        "t3Part": "arm3",
+        "t3Price": 2200,
+        "freeTrial": null,
+        "buyChoice": false
+      },
+      {
+        "order": 8,
+        "slot": "dock",
+        "uiSlot": "droneDock",
+        "name": [
+          "无人机坞",
+          "Drone Dock"
+        ],
+        "state": "locked",
+        "lockedText": "ACT",
+        "t1Part": "dock1",
+        "t1Price": 400,
+        "t2Part": "dock2",
+        "t2Price": 1000,
+        "t3Part": "dock3",
+        "t3Price": 2500,
+        "freeTrial": null,
+        "buyChoice": false
+      }
+    ],
+    "domIds": {
+      "wallet": "#rig-wallet",
+      "slots": "#rig-slots",
+      "parts": "#rig-parts",
+      "buy": "#rig-buy",
+      "repair": "#rig-repair",
+      "set": "#rig-set",
+      "wear": "#rig-wear"
+    },
+    "keepIds": [
+      "#fleet",
+      "#rd06",
+      "#t8",
+      "#showroom",
+      "#handling",
+      "#swatches",
+      "#badge",
+      "#equip"
+    ],
+    "debugApi": [
+      "__RSB.rig()",
+      "__RSB.buy(id)",
+      "__RSB.grant(rigId)",
+      "__RSB.give(partId)",
+      "__RSB.wallet(n)"
+    ],
+    "repairButtonRule": "disabled iff wear[slot] < 0.05; text = '维修 ' + repairCost + ' PT'",
+    "buyButtonRule": "disabled iff credits < price || owned || slice-locked"
+  },
+  "debugApi": [
+    "__RSB.rig()",
+    "__RSB.buy(id)",
+    "__RSB.grant(rigId)",
+    "__RSB.give(partId)",
+    "__RSB.wallet(n)"
+  ]
+}

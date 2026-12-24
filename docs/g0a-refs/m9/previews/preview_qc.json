@@ -1,0 +1,424 @@
+{
+ "previews": {
+  "astronaut_before_threeq": {
+   "file": "astronaut_before_threeq.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 704595,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 89.13,
+   "std_luma": 53.56,
+   "contrast_p95_p5": 152.33,
+   "fg_coverage": 0.2489,
+   "bbox_xyxy": [
+    223,
+    39,
+    548,
+    836
+   ],
+   "edge_density": 1.98,
+   "rgb_min_max": [
+    25,
+    255
+   ]
+  },
+  "astronaut_after_threeq": {
+   "file": "astronaut_after_threeq.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 700553,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 87.26,
+   "std_luma": 51.83,
+   "contrast_p95_p5": 150.0,
+   "fg_coverage": 0.238,
+   "bbox_xyxy": [
+    233,
+    39,
+    542,
+    832
+   ],
+   "edge_density": 1.96,
+   "rgb_min_max": [
+    26,
+    255
+   ]
+  },
+  "astronaut_before_helm": {
+   "file": "astronaut_before_helm.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 724257,
+   "nonempty": true,
+   "bg_luma": 60.33,
+   "mean_luma": 127.48,
+   "std_luma": 69.96,
+   "contrast_p95_p5": 165.67,
+   "fg_coverage": 0.5217,
+   "bbox_xyxy": [
+    37,
+    129,
+    662,
+    859
+   ],
+   "edge_density": 2.4,
+   "rgb_min_max": [
+    1,
+    255
+   ]
+  },
+  "astronaut_after_helm": {
+   "file": "astronaut_after_helm.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 732038,
+   "nonempty": true,
+   "bg_luma": 60.33,
+   "mean_luma": 123.45,
+   "std_luma": 68.38,
+   "contrast_p95_p5": 164.67,
+   "fg_coverage": 0.5083,
+   "bbox_xyxy": [
+    39,
+    129,
+    661,
+    859
+   ],
+   "edge_density": 2.55,
+   "rgb_min_max": [
+    2,
+    255
+   ]
+  },
+  "sol_rover_before_threeq": {
+   "file": "sol_rover_before_threeq.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 850868,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 77.89,
+   "std_luma": 48.47,
+   "contrast_p95_p5": 178.67,
+   "fg_coverage": 0.4798,
+   "bbox_xyxy": [
+    0,
+    95,
+    699,
+    859
+   ],
+   "edge_density": 3.91,
+   "rgb_min_max": [
+    0,
+    246
+   ]
+  },
+  "sol_rover_after_threeq": {
+   "file": "sol_rover_after_threeq.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 850406,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 77.82,
+   "std_luma": 48.49,
+   "contrast_p95_p5": 179.0,
+   "fg_coverage": 0.4803,
+   "bbox_xyxy": [
+    0,
+    95,
+    699,
+    859
+   ],
+   "edge_density": 3.89,
+   "rgb_min_max": [
+    0,
+    246
+   ]
+  },
+  "sol_rover_before_low34": {
+   "file": "sol_rover_before_low34.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 798291,
+   "nonempty": true,
+   "bg_luma": 59.67,
+   "mean_luma": 69.34,
+   "std_luma": 43.7,
+   "contrast_p95_p5": 167.67,
+   "fg_coverage": 0.4403,
+   "bbox_xyxy": [
+    0,
+    98,
+    699,
+    820
+   ],
+   "edge_density": 3.7,
+   "rgb_min_max": [
+    0,
+    245
+   ]
+  },
+  "sol_rover_after_low34": {
+   "file": "sol_rover_after_low34.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 798497,
+   "nonempty": true,
+   "bg_luma": 59.67,
+   "mean_luma": 69.28,
+   "std_luma": 43.73,
+   "contrast_p95_p5": 168.0,
+   "fg_coverage": 0.4406,
+   "bbox_xyxy": [
+    0,
+    98,
+    699,
+    820
+   ],
+   "edge_density": 3.69,
+   "rgb_min_max": [
+    0,
+    246
+   ]
+  },
+  "starship_stack_before_threeq": {
+   "file": "starship_stack_before_threeq.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 613799,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 64.01,
+   "std_luma": 17.86,
+   "contrast_p95_p5": 32.0,
+   "fg_coverage": 0.0655,
+   "bbox_xyxy": [
+    297,
+    39,
+    401,
+    783
+   ],
+   "edge_density": 0.83,
+   "rgb_min_max": [
+    7,
+    254
+   ]
+  },
+  "starship_stack_after_threeq": {
+   "file": "starship_stack_after_threeq.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 613625,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 64.0,
+   "std_luma": 17.85,
+   "contrast_p95_p5": 31.67,
+   "fg_coverage": 0.0652,
+   "bbox_xyxy": [
+    297,
+    39,
+    401,
+    783
+   ],
+   "edge_density": 0.83,
+   "rgb_min_max": [
+    7,
+    254
+   ]
+  },
+  "starship_stack_before_mid": {
+   "file": "starship_stack_before_mid.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 674852,
+   "nonempty": true,
+   "bg_luma": 60.33,
+   "mean_luma": 90.62,
+   "std_luma": 43.35,
+   "contrast_p95_p5": 132.33,
+   "fg_coverage": 0.5852,
+   "bbox_xyxy": [
+    0,
+    0,
+    699,
+    859
+   ],
+   "edge_density": 3.0,
+   "rgb_min_max": [
+    0,
+    248
+   ]
+  },
+  "starship_stack_after_mid": {
+   "file": "starship_stack_after_mid.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 673401,
+   "nonempty": true,
+   "bg_luma": 60.33,
+   "mean_luma": 90.51,
+   "std_luma": 43.33,
+   "contrast_p95_p5": 131.67,
+   "fg_coverage": 0.5824,
+   "bbox_xyxy": [
+    0,
+    0,
+    699,
+    859
+   ],
+   "edge_density": 2.96,
+   "rgb_min_max": [
+    0,
+    248
+   ]
+  },
+  "drum_crate_before_threeq": {
+   "file": "drum_crate_before_threeq.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 775666,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 128.94,
+   "std_luma": 65.23,
+   "contrast_p95_p5": 160.67,
+   "fg_coverage": 0.659,
+   "bbox_xyxy": [
+    0,
+    63,
+    699,
+    859
+   ],
+   "edge_density": 3.22,
+   "rgb_min_max": [
+    0,
+    242
+   ]
+  },
+  "drum_crate_after_threeq": {
+   "file": "drum_crate_after_threeq.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 741194,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 128.13,
+   "std_luma": 64.36,
+   "contrast_p95_p5": 159.33,
+   "fg_coverage": 0.6418,
+   "bbox_xyxy": [
+    0,
+    63,
+    699,
+    859
+   ],
+   "edge_density": 2.83,
+   "rgb_min_max": [
+    0,
+    227
+   ]
+  },
+  "drum_crate_before_top": {
+   "file": "drum_crate_before_top.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 701613,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 102.1,
+   "std_luma": 64.49,
+   "contrast_p95_p5": 162.67,
+   "fg_coverage": 0.3536,
+   "bbox_xyxy": [
+    0,
+    248,
+    699,
+    654
+   ],
+   "edge_density": 2.49,
+   "rgb_min_max": [
+    0,
+    240
+   ]
+  },
+  "drum_crate_after_top": {
+   "file": "drum_crate_after_top.png",
+   "width": 700,
+   "height": 860,
+   "bytes": 670429,
+   "nonempty": true,
+   "bg_luma": 60.0,
+   "mean_luma": 100.62,
+   "std_luma": 62.84,
+   "contrast_p95_p5": 155.33,
+   "fg_coverage": 0.3483,
+   "bbox_xyxy": [
+    0,
+    248,
+    699,
+    654
+   ],
+   "edge_density": 2.41,
+   "rgb_min_max": [
+    0,
+    228
+   ]
+  }
+ },
+ "compare": {
+  "astronaut_threeq": {
+   "corr": 0.95688,
+   "mean_abs_diff_0_255": 4.515,
+   "psnr_db": 24.26,
+   "silhouette_iou": 0.9502
+  },
+  "astronaut_helm": {
+   "corr": 0.94221,
+   "mean_abs_diff_0_255": 9.462,
+   "psnr_db": 20.57,
+   "silhouette_iou": 0.9623
+  },
+  "sol_rover_threeq": {
+   "corr": 0.99862,
+   "mean_abs_diff_0_255": 0.544,
+   "psnr_db": 39.79,
+   "silhouette_iou": 0.9817
+  },
+  "sol_rover_low34": {
+   "corr": 0.99836,
+   "mean_abs_diff_0_255": 0.504,
+   "psnr_db": 40.02,
+   "silhouette_iou": 0.9805
+  },
+  "starship_stack_threeq": {
+   "corr": 0.99987,
+   "mean_abs_diff_0_255": 0.027,
+   "psnr_db": 59.05,
+   "silhouette_iou": 0.9947
+  },
+  "starship_stack_mid": {
+   "corr": 0.99823,
+   "mean_abs_diff_0_255": 0.548,
+   "psnr_db": 40.0,
+   "silhouette_iou": 0.9905
+  },
+  "drum_crate_threeq": {
+   "corr": 0.98577,
+   "mean_abs_diff_0_255": 5.582,
+   "psnr_db": 27.33,
+   "silhouette_iou": 0.9694
+  },
+  "drum_crate_top": {
+   "corr": 0.99585,
+   "mean_abs_diff_0_255": 2.839,
+   "psnr_db": 32.29,
+   "silhouette_iou": 0.9921
+  }
+ },
+ "qc_pass": true,
+ "bad": []
+}

@@ -1,0 +1,2569 @@
+{
+ "schema": "rsb.econ.golden.v1",
+ "title": "RED STARBASE · B5 经济与合同结算闭环 · 黄金模型",
+ "currency": "PT（单一钱包 contractState.credits）",
+ "inputs": {
+  "repo": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo",
+  "riglab_data": "docs/GDD-refs/m4/riglab-data.json",
+  "content_ledger": "docs/GDD-refs/m5/content_ledger.json",
+  "tce_ref": "docs/GDD-refs/m7/work/tce_ref.py"
+ },
+ "constants": {
+  "ACT_MUL": {
+   "1": 1.0,
+   "2": 1.1,
+   "3": 1.2
+  },
+  "ACT_MUL_M7_superseded": {
+   "1": 1.0,
+   "2": 1.15,
+   "3": 1.3
+  },
+  "SOL_BONUS": 18,
+  "SOL_CAP": 5,
+  "LEGACY_BASES": [
+   420,
+   520,
+   600,
+   760
+  ],
+  "LEGACY_BASE_MEAN": 575.0,
+  "CONTRACT_MIN": 2.5,
+  "SHIFT_MIN": 21.0,
+  "C_BLOCK_MIN": 3.5,
+  "PB_RULES": {
+   "nightshift": {
+    "div": 8,
+    "cap": 500
+   },
+   "rescue": {
+    "div": 10,
+    "cap": 600
+   },
+   "freight": {
+    "div": 5,
+    "cap": 400
+   },
+   "trialGold": 300,
+   "trialSilver": 180,
+   "trialBronze": 100
+  },
+  "REPAIR_FRAC": 0.25,
+  "STREAK_STEP": 0.04,
+  "STREAK_CAP": 5,
+  "JITTER": [
+   0.94,
+   1.06
+  ],
+  "WEAR_PER_SHIFT": {
+   "tyre": 0.112,
+   "batt": 0.038,
+   "light": 0.025,
+   "cargo": 0.002,
+   "cabin": 0.601,
+   "susp": 0.003,
+   "winch": 0.18,
+   "arm": 0.3,
+   "dock": 0.008
+  }
+ },
+ "formula": {
+  "unified": "R = round5((BASE[v]+PER[v]*n+DIST[v]*P) * min(1.90, 1+sum(M_i-1)) * ACT_MUL[act] * (1+0.04*min(streak,5)) * jitter) + 18*min(contract_sol,5)",
+  "ACT_MUL": "act 1/2/3 = 1.0/1.1/1.2（m4 §7.2 + README A11）",
+  "rounding": "round5（m7 §4.7）；与 m4 round() 最大差 2.5 PT/单",
+  "contract_sol": "floor(play_seconds/300)+1（contracts.js:9 SOL=300；1 叙事班 21 min ≈ 4.2 合同 Sol）",
+  "legacy_4_templates": "BASE+PER*n = 420/520/600/760, mods=N, streak=0, jitter=1 -> 精确退化为 m4 公式（±2.5 取整）",
+  "story_anchors": "0 额外 PT（m4 GDD08:637 裁决；m7 32,185 PT 仅名义值）",
+  "pb": "仅新 PB 一次性：夜班 min(500,floor(score/8))；救援 min(600,floor(score/10))；货运 min(400,floor(score/5))；计时赛 300/180/100 每 (course,vehicle) 一次",
+  "wallet": "contractState.credits（contracts.js:124）；扣款 spendCredits 不成功返回 false；写失败回滚（本模型模拟）"
+ },
+ "source_anchors": [
+  {
+   "id": "contracts.STORAGE",
+   "file": "src/contracts.js",
+   "line": 8,
+   "quote": "const STORAGE = 'rsb.contracts.v2';"
+  },
+  {
+   "id": "contracts.SOL",
+   "file": "src/contracts.js",
+   "line": 9,
+   "quote": "const SOL = 300;"
+  },
+  {
+   "id": "contracts.reward420",
+   "file": "src/contracts.js",
+   "line": 31,
+   "quote": "reward: 420,"
+  },
+  {
+   "id": "contracts.reward520",
+   "file": "src/contracts.js",
+   "line": 40,
+   "quote": "reward: 520,"
+  },
+  {
+   "id": "contracts.reward600",
+   "file": "src/contracts.js",
+   "line": 49,
+   "quote": "reward: 600,"
+  },
+  {
+   "id": "contracts.reward760",
+   "file": "src/contracts.js",
+   "line": 58,
+   "quote": "reward: 760,"
+  },
+  {
+   "id": "contracts.solInflation",
+   "file": "src/contracts.js",
+   "line": 76,
+   "quote": "reward: t.reward + sol * 18, mode: t.mode, targets, progress: 0, accepted: false, complete: false };"
+  },
+  {
+   "id": "contracts.saveContracts",
+   "file": "src/contracts.js",
+   "line": 88,
+   "quote": "export function saveContracts(state) { write(STORAGE, { ...clone(state), version: 2 }); return state; }"
+  },
+  {
+   "id": "contracts.creditsAdd",
+   "file": "src/contracts.js",
+   "line": 124,
+   "quote": "? { ...state, active: null, credits: state.credits + c.reward, completed: state.completed + 1, offers: state.offers.map(o => o.id === c.id ? { ...o, complete: true, accepted: false } : { ...o, accepted: false }) }"
+  },
+  {
+   "id": "contracts.creditsDisplay",
+   "file": "src/contracts.js",
+   "line": 147,
+   "quote": "return `<p class=\"contract-intro\">${tr('委托板每个 Sol 更新一次。选择一条路线，地图会显示目标顺序。完成后获得积分，天气与驾驶表现会改变难度。', 'The board rotates each Sol. Pick one route and the map will show its target order. Credits reward clean driving, weather and route choices chan"
+  },
+  {
+   "id": "dispatch.duration",
+   "file": "src/dispatch.js",
+   "line": 14,
+   "quote": "export const duration=120, dockRadius=6, unload=.85;"
+  },
+  {
+   "id": "dispatch.finishShift",
+   "file": "src/dispatch.js",
+   "line": 67,
+   "quote": "export function finishShift(s){"
+  },
+  {
+   "id": "dispatch.PTlabel",
+   "file": "src/dispatch.js",
+   "line": 75,
+   "quote": "const tag=clock+'　/　'+s.score+' PT'+(s.chain?'　'+tr('连击 ','STREAK ')+s.chain:'');"
+  },
+  {
+   "id": "deliveries.score",
+   "file": "src/deliveries.js",
+   "line": 44,
+   "quote": "const score=failure?0:Math.ceil((c.limit-race.t)*10+race.integrity*12);"
+  },
+  {
+   "id": "deliveries.pbWrite",
+   "file": "src/deliveries.js",
+   "line": 45,
+   "quote": "if(score>freightBest(c.job))write('rsb.cargo.'+c.job,score);"
+  },
+  {
+   "id": "frontier.pbWrite",
+   "file": "src/frontier.js",
+   "line": 87,
+   "quote": "const pb=s.score>s.best&&write(fieldKey,{...records(),score:s.score});"
+  },
+  {
+   "id": "expedition.medal",
+   "file": "src/expedition.js",
+   "line": 59,
+   "quote": "export const medal=(c,t)=>tr(...[['金牌','Gold'],['银牌','Silver'],['铜牌','Bronze'],['完赛','Finisher']][c.par.filter(goal=>t>goal).length]);"
+  },
+  {
+   "id": "expedition.recordLapPB",
+   "file": "src/expedition.js",
+   "line": 60,
+   "quote": "export function recordLap(race) {"
+  },
+  {
+   "id": "main.storeContracts",
+   "file": "src/main.js",
+   "line": 531,
+   "quote": "contracts: contractState,"
+  },
+  {
+   "id": "main.restoreContracts",
+   "file": "src/main.js",
+   "line": 540,
+   "quote": "contractState = save.contracts ? { ...loadContracts(save.time), ...save.contracts } : loadContracts(save.time);"
+  },
+  {
+   "id": "main.finishShift",
+   "file": "src/main.js",
+   "line": 680,
+   "quote": "const pb=finishShift(s);"
+  },
+  {
+   "id": "main.scoreBonus450",
+   "file": "src/main.js",
+   "line": 724,
+   "quote": "if(stormPerfect)result.score+=450;"
+  },
+  {
+   "id": "main.scoreBonus300",
+   "file": "src/main.js",
+   "line": 723,
+   "quote": "if(mineRun)result.score+=300;"
+  },
+  {
+   "id": "main.debugContracts",
+   "file": "src/main.js",
+   "line": 2897,
+   "quote": "contracts:()=>({sol:contractState.sol,active:activeContract(contractState),offers:contractState.offers.map(o=>({id:o.id,type:o.type,reward:o.reward,progress:o.progress,complete:o.complete})),credits:contractState.credits,completed:contractS"
+  },
+  {
+   "id": "garage.steps",
+   "file": "src/ui/garage.js",
+   "line": 51,
+   "quote": "const steps=[['初始涂装','Standard paint'],['一次行动内精准并网 3 次','Make 3 perfect links in one expedition'],"
+  },
+  {
+   "id": "garage.hangarWrite",
+   "file": "src/ui/garage.js",
+   "line": 88,
+   "quote": "write('rsb.hangar',{...getAwards(),paint:pick,truck});"
+  },
+  {
+   "id": "gdd15.G1-7",
+   "file": "docs/GDD/15-risk-gates-redteam.md",
+   "line": 547,
+   "quote": "| G1-7 | 经济：首升级 10–20 min；全解锁 ≤70% 第一幕时长 | hard | 模拟通过 | 经济模拟器（WP-07） |"
+  },
+  {
+   "id": "gates.G1-7",
+   "file": "docs/GDD/GATES.md",
+   "line": 32,
+   "quote": "| G1-7 | 经济：首升级 10–20 min；全解锁 ≤70% 第一幕时长 | hard | 模拟通过 | 经济模拟器（WP-07） |"
+  },
+  {
+   "id": "gdd15.WP-07",
+   "file": "docs/GDD/15-risk-gates-redteam.md",
+   "line": 716,
+   "quote": "| WP-07 | **经济模拟器**（升级/合同奖励/解锁曲线） | S | 1–2 | WP-06 | 首升级 10–20 min、全解锁 ≤70% 主线，Monte-Carlo 1,000 局 |"
+  },
+  {
+   "id": "gdd15.R17",
+   "file": "docs/GDD/15-risk-gates-redteam.md",
+   "line": 276,
+   "quote": "| R17 | 经济 | Rig Lab 价格/解锁曲线通胀或刷子化 | 3 | 3 | 9 | P2 | 模拟解锁时间；单一选项选择占比 → 首次升级 >20 min；全解锁 <40% 主线；单一最优合同 >50% |"
+  },
+  {
+   "id": "gdd15.P2AA",
+   "file": "docs/GDD/15-risk-gates-redteam.md",
+   "line": 6,
+   "quote": "> **先说结论。** 以 1.4.0 的实测基线，上一轮那张单子（3 幕×7 天 = 21 天、8–10 h 主线、20–30 h 总量、5–7 城区 3–5 km²、6 个室内 hub、20 个地标、5 辆车 × 9 类模块槽、12–20 个角色、6 条居民线、30–40 个手写任务、200+ 程序化合同、3–5 个新机制）**作为“3A 级”的 1.0 承诺不成立**：内容体量差 12–30 倍，预算量级差 2–3 个数量级（R02，E=25），而团队记录是一个操作者 "
+  },
+  {
+   "id": "gdd15.slots4",
+   "file": "docs/GDD/15-risk-gates-redteam.md",
+   "line": 450,
+   "quote": "| 模块槽 | 9 类（轮胎/悬挂/电池/灯/绞盘/货舱/载客舱/维修臂/无人机坞） | **4 类**（轮胎/电池/货舱/灯） | P2：9 | 10–18 | R08：槽位组合 QA 爆炸 |"
+  },
+  {
+   "id": "gdd15.3cars",
+   "file": "docs/GDD/15-risk-gates-redteam.md",
+   "line": 449,
+   "quote": "| 车型 | 5 | **3**（RD-06、T-8 + 1 台） | P2：5 | 12–20 | R08：每车需物理/碰撞/相机/音效调参 + 回归 |"
+  },
+  {
+   "id": "readme.A11",
+   "file": "docs/GDD/README.md",
+   "line": 75,
+   "quote": "| A11 | 货币与通胀 | 单一钱包 `contractState.credits`（复用，不新建货币）；合同奖励用 m7 公式（`sol` 封顶 5 + Act ×1.0/1.1/1.2 + 仅 PB 一次性发奖），堵住 `contracts.js:76` 的 `+18×sol` 无上限（20 h 风暴合同 5,080 PT = 6.68×）与夜班 1:1 兑钱（114k PT/h）；Rig Lab 目录 44,400 + 维修 ~9,000 = 53,400 PT s"
+  },
+  {
+   "id": "readme.A7",
+   "file": "docs/GDD/README.md",
+   "line": 71,
+   "quote": "| A7 | 切片是否做 Rig Lab | **G0-a 不做新 Rig 屏**：用 m1 的“值班整备 2 选 1”，只改 1.4 已有 `perks.motor` / NAV 修正；m4 的 9 槽预览 + 3 件可购 + 磨损/维修（3.5 pd P0）放 **G0-b** | m10 §7.1“切片仍用现有车库”、m16 护栏、m1 §3、m4 §2 |"
+  },
+  {
+   "id": "readme.A2",
+   "file": "docs/GDD/README.md",
+   "line": 66,
+   "quote": "| A2 | 手写占比：m8 19.2% vs m5 43.0% 主线 | **20/80 是总量口径**；对外与 Gate 用 m5：**19.1% 总量 / 43.0% 主线**；m8 的 19.2% 改称“总量手写比例” | m16 §11 裁决 |"
+  },
+  {
+   "id": "gdd08.formula",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 632,
+   "quote": "| 合同奖励 | `reward: t.reward + sol*18`（`contracts.js:76`） | $\\text{reward}=\\text{round}(\\text{base}\\times\\text{actMul})+18\\times\\min(\\text{sol},5)$；`actMul=[1.0,1.1,1.2]`；`base ∈ {420,520,600,760}` | 20 h 时 `sol≈240`，旧式单份 5,080 PT（6.68× base）"
+  },
+  {
+   "id": "gdd08.story0",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 637,
+   "quote": "| 故事任务 | 无 | 不额外发 PT（主线收入已由 21 班的合同分钟覆盖 = 16,900 PT，§7.3；与 m5 §1.13 一致） | 避免与 m5 的 38% 口径重复计水 |"
+  },
+  {
+   "id": "gdd08.catalog",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 647,
+   "quote": "| **目录总计** | **44,400 PT** | 对齐 m5 §1.13 的 **C ≈ 45,000 PT** 目标 |"
+  },
+  {
+   "id": "gdd08.sink",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 649,
+   "quote": "| **终身水槽** | **53,400 PT** | 目录 + 维修 |"
+  },
+  {
+   "id": "gdd08.mainline16900",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 650,
+   "quote": "| 主线合同收入（m5 口径） | **16,900 PT** | 21 班 × 3.5 min 合同 × 230 PT/min = 目录的 **38.1%**（落进 m5 的 **35–55%** 目标带） |"
+  },
+  {
+   "id": "gdd08.pb8000",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 652,
+   "quote": "| PB / 计时赛一次性 | 8,000 PT | 夜班 PB×474、救援×350、货运×300、奖牌×200 的估计 |"
+  },
+  {
+   "id": "gdd08.pbNight",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 633,
+   "quote": "| 夜班 PB | 仅写 `rsb.nightshift.v1`（`dispatch.js:67-69`） | **仅当 `finishShift` 返回 true（新 PB）**：`awardCredits(min(500, floor(score/8)))` | 3,799 分 → 474 PT（1 次），把 114k PT/h 压到一次性 474 |"
+  },
+  {
+   "id": "gdd08.pbRescue",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 634,
+   "quote": "| 救援 PB | `finish()` 返回 `{won,timeBonus,pb}`（`frontier.js:85-88`） | `pb` 时 `awardCredits(min(600, floor(score/10)))` | 4 架全救约 3,500 分 → 350 PT |"
+  },
+  {
+   "id": "gdd08.pbFreight",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 635,
+   "quote": "| 货运 PB | `freightBest`（`deliveries.js:25,45`） | `pb` 时 `awardCredits(min(400, floor(score/5)))` | 深井 56 s 约 1,757 分 → 351 PT |"
+  },
+  {
+   "id": "gdd08.pbTrial",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 636,
+   "quote": "| 计时赛 | `recordLap`（`expedition.js:60-66`）返回 `pb` | 首次金/银/铜按奖牌：`300/180/100`（按 `(course,truck)` 去重，`localStorage['rsb.lapmedal.*']`）；刷新 PB 无钱 | 金/银/铜已有 `medal()` 判定（`expedition.js:59`） |"
+  },
+  {
+   "id": "gdd08.repair",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 591,
+   "quote": "- 维修价：`repair = round10(price × 0.25 × w)`（`round10(x)=ceil(x/10)*10`）；`w < 0.05` 免费；维修后 `w=0`。"
+  },
+  {
+   "id": "gdd08.repair320bug",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 571,
+   "quote": "**切片数字（verify 输出）**：75 s 风暴穿越 @12 m/s、平均 `soft=0.6` → 轮胎磨损 `0.012×0.9 + 0.001×75×0.6 = 0.0558`（**5.6%**），修价 `ceil(320×0.25×0.0558/10)×10 = 10 PT`；15 分钟上电 → 电池磨损 2.7%。"
+  },
+  {
+   "id": "gdd08.repair240",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 985,
+   "quote": "| 维修 | `ceil(240×0.25×0.0558/10)×10 = 10 PT` → `wear.tyre = 0` |"
+  },
+  {
+   "id": "gdd08.slice400",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 970,
+   "quote": "- **0:00–1:30** 整车电检 = 打开车库 Rig 预览：9 槽（4 亮：轮胎/电池/灯/货舱；5 灰：ACT 解锁）；**`tyre1` 砂地胎为免费试装件**（安留在台面上）；另有 3 件 T1 可购：`light1` 220 / `cargo1` 280 / `batt1` 360（切片初始零花 **400 PT**，只能买其中 **1 件**）。"
+  },
+  {
+   "id": "gdd08.sliceBalance",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 986,
+   "quote": "| 余额示例 | 400 − 280（cargo1）− 10（修）= 110 PT |"
+  },
+  {
+   "id": "gdd08.vehPrice",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 645,
+   "quote": "| 车辆总价 | 15,800 PT | T-8 1,000 + KS-2 3,400 + M-2 4,600 + B-7 6,800 |"
+  },
+  {
+   "id": "gdd08.ks2Cargo0",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 167,
+   "quote": "| `ks2` | **KS-2** 红隼 / Kestrel | 计时赛·侦察 | 极速 42、加速 17.6、转向 1.72、质量 180 kg | 抓地 .78、仅 4 槽、无货舱/绞盘/载客 | 3 条计时赛 `expedition.js:49-56`、赤峡 32 门 `frontier.js:27-36` |"
+  },
+  {
+   "id": "gdd08.m2Cargo",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 168,
+   "quote": "| `m2` | **M-2** 驮运车 / Mule | 重载·风暴转运 | 货舱基座 420 kg + 3 货舱槽、抓地 .95、质量 430 kg 抗风 | 极速 25、转向 1.02、无维修臂/无人机坞 | `stormRelay`（`deliveries.js:21`，RING=175 m 四站闭环）、`mineHaul` |"
+  },
+  {
+   "id": "gdd08.t1All",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 367,
+   "quote": "Act I（Sol 390）: T1 全部（220–420 PT）"
+  },
+  {
+   "id": "gdd08.tierGate",
+   "file": "docs/GDD/08-rig-lab.md",
+   "line": 373,
+   "quote": "- 购买前置：`owned[prevTier] === true`（线性），且 `act >= tierAct`（T1=1、T2=2、T3=3）。切片（Sol 388 预览）只开 1 件可购 + 免费 `tyre1`；Sol 390 正式开门后 T1 全开；T2/T3 按幕解锁（T3 在 Sol 406）。"
+  },
+  {
+   "id": "gdd04.formula",
+   "file": "docs/GDD/04-task-contract-engine.md",
+   "line": 349,
+   "quote": "× ACT_MULT[act]                    // 1.00 / 1.15 / 1.30"
+  },
+  {
+   "id": "gdd04.actmultM7",
+   "file": "docs/GDD/04-task-contract-engine.md",
+   "line": 349,
+   "quote": "× ACT_MULT[act]                    // 1.00 / 1.15 / 1.30"
+  },
+  {
+   "id": "gdd04.jitter",
+   "file": "docs/GDD/04-task-contract-engine.md",
+   "line": 303,
+   "quote": "9. 奖励：见 §4.7；`jitter = 0.94 + rnd()*0.12`；`round5`。"
+  },
+  {
+   "id": "gdd04.round5",
+   "file": "docs/GDD/04-task-contract-engine.md",
+   "line": 20,
+   "quote": "`R = round5[(BASE[verb] + PER[verb]·n + DIST·P) × min(1.9, 1+Σ(mod−1)) × ACT_MULT × (1+0.04·min(streak,5)) × jitter]`"
+  },
+  {
+   "id": "gdd04.story32185",
+   "file": "docs/GDD/04-task-contract-engine.md",
+   "line": 17,
+   "quote": "4. **手写层 36 个故事任务**：三幕 × 12 个，按“每幕 7 天 × 4 Sol”的日程以 **[1,2,1,2,1,2,3]** 的形状排布（每幕 12 个 = 7 天 + 5 个加餐）；覆盖全部 10 个动词与全部 12 个修饰；坐标全部取自仓库；奖励合计 **32,185 PT**（第一幕 8,135 / 第二幕 11,210 / 第三幕 12,840），信任合计 49（15 / 16 / 18）。全文在 `missions-36.md`。"
+  },
+  {
+   "id": "gdd04.standard100456",
+   "file": "docs/GDD/04-task-contract-engine.md",
+   "line": 528,
+   "quote": "| **标准（8–10 h 主线）** | 36 手写 + 每日 4.5 张板卡（95 张：32/32/31） | 25,879 | 34,579 | 39,998 | **100,456** | **11.2k** |"
+  },
+  {
+   "id": "gdd04.streak",
+   "file": "docs/GDD/04-task-contract-engine.md",
+   "line": 350,
+   "quote": "× (1 + 0.04·min(streak,5))         // 连击上限 +20%"
+  },
+  {
+   "id": "gdd13.rate230",
+   "file": "docs/GDD/13-content-volume.md",
+   "line": 301,
+   "quote": "| 1.4 合同单位产出 | 均值 575 ÷ 2.5 min ≈ **230 PT/min** | 由上面 + §1.2 |"
+  },
+  {
+   "id": "gdd13.main16900",
+   "file": "docs/GDD/13-content-volume.md",
+   "line": 307,
+   "quote": "2. 主线合同分钟 = 21 班 × 3.5 = 73.5 min → **主线收入 ≈ 16,900 PT**。"
+  },
+  {
+   "id": "gdd13.catalog45000",
+   "file": "docs/GDD/13-content-volume.md",
+   "line": 308,
+   "quote": "3. 全解锁成本 C 取 **45,000 PT** → 主线结束时解锁 **37.6%**（落进 35–55% 目标带）；侧合同 375 min 再产 86,250 PT = 2.3× C → **经济必须在 12–16 h 处饱和**，之后由收藏/纪录/街区 100% 驱动；或把剩余 PT 做成维护消耗（City Pulse 修损/风暴损失）。"
+  },
+  {
+   "id": "gdd13.saturation",
+   "file": "docs/GDD/13-content-volume.md",
+   "line": 308,
+   "quote": "3. 全解锁成本 C 取 **45,000 PT** → 主线结束时解锁 **37.6%**（落进 35–55% 目标带）；侧合同 375 min 再产 86,250 PT = 2.3× C → **经济必须在 12–16 h 处饱和**，之后由收藏/纪录/街区 100% 驱动；或把剩余 PT 做成维护消耗（City Pulse 修损/风暴损失）。"
+  },
+  {
+   "id": "gdd16.score85",
+   "file": "docs/GDD/16-slice-15min.md",
+   "line": 580,
+   "quote": "| 设计节奏（都做成） | 1 | 1.0 | 1.0 | 70 | 85.3 | A |"
+  },
+  {
+   "id": "gdd16.scoreWeights",
+   "file": "docs/GDD/16-slice-15min.md",
+   "line": 572,
+   "quote": "score = round(100 * (0.30*(pulseAvg/100) + 0.20*R + 0.15*C + 0.15*D + 0.20*T))"
+  },
+  {
+   "id": "m1.verify.score",
+   "file": "docs/GDD-refs/m1/verify_slice.py",
+   "line": 136,
+   "quote": "return round(100 * (0.30 * pa / 100 + 0.20 * R + 0.15 * C + 0.15 * D + 0.20 * trust / 100), 1)"
+  },
+  {
+   "id": "m1.draft.SCORE",
+   "file": "docs/GDD-refs/m1/draft-firstNightData.js",
+   "line": 206,
+   "quote": "weights: { pulseAvg: 0.30, rescue: 0.20, integrity: 0.15, dust: 0.15, trust: 0.20 },"
+  },
+  {
+   "id": "m1.draft.grades",
+   "file": "docs/GDD-refs/m1/draft-firstNightData.js",
+   "line": 207,
+   "quote": "grades: [[92, 'S'], [78, 'A'], [62, 'B'], [0, 'C']],"
+  },
+  {
+   "id": "m1.draft.trust",
+   "file": "docs/GDD-refs/m1/draft-firstNightData.js",
+   "line": 123,
+   "quote": "trustEvents: { links: +6, delivery: +8, rescueHome: +10, cleaned: +6,"
+  },
+  {
+   "id": "m1.verify.trust70",
+   "file": "docs/GDD-refs/m1/verify_slice.py",
+   "line": 131,
+   "quote": "trust_full = 40 + 6 + 8 + 10 + 6"
+  },
+  {
+   "id": "m4.data.solCap",
+   "file": "docs/GDD-refs/m4/riglab-data.json",
+   "line": 946,
+   "quote": "\"solCap\": 5,"
+  },
+  {
+   "id": "m4.data.mainline",
+   "file": "docs/GDD-refs/m4/riglab-data.json",
+   "line": 954,
+   "quote": "\"mainlineIncome\": 16900,"
+  },
+  {
+   "id": "m4.data.pbTotal",
+   "file": "docs/GDD-refs/m4/riglab-data.json",
+   "line": 957,
+   "quote": "\"pbOneOffTotal\": 8000,"
+  },
+  {
+   "id": "m4.data.repairEst",
+   "file": "docs/GDD-refs/m4/riglab-data.json",
+   "line": 958,
+   "quote": "\"repairEstimate\": 9000,"
+  },
+  {
+   "id": "m4.data.actMul",
+   "file": "docs/GDD-refs/m4/riglab-data.json",
+   "line": 947,
+   "quote": "\"actMul\": ["
+  },
+  {
+   "id": "m5.ledger.mainline",
+   "file": "docs/GDD-refs/m5/content_ledger.json",
+   "line": 304,
+   "quote": "\"mainline_min\": 525.0,"
+  },
+  {
+   "id": "m5.ledger.side",
+   "file": "docs/GDD-refs/m5/content_ledger.json",
+   "line": 305,
+   "quote": "\"side_min\": 967.76,"
+  },
+  {
+   "id": "m7.tce.actmul",
+   "file": "docs/GDD-refs/m7/work/tce_ref.py",
+   "line": 68,
+   "quote": "ACT_MULT = {1:1.00,2:1.15,3:1.30}"
+  },
+  {
+   "id": "m7.tce.genreward",
+   "file": "docs/GDD-refs/m7/work/tce_ref.py",
+   "line": 104,
+   "quote": "def gen_reward(verb, n, P, mods, act, jitter, streak=0):"
+  },
+  {
+   "id": "m7.tce.round",
+   "file": "docs/GDD-refs/m7/work/tce_ref.py",
+   "line": 110,
+   "quote": "return int(round(r))"
+  },
+  {
+   "id": "afterglow.shift3799",
+   "file": "docs/Afterglow-release.md",
+   "line": 49,
+   "quote": "| 夜班与补给 | 自动驾驶在 128 秒内送达 22 单，得 3799 分。另测 28 单计分条件、4 站集章、换车与返回原位、中英文 960×600 选单 |"
+  }
+ ],
+ "source_anchors_missing": [],
+ "negative_checks": {
+  "no_credits_subtract": true,
+  "no_awardCredits": true,
+  "no_spendCredits": true,
+  "credits_write_sites": [
+   "src/contracts.js:124",
+   "src/contracts.js:82",
+   "src/main.js:2897"
+  ]
+ },
+ "conflicts": [
+  {
+   "id": "C1",
+   "topic": "Act 倍率",
+   "m4": "actMul=[1.0,1.1,1.2]（GDD08:632；README A11）",
+   "m7": "ACT_MULT={1:1.0,2:1.15,3:1.30}（GDD04:349；tce_ref.py:68）",
+   "ruling": "统一取 1.0/1.1/1.2（README A11 为协调者裁决，且与 1.4 通胀修复同式）；m7 1.15/1.30 仅保留对照。",
+   "impact": "P3A 216 单均值 reward 775.0（统一） vs 720.3（m7 原式，含 jitter；不含 sol 项）。"
+  },
+  {
+   "id": "C2",
+   "topic": "取整",
+   "m4": "round(base×actMul)（GDD08:632）",
+   "m7": "round5(...)（GDD04:357）；但 tce_ref.py:110 实际 int(round(r))",
+   "ruling": "统一 round5 到 5 的倍数；与 m4 的 round 最大差 2.5 PT/单（<0.5%）。",
+   "impact": "760×1.2=912 -> round5 910；+90 = 1000 vs m4 1002。"
+  },
+  {
+   "id": "C3",
+   "topic": "sol 加成是否进入 TCE 公式",
+   "m4": "+18×min(sol,5)（GDD08:632）",
+   "m7": "无 sol 项（GDD04 §4.7）",
+   "ruling": "统一所有合同（legacy 4 模板 + TCE 489 规则）都加 18×min(sol,5)，sol 为 300 s 合同轮换序号（contracts.js:9）。",
+   "impact": "1.4 的 20 h sol≈240 风暴合同 5,080 PT -> 统一 1,000 PT（760×1.2 round5 910 + 90）；降 5.08×。"
+  },
+  {
+   "id": "C4",
+   "topic": "手写故事任务是否另发 PT",
+   "m4": "故事任务不额外发 PT（GDD08:637）",
+   "m7": "36 个手写任务奖励合计 32,185 PT（GDD04 / missions36.json）",
+   "ruling": "采用 m4：手写锚点 0 额外 PT（其奖励值降级为卡片名义值）；否则 P3A 主线 = 21,234+32,185 = 53,419 PT = 目录 120.3%，直接击穿 35–55%。",
+   "impact": "m7 §7.2 的 100,456 PT 标准档不能与 m4 §7.3 的 16,900 同时成立。"
+  },
+  {
+   "id": "C5",
+   "topic": "合同量/时长口径",
+   "m4/m5": "每班 C 块 3.5 min -> 21 班 73.5 合同分钟；均值 575/2.5 min = 230 PT/min（GDD13:301,307）",
+   "m7": "标准档 21 天 × 4.5 板卡/天 = 95 单程序化 + 36 手写（GDD04 §7.2）",
+   "ruling": "经济预算采用 m5 班次时间账（73.5 min 主线合同）；m7 的 4.5 单/天是全部内容完成度口径，不与 21 班模板混用。",
+   "impact": "m7 95 单×~720 PT ≈ 68k（+手写 32k = 100k），是 m4 主线的 4–6 倍；统一后 P3A 主线 21.2–22.9k 仍在目录 35–55% 带内。"
+  },
+  {
+   "id": "C6",
+   "topic": "主线收入预算",
+   "m4": "16,900 PT = 44,400 的 38.1%（GDD08:650）——用未加 Act 倍率的 230 PT/min 算",
+   "m5": "r=230 PT/min -> 16,900 PT（GDD13:307）；C=45,000 -> 37.6%",
+   "ruling": "16,900 是旧基准价；按统一公式重算 P3A 主线 = 21,234（legacy 均值）/ 22,851（TCE 216 单均值）= 47.8% / 51.5%，仍在 35–55% 内；报告两套数并注明。",
+   "impact": "主线解锁比例从 38.1% 上升到 47.8–51.5%，仍合规；m4 的 16,900 不再是可执行公式的输出。"
+  },
+  {
+   "id": "C7",
+   "topic": "PB 一次性总额",
+   "m4 表": "8,000 PT（GDD08:652：夜班 474 + 救援 350 + 货运 300 + 奖牌 200 的估计）",
+   "可复算": "474+350+351+300 = 1,475（首清）；按内容全收集 = 20 班×474 + 16 救援×350 + 8 货运×351 + 15 路线×5 车×300 = 40,388 PT（m5 S2/S3/S4）",
+   "ruling": "8,000 不是由 pbFaucets 推导出来的（分项相加只有 1,324）。保留 8,000 作 m4 声明预算，同时以 [1,475, 40,388] 做敏感性；结论（有界/一次性/饱和≤70%）对全区间成立。",
+   "impact": "完成度 faucet：P3A 137.6k–170.6k PT = 2.58–3.19× 53,400 sink；饱和时间不变（PB 在侧内容 967.8 min 内才集齐）。"
+  },
+  {
+   "id": "C8",
+   "topic": "全解锁门槛语义",
+   "G1-7 / GATES": "首升级 10–20 min；全解锁 ≤70% 第一幕时长（GDD15:547, GATES:32）",
+   "WP-07": "首升级 10–20 min、全解锁 ≤70% 主线，Monte-Carlo 1,000 局（GDD15:716）",
+   "R17": "触发条件：全解锁 <40% 主线（GDD15:276）——太快反而报警",
+   "ruling": "(a) G1 的“全解锁”= 当前幕可购清单（Act I：T-8 + T1 件），≤70% 第一幕（P2AA 95 min）成立 (b) 全游戏完成度：全目录+维修在总时长 [40%,70%] 内饱和（同时满足 R17 下界与 G1/WP-07 上界）。",
+   "impact": "P3A 完成度饱和 52.2–54.5% 总时长；P2AA 52.7–54.2%；Act I 清单 P2AA 62.6% 第一幕、P3A 61–62% 第一幕。"
+  },
+  {
+   "id": "C9",
+   "topic": "P2AA 第三辆车 vs 4 槽含货舱",
+   "m16": "3 车（RD-06、T-8 + 1 台）× 4 类（轮胎/电池/货舱/灯）（GDD15:450,455）",
+   "m4": "KS-2 是 m5 的第三辆车（Sol 398），但 slotCaps.cargo=0、无货舱（GDD08:167）",
+   "ruling": "P2AA 基准取 M-2 作第三辆车（4,600，cargoBase 420 + 3 货舱槽，支持 4 槽）；KS-2 方案作为敏感性（4 槽改为 tyre/susp/batt/light，目录 16,180）。",
+   "impact": "P2AA 目录：基准 17,120 / 敏感性 16,180；对应的主线占比与饱和结论都在带内。"
+  },
+  {
+   "id": "C10",
+   "topic": "首升级 10–20 min vs 班次块序",
+   "m5 表": "SHIFT 顺序 R,B,H,P,W,C,X,T,L,M；C 块在班内 12.5–16.0 min；+ PRO 12 min -> 首笔收入 25–28 min",
+   "G1-7": "首升级 10–20 min",
+   "ruling": "统一执行序把 C 块前移到 R,B 后（R,B,C,H,P,W,X,T,L,M；块时长不变）：首笔合同 16.5 min（2.5 min 合同）或 17.5 min（3.5 min），首购 14.9–17.0 min；含 PRO 也在 10–20 内。",
+   "impact": "不改 m5 任何块时长与总时长；仅班内顺序；原顺序作为敏感性报告（25.3–27.0 min，FAIL）。"
+  },
+  {
+   "id": "C11",
+   "topic": "G0-a 是否含 400 PT / Rig 购买",
+   "m1 draft": "只有 motor/inertial 2 选 1，无钱包字段（draft-firstNightData.js LOADOUTS）",
+   "m4 §11": "切片初始零花 400 PT + 免费 tyre1 + 三选一可购 + 维修 10 PT",
+   "README A7": "G0-a 不做新 Rig 屏；m4 的 9 槽预览 + 3 件可购 + 磨损/维修放 G0-b",
+   "ruling": "G0-a 严格按 m1/README A7：无 PT 交易；400 PT 闭环计入 G0-b 呈现版（econ-golden 分开 strict_g0a / g0b_rig_preview）。",
+   "impact": "G0-a 15 min 评分不变（85.3/63.3/68.7/31.5）；G0-b 余额 170/110/30 PT（light1/cargo1/batt1）。"
+  },
+  {
+   "id": "C12",
+   "topic": "story 奖励与 m4 8,000 PB 的分项数字",
+   "m4": "货运 PB 分项写“货运×300”，但表里 freight = min(400,floor(score/5))，1,757 分 -> 351",
+   "m7": "手写故事奖励 32,185（见 C4）",
+   "ruling": "采用公式值 351；300 是四舍五入/手估，差 51 PT 忽略。",
+   "impact": "PB 首清合计 1,475 而非 1,324（差 151 PT）。"
+  },
+  {
+   "id": "C13",
+   "topic": "维修算例价格 320 vs 240",
+   "m4 GDD08:571": "ceil(320×0.25×0.0558/10)×10 = 10 PT（用了 susp1 320 的价格）",
+   "m4 GDD08:985 / verify_riglab.py": "ceil(240×0.25×0.0558/10)×10 = 10 PT（tyre1 240）",
+   "ruling": "公式用 tyre1 240；两式同得 10 PT（round10 掩盖差异），报告以 240 为准。",
+   "impact": "无；仅文档笔误。"
+  },
+  {
+   "id": "C14",
+   "topic": "leaderboard 分数与 PT 钱包同名",
+   "src": "dispatch.js:75 / frontier.js:94 标签写 ' PT'；main.js:723-726 mineRun+300 / stormPerfect+450 写进 result.score 但提示 '+450 PT'",
+   "m4": "leaderboard 与 PT 钱包分离；仅 PB 按公式 awardCredits（GDD08 §7.1–7.2）",
+   "ruling": "1.4 的 score 一律为 leaderboard 分，不进 contractState.credits；+300/+450 仅作 score 奖励；本模型的钱包只计合同、PB 与维修。",
+   "impact": "若不拆开，夜班/货运/救援会把 1.4 的钱包再次打穿（夜空 1,780 分/min 级）。"
+  },
+  {
+   "id": "C15",
+   "topic": "narrative Sol vs contract Sol",
+   "m5": "1 班 = 1 叙事 Sol = 21 min（1200 s canon + 场外 4 min；content_ledger）",
+   "m7 / contracts.js": "contract Sol = 300 s（contracts.js:9）；21 班 × 21 min ≈ 4.2 合同 Sol/班（84 Sol / 21 天）",
+   "ruling": "统一记法：shift_sol = m5 班次序号（1..21 / P2AA 1..9）；contract_sol = floor(play_seconds/300)+1（封顶项 min(sol,5) 用 contract_sol）。",
+   "impact": "sol 封顶在班 2 内达到；21 班主线不会出现 +18×sol 的线性通胀。"
+  },
+  {
+   "id": "C17",
+   "topic": "G1/G8 门禁 req 的 AND/OR 语义",
+   "m4 data": "riglab-data.json: G1={anyVehicle:[t8], or:[{cargoCap:140}]}, G8={anyVehicle:[b7], or:[{minTier:{winch:2,dock:2,arm:2}}]}；GDD08 §7.5 注释称同级字段 AND",
+   "m4 正文": "G1 表写“T-8 或 cargoCap ≥ 140”；G8 表写“B-7 或 winch/dock/arm ≥ T2”——读作 OR",
+   "ruling": "门禁判定函数按正文 OR 实现（否则 G1 强制买 T-8、G8 必须 B-7+三件套）；本模型两种语义都算过：G1 OR=280 PT / AND=1,000 PT；G8 OR=4,160 PT / AND=10,960 PT，均 ≤ 对应幕收入，无死锁。",
+   "impact": "无死锁结论不变；实现 meetsGate() 前必须先把 req schema 的 OR 写法改明确（建议把 anyVehicle 与 or 并列写成 or:[{anyVehicle:[...]},{...}]）。"
+  },
+  {
+   "id": "C16",
+   "topic": "P2AA 的 4 槽门禁",
+   "m4": "G2 需 susp≥T1、G4 需 winch/dock、G6 需 cabin、G7 需 dock T2、G8 需 B-7/winch+dock+arm",
+   "m16": "P2AA 只保留 4 槽（轮胎/电池/货舱/灯）",
+   "ruling": "P2AA 的 G1/G3（纯 tyre/batt/cargo）可直接沿用；G2 的 susp、G4/G6/G7/G8 的 winch/cabin/dock/arm 在 4 槽盘里不存在，必须重写成 tyre/batt/cargo/light 版本或删除（G0-b 门禁表冻结前裁决）。本模型对 P2AA 只断言 G1/G3 可达。",
+   "impact": "P2AA 无死锁（G1 280 PT / G3 4,840 PT 在 Act II 收入 5,806 内可达）。"
+  }
+ ],
+ "calendar": {
+  "source": "docs/GDD-refs/m5/content_ledger.json",
+  "shift_template": [
+   {
+    "code": "R",
+    "name": "晨报 / 电台分集",
+    "min": 1.0,
+    "authored": true,
+    "note": "每班 1 段 ~250 字 zh 电台稿（authored）"
+   },
+   {
+    "code": "B",
+    "name": "合同板 + 地图选路",
+    "min": 1.0,
+    "authored": false,
+    "note": "复用 src/contracts.js offers 结构，3 选 1"
+   },
+   {
+    "code": "H",
+    "name": "主线节拍（手写任务）",
+    "min": 5.0,
+    "authored": true,
+    "note": "1–2 个手写 beat：目标 / 对白 / 脚本触发"
+   },
+   {
+    "code": "P",
+    "name": "City Pulse 运转",
+    "min": 3.0,
+    "authored": false,
+    "note": "巡检 / 配额 / 故障处置（事件卡驱动）"
+   },
+   {
+    "code": "W",
+    "name": "风暴事件（1 必发）",
+    "min": 2.5,
+    "authored": false,
+    "note": "复用 src/world/storm.js 六相状态机（calm/watch/front/peak/clearing/aftermath）"
+   },
+   {
+    "code": "C",
+    "name": "系统化合同 1–2 单",
+    "min": 3.5,
+    "authored": false,
+    "note": "模板 × 目标 × 修饰 × 故事标签"
+   },
+   {
+    "code": "X",
+    "name": "探索 / 地标 / 偶发",
+    "min": 1.0,
+    "authored": false,
+    "note": "landmark scan / 偶发事件"
+   },
+   {
+    "code": "T",
+    "name": "通勤驾驶（deadhead）",
+    "min": 2.5,
+    "authored": false,
+    "note": "均速 12 m/s → ~1.8 km；目标 ≤ 12% 主线"
+   },
+   {
+    "code": "L",
+    "name": "Rig Lab 改装（摊销）",
+    "min": 0.75,
+    "authored": false,
+    "note": "每 2–3 班进一次车间"
+   },
+   {
+    "code": "M",
+    "name": "来信 / 信箱（摊销）",
+    "min": 0.75,
+    "authored": true,
+    "note": "21 封 = 21 班，每封 ~90 zh 字"
+   }
+  ],
+  "shift_template_sum_min": 21.0,
+  "bookends": [
+   {
+    "id": "PRO",
+    "name": "序章 Sol 0（1.4 主线骨架）",
+    "min": 12.0,
+    "authored": true,
+    "note": "复用 1.4：6 并网+3 阀+4 晶+发射影片"
+   },
+   {
+    "id": "FIN1",
+    "name": "第一幕终章（Sol 7）",
+    "min": 20.0,
+    "authored": true,
+    "note": "含现有 2:56 发射影片的扩写版"
+   },
+   {
+    "id": "FIN2",
+    "name": "第二幕终章（Sol 14）",
+    "min": 20.0,
+    "authored": true,
+    "note": "新 set piece"
+   },
+   {
+    "id": "FIN3",
+    "name": "第三幕终章（Sol 21）",
+    "min": 20.0,
+    "authored": true,
+    "note": "新 set piece + 结局分支"
+   },
+   {
+    "id": "EPI",
+    "name": "尾声",
+    "min": 12.0,
+    "authored": true,
+    "note": "6 封信 → 21 封信的收束"
+   }
+  ],
+  "bookends_sum_min": 84.0,
+  "p3a": {
+   "n_shifts": 21,
+   "acts": 3,
+   "days_per_act": 7,
+   "mainline_min": 525.0,
+   "side_min": 967.76,
+   "total_min": 1492.76,
+   "calendar": [
+    {
+     "act": 1,
+     "sol": 1,
+     "beat": "教学：驾驶/刹停/并网 + City Pulse 首读",
+     "firsts": [
+      "City Pulse 五量表 HUD",
+      "风暴预警条"
+     ],
+     "storm": "无"
+    },
+    {
+     "act": 1,
+     "sol": 2,
+     "beat": "第一次预报→躲/穿风暴",
+     "firsts": [
+      "风暴预报条",
+      "无线电预警"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 1,
+     "sol": 3,
+     "beat": "合同板开张：三选一送货",
+     "firsts": [
+      "合同板",
+      "故事标签",
+      "目标盖章"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 1,
+     "sol": 4,
+     "beat": "Rig Lab 开门：首个模块槽",
+     "firsts": [
+      "模块槽",
+      "第一辆改装",
+      "价格表"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 1,
+     "sol": 5,
+     "beat": "计时赛 + 首段救援",
+     "firsts": [
+      "计时门/残影",
+      "巡检无人机"
+     ],
+     "storm": "calm"
+    },
+    {
+     "act": 1,
+     "sol": 6,
+     "beat": "风暴改写：样本点被沙埋",
+     "firsts": [
+      "覆沙账本（stormF 改写 POI）"
+     ],
+     "storm": "2 连发"
+    },
+    {
+     "act": 1,
+     "sol": 7,
+     "beat": "第一幕终章：星舰发射",
+     "firsts": [
+      "发射影片扩写版（复用 1.4 2:56）"
+     ],
+     "storm": "静默"
+    },
+    {
+     "act": 2,
+     "sol": 8,
+     "beat": "第二城区接入电网",
+     "firsts": [
+      "街区状态机",
+      "跨区调度"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 2,
+     "sol": 9,
+     "beat": "多城并网：争电",
+     "firsts": [
+      "配额分配（电/水/氧/热/信任 冲突）"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 2,
+     "sol": 10,
+     "beat": "新风暴类型：电气风暴",
+     "firsts": [
+      "浮尘电场",
+      "车载仪表扰动"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 2,
+     "sol": 11,
+     "beat": "夜班调度扩到 8 站",
+     "firsts": [
+      "8 站环形",
+      "双线路"
+     ],
+     "storm": "calm"
+    },
+    {
+     "act": 2,
+     "sol": 12,
+     "beat": "第三辆车解锁",
+     "firsts": [
+      "第二驾驶手感（T-8 已有 → 第 3 辆）"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 2,
+     "sol": 13,
+     "beat": "救援链升级：两段护送",
+     "firsts": [
+      "移动风暴下的护送判定"
+     ],
+     "storm": "2 连发"
+    },
+    {
+     "act": 2,
+     "sol": 14,
+     "beat": "第二幕终章：长夜",
+     "firsts": [
+      "新 set piece（街区全黑→重启）"
+     ],
+     "storm": "大风暴"
+    },
+    {
+     "act": 3,
+     "sol": 15,
+     "beat": "外环长线：赤峡环线",
+     "firsts": [
+      "32 门环线升级 64 门",
+      "分段"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 3,
+     "sol": 16,
+     "beat": "第四辆车解锁",
+     "firsts": [
+      "重型载具",
+      "货舱槽"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 3,
+     "sol": 17,
+     "beat": "风暴眼：穿眼采样",
+     "firsts": [
+      "风暴眼窗口",
+      "计时窗口"
+     ],
+     "storm": "风暴眼"
+    },
+    {
+     "act": 3,
+     "sol": 18,
+     "beat": "街区 100% 目标",
+     "firsts": [
+      "街区状态机终态",
+      "城市记忆"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 3,
+     "sol": 19,
+     "beat": "20 封信的收束",
+     "firsts": [
+      "信箱 v2",
+      "广播剧分集"
+     ],
+     "storm": "calm"
+    },
+    {
+     "act": 3,
+     "sol": 20,
+     "beat": "最终准备：整备/补给",
+     "firsts": [
+      "Rig Lab 顶级模块解锁"
+     ],
+     "storm": "1 必发"
+    },
+    {
+     "act": 3,
+     "sol": 21,
+     "beat": "第三幕终章：余晖",
+     "firsts": [
+      "结局分支（2–3 结局）"
+     ],
+     "storm": "大风暴"
+    }
+   ]
+  },
+  "p2aa_projection": {
+   "n_shifts": 9,
+   "acts": 3,
+   "days_per_act": 3,
+   "mainline_min": 273.0,
+   "bookends_min": 84.0,
+   "side_min_scaled": 414.754,
+   "total_min": 687.754,
+   "projection": [
+    {
+     "act": 1,
+     "sol": 1,
+     "beat": "教学：驾驶/刹停/并网 + City Pulse 首读；Rig 预览开门",
+     "from_m5": [
+      "Sol 1"
+     ],
+     "note": "m4 教学 1 提前到 Day 1"
+    },
+    {
+     "act": 1,
+     "sol": 2,
+     "beat": "第一次预报→躲/穿风暴",
+     "from_m5": [
+      "Sol 2"
+     ],
+     "note": ""
+    },
+    {
+     "act": 1,
+     "sol": 3,
+     "beat": "Rig Lab 开门：首个模块槽 + 第一幕终章：星舰发射",
+     "from_m5": [
+      "Sol 4",
+      "Sol 7"
+     ],
+     "note": "Sol 7 = FIN1 20 min"
+    },
+    {
+     "act": 2,
+     "sol": 4,
+     "beat": "第二城区接入电网",
+     "from_m5": [
+      "Sol 8"
+     ],
+     "note": ""
+    },
+    {
+     "act": 2,
+     "sol": 5,
+     "beat": "第三辆车解锁（基准 M-2；敏感性 KS-2）",
+     "from_m5": [
+      "Sol 12"
+     ],
+     "note": ""
+    },
+    {
+     "act": 2,
+     "sol": 6,
+     "beat": "救援链升级：两段护送 + 第二幕终章：长夜",
+     "from_m5": [
+      "Sol 13",
+      "Sol 14"
+     ],
+     "note": "Sol 14 = FIN2 20 min"
+    },
+    {
+     "act": 3,
+     "sol": 7,
+     "beat": "外环长线：赤峡环线",
+     "from_m5": [
+      "Sol 15"
+     ],
+     "note": ""
+    },
+    {
+     "act": 3,
+     "sol": 8,
+     "beat": "街区 100% 目标",
+     "from_m5": [
+      "Sol 18"
+     ],
+     "note": ""
+    },
+    {
+     "act": 3,
+     "sol": 9,
+     "beat": "第三幕终章：余晖 + 尾声",
+     "from_m5": [
+      "Sol 21"
+     ],
+     "note": "FIN3 20 min + EPI 12 min"
+    }
+   ],
+   "scale_rule": "m5 21 班台账按 9/21 缩放侧内容；书挡 PRO/FIN1/FIN2/FIN3/EPI 原样保留 12+20+20+20+12=84 min"
+  },
+  "contract_sol_vs_shift_sol": "m5 narrative shift = 21 min；m7 contract Sol = 300 s（contracts.js:9）；1 班约 4.2 contract Sol；sol 封顶 term 用 contract_sol"
+ },
+ "inflation_fixes": {
+  "fix1_contract_sol": {
+   "before": "reward = base + sol*18（contracts.js:76，无上限）",
+   "after": "round5(core * Mod * ACT_MUL[act] * (1+0.04*min(streak,5)) * jitter) + 18*min(contract_sol,5)",
+   "storm_760_sol240": {
+    "before": 5080,
+    "after": 1000,
+    "ratio": 5.08
+   },
+   "p3a_mainline_21_shifts": {
+    "before_14": 43185.0,
+    "after_legacy": 21196.85,
+    "after_tce": 22815.891,
+    "catalog": 44400
+   }
+  },
+  "fix2_credits_sink": {
+   "before": "credits 只增不减：1.4 src 无任何 credits -= / awardCredits / spendCredits（见 negative_checks）",
+   "after": "单一钱包 contractState.credits；P3A 目录 44,400 + 维修预算 9,000 = 53,400 PT sink；P2AA 17,120 + 3,424 = 20,544",
+   "p3a_catalog": 44400,
+   "p3a_repair_budget": 9000,
+   "p3a_sink": 53400,
+   "p2aa_catalog": 17120,
+   "p2aa_repair_budget": 3424,
+   "p2aa_sink": 20544
+  },
+  "fix3_score_to_PT": {
+   "before": "夜班 3,799 分 1:1 兑钱 = 113,970 PT/h（120 s，dispatch.js:14；m4 写 114k）；main.js:723-726 把 +300/+450 写进 score 却标 PT",
+   "after": "仅新 PB 一次性：nightshift=min(500,floor(score/8))=474；rescue=min(600,floor(score/10))；freight=min(400,floor(score/5))；trial 300/180/100 每 (course,vehicle) 一次；重复 PB 不发",
+   "nightshift_3799": 474,
+   "old_nightshift_pt_per_h_if_1to1": 113970,
+   "pb_caps": {
+    "nightshift": 500,
+    "rescue": 600,
+    "freight": 400
+   }
+  }
+ },
+ "scenarios": {
+  "G0a": {
+   "duration_min": 15.0,
+   "m1_golden": {
+    "pulseAvg": 71.0,
+    "pulseMin": 42.5,
+    "trust_full": 70,
+    "trust_events": {
+     "start": 40,
+     "links": 6,
+     "delivery": 8,
+     "rescueHome": 10,
+     "cleaned": 6,
+     "end": 70
+    }
+   },
+   "score_scenarios": [
+    {
+     "name": "design_pace",
+     "R": 1,
+     "C": 1.0,
+     "D": 1.0,
+     "trust": 70,
+     "score": 85.3,
+     "expected": 85.3,
+     "grade": "A",
+     "expected_grade": "A",
+     "ok": true
+    },
+    {
+     "name": "rescue_lost",
+     "R": 0,
+     "C": 1.0,
+     "D": 1.0,
+     "trust": 60,
+     "score": 63.3,
+     "expected": 63.3,
+     "grade": "B",
+     "expected_grade": "B",
+     "ok": true
+    },
+    {
+     "name": "delivery_failed",
+     "R": 1,
+     "C": 0.0,
+     "D": 1.0,
+     "trust": 62,
+     "score": 68.7,
+     "expected": 68.7,
+     "grade": "B",
+     "expected_grade": "B",
+     "ok": true
+    },
+    {
+     "name": "both_no_cleanup",
+     "R": 0,
+     "C": 0.0,
+     "D": 0.2,
+     "trust": 36,
+     "score": 31.5,
+     "expected": 31.5,
+     "grade": "C",
+     "expected_grade": "C",
+     "ok": true
+    }
+   ],
+   "g0a_strict": {
+    "note": "README A7: G0-a 不做新 Rig 屏；m1 draft 只有 motor/inertial 2 选 1，无 PT 交易",
+    "loadouts": [
+     "motor(涡轮增压: boost drain 1/3->1/4.5)",
+     "inertial(惯性导航: NAV.DECAY*0.45, LAND_R*1.25)"
+    ],
+    "wallet_spend_pt": 0,
+    "rig_purchase": false
+   },
+   "g0b_rig_preview": {
+    "note": "m4 GDD08 §11（G0-b 呈现版）：400 PT 备用金 + 免费 tyre1 + 三选一 + 磨损 5.6% + 维修 10 PT",
+    "reserve_pt": 400,
+    "free_part": "tyre1",
+    "tyre_wear": 0.0558,
+    "repair_cost": 10,
+    "choices": {
+     "light1": {
+      "price": 220,
+      "free_tyre1": true,
+      "wear_tyre": 0.0558,
+      "repair_tyre": 10,
+      "balance": 170,
+      "non_negative": true,
+      "matches_gdd_example": null
+     },
+     "cargo1": {
+      "price": 280,
+      "free_tyre1": true,
+      "wear_tyre": 0.0558,
+      "repair_tyre": 10,
+      "balance": 110,
+      "non_negative": true,
+      "matches_gdd_example": true
+     },
+     "batt1": {
+      "price": 360,
+      "free_tyre1": true,
+      "wear_tyre": 0.0558,
+      "repair_tyre": 10,
+      "balance": 30,
+      "non_negative": true,
+      "matches_gdd_example": null
+     }
+    }
+   }
+  },
+  "P2AA": {
+   "scenario": "P2AA",
+   "model": "legacy",
+   "order": "early_c",
+   "catalog_total": 17120,
+   "act1_scope": [
+    "batt1",
+    "cargo1",
+    "light1",
+    "t8",
+    "tyre1"
+   ],
+   "act1_scope_cost": 2100,
+   "repair_budget": 3424,
+   "sink_total": 20544,
+   "mainline_min": 273.0,
+   "side_min": 414.754,
+   "total_min": 687.754,
+   "mainline_h": 4.55,
+   "total_h": 11.463,
+   "act1_duration_min": 95.0,
+   "act1_play_min": 83.0,
+   "income_mainline": 9065.85,
+   "income_by_act": {
+    "1": 2760.6,
+    "2": 3029.25,
+    "3": 3276.0
+   },
+   "side_contract_min": 160.714,
+   "side_income": 46419.643,
+   "side_rate_pt_per_min": 111.921,
+   "mainline_share_catalog_pct": 52.95,
+   "mainline_share_sink_pct": 44.13,
+   "repairs_mainline": 290.0,
+   "pending_repairs_l": 0,
+   "wallet_mainline_end": 555.85,
+   "t_first_upgrade_min": 14.867,
+   "t_first_upgrade_act_clock_min": 2.867,
+   "t_act1_scope_complete_min": 57.117,
+   "act1_scope_complete_frac_of_act1": 0.475,
+   "t_full_catalog_min": 348.0,
+   "t_full_catalog_frac_total": 0.506,
+   "t_sink_saturated_min": 376.0,
+   "t_sink_saturated_frac_total": 0.547,
+   "n_purchases": 14,
+   "n_repairs": 17,
+   "avg_income_per_contract_min": 287.805,
+   "avg_reward_per_contract": 719.512
+  },
+  "P2AA_KS2": {
+   "scenario": "P2AA_KS2",
+   "model": "legacy",
+   "order": "early_c",
+   "catalog_total": 16180,
+   "act1_scope": [
+    "batt1",
+    "light1",
+    "susp1",
+    "t8",
+    "tyre1"
+   ],
+   "act1_scope_cost": 2140,
+   "repair_budget": 3236,
+   "sink_total": 19416,
+   "mainline_min": 273.0,
+   "side_min": 414.754,
+   "total_min": 687.754,
+   "mainline_h": 4.55,
+   "total_h": 11.463,
+   "act1_duration_min": 95.0,
+   "act1_play_min": 83.0,
+   "income_mainline": 9065.85,
+   "income_by_act": {
+    "1": 2760.6,
+    "2": 3029.25,
+    "3": 3276.0
+   },
+   "side_contract_min": 160.714,
+   "side_income": 46419.643,
+   "side_rate_pt_per_min": 111.921,
+   "mainline_share_catalog_pct": 56.03,
+   "mainline_share_sink_pct": 46.69,
+   "repairs_mainline": 290.0,
+   "pending_repairs_l": 0,
+   "wallet_mainline_end": 395.85,
+   "t_first_upgrade_min": 14.867,
+   "t_first_upgrade_act_clock_min": 2.867,
+   "t_act1_scope_complete_min": 57.267,
+   "act1_scope_complete_frac_of_act1": 0.476,
+   "t_full_catalog_min": 340.0,
+   "t_full_catalog_frac_total": 0.494,
+   "t_sink_saturated_min": 366.0,
+   "t_sink_saturated_frac_total": 0.532,
+   "n_purchases": 14,
+   "n_repairs": 17,
+   "avg_income_per_contract_min": 287.805,
+   "avg_reward_per_contract": 719.512
+  },
+  "P2AA_tce": {
+   "scenario": "P2AA",
+   "model": "tce",
+   "order": "early_c",
+   "catalog_total": 17120,
+   "act1_scope": [
+    "batt1",
+    "cargo1",
+    "light1",
+    "t8",
+    "tyre1"
+   ],
+   "act1_scope_cost": 2100,
+   "repair_budget": 3424,
+   "sink_total": 20544,
+   "mainline_min": 273.0,
+   "side_min": 414.754,
+   "total_min": 687.754,
+   "mainline_h": 4.55,
+   "total_h": 11.463,
+   "act1_duration_min": 95.0,
+   "act1_play_min": 83.0,
+   "income_mainline": 9759.725,
+   "income_by_act": {
+    "1": 2674.85,
+    "2": 3311.875,
+    "3": 3773.0
+   },
+   "side_contract_min": 160.714,
+   "side_income": 49959.821,
+   "side_rate_pt_per_min": 120.456,
+   "mainline_share_catalog_pct": 57.01,
+   "mainline_share_sink_pct": 47.51,
+   "repairs_mainline": 320.0,
+   "pending_repairs_l": 0,
+   "wallet_mainline_end": 1219.725,
+   "t_first_upgrade_min": 14.9,
+   "t_first_upgrade_act_clock_min": 2.9,
+   "t_act1_scope_complete_min": 57.383,
+   "act1_scope_complete_frac_of_act1": 0.478,
+   "t_full_catalog_min": 337.0,
+   "t_full_catalog_frac_total": 0.49,
+   "t_sink_saturated_min": 363.0,
+   "t_sink_saturated_frac_total": 0.528,
+   "n_purchases": 14,
+   "n_repairs": 17,
+   "avg_income_per_contract_min": 309.833,
+   "avg_reward_per_contract": 774.581
+  },
+  "P3A_legacy": {
+   "scenario": "P3A",
+   "model": "legacy",
+   "order": "early_c",
+   "catalog_total": 44400,
+   "act1_scope": [
+    "arm1",
+    "batt1",
+    "cabin1",
+    "cargo1",
+    "dock1",
+    "light1",
+    "susp1",
+    "t8",
+    "tyre1",
+    "winch1"
+   ],
+   "act1_scope_cost": 3820,
+   "repair_budget": 9000,
+   "sink_total": 53400,
+   "mainline_min": 525.0,
+   "side_min": 967.76,
+   "total_min": 1492.76,
+   "mainline_h": 8.75,
+   "total_h": 24.879,
+   "act1_duration_min": 179.0,
+   "act1_play_min": 167.0,
+   "income_mainline": 21196.85,
+   "income_by_act": {
+    "1": 6484.6,
+    "2": 7068.25,
+    "3": 7644.0
+   },
+   "side_contract_min": 375.0,
+   "side_income": 108312.5,
+   "side_rate_pt_per_min": 111.921,
+   "mainline_share_catalog_pct": 47.74,
+   "mainline_share_sink_pct": 39.69,
+   "repairs_mainline": 4550.0,
+   "pending_repairs_l": 7,
+   "wallet_mainline_end": 646.85,
+   "t_first_upgrade_min": 14.867,
+   "t_first_upgrade_act_clock_min": 2.867,
+   "t_act1_scope_complete_min": 99.75,
+   "act1_scope_complete_frac_of_act1": 0.49,
+   "t_full_catalog_min": 773.0,
+   "t_full_catalog_frac_total": 0.518,
+   "t_sink_saturated_min": 813.0,
+   "t_sink_saturated_frac_total": 0.545,
+   "n_purchases": 31,
+   "n_repairs": 96,
+   "avg_income_per_contract_min": 288.393,
+   "avg_reward_per_contract": 720.981
+  },
+  "P3A_tce": {
+   "scenario": "P3A",
+   "model": "tce",
+   "order": "early_c",
+   "catalog_total": 44400,
+   "act1_scope": [
+    "arm1",
+    "batt1",
+    "cabin1",
+    "cargo1",
+    "dock1",
+    "light1",
+    "susp1",
+    "t8",
+    "tyre1",
+    "winch1"
+   ],
+   "act1_scope_cost": 3820,
+   "repair_budget": 9000,
+   "sink_total": 53400,
+   "mainline_min": 525.0,
+   "side_min": 967.76,
+   "total_min": 1492.76,
+   "mainline_h": 8.75,
+   "total_h": 24.879,
+   "act1_duration_min": 179.0,
+   "act1_play_min": 167.0,
+   "income_mainline": 22815.891,
+   "income_by_act": {
+    "1": 6284.516,
+    "2": 7727.709,
+    "3": 8803.666
+   },
+   "side_contract_min": 375.0,
+   "side_income": 116572.915,
+   "side_rate_pt_per_min": 120.456,
+   "mainline_share_catalog_pct": 51.39,
+   "mainline_share_sink_pct": 42.73,
+   "repairs_mainline": 4670.0,
+   "pending_repairs_l": 10,
+   "wallet_mainline_end": 245.891,
+   "t_first_upgrade_min": 14.9,
+   "t_first_upgrade_act_clock_min": 2.9,
+   "t_act1_scope_complete_min": 100.25,
+   "act1_scope_complete_frac_of_act1": 0.493,
+   "t_full_catalog_min": 743.0,
+   "t_full_catalog_frac_total": 0.498,
+   "t_sink_saturated_min": 779.0,
+   "t_sink_saturated_frac_total": 0.522,
+   "n_purchases": 31,
+   "n_repairs": 92,
+   "avg_income_per_contract_min": 310.42,
+   "avg_reward_per_contract": 776.051
+  },
+  "order_sensitivity_m5_order": {
+   "P2AA": {
+    "t_first_upgrade_min": 25.317
+   },
+   "P3A": {
+    "t_first_upgrade_min": 25.317
+   }
+  },
+  "old_14_formula_same_mainline": {
+   "P3A_income": 43185.0,
+   "P3A_share_catalog_pct": 97.26,
+   "P2AA_income": 12792.6,
+   "P2AA_share_catalog_pct": 74.72
+  }
+ },
+ "catalogs": {
+  "P3A": {
+   "total": 44400,
+   "act1_scope": [
+    "arm1",
+    "batt1",
+    "cabin1",
+    "cargo1",
+    "dock1",
+    "light1",
+    "susp1",
+    "t8",
+    "tyre1",
+    "winch1"
+   ],
+   "act1_scope_cost": 3820,
+   "repair_budget": 9000,
+   "sink_total": 53400
+  },
+  "P2AA": {
+   "total": 17120,
+   "act1_scope": [
+    "batt1",
+    "cargo1",
+    "light1",
+    "t8",
+    "tyre1"
+   ],
+   "act1_scope_cost": 2100,
+   "repair_budget": 3424,
+   "sink_total": 20544
+  },
+  "P2AA_KS2": {
+   "total": 16180,
+   "act1_scope": [
+    "batt1",
+    "light1",
+    "susp1",
+    "t8",
+    "tyre1"
+   ],
+   "act1_scope_cost": 2140,
+   "repair_budget": 3236,
+   "sink_total": 19416
+  }
+ },
+ "gates": {
+  "P3A": [
+   {
+    "id": "G1",
+    "zh": "夜班调度",
+    "act_by": 1,
+    "min_cost": 1000,
+    "bundle": [
+     "t8"
+    ],
+    "cum_income_by_act": 6284.516,
+    "ok": true
+   },
+   {
+    "id": "G2",
+    "zh": "深井矿石·加固",
+    "act_by": 2,
+    "min_cost": 1340,
+    "bundle": [
+     "cargo1",
+     "cargo2",
+     "susp1"
+    ],
+    "cum_income_by_act": 14012.225,
+    "ok": true
+   },
+   {
+    "id": "G3",
+    "zh": "风暴转运·加压",
+    "act_by": 2,
+    "min_cost": 2940,
+    "bundle": [
+     "t8",
+     "cargo1",
+     "cargo2",
+     "tyre1",
+     "tyre2"
+    ],
+    "cum_income_by_act": 14012.225,
+    "ok": true
+   },
+   {
+    "id": "G4",
+    "zh": "荒野救援·牵引",
+    "act_by": 2,
+    "min_cost": 420,
+    "bundle": [
+     "winch1"
+    ],
+    "cum_income_by_act": 14012.225,
+    "ok": true
+   },
+   {
+    "id": "G5",
+    "zh": "易碎品·急救",
+    "act_by": 2,
+    "min_cost": 2200,
+    "bundle": [
+     "susp1",
+     "susp2",
+     "cargo1",
+     "cargo2"
+    ],
+    "cum_income_by_act": 14012.225,
+    "ok": true
+   },
+   {
+    "id": "G6",
+    "zh": "载客通勤",
+    "act_by": 2,
+    "min_cost": 1240,
+    "bundle": [
+     "t8",
+     "cabin1"
+    ],
+    "cum_income_by_act": 14012.225,
+    "ok": true
+   },
+   {
+    "id": "G7",
+    "zh": "风暴眼采样",
+    "act_by": 3,
+    "min_cost": 9120,
+    "bundle": [
+     "b7",
+     "dock1",
+     "dock2",
+     "tyre1",
+     "tyre2"
+    ],
+    "cum_income_by_act": 22815.891,
+    "ok": true
+   },
+   {
+    "id": "G8",
+    "zh": "全城总动员",
+    "act_by": 3,
+    "min_cost": 10960,
+    "bundle": [
+     "b7",
+     "winch1",
+     "winch2",
+     "dock1",
+     "dock2",
+     "arm1",
+     "arm2"
+    ],
+    "cum_income_by_act": 22815.891,
+    "ok": true
+   }
+  ],
+  "P2AA": [
+   {
+    "id": "G1",
+    "act_by": 1,
+    "min_cost": 1000,
+    "bundle": [
+     "t8"
+    ],
+    "cum_income_by_act": 2760.6,
+    "ok": true
+   },
+   {
+    "id": "G3",
+    "act_by": 2,
+    "min_cost": 2940,
+    "bundle": [
+     "t8",
+     "cargo1",
+     "cargo2",
+     "tyre1",
+     "tyre2"
+    ],
+    "cum_income_by_act": 5789.85,
+    "ok": true
+   }
+  ],
+  "text_or_semantics": {
+   "G1": {
+    "text": "T-8 或 cargoCap>=140",
+    "min_cost_or": 280,
+    "bundle_or": [
+     "cargo1"
+    ],
+    "min_cost_and": 1000
+   },
+   "G8": {
+    "text": "B-7 或 winch/dock/arm>=T2",
+    "min_cost_or": 4160,
+    "bundle_or": [
+     "winch1",
+     "winch2",
+     "dock1",
+     "dock2",
+     "arm1",
+     "arm2"
+    ],
+    "min_cost_and": 10960
+   }
+  }
+ },
+ "monte_carlo": {
+  "P2AA_legacy": {
+   "runs": 1000,
+   "seed": 20261224,
+   "p_complete": 0.8,
+   "scenario": "P2AA",
+   "model": "legacy",
+   "income": {
+    "p05": 5451.652,
+    "p50": 8085.789,
+    "p95": 10696.117,
+    "min": 2959.485,
+    "max": 13384.832,
+    "mean": 8141.296
+   },
+   "share_catalog": {
+    "p05": 0.318,
+    "p50": 0.472,
+    "p95": 0.625,
+    "min": 0.173,
+    "max": 0.782,
+    "mean": 0.476
+   },
+   "share_sink": {
+    "p05": 0.265,
+    "p50": 0.394,
+    "p95": 0.521,
+    "min": 0.144,
+    "max": 0.652,
+    "mean": 0.396
+   },
+   "saturation_frac_total": {
+    "p05": 0.525,
+    "p50": 0.559,
+    "p95": 0.593,
+    "min": 0.49,
+    "max": 0.625,
+    "mean": 0.558
+   },
+   "full_catalog_frac_total": {
+    "p05": 0.48,
+    "p50": 0.514,
+    "p95": 0.549,
+    "min": 0.445,
+    "max": 0.581,
+    "mean": 0.514
+   },
+   "deterministic": {
+    "income_mainline": 9065.85,
+    "share_catalog_pct": 52.95
+   }
+  },
+  "P3A_legacy": {
+   "runs": 1000,
+   "seed": 20261224,
+   "p_complete": 0.8,
+   "scenario": "P3A",
+   "model": "legacy",
+   "income": {
+    "p05": 15236.652,
+    "p50": 19348.791,
+    "p95": 23492.171,
+    "min": 11882.838,
+    "max": 27412.712,
+    "mean": 19389.156
+   },
+   "share_catalog": {
+    "p05": 0.343,
+    "p50": 0.436,
+    "p95": 0.529,
+    "min": 0.268,
+    "max": 0.617,
+    "mean": 0.437
+   },
+   "share_sink": {
+    "p05": 0.285,
+    "p50": 0.362,
+    "p95": 0.44,
+    "min": 0.223,
+    "max": 0.513,
+    "mean": 0.363
+   },
+   "saturation_frac_total": {
+    "p05": 0.531,
+    "p50": 0.556,
+    "p95": 0.58,
+    "min": 0.507,
+    "max": 0.6,
+    "mean": 0.555
+   },
+   "full_catalog_frac_total": {
+    "p05": 0.477,
+    "p50": 0.502,
+    "p95": 0.526,
+    "min": 0.453,
+    "max": 0.546,
+    "mean": 0.501
+   },
+   "deterministic": {
+    "income_mainline": 21196.85,
+    "share_catalog_pct": 47.74
+   }
+  },
+  "P3A_tce": {
+   "runs": 1000,
+   "seed": 20261224,
+   "p_complete": 0.8,
+   "scenario": "P3A",
+   "model": "tce",
+   "income": {
+    "p05": 16002.909,
+    "p50": 20683.988,
+    "p95": 25177.842,
+    "min": 11260.359,
+    "max": 29569.656,
+    "mean": 20638.816
+   },
+   "share_catalog": {
+    "p05": 0.36,
+    "p50": 0.466,
+    "p95": 0.567,
+    "min": 0.254,
+    "max": 0.666,
+    "mean": 0.465
+   },
+   "share_sink": {
+    "p05": 0.3,
+    "p50": 0.387,
+    "p95": 0.471,
+    "min": 0.211,
+    "max": 0.554,
+    "mean": 0.386
+   },
+   "saturation_frac_total": {
+    "p05": 0.509,
+    "p50": 0.534,
+    "p95": 0.56,
+    "min": 0.484,
+    "max": 0.586,
+    "mean": 0.534
+   },
+   "full_catalog_frac_total": {
+    "p05": 0.459,
+    "p50": 0.484,
+    "p95": 0.51,
+    "min": 0.434,
+    "max": 0.536,
+    "mean": 0.484
+   },
+   "deterministic": {
+    "income_mainline": 22815.891,
+    "share_catalog_pct": 51.39
+   }
+  }
+ },
+ "sensitivity": {
+  "pb_oneoff": {
+   "P3A": {
+    "m4_declared_8000": {
+     "pb": 8000.0,
+     "faucet_total": 137509.35,
+     "faucet_over_sink": 2.575,
+     "saturation_frac_total": 0.531
+    },
+    "first_clear_1475": {
+     "pb": 1475.0,
+     "faucet_total": 130984.35,
+     "faucet_over_sink": 2.453,
+     "saturation_frac_total": 0.542
+    },
+    "full_collection_40388": {
+     "pb": 40388.0,
+     "faucet_total": 169897.35,
+     "faucet_over_sink": 3.182,
+     "saturation_frac_total": 0.492
+    }
+   },
+   "P2AA": {
+    "m4_declared_8000": {
+     "pb": 3428.571,
+     "faucet_total": 58914.064,
+     "faucet_over_sink": 2.868,
+     "saturation_frac_total": 0.536
+    },
+    "first_clear_1475": {
+     "pb": 1475.0,
+     "faucet_total": 56960.493,
+     "faucet_over_sink": 2.773,
+     "saturation_frac_total": 0.541
+    },
+    "full_collection_40388": {
+     "pb": 17309.143,
+     "faucet_total": 72794.636,
+     "faucet_over_sink": 3.543,
+     "saturation_frac_total": 0.506
+    }
+   }
+  },
+  "repair_bottom_up_vs_budget": {
+   "P3A_mainline": 4550.0,
+   "P3A_budget": 9000,
+   "P2AA_mainline": 290.0,
+   "P2AA_budget": 3424,
+   "note": "bottom-up 只算主线磨损（GDD08 §6.2 的 tyre/batt/light/cargo/cabin 等率×班），m4 的 9,000 是完成度 20–30 h 的预算上限；9,000 更保守，故预算仍用 9,000。"
+  },
+  "p2aa_tce_catalog_share_pct": 57.01,
+  "p2aa_ks2_catalog_share_pct": 56.03,
+  "p3a_streak_max_catalog_share_pct": 61.66,
+  "note_streak": "预算按 streak=0（与 m4/m7 预算一致）；若玩家全连击 +20%，P3A TCE 主线占比 61.6% 将超 55%——建议把连击封顶降到 +8%（2 层）或把维修计入分母（22,816×1.2/53,400 = 51.3% 仍合规）。"
+ },
+ "m7_crosscheck": {
+  "rules_total": 489,
+  "rules_by_act": {
+   "1": 219,
+   "2": 437,
+   "3": 489
+  },
+  "offers_total": 252,
+  "offers_procedural": 216,
+  "distinct_rules_used": 176,
+  "orig_reward_stats": {
+   "n": 216,
+   "min": 306,
+   "median": 647,
+   "mean": 720.3,
+   "max": 1459
+  },
+  "unified_reward_stats": {
+   "n": 216,
+   "min": 395,
+   "median": 720,
+   "mean": 775.0,
+   "max": 1435
+  },
+  "unified_by_act": {
+   "1": {
+    "n": 72,
+    "median": 605,
+    "mean": 638.1,
+    "min": 395,
+    "max": 1115
+   },
+   "2": {
+    "n": 72,
+    "median": 725,
+    "mean": 788.5,
+    "min": 430,
+    "max": 1225
+   },
+   "3": {
+    "n": 72,
+    "median": 875,
+    "mean": 898.3,
+    "min": 450,
+    "max": 1435
+   }
+  },
+  "unified_core_mean_by_act": {
+   "1": 554.5833,
+   "2": 698.5417,
+   "3": 808.3333
+  },
+  "matches_frozen_tce_report": true,
+  "frozen_tce_report": {
+   "reward_min": 306,
+   "reward_median": 647,
+   "reward_mean": 720.3,
+   "reward_max": 1459
+  }
+ },
+ "assertions": [
+  {
+   "id": "anchors.all_found",
+   "ok": true,
+   "detail": "源码/文档锚点全部命中（缺失见 source_anchors_missing）",
+   "value": 85
+  },
+  {
+   "id": "sources.no_credits_sink_in_14",
+   "ok": true,
+   "detail": "1.4 src 无 credits 扣减/发奖/消费函数（3 处通胀修复前基线）",
+   "value": {
+    "no_credits_subtract": true,
+    "no_awardCredits": true,
+    "no_spendCredits": true,
+    "credits_write_sites": [
+     "src/contracts.js:124",
+     "src/contracts.js:82",
+     "src/main.js:2897"
+    ]
+   }
+  },
+  {
+   "id": "formula.legacy_round5_vs_m4",
+   "ok": true,
+   "detail": "统一 round5 公式与 m4 round() 对 4 模板×3 幕最大差 ≤2.5 PT",
+   "value": 2
+  },
+  {
+   "id": "formula.sol_cap",
+   "ok": true,
+   "detail": "sol≥5 后奖励不再增长；760×1.2 round5 + 90 = 1000",
+   "value": 1000
+  },
+  {
+   "id": "formula.old_14_20h_5080",
+   "ok": true,
+   "detail": "1.4 现状：20 h(sol=240) 风暴合同 760+240×18 = 5,080 PT（6.68× base）",
+   "value": 5080
+  },
+  {
+   "id": "formula.old_14_vs_unified",
+   "ok": true,
+   "detail": "统一公式把 20 h 单合同从 5,080 压到 1,000（5.08×）",
+   "value": 5.08
+  },
+  {
+   "id": "formula.mod_additive_cap1.9",
+   "ok": true,
+   "detail": "多修饰加法叠加、封顶 1.90（STORM+BLIND=1.65）",
+   "value": 1255
+  },
+  {
+   "id": "formula.streak_cap",
+   "ok": true,
+   "detail": "连击 +4%×5 封顶 +20%",
+   "value": 690
+  },
+  {
+   "id": "pb.nightshift_474",
+   "ok": true,
+   "detail": "夜班 3,799 分 -> 474 PT（一次性）",
+   "value": 474
+  },
+  {
+   "id": "pb.caps",
+   "ok": true,
+   "detail": "PB 封顶 500/600/400",
+   "value": [
+    500,
+    600,
+    400
+   ]
+  },
+  {
+   "id": "pb.examples",
+   "ok": true,
+   "detail": "救援 3,500->350；货运 1,757->351；金牌 300",
+   "value": [
+    350,
+    351,
+    300
+   ]
+  },
+  {
+   "id": "pb.once_only",
+   "ok": true,
+   "detail": "同一 PB/奖牌不重复发钱",
+   "value": 0
+  },
+  {
+   "id": "pb.no_1to1_score",
+   "ok": true,
+   "detail": "1.4 若夜班 3,799 分 1:1 兑钱 = 113,970 PT/h（120 s，dispatch.js:14）",
+   "value": 113970
+  },
+  {
+   "id": "repair.slice_10",
+   "ok": true,
+   "detail": "维修：w=0.0558 -> 10 PT；w<0.05 免费；w=1 -> 60 PT",
+   "value": [
+    10,
+    0,
+    60
+   ]
+  },
+  {
+   "id": "g0a.scores",
+   "ok": true,
+   "detail": "m1 四场景评分 85.3/63.3/68.7/31.5 与评级 A/B/B/C 一致",
+   "value": [
+    85.3,
+    63.3,
+    68.7,
+    31.5
+   ]
+  },
+  {
+   "id": "g0a.trust70",
+   "ok": true,
+   "detail": "切片信任 40 + 6 + 8 + 10 + 6 = 70",
+   "value": 70
+  },
+  {
+   "id": "g0b.balance",
+   "ok": true,
+   "detail": "G0-b 400 PT：cargo1 280 + 修 10 -> 110；light1 -> 170；batt1 -> 30",
+   "value": {
+    "light1": 170,
+    "cargo1": 110,
+    "batt1": 30
+   }
+  },
+  {
+   "id": "catalog.p3a",
+   "ok": true,
+   "detail": "P3A 目录 44,400 + 维修 9,000 = 53,400 PT",
+   "value": [
+    44400,
+    53400
+   ]
+  },
+  {
+   "id": "catalog.p2aa",
+   "ok": true,
+   "detail": "P2AA 基准(M-2) 17,120；KS-2 敏感性 16,180",
+   "value": [
+    17120,
+    16180
+   ]
+  },
+  {
+   "id": "p3a.mainline_legacy_in_band",
+   "ok": true,
+   "detail": "P3A 主线收入(legacy 均值,streak0) / 目录 ∈ [35%,55%]",
+   "value": 47.74
+  },
+  {
+   "id": "p3a.mainline_tce_in_band",
+   "ok": true,
+   "detail": "P3A 主线收入(TCE 216 单均值,streak0) / 目录 ∈ [35%,55%]",
+   "value": 51.39
+  },
+  {
+   "id": "p3a.sink_share",
+   "ok": true,
+   "detail": "P3A 主线收入 / 终身水槽(53,400) ∈ [35%,55%]",
+   "value": 42.73
+  },
+  {
+   "id": "p3a.first_upgrade",
+   "ok": true,
+   "detail": "P3A 首升级（含 PRO 12 min）∈ [10,20] min",
+   "value": 14.867
+  },
+  {
+   "id": "p3a.act1_scope_70",
+   "ok": true,
+   "detail": "P3A Act I 可购清单（T-8+9 件 T1=3,820 PT）≤70% 第一幕(179 min)",
+   "value": 0.49
+  },
+  {
+   "id": "p3a.saturation_40_70",
+   "ok": true,
+   "detail": "P3A 完成度全解锁（目录+维修预算）∈ [40%,70%] 总时长(24.88 h)",
+   "value": 0.545
+  },
+  {
+   "id": "p3a.duration",
+   "ok": true,
+   "detail": "P3A 主线 525 min / 总 1492.76 min = 24.88 h",
+   "value": [
+    525.0,
+    1492.76
+   ]
+  },
+  {
+   "id": "p3a.gates_no_deadlock",
+   "ok": true,
+   "detail": "P3A G1–G8 最小满足成本 ≤ 对应幕累计主线收入（软门禁不卡主线）",
+   "value": [
+    {
+     "id": "G1",
+     "zh": "夜班调度",
+     "act_by": 1,
+     "min_cost": 1000,
+     "bundle": [
+      "t8"
+     ],
+     "cum_income_by_act": 6284.516,
+     "ok": true
+    },
+    {
+     "id": "G2",
+     "zh": "深井矿石·加固",
+     "act_by": 2,
+     "min_cost": 1340,
+     "bundle": [
+      "cargo1",
+      "cargo2",
+      "susp1"
+     ],
+     "cum_income_by_act": 14012.225,
+     "ok": true
+    },
+    {
+     "id": "G3",
+     "zh": "风暴转运·加压",
+     "act_by": 2,
+     "min_cost": 2940,
+     "bundle": [
+      "t8",
+      "cargo1",
+      "cargo2",
+      "tyre1",
+      "tyre2"
+     ],
+     "cum_income_by_act": 14012.225,
+     "ok": true
+    },
+    {
+     "id": "G4",
+     "zh": "荒野救援·牵引",
+     "act_by": 2,
+     "min_cost": 420,
+     "bundle": [
+      "winch1"
+     ],
+     "cum_income_by_act": 14012.225,
+     "ok": true
+    },
+    {
+     "id": "G5",
+     "zh": "易碎品·急救",
+     "act_by": 2,
+     "min_cost": 2200,
+     "bundle": [
+      "susp1",
+      "susp2",
+      "cargo1",
+      "cargo2"
+     ],
+     "cum_income_by_act": 14012.225,
+     "ok": true
+    },
+    {
+     "id": "G6",
+     "zh": "载客通勤",
+     "act_by": 2,
+     "min_cost": 1240,
+     "bundle": [
+      "t8",
+      "cabin1"
+     ],
+     "cum_income_by_act": 14012.225,
+     "ok": true
+    },
+    {
+     "id": "G7",
+     "zh": "风暴眼采样",
+     "act_by": 3,
+     "min_cost": 9120,
+     "bundle": [
+      "b7",
+      "dock1",
+      "dock2",
+      "tyre1",
+      "tyre2"
+     ],
+     "cum_income_by_act": 22815.891,
+     "ok": true
+    },
+    {
+     "id": "G8",
+     "zh": "全城总动员",
+     "act_by": 3,
+     "min_cost": 10960,
+     "bundle": [
+      "b7",
+      "winch1",
+      "winch2",
+      "dock1",
+      "dock2",
+      "arm1",
+      "arm2"
+     ],
+     "cum_income_by_act": 22815.891,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "p3a.old14_inflates",
+   "ok": true,
+   "detail": "1.4 原 +18*sol 在 21 班主线就逼近/超过整本目录（43,185 = 97.3%，证明必须封顶）",
+   "value": 43185
+  },
+  {
+   "id": "p2aa.duration",
+   "ok": true,
+   "detail": "P2AA 主线 273 min = 4.55 h ∈ [4,6] h",
+   "value": 273.0
+  },
+  {
+   "id": "p2aa.total_10_15h",
+   "ok": true,
+   "detail": "P2AA 总时长 687.76 min = 11.46 h ∈ [10,15] h",
+   "value": 11.463
+  },
+  {
+   "id": "p2aa.mainline_legacy_in_band",
+   "ok": true,
+   "detail": "P2AA 主线收入(legacy 均值,streak0) / 目录 ∈ [35%,55%]",
+   "value": 52.95
+  },
+  {
+   "id": "p2aa.mainline_tce_sink_band",
+   "ok": true,
+   "detail": "P2AA 主线收入(TCE 均值)/终身水槽 ∈ [35%,55%]（目录口径 57.0% 超 55%，见风险）",
+   "value": 47.51
+  },
+  {
+   "id": "p2aa.first_upgrade",
+   "ok": true,
+   "detail": "P2AA 首升级（含 PRO 12 min）∈ [10,20] min",
+   "value": 14.867
+  },
+  {
+   "id": "p2aa.act1_scope_70",
+   "ok": true,
+   "detail": "P2AA Act I 可购清单（T-8+4 件 T1=2,100 PT）≤70% 第一幕(95 min)",
+   "value": 0.475
+  },
+  {
+   "id": "p2aa.saturation_40_70",
+   "ok": true,
+   "detail": "P2AA 完成度全解锁 ∈ [40%,70%] 总时长(11.46 h)",
+   "value": 0.547
+  },
+  {
+   "id": "p2aa.gates_no_deadlock",
+   "ok": true,
+   "detail": "P2AA 可沿用的 G1/G3 最小成本可达（其余 G2/G4–G8 依赖被砍的槽位，需重写）",
+   "value": [
+    {
+     "id": "G1",
+     "act_by": 1,
+     "min_cost": 1000,
+     "bundle": [
+      "t8"
+     ],
+     "cum_income_by_act": 2760.6,
+     "ok": true
+    },
+    {
+     "id": "G3",
+     "act_by": 2,
+     "min_cost": 2940,
+     "bundle": [
+      "t8",
+      "cargo1",
+      "cargo2",
+      "tyre1",
+      "tyre2"
+     ],
+     "cum_income_by_act": 5789.85,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "p2aa.ks2_sensitivity",
+   "ok": true,
+   "detail": "P2AA_KS2 敏感性（目录 16,180）：主线/终身水槽 ∈ [35%,55%]（目录口径 56.03% 超 55%，见风险）",
+   "value": [
+    56.03,
+    46.69
+   ]
+  },
+  {
+   "id": "order.late_c_fails_ttp",
+   "ok": true,
+   "detail": "若不前移 C 块，首升级 25–28 min（>20）——证明 C10 的裁决必要",
+   "value": [
+    25.317,
+    25.317
+   ]
+  },
+  {
+   "id": "mc.p3a_legacy_median_band",
+   "ok": true,
+   "detail": "MC 1000 局 p=0.8：P3A legacy 主线占比中位 ∈ [35%,55%]",
+   "value": 0.436
+  },
+  {
+   "id": "mc.p3a_tce_median_sink_band",
+   "ok": true,
+   "detail": "MC 1000 局 p=0.8：P3A TCE 主线/终身水槽中位 ∈ [35%,55%]",
+   "value": 0.387
+  },
+  {
+   "id": "mc.saturation_p95_le_70",
+   "ok": true,
+   "detail": "MC 1000 局 p95 完成度全解锁 ≤70% 总时长",
+   "value": [
+    0.58,
+    0.593
+   ]
+  },
+  {
+   "id": "mc.saturation_p05_ge_40",
+   "ok": true,
+   "detail": "MC 1000 局 p05 全解锁 ≥40% 总时长（R17 不能太早饱和）",
+   "value": [
+    0.531,
+    0.525
+   ]
+  },
+  {
+   "id": "tce.frozen_match",
+   "ok": true,
+   "detail": "m7 tce_ref 复跑与冻结 tce_report.json 一致（489 规则 / 216 单 / min306 med647 mean720.3 max1459）",
+   "value": {
+    "n": 216,
+    "min": 306,
+    "median": 647,
+    "mean": 720.3,
+    "max": 1459
+   }
+  },
+  {
+   "id": "tce.unified_stats",
+   "ok": true,
+   "detail": "统一公式下 216 单均值 775.0（min 395 / med 720 / max 1435）",
+   "value": {
+    "n": 216,
+    "min": 395,
+    "median": 720,
+    "mean": 775.0,
+    "max": 1435
+   }
+  },
+  {
+   "id": "inflation.bounded_faucet",
+   "ok": true,
+   "detail": "无通胀：PB 全长区间 faucet/sink ∈ [1.5,4.0] 且完成度饱和 ∈ [40%,70%] 总时长（有限、一次性、可饱和）",
+   "value": [
+    [
+     "P3A",
+     2.575,
+     0.531
+    ],
+    [
+     "P3A",
+     2.453,
+     0.542
+    ],
+    [
+     "P3A",
+     3.182,
+     0.492
+    ],
+    [
+     "P2AA",
+     2.868,
+     0.536
+    ],
+    [
+     "P2AA",
+     2.773,
+     0.541
+    ],
+    [
+     "P2AA",
+     3.543,
+     0.506
+    ]
+   ]
+  }
+ ],
+ "summary": {
+  "total": 45,
+  "pass": 45,
+  "fail": 0
+ }
+}

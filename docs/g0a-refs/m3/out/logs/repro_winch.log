@@ -1,0 +1,26 @@
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_meshopt_bridge.so
+13:07:44 | INFO: Starting glTF 2.0 export
+13:07:44 | INFO: Extracting primitive: Cube
+13:07:44 | INFO: Primitives created: 1
+13:07:44 | INFO: Extracting primitive: Cylinder.001
+13:07:44 | INFO: Primitives created: 1
+13:07:44 | INFO: Extracting primitive: Cube.009
+13:07:44 | INFO: Primitives created: 1
+13:07:44 | INFO: Extracting primitive: status_led
+13:07:44 | INFO: Primitives created: 1
+13:07:44 | INFO: Extracting primitive: Cylinder
+13:07:44 | INFO: Primitives created: 1
+13:07:44 | INFO: Extracting primitive: winch_decal
+13:07:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+13:07:44 | INFO: Primitives created: 1
+13:07:44 | INFO: Finished glTF 2.0 export in 0.0547184944152832 s
+
+EXPORTED winch_module.glb 817504
+WINCH_MESHES 6 MATS 6
+WINCH_TRIS 2354
+WINCH_BOUNDS [-0.486, -0.5561, -0.1692] [0.506, 0.108, 0.26]
+WINCH_DONE
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

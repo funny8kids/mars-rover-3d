@@ -1,0 +1,4006 @@
+{
+ "schemaId": "rsb.slice.contracts.v1",
+ "meta": {
+  "title": "RED STARBASE G0-a slice interface contract — UI / Audio / Narrative (SOL 388 · night01)",
+  "version": "1.0.0",
+  "generatedBy": "build_slice_contracts.py",
+  "repoCommit": "fe0115e",
+  "sliceId": "night01",
+  "canonSol": 388,
+  "authority": [
+   "m10 §4.1.3 / §4.1.4 / §4.6 / §7.2 (UI view-model, thresholds, forecast table, radio line)",
+   "m2 §5.1-5.3 / §3.9 (City Pulse values, cause keys, zone states, power special case)",
+   "m11 §4 / §8 (audio 8-state machine, transitions, layer laws, ducking, slice model)",
+   "m8 §11.2 slice.scripts (six canon texts & dur)",
+   "GDD 16 / SLICE-PLAN / m1 draft-firstNightData.js (merged slice beat sheet, triggers, storm timeline)"
+  ],
+  "sources": [
+   "docs/GDD/10-ui-ux.md",
+   "docs/GDD/03-city-pulse.md",
+   "docs/GDD/11-audio.md",
+   "docs/GDD/07-narrative.md",
+   "docs/GDD/16-slice-15min.md",
+   "docs/GDD/SLICE-PLAN.md",
+   "docs/GDD-refs/m10/ui-tokens.json",
+   "docs/GDD-refs/m2/citypulse_ref.py",
+   "docs/GDD-refs/m11/audio-spec.json",
+   "docs/GDD-refs/m11/audio_state_ref.py",
+   "docs/GDD-refs/m8/narrative-data.json",
+   "docs/GDD-refs/m1/draft-firstNightData.js",
+   "src/world/storm.js",
+   "src/main.js",
+   "src/config.js"
+  ]
+ },
+ "pulse": {
+  "source": {
+   "uiTokens": "docs/GDD-refs/m10/ui-tokens.json#pulse",
+   "m10": "docs/GDD/10-ui-ux.md:355-376,843-880",
+   "m2": "docs/GDD/03-city-pulse.md:417-460"
+  },
+  "gaugeOrder": [
+   "power",
+   "water",
+   "oxygen",
+   "heat",
+   "trust"
+  ],
+  "gauges": [
+   {
+    "id": "power",
+    "zh": "电",
+    "en": "Power",
+    "color": "#ffd264",
+    "glyph": "ϟ"
+   },
+   {
+    "id": "water",
+    "zh": "水",
+    "en": "Water",
+    "color": "#5fd4e8",
+    "glyph": "≋"
+   },
+   {
+    "id": "oxygen",
+    "zh": "氧",
+    "en": "Oxygen",
+    "color": "#8ee06a",
+    "glyph": "O₂"
+   },
+   {
+    "id": "heat",
+    "zh": "热",
+    "en": "Heat",
+    "color": "#ff7a62",
+    "glyph": "△"
+   },
+   {
+    "id": "trust",
+    "zh": "信任",
+    "en": "Trust",
+    "color": "#e6bfff",
+    "glyph": "✉"
+   }
+  ],
+  "thresholds": {
+   "ok": 0.6,
+   "warn": 0.35,
+   "crit": 0.15
+  },
+  "stateOrder": [
+   "ok",
+   "warn",
+   "crit",
+   "dead"
+  ],
+  "stateRule": "v >= 0.60 ? 'ok' : v >= 0.35 ? 'warn' : v >= 0.15 ? 'crit' : 'dead'",
+  "stateGlyphs": {
+   "ok": "●",
+   "warn": "▲",
+   "crit": "◆",
+   "dead": "✕"
+  },
+  "boundaryVectors": {
+   "ok": 0.6,
+   "warn": 0.35,
+   "crit": 0.15
+  },
+  "trend": {
+   "windowS": 10,
+   "deadband": 0.02,
+   "rule": "d = v(t) - v(t-10); d > 0.02 up; d < -0.02 down; else flat",
+   "displayRate": "d/10 per second, 1 decimal",
+   "etaMinRatePerS": 0.005,
+   "etaCapS": 599
+  },
+  "expand": {
+   "holdS": 6,
+   "trigger": "any gauge in {warn,crit,dead} or any band crossing",
+   "bodyClass": "pulse-alert",
+   "holdKey": "Tab",
+   "gamepadButton": 13,
+   "clickable": true
+  },
+  "refreshHz": 4,
+  "boxesPx": {
+   "collapsed": [
+    156,
+    22
+   ],
+   "expanded": [
+    250,
+    150
+   ]
+  },
+  "boxesPctAt1280x800": {
+   "collapsed": 0.335,
+   "expanded": 3.662
+  },
+  "powerSpecialCase": {
+   "rule": "gauges.power.st = ['ok','warn','crit','dead'][shedLevel]",
+   "shedLevelMap": {
+    "0": "ok",
+    "1": "warn",
+    "2": "crit",
+    "3": "dead"
+   },
+   "v": "bank / bankCap",
+   "genericPulseStateUntouched": true
+  },
+  "sliceAdapter": {
+   "power": "grid.online / 6 (GRID_COUNT=6)",
+   "heat": "clamp01(1 - stormField.amplitude)",
+   "water": "0.75 constant, src:'stub'",
+   "oxygen": "0.75 constant, src:'stub'",
+   "trust": "0.75 constant, src:'stub'",
+   "status": "P0 adapter; superseded by CityPulse.view() when CP-00 lands"
+  },
+  "pulseView": {
+   "fields": [
+    {
+     "name": "worst",
+     "type": "GaugeState",
+     "required": true,
+     "desc": "worst of 5 gauges by stateOrder"
+    },
+    {
+     "name": "gauges",
+     "type": "Record<GaugeId,GaugeView>",
+     "required": true
+    },
+    {
+     "name": "zones",
+     "type": "Record<ZoneId,ZoneView>",
+     "required": true
+    },
+    {
+     "name": "sig",
+     "type": "string",
+     "required": true,
+     "desc": "discrete state signature only (no numbers)"
+    },
+    {
+     "name": "at",
+     "type": "number",
+     "unit": "s",
+     "required": true,
+     "desc": "elapsed of last band crossing"
+    },
+    {
+     "name": "shedLevel",
+     "type": "0|1|2|3",
+     "required": false
+    },
+    {
+     "name": "shedFrac",
+     "type": "number",
+     "unit": "0..1",
+     "required": false
+    },
+    {
+     "name": "duskSafe",
+     "type": "number",
+     "required": false,
+     "const": 0.66
+    },
+    {
+     "name": "duskForecast",
+     "type": "number",
+     "required": false
+    },
+    {
+     "name": "order",
+     "type": "number",
+     "required": false
+    },
+    {
+     "name": "v2g",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "sol",
+     "type": "integer",
+     "required": false
+    }
+   ],
+   "gaugeViewFields": [
+    {
+     "name": "v",
+     "type": "number",
+     "unit": "0..1"
+    },
+    {
+     "name": "d",
+     "type": "number",
+     "unit": "delta over 10 s (-1..1)"
+    },
+    {
+     "name": "st",
+     "type": "GaugeState"
+    },
+    {
+     "name": "cause",
+     "type": "string|null",
+     "desc": "i18n key from causeKeys (or null)"
+    },
+    {
+     "name": "src",
+     "type": "'sim'|'stub'"
+    }
+   ],
+   "zoneIds": [
+    "hub",
+    "launch",
+    "habitat",
+    "industry",
+    "comms",
+    "science",
+    "motor"
+   ],
+   "zoneCodes": [
+    "DARK",
+    "STABLE",
+    "STRAINED",
+    "CRITICAL",
+    "FAILED"
+   ],
+   "zoneStateMap": {
+    "DARK": "dead",
+    "STABLE": "ok",
+    "STRAINED": "warn",
+    "CRITICAL": "crit",
+    "FAILED": "dead"
+   },
+   "zoneViewFields": [
+    "st",
+    "v",
+    "code (optional additive)"
+   ],
+   "zoneOwners": {
+    "hub": [
+     "trust"
+    ],
+    "launch": [
+     "heat",
+     "oxygen"
+    ],
+    "habitat": [
+     "oxygen",
+     "heat"
+    ],
+    "industry": [
+     "water"
+    ],
+    "comms": [
+     "trust"
+    ],
+    "science": [
+     "water"
+    ],
+    "motor": []
+   },
+   "causeKeys": [
+    {
+     "key": "shed_L1",
+     "trigger": "`shedLevel`",
+     "zh": "限电 1 级",
+     "en": "Shed L1"
+    },
+    {
+     "key": "shed_L2",
+     "trigger": "`shedLevel`",
+     "zh": "限电 2 级",
+     "en": "Shed L2"
+    },
+    {
+     "key": "shed_L3",
+     "trigger": "`shedLevel`",
+     "zh": "限电 3 级",
+     "en": "Shed L3"
+    },
+    {
+     "key": "film_high",
+     "trigger": "`filmGauge() ≥ 0.35`（1.4 既有 `FILM.WARN`）",
+     "zh": "阵列积尘",
+     "en": "Array dust"
+    },
+    {
+     "key": "industry_cut",
+     "trigger": "`pf_industry < 0.5`",
+     "zh": "工业降载",
+     "en": "Industry cut"
+    },
+    {
+     "key": "water_low",
+     "trigger": "`water < 25`",
+     "zh": "水危急",
+     "en": "Water critical"
+    },
+    {
+     "key": "oxy_low",
+     "trigger": "`oxy < 15`",
+     "zh": "氧危急",
+     "en": "O₂ critical"
+    },
+    {
+     "key": "heat_low",
+     "trigger": "`heat < 25`",
+     "zh": "低温告警",
+     "en": "Heating low"
+    },
+    {
+     "key": "leak",
+     "trigger": "`!leakFixed`",
+     "zh": "储罐泄漏",
+     "en": "Tank leak"
+    },
+    {
+     "key": "water_inflow",
+     "trigger": "上次事件为送水 +25",
+     "zh": "送水抵达",
+     "en": "Water delivery"
+    },
+    {
+     "key": "calm",
+     "trigger": "其他",
+     "zh": "稳态",
+     "en": "Steady"
+    }
+   ],
+   "aliases": {
+    "P": "power",
+    "W": "water",
+    "O": "oxygen",
+    "H": "heat"
+   },
+   "m1BlockStates": {
+    "ids": [
+     "CRITICAL",
+     "STRAINED",
+     "STEADY",
+     "THRIVING"
+    ],
+    "note": "separate namespace from GaugeState/ZoneCode; expose as blockState only",
+    "mapToWorst": {
+     "CRITICAL": "crit",
+     "STRAINED": "warn",
+     "STEADY": "ok",
+     "THRIVING": "ok"
+    }
+   }
+  },
+  "mechanismLines": {
+   "note": "display bands (m10) and mechanism penalty lines (m2 §5.3) are intentionally different ('yellow light first, penalty later')",
+   "water": "<25 -> -0.02/s; =0 -> -0.03/s + electrolysis off",
+   "oxygen": "<15 -> -0.04/s; =0 -> stop",
+   "heat": "<25 -> -0.03/s; =0 -> lose heat",
+   "trust": ">=60 convergent / <40 drift; calm +0.005/s below calmCap 60",
+   "power": "shedLevel >= 2 -> -0.015/s"
+  },
+  "devApi": {
+   "getter": "__RSB.pulse() -> PulseView",
+   "setter": "__RSB.pulse(patch) or __RSB.setPulse(patch) -> PulseView",
+   "step": "__RSB.pulseStep(n=1) -> PulseView",
+   "readonlyOnboarding": "__RSB.onboarding()",
+   "guard": "import.meta.env?.MODE !== 'production' (main.js:2891)"
+  },
+  "cvd": {
+   "modes": [
+    "off",
+    "deutan",
+    "protan",
+    "tritan",
+    "contrast"
+   ],
+   "default_status": {
+    "ok": "#8ee06a",
+    "warn": "#ffd264",
+    "crit": "#ff7a62"
+   },
+   "cvd_status_okabe_ito": {
+    "ok": "#56b4e9",
+    "warn": "#f0e442",
+    "crit": "#d55e00"
+   },
+   "cvd_status_min_deltaE": 33.1,
+   "default_min_deltaE_by_deficiency": {
+    "protan": 3.0,
+    "deutan": 11.0,
+    "tritan": 46.4
+   },
+   "redundancy": [
+    "shape",
+    "text",
+    "pattern",
+    "color"
+   ]
+  },
+  "hudBudget": {
+   "source": "tools/hud-audit-probe.js:886 BAR",
+   "textPct_max": 5.0,
+   "panelPct_max": 5.0,
+   "cardedBoxPct_max": 3.0,
+   "probe_box_min_height_px": 14,
+   "reference_viewport": [
+    1280,
+    800
+   ],
+   "one_percent_px2_at_1280x800": 10240,
+   "afterglow_nominal_current": {
+    "resting_no_film_pct_range": [
+     4.94,
+     7.18
+    ],
+    "resting_with_film_pct_range": [
+     7.0,
+     9.24
+    ],
+    "brief_min_pct": 3.05,
+    "brief_max_pct": 4.45,
+    "film_row_pct": 2.06
+   },
+   "target_3a_quotas_pct": {
+    "brief_collapsed": 0.91,
+    "pulse_collapsed": 0.33,
+    "topbar": 1.14,
+    "tele_fab": 0.41,
+    "pause_btn": 0.15,
+    "sum_probe_counted": 2.94,
+    "forecast_ribbon": 0.5,
+    "pulse_expanded_transient": 3.65,
+    "hint_card": 1.73
+   }
+  }
+ },
+ "forecast": {
+  "source": "src/world/storm.js:185-199 outlook(focus)",
+  "outlookFields": [
+   {
+    "name": "phase",
+    "type": "enum(calm|watch|front|peak|clearing|aftermath)"
+   },
+   {
+    "name": "in",
+    "type": "number",
+    "unit": "s",
+    "note": "Infinity allowed in calm (holdSky); never render Infinity as clock"
+   },
+   {
+    "name": "on",
+    "type": "boolean",
+    "note": "local(x,z) > 0.03"
+   },
+   {
+    "name": "bearing",
+    "type": "number",
+    "unit": "deg",
+    "range": [
+     0,
+     360
+    ]
+   },
+   {
+    "name": "speed",
+    "type": "number",
+    "unit": "m/s"
+   },
+   {
+    "name": "load",
+    "type": "number"
+   },
+   {
+    "name": "scheduled",
+    "type": "boolean"
+   },
+   {
+    "name": "etaUncertainty",
+    "type": "number",
+    "unit": "s",
+    "optional": true,
+    "note": "m6 forecast error; shown as ± when present"
+   }
+  ],
+  "fieldAlias": {
+   "eta": "in",
+   "note": "m10 §7.2 typedef names the field eta but forecastView() spreads outlook(), which emits `in`; `in` is canonical"
+  },
+  "phases": [
+   "calm",
+   "watch",
+   "front",
+   "peak",
+   "clearing",
+   "aftermath"
+  ],
+  "phaseToAudioState": {
+   "calm": "CRUISE",
+   "watch": "WATCH",
+   "front": "STORM",
+   "peak": "STORM",
+   "clearing": "AFTERMATH",
+   "aftermath": "AFTERMATH"
+  },
+  "templatesZh": {
+   "calm": "晴朗",
+   "calm_next": "晴朗 · 下一场沙暴 {mmss}",
+   "watch": "⚠ 沙暴逼近 {mmss}",
+   "front": "⚠ 沙暴前沿 {mmss}",
+   "peak": "◈ 沙暴过境",
+   "clearing": "◈ 沙暴过境 · 剩余 {mmss}",
+   "aftermath": "暴后降尘 · 积尘 {n}%",
+   "on": "◈ 沙暴过境",
+   "ribbon": "风向 {bearing}° · {speed} m/s · 能见度 {vis} m"
+  },
+  "templatesEn": {
+   "calm": "Clear",
+   "calm_next": "Clear · next front {mmss}",
+   "watch": "⚠ Front building {mmss}",
+   "front": "⚠ Front arriving {mmss}",
+   "peak": "◈ Storm overhead",
+   "clearing": "◈ Clearing {mmss}",
+   "aftermath": "Aftermath · film {n}%",
+   "on": "◈ Storm overhead",
+   "ribbon": "Wind {bearing}° · {speed} m/s · vis {vis} m"
+  },
+  "ribbonPhases": [
+   "watch",
+   "front"
+  ],
+  "ribbon": {
+   "watch": {
+    "speedPin": 9,
+    "progress": "1 - in/42"
+   },
+   "front": {
+    "speedPin": 23,
+    "progress": "1 - clamp(in/(320/21), 0, 1)",
+    "fullSpanS": 15.238,
+    "critWhenInLe": 10
+   }
+  },
+  "rules": {
+   "onVetoPhases": [
+    "watch",
+    "front",
+    "calm"
+   ],
+   "onVetoLabelKey": "on",
+   "onVetoNeverShowsZero": true,
+   "countdownRounding": "floor",
+   "calmNextRequiresFinite": true,
+   "calmNextThresholdS": 70,
+   "skyLabels": [
+    "晴朗",
+    "夜晚",
+    "沙尘暴"
+   ],
+   "costSuffix": " · 阵列积尘 {film}% when film > 3"
+  },
+  "severity": {
+   "watch": "amber",
+   "front": "hot",
+   "peak": "hot",
+   "clearing": "amber",
+   "aftermath": "none",
+   "calm": "none"
+  }
+ },
+ "audio": {
+  "states": [
+   "MENU",
+   "CRUISE",
+   "WATCH",
+   "STORM",
+   "AFTERMATH",
+   "RACE",
+   "FLIGHT",
+   "PAUSE"
+  ],
+  "priority": "PAUSE > FLIGHT > RACE > 天气态(WATCH/STORM/AFTERMATH/CRUISE) > MENU",
+  "priorityOrder": [
+   "PAUSE",
+   "FLIGHT",
+   "RACE",
+   "weather(WATCH|STORM|AFTERMATH|CRUISE)",
+   "MENU"
+  ],
+  "weatherMapping": {
+   "calm": "CRUISE",
+   "watch": "WATCH",
+   "front": "STORM",
+   "peak": "STORM",
+   "clearing": "AFTERMATH",
+   "aftermath": "AFTERMATH"
+  },
+  "voIsNotAState": true,
+  "transitions": [
+   {
+    "id": "T1",
+    "from": "MENU",
+    "to": "CRUISE",
+    "trigger": "start / 载入存档",
+    "quantized": false,
+    "fadeS": 1.5
+   },
+   {
+    "id": "T2",
+    "from": "CRUISE",
+    "to": "WATCH",
+    "trigger": "phase == 'watch'",
+    "quantized": true,
+    "fadeS": 1.2,
+    "maxLatencyS": 2.5
+   },
+   {
+    "id": "T3",
+    "from": "WATCH",
+    "to": "STORM",
+    "trigger": "phase ∈ {front, peak}",
+    "quantized": true,
+    "fadeS": 0.6,
+    "maxLatencyS": 2.857
+   },
+   {
+    "id": "T4",
+    "from": "STORM",
+    "to": "AFTERMATH",
+    "trigger": "phase ∈ {clearing, aftermath}",
+    "quantized": true,
+    "fadeS": 1.8,
+    "maxLatencyS": 3.333
+   },
+   {
+    "id": "T5",
+    "from": "AFTERMATH",
+    "to": "CRUISE",
+    "trigger": "phase == 'calm'",
+    "quantized": true,
+    "fadeS": 1.5,
+    "maxLatencyS": 2.5
+   },
+   {
+    "id": "T6",
+    "from": "weather",
+    "to": "RACE",
+    "trigger": "race.active",
+    "quantized": false,
+    "fadeS": 0.21,
+    "fadeOutS": 0.44
+   },
+   {
+    "id": "T7",
+    "from": "RACE",
+    "to": "weather(phase)",
+    "trigger": "!race.active",
+    "quantized": false,
+    "fadeS": 0.44
+   },
+   {
+    "id": "T8",
+    "from": "any",
+    "to": "FLIGHT",
+    "trigger": "launch.phase ∈ {countdown, flight} → syncFilm",
+    "quantized": false,
+    "fadeS": 0.036
+   },
+   {
+    "id": "T9",
+    "from": "any",
+    "to": "PAUSE",
+    "trigger": "paused / shell.report",
+    "quantized": false,
+    "fadeS": 0.12
+   },
+   {
+    "id": "T10",
+    "from": "PAUSE",
+    "to": "weather(phase)",
+    "trigger": "resume",
+    "quantized": false,
+    "fadeS": 0.12
+   }
+  ],
+  "barSeconds": {
+   "96": 2.5,
+   "84": 2.857,
+   "78": 3.077,
+   "72": 3.333,
+   "88": 2.727,
+   "108": 2.222,
+   "120": 2.0,
+   "90": 2.667
+  },
+  "barFormula": "bar = 240 / BPM",
+  "bpmByState": {
+   "MENU": 72,
+   "act1": 96,
+   "act2": 84,
+   "act2_storm": 72,
+   "act3": 78,
+   "tminus": 108,
+   "race": 120,
+   "flight": 90
+  },
+  "layers": {
+   "keys": [
+    "bed",
+    "pulse",
+    "colour",
+    "theme",
+    "storm",
+    "static"
+   ],
+   "tauS": {
+    "bed": 1.2,
+    "pulse": 0.35,
+    "colour": 0.5,
+    "theme": 0.8,
+    "storm": 0.6,
+    "static": 0.25
+   },
+   "drivers": {
+    "p_storm": "max(stormF, wind01)",
+    "p_time": "clamp(1 − timeLeft / (0.40·timeLimit))",
+    "p_damage": "clamp(1 − integrity/100)",
+    "u": "clamp(0.55·p_storm + 0.30·p_time + 0.15·p_damage)",
+    "v": "City Pulse 0..1；切片 v_proxy = clamp(.55·grid.battery + .25·(1−nightF) + .20·syncedPads, .42, 1)",
+    "n": "nightF",
+    "t": "幕内张力；切片 t = clamp((s−60)/220·0.95)·(0.30+0.70·clamp(s/0.40))",
+    "s": "stormF"
+   },
+   "laws": {
+    "bed": "0.80 + 0.20·(1 − s)",
+    "pulse": "0.85·smoothstep(0.12, 0.65, u)",
+    "colour": "0.80·smoothstep(0.15, 0.85, 0.65·v + 0.35·(1 − n))·(1 − 0.7·s²)",
+    "theme": "0.90·smoothstep(0.45, 0.95, 0.60·t + 0.40·u)",
+    "storm": "0.70·s²",
+    "static": "0.25·s·(0.50 + 0.50·gust)"
+   },
+   "smoothstepRef": "src/utils/noise.js:36",
+   "premixConvention": "每个分层 cue 的 stems 用同一 master 增益导出：Σ(stems)==master（|ΔLUFS| ≤0.5 LU；峰 ≤ master+0.3 dB）。同 flight.py:460-488。禁止 EQ 分轨冒充。"
+  },
+  "ducking": {
+   "rule": "duck = clamp(min(base, voice), 0.25, 1); base = 1 - .34*stormF - .38*launch - .09*boost; voice = 1 - .55*voShort - .65*voLong",
+   "coefficients": {
+    "storm": 0.34,
+    "launch": 0.38,
+    "boost": 0.09,
+    "voShort": 0.55,
+    "voLong": 0.65
+   },
+   "gains": {
+    "storm": 0.66,
+    "launch": 0.62,
+    "boost": 0.91,
+    "voShort": 0.45,
+    "voLong": 0.35,
+    "floor": 0.25
+   },
+   "gainDb": {
+    "storm": -3.61,
+    "launch": -4.15,
+    "boost": -0.82,
+    "voShort": -6.94,
+    "voLong": -9.12,
+    "floor": -12.04
+   },
+   "envelope": {
+    "riseS": 0.08,
+    "releaseS": 0.4,
+    "interWordS": 0.3
+   },
+   "voClasses": {
+    "short": {
+     "maxDurS": 25,
+     "gain": 0.45,
+     "db": -6.94
+    },
+    "long": {
+     "minDurS": 25,
+     "gain": 0.35,
+     "db": -9.12
+    }
+   }
+  },
+  "radioPolicy": {
+   "queue": {
+    "perChannel": 2,
+    "global": 4,
+    "interruptIf": "elapsed > 40% or queued > 8 s"
+   },
+   "subtitle": {
+    "dom": "#radio-sub (6-week line); slice P0 falls back to #toast",
+    "linesMax": 2,
+    "maxCjkPerLine": 18,
+    "maxTotalCjk": 40,
+    "maxTotalLatin": 72,
+    "queue": 2,
+    "skip": "E / click after 2 s (slice); Tab is reserved for Pulse full-screen (m10)",
+    "advance": "dur elapsed or skip"
+   },
+   "persistence": {
+    "key": "rsb.radio.v1",
+    "fields": [
+     "heard",
+     "sub",
+     "subSize",
+     "last"
+    ]
+   },
+   "noVoFallback": "_chime(78,0,.221,.13) + pink noise bed + radio('beep') + #toast text advanced by dur",
+   "priorityFormula": "prio(ep) = PRIORITY[ep.slot] + (ep.ch === 'CH-03' ? 5 : 0)",
+   "slotPriority": {
+    "interrupt": 100,
+    "choice": 95,
+    "finale": 90,
+    "ending": 85,
+    "weather": 80,
+    "epilogue": 75,
+    "morning": 70,
+    "evening": 60
+   }
+  },
+  "sliceModel": {
+   "fixture": {
+    "id": "m11 audio_state_ref run_slice (S-A1)",
+    "durationS": 900,
+    "phaseChangesS": [
+     [
+      110.0,
+      "watch"
+     ],
+     [
+      170.0,
+      "front"
+     ],
+     [
+      250.0,
+      "peak"
+     ],
+     [
+      360.0,
+      "clearing"
+     ],
+     [
+      430.0,
+      "aftermath"
+     ],
+     [
+      520.0,
+      "calm"
+     ]
+    ],
+    "pauseS": [
+     458.0,
+     462.0
+    ],
+    "resultsS": [
+     845.0,
+     900.0
+    ],
+    "voShortS": [
+     [
+      40.0,
+      58.0
+     ],
+     [
+      110.0,
+      130.0
+     ],
+     [
+      240.0,
+      260.0
+     ],
+     [
+      480.0,
+      515.0
+     ]
+    ],
+    "voLongS": [
+     [
+      262.0,
+      337.0
+     ]
+    ],
+    "transitions": [
+     {
+      "t": 25.03,
+      "from": "MENU",
+      "to": "CRUISE",
+      "quantized": false,
+      "fadeS": 1.5
+     },
+     {
+      "t": 110.85,
+      "from": "CRUISE",
+      "to": "WATCH",
+      "quantized": true,
+      "fadeS": 1.2
+     },
+     {
+      "t": 170.87,
+      "from": "WATCH",
+      "to": "STORM",
+      "quantized": true,
+      "fadeS": 0.6
+     },
+     {
+      "t": 360.88,
+      "from": "STORM",
+      "to": "AFTERMATH",
+      "quantized": true,
+      "fadeS": 1.8
+     },
+     {
+      "t": 458.03,
+      "from": "AFTERMATH",
+      "to": "PAUSE",
+      "quantized": false,
+      "fadeS": 0.12
+     },
+     {
+      "t": 462.03,
+      "from": "PAUSE",
+      "to": "AFTERMATH",
+      "quantized": false,
+      "fadeS": 0.12
+     },
+     {
+      "t": 520.9,
+      "from": "AFTERMATH",
+      "to": "CRUISE",
+      "quantized": true,
+      "fadeS": 1.5
+     },
+     {
+      "t": 845.03,
+      "from": "CRUISE",
+      "to": "PAUSE",
+      "quantized": false,
+      "fadeS": 0.12
+     }
+    ],
+    "checkpointStates": {
+     "30": "CRUISE",
+     "150": "WATCH",
+     "230": "STORM",
+     "300": "STORM",
+     "450": "AFTERMATH",
+     "600": "CRUISE",
+     "700": "CRUISE",
+     "870": "PAUSE",
+     "895": "PAUSE"
+    },
+    "checkpointTimesS": [
+     30.0,
+     150.0,
+     230.0,
+     300.0,
+     450.0,
+     600.0,
+     700.0,
+     870.0,
+     895.0
+    ]
+   },
+   "gdd16Remap": {
+    "id": "B6 derived: Director inputs re-anchored to GDD 16 slice timeline",
+    "durationS": 900,
+    "phaseChangesS": [
+     [
+      423.0,
+      "watch"
+     ],
+     [
+      465.0,
+      "front"
+     ],
+     [
+      487.857,
+      "peak"
+     ],
+     [
+      513.857,
+      "clearing"
+     ],
+     [
+      541.413,
+      "aftermath"
+     ],
+     [
+      596.413,
+      "calm"
+     ]
+    ],
+    "tDriveS": 60,
+    "voShortS": [
+     [
+      0.0,
+      18.0
+     ],
+     [
+      60.0,
+      80.0
+     ],
+     [
+      410.0,
+      430.0
+     ],
+     [
+      541.0,
+      556.0
+     ]
+    ],
+    "voLongS": [
+     [
+      670.0,
+      745.0
+     ]
+    ],
+    "optionalWindows": {
+     "INT-102b": {
+      "durS": 20,
+      "windowS": null
+     }
+    },
+    "mainPathTotalS": 148,
+    "allSixTotalS": 168,
+    "resultsS": [
+     820.0,
+     900.0
+    ],
+    "transitions": [
+     {
+      "t": 60.03,
+      "from": "MENU",
+      "to": "CRUISE",
+      "quantized": false,
+      "fadeS": 1.5
+     },
+     {
+      "t": 425.02,
+      "from": "CRUISE",
+      "to": "WATCH",
+      "quantized": true,
+      "fadeS": 1.2
+     },
+     {
+      "t": 465.03,
+      "from": "WATCH",
+      "to": "STORM",
+      "quantized": true,
+      "fadeS": 0.6
+     },
+     {
+      "t": 515.05,
+      "from": "STORM",
+      "to": "AFTERMATH",
+      "quantized": true,
+      "fadeS": 1.8
+     },
+     {
+      "t": 597.57,
+      "from": "AFTERMATH",
+      "to": "CRUISE",
+      "quantized": true,
+      "fadeS": 1.5
+     },
+     {
+      "t": 820.03,
+      "from": "CRUISE",
+      "to": "PAUSE",
+      "quantized": false,
+      "fadeS": 0.12
+     }
+    ],
+    "checkpointStates": {
+     "30": "MENU",
+     "150": "CRUISE",
+     "230": "CRUISE",
+     "300": "CRUISE",
+     "450": "WATCH",
+     "600": "CRUISE",
+     "700": "CRUISE",
+     "870": "PAUSE",
+     "895": "PAUSE"
+    },
+    "checkpointTimesS": [
+     30.0,
+     150.0,
+     230.0,
+     300.0,
+     450.0,
+     600.0,
+     700.0,
+     870.0,
+     895.0
+    ],
+    "note": "Director reads stormField.phase (m11 §8.2); times are a nominal design-pace fixture and move with player pace"
+   }
+  }
+ },
+ "narrative": {
+  "sol": 388,
+  "day": 2,
+  "act": 1,
+  "title": [
+   "风墙",
+   "The Wall"
+  ],
+  "window": "0:00–15:00",
+  "durationS": 900,
+  "episodeOrder": [
+   "PA-102",
+   "WX-102",
+   "SIX-102",
+   "INT-102a",
+   "INT-102b",
+   "INT-102c"
+  ],
+  "episodes": [
+   {
+    "id": "PA-102",
+    "channel": "CH-01",
+    "slot": "morning",
+    "slotDerived": false,
+    "priority": 70,
+    "speakerId": "echo",
+    "speakerZh": "回声",
+    "speakerEn": "ECHO",
+    "voice": "合成（TTS / 滤波）",
+    "roleZh": "基地自动播音",
+    "roleEn": "Base PA system",
+    "durS": 18,
+    "duckClass": "short",
+    "trigger": "loadout_open",
+    "nominalWindowS": [
+     0.0,
+     18.0
+    ],
+    "audio": null,
+    "linesZh": [
+     "全体注意：气象台将今日沙暴等级上调为红色。所有户外班次暂停。",
+     "06 号，请留在整备场待命。重复：这不是演习。"
+    ],
+    "linesEn": [
+     "All hands: the weather desk has raised today’s storm to red. All outdoor shifts suspended.",
+     "Unit 06, remain at the motor pool on standby. Repeat: this is not a drill."
+    ],
+    "textZh": "全体注意：气象台将今日沙暴等级上调为红色。所有户外班次暂停。\n06 号，请留在整备场待命。重复：这不是演习。",
+    "textEn": "All hands: the weather desk has raised today’s storm to red. All outdoor shifts suspended.\nUnit 06, remain at the motor pool on standby. Repeat: this is not a drill.",
+    "cjkZh": 50,
+    "subtitleZh": {
+     "rows": [
+      "全体注意：",
+      "气象台将今日沙暴等级上调为红色。",
+      "所有户外班次暂停。",
+      "06 号，请留在整备场待命。重复：",
+      "这不是演习。"
+     ],
+     "rowCount": 5,
+     "screens": [
+      [
+       "全体注意：",
+       "气象台将今日沙暴等级上调为红色。"
+      ],
+      [
+       "所有户外班次暂停。",
+       "06 号，请留在整备场待命。重复："
+      ],
+      [
+       "这不是演习。"
+      ]
+     ],
+     "screenCount": 3,
+     "screenDurS": 6.0,
+     "minScreenDurS": 6.0,
+     "maxRowWidth": 16
+    },
+    "subtitleEn": {
+     "rows": [
+      "All hands: the weather desk has",
+      "raised today’s storm to red. All",
+      "outdoor shifts suspended.",
+      "Unit 06, remain at the motor pool on",
+      "standby. Repeat: this is not a",
+      "drill."
+     ],
+     "rowCount": 6,
+     "screens": [
+      [
+       "All hands: the weather desk has",
+       "raised today’s storm to red. All"
+      ],
+      [
+       "outdoor shifts suspended.",
+       "Unit 06, remain at the motor pool on"
+      ],
+      [
+       "standby. Repeat: this is not a",
+       "drill."
+      ]
+     ],
+     "screenCount": 3,
+     "screenDurS": 6.0,
+     "minScreenDurS": 6.0,
+     "maxRowWidth": 36
+    }
+   },
+   {
+    "id": "WX-102",
+    "channel": "CH-02",
+    "slot": "weather",
+    "slotDerived": false,
+    "priority": 80,
+    "speakerId": "bai",
+    "speakerZh": "白",
+    "speakerEn": "Bai",
+    "voice": "V2 温暖（兼）",
+    "roleZh": "深空气象学家",
+    "roleEn": "Storm forecaster",
+    "durS": 20,
+    "duckClass": "short",
+    "trigger": "sortie",
+    "nominalWindowS": [
+     60.0,
+     80.0
+    ],
+    "audio": null,
+    "linesZh": [
+     "风墙在西北四十公里，速度比昨天快一倍。它会在二十分钟内到。",
+     "……我不是在请示，我是在通知。"
+    ],
+    "linesEn": [
+     "The wall is forty klicks north-west, twice as fast as yesterday. It arrives in twenty minutes.",
+     "...I’m not asking permission. I’m telling you."
+    ],
+    "textZh": "风墙在西北四十公里，速度比昨天快一倍。它会在二十分钟内到。\n……我不是在请示，我是在通知。",
+    "textEn": "The wall is forty klicks north-west, twice as fast as yesterday. It arrives in twenty minutes.\n...I’m not asking permission. I’m telling you.",
+    "cjkZh": 44,
+    "subtitleZh": {
+     "rows": [
+      "风墙在西北四十公里，",
+      "速度比昨天快一倍。",
+      "它会在二十分钟内到。",
+      "……我不是在请示，我是在通知。"
+     ],
+     "rowCount": 4,
+     "screens": [
+      [
+       "风墙在西北四十公里，",
+       "速度比昨天快一倍。"
+      ],
+      [
+       "它会在二十分钟内到。",
+       "……我不是在请示，我是在通知。"
+      ]
+     ],
+     "screenCount": 2,
+     "screenDurS": 10.0,
+     "minScreenDurS": 10.0,
+     "maxRowWidth": 15
+    },
+    "subtitleEn": {
+     "rows": [
+      "The wall is forty klicks north-west,",
+      "twice as fast as yesterday. It",
+      "arrives in twenty minutes.",
+      "...I’m not asking permission. I’m",
+      "telling you."
+     ],
+     "rowCount": 5,
+     "screens": [
+      [
+       "The wall is forty klicks north-west,",
+       "twice as fast as yesterday. It"
+      ],
+      [
+       "arrives in twenty minutes.",
+       "...I’m not asking permission. I’m"
+      ],
+      [
+       "telling you."
+      ]
+     ],
+     "screenCount": 3,
+     "screenDurS": 6.667,
+     "minScreenDurS": 6.667,
+     "maxRowWidth": 36
+    }
+   },
+   {
+    "id": "SIX-102",
+    "channel": "CH-03",
+    "slot": "evening",
+    "slotDerived": false,
+    "priority": 65,
+    "speakerId": "lin",
+    "speakerZh": "林",
+    "speakerEn": "Lin",
+    "voice": "V5 俏皮",
+    "roleZh": "通信员",
+    "roleEn": "Radio operator",
+    "durS": 75,
+    "duckClass": "long",
+    "trigger": "letter",
+    "nominalWindowS": [
+     670.0,
+     745.0
+    ],
+    "audio": null,
+    "linesZh": [
+     "06，听得到吗？刚才校准时，你多回了一个短音。很短，像是没忍住。",
+     "我把它录下来了。如果今天风真的把天线吹歪……你要记得，那个短音是你自己的。不是我加的。"
+    ],
+    "linesEn": [
+     "Six, can you hear me? During the calibration you sent one extra chirp. Very short. Like you couldn’t help it.",
+     "I kept it. If the wind really knocks the dish over today — remember that chirp was yours. I didn’t add it."
+    ],
+    "textZh": "06，听得到吗？刚才校准时，你多回了一个短音。很短，像是没忍住。\n我把它录下来了。如果今天风真的把天线吹歪……你要记得，那个短音是你自己的。不是我加的。",
+    "textEn": "Six, can you hear me? During the calibration you sent one extra chirp. Very short. Like you couldn’t help it.\nI kept it. If the wind really knocks the dish over today — remember that chirp was yours. I didn’t add it.",
+    "cjkZh": 73,
+    "subtitleZh": {
+     "rows": [
+      "06，听得到吗？刚才校准时，",
+      "你多回了一个短音。很短，像是没忍住。",
+      "我把它录下来了。",
+      "如果今天风真的把天线吹歪……",
+      "你要记得，那个短音是你自己的。",
+      "不是我加的。"
+     ],
+     "rowCount": 6,
+     "screens": [
+      [
+       "06，听得到吗？刚才校准时，",
+       "你多回了一个短音。很短，像是没忍住。"
+      ],
+      [
+       "我把它录下来了。",
+       "如果今天风真的把天线吹歪……"
+      ],
+      [
+       "你要记得，那个短音是你自己的。",
+       "不是我加的。"
+      ]
+     ],
+     "screenCount": 3,
+     "screenDurS": 25.0,
+     "minScreenDurS": 25.0,
+     "maxRowWidth": 18
+    },
+    "subtitleEn": {
+     "rows": [
+      "Six, can you hear me? During the",
+      "calibration you sent one extra",
+      "chirp. Very short. Like you couldn’t",
+      "help it.",
+      "I kept it. If the wind really knocks",
+      "the dish over today — remember that",
+      "chirp was yours. I didn’t add it."
+     ],
+     "rowCount": 7,
+     "screens": [
+      [
+       "Six, can you hear me? During the",
+       "calibration you sent one extra"
+      ],
+      [
+       "chirp. Very short. Like you couldn’t",
+       "help it."
+      ],
+      [
+       "I kept it. If the wind really knocks",
+       "the dish over today — remember that"
+      ],
+      [
+       "chirp was yours. I didn’t add it."
+      ]
+     ],
+     "screenCount": 4,
+     "screenDurS": 18.75,
+     "minScreenDurS": 18.75,
+     "maxRowWidth": 36
+    }
+   },
+   {
+    "id": "INT-102a",
+    "channel": "CH-03",
+    "slot": "interrupt",
+    "slotDerived": true,
+    "priority": 105,
+    "speakerId": "sun",
+    "speakerZh": "隼",
+    "speakerEn": "Sun",
+    "voice": "V5 俏皮（兼）",
+    "roleZh": "救援机库调度",
+    "roleEn": "SAR dispatcher",
+    "durS": 20,
+    "duckClass": "short",
+    "trigger": "rescue_call",
+    "nominalWindowS": [
+     410.0,
+     430.0
+    ],
+    "audio": null,
+    "linesZh": [
+     "K–01 失联了。风把它的信号吹成了雪花。",
+     "06，帮我去低洼地找找它——它怕黑，但更怕一个人。"
+    ],
+    "linesEn": [
+     "K–01 is off the air. The wind turned its signal to snow.",
+     "Six, go find it in the low ground — it’s afraid of the dark, but it’s more afraid of being alone."
+    ],
+    "textZh": "K–01 失联了。风把它的信号吹成了雪花。\n06，帮我去低洼地找找它——它怕黑，但更怕一个人。",
+    "textEn": "K–01 is off the air. The wind turned its signal to snow.\nSix, go find it in the low ground — it’s afraid of the dark, but it’s more afraid of being alone.",
+    "cjkZh": 39,
+    "subtitleZh": {
+     "rows": [
+      "K–01 失联了。风把它的信号吹成了雪花。",
+      "06，帮我去低洼地找找它——它怕黑，",
+      "但更怕一个人。"
+     ],
+     "rowCount": 3,
+     "screens": [
+      [
+       "K–01 失联了。风把它的信号吹成了雪花。",
+       "06，帮我去低洼地找找它——它怕黑，"
+      ],
+      [
+       "但更怕一个人。"
+      ]
+     ],
+     "screenCount": 2,
+     "screenDurS": 10.0,
+     "minScreenDurS": 10.0,
+     "maxRowWidth": 16
+    },
+    "subtitleEn": {
+     "rows": [
+      "K–01 is off the air. The wind turned",
+      "its signal to snow.",
+      "Six, go find it in the low ground —",
+      "it’s afraid of the dark, but it’s",
+      "more afraid of being alone."
+     ],
+     "rowCount": 5,
+     "screens": [
+      [
+       "K–01 is off the air. The wind turned",
+       "its signal to snow."
+      ],
+      [
+       "Six, go find it in the low ground —",
+       "it’s afraid of the dark, but it’s"
+      ],
+      [
+       "more afraid of being alone."
+      ]
+     ],
+     "screenCount": 3,
+     "screenDurS": 6.667,
+     "minScreenDurS": 6.667,
+     "maxRowWidth": 36
+    }
+   },
+   {
+    "id": "INT-102b",
+    "channel": "CH-03",
+    "slot": "interrupt",
+    "slotDerived": true,
+    "priority": 105,
+    "speakerId": "oldk",
+    "speakerZh": "老K",
+    "speakerEn": "Old K",
+    "voice": "V1 低沉稳（兼）",
+    "roleZh": "黎明号幸存机械师",
+    "roleEn": "Dawn-7 survivor",
+    "durS": 20,
+    "duckClass": "short",
+    "trigger": "wreck_optional",
+    "nominalWindowS": null,
+    "audio": null,
+    "linesZh": [
+     "……这里是货运船黎明号。还有人听得到吗？",
+     "……燃料舱起火，我们迫降在三号残骸带。……还有人在听吗？"
+    ],
+    "linesEn": [
+     "...This is the freighter Dawn-7. Is anyone listening?",
+     "... Fuel bay on fire. We went down in Wreck Band Three. ... Is anyone out there?"
+    ],
+    "textZh": "……这里是货运船黎明号。还有人听得到吗？\n……燃料舱起火，我们迫降在三号残骸带。……还有人在听吗？",
+    "textEn": "...This is the freighter Dawn-7. Is anyone listening?\n... Fuel bay on fire. We went down in Wreck Band Three. ... Is anyone out there?",
+    "cjkZh": 48,
+    "subtitleZh": {
+     "rows": [
+      "……这里是货运船黎明号。",
+      "还有人听得到吗？",
+      "……燃料舱起火，",
+      "我们迫降在三号残骸带。……",
+      "还有人在听吗？"
+     ],
+     "rowCount": 5,
+     "screens": [
+      [
+       "……这里是货运船黎明号。",
+       "还有人听得到吗？"
+      ],
+      [
+       "……燃料舱起火，",
+       "我们迫降在三号残骸带。……"
+      ],
+      [
+       "还有人在听吗？"
+      ]
+     ],
+     "screenCount": 3,
+     "screenDurS": 6.667,
+     "minScreenDurS": 6.667,
+     "maxRowWidth": 13
+    },
+    "subtitleEn": {
+     "rows": [
+      "...This is the freighter Dawn-7. Is",
+      "anyone listening?",
+      "... Fuel bay on fire. We went down",
+      "in Wreck Band Three. ... Is anyone",
+      "out there?"
+     ],
+     "rowCount": 5,
+     "screens": [
+      [
+       "...This is the freighter Dawn-7. Is",
+       "anyone listening?"
+      ],
+      [
+       "... Fuel bay on fire. We went down",
+       "in Wreck Band Three. ... Is anyone"
+      ],
+      [
+       "out there?"
+      ]
+     ],
+     "screenCount": 3,
+     "screenDurS": 6.667,
+     "minScreenDurS": 6.667,
+     "maxRowWidth": 35
+    }
+   },
+   {
+    "id": "INT-102c",
+    "channel": "CH-02",
+    "slot": "weather",
+    "slotDerived": true,
+    "priority": 80,
+    "speakerId": "bai",
+    "speakerZh": "白",
+    "speakerEn": "Bai",
+    "voice": "V2 温暖（兼）",
+    "roleZh": "深空气象学家",
+    "roleEn": "Storm forecaster",
+    "durS": 15,
+    "duckClass": "short",
+    "trigger": "aftermath",
+    "nominalWindowS": [
+     541.0,
+     556.0
+    ],
+    "audio": null,
+    "linesZh": [
+     "它没有走。它绕着环线走了一圈，又回来了。",
+     "……把这句话记下来，06。"
+    ],
+    "linesEn": [
+     "It didn’t leave. It went around the rim once, and it’s coming back.",
+     "...Write that down, Six."
+    ],
+    "textZh": "它没有走。它绕着环线走了一圈，又回来了。\n……把这句话记下来，06。",
+    "textEn": "It didn’t leave. It went around the rim once, and it’s coming back.\n...Write that down, Six.",
+    "cjkZh": 31,
+    "subtitleZh": {
+     "rows": [
+      "它没有走。它绕着环线走了一圈，",
+      "又回来了。",
+      "……把这句话记下来，06。"
+     ],
+     "rowCount": 3,
+     "screens": [
+      [
+       "它没有走。它绕着环线走了一圈，",
+       "又回来了。"
+      ],
+      [
+       "……把这句话记下来，06。"
+      ]
+     ],
+     "screenCount": 2,
+     "screenDurS": 7.5,
+     "minScreenDurS": 7.5,
+     "maxRowWidth": 15
+    },
+    "subtitleEn": {
+     "rows": [
+      "It didn’t leave. It went around the",
+      "rim once, and it’s coming back.",
+      "...Write that down, Six."
+     ],
+     "rowCount": 3,
+     "screens": [
+      [
+       "It didn’t leave. It went around the",
+       "rim once, and it’s coming back."
+      ],
+      [
+       "...Write that down, Six."
+      ]
+     ],
+     "screenCount": 2,
+     "screenDurS": 7.5,
+     "minScreenDurS": 7.5,
+     "maxRowWidth": 35
+    }
+   }
+  ],
+  "episodesTotalS": 168,
+  "formatRules": {
+   "subtitleMaxCjkPerLine": 18,
+   "subtitleMaxLines": 2,
+   "subtitleMinSeconds": 1.6,
+   "fallbackDuration": "dur = 1.2 + cjk/3.6 + 0.35*lines",
+   "radioPriority": "slot:{interrupt:100,choice:95,weather:80,morning:70,finale:90,evening:60,ending:85,epilogue:75} + (ch===\"CH-03\"?5:0)",
+   "radioConcurrency": "单队列：同一时刻仅 1 集；interrupt 抢占非 finale；race.active / launchDeckOn / photo.on 时挂起（对齐 main.js:2405 的守卫写法）",
+   "archive": "暂停菜单 → 余晖电台（按幕/日分组；已听/可重听/可跳过；跳过记入 story.skipped，不影响信任）"
+  },
+  "trust": {
+   "base": 40,
+   "clamp": [
+    0,
+    100
+   ],
+   "thresholds": {
+    "E2": 60,
+    "E3": 75
+   },
+   "slicePath": {
+    "start": 40,
+    "positiveEvents": {
+     "links": 6,
+     "delivery": 8,
+     "rescueHome": 10,
+     "cleaned": 6
+    },
+    "penalties": {
+     "criticalOnce": -4,
+     "deliveryFail": -4,
+     "rescueLost": -4,
+     "linkCatchup": -4
+    },
+    "fullPathEnd": 70
+   },
+   "calmCap": 60.0,
+   "m2CampaignDefault": 50.0
+  },
+  "channels": [
+   {
+    "id": "CH-01",
+    "zh": "基地广播",
+    "en": "BASE PA",
+    "voice": "回声（合成播音）"
+   },
+   {
+    "id": "CH-02",
+    "zh": "长回波",
+    "en": "LONG ECHO",
+    "voice": "岑（协调员）+ 白（气象）"
+   },
+   {
+    "id": "CH-03",
+    "zh": "六号频道",
+    "en": "SIX",
+    "voice": "六位写信人 + 六位留城人 + 老K/05/T–8"
+   },
+   {
+    "id": "CH-04",
+    "zh": "巡线",
+    "en": "OPEN CARRIER",
+    "voice": "05 号 + 旧广播存档"
+   }
+  ],
+  "characters": [
+   {
+    "id": "ye",
+    "zh": "叶",
+    "en": "Ye",
+    "roleZh": "船长",
+    "roleEn": "Captain",
+    "voice": "V1 低沉稳"
+   },
+   {
+    "id": "qiao",
+    "zh": "乔",
+    "en": "Qiao",
+    "roleZh": "植物学家",
+    "roleEn": "Botanist",
+    "voice": "V2 温暖"
+   },
+   {
+    "id": "mo",
+    "zh": "莫",
+    "en": "Mo",
+    "roleZh": "地质学家",
+    "roleEn": "Geologist",
+    "voice": "V3 安静"
+   },
+   {
+    "id": "mira",
+    "zh": "米拉",
+    "en": "Mira",
+    "roleZh": "领航员",
+    "roleEn": "Navigator",
+    "voice": "V4 清亮"
+   },
+   {
+    "id": "lin",
+    "zh": "林",
+    "en": "Lin",
+    "roleZh": "通信员",
+    "roleEn": "Radio operator",
+    "voice": "V5 俏皮"
+   },
+   {
+    "id": "an",
+    "zh": "安",
+    "en": "An",
+    "roleZh": "机械师",
+    "roleEn": "Mechanic",
+    "voice": "V1 低沉稳（兼）"
+   },
+   {
+    "id": "zhou",
+    "zh": "周伯",
+    "en": "Zhou Bo",
+    "roleZh": "储罐区值班长",
+    "roleEn": "Tank-farm foreman",
+    "voice": "V6 沙哑"
+   },
+   {
+    "id": "ahe",
+    "zh": "阿禾",
+    "en": "Ahe",
+    "roleZh": "深井矿场提升机手（火星出生）",
+    "roleEn": "Mine-lift operator · Mars-born",
+    "voice": "V7 少年"
+   },
+   {
+    "id": "lan",
+    "zh": "岚",
+    "en": "Lan",
+    "roleZh": "风力发电站调度",
+    "roleEn": "Wind-farm dispatcher",
+    "voice": "V8 干脆"
+   },
+   {
+    "id": "bai",
+    "zh": "白",
+    "en": "Bai",
+    "roleZh": "深空气象学家",
+    "roleEn": "Storm forecaster",
+    "voice": "V2 温暖（兼）"
+   },
+   {
+    "id": "sun",
+    "zh": "隼",
+    "en": "Sun",
+    "roleZh": "救援机库调度",
+    "roleEn": "SAR dispatcher",
+    "voice": "V5 俏皮（兼）"
+   },
+   {
+    "id": "xiaoman",
+    "zh": "小满",
+    "en": "Xiaoman",
+    "roleZh": "夜班调度 / 食堂",
+    "roleEn": "Night-shift dispatcher",
+    "voice": "V4 清亮（兼）"
+   },
+   {
+    "id": "cen",
+    "zh": "岑（协调员）",
+    "en": "Coordinator Cen",
+    "roleZh": "地球轨道站发射协调",
+    "roleEn": "Earth-side launch coordinator",
+    "voice": "V6 沙哑（兼）/ TTS 备选"
+   },
+   {
+    "id": "shen",
+    "zh": "沈医生",
+    "en": "Dr. Shen",
+    "roleZh": "生活舱区医务",
+    "roleEn": "Habitat medic",
+    "voice": "V3 安静（兼）"
+   },
+   {
+    "id": "oldk",
+    "zh": "老K",
+    "en": "Old K",
+    "roleZh": "黎明号幸存机械师",
+    "roleEn": "Dawn-7 survivor",
+    "voice": "V1 低沉稳（兼）"
+   },
+   {
+    "id": "unit05",
+    "zh": "05 号",
+    "en": "Unit 05",
+    "roleZh": "退役六轮工作车 · 城市记忆",
+    "roleEn": "Retired rover · city memory",
+    "voice": "V8 干脆（兼）/ 合成"
+   },
+   {
+    "id": "t8",
+    "zh": "T–8",
+    "en": "T–8",
+    "roleZh": "电动皮卡 · 车载语音",
+    "roleEn": "Pickup onboard voice",
+    "voice": "V7 少年（兼）"
+   },
+   {
+    "id": "echo",
+    "zh": "回声",
+    "en": "ECHO",
+    "roleZh": "基地自动播音",
+    "roleEn": "Base PA system",
+    "voice": "合成（TTS / 滤波）"
+   }
+  ],
+  "radioLineContract": {
+   "fields": [
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "speaker",
+     "type": "[zh,en]",
+     "projection": "[characters[who[0]].zh, characters[who[0]].en]"
+    },
+    {
+     "name": "text",
+     "type": "[zh,en]",
+     "projection": "[linesZh.join('\\n'), linesEn.join('\\n')]"
+    },
+    {
+     "name": "dur",
+     "type": "number",
+     "unit": "s"
+    },
+    {
+     "name": "channel",
+     "type": "'CH-01'|'CH-02'|'CH-03'|'CH-04'"
+    },
+    {
+     "name": "audio",
+     "type": "{zh:string|null, en:string|null}",
+     "value": null
+    }
+   ],
+   "subtitleUnits": "episodes[].linesZh/linesEn are speech beats; subtitleZh/subtitleEn hold wrapped display rows (<=18 CJK / <=36 Latin per row, <=2 rows per screen, >=1.6 s per screen)"
+  }
+ },
+ "slice": {
+  "id": "night01",
+  "canonSol": 388,
+  "durationS": 900,
+  "hardStopS": 1080,
+  "tDriveS": 60,
+  "autoPickAtS": 45,
+  "dayT": 0.905,
+  "dayTNote": "0.905 = 21:43 night start (env.dayHold = true)",
+  "beats": [
+   {
+    "id": "B0_loadout",
+    "t0": 0,
+    "t1": 60,
+    "durationS": 60,
+    "label": "值班整备（Rig Lab 2 选 1；45 s 自动选）",
+    "radio": [
+     "PA-102"
+    ],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B1_sortie",
+    "t0": 60,
+    "t1": 95,
+    "durationS": 35,
+    "label": "出车：整备场 → 科研区 121.5 m",
+    "radio": [
+     "WX-102"
+    ],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B2_link",
+    "t0": 95,
+    "t1": 170,
+    "durationS": 75,
+    "label": "并网科研区/生活舱 2 台",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B3_ice_pickup",
+    "t0": 170,
+    "t1": 215,
+    "durationS": 45,
+    "label": "领冰芯（科研区冷库）",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B4_ice_delivery",
+    "t0": 215,
+    "t1": 375,
+    "durationS": 160,
+    "label": "冰芯四站 334.6 m（限时 210 s）→ 送达即 arm(90,−π/4)",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B5_warning",
+    "t0": 375,
+    "t1": 410,
+    "durationS": 35,
+    "label": "风暴预警：watch 7:03 / front 7:45",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B6_search",
+    "t0": 410,
+    "t1": 470,
+    "durationS": 60,
+    "label": "搜寻 K–01（观星丘 60,0）",
+    "radio": [
+     "INT-102a"
+    ],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B7_repair",
+    "t0": 470,
+    "t1": 495,
+    "durationS": 25,
+    "label": "修复 K–01（8.5 m / 1.2 s）",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B8_escort",
+    "t0": 495,
+    "t1": 541,
+    "durationS": 46,
+    "label": "沙暴护送：观星丘→广场中继→生活舱",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B9_aftermath",
+    "t0": 541,
+    "t1": 565,
+    "durationS": 24,
+    "label": "风暴过去（aftermath 9:01）",
+    "radio": [
+     "INT-102c"
+    ],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B10_clean",
+    "t0": 565,
+    "t1": 640,
+    "durationS": 75,
+    "label": "积尘账单：吹扫生活舱 + 科研区",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B11_radio_pad",
+    "t0": 640,
+    "t1": 670,
+    "durationS": 30,
+    "label": "回光台停稳 2 s 接电台",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B12_letter",
+    "t0": 670,
+    "t1": 750,
+    "durationS": 80,
+    "label": "林 · 多出来的短音（收班信页）",
+    "radio": [
+     "SIX-102"
+    ],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B13_report",
+    "t0": 750,
+    "t1": 820,
+    "durationS": 70,
+    "label": "K1 预演卡 → 夜班报告",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   },
+   {
+    "id": "B14_outro",
+    "t0": 820,
+    "t1": 900,
+    "durationS": 80,
+    "label": "离场：NEXT SOL 389 卡 / 重开 / 返回标题",
+    "radio": [],
+    "flux": "design pace; triggers are event-driven (m1 BEATS.exit)"
+   }
+  ],
+  "storm": {
+   "armAtS": 375.0,
+   "leadS": 90,
+   "headingRad": -0.785398163397,
+   "watchHoldS": 42,
+   "leadSpeed": 21,
+   "tailSpeed": 27,
+   "spawn": 320,
+   "slabTail": 260,
+   "band": 46,
+   "peakHoldS": 26,
+   "aftermathHoldS": 55,
+   "frontLenS": 22.857143,
+   "clearLenS": 27.555556,
+   "phaseChangeS": {
+    "watch": 423.0,
+    "front": 465.0,
+    "peak": 487.857,
+    "clearing": 513.857,
+    "aftermath": 541.413,
+    "calm": 596.413
+   },
+   "phaseChangeClock": {
+    "watch": "7:03",
+    "front": "7:45",
+    "peak": "8:08",
+    "clearing": "8:34",
+    "aftermath": "9:01",
+    "calm": "9:56"
+   },
+   "source": "src/world/storm.js:24-28,95-109; docs/GDD/SLICE-PLAN.md:83; docs/GDD-refs/m1/verify_slice.py:40-52"
+  },
+  "triggerWindowsS": {
+   "PA-102": [
+    0.0,
+    18.0
+   ],
+   "WX-102": [
+    60.0,
+    80.0
+   ],
+   "INT-102a": [
+    410.0,
+    430.0
+   ],
+   "INT-102c": [
+    541.0,
+    556.0
+   ],
+   "SIX-102": [
+    670.0,
+    745.0
+   ],
+   "INT-102b": null
+  },
+  "m1Beats": [
+   {
+    "id": "B0_loadout",
+    "act": 0,
+    "at": 0,
+    "deadline": 45,
+    "exit": "loadout_chosen",
+    "auto": null
+   },
+   {
+    "id": "B1_sortie",
+    "act": 0,
+    "at": 60,
+    "deadline": null,
+    "exit": "reached(science|habitat, 14)",
+    "auto": null
+   },
+   {
+    "id": "B2_link",
+    "act": 1,
+    "at": 95,
+    "deadline": 300,
+    "exit": "links_done",
+    "auto": null
+   },
+   {
+    "id": "B3_ice",
+    "act": 1,
+    "at": 170,
+    "deadline": 480,
+    "exit": "ice_done|ice_failed",
+    "auto": null
+   },
+   {
+    "id": "B4_warning",
+    "act": 2,
+    "at": 375,
+    "deadline": null,
+    "exit": "storm_armed",
+    "auto": null
+   },
+   {
+    "id": "B5_search",
+    "act": 2,
+    "at": 410,
+    "deadline": 430,
+    "exit": "rescue_locked",
+    "auto": null
+   },
+   {
+    "id": "B6_repair",
+    "act": 2,
+    "at": 470,
+    "deadline": null,
+    "exit": "rescue_repaired",
+    "auto": null
+   },
+   {
+    "id": "B7_escort",
+    "act": 2,
+    "at": 495,
+    "deadline": 625,
+    "exit": "rescue_home|rescue_lost",
+    "auto": null
+   },
+   {
+    "id": "B8_aftermath",
+    "act": 3,
+    "at": 541,
+    "deadline": null,
+    "exit": "aftermath_event",
+    "auto": null
+   },
+   {
+    "id": "B9_clean",
+    "act": 3,
+    "at": 565,
+    "deadline": null,
+    "exit": "films_low|report",
+    "auto": null
+   },
+   {
+    "id": "B10_letter",
+    "act": 3,
+    "at": 670,
+    "deadline": 760,
+    "exit": "letter_done",
+    "auto": null
+   },
+   {
+    "id": "B11_report",
+    "act": 3,
+    "at": 750,
+    "deadline": 1080,
+    "exit": "closed",
+    "auto": 900
+   }
+  ],
+  "m1CanonScripts": [
+   {
+    "id": "PA-102",
+    "when": "loadout_open",
+    "dur": 18
+   },
+   {
+    "id": "WX-102",
+    "when": "sortie",
+    "dur": 20
+   },
+   {
+    "id": "INT-102a",
+    "when": "rescue_call",
+    "dur": 20
+   },
+   {
+    "id": "INT-102c",
+    "when": "aftermath",
+    "dur": 15
+   },
+   {
+    "id": "SIX-102",
+    "when": "letter",
+    "dur": 75
+   },
+   {
+    "id": "INT-102b",
+    "when": "wreck_optional",
+    "dur": 20
+   }
+  ],
+  "m1Aliases": {
+   "P": "power",
+   "W": "water",
+   "O": "oxygen",
+   "H": "heat"
+  },
+  "pulseStartPercent": {
+   "P": 34,
+   "W": 42,
+   "O": 86,
+   "H": 62
+  }
+ },
+ "migrations": {
+  "m1SpeakerReplacements": [
+   {
+    "id": "echo",
+    "m1Label": [
+     "基地自动播音",
+     "Base PA · Echo"
+    ],
+    "canonZh": "回声",
+    "canonEn": "ECHO",
+    "canonRoleZh": "基地自动播音",
+    "canonRoleEn": "Base PA system",
+    "canonVoice": "合成（TTS / 滤波）",
+    "changed": [
+     false,
+     true
+    ]
+   },
+   {
+    "id": "bai",
+    "m1Label": [
+     "气象台 · 白",
+     "Storm desk · Bai"
+    ],
+    "canonZh": "白",
+    "canonEn": "Bai",
+    "canonRoleZh": "深空气象学家",
+    "canonRoleEn": "Storm forecaster",
+    "canonVoice": "V2（兼）",
+    "changed": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "sun",
+    "m1Label": [
+     "救援调度 · 隼",
+     "SAR dispatch · Sun"
+    ],
+    "canonZh": "隼",
+    "canonEn": "Sun",
+    "canonRoleZh": "救援机库调度",
+    "canonRoleEn": "SAR dispatcher",
+    "canonVoice": "V5（兼）",
+    "changed": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "lin",
+    "m1Label": [
+     "通讯员 · 林",
+     "Radio · Lin"
+    ],
+    "canonZh": "林",
+    "canonEn": "Lin",
+    "canonRoleZh": "通信员",
+    "canonRoleEn": "Radio operator",
+    "canonVoice": "V5",
+    "changed": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "xiaoman",
+    "m1Label": [
+     "夜班调度 · 小满",
+     "Night dispatch · Xiaoman"
+    ],
+    "canonZh": "小满",
+    "canonEn": "Xiaoman",
+    "canonRoleZh": "夜班调度 / 食堂",
+    "canonRoleEn": "Night-shift dispatcher",
+    "canonVoice": "V4（兼）",
+    "changed": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "oldk",
+    "m1Label": [
+     "黎明号 · 老K",
+     "Dawn-7 · Old K"
+    ],
+    "canonZh": "老K",
+    "canonEn": "Old K",
+    "canonRoleZh": "黎明号幸存机械师",
+    "canonRoleEn": "Dawn-7 survivor",
+    "canonVoice": "V1（兼）",
+    "changed": [
+     true,
+     true
+    ]
+   },
+   {
+    "id": "(player)",
+    "m1Label": [
+     "夜班司机 RD‑06",
+     "RD-06"
+    ],
+    "canonZh": "06 号",
+    "canonEn": "Unit 06 / Six",
+    "canonRoleZh": "夜班司机（被当作乘员的六轮车）",
+    "canonRoleEn": "night-shift driver (rover counted as crew)",
+    "canonVoice": "—",
+    "changed": [
+     true,
+     true
+    ],
+    "note": "RD‑06 stays an internal codename only; dialogue uses 06 号 / Unit 06 / Six per m8 PA-102/SIX-102"
+   }
+  ],
+  "m1Aliases": {
+   "P": "power",
+   "W": "water",
+   "O": "oxygen",
+   "H": "heat"
+  },
+  "m1CanonScripts": [
+   {
+    "id": "PA-102",
+    "when": "loadout_open",
+    "dur": 18
+   },
+   {
+    "id": "WX-102",
+    "when": "sortie",
+    "dur": 20
+   },
+   {
+    "id": "INT-102a",
+    "when": "rescue_call",
+    "dur": 20
+   },
+   {
+    "id": "INT-102c",
+    "when": "aftermath",
+    "dur": 15
+   },
+   {
+    "id": "SIX-102",
+    "when": "letter",
+    "dur": 75
+   },
+   {
+    "id": "INT-102b",
+    "when": "wreck_optional",
+    "dur": 20
+   }
+  ],
+  "patchTargets": [
+   {
+    "file": "docs/GDD-refs/m8/narrative-data.json",
+    "field": "slice.voSeconds",
+    "from": 150,
+    "to": 168
+   },
+   {
+    "file": "docs/GDD-refs/m11/audio_state_ref.py",
+    "field": "FADES[('*','FLIGHT')]",
+    "from": 0.0,
+    "to": 0.036
+   },
+   {
+    "file": "docs/GDD/10-ui-ux.md",
+    "field": "ForecastView.eta",
+    "from": "eta",
+    "to": "in"
+   },
+   {
+    "file": "docs/GDD/10-ui-ux.md",
+    "field": "§4.1.4 on-veto row / S3 wording",
+    "from": "任何 phase",
+    "to": "watch/front/calm"
+   },
+   {
+    "file": "docs/GDD/16-slice-15min.md",
+    "field": "通讯员",
+    "from": "通讯员 · 林",
+    "to": "通信员 · 林"
+   },
+   {
+    "file": "docs/GDD/03-city-pulse.md",
+    "field": "CP-13 ≥70 结局",
+    "from": 70,
+    "to": 75
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "id": "CF-01",
+   "field": "narrative.slice.voSeconds",
+   "severity": "major",
+   "title": "m8 切片台词总时长 150 s vs 六段脚本求和 168 s",
+   "values": [
+    {
+     "source": "m8 narrative-data.json slice.voSeconds",
+     "value": 150
+    },
+    {
+     "source": "sum(slice.scripts[*].dur)",
+     "value": 168
+    },
+    {
+     "source": "m11 audio-spec slice_segments_total_s",
+     "value": 168
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3096,
+     "text": "  \"voSeconds\": 150,"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 837,
+     "text": "  \"slice_segments_total_s\": 168"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/SLICE-PLAN.md",
+     "line": 38,
+     "text": "| 新写文本 | ~1,300–1,600 CJK（6–8 分钟当量） | m8 canon 6 段（168 s）+ 8 条系统短提示 + SIX-102；全部 `[zh,en]` |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/11-audio.md",
+     "line": 561,
+     "text": "> 对齐 m8 §11（sol 388 六拍 + 6 段台词全文）与 m10 §7（切片 UI 不含电台/结局）。**切片音频 P0 = 不依赖 VO**：8 态 Director + 重切 stems + 风暴/城市声 + `audio:null` 的电台队列（`_chime` + 底噪 + 文本走现有 `#toast`）。**P1 = 6 段台词 168 s（2.8 min）配音**（m8 的 A/B 方案）：到货就替换 `audio` 字段，逻辑不改。"
+    }
+   ],
+   "ruling": "168 为唯一口径（六段 canon dur 求和：18+20+75+20+20+15）；m8 slice.voSeconds=150 是过时预算数，应改为 168。"
+  },
+  {
+   "id": "CF-02",
+   "field": "narrative.episodes[PA-102].durS",
+   "severity": "minor",
+   "title": "PA-102 时长：m8 radio 目录 25 s vs slice 脚本 / m11 18 s",
+   "values": [
+    {
+     "source": "m8 radio catalog (21x25 s morning template)",
+     "value": 25
+    },
+    {
+     "source": "m8 slice.scripts.PA-102.dur",
+     "value": 18
+    },
+    {
+     "source": "m11 slice_segments PA-102 dur_s",
+     "value": 18
+    }
+   ],
+   "evidence": [
+    {
+     "label": "radio catalog PA-102",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 1542,
+     "text": "   \"id\": \"PA-102\","
+    },
+    {
+     "label": "radio catalog dur 25",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 1549,
+     "text": "   \"dur\": 25,"
+    },
+    {
+     "label": "slice script dur 18",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3142,
+     "text": "    \"dur\": 18,"
+    },
+    {
+     "label": "m11 slice_segments",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 802,
+     "text": "    \"dur_s\": 18,"
+    }
+   ],
+   "ruling": "切片以 18 s 为准（m8 slice.scripts + GDD 16 §2.4a 表）；radio 目录的 25 s 是 CH-01 早晨档 21×25 s 的档位模板长度，不是本条实际时长。"
+  },
+  {
+   "id": "CF-03",
+   "field": "narrative.formatRules.fallbackDuration",
+   "severity": "major",
+   "title": "m8 时长公式对六段 canon 全部不成立（公式 10.5–22.2 s vs 实际 15–75 s）",
+   "values": [
+    {
+     "source": "fallback 1.2 + cjk/3.6 + 0.35*lines (zh incl. CJK punct)",
+     "value": {
+      "PA-102": 15.79,
+      "WX-102": 14.12,
+      "SIX-102": 22.18,
+      "INT-102a": 12.73,
+      "INT-102b": 15.23,
+      "INT-102c": 10.51
+     }
+    },
+    {
+     "source": "canon dur",
+     "value": {
+      "PA-102": 18,
+      "WX-102": 20,
+      "SIX-102": 75,
+      "INT-102a": 20,
+      "INT-102b": 20,
+      "INT-102c": 15
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3251,
+     "text": "  \"fallbackDuration\": \"dur = 1.2 + cjk/3.6 + 0.35*lines\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3166,
+     "text": "   \"SIX-102\": {"
+    },
+    {
+     "label": "SIX-102 dur 75",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3170,
+     "text": "    \"dur\": 75,"
+    }
+   ],
+   "ruling": "canon `dur` 字段权威（手写/录音目标）；fallbackDuration 只用于缺 dur 的目录条目。SIX-102 75 s 是慢读长节目，不由公式推导。"
+  },
+  {
+   "id": "CF-04",
+   "field": "narrative.formatRules.subtitleMaxCjkPerLine",
+   "severity": "major",
+   "title": "字幕 18 汉字/行规则 vs m8 canon 脚本 9/12 行超宽（含标点 20–43 宽）",
+   "values": [
+    {
+     "source": "rule subtitleMaxCjkPerLine",
+     "value": 18
+    },
+    {
+     "source": "m8 script lines over 18 (Han + CJK punct width)",
+     "value": [
+      {
+       "episode": "PA-102",
+       "line": 1,
+       "width": 30
+      },
+      {
+       "episode": "PA-102",
+       "line": 2,
+       "width": 20
+      },
+      {
+       "episode": "WX-102",
+       "line": 1,
+       "width": 29
+      },
+      {
+       "episode": "SIX-102",
+       "line": 1,
+       "width": 30
+      },
+      {
+       "episode": "SIX-102",
+       "line": 2,
+       "width": 43
+      },
+      {
+       "episode": "INT-102a",
+       "line": 2,
+       "width": 23
+      },
+      {
+       "episode": "INT-102b",
+       "line": 1,
+       "width": 20
+      },
+      {
+       "episode": "INT-102b",
+       "line": 2,
+       "width": 28
+      },
+      {
+       "episode": "INT-102c",
+       "line": 1,
+       "width": 20
+      }
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3248,
+     "text": "  \"subtitleMaxCjkPerLine\": 18,"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/07-narrative.md",
+     "line": 317,
+     "text": "    lines: [                  // 每行 zh/en 成对；一行 ≤ 18 CJK；播放时按句切字幕"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3172,
+     "text": "     \"06，听得到吗？刚才校准时，你多回了一个短音。很短，像是没忍住。\","
+    }
+   ],
+   "ruling": "canon 文本一字不改（m11：不减字）。linesZh/linesEn 视为语义节拍，渲染按标点自动换行成 ≤18 字宽（EN ≤36 字符）显示行，≤2 行/屏，每屏按 dur 均分且 ≥1.6 s（subtitleZh/subtitleEn 已给出分页并过校验）。"
+  },
+  {
+   "id": "CF-05",
+   "field": "audio.sliceModel.phaseChangesS",
+   "severity": "major",
+   "title": "m11 音频模型切片刻度 110/170/250/360/430/520 vs GDD 16/m1 风暴相位 423/465/487.86/513.86/541.41/596.41",
+   "values": [
+    {
+     "source": "m11 audio_state_ref slice fixture",
+     "value": [
+      110.0,
+      170.0,
+      250.0,
+      360.0,
+      430.0,
+      520.0
+     ]
+    },
+    {
+     "source": "GDD 16/m1 storm (arm 375, lead 90, −π/4)",
+     "value": [
+      423.0,
+      465.0,
+      487.857,
+      513.857,
+      541.413,
+      596.413
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio_state_ref.py",
+     "line": 233,
+     "text": "    \"phase_changes\": [(110.0, \"watch\"), (170.0, \"front\"), (250.0, \"peak\"),"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/SLICE-PLAN.md",
+     "line": 83,
+     "text": "| B5 | 6:15–6:50 | **风暴预警**：送达即 `arm(90, −π/4)` | 听 90 s 倒计时，决定去观星丘 | 前沿 7:45、峰值 8:08–8:34、clearing 8:34、aftermath 9:01、calm 9:56；生活舱起尘 7:54.5 / 清 8:48.5 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 138,
+     "text": "| B8 | 8:15–9:05 | **沙暴护送**：观星丘→广场中继 (67.5 m)→生活舱 (64 m) | 依次穿过两个 8.5 m 圈；7:45 前沿启动，8:00 起尘，8:08–8:34 峰值 | 在失锁的沙暴里靠亮着的反应桩/街灯/记忆找路 | `updateNav()` `main.js:1447-1478`；`NAV` 常数 `1434-1444`；`UI.setNav`；`#nav-chip` | `05 风暴呼救 · 护送` → `带 K–01 回生活舱` / `穿过广场中继点 · 别丢下它` | —（风声；失败走 toast） |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 139,
+     "text": "| B9 | 9:05–9:25 | **风暴过去**：8:34 开始退场，8:48–8:53 尘离场，9:01 aftermath | 进入 `aftermath` 相位（9:01）或救援完成 | 喘口气，听下一句 | `storm.js:279-292`；`updateStormPlay` 的 film 账本 `main.js:1355-1423` | `06 风暴之后` → `生活舱区 · 阵列积尘 78%` / `长按 F 吹扫 · 电力上限 33%` | INT-102c（m8，白，15 s） |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 1299,
+     "text": "  \"engine_ref\": \"audio_state_ref.py --check：8 次转移；检查点 30/150/230/300/450/600/700/870/895 s 全过\","
+    }
+   ],
+   "ruling": "运行时 Director 只认 stormField.phase（m11 §8.2 原文）；GDD 16/m1 相位时刻为切片实现权威。m11 fixture 保留为 S-A1 回归（8/8 转移、9/9 检查点）；接片检查点按 gdd16Remap 重基线（30/150/230/300/450 s 状态改变：30→MENU、150→CRUISE、230/300→CRUISE、450→WATCH）：60.03 MENU→CRUISE、425.02→WATCH、465.03→STORM、515.05→AFTERMATH、597.57→CRUISE、820.03→PAUSE。"
+  },
+  {
+   "id": "CF-06",
+   "field": "narrative.episodes[].nominalWindowS",
+   "severity": "major",
+   "title": "m11 切片 VO 窗口 vs GDD 16 触发窗（SIX-102 262–337 vs 670–745；WX 110 vs 60；PA 40 vs 0；INT-102a 240 vs 410；INT-102c 480–515 vs 541）",
+   "values": [
+    {
+     "source": "m11 fixture vo_short",
+     "value": [
+      [
+       40,
+       58
+      ],
+      [
+       110,
+       130
+      ],
+      [
+       240,
+       260
+      ],
+      [
+       480,
+       515
+      ]
+     ]
+    },
+    {
+     "source": "m11 fixture vo_long (SIX-102)",
+     "value": [
+      [
+       262,
+       337
+      ]
+     ]
+    },
+    {
+     "source": "GDD 16 trigger windows (design pace)",
+     "value": {
+      "PA-102": [
+       0.0,
+       18.0
+      ],
+      "WX-102": [
+       60.0,
+       80.0
+      ],
+      "INT-102a": [
+       410.0,
+       430.0
+      ],
+      "INT-102c": [
+       541.0,
+       556.0
+      ],
+      "SIX-102": [
+       670.0,
+       745.0
+      ],
+      "INT-102b": null
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio_state_ref.py",
+     "line": 238,
+     "text": "    \"vo_short\": [(40.0, 58.0), (110.0, 130.0), (240.0, 260.0), (480.0, 515.0)],   # PA-102, WX-102, INT-102a, INT-102b+c"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 206,
+     "text": "| PA-102 | 回声（PA） | 18 s | `loadout_open`（0:00） | 红色警报、户外班次暂停、06 留在整备场待命 | 整备页背景播；与\"你偏要出车\"形成反讽 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 210,
+     "text": "| SIX-102 | 林 | 75 s | `letter`（11:10） | 「多出来的短音」——校准多回的一声音，是你自己的 | **替代 6 行留信**；停着读（信页），不边开边读 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 87,
+     "text": "| 主电台脚本 | `PA-102`（B0）、`WX-102`（B1）、`INT-102a`（B6）、`INT-102c`（B9）、`SIX-102`（B12）、`INT-102b`（可选残骸场支线） | m8 `narrative-data.json.slice.scripts`（全文） |"
+    }
+   ],
+   "ruling": "六段以 m1 CANON_SCRIPTS.when + GDD 16 §2.4a 表触发（loadout_open/sortie/rescue_call/aftermath/letter/wreck_optional），nominalWindowS 为设计配速窗：0–18 / 60–80 / 410–430 / 541–556 / 670–745；INT-102b 可选无主路径窗。m11 fixture 窗口作废于接片；duck 类不变（4 段 short + SIX-102 long）。"
+  },
+  {
+   "id": "CF-07",
+   "field": "audio.sliceModel.tDriveS",
+   "severity": "minor",
+   "title": "m11 模型 MENU→CRUISE 25 s vs m1/GDD 16 T_DRIVE 60 s",
+   "values": [
+    {
+     "source": "m11 fixture start_cruise",
+     "value": 25.0
+    },
+    {
+     "source": "m1 T_DRIVE",
+     "value": 60
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio_state_ref.py",
+     "line": 230,
+     "text": "    \"start_cruise\": 25.0,"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+     "line": 26,
+     "text": "  T_DRIVE: 60,               // loadout page auto-picks at 45 s and starts driving at 60 s"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 130,
+     "text": "| B0 | 0:00–1:00 | **值班整备**（标题 + Rig Lab 切片） | 打开 `slice-loadout` 页；选择或 45 s 自动选；1:00 回到驾驶 | 读 2 张装备卡，1/2/点击选择 | `LOADOUTS`；`freeze()/resume()`；`expedition.js:39`、`main.js:1452/1462` | （整备页，不显示 brief） | PA-102（m8，18 s） |"
+    }
+   ],
+   "ruling": "T1 为事件触发（start / loadout_chosen），实际切片 T_DRIVE=60 s；25 s 只是 m11 回归模型 fixture 的起始时刻。"
+  },
+  {
+   "id": "CF-08",
+   "field": "audio.transitions[T8].fadeS",
+   "severity": "minor",
+   "title": "FLIGHT 淡化：GDD 11/audio-spec 0.036 s vs audio_state_ref FADES 0.0",
+   "values": [
+    {
+     "source": "GDD 11 T8 / audio-spec",
+     "value": 0.036
+    },
+    {
+     "source": "audio_state_ref FADES",
+     "value": 0.0
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 704,
+     "text": "    \"fade_s\": 0.036"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio_state_ref.py",
+     "line": 36,
+     "text": "    (\"*\", \"RACE\"): 0.21, (\"RACE\", \"*\"): 0.44, (\"*\", \"FLIGHT\"): 0.0,"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/11-audio.md",
+     "line": 317,
+     "text": "| T8 | any → FLIGHT | `launch.phase ∈ {countdown, flight}`（`main.js:1540 syncFilm`） | 否 | 0.036（现有 `syncFilm` 的 `setTargetAtTime(…, .036)`） | 1 帧 |"
+    }
+   ],
+   "ruling": "合同取 0.036 s（syncFilm 的 setTargetAtTime timeConstant）。audio_state_ref.py FADES 的 0.0 是参考模型漂移，应改 0.036。"
+  },
+  {
+   "id": "CF-09",
+   "field": "audio.ducking.floor",
+   "severity": "minor",
+   "title": "duck 下限：audio-spec measured_baseline 注记 floor .2 vs GDD 11/spec/ref floor .25",
+   "values": [
+    {
+     "source": "audio-spec measured_baseline note",
+     "value": 0.2
+    },
+    {
+     "source": "GDD 11 / audio-spec ducking / ref check",
+     "value": 0.25
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 130,
+     "text": "   \"duck_proposed_extra\": \"− .55·vo (floor .2)\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/11-audio.md",
+     "line": 358,
+     "text": "duck  = clamp(min(base, voice), 0.25, 1)"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 739,
+     "text": "   \"floor_db\": -12.04"
+    }
+   ],
+   "ruling": "下限 0.25（= −12.04 dB，按 20log10(.25) 复算一致）。measured_baseline 的 floor .2 是设计前基线注记，作废。"
+  },
+  {
+   "id": "CF-10",
+   "field": "forecast.fieldAlias",
+   "severity": "minor",
+   "title": "ForecastView typedef 写 eta，但 forecastView 原样展开 outlook() 输出的是 in",
+   "values": [
+    {
+     "source": "m10 typedef field",
+     "value": "eta"
+    },
+    {
+     "source": "storm.js outlook / spread impl",
+     "value": "in"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 876,
+     "text": " *   eta:number,          // outlook.in；Infinity → 不显示倒计时"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 880,
+     "text": "export function forecastView(outlook) { return { ...outlook }; }"
+    },
+    {
+     "label": "",
+     "path": "src/world/storm.js",
+     "line": 191,
+     "text": "      phase: this.phase, in: inFor,"
+    }
+   ],
+   "ruling": "canonical 字段名 = in（秒，允许 Infinity）。eta 只作 typedef 别名说明，不写入运行时对象；UI 若读 eta 必须由 hmi.js 显式映射。"
+  },
+  {
+   "id": "CF-11",
+   "field": "forecast.rules.onVetoPhases",
+   "severity": "medium",
+   "title": "m10 写「任意 on==true 先显示过境」vs 仓库 weatherLabel 只在 watch/front/calm 否决",
+   "values": [
+    {
+     "source": "m10 §4.1.4 / S3 wording",
+     "value": "any phase"
+    },
+    {
+     "source": "src/main.js:1201",
+     "value": [
+      "watch",
+      "front",
+      "calm"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 406,
+     "text": "| 任意 `on==true`（沙已落在此点） | `◈ 沙暴过境`（**否决优先级最高**，现 `main.js:1201`） | 隐藏 | 2 |"
+    },
+    {
+     "label": "",
+     "path": "src/main.js",
+     "line": 1201,
+     "text": "  if (o.on && (o.phase === 'watch' || o.phase === 'front' || o.phase === 'calm')) return `◈ ${t('沙暴过境')}${cost}`;"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 938,
+     "text": "| **S3** | 风暴预报 6 相 | 用 `__RSB.pinStorm(phase, 150)` 逐相：`watch` → `#tb-weather` 匹配 `/沙暴逼近 \\d{2}:\\d{2}/`、`#forecast` 可见、箭头 `transform` 对应 `outlook.bearing`；`front` 同上且 `in≤10` 时 `data-sev='crit'`；`peak`/`clearing` → `◈ 沙暴过境`；`aftermath` → `暴后降尘`；`calm` 有限 in → `下一场沙暴`；`on===true` 时**任何 phase** 先显示过境且不显示 `00:00`。`#sr-liv"
+    }
+   ],
+   "ruling": "以仓库谓词为准：on 只否决 watch/front/calm 的倒计时；peak/clearing 本就显示 ◈ 沙暴过境，aftermath 保留「暴后降尘」。修 m10 表格与 S3 文案。"
+  },
+  {
+   "id": "CF-12",
+   "field": "forecast.templatesZh.calm",
+   "severity": "minor",
+   "title": "calm 天空词：m10 只写「晴朗」vs 仓库 3 态 sky（晴朗/夜晚/沙尘暴）",
+   "values": [
+    {
+     "source": "m10 forecast table",
+     "value": "晴朗"
+    },
+    {
+     "source": "main.js weatherLabel",
+     "value": [
+      "晴朗",
+      "夜晚",
+      "沙尘暴"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 399,
+     "text": "| `calm`，`!scheduled && in>70` | `晴朗` / `Clear`（+` · 积尘 N%` if film>3） | 隐藏 | 0 |"
+    },
+    {
+     "label": "",
+     "path": "src/main.js",
+     "line": 1195,
+     "text": "  const sky = st.stormF > 0.5 ? t('沙尘暴') : st.nightF > 0.5 ? t('夜晚') : t('晴朗');"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 131,
+     "text": "| B1 | 1:00–1:35 | **出车**：整备场 → 科研区（121.5 m） | `moveTo(1.5,−51.5, yaw=0)`；到任一光台 14 m 内 | 第一次踩油门，听无线电 | `env.dayT=0.905, dayHold=true`；`holdSky()`；`dayHold` `environment.js:38` | `01 夜班开始` → `科研区 / 生活舱` / `驶上光台，停稳后并网` | WX-102（m8，20 s）；N01 |"
+    }
+   ],
+   "ruling": "保留仓库 3 态 sky 词（切片开局 21:43 → 「夜晚」）；m10 模板视为晴天分支；积尘后缀保留。"
+  },
+  {
+   "id": "CF-13",
+   "field": "pulse.pulseView.zoneIds",
+   "severity": "medium",
+   "title": "m10 §4.1.3 文本「6 区 (…storm…)」vs m2/repo 7 个 teleport ZONES（无 storm，有 launch/motor）",
+   "values": [
+    {
+     "source": "m10 §4.1.3 prose",
+     "value": [
+      "hub",
+      "habitat",
+      "industry",
+      "comms",
+      "science",
+      "storm"
+     ]
+    },
+    {
+     "source": "m2 + repo teleport ZONES",
+     "value": [
+      "hub",
+      "launch",
+      "habitat",
+      "industry",
+      "comms",
+      "science",
+      "motor"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 376,
+     "text": "- 区块脉搏行：6 区（hub/habitat/industry/comms/science/storm 或 3A 7 区，由 d4/d7 定）各 1 个形状；溢出时只显示最差的 3 个区 + `+N`。"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 424,
+     "text": "    zones: { hub|launch|habitat|industry|comms|science|motor: { st, v } },"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 248,
+     "text": "**城区（7 个，`ZONES` 的 teleport 项）**："
+    },
+    {
+     "label": "",
+     "path": "src/config.js",
+     "line": 54,
+     "text": "export const ZONES = {"
+    }
+   ],
+   "ruling": "7 个 canonical zoneId = repo ZONES teleport:true 项（config.js:54-64）= m2 ZONES = [hub,launch,habitat,industry,comms,science,motor]；storm（残骸场）是非 teleport 地名，不入量表区。"
+  },
+  {
+   "id": "CF-14",
+   "field": "pulse.pulseView.zones[].code",
+   "severity": "medium",
+   "title": "m2 城区 5 态映射到 m10 4 态 GaugeState 丢信息（DARK 与 FAILED 都变 dead）",
+   "values": [
+    {
+     "source": "m2 zoneStateMap",
+     "value": {
+      "DARK": "dead",
+      "STABLE": "ok",
+      "STRAINED": "warn",
+      "CRITICAL": "crit",
+      "FAILED": "dead"
+     }
+    },
+    {
+     "source": "m10 ZoneView",
+     "value": "{st,v}"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 438,
+     "text": "| `zones[zone].st` | 城区 5 态映射：`DARK→dead, STABLE→ok, STRAINED→warn, CRITICAL→crit, FAILED→dead` | `v` = 该区主责量表的值（无主责 → 取最低量表） |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 849,
+     "text": " *   st: GaugeState,      // 由 v 映射（§4.1.3）"
+    }
+   ],
+   "ruling": "zones[z] 增可选 code（5 态原值）；HUD 心电用 st（4 态字形），全屏页/地图用 code。附加字段向后兼容。"
+  },
+  {
+   "id": "CF-15",
+   "field": "pulse.gauges.power.st",
+   "severity": "medium",
+   "title": "电的档位：m10 通用阈值 vs m2 shedLevel 特判",
+   "values": [
+    {
+     "source": "m10 generic PULSE.state(v)",
+     "value": "thresholds"
+    },
+    {
+     "source": "m2 §5.1/§5.3",
+     "value": "shedLevel 0/1/2/3"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 430,
+     "text": "| `gauges.power.st` | **`shedLevel` 0/1/2/3 → ok/warn/crit/dead**（**不走通用阈值**） | 见 §5.3 为什么必须特判 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 870,
+     "text": "  state: v => v >= 0.60 ? 'ok' : v >= 0.35 ? 'warn' : v >= 0.15 ? 'crit' : 'dead',"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 467,
+     "text": "| **电** | **特判**：`st ← shedLevel`（0→ok, 1→warn, 2→crit, 3→dead）；`v = bank01` 只作条长 | L2+ → −0.015/s | **必须特判**：clean 稳态黎明蓄电 33.9%，若用通用阈值每天早上一睁眼就是 `crit` 红闪（R1 风险）。这是 m10 明文允许的\"d4 可在 `hmi.js` 顶部改阈值\"处。 |"
+    }
+   ],
+   "ruling": "view() 对 power 走 shedLevel 特判（v 只作条长）；PULSE.state() 纯函数保持通用阈值，m10 S2 的 0.60/0.599/… 单测不受影响。"
+  },
+  {
+   "id": "CF-16",
+   "field": "narrative.trust.base",
+   "severity": "medium",
+   "title": "切片信任起点：m2 CP trust0=50 vs m8 base=40 / m1 trustStart=40",
+   "values": [
+    {
+     "source": "m2 CP trust0 / hydrate default",
+     "value": 50
+    },
+    {
+     "source": "m8 trust.base / m1 trustStart",
+     "value": 40
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m2/citypulse_ref.py",
+     "line": 20,
+     "text": "  trust0=50.0, trustCalmCap=60.0,"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 2725,
+     "text": "  \"base\": 40,"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+     "line": 122,
+     "text": "  trustStart: 40, trustMax: 100,       // m8 §6.3 base = 40"
+    }
+   ],
+   "ruling": "night01 切片 fixture 起点 trust=40（m8 canon / m1：40+6+8+10+6=70）；m2 的 50 是 1.4 战役/旧档 hydrate 默认值，接片时用 40 播种。"
+  },
+  {
+   "id": "CF-17",
+   "field": "slice.pulseStartPercent",
+   "severity": "info",
+   "title": "三套初值 fixture：m1 夜晚 34/42/86/62 vs m2 默认 50%/80/95/80 vs m2 dawn 分支 0/58/94/66",
+   "values": [
+    {
+     "source": "m1 night01 (dayT .905, 21:43)",
+     "value": {
+      "P": 34,
+      "W": 42,
+      "O": 86,
+      "H": 62
+     }
+    },
+    {
+     "source": "m2 Pulse() default (dayT .313)",
+     "value": {
+      "bank": "0.5*cap",
+      "W": 80,
+      "O": 95,
+      "H": 80,
+      "trust": 50
+     }
+    },
+    {
+     "source": "m2 _slice_branch (dawn after storm night)",
+     "value": {
+      "bank": 0,
+      "W": 58,
+      "O": 94,
+      "H": 66,
+      "trust": 55.8
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+     "line": 115,
+     "text": "  start: { P: 34, W: 42, O: 86, H: 62 },   // percent 0..100"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m2/citypulse_ref.py",
+     "line": 36,
+     "text": "    def __init__(self, online=None, film=None, dayT=0.313, bank=0.5, water=80.0, oxy=95.0, heat=80.0, trust=50.0, leak=False, grace=False, dayLength=300.0):"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m2/citypulse_ref.py",
+     "line": 185,
+     "text": "    p=Pulse(online=ZONES[1:],dayT=0.25,bank=0.0,water=58,oxy=94,heat=66,trust=55.8,film={z:0.65 for z in ZONES[1:]},dayLength=dayLength)"
+    }
+   ],
+   "ruling": "三者是不同时刻/用途 fixture，不是同一场景：G0-a golden run 用 m1 night01 初值（fixtureId=night01@dayT.905）；m2 _slice_branch 是风暴次日黎明的 Sol+0/+1 评分标定。"
+  },
+  {
+   "id": "CF-18",
+   "field": "pulse.units",
+   "severity": "medium",
+   "title": "单位混用：m1 P/W/O/H 0..100 百分数；PulseView.v 0..1 分数；trust 0..100",
+   "values": [
+    {
+     "source": "GaugeView.v",
+     "value": "0..1"
+    },
+    {
+     "source": "m1 SlicePulse.start",
+     "value": "percent 0..100"
+    },
+    {
+     "source": "m8/m2 trust",
+     "value": "0..100"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 429,
+     "text": "| `gauges.power.v` | `bank / bankCap`（0..1） | 条长 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+     "line": 115,
+     "text": "  start: { P: 34, W: 42, O: 86, H: 62 },   // percent 0..100"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 434,
+     "text": "| `gauges.trust.v` | `trust.city/100` | |"
+    }
+   ],
+   "ruling": "view-model 一律 0..1：power=bank/bankCap、water/oxygen/heat=value/100、trust=trust.city/100；m1 内部可保留百分数但 view 出口除 100（合同 pulse.units 写死）。"
+  },
+  {
+   "id": "CF-19",
+   "field": "pulse.pulseView.stateVocabulary",
+   "severity": "medium",
+   "title": "三套状态词共用 STRAINED/CRITICAL 但含义不同：m1 blockState vs m10 GaugeState vs m2 ZoneCode",
+   "values": [
+    {
+     "source": "m1 PULSE.states",
+     "value": [
+      "CRITICAL",
+      "STRAINED",
+      "STEADY",
+      "THRIVING"
+     ]
+    },
+    {
+     "source": "m10 GaugeState",
+     "value": [
+      "ok",
+      "warn",
+      "crit",
+      "dead"
+     ]
+    },
+    {
+     "source": "m2 ZoneCode",
+     "value": [
+      "DARK",
+      "STABLE",
+      "STRAINED",
+      "CRITICAL",
+      "FAILED"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+     "line": 130,
+     "text": "    { id: 'CRITICAL', zh: '危殆', en: 'CRITICAL', tone: '#ff5a4a', rule: 'min(P,W,O,H) < 15 || pulse < 35', hold: 0 },"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 845,
+     "text": "/** @typedef {'ok'|'warn'|'crit'|'dead'} GaugeState */"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 250,
+     "text": "状态 ∈ { DARK, STABLE, STRAINED, CRITICAL, FAILED }"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 438,
+     "text": "| `zones[zone].st` | 城区 5 态映射：`DARK→dead, STABLE→ok, STRAINED→warn, CRITICAL→crit, FAILED→dead` | `v` = 该区主责量表的值（无主责 → 取最低量表） |"
+    }
+   ],
+   "ruling": "三套词表分命名空间：PulseView.worst=GaugeState（m10）；zones[].code=ZoneCode（m2）+ st 映射；m1 块状态改名 blockState 不入 PulseView（map: CRITICAL→crit, STRAINED→warn, STEADY/THRIVING→ok；若任一量表 dead 则 worst=dead）。"
+  },
+  {
+   "id": "CF-20",
+   "field": "narrative.radioLineContract",
+   "severity": "medium",
+   "title": "m8 scripts 字段 {who,zh[],en[]} vs m10 电台行 {id,speaker:[zh,en],text:[zh,en],dur,channel}",
+   "values": [
+    {
+     "source": "m8 slice.scripts",
+     "value": [
+      "who",
+      "zh[]",
+      "en[]",
+      "dur"
+     ]
+    },
+    {
+     "source": "m10 §4.6 radio line",
+     "value": [
+      "id",
+      "speaker[zh,en]",
+      "text[zh,en]",
+      "dur",
+      "channel"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/07-narrative.md",
+     "line": 314,
+     "text": "    who: ['lin'],             // 角色 id，见 characters"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 602,
+     "text": "1. **电台字幕层**（新 `#radio-sub`，底部 `#context` 上方 56 px，`max-width:44em`，两行：说话人 + ≤40 汉字/72 Latin，背景 `rgba(8,25,37,.86)`，字体 `--sans` 15.6 px；`aria-live=\"polite\"`；字幕背景/字号只从设置里调（不占驾驶键）；伴随波形 `#sync .wave` 复用）。数据来自 d2/m8：`{id, speaker:[zh,en], text:[zh,en], dur, channel}`；UI 只做队列（最多 2 条排队，`dur` 到点或按键跳过）。"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3137,
+     "text": "  \"scripts\": {"
+    }
+   ],
+   "ruling": "canon 数据保留 linesZh/linesEn 数组；投影到 m10 电台行：speaker=characters[who[0]] 的 [zh,en]；text=[linesZh.join('\\n'), linesEn.join('\\n')]；channel 取 m11 slice_segments；audio=null。合同给出 projection。"
+  },
+  {
+   "id": "CF-21",
+   "field": "narrative.episode.INT-102a/b/c",
+   "severity": "info",
+   "title": "INT-102a/b/c 不在 m8 77 集 radio 目录（Sol 388 只 3 条），只在 slice.scripts/episodes",
+   "values": [
+    {
+     "source": "m8 radio[] catalog",
+     "value": "PA-102/WX-102/SIX-102 only for Sol 388"
+    },
+    {
+     "source": "m8 slice.scripts + m11 slice_segments",
+     "value": "6 episodes incl. INT-102a/b/c"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3101,
+     "text": "   \"INT-102a\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 820,
+     "text": "    \"speaker\": \"隼（V5）\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/07-narrative.md",
+     "line": 262,
+     "text": "### 4.2 77 集清单（63 日更 + 5 终局 + 3 结局 + 6 尾声）"
+    }
+   ],
+   "ruling": "切片六段是 slice.episodes/scripts 独立表（3 条来自 77 集目录 + 3 条 SAR 插播）；channel/speaker/voice 由 m11 slice_segments + m8 characters 合并。不把 INT 三条塞进 77 集目录（保持 77/3050 s 统计）。"
+  },
+  {
+   "id": "CF-22",
+   "field": "narrative.episodes[].speakerZh",
+   "severity": "minor",
+   "title": "m11 slice_segments speaker 带声线后缀（白（V2）/隼（V5）/老K（V1））会漏进显示名",
+   "values": [
+    {
+     "source": "m11 slice_segments.speaker",
+     "value": "白（V2）"
+    },
+    {
+     "source": "m8 characters display name",
+     "value": "白 / Bai"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "m11 slice_segments WX-102",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 807,
+     "text": "    \"speaker\": \"白（V2）\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/07-narrative.md",
+     "line": 183,
+     "text": "| 10 | 白 / Bai | 深空气象学家 | 36 | N 深空天文台 (0,-175) / WX | I-1 | V2（兼） | 居民线 R4；**全部 21 集 WX 气象口播**；Living Storm 预报 | 预报对了，也没人听 | 留城×3 | 1300 |"
+    }
+   ],
+   "ruling": "显示名用 m8 角色表（白/Bai），声线 V2 存 voice 字段（characters[].voice）；播放层不得把「（V2）」渲染进字幕。"
+  },
+  {
+   "id": "CF-23",
+   "field": "slice.timeline",
+   "severity": "major",
+   "title": "m8 beat（4:00–8:00 含 SIX-102；8:00–11:00 残骸场主路径）vs GDD 16/m1 切片 beat（冰芯四站 3:35–6:15；INT-102b 可选；SIX-102 在 B12 11:10）",
+   "values": [
+    {
+     "source": "m8 §11.1 beat sheet",
+     "value": "SIX-102 in 4:00–8:00; wreck field/log-02 8:00–11:00; no ice run"
+    },
+    {
+     "source": "GDD 16 / m1 beat sheet",
+     "value": "ice run 3:35–6:15; INT-102b optional; SIX-102 at B12 11:10"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 87,
+     "text": "| 主电台脚本 | `PA-102`（B0）、`WX-102`（B1）、`INT-102a`（B6）、`INT-102c`（B9）、`SIX-102`（B12）、`INT-102b`（可选残骸场支线） | m8 `narrative-data.json.slice.scripts`（全文） |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3118,
+     "text": "    \"zh\": \"并网第 2–3 区；INT-102a 隼呼叫：K–01 失联——第一次荒野救援（frontier.js）在风里完成；SIX-102 林讲“多出来的短音”。\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 211,
+     "text": "| INT-102b | 老K | 20 s | `wreck_optional`（可选） | 黎明号迫降三号残骸带的求救 | **不在 15 分钟主路径**：风暴后残骸场 `(−60,0)` 出现可选 beacon；听不听都不影响评分与结局 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/SLICE-PLAN.md",
+     "line": 38,
+     "text": "| 新写文本 | ~1,300–1,600 CJK（6–8 分钟当量） | m8 canon 6 段（168 s）+ 8 条系统短提示 + SIX-102；全部 `[zh,en]` |"
+    }
+   ],
+   "ruling": "GDD 16（合稿实施规格）为切片实现权威：冰芯四站入主路径、INT-102b 可选、SIX-102 在 B12 收班信页（兼 670–745 的 75 s long VO 窗）；m8 §11.1 保留为 3A 叙事 canon/节奏蓝图；六段文本逐字不变（m8 §11.2）。"
+  },
+  {
+   "id": "CF-24",
+   "field": "migrations.m1SpeakerReplacements",
+   "severity": "medium",
+   "title": "m1 SPEAKERS 占位头衔/译名 vs m8 §3.1 角色表（6 个 id 全需替换；GDD 16 两处沿用「通讯员」）",
+   "values": [
+    {
+     "source": "m1 SPEAKERS",
+     "value": {
+      "echo": [
+       "基地自动播音",
+       "Base PA · Echo"
+      ],
+      "bai": [
+       "气象台 · 白",
+       "Storm desk · Bai"
+      ],
+      "sun": [
+       "救援调度 · 隼",
+       "SAR dispatch · Sun"
+      ],
+      "lin": [
+       "通讯员 · 林",
+       "Radio · Lin"
+      ],
+      "xiaoman": [
+       "夜班调度 · 小满",
+       "Night dispatch · Xiaoman"
+      ],
+      "oldk": [
+       "黎明号 · 老K",
+       "Dawn-7 · Old K"
+      ]
+     }
+    },
+    {
+     "source": "m8 characters",
+     "value": {
+      "echo": [
+       "回声",
+       "ECHO",
+       "基地自动播音",
+       "合成（TTS / 滤波）"
+      ],
+      "bai": [
+       "白",
+       "Bai",
+       "深空气象学家",
+       "V2（兼）"
+      ],
+      "sun": [
+       "隼",
+       "Sun",
+       "救援机库调度",
+       "V5（兼）"
+      ],
+      "lin": [
+       "林",
+       "Lin",
+       "通信员",
+       "V5"
+      ],
+      "xiaoman": [
+       "小满",
+       "Xiaoman",
+       "夜班调度 / 食堂",
+       "V4（兼）"
+      ],
+      "oldk": [
+       "老K",
+       "Old K",
+       "黎明号幸存机械师",
+       "V1（兼）"
+      ]
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+     "line": 140,
+     "text": "  bai:     ['气象台 · 白', 'Storm desk · Bai'],"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/07-narrative.md",
+     "line": 183,
+     "text": "| 10 | 白 / Bai | 深空气象学家 | 36 | N 深空天文台 (0,-175) / WX | I-1 | V2（兼） | 居民线 R4；**全部 21 集 WX 气象口播**；Living Storm 预报 | 预报对了，也没人听 | 留城×3 | 1300 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+     "line": 142,
+     "text": "  lin:     ['通讯员 · 林', 'Radio · Lin'],"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 238,
+     "text": "- 页头：`值班日志 log-02 · 风墙 / The Wall`（m8 `logs[1]`）；署名：`通讯员 · 林`；正文：SIX-102 两行（中文 2 句 / English 2 句）。"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 44,
+     "text": "  3. **夜班有人情**：电台里的夜班调度小满、气象员白、救援调度隼、通讯员林，和结尾林留下的「多出来的短音」（m8 SIX-102）。"
+    }
+   ],
+   "ruling": "按 m8 §3.1/§3.2 角色表逐条替换（migrations.m1SpeakerReplacements）；显示只用 canonZh/En，role+voice 入数据备注；GDD 16:44、:238 的「通讯员」改「通信员」。"
+  },
+  {
+   "id": "CF-25",
+   "field": "narrative.playerName",
+   "severity": "minor",
+   "title": "主角称谓：GDD 16/m1「RD‑06」vs m8 canon 对话「06 号 / Unit 06 / Six」",
+   "values": [
+    {
+     "source": "GDD 16 / m1",
+     "value": "RD‑06"
+    },
+    {
+     "source": "m8 PA-102 script",
+     "value": "06 号 / Unit 06"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 15,
+     "text": "**切片是什么**：1.4.0 现有代码原样保留，只加一个可独立进入的模式「SOL 388 · 风墙 · 15 分钟试玩」（存档代号 `night01`）。玩家是夜班司机 RD‑06，在 SOL 388（前传周 Act I · D2）/ 21:43 接到一班岗：**恢复生活舱与科研区并网 → 把一车冰芯送进生活舱（4 站）→ 在沙暴前沿到来前找到失联巡检机 K–01、修好并护送回生活舱 → 风暴后用吹扫枪清掉光台积尘 → 在生活舱光台听完林留下的「多出来的短音」→ K1 预演卡 → 结算**。15 分钟内把四根支柱各兑现一次：**City Pulse（5 量表首次亮相 + 信任 40→70）**、**Living Storm（现有移"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3145,
+     "text": "     \"06 号，请留在整备场待命。重复：这不是演习。\""
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3149,
+     "text": "     \"Unit 06, remain at the motor pool on standby. Repeat: this is not a drill.\""
+    }
+   ],
+   "ruling": "对话/字幕一律 m8 canon「06 号 / Unit 06 / Six」；RD‑06 仅留作内部代号（存档/日志），不进玩家可见文本。"
+  },
+  {
+   "id": "CF-26",
+   "field": "audio.radioPolicy.priorityFormula",
+   "severity": "medium",
+   "title": "电台优先级：m8 数值 slot 公式 vs m11 频道类字符串（SAR > WX > OPS/DISPATCH > PA 定时 > CH-04）",
+   "values": [
+    {
+     "source": "m8 numeric prio",
+     "value": "PRIORITY[slot] + 5 if CH-03"
+    },
+    {
+     "source": "m11 prose",
+     "value": "SAR > WX > OPS/DISPATCH > PA 定时 > CH-04"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 3252,
+     "text": "  \"radioPriority\": \"slot:{interrupt:100,choice:95,weather:80,morning:70,finale:90,evening:60,ending:85,epilogue:75} + (ch===\\\"CH-03\\\"?5:0)\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 378,
+     "text": "  \"priority\": \"SAR > WX > OPS/DISPATCH > PA 定时 > CH-04；SIX 长节目被打断后 resume at media.currentTime\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/07-narrative.md",
+     "line": 343,
+     "text": "prio(ep) = PRIORITY[ep.slot] + (ep.ch === 'CH-03' ? 5 : 0);"
+    }
+   ],
+   "ruling": "采用 m8 数值公式（可判负）。m11 类名映射：SAR=interrupt(100)、WX=weather(80)、PA 定时=morning(70)、CH-04 最低；切片六段：INT-102a/b=105（CH-03+5）、WX-102=80、INT-102c=80、PA-102=70、SIX-102=65。"
+  },
+  {
+   "id": "CF-27",
+   "field": "audio.barSeconds",
+   "severity": "minor",
+   "title": "GDD 11 小节表漏 88 BPM（cue 有 88），audio-spec bar_s 有 88→2.727",
+   "values": [
+    {
+     "source": "GDD 11 §4.2 prose",
+     "value": [
+      96,
+      84,
+      78,
+      72,
+      108,
+      120,
+      90
+     ]
+    },
+    {
+     "source": "audio-spec bar_s + cues",
+     "value": [
+      96,
+      84,
+      78,
+      72,
+      88,
+      108,
+      120,
+      90
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/11-audio.md",
+     "line": 279,
+     "text": "| 调式/拍号 | 4/4；每幕 4/4 小节：96→2.5 s、84→2.857 s、78→3.077 s、72→3.333 s、108→2.222 s、120→2.0 s、90→2.667 s | `bar = 240 / BPM` |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 728,
+     "text": "   \"88\": 2.727,"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 484,
+     "text": "   \"bpm\": 88,"
+    }
+   ],
+   "ruling": "bar = 240/BPM，8 个 BPM 全量（含 88→2.727）；GDD 11:279 表补 88。"
+  },
+  {
+   "id": "CF-28",
+   "field": "narrative.trust.thresholds.E3",
+   "severity": "medium",
+   "title": "结局信任阈值：m2 注记 ≥70 vs m8 E3=75 与结局 C 条件 trust>=75",
+   "values": [
+    {
+     "source": "m2 CP-13 note",
+     "value": 70
+    },
+    {
+     "source": "m8 thresholds.E3 / ending C",
+     "value": 75
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 706,
+     "text": "| CP-13 | 信任阈值钩子（≥60 广播 / <40 静默 / ≥70 结局） | `citypulse.js` 导出、叙事 m8 消费 | S | 1.0 | CP-06 | 单元测试：trust=59/60/39/70 四边界 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 2746,
+     "text": "   \"E3\": 75"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m8/narrative-data.json",
+     "line": 2774,
+     "text": "   \"condition\": \"k5===true && k4!==\\\"empty\\\" && trust>=75 && linesDone===6 && avg(power,water,oxygen,heat)>=60\","
+    }
+   ],
+   "ruling": "m8 canon 75 权威（结局 C 条件 trust>=75）；m2 CP-13 的 ≥70 是旧稿数，统一改 75。E2=60 / 静默线 <40 一致。"
+  },
+  {
+   "id": "CF-29",
+   "field": "audio.radioPolicy.subtitle.queue",
+   "severity": "minor",
+   "title": "字幕队列：GDD 16 切片「最多 3 条」vs m10/m11「最多 2 条排队」",
+   "values": [
+    {
+     "source": "GDD 16 slice P0",
+     "value": 3
+    },
+    {
+     "source": "m10 §4.6 / m11 audio-spec subtitle.queue",
+     "value": 2
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 228,
+     "text": "- 同一时刻只显示 1 条；队列最多 3 条；新条目在旧条目到期（或跳过）后接上；丢弃最旧记 `radioDrop`。"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 602,
+     "text": "1. **电台字幕层**（新 `#radio-sub`，底部 `#context` 上方 56 px，`max-width:44em`，两行：说话人 + ≤40 汉字/72 Latin，背景 `rgba(8,25,37,.86)`，字体 `--sans` 15.6 px；`aria-live=\"polite\"`；字幕背景/字号只从设置里调（不占驾驶键）；伴随波形 `#sync .wave` 复用）。数据来自 d2/m8：`{id, speaker:[zh,en], text:[zh,en], dur, channel}`；UI 只做队列（最多 2 条排队，`dur` 到点或按键跳过）。"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 384,
+     "text": "   \"queue\": 2,"
+    }
+   ],
+   "ruling": "#radio-sub 队列深度 2（m10/m11）；GDD 16 的 3 条属 P0 #toast 回退轻队列。接 #radio-sub 时统一 2（或同步改 m10 验收口径）。"
+  },
+  {
+   "id": "CF-30",
+   "field": "audio.radioPolicy.subtitle.skip",
+   "severity": "medium",
+   "title": "跳过键：m8/m11「Tab 跳过」vs m10 把 Tab 用于按住展开 Pulse 全屏 vs GDD 16/m1「点击 / E（2 s 后）」",
+   "values": [
+    {
+     "source": "m8 GDD 07:355 / m11",
+     "value": "Tab"
+    },
+    {
+     "source": "GDD 16:229 / m1",
+     "value": "click / E after 2 s"
+    },
+    {
+     "source": "m10 §4.1.3",
+     "value": "hold Tab = Pulse full-screen"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/07-narrative.md",
+     "line": 355,
+     "text": "**字幕规范**：① 每行 ≤ 18 个汉字（含标点），最多 2 行；② 同时最多 1 集；③ 字幕区域位于 HUD 底部、不遮挡 `#objective-arrow` 与速度表；④ 已播完可分集可在暂停菜单重听；⑤ 任何一集可按 `Tab` 跳过（记 `s.skipped`，不扣信任）；⑥ 字幕开关独立于「声音总开关」，色弱/静音玩家可读。"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD-refs/m11/audio-spec.json",
+     "line": 385,
+     "text": "   \"advance\": \"dur 到点或 Tab 跳过（记 skipped，不扣信任）\","
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/16-slice-15min.md",
+     "line": 229,
+     "text": "- **m8 脚本**每条按 `dur` 播完（可按两行断句显示）；2 s 后可 **点击 / E** 跳过——**不抢空格**（空格是手刹/刹停）。**边开边播的只有 ≤20 s 的 WX-102 / INT 短句**；75 s 的 SIX-102 在 `freeze()` 的收班信页读，不占驾驶注意力。"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 169,
+     "text": "| `#pulse` 折叠心电（5 个 6×14 px 竖条） | 10em×1.4em = 156×22 | 0.33 % | 仅当档位变化后展开 6 s；按住 Tab / 手柄 D-pad↓ / 点击展开全屏 |"
+    }
+   ],
+   "ruling": "切片及 1.0：跳过 = 点击 / E（播 ≥2 s 后）；Tab 保留给 Pulse 全屏（m10）。同步改 m8 §4.5 与 audio-spec radio_policy.subtitle.advance 文案。"
+  },
+  {
+   "id": "CF-31",
+   "field": "pulse.pulseView.causeKeys",
+   "severity": "minor",
+   "title": "m10 示例 cause key 'hab_peak' 不在 m2 §5.2 键表里",
+   "values": [
+    {
+     "source": "m10 §7.2 example",
+     "value": "hab_peak"
+    },
+    {
+     "source": "m2 §5.2 table",
+     "value": [
+      "shed_L1",
+      "shed_L2",
+      "shed_L3",
+      "film_high",
+      "industry_cut",
+      "water_low",
+      "oxy_low",
+      "heat_low",
+      "leak",
+      "water_inflow",
+      "calm"
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 850,
+     "text": " *   cause: string|null,  // i18n key，≤6 汉字（例 'hab_peak' → '生活舱 超载'）"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 458,
+     "text": "| `calm` | 其他 | 稳态 | Steady |"
+    }
+   ],
+   "ruling": "cause key 集合以 m2 §5.2 表为权威（11 个 key，含 calm 兜底）；m10 的 hab_peak 仅示例不得实现；未知 cause 回落 calm。每条 zh ≤6 汉字。"
+  },
+  {
+   "id": "CF-32",
+   "field": "pulse.devApi.__RSB.pulse",
+   "severity": "minor",
+   "title": "dev API 重载：m10 把 `__RSB.pulse(patch)` 当测试注入口 + 只读口 vs m2 定义 `__RSB.pulse()` 只读、`setPulse(patch)` 注入、`pulseStep(n)` 步进",
+   "values": [
+    {
+     "source": "m2 §main.js:2891 dev API",
+     "value": "pulse() / setPulse(patch) / pulseStep(n)"
+    },
+    {
+     "source": "m10 S2 / §1.4",
+     "value": "pulse() reader + pulse({...}) injection"
+    }
+   ],
+   "evidence": [
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 594,
+     "text": "| `src/main.js:2891-5138` `window.__RSB` | dev API | 加 `pulse: () => CityPulse.view(pulse, pulseCtx())`, `setPulse: (patch)=>{Object.assign(pulse,patch); return CityPulse.view(pulse,pulseCtx());}`, `pulseStep: (n=1)=>{for(let i=0;i<n;i++)stepPulse(pulse,pulseCtx()); return CityPulse.view(pulse,pulseCtx());}` | 低；仅 dev "
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/03-city-pulse.md",
+     "line": 645,
+     "text": "| P0-9 | 回归脚本与 dev API | `__RSB.pulse()`（返回 `PulseView`）、`__RSB.pulseStep(n)`、`__RSB.setPulse(patch)`；`tools/sol/pulse.mjs` | `main.js:2891+`、`tools/sol/pulse.mjs` | 脚本输出 §4.5 四分支表并断言 |"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 937,
+     "text": "| **S2** | Pulse 心电/展开 | DOM：`#pulse [data-gauge]` 恰 5 个（power/water/oxygen/heat/trust）；每个 `data-st∈{ok,warn,crit,dead}`、含形状字符、`aria-label` 含中文名+百分比。纯函数单测：`PULSE.state(0.60)='ok'`、`(0.599)='warn'`、`(0.35)='warn'`、`(0.349)='crit'`、`(0.15)='crit'`、`(0.149)='dead'`；`trend(0.021)='up'`、`(−0.021)='down'`。动画：经测试口注入 `pulseVie"
+    },
+    {
+     "label": "",
+     "path": "docs/GDD/10-ui-ux.md",
+     "line": 102,
+     "text": "| QA 接口 | `window.__QA`（`qa_boot.html:135-150`，虚拟时钟 `step/until`）；`window.__RSB`（`main.js:2891-…`，`state` getter `:2917`，`outlook()` `:2941`，`film()` `:2953`，`pois()` `:3267`） | 测试用；生产构建会剥离 `if(import.meta.env?.MODE!=='production')`（`main.js:2891`） | **3A 新 UI 必须有等价的 `__RSB.pulse()`/`__RSB.onboarding()` 只读口**（同一守卫内） |"
+    }
+   ],
+   "ruling": "同时支持：无参 `__RSB.pulse()` 返回 PulseView；带参 `__RSB.pulse(patch)` 等价 `__RSB.setPulse(patch)`（注入并返回 view）；`__RSB.pulseStep(n)` 保留；三者同一 dev-only 守卫内（main.js:2891）。"
+  }
+ ]
+}

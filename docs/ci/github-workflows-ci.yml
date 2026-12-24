@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: static checks (Node 24 + Python 3.12)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Zero npm install needed for every check in this job: stdlib Node + stdlib Python.
+      - name: check-js self-test (lexer / imports / cycles / tables)
+        run: node tools/qa/check-js.mjs --selftest
+
+      - name: JS syntax / imports / cycles / size report
+        run: node tools/qa/check-js.mjs --out check-js-report.json
+
+      - name: Font subset guard (tools/build_fonts.py --check)
+        run: python3 tools/build_fonts.py --check
+
+      - name: GDD consistency scan
+        run: python3 docs/GDD/check-consistency.py
+
+      - name: Asset-code contracts (full library scan)
+        run: python3 docs/GDD/canon/verify_asset_code_contracts.py
+
+      - name: W1 storm patch contract (strict sha256)
+        run: python3 docs/GDD/canon/verify_w1_kit.py --only storm --strict-hashes
+
+      - name: Upload check-js report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-js-report
+          path: check-js-report.json
+          if-no-files-found: ignore
+
+  build:
+    name: vite build (Node 24)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Build production bundle
+        run: npm run build

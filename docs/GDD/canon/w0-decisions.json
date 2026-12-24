@@ -1,0 +1,1696 @@
+{
+  "schema": "rsb.gdd.w0-decisions.v1",
+  "title": "RED STARBASE · W0 决策登记册（D1–D13 最终裁决）",
+  "generated": "2026-12-24",
+  "repo_baseline": {
+    "branch": "main",
+    "head": "fe0115e"
+  },
+  "author": "m1 · WP-01",
+  "source": "docs/GDD/G0-A-PACK.md §4 D1–D13 + 协调者裁决；证据来自 docs/g0a-refs/{m1,m7,m8,m11,m12,m14,m15,m16} 与仓库 src",
+  "canon_doc": "docs/GDD/W0-DECISIONS.md",
+  "historical_file_policy": "历史章节与 docs/g0a-refs / docs/GDD-refs 下被校验脚本引用的文件不原地改行（会破坏证据锚点/黄金快照）；新权威写入 docs/GDD/canon/ 与 W0-DECISIONS.md，或只在原文末尾追加勘误。D1 勘误已追加于 docs/GDD/16-slice-15min.md:1112 与 docs/GDD/SLICE-PLAN.md:231-232。",
+  "decision_count": 13,
+  "unresolved": [],
+  "decisions": [
+    {
+      "id": "D1",
+      "title": "切片风暴时间线以 B3（真实 storm.js + WATCH_CREEP + P-STORM）为准",
+      "status": "decided",
+      "source": "B3 / m14 · docs/g0a-refs/m14/REPORT.md §0.2 R1–R4 · docs/GDD/G0-A-PACK.md:54-58,70",
+      "decision": "以 B3 为唯一权威：arm(90, −π/4) 在真实 src/world/storm.js（含 WATCH_CREEP）下，固定 1/60 s 步进、T_ARM=375 s 的相位为 watch 7:03.0 → front 7:45.0 → peak 8:02.0 → clearing 8:28.0 → aftermath 8:56.0 → calm 9:51.0；front→calm 125.567 s；生活舱起尘 7:49.2 / 清 8:42.6，观星丘起尘 7:54.8 / 清 8:46.8；impactIn 用 B3 P-STORM；旧值 131.41 s / 8:08 / 8:34 / 9:01 / 9:56 / 7:54.5 / 8:48.5 全部作废。W1 落 firstNightData.js 时用 B3 时间线重跑 B2 脉冲黄金表，并把 m12 g0_check 的 A8/A12 期望值同步到 B3。",
+      "canon": {
+        "model": "rsb.slice.storm.v1",
+        "clock": {
+          "t_arm_s": 375.0,
+          "lead_s": 90.0,
+          "heading_rad": -0.7853981633974483,
+          "heading_desc": "−π/4",
+          "dt_s": 0.016666666666666666
+        },
+        "watch_creep_mps": 2.9523809523809526,
+        "watch_creep_m": 124.0,
+        "phases_rel_s": {
+          "watch": 48.016667,
+          "front": 90.033333,
+          "peak": 107.0,
+          "clearing": 133.016667,
+          "aftermath": 160.583333,
+          "calm_end": 215.6
+        },
+        "phases_abs_s": {
+          "watch": 423.017,
+          "front": 465.033,
+          "peak": 482.0,
+          "clearing": 508.017,
+          "aftermath": 535.583,
+          "calm": 590.6
+        },
+        "phases_mmss": {
+          "watch": "7:03.0",
+          "front": "7:45.0",
+          "peak": "8:02.0",
+          "clearing": "8:28.0",
+          "aftermath": "8:56.0",
+          "calm": "9:51.0"
+        },
+        "front_to_calm_s": 125.567,
+        "probes_13": {
+          "habitat_pad": {
+            "dust_rel_s": 94.18,
+            "dust_abs_s": 469.18,
+            "dust_clock": "7:49.2",
+            "clear_rel_s": 147.62,
+            "clear_abs_s": 522.62,
+            "clear_clock": "8:42.6"
+          },
+          "science_pad": {
+            "dust_rel_s": 96.17,
+            "dust_abs_s": 471.17,
+            "dust_clock": "7:51.2",
+            "clear_rel_s": 148.45,
+            "clear_abs_s": 523.45,
+            "clear_clock": "8:43.5"
+          },
+          "hub_pad": {
+            "dust_rel_s": 96.72,
+            "dust_abs_s": 471.72,
+            "dust_clock": "7:51.7",
+            "clear_rel_s": 149.98,
+            "clear_abs_s": 524.98,
+            "clear_clock": "8:44.0"
+          },
+          "motor_pad": {
+            "dust_rel_s": 98.15,
+            "dust_abs_s": 473.15,
+            "dust_clock": "7:53.1",
+            "clear_rel_s": 152.0,
+            "clear_abs_s": 527.0,
+            "clear_clock": "8:47.0"
+          },
+          "launch_pad": {
+            "dust_rel_s": 95.42,
+            "dust_abs_s": 470.42,
+            "dust_clock": "7:50.4",
+            "clear_rel_s": 150.47,
+            "clear_abs_s": 525.47,
+            "clear_clock": "8:45.5"
+          },
+          "comms_pad": {
+            "dust_rel_s": 100.67,
+            "dust_abs_s": 475.67,
+            "dust_clock": "7:55.7",
+            "clear_rel_s": 153.58,
+            "clear_abs_s": 528.58,
+            "clear_clock": "8:48.6"
+          },
+          "industry_pad": {
+            "dust_rel_s": 98.3,
+            "dust_abs_s": 473.3,
+            "dust_clock": "7:53.3",
+            "clear_rel_s": 149.32,
+            "clear_abs_s": 524.32,
+            "clear_clock": "8:44.3"
+          },
+          "greenhouse": {
+            "dust_rel_s": 93.72,
+            "dust_abs_s": 468.72,
+            "dust_clock": "7:48.7",
+            "clear_rel_s": 147.33,
+            "clear_abs_s": 522.33,
+            "clear_clock": "8:42.3"
+          },
+          "refinery": {
+            "dust_rel_s": 97.92,
+            "dust_abs_s": 472.92,
+            "dust_clock": "7:52.9",
+            "clear_rel_s": 149.02,
+            "clear_abs_s": 524.02,
+            "clear_clock": "8:44.0"
+          },
+          "port_A": {
+            "dust_rel_s": 98.48,
+            "dust_abs_s": 473.48,
+            "dust_clock": "7:53.5",
+            "clear_rel_s": 151.8,
+            "clear_abs_s": 526.8,
+            "clear_clock": "8:46.8"
+          },
+          "night_watch": {
+            "dust_rel_s": 99.83,
+            "dust_abs_s": 474.83,
+            "dust_clock": "7:54.8",
+            "clear_rel_s": 151.75,
+            "clear_abs_s": 526.75,
+            "clear_clock": "8:46.8"
+          },
+          "watch_deck": {
+            "dust_rel_s": 96.77,
+            "dust_abs_s": 471.77,
+            "dust_clock": "7:51.8",
+            "clear_rel_s": 150.58,
+            "clear_abs_s": 525.58,
+            "clear_clock": "8:45.6"
+          },
+          "origin": {
+            "dust_rel_s": 97.18,
+            "dust_abs_s": 472.18,
+            "dust_clock": "7:52.2",
+            "clear_rel_s": 150.43,
+            "clear_abs_s": 525.43,
+            "clear_clock": "8:45.4"
+          }
+        },
+        "impact_in": {
+          "method": "P-STORM：front 启动 cover edge=−196 + 确定性 veer 解析衰减解 + 6 步不动点",
+          "max_abs_error_s": 0.046,
+          "window": "整段 90 s 预警 × 13 探针",
+          "heading_null_bit_exact": true,
+          "heading_null_max_abs_delta": 0.0,
+          "heading_null_rng_draws": "2/2 相同",
+          "impactHab_at_arm_s": 94.148,
+          "impactHab_at_arm_mmss": "1:34"
+        },
+        "linked_fixes": [
+          "storm.js:289 排队重挂：this.arm(lead) → this.arm(lead, hd)（保留 pendingHeading）",
+          "R4 D2：storm.js:290 lerp(...HOLD.calm) 为 NaN（自然风暴永不出现）→ S-02b 单行修复",
+          "R4 D3：timeToClear 高估 5.7–11.6 s（记录，不在 G0-a 必需项）",
+          "R4 D4：m1 SlicePulse film 用 coverage-only；真实 local() 积分 t=540 为 0.630/0.608，不是 0.82/0.82"
+        ]
+      },
+      "superseded": {
+        "front_to_calm_s": 131.41,
+        "peak": "8:08",
+        "clearing": "8:34",
+        "aftermath": "9:01",
+        "calm": "9:56",
+        "habitat_dust": "7:54.5",
+        "habitat_clear": "8:48.5",
+        "night_dust": "8:00",
+        "night_clear": "8:52.8"
+      },
+      "affected_files": [
+        {
+          "path": "src/world/storm.js",
+          "lines": "36-37",
+          "note": "WATCH_CREEP=(SPAWN−BAND−FACE_AT_LAUNCH)/HOLD.watch=2.95238 m/s"
+        },
+        {
+          "path": "src/world/storm.js",
+          "lines": "95,289-290",
+          "note": "arm(lead=100) 需扩为 arm(lead,heading)；:289 排队重挂；:290 潜在 NaN"
+        },
+        {
+          "path": "docs/g0a-refs/m14/storm_patch.diff",
+          "lines": "全文件",
+          "note": "P-STORM 补丁（8 处唯一锚点），未应用"
+        },
+        {
+          "path": "docs/g0a-refs/m14/slice-storm-golden.json",
+          "lines": "simulation.phase_times_abs/probes",
+          "note": "B3 黄金表（权威数值）"
+        },
+        {
+          "path": "docs/g0a-refs/m14/slice-forecast-contract.json",
+          "lines": "全文件",
+          "note": "forecast ribbon 契约（FC-1..FC-6）"
+        },
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "1112",
+          "note": "文末已追加 B3 勘误；正文旧表（如 938 A8）保留为历史，不得按旧值验收"
+        },
+        {
+          "path": "docs/GDD/SLICE-PLAN.md",
+          "lines": "10,94,231-232",
+          "note": "正文旧值 + 文末勘误（第 231-232 行）"
+        },
+        {
+          "path": "docs/GDD-refs/m1/verify_slice.py",
+          "lines": "35,54-55",
+          "note": "历史脚本，漏 WATCH_CREEP；不原地改，W1 用 B3 模型重跑"
+        },
+        {
+          "path": "docs/g0a-refs/m12/g0_check.py",
+          "lines": "215-224",
+          "note": "A8 期望值仍是旧值（112.9/138.9/166.4/221.4；99.5/105.1）→ 按 D1 更新为 B3"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/g0-acceptance.json",
+          "lines": "A8/A12 项",
+          "note": "A8.1/A8.2 detail 仍为旧值；A12.2 film 0.82 为旧 coverage-only 口径"
+        },
+        {
+          "path": "docs/GDD/G0-A-PACK.md",
+          "lines": "54-58,70",
+          "note": "权威修正与 D1 条目"
+        }
+      ],
+      "w1_patch": {
+        "required": true,
+        "scope": "W1 必须落盘 S-02（storm.js P-STORM）与数据重算",
+        "items": [
+          "对 src/world/storm.js 应用 docs/g0a-refs/m14/storm_patch.diff：arm(lead=100, heading=null)、pendingHeading、_startEvent 固定朝向、holdSky/freeSky/force 清理、:289 arm(lead, hd)、impactIn(x,z) P-STORM",
+          "切片落表时用 B3 时间线重跑 B2 脉冲黄金表与 4 个评分场景（不改历史 verify_slice.py，重新生成 canon 黄金）",
+          "更新 docs/g0a-refs/m12/g0_check.py 的 A8.1/A8.2 期望值与 A12.2 film 数值（或在 canon 验收页标注新期望，不改历史 goldens）",
+          "S-02b：storm.js:290 lerp(...HOLD.calm) NaN 单行修复（否则沙箱永远无自然风暴）"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m14 && python3 run_b3.py",
+          "cd docs/g0a-refs/m14 && python3 js_parity.py"
+        ],
+        "assertions": [
+          "run_b3.py rc=0；38 tests OK；js_parity status=ok（P1–P6 全 PASS）",
+          "固定 1/60 步进相位：watch 423.017 / front 465.033 / peak 482.000 / clearing 508.017 / aftermath 535.583 / calm 590.600（±0.1 s）",
+          "front→calm = 125.567 s（±0.1 s）",
+          "生活舱起尘 469.183 s（7:49.2）/ 清 522.617 s（8:42.6）；观星丘 474.833 s（7:54.8）/ 526.75 s（8:46.8）（±0.1 s）",
+          "impactIn 13 探针 90 s 预警内最大误差 ≤0.05 s；heading=null max|Δ|=0 且 RNG 抽取 2/2 相同"
+        ]
+      },
+      "owner": "W1（S-02 / firstNightData 落表）· 联合 WP-16 补丁包"
+    },
+    {
+      "id": "D2",
+      "title": "trust 评分：G0-a 验收夹具保留 85.3/63.3/68.7/31.5；R05 另记账本双口径，W1 统一后重算",
+      "status": "decided",
+      "source": "B2 R05 / B8 X-03 · docs/g0a-refs/m7/REPORT.md:33,209-210,263,330 · docs/g0a-refs/m12/out/crosscheck.json X-03",
+      "decision": "G0-a 验收夹具锁定 85.3 / 63.3 / 68.7 / 31.5（任务硬指标，16-slice:580-583、A14、SLICE-PLAN:94），四个 trust 输入 70/60/62/36 明确为“评分校准夹具参数”而非 trustEvents 账本求和；R05 不一致按 B2 账本口径登记：纯算术 62.5 / 67.9 / 31.9，真实动力学 62.5 / 67.1 / 29.7。W1 统一事件表后重算，届时二选一（负 −4 是否入分）必须在 firstNightData.js 与验收脚本写明单一权威口径。",
+      "canon": {
+        "g0a_acceptance_fixture": {
+          "scores": {
+            "design": 85.3,
+            "rescue_lost": 63.3,
+            "delivery_failed": 68.7,
+            "both_no_cleanup": 31.5
+          },
+          "grades": {
+            "design": "A",
+            "rescue_lost": "B",
+            "delivery_failed": "B",
+            "both_no_cleanup": "C"
+          },
+          "trust_inputs": {
+            "design": 70,
+            "rescue_lost": 60,
+            "delivery_failed": 62,
+            "both_no_cleanup": 36
+          },
+          "formula": "score = round(100*(0.30*pulseAvg/100 + 0.20*R + 0.15*C + 0.15*D + 0.20*trust/100), 1)",
+          "grade_bands": {
+            "S": 92,
+            "A": 78,
+            "B": 62,
+            "C": 0
+          },
+          "pulseAvg": 71.0,
+          "pulseMin": 42.5
+        },
+        "r05_ledger_variants": {
+          "arithmetic": {
+            "trust": {
+              "rescue_lost": 56,
+              "delivery_failed": 58,
+              "both_no_cleanup": 38
+            },
+            "scores": {
+              "design": 85.3,
+              "rescue_lost": 62.5,
+              "delivery_failed": 67.9,
+              "both_no_cleanup": 31.9
+            }
+          },
+          "runtime_dynamics": {
+            "scores": {
+              "design": 85.3,
+              "rescue_lost": 62.5,
+              "delivery_failed": 67.1,
+              "both_no_cleanup": 29.7
+            },
+            "pulseAvg": {
+              "design": 71.021,
+              "delivery_failed": 68.172,
+              "both_no_cleanup": 64.72
+            },
+            "note": "双失败不吹扫 D=0.179、trust 38"
+          }
+        },
+        "derived_from_trustEvents": {
+          "note": "X-03：design 70 ✓；rescue_lost 应 56（写 60，少扣 −4）；delivery_failed 应 58（写 62，少扣 −4）；both 应 38（无 criticalOnce）或 34（含 criticalOnce），写 36 两者都不等"
+        },
+        "w1_unification": "W1 统一事件表后重算；在 firstNightData.js 注释与 verify 脚本写明“夹具值 vs 账本值”只能有一套进入 A14 硬断言"
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "322,578-583,944",
+          "note": "trust 事件表 / §3.7.1 校准表 / A14"
+        },
+        {
+          "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+          "lines": "123-124",
+          "note": "trustEvents 定义"
+        },
+        {
+          "path": "docs/GDD-refs/m1/verify_slice.py",
+          "lines": "130-141",
+          "note": "score 场景硬编码 trust 70/60/62/36"
+        },
+        {
+          "path": "docs/g0a-refs/m7/outputs/slice-pulse-golden.json",
+          "lines": "scores/ledger/runtimeScenarios",
+          "note": "85.3/63.3/68.7/31.5 + 账本 62.5/67.9/31.9 + 动力学 62.5/67.1/29.7"
+        },
+        {
+          "path": "docs/g0a-refs/m7/outputs/reconciliation.json",
+          "lines": "R05",
+          "note": "R05 完整裁决文本"
+        },
+        {
+          "path": "docs/g0a-refs/m7/model/selftest.py",
+          "lines": "178-189",
+          "note": "T04 断言两套数值"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/crosscheck.json",
+          "lines": "X-03",
+          "note": "X-03 证据与推导"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/g0-acceptance.json",
+          "lines": "A14.2,A14.3",
+          "note": "A14.2 PASS（夹具）；A14.3 FAIL（事件表不一致）"
+        }
+      ],
+      "w1_patch": {
+        "required": true,
+        "scope": "W1 数据/验收口径统一（非运行时物理）",
+        "items": [
+          "在 firstNightData.js（W1 落表版）用注释/字段写明四个夹具 trust 输入是评分输入；或决定负项不入分",
+          "统一 trustEvents 事件表与评分场景后，重跑并锁定新黄金（若改口径，同步改 A14 与验收文档）",
+          "不得两套口径并存：验收只读一套"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m7 && python3 model/selftest.py",
+          "cd docs/g0a-refs/m7 && python3 model/run_golden.py"
+        ],
+        "assertions": [
+          "G0-a：A14 夹具分数 85.3/63.3/68.7/31.5 不变（m7 selftest T04 PASS）",
+          "R05 账本值在 golden 中可查：62.5/67.9/31.9（纯算术）与 62.5/67.1/29.7（真实动力学）",
+          "W1 统一后：A14.3 由 FAIL → PASS，且新黄金与 firstNightData.js 注释口径一致"
+        ]
+      },
+      "owner": "W1（数据落表）· B2/m7 参考模型"
+    },
+    {
+      "id": "D3",
+      "title": "并网 6/6：选择“补 launch 使 6/6 可达”（改 onlineAtStart），不改切片验收文案为 5/5",
+      "status": "decided",
+      "source": "B8 X-01 / A4.2 · src/main.js:90,993 · src/config.js:54-65 · m12 crosscheck X-01",
+      "decision": "选择方案 A：切片 onlineAtStart 改为 ['hub','launch','motor','comms','industry']，links 保持 ['science','habitat']。因 districtRigs() 排除 hub，实际 district 在线 = launch/motor/comms/industry 共 4 台，并网 2 台后 = 6/6，与 GRID_COUNT(=7 teleport −1)=6、16-slice A4“完成后 6/6”及 16-slice:821“4 台在线 + 并网 2 台 = 6/6”一致。不把验收文案改成 5/5（避免改 A4 硬断言与战役 HUD“并网 6/6”语义）。同时保留 main.js:1136-1141 onGridComplete 的 !slice 守卫。",
+      "canon": {
+        "choice": "add_launch_to_onlineAtStart",
+        "grid_count": 6,
+        "teleport_zones": [
+          "hub",
+          "launch",
+          "habitat",
+          "industry",
+          "comms",
+          "science",
+          "motor"
+        ],
+        "district_rigs": [
+          "launch",
+          "habitat",
+          "industry",
+          "comms",
+          "science",
+          "motor"
+        ],
+        "onlineAtStart_old": [
+          "hub",
+          "motor",
+          "comms",
+          "industry"
+        ],
+        "onlineAtStart_new": [
+          "hub",
+          "launch",
+          "motor",
+          "comms",
+          "industry"
+        ],
+        "links": [
+          "science",
+          "habitat"
+        ],
+        "district_online_at_start": 4,
+        "district_online_after_links": 6,
+        "reachable": "6/6",
+        "missing_old": [
+          "launch"
+        ],
+        "required_guard": "main.js:1136-1141 onGridComplete() 必须加 !slice 守卫，否则切片第 2 次并网触发战役「全区复电」toast + advanceMission()"
+      },
+      "superseded": {
+        "reachable": "5/6",
+        "onlineAtStart": [
+          "hub",
+          "motor",
+          "comms",
+          "industry"
+        ]
+      },
+      "affected_files": [
+        {
+          "path": "src/main.js",
+          "lines": "90",
+          "note": "GRID_COUNT = 7 teleport − 1 = 6"
+        },
+        {
+          "path": "src/main.js",
+          "lines": "993",
+          "note": "districtRigs() 排除 hub → 6 个 district rigs"
+        },
+        {
+          "path": "src/main.js",
+          "lines": "998-1000,1086",
+          "note": "online 计数与 done>=GRID_COUNT → onGridComplete"
+        },
+        {
+          "path": "src/main.js",
+          "lines": "1136-1141",
+          "note": "onGridComplete 战役 toast + advanceMission()，切片必须 !slice 守卫"
+        },
+        {
+          "path": "src/config.js",
+          "lines": "54-65",
+          "note": "ZONES 7 个 teleport:true（hub 56, launch 58, habitat 59, industry 60, comms 61, science 62, motor 64）"
+        },
+        {
+          "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+          "lines": "31-32",
+          "note": "onlineAtStart / links 数据表"
+        },
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "821,934",
+          "note": "坑 6 说明；A4 验收“完成后 6/6”"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/crosscheck.json",
+          "lines": "X-01",
+          "note": "X-01 证据与裁决建议（与本次选择一致）"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/g0-acceptance.json",
+          "lines": "A4.2",
+          "note": "当前 FAIL：5/6 缺 launch"
+        }
+      ],
+      "w1_patch": {
+        "required": true,
+        "scope": "W1 数据表 + 守卫",
+        "items": [
+          "docs/GDD-refs/m1/draft-firstNightData.js:31 的 onlineAtStart 改为 ['hub','launch','motor','comms','industry']（落 src/slice/firstNightData.js 时生效）",
+          "保持 links ['science','habitat'] 不变",
+          "src/main.js:1136-1141 onGridComplete 加 !slice 守卫（S-12 既有要求）",
+          "验收断言：并网完成后 __RSB.state.gridOnline === 6，且无「全区复电」toast、无 advanceMission"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "python3 - <<'PY'  # 静态断言：7 teleport − 1 = 6；onlineAtStart+links 覆盖 6 district",
+          "cd docs/g0a-refs/m12 && python3 g0_check.py"
+        ],
+        "assertions": [
+          "district_rigs = {launch,habitat,industry,comms,science,motor}；onlineAtStart（扣 hub）+ links = 6/6，missing=[]",
+          "g0_check A4.2 由 FAIL → PASS；A4.4（CDP）验收 gridOnline==6 且无战役文案"
+        ]
+      },
+      "owner": "W1（S-01 数据表 / S-12 守卫）"
+    },
+    {
+      "id": "D4",
+      "title": "PULSE.states 顺序改为 CRITICAL → THRIVING → STEADY → STRAINED（首个匹配即命中）",
+      "status": "decided",
+      "source": "B8 X-02 / A6.2 · docs/GDD-refs/m1/verify_slice.py:62-68 · draft-firstNightData.js:127-134",
+      "decision": "PULSE.states 按 verify_slice.py:62-68 的判定顺序重排为 [CRITICAL, THRIVING, STEADY, STRAINED]；hold 保持 CRITICAL 0 / THRIVING 3 / STEADY 3 / STRAINED 2；STRAINED 的 rule='otherwise' 放最后。修复前 STRAINED 位于 index 1，会吞掉 STEADY/THRIVING，使四态只剩两态。",
+      "canon": {
+        "order": [
+          "CRITICAL",
+          "THRIVING",
+          "STEADY",
+          "STRAINED"
+        ],
+        "states": [
+          {
+            "id": "CRITICAL",
+            "zh": "危殆",
+            "en": "CRITICAL",
+            "tone": "#ff5a4a",
+            "rule": "min(P,W,O,H) < 15 || pulse < 35",
+            "hold_s": 0
+          },
+          {
+            "id": "THRIVING",
+            "zh": "安稳",
+            "en": "THRIVING",
+            "tone": "#71e6c8",
+            "rule": "pulse >= 70 && min >= 50",
+            "hold_s": 3
+          },
+          {
+            "id": "STEADY",
+            "zh": "维持",
+            "en": "STEADY",
+            "tone": "#5fd4e8",
+            "rule": "pulse >= 55 && min >= 35",
+            "hold_s": 3
+          },
+          {
+            "id": "STRAINED",
+            "zh": "告急",
+            "en": "STRAINED",
+            "tone": "#ffb140",
+            "rule": "otherwise",
+            "hold_s": 2
+          }
+        ],
+        "weights": {
+          "P": 0.35,
+          "W": 0.25,
+          "O": 0.2,
+          "H": 0.2
+        },
+        "down_transition": "immediate",
+        "up_transition": "need hold s inside new band (STEADY/THRIVING 3 s; STRAINED 2 s)",
+        "reference": "docs/GDD-refs/m1/verify_slice.py:62-68"
+      },
+      "superseded": {
+        "order": [
+          "CRITICAL",
+          "STRAINED",
+          "STEADY",
+          "THRIVING"
+        ],
+        "bug": "STRAINED=otherwise 位于 index 1"
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+          "lines": "127-134",
+          "note": "PULSE.states 当前顺序（待 W1 落表时修）"
+        },
+        {
+          "path": "docs/GDD-refs/m1/verify_slice.py",
+          "lines": "62-68",
+          "note": "state_of 权威判定顺序"
+        },
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "315-319,338-341,936",
+          "note": "状态表达式、四态表、A6"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/crosscheck.json",
+          "lines": "X-02",
+          "note": "X-02 证据与裁决建议"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/g0-acceptance.json",
+          "lines": "A6.2",
+          "note": "当前 FAIL：顺序错误"
+        }
+      ],
+      "w1_patch": {
+        "required": true,
+        "scope": "W1 数据表（firstNightData.js PULSE.states）",
+        "items": [
+          "把 states 数组顺序改为 CRITICAL → THRIVING → STEADY → STRAINED（rule/hold 不变）",
+          "单测断言 4 态边界：pulse=70/min=50 → THRIVING；pulse=55/min=35 → STEADY；min=15 与 pulse=35 → CRITICAL 边界"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m12 && python3 g0_check.py"
+        ],
+        "assertions": [
+          "states 顺序 == ['CRITICAL','THRIVING','STEADY','STRAINED']（A6.2 PASS）",
+          "21 行 B2 黄金表状态标签与 state_of 一致（误差 0）"
+        ]
+      },
+      "owner": "W1（S-01 数据表 / S-03 SlicePulse）"
+    },
+    {
+      "id": "D5",
+      "title": "采纳 X-04：G0-a 只用 m1 SlicePulse；m2 CP-01..07（11.0 pd）移 G0-b；排期 52.0 → 41.0 pd（缓冲 48.3%）",
+      "status": "decided",
+      "source": "B8 X-04 / adopted_x04 · docs/g0a-refs/m12/out/crosscheck.json X-04 · schedule-w0-w3.json",
+      "decision": "采纳 B8 X-04：G0-a（W0–W3）只落 m1 的 SlicePulse（5 量表 P/W/O/H/trust，初值 34/42/86/62/trust40，15 min 窗口，评分 85.3/63.3/68.7/31.5）；m2 的 CP-01..07（11.0 pd）整体移到 G0-b W4，作为 1.0 全量 City Pulse 回归基准，不进 15 分钟切片。W0–W3 排期采用 adopted_x04：总计 41.0 pd（W0 10.0 + W1–W3 31.0；W1 13.0 / W2 11.0 / W3 7.0），W1–W3 容量 60.0 pd，缓冲 29.0 pd = 48.3%。原 baseline 52.0 pd / 缓冲 18.0 pd（30.0%）作废。",
+      "canon": {
+        "choice": "adopt_X-04",
+        "g0a_city_pulse": {
+          "model": "m1 SlicePulse",
+          "gauges": [
+            "P",
+            "W",
+            "O",
+            "H",
+            "trust"
+          ],
+          "start": {
+            "P": 34,
+            "W": 42,
+            "O": 86,
+            "H": 62,
+            "trust": 40
+          },
+          "window": "T_DRIVE 60 s → report 900 s（hardStop 1080 s）",
+          "work_pd": "S-03 1.0 pd（已含 m1 S-01..S-20 15.5 pd）",
+          "golden": {
+            "pulseAvg": 71.0,
+            "pulseMin": 42.5,
+            "scores": [
+              85.3,
+              63.3,
+              68.7,
+              31.5
+            ]
+          }
+        },
+        "m2_cp_01_07": {
+          "ids": [
+            "CP-01",
+            "CP-02",
+            "CP-03",
+            "CP-04",
+            "CP-05",
+            "CP-06",
+            "CP-07"
+          ],
+          "pd": 11.0,
+          "moved_to": "G0-b W4"
+        },
+        "schedule_adopted_x04": {
+          "total_pd": 41.0,
+          "by_week": {
+            "W0": 10.0,
+            "W1": 13.0,
+            "W2": 11.0,
+            "W3": 7.0
+          },
+          "w1_w3_pd": 31.0,
+          "w1_w3_capacity_pd": 60.0,
+          "buffer_pd": 29.0,
+          "buffer_pct": 48.3
+        },
+        "schedule_baseline_superseded": {
+          "total_pd": 52.0,
+          "buffer_pd": 18.0,
+          "buffer_pct": 30.0,
+          "by_week": {
+            "W0": 10.0,
+            "W1": 15.0,
+            "W2": 17.5,
+            "W3": 9.5
+          }
+        },
+        "g0b_handoff": {
+          "m2_city_pulse_p0_pd": 11.0,
+          "g0b_total_pd": 72.25,
+          "weeks": "W4–W7"
+        }
+      },
+      "superseded": {
+        "baseline_total_pd": 52.0,
+        "baseline_buffer_pct": 30.0
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD/SLICE-PLAN.md",
+          "lines": "52,55,62,68,108",
+          "note": "m2 CP-01..07 11.0 pd 原列 G0-a；G0-b 列 m4/m14 等"
+        },
+        {
+          "path": "docs/GDD/03-city-pulse.md",
+          "lines": "694-700",
+          "note": "m2 CP-01..07 定义（1.0 全量模型）"
+        },
+        {
+          "path": "docs/GDD/BACKLOG.md",
+          "lines": "55-60",
+          "note": "CP-01..07 backlog 行"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/crosscheck.json",
+          "lines": "X-04",
+          "note": "X-04 裁决与两套模型对照"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/schedule-w0-w3.json",
+          "lines": "plans.adopted_x04 / g0b_handoff",
+          "note": "41.0 pd / 48.3% 机器可读值"
+        },
+        {
+          "path": "docs/g0a-refs/m12/schedule.py",
+          "lines": "全文件",
+          "note": "排期生成器（可复跑）"
+        },
+        {
+          "path": "docs/GDD/G0-A-PACK.md",
+          "lines": "62,74",
+          "note": "排期建议与 D5 条目"
+        }
+      ],
+      "w1_patch": {
+        "required": false,
+        "scope": "范围/排期裁决；无代码补丁",
+        "items": [
+          "G0-a 不做 m2 CP-01..07；不要把 m2 City Pulse 子集接进 15 分钟切片",
+          "排期按 adopted_x04（41.0 pd）；m2 CP 归入 G0-b W4"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m12 && python3 schedule.py && python3 -c \"import json;d=json.load(open('out/schedule-w0-w3.json'));p=d['plans']['adopted_x04'];assert p['total_pd']==41.0 and p['buffer_pct']==48.3 and all(c['ok'] for c in p['checks'])\""
+        ],
+        "assertions": [
+          "adopted_x04: total_pd=41.0, buffer_pd=29.0, buffer_pct=48.3, checks 全 ok=true",
+          "baseline 52.0 / 30.0% 不再作为 G0-a 排期引用"
+        ]
+      },
+      "owner": "W0/W1 排期（B8 m12 参考）"
+    },
+    {
+      "id": "D6",
+      "title": "Rig 9 槽预览 + 400 PT 钱包留 G0-b；G0-a 只用 m1 两卡（motor / inertial）",
+      "status": "decided",
+      "source": "B8 X-16 / A7 · docs/g0a-refs/m12/out/crosscheck.json X-16 · docs/GDD-refs/m4/slice-riglab.md:11,29,38",
+      "decision": "G0-a（W0–W3）的整备只有 m1 的两张卡：LOADOUTS[0] 涡轮增压（perks.add('motor')）与 LOADOUTS[1] 惯性导航（独立 modifier，见 D9）；切片没有钱包/PT 字段，不做 9 槽 Rig 屏、不做磨损/维修 UI。m4 的 400 PT 钱包 + 9 槽预览（4 亮 5 灰）+ tyre1 免费 + light1/cargo1/batt1 三选一 + 磨损 5.6% + 10 PT 维修 = 15.0 pd（P0 3.5 + P1 11.5）整包移到 G0-b W4（SLICE-PLAN §7），不阻塞 G0-a。",
+      "canon": {
+        "g0a_rig": {
+          "cards": [
+            "motor",
+            "inertial"
+          ],
+          "wallet": null,
+          "pt": null,
+          "rig_screen": false,
+          "reference": "docs/GDD-refs/m1/draft-firstNightData.js:49-68"
+        },
+        "m4_slice_riglab_g0b": {
+          "pd": 15.0,
+          "p0_pd": 3.5,
+          "p1_pd": 11.5,
+          "contents": [
+            "9 槽预览（4 亮：tyre/batt/light/cargo；5 灰 ACT）",
+            "tyre1 免费试装（240 PT 件）",
+            "light1 220 / cargo1 280 / batt1 360 三选一（400 PT 初始零花）",
+            "磨损 5.6% + 10 PT 维修"
+          ],
+          "window": "G0-b W4–W6（SLICE-PLAN §7 W4）",
+          "source": "docs/GDD-refs/m4/slice-riglab.md:11,29,38; docs/GDD/08-rig-lab.md:21,670,896,970,981"
+        }
+      },
+      "superseded": {
+        "g0a_rig_scope": "m4 400 PT wallet + 9-slot Rig preview"
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+          "lines": "49-68",
+          "note": "G0-a 唯一两卡定义（LOADOUTS）"
+        },
+        {
+          "path": "docs/GDD/08-rig-lab.md",
+          "lines": "21,670,896,970,981",
+          "note": "m4 400 PT / 9 槽预览定义"
+        },
+        {
+          "path": "docs/GDD-refs/m4/slice-riglab.md",
+          "lines": "11,29,38",
+          "note": "m4 切片 Rig 预览规格"
+        },
+        {
+          "path": "docs/GDD/SLICE-PLAN.md",
+          "lines": "55,108,158",
+          "note": "G0-a 不做新 Rig 屏；m4 15.0 pd 在 G0-b；W4 排期"
+        },
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "539-545",
+          "note": "§3.5 两卡与“不是 Rig Lab”边界"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/crosscheck.json",
+          "lines": "X-16",
+          "note": "X-16 证据与裁决"
+        }
+      ],
+      "w1_patch": {
+        "required": false,
+        "scope": "范围裁决；无代码补丁",
+        "items": [
+          "G0-a firstNightData.js 不加 wallet / PT / 9 槽字段",
+          "m4 Rig 预览整包在 G0-b 实施（不在 W1–W3 容量内）"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "grep -n \"wallet\\|400\" docs/GDD-refs/m1/draft-firstNightData.js || true"
+        ],
+        "assertions": [
+          "m1 draft 无 wallet/PT 字段；A3 验收只检查两张卡（含 D9 的 inertial 真实生效）",
+          "SLICE-PLAN G0-a 列 m4 Rig = 0；G0-b 列 15.0 pd"
+        ]
+      },
+      "owner": "W1（范围）· G0-b 排期"
+    },
+    {
+      "id": "D7",
+      "title": "hardStop 统一 1080 s（18:00）；慢档 ≤18:00；22:00 只作测试会话墙钟",
+      "status": "decided",
+      "source": "B8 X-09 · docs/GDD-refs/m1/draft-firstNightData.js:37-45 · docs/g0a-refs/m12/out/crosscheck.json X-09",
+      "decision": "切片时钟唯一硬上限 hardStop = 1080 s（18:00）；report deadline = 900 s（15:00）在前；A15 慢档口径改为“慢档在 1080 s（18:00）强制结算；测试会话墙钟 ≤22:00（含暂停/重开）”；S-18 的“慢档 22:00 到结算”与 SLICE-PLAN:30 的“22 min 必结算”按同一口径改写。hardStop 数值本身不改（draft 已是 1080）；改的是验收文案与测试口径。",
+      "canon": {
+        "slice_hardStop_s": 1080,
+        "slice_hardStop_mmss": "18:00",
+        "report_deadline_s": 900,
+        "report_deadline_mmss": "15:00",
+        "slow_tier_max_slice_s": 1080,
+        "test_session_wallclock_max_mmss": "22:00",
+        "fast_tier_max_s": 330,
+        "fast_tier_mmss": "5:30"
+      },
+      "superseded": {
+        "A15_slow_tier": "≤22:00 (1320 s) as slice clock"
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+          "lines": "37-45",
+          "note": "deadlines.report=900, hardStop=1080"
+        },
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "64,161,183,195,868,945",
+          "note": "硬上限 18:00；S-18/A15 的 22:00 表述需按 D7 改写"
+        },
+        {
+          "path": "docs/GDD/SLICE-PLAN.md",
+          "lines": "30",
+          "note": "“硬上限 18:00，22 min 必结算”→ 会话墙钟 22 min"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/crosscheck.json",
+          "lines": "X-09",
+          "note": "X-09 证据与两个时钟建议"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/g0-acceptance.json",
+          "lines": "A15.1,A15.2",
+          "note": "A15.1 PASS（hardStop 1080）；A15.2 FAIL（22:00 冲突）"
+        }
+      ],
+      "w1_patch": {
+        "required": false,
+        "scope": "文案/验收口径（draft 数值已符合）",
+        "items": [
+          "A15 文案改为：慢档在 1080 s（18:00）强制结算；测试会话 ≤22:00",
+          "S-18 同步改写；CDP 慢档脚本断言 slice time ≤1080 s 到 report"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m12 && python3 g0_check.py"
+        ],
+        "assertions": [
+          "deadlines 7 项齐全且 hardStop==1080（A15.1 PASS）",
+          "A15.2 改文案后 PASS；CDP：快档 ≤330 s、慢档 ≤1080 s（slice 时钟）到报告"
+        ]
+      },
+      "owner": "W1（验收文案）"
+    },
+    {
+      "id": "D8",
+      "title": "m8 radio.PA-102.dur 25→18；切片六段以 slice.scripts 合计 168 s 为准",
+      "status": "decided",
+      "source": "B8 X-10 / B6 CF-01,CF-02 · docs/GDD-refs/m8/narrative-data.json:1549,3096,3142 · 16-slice:206-211",
+      "decision": "切片六段脚本以 docs/GDD-refs/m8/narrative-data.json 的 slice.scripts 为唯一口径：PA-102 18 / WX-102 20 / INT-102a 20 / INT-102c 15 / SIX-102 75 / INT-102b 20 = 168 s；播放顺序 PA-102 → WX-102 → INT-102a → INT-102c → SIX-102（INT-102b 可选，不在主路径）。m8 narrative-data.json 的 radio 目录 PA-102 dur 25 是旧模板长度，按裁决改为 18；slice.voSeconds 150 同步改为 168。注意：docs/g0a-refs/m8/verify_slice_contracts.py:529 当前断言 radio PA-102==25 且 script==18（V-NA-14），以及 build_slice_contracts.py:1079-1091 的证据锚点 find '\"dur\": 25,'，原地改 narrative-data.json 会破坏这些锚点——W1 若改 m8 数据文件，必须同步更新 m8 校验脚本/锚点（或由 canon 切片数据只取 slice.scripts 的 168 s，不动历史参考文件）。",
+      "canon": {
+        "scripts_s": {
+          "PA-102": 18,
+          "WX-102": 20,
+          "INT-102a": 20,
+          "INT-102c": 15,
+          "SIX-102": 75,
+          "INT-102b": 20
+        },
+        "total_s": 168,
+        "canonical_play_order": [
+          "PA-102",
+          "WX-102",
+          "INT-102a",
+          "INT-102c",
+          "SIX-102"
+        ],
+        "optional": [
+          "INT-102b"
+        ],
+        "radio_PA-102_dur_s": 18,
+        "slice_voSeconds_s": 168,
+        "trigger_windows": {
+          "PA-102": "loadout_open (0:00)",
+          "WX-102": "sortie (1:00)",
+          "INT-102a": "rescue_call (6:50)",
+          "INT-102c": "aftermath（16-slice:209 旧 9:01；B3 aftermath 8:56）",
+          "SIX-102": "letter (11:10)",
+          "INT-102b": "wreck_optional"
+        }
+      },
+      "superseded": {
+        "radio_PA-102_dur_s": 25,
+        "slice_voSeconds_s": 150
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD-refs/m8/narrative-data.json",
+          "lines": "1541-1553 (dur 1549),3096,3137-3151 (dur 3142)",
+          "note": "radio PA-102 25 vs slice.scripts PA-102 18；voSeconds 150"
+        },
+        {
+          "path": "docs/g0a-refs/m8/verify_slice_contracts.py",
+          "lines": "527-529",
+          "note": "V-NA-14 断言 pa.dur==25 且 script.dur==18；改数据须同步改此断言"
+        },
+        {
+          "path": "docs/g0a-refs/m8/build_slice_contracts.py",
+          "lines": "1079-1091",
+          "note": "CF-02 证据锚点 find '\"dur\": 25,'"
+        },
+        {
+          "path": "docs/g0a-refs/m8/conflicts.json",
+          "lines": "CF-01,CF-02",
+          "note": "168 唯一口径；radio 25 为模板长度"
+        },
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "206-211,551,943",
+          "note": "六段 dur 18/20/20/15/75/20；A13"
+        },
+        {
+          "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+          "lines": "149-155",
+          "note": "CANON_SCRIPTS 18/20/20/15/75/20"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/crosscheck.json",
+          "lines": "X-10",
+          "note": "X-10 证据与裁决"
+        },
+        {
+          "path": "docs/g0a-refs/m12/out/g0-acceptance.json",
+          "lines": "A13.1,A13.2",
+          "note": "A13.1 PASS（168）；A13.2 FAIL（radio 25）"
+        }
+      ],
+      "w1_patch": {
+        "required": true,
+        "scope": "W1 数据修正（m8 narrative-data.json）或 canon 引用；二者择一但需自洽",
+        "items": [
+          "docs/GDD-refs/m8/narrative-data.json:1549 radio PA-102 dur 25 → 18",
+          "docs/GDD-refs/m8/narrative-data.json:3096 slice.voSeconds 150 → 168",
+          "若改该文件：同步 docs/g0a-refs/m8/verify_slice_contracts.py:529（V-NA-14）改为 pa.dur==18 并更新 build_slice_contracts.py:1084 锚点；重跑 m8 verify + selftest",
+          "切片实现只读 slice.scripts（168 s），不读 radio 目录 dur"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m8 && python3 verify_slice_contracts.py",
+          "cd docs/g0a-refs/m8 && python3 selftest_verifier.py"
+        ],
+        "assertions": [
+          "六段 dur 求和 == 168 s；切片总时长口径 A13.1 PASS",
+          "改数据后 V-NA-14 PASS；A13.2 由 FAIL → PASS"
+        ]
+      },
+      "owner": "W1（数据补丁）· B6/m8 校验"
+    },
+    {
+      "id": "D9",
+      "title": "LOADOUTS[1].apply 必须实现独立 inertial modifier（NAV.DECAY×0.45、LAND_R×1.25，禁止走 comms）；G0-b RigSpec 增 navLandMul",
+      "status": "decided",
+      "source": "B4 C3/C4 · docs/g0a-refs/m1/REPORT.md §4 C3/C4 · src/main.js:1434-1470 · draft:60-67",
+      "decision": "W1 必须把 docs/GDD-refs/m1/draft-firstNightData.js:67 的空函数 `apply: () => {}` 实现为独立 modifier：{navDecayMul: 0.45, navLandMul: 1.25}；updateNav 读 NAV.DECAY·load·（spec.navDecayMul × 0.45）与 NAV.LAND_R·（spec.navLandMul × 1.25）。严禁 perks.add('comms')（那会在 main.js:1469 令 nav.lock=1 全免疫，拆掉沙暴教学）。G0-b 在 m4 RigSpec 增 `navLandMul`（默认 1.0，乘 main.js:1452 的 reach），与既有 light.navDecayMul 并列。",
+      "canon": {
+        "inertial_modifier": {
+          "navDecayMul": 0.45,
+          "navLandMul": 1.25
+        },
+        "forbidden": "perks.add('comms') → main.js:1469 nav.lock=1 全免疫",
+        "update_nav_semantics": {
+          "decay": "NAV.DECAY * load * spec.navDecayMul * inertial.navDecayMul (0.45)",
+          "reach": "NAV.LAND_R * spec.navLandMul * inertial.navLandMul (1.25)"
+        },
+        "g0b_rigspec": {
+          "add_field": "navLandMul",
+          "default": 1.0,
+          "used_at": "src/main.js:1452"
+        },
+        "loadout_cards": {
+          "motor": "perks.add('motor') → boost drain 1/3 → 1/4.5 per s（冲刺 +50%）",
+          "inertial": "独立 modifier {navDecayMul:0.45, navLandMul:1.25}（不是 comms）"
+        }
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD-refs/m1/draft-firstNightData.js",
+          "lines": "60-67",
+          "note": "LOADOUTS[1] inertial；:67 apply 空函数"
+        },
+        {
+          "path": "src/main.js",
+          "lines": "1434-1442",
+          "note": "NAV 常量 LOSS .30 / DECAY .62 / HOLD 1.8 / REACQ .34 / LAND_MIN .30 / LAND_R 58 / BLIND .34"
+        },
+        {
+          "path": "src/main.js",
+          "lines": "1452,1459-1462,1469",
+          "note": "reach / load / decay / comms 全免疫"
+        },
+        {
+          "path": "src/main.js",
+          "lines": "2349-2351",
+          "note": "light intensity（spec 接入参考）"
+        },
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "540-543,820,933,940",
+          "note": "§3.5 两卡；坑 5；A3/A10"
+        },
+        {
+          "path": "docs/GDD/08-rig-lab.md",
+          "lines": "240,444,502",
+          "note": "RigSpec 现有 light.navDecayMul；无 navLandMul"
+        },
+        {
+          "path": "docs/g0a-refs/m1/REPORT.md",
+          "lines": "202-213",
+          "note": "C3/C4 证据与接口建议"
+        },
+        {
+          "path": "docs/g0a-refs/m1/out/loadouts-diff.json",
+          "lines": "conflicts C3,C4",
+          "note": "机器可读冲突"
+        }
+      ],
+      "w1_patch": {
+        "required": true,
+        "scope": "W1 切片代码 + 数据",
+        "items": [
+          "firstNightData.js：LOADOUTS[1].apply 写入独立 modifier 状态 `{navDecayMul:0.45, navLandMul:1.25}`（不得调用 perks.add('comms')）",
+          "src/main.js updateNav：decay 与 reach 乘上切片 modifier（两行改动，见 16-slice:752）",
+          "G0-b：docs/GDD/08-rig-lab.md:RigSpec 增 navLandMul（默认 1.0）；切片先走独立 modifier，不改 RigSpec 全量",
+          "验收：A3/A10 的 inertial 分支必须有可测差异（见 D10 口径）"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m1 && python3 build_golden.py && python3 selftest.py",
+          "python3 - <<'PY'  # 静态断言：draft LOADOUTS[1].apply 非空且不含 comms"
+        ],
+        "assertions": [
+          "选 inertial 后 navDecayMul=0.45、navLandMul=1.25 生效；禁止出现 perks.add('comms')",
+          "B4 参考：从 load>LOSS 到 blind 2.850 s vs 1.550 s（见 D10）"
+        ]
+      },
+      "owner": "W1（S-01/S-03/main.js updateNav）· G0-b RigSpec"
+    },
+    {
+      "id": "D10",
+      "title": "A10 阈值口径定为“从 load>LOSS 起 ≥1.8×”（保留 1.8×，不降 1.5×）",
+      "status": "decided",
+      "source": "B4 A10 · docs/g0a-refs/m1/REPORT.md §3.3 · docs/g0a-refs/m1/out/slice-loadout-golden.json nav",
+      "decision": "二选一选“从 load > NAV.LOSS（dust > 0.30）起算，inertial 首次 nav.blind 时间 ≥ motor 的 1.8×”。实测：motor 1.550 s、inertial 2.850 s，比值 1.839× ≥1.8×（PASS）。不选“阈值降 1.5× 保留首尘口径”（首尘 2.192 s / 3.492 s = 1.593×）——首尘→load>LOSS 的 BAND 46 m smoothstep 斜坡对两卡完全相同，会把共同前置时间算进比值、稀释 DECAY×0.45 的真实效果；且降阈值等于削弱门。16-slice:543/933/940 的“首次失锁时间 ≥1.8×”文字统一加注“从 load>LOSS 起算”。",
+      "canon": {
+        "chosen": "origin_load_gt_LOSS_threshold_1_8x",
+        "origin": "load > NAV.LOSS (dust > 0.30; load=(dust−0.30)/0.70)",
+        "threshold": 1.8,
+        "measured_fingers1_pads": {
+          "motor_load_to_blind_s": 1.55,
+          "inertial_load_to_blind_s": 2.85,
+          "ratio_load": 1.839,
+          "motor_from_first_dust_s": 2.192,
+          "inertial_from_first_dust_s": 3.492,
+          "ratio_first_dust": 1.593,
+          "pure_decay_ratio": 2.222,
+          "first_dust_abs_s": 480.333,
+          "load_onset_abs_s": 480.975,
+          "motor_first_blind_abs_s": 482.525,
+          "inertial_first_blind_abs_s": 483.825
+        },
+        "rejected_alternative": "threshold ≥1.5× with first-dust origin (1.593×)",
+        "note": "blanket 瞬时满载界 1.0645 s / 2.3656 s（2.222×）仅作参照，不是验收量"
+      },
+      "superseded": {
+        "A3_A10_wording": "inertial 首失锁时间 ≥ 1.8× motor（未写计时原点）"
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "543,933,940",
+          "note": "§3.5 / A3 / A10 的 1.8× 表述需注明“从 load>LOSS 起”"
+        },
+        {
+          "path": "docs/g0a-refs/m1/REPORT.md",
+          "lines": "164-183",
+          "note": "NAV 实测表：1.593 / 1.839 / 2.222"
+        },
+        {
+          "path": "docs/g0a-refs/m1/out/slice-loadout-golden.json",
+          "lines": "nav（ratio/abs）",
+          "note": "机器可读：time_load_to_blind 1.55/2.85、ratio 1.839"
+        },
+        {
+          "path": "docs/g0a-refs/m1/out/audit-summary.json",
+          "lines": "30-31",
+          "note": "nav_ratio_from_dust 1.593 / nav_ratio_from_load 1.839"
+        },
+        {
+          "path": "docs/g0a-refs/m1/slice_model.py",
+          "lines": "438-530",
+          "note": "nav_run 计算 first_blind / time_load_to_blind 参考实现"
+        },
+        {
+          "path": "src/main.js",
+          "lines": "1434-1470",
+          "note": "NAV 常量与 load/decay 实现"
+        }
+      ],
+      "w1_patch": {
+        "required": false,
+        "scope": "验收口径文字（无物理改动；D9 的 modifier 是前提）",
+        "items": [
+          "A3/A10 文案：inertial 从 load>0.30 到首次 blind 的时长 ≥ motor 同口径 ×1.8",
+          "CDP 断言以 load>LOSS 时刻为起点，固定步进；记录 motor 1.550 s / inertial 2.850 s（±0.05 s）"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m1 && python3 selftest.py",
+          "cd docs/g0a-refs/m1 && python3 build_golden.py"
+        ],
+        "assertions": [
+          "time_load_to_blind: motor 1.550 s, inertial 2.850 s; ratio 1.839 ≥ 1.8",
+          "首尘口径数值仍记录（1.593×）作为参考，不作为 A10 判据"
+        ]
+      },
+      "owner": "W1（验收文案/断言）"
+    },
+    {
+      "id": "D11",
+      "title": "1.0 默认 2AA：3 城区 ≤1.5 km² → face ≤691.0 m；4.083 km² 归 P3A/G2 后；980 m 用 B7 修复版",
+      "status": "decided",
+      "source": "B7 F01/F02 · docs/g0a-refs/m15/REPORT.md §0,§3 · docs/g0a-refs/m15/golden.json scale_2aa",
+      "decision": "1.0 默认盘按 m16 P2AA：3 城区、≤1.5 km²（旧核 0.181 km² + 2 瓣 2×0.1521 = 0.5165 km² 建成区），圆盘 face ≤ 691.0 m（r=sqrt(1.5e6/π)=690.99 m）；m12 的 4.083 km²（7 城区/20 地标）只在 G2 通过 + WP-09 3 km² 流式 spike 成功后启动（P3A）。m12 §9 R1 的 980 m 缩尺（3.0172 km²，仍 2.01×1.5 km²）几何不成立，不能直接落地；若做 3 km² spike，用 B7 修复版：C2=310、C3=820、face=980、R_PETAL=560、blade-in 120 m、c2 collar 余 +6.6 m、外环地标 r=940/910/945/900/945（L16..L20），D 支路 120/90/125/80/125 从 C3 起算、距 face 余量 35 m。",
+      "canon": {
+        "p2aa_1_0_default": {
+          "districts": 3,
+          "area_cap_km2": 1.5,
+          "face_max_m": 691.0,
+          "face_exact_m": 690.99,
+          "built_area_km2": 0.5165,
+          "old_core_km2": 0.181,
+          "two_petals_km2": 0.3042,
+          "derivation": "π·r² = 1.5 km² → r = sqrt(1.5e6/π) = 690.99 m"
+        },
+        "m12_4p083": {
+          "area_km2": 4.082814,
+          "status": "P3A / G2 之后 + WP-09 3 km² 流式 spike",
+          "not_1_0_default": true
+        },
+        "scale_980_repaired_variant": {
+          "status": "仅算术自洽，未做完整排布；可作 WP-09 3 km² spike 起点",
+          "area_km2": 3.0172,
+          "face": 980.0,
+          "R_PETAL": 560.0,
+          "C2": 310.0,
+          "C3": 820.0,
+          "blade_in_m": 120.0,
+          "c2_petal_clear_m": 30.0,
+          "c2_collar_clear_m": 6.6,
+          "outer_landmark_r": {
+            "L16": 940.0,
+            "L17": 910.0,
+            "L18": 945.0,
+            "L19": 900.0,
+            "L20": 945.0
+          },
+          "trails_m": {
+            "L16": 120,
+            "L17": 90,
+            "L18": 125,
+            "L19": 80,
+            "L20": 125
+          },
+          "max_outer_r": 945.0,
+          "margin_to_face_m": 35.0
+        },
+        "m12_R1_scaled_superseded": {
+          "C2": 380.0,
+          "R_C3": 820.0,
+          "R_PETAL": 560.0,
+          "face": 980.0,
+          "area_km2": 3.0172,
+          "c2_penetration_m": 40.0,
+          "c2_collar_overlap_petal_m": 16.6,
+          "outer_landmarks_outside_face_m": {
+            "L16": 100.0,
+            "L17": 70.1,
+            "L18": 105.0,
+            "L19": 60.0,
+            "L20": 105.0
+          },
+          "overshoot_vs_1p5_km2": 2.01
+        }
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD/06-world-map.md",
+          "lines": "9-31,64-76,669",
+          "note": "4.083 km² 目标图；R1 980 缩尺参数"
+        },
+        {
+          "path": "docs/GDD/15-risk-gates-redteam.md",
+          "lines": "6,29,197,446,471,495,599",
+          "note": "m16 P2AA：3 城区 ≤1.5 km²"
+        },
+        {
+          "path": "docs/GDD/README.md",
+          "lines": "14,76,110",
+          "note": "P2AA 默认盘与 P3A 上限"
+        },
+        {
+          "path": "docs/GDD-refs/m12/worldPlan.draft.js",
+          "lines": "89",
+          "note": "C2_R=380, C3_R=960, PETAL_DIST=640, PETAL_RAD=220"
+        },
+        {
+          "path": "docs/g0a-refs/m15/golden.json",
+          "lines": "scale_2aa",
+          "note": "p2aa / scaled / repaired_3km2_variant 机器可读值"
+        },
+        {
+          "path": "docs/g0a-refs/m15/verify_world.py",
+          "lines": "878-900",
+          "note": "scale_2aa 复算代码"
+        },
+        {
+          "path": "docs/g0a-refs/m15/REPORT.md",
+          "lines": "17-18,163-181,232",
+          "note": "F01/F02 与裁决"
+        }
+      ],
+      "w1_patch": {
+        "required": false,
+        "scope": "设计范围裁决；G0-a 不扩图（保持 RIM 240 老城）",
+        "items": [
+          "1.0 文档/验收只用 P2AA 3 城区 ≤1.5 km² / face ≤691.0 m；4.083 km² 与 980 m 缩尺不得写进 G1/G2 的 1.0 验收",
+          "若启动 WP-09 3 km² spike：用 repaired_3km2_variant 参数（不要用 m12 R1 三常量）"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m15 && python3 verify_world.py --out /dev/null && python3 selftest.py"
+        ],
+        "assertions": [
+          "golden.scale_2aa.p2aa.face_for_disc_km2_1p5 == 690.99；repaired C2=310 / C3=820 / face=980 / 外环 940/910/945/900/945",
+          "F01/F02 记录在案：4.083 km² 非 1.0 默认盘；980 m 原 R1 越界 60–105 m"
+        ]
+      },
+      "owner": "W0 设计范围 · WP-03（世界地图 v2 权威页）"
+    },
+    {
+      "id": "D12",
+      "title": "final_metrics.py 的 c1_angles 补 4 个 E/W 连接角并重发 §3.4 行驶时间表",
+      "status": "decided",
+      "source": "B7 F14 · docs/g0a-refs/m15/REPORT.md §2.6,§5.1 · docs/GDD-refs/m12/final_metrics.py:50-54",
+      "decision": "docs/GDD-refs/m12/final_metrics.py:50-54 的 c1_angles 只加了 4 个纵向连接角（260.13/279.87/80.13/99.87），漏了 4 个 E/W 连接角：atan2(sy*30, sx*INTERCHANGE) mod 360 = 9.87 / 170.13 / 189.87 / 350.13（INTERCHANGE=sqrt(175²−30²)=172.409）。补 4 角后重发 §3.4 表：core→hub NE/SE/SW/NW 与 core→C3 E/W 共 6 格高估 139–215 m（16.6–27.7%）被修正；hub↔hub 的 NE↔SW、SE↔NW 各高估 9.9 m（1622→1612.1 m）。不改历史 docs/GDD-refs/m12/final_metrics.py 原文件；修复脚本与重发表由 WP-03 输出到 docs/GDD/canon/final_metrics_fixed.py + world-map-v2.json/md。",
+      "canon": {
+        "missing_c1_angles_deg": [
+          9.87,
+          170.13,
+          189.87,
+          350.13
+        ],
+        "fix_snippet": "for s in (-1,1):\n    for sy in (-1,1): c1_angles.add(math.degrees(math.atan2(sy*30, s*INTERCHANGE))%360)",
+        "interchange_m": 172.409,
+        "corrected_core_to_hub_m_s": {
+          "N": [
+            577.1,
+            34.0
+          ],
+          "NE": [
+            836.1,
+            49.0
+          ],
+          "SE": [
+            836.1,
+            49.0
+          ],
+          "S": [
+            637.1,
+            37.8
+          ],
+          "SW": [
+            776.0,
+            45.3
+          ],
+          "NW": [
+            776.1,
+            45.3
+          ]
+        },
+        "corrected_core_to_c3_m_s": {
+          "N": [
+            1091.5,
+            75.1
+          ],
+          "E": [
+            1003.1,
+            49.8
+          ],
+          "S": [
+            1151.5,
+            78.8
+          ],
+          "W": [
+            943.1,
+            46.1
+          ]
+        },
+        "corrected_hub_pairs_m_s": {
+          "NE<->SW": [
+            1612.1,
+            87.3
+          ],
+          "SE<->NW": [
+            1612.1,
+            87.3
+          ]
+        },
+        "overestimate_6_cells_pct_range": [
+          16.6,
+          27.7
+        ],
+        "overestimate_6_cells_m_range": [
+          138.9,
+          214.9
+        ],
+        "hub_pair_delta_m": -9.9,
+        "ring_laps_s": {
+          "C1": 68.7,
+          "C2": 108.5,
+          "C3": 274.2
+        },
+        "wp03_fixed_script": "docs/GDD/canon/final_metrics_fixed.py",
+        "wp03_outputs": [
+          "docs/GDD/canon/world-map-v2.md",
+          "docs/GDD/canon/world-map-v2.json"
+        ]
+      },
+      "superseded": {
+        "core_to_hub_m_s": {
+          "NE": [
+            975,
+            54.3
+          ],
+          "SE": [
+            1035,
+            58.1
+          ],
+          "SW": [
+            991,
+            58.1
+          ],
+          "NW": [
+            975,
+            54.3
+          ]
+        },
+        "core_to_c3_m_s": {
+          "E": [
+            1218,
+            63.2
+          ],
+          "W": [
+            1158,
+            59.5
+          ]
+        },
+        "hub_pairs_m_s": {
+          "NE<->SW": [
+            1622,
+            87
+          ],
+          "SE<->NW": [
+            1622,
+            87
+          ]
+        }
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD-refs/m12/final_metrics.py",
+          "lines": "50-54",
+          "note": "c1_angles 漏 4 个 E/W 连接角（历史文件不原地改）"
+        },
+        {
+          "path": "docs/GDD-refs/m12/verify_plan.py",
+          "lines": "5-10",
+          "note": "INTERCHANGE=sqrt(RING²−LANES[0]²)=172.409"
+        },
+        {
+          "path": "docs/GDD/06-world-map.md",
+          "lines": "221-246",
+          "note": "§3.4 旧行驶时间表"
+        },
+        {
+          "path": "docs/g0a-refs/m15/REPORT.md",
+          "lines": "128-146,208-215",
+          "note": "§2.6 修正表；§5.1 F14 精确复核"
+        },
+        {
+          "path": "docs/g0a-refs/m15/golden.json",
+          "lines": "travel",
+          "note": "修正后的 core_to_hub / core_to_c3 / hub_pairs 机器可读值"
+        },
+        {
+          "path": "docs/GDD/canon/final_metrics_fixed.py",
+          "lines": "全文件",
+          "note": "WP-03 修复脚本（新增，不改原文件）"
+        }
+      ],
+      "w1_patch": {
+        "required": false,
+        "scope": "文档/世界地图脚本修复（WP-03 已建 canon 修复脚本副本；W1 不改游戏代码）",
+        "items": [
+          "docs/GDD-refs/m12/final_metrics.py 原文件保持不动（证据锚点）；修复版写 docs/GDD/canon/final_metrics_fixed.py",
+          "重发 §3.4 表（6 格 + 2 hub↔hub）；G1 的 ≤15% 偏差门不再误判"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/GDD/canon && python3 final_metrics_fixed.py  # 或按 WP-03 的脚本入口",
+          "python3 -c \"import json;g=json.load(open('docs/g0a-refs/m15/golden.json'));t=g['travel'];assert t['core_to_hub']['NE']['dist_m']==836.1 and t['core_to_c3']['E']['dist_m']==1003.1\""
+        ],
+        "assertions": [
+          "c1 环含 4 个 E/W 连接角；core→hub NE/SE 836.1 m/49.0 s，SW/NW 776.0/776.1 m/45.3 s",
+          "core→C3 E 1003.1 m/49.8 s，W 943.1 m/46.1 s；hub↔hub NE↔SW、SE↔NW 1612.1 m/87.3 s"
+        ]
+      },
+      "owner": "WP-03（docs/GDD/canon/final_metrics_fixed.py + world-map-v2）"
+    },
+    {
+      "id": "D13",
+      "title": "跳过 = 点击 / E（≥2 s）；Tab 保留给 Pulse 全屏",
+      "status": "decided",
+      "source": "B6 CF-30 · docs/g0a-refs/m8/conflicts.json CF-30 · docs/GDD/10-ui-ux.md:169,275 · docs/GDD/16-slice-15min.md:229",
+      "decision": "切片与 1.0 统一：广播字幕跳过 = 点击 / E（播放 ≥2 s 后），不抢空格（空格是手刹/刹停），不用 Tab；Tab 保留给按住展开 Pulse 全屏（m10 §4.1.3 / 10-ui-ux.md:169,244,275,378）。同步改 m8 §4.5（docs/GDD/07-narrative.md:355）与 m11 audio-spec 的 radio_policy.subtitle.advance 文案（Tab 跳过 → 点击/E）。",
+      "canon": {
+        "skip": {
+          "keys": [
+            "click",
+            "E"
+          ],
+          "min_elapsed_s": 2.0,
+          "not_keys": [
+            "Space",
+            "Tab"
+          ]
+        },
+        "tab": "hold Tab = Pulse full-screen (m10 §4.1.3)",
+        "space": "handbrake / stop (unchanged)",
+        "wording_targets": [
+          "docs/GDD/07-narrative.md:355",
+          "docs/GDD/10-ui-ux.md:169,244,275,378",
+          "docs/GDD/11-audio.md:127,525,529,734,758",
+          "docs/GDD/16-slice-15min.md:229,943"
+        ]
+      },
+      "superseded": {
+        "skip_keys": [
+          "Tab"
+        ],
+        "sources": [
+          "docs/GDD/07-narrative.md:355",
+          "docs/GDD-refs/m11/audio-spec.json:385"
+        ]
+      },
+      "affected_files": [
+        {
+          "path": "docs/GDD/07-narrative.md",
+          "lines": "355",
+          "note": "⑤ 任何一集可按 Tab 跳过 → 点击/E（≥2 s）"
+        },
+        {
+          "path": "docs/GDD/10-ui-ux.md",
+          "lines": "169,244,275,378,789,909,1179",
+          "note": "Tab = 按住 Pulse 全屏（保留）"
+        },
+        {
+          "path": "docs/GDD/11-audio.md",
+          "lines": "127,525,529,734,758",
+          "note": "字幕文案 [Tab] 跳过 → 点击/E"
+        },
+        {
+          "path": "docs/GDD/16-slice-15min.md",
+          "lines": "229,943",
+          "note": "2 s 后点击/E 跳过；A13 验收"
+        },
+        {
+          "path": "docs/g0a-refs/m8/conflicts.json",
+          "lines": "CF-30 (CF-29 队列相关)",
+          "note": "CF-30 裁决原文"
+        },
+        {
+          "path": "docs/g0a-refs/m8/slice-contracts.json",
+          "lines": "skip policy",
+          "note": "切片接口合同"
+        }
+      ],
+      "w1_patch": {
+        "required": true,
+        "scope": "W1 输入绑定/验收断言 + 文档文案（W1 实现时按此键位）",
+        "items": [
+          "切片字幕跳过只绑 点击 / E（≥2 s）；Tab 不绑定跳过",
+          "同步 m8 §4.5 与 m11 audio-spec radio_policy.subtitle.advance 文案（历史文档用勘误或 canon 引用，不改已锚定行）",
+          "A13 断言：2 s 后可跳（E/点击，不抢空格）"
+        ]
+      },
+      "acceptance": {
+        "commands": [
+          "cd docs/g0a-refs/m8 && python3 verify_slice_contracts.py && python3 selftest_verifier.py"
+        ],
+        "assertions": [
+          "键位表：跳过 = click/E ≥2 s；Tab = Pulse 全屏；Space 保持手刹",
+          "A13 验收文案与实现一致；grep 全文无“Tab 跳过字幕”残留（历史勘误白名单除外）"
+        ]
+      },
+      "owner": "W1（输入/UI 实现）· WP-02（切片规格）"
+    }
+  ],
+  "w1_patch_summary": [
+    {
+      "file": "src/world/storm.js",
+      "decisions": [
+        "D1"
+      ],
+      "change": "应用 docs/g0a-refs/m14/storm_patch.diff（arm(lead,heading)、P-STORM impactIn、:289 排队重挂、:290 NaN 修复）",
+      "required_for_g0a": true
+    },
+    {
+      "file": "src/slice/firstNightData.js (draft-firstNightData.js 落表)",
+      "decisions": [
+        "D1",
+        "D3",
+        "D4",
+        "D8",
+        "D9"
+      ],
+      "change": "onlineAtStart 加 launch；PULSE.states 重排；LOADOUTS[1].apply 写 inertial modifier；无 wallet/PT；CANON_SCRIPTS 18/20/20/15/75/20",
+      "required_for_g0a": true
+    },
+    {
+      "file": "src/main.js",
+      "decisions": [
+        "D3",
+        "D9"
+      ],
+      "change": "onGridComplete 加 !slice 守卫（:1136-1141）；updateNav 乘切片 inertial modifier（:1452/:1462）",
+      "required_for_g0a": true
+    },
+    {
+      "file": "src/slice/*.js（pulse/delivery/rescue/sliceUi 等）",
+      "decisions": [
+        "D1",
+        "D4",
+        "D7",
+        "D10",
+        "D13"
+      ],
+      "change": "B3 时间线黄金重跑；states 顺序；hardStop 1080 口径；A10 从 load>LOSS 起 1.8×；跳过=点击/E",
+      "required_for_g0a": true
+    },
+    {
+      "file": "docs/GDD-refs/m8/narrative-data.json",
+      "decisions": [
+        "D8"
+      ],
+      "change": "radio.PA-102.dur 25→18；slice.voSeconds 150→168（若原地改需同步 m8 verify 锚点）",
+      "required_for_g0a": false
+    },
+    {
+      "file": "docs/GDD/canon/final_metrics_fixed.py + world-map-v2.*",
+      "decisions": [
+        "D12",
+        "D11"
+      ],
+      "change": "WP-03：补 4 个 E/W 连接角并重发 §3.4；2AA face≤691.0 m 与 980 m 修复版",
+      "required_for_g0a": false
+    },
+    {
+      "file": "docs/g0a-refs/m12/g0_check.py",
+      "decisions": [
+        "D1"
+      ],
+      "change": "A8.1/A8.2 期望值更新为 B3；A12.2 film 数值按真实 local() 积分口径",
+      "required_for_g0a": false
+    },
+    {
+      "file": "docs/GDD/16-slice-15min.md / SLICE-PLAN.md",
+      "decisions": [
+        "D1",
+        "D7",
+        "D10",
+        "D11"
+      ],
+      "change": "历史正文不改；只追加勘误或在 canon 页落地（16-slice:1112 / SLICE-PLAN:231-232 已追加 D1 勘误）",
+      "required_for_g0a": false
+    }
+  ],
+  "verification_commands": [
+    "cd docs/g0a-refs/m14 && python3 run_b3.py",
+    "cd docs/g0a-refs/m7 && python3 model/run_golden.py && python3 model/selftest.py",
+    "cd docs/g0a-refs/m1 && python3 build_golden.py && python3 selftest.py",
+    "cd docs/g0a-refs/m8 && python3 verify_slice_contracts.py && python3 selftest_verifier.py",
+    "cd docs/g0a-refs/m15 && python3 verify_world.py && python3 selftest.py",
+    "cd docs/g0a-refs/m12 && python3 crosscheck.py && python3 g0_check.py && python3 schedule.py && python3 selftest.py",
+    "cd docs/GDD/canon && python3 final_metrics_fixed.py  # WP-03 修复脚本"
+  ]
+}

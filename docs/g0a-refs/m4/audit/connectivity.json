@@ -1,0 +1,117 @@
+{
+ "tol_m": 0.0,
+ "rows": [
+  {
+   "file": "npc_carry_engineer_lod0.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_carry_engineer_lod1.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_carry_miner_lod0.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_carry_miner_lod1.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_point_engineer_lod0.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_point_engineer_lod1.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_point_miner_lod0.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_point_miner_lod1.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_stand_engineer_lod0.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_stand_engineer_lod1.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_stand_miner_lod0.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_stand_miner_lod1.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_wave_engineer_lod0.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_wave_engineer_lod1.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_wave_miner_lod0.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  },
+  {
+   "file": "npc_wave_miner_lod1.glb",
+   "parts": 3,
+   "clusters": 1,
+   "largest": 3,
+   "stray": []
+  }
+ ]
+}

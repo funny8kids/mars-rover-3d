@@ -1,0 +1,247 @@
+{
+ "calibration": [
+  {
+   "name": "给温室的第一场雨",
+   "P": 238.1,
+   "n": 3,
+   "authored": 95,
+   "implied_avg_ms": 2.51,
+   "gen_limit": 44,
+   "ratio_gen_authored": 0.463,
+   "never_tighter": true
+  },
+  {
+   "name": "夜班来信",
+   "P": 257.8,
+   "n": 4,
+   "authored": 108,
+   "implied_avg_ms": 2.39,
+   "gen_limit": 47,
+   "ratio_gen_authored": 0.435,
+   "never_tighter": true
+  },
+  {
+   "name": "最后一枚陀螺仪",
+   "P": 503.6,
+   "n": 5,
+   "authored": 125,
+   "implied_avg_ms": 4.03,
+   "gen_limit": 73,
+   "ratio_gen_authored": 0.584,
+   "never_tighter": true
+  },
+  {
+   "name": "深井矿石回收",
+   "P": 566.0,
+   "n": 3,
+   "authored": 112,
+   "implied_avg_ms": 5.05,
+   "gen_limit": 76,
+   "ratio_gen_authored": 0.679,
+   "never_tighter": true
+  },
+  {
+   "name": "风暴转运",
+   "P": 989.9,
+   "n": 4,
+   "authored": 138,
+   "implied_avg_ms": 7.17,
+   "gen_limit": 120,
+   "ratio_gen_authored": 0.87,
+   "never_tighter": true
+  }
+ ],
+ "simulation": {
+  "rules_total": 489,
+  "rules_by_act": {
+   "1": 219,
+   "2": 437,
+   "3": 489
+  },
+  "pair_modifier_families": 901,
+  "adjacent_same_verb_by_act": {
+   "1": 81.5,
+   "2": 60.7,
+   "3": 53.6
+  },
+  "adjacent_same_verb_target_by_act": {
+   "1": 29.6,
+   "2": 25.0,
+   "3": 28.6
+  },
+  "rules_by_verb": {
+   "scan": 84,
+   "dock": 83,
+   "collect": 15,
+   "haul": 147,
+   "shift": 25,
+   "repair": 52,
+   "storm": 25,
+   "escort": 18,
+   "drift": 4,
+   "df": 36
+  },
+  "rules_by_mod": {
+   "N": 74,
+   "NIGHT": 79,
+   "CHAIN": 36,
+   "QUIET": 41,
+   "RUSH": 59,
+   "OFFLINE": 9,
+   "PRECISE": 21,
+   "FRAGILE": 26,
+   "STYLE": 6,
+   "STORM": 60,
+   "BLIND": 49,
+   "INTACT": 29
+  },
+  "rules_by_tone": {
+   "ye": 68,
+   "city": 94,
+   "an": 59,
+   "depA": 32,
+   "qiao": 44,
+   "depC": 24,
+   "lin": 53,
+   "mo": 29,
+   "mira": 34,
+   "depB": 26,
+   "depD": 26
+  },
+  "rule_pool_instantiations": 2412,
+  "sols": 84,
+  "offers_total": 252,
+  "offers_anchor": 36,
+  "offers_procedural": 216,
+  "distinct_rules_used": 176,
+  "max_rule_repeat": 4,
+  "rules_used_once_pct": 82.4,
+  "rule_repeat_rate_pct": 18.5,
+  "board_pairwise_diversity_pass_pct": 100.0,
+  "boards_with_duplicate_verb_pct": 0.0,
+  "same_verb_adjacent_sol_pct": 65.1,
+  "cooldown_violations": 0,
+  "reward_min": 306,
+  "reward_max": 1459,
+  "reward_median": 647,
+  "reward_mean": 720.3,
+  "by_act": {
+   "1": {
+    "offers": 84,
+    "procedural": 72,
+    "anchor": 12,
+    "avg_modifiers": 0.39,
+    "median_reward": 517,
+    "verbs": {
+     "repair": 12,
+     "dock": 13,
+     "haul": 18,
+     "collect": 7,
+     "shift": 8,
+     "scan": 14
+    },
+    "mods": {
+     "N": 44,
+     "CHAIN": 7,
+     "FRAGILE": 3,
+     "NIGHT": 8,
+     "QUIET": 6,
+     "PRECISE": 2,
+     "STYLE": 1,
+     "RUSH": 1
+    },
+    "slots": {
+     "anchor": 12,
+     "standard": 28,
+     "stretch": 28,
+     "story": 16
+    }
+   },
+   "2": {
+    "offers": 84,
+    "procedural": 72,
+    "anchor": 12,
+    "avg_modifiers": 0.72,
+    "median_reward": 662,
+    "verbs": {
+     "haul": 11,
+     "escort": 6,
+     "collect": 7,
+     "drift": 2,
+     "df": 12,
+     "dock": 10,
+     "scan": 8,
+     "repair": 5,
+     "storm": 6,
+     "shift": 5
+    },
+    "mods": {
+     "RUSH": 11,
+     "INTACT": 4,
+     "N": 20,
+     "FRAGILE": 6,
+     "STYLE": 2,
+     "NIGHT": 14,
+     "QUIET": 4,
+     "PRECISE": 2,
+     "STORM": 4,
+     "BLIND": 3,
+     "CHAIN": 2
+    },
+    "slots": {
+     "anchor": 12,
+     "standard": 28,
+     "stretch": 28,
+     "story": 16
+    }
+   },
+   "3": {
+    "offers": 84,
+    "procedural": 72,
+    "anchor": 12,
+    "avg_modifiers": 0.76,
+    "median_reward": 848,
+    "verbs": {
+     "repair": 8,
+     "haul": 6,
+     "escort": 8,
+     "scan": 9,
+     "storm": 11,
+     "collect": 3,
+     "dock": 8,
+     "df": 9,
+     "drift": 5,
+     "shift": 5
+    },
+    "mods": {
+     "PRECISE": 2,
+     "NIGHT": 13,
+     "N": 17,
+     "BLIND": 6,
+     "STORM": 5,
+     "QUIET": 5,
+     "STYLE": 5,
+     "CHAIN": 5,
+     "RUSH": 10,
+     "INTACT": 4
+    },
+    "slots": {
+     "anchor": 12,
+     "standard": 28,
+     "stretch": 28,
+     "story": 16
+    }
+   }
+  },
+  "storm_offers": 9,
+  "blind_offers": 9,
+  "night_offers": 35
+ },
+ "baseline_current_contracts_js": {
+  "templates": 4,
+  "offers": 252,
+  "distinct_templates_used": 4,
+  "template_repeat_pct": 98.4,
+  "max_template_repeat": 63
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "npc": {
+  "match": "^npc_",
+  "maxTris": 12000,
+  "maxVerts": 18000,
+  "maxKB": 2048,
+  "maxResPx": 1024,
+  "maxMats": 8,
+  "maxImgMB": 4
+ },
+ "npc_ref": {
+  "match": "^(astronaut|optimus_bot)$",
+  "maxTris": 12000,
+  "maxVerts": 18000,
+  "maxKB": 2048,
+  "maxResPx": 1024,
+  "maxMats": 8,
+  "maxImgMB": 4
+ },
+ "prop_kit": {
+  "match": ".*",
+  "maxTris": 12000,
+  "maxVerts": 18000,
+  "maxKB": 2048,
+  "maxResPx": 1024,
+  "maxMats": 8,
+  "maxImgMB": 4
+ }
+}

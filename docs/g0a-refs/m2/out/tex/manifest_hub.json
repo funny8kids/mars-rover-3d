@@ -1,0 +1,676 @@
+{
+ "fields": {
+  "hub_wall": {
+   "maps": {
+    "basecolor": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_wall_col.png",
+    "rough": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_wall_rgh.png",
+    "normal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_wall_nrm.png"
+   },
+   "u_m": 1.2,
+   "v_m": 1.2
+  },
+  "hub_deck": {
+   "maps": {
+    "basecolor": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_deck_col.png",
+    "rough": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_deck_rgh.png",
+    "normal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_deck_nrm.png"
+   },
+   "u_m": 0.75,
+   "v_m": 0.75
+  },
+  "hub_steel": {
+   "maps": {
+    "basecolor": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_steel_col.png",
+    "rough": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_steel_rgh.png",
+    "normal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_steel_nrm.png"
+   },
+   "u_m": 0.5,
+   "v_m": 0.5
+  }
+ },
+ "atlas": {
+  "screen_main": [
+   0.0,
+   0.609375,
+   0.458333,
+   1.0
+  ],
+  "screen_side": [
+   0.458333,
+   0.75,
+   0.708333,
+   1.0
+  ],
+  "pips": [
+   0.708333,
+   0.875,
+   0.958333,
+   1.0
+  ],
+  "screen_status": [
+   0.0,
+   0.28125,
+   0.625,
+   0.609375
+  ],
+  "sign_header": [
+   0.0,
+   0.03125,
+   0.875,
+   0.28125
+  ],
+  "blade": [
+   0.625,
+   0.421875,
+   1.0,
+   0.609375
+  ],
+  "image": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m2/out/tex/hub_screen.png",
+  "px": [
+   384,
+   256
+  ],
+  "margin_px": 6
+ },
+ "text_audit": [
+  {
+   "region": "screen_main",
+   "text": "CITY PULSE",
+   "x": 6,
+   "y": 4,
+   "size": 15,
+   "width_px": 97.0,
+   "right_px": 103.0,
+   "bbox": [
+    6,
+    7,
+    103,
+    18
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "SOL 012",
+   "x": 129.0,
+   "y": 8,
+   "size": 9,
+   "width_px": 41.0,
+   "right_px": 170.0,
+   "bbox": [
+    129,
+    10,
+    170,
+    17
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "GRID",
+   "x": 6,
+   "y": 27,
+   "size": 9,
+   "width_px": 24.0,
+   "right_px": 30.0,
+   "bbox": [
+    6,
+    29,
+    30,
+    36
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "6/6",
+   "x": 155.0,
+   "y": 27,
+   "size": 9,
+   "width_px": 15.0,
+   "right_px": 170.0,
+   "bbox": [
+    155,
+    29,
+    170,
+    36
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "WATER",
+   "x": 6,
+   "y": 41,
+   "size": 9,
+   "width_px": 36.0,
+   "right_px": 42.0,
+   "bbox": [
+    6,
+    43,
+    42,
+    50
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "72%",
+   "x": 149.0,
+   "y": 41,
+   "size": 9,
+   "width_px": 21.0,
+   "right_px": 170.0,
+   "bbox": [
+    149,
+    43,
+    170,
+    50
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "O2",
+   "x": 6,
+   "y": 55,
+   "size": 9,
+   "width_px": 14.0,
+   "right_px": 20.0,
+   "bbox": [
+    6,
+    57,
+    20,
+    64
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "96%",
+   "x": 149.0,
+   "y": 55,
+   "size": 9,
+   "width_px": 21.0,
+   "right_px": 170.0,
+   "bbox": [
+    149,
+    57,
+    170,
+    64
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "HEAT",
+   "x": 6,
+   "y": 69,
+   "size": 9,
+   "width_px": 27.0,
+   "right_px": 33.0,
+   "bbox": [
+    6,
+    71,
+    34,
+    78
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "41C",
+   "x": 151.0,
+   "y": 69,
+   "size": 9,
+   "width_px": 19.0,
+   "right_px": 170.0,
+   "bbox": [
+    151,
+    71,
+    170,
+    78
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "TRUST",
+   "x": 6,
+   "y": 83,
+   "size": 9,
+   "width_px": 32.0,
+   "right_px": 38.0,
+   "bbox": [
+    6,
+    85,
+    39,
+    92
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_main",
+   "text": "64",
+   "x": 158.0,
+   "y": 83,
+   "size": 9,
+   "width_px": 12.0,
+   "right_px": 170.0,
+   "bbox": [
+    158,
+    85,
+    170,
+    92
+   ],
+   "region_px": [
+    0,
+    0,
+    176,
+    100
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_side",
+   "text": "SECTOR B",
+   "x": 182,
+   "y": 3,
+   "size": 11,
+   "width_px": 61.0,
+   "right_px": 243.0,
+   "bbox": [
+    182,
+    6,
+    243,
+    14
+   ],
+   "region_px": [
+    176,
+    0,
+    272,
+    64
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_side",
+   "text": "ICE CORE  3/4",
+   "x": 182,
+   "y": 21,
+   "size": 8,
+   "width_px": 62.0,
+   "right_px": 244.0,
+   "bbox": [
+    182,
+    23,
+    244,
+    30
+   ],
+   "region_px": [
+    176,
+    0,
+    272,
+    64
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_side",
+   "text": "STORM ETA 42m",
+   "x": 182,
+   "y": 41,
+   "size": 8,
+   "width_px": 74.0,
+   "right_px": 256.0,
+   "bbox": [
+    182,
+    43,
+    256,
+    49
+   ],
+   "region_px": [
+    176,
+    0,
+    272,
+    64
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_status",
+   "text": "RELAY STATUS",
+   "x": 6,
+   "y": 104,
+   "size": 14,
+   "width_px": 118.0,
+   "right_px": 124.0,
+   "bbox": [
+    6,
+    107,
+    124,
+    117
+   ],
+   "region_px": [
+    0,
+    100,
+    240,
+    184
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_status",
+   "text": "19:40",
+   "x": 202.0,
+   "y": 108,
+   "size": 10,
+   "width_px": 32.0,
+   "right_px": 234.0,
+   "bbox": [
+    202,
+    111,
+    234,
+    118
+   ],
+   "region_px": [
+    0,
+    100,
+    240,
+    184
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_status",
+   "text": "GRID 6/6 ONLINE",
+   "x": 16,
+   "y": 129,
+   "size": 9,
+   "width_px": 84.0,
+   "right_px": 100.0,
+   "bbox": [
+    16,
+    131,
+    100,
+    138
+   ],
+   "region_px": [
+    0,
+    100,
+    240,
+    184
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_status",
+   "text": "STORM FRONT 42 min",
+   "x": 16,
+   "y": 142,
+   "size": 9,
+   "width_px": 110.0,
+   "right_px": 126.0,
+   "bbox": [
+    16,
+    143,
+    126,
+    151
+   ],
+   "region_px": [
+    0,
+    100,
+    240,
+    184
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_status",
+   "text": "ICE CORE 3/4",
+   "x": 16,
+   "y": 155,
+   "size": 9,
+   "width_px": 65.0,
+   "right_px": 81.0,
+   "bbox": [
+    16,
+    157,
+    81,
+    164
+   ],
+   "region_px": [
+    0,
+    100,
+    240,
+    184
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "screen_status",
+   "text": "RESCUE K-01 EN ROUTE",
+   "x": 16,
+   "y": 168,
+   "size": 9,
+   "width_px": 119.0,
+   "right_px": 135.0,
+   "bbox": [
+    16,
+    170,
+    135,
+    177
+   ],
+   "region_px": [
+    0,
+    100,
+    240,
+    184
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "sign_header",
+   "text": "PLAZA",
+   "x": 54,
+   "y": 197,
+   "size": 26,
+   "width_px": 95.0,
+   "right_px": 149.0,
+   "bbox": [
+    54,
+    203,
+    149,
+    222
+   ],
+   "region_px": [
+    0,
+    184,
+    336,
+    248
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "sign_header",
+   "text": "RELAY CONTROL",
+   "x": 154,
+   "y": 193,
+   "size": 18,
+   "width_px": 165.0,
+   "right_px": 319.0,
+   "bbox": [
+    154,
+    197,
+    319,
+    210
+   ],
+   "region_px": [
+    0,
+    184,
+    336,
+    248
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "sign_header",
+   "text": "WATER / POWER / OXYGEN",
+   "x": 154,
+   "y": 222,
+   "size": 11,
+   "width_px": 165.0,
+   "right_px": 319.0,
+   "bbox": [
+    154,
+    225,
+    319,
+    234
+   ],
+   "region_px": [
+    0,
+    184,
+    336,
+    248
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "blade",
+   "text": "RELAY",
+   "x": 250,
+   "y": 106,
+   "size": 20,
+   "width_px": 71.0,
+   "right_px": 321.0,
+   "bbox": [
+    250,
+    110,
+    322,
+    125
+   ],
+   "region_px": [
+    240,
+    100,
+    384,
+    148
+   ],
+   "margin": 6,
+   "ok": true
+  },
+  {
+   "region": "blade",
+   "text": "EAST ARCADE >",
+   "x": 250,
+   "y": 128,
+   "size": 10,
+   "width_px": 89.0,
+   "right_px": 339.0,
+   "bbox": [
+    250,
+    131,
+    339,
+    138
+   ],
+   "region_px": [
+    240,
+    100,
+    384,
+    148
+   ],
+   "margin": 6,
+   "ok": true
+  }
+ ],
+ "text_audit_ok": true
+}

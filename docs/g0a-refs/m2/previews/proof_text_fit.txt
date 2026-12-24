@@ -1,0 +1,33 @@
+== atlas text audit (out/tex/manifest_hub.json) ==
+region         text                      size    px_w   right  limit ok
+screen_main    CITY PULSE                  15    97.0   103.0    170 OK
+screen_main    SOL 012                      9    41.0   170.0    170 OK
+screen_main    GRID                         9    24.0    30.0    170 OK
+screen_main    6/6                          9    15.0   170.0    170 OK
+screen_main    WATER                        9    36.0    42.0    170 OK
+screen_main    72%                          9    21.0   170.0    170 OK
+screen_main    O2                           9    14.0    20.0    170 OK
+screen_main    96%                          9    21.0   170.0    170 OK
+screen_main    HEAT                         9    27.0    33.0    170 OK
+screen_main    41C                          9    19.0   170.0    170 OK
+screen_main    TRUST                        9    32.0    38.0    170 OK
+screen_main    64                           9    12.0   170.0    170 OK
+screen_side    SECTOR B                    11    61.0   243.0    266 OK
+screen_side    ICE CORE  3/4                8    62.0   244.0    266 OK
+screen_side    STORM ETA 42m                8    74.0   256.0    266 OK
+screen_status  RELAY STATUS                14   118.0   124.0    234 OK
+screen_status  19:40                       10    32.0   234.0    234 OK
+screen_status  GRID 6/6 ONLINE              9    84.0   100.0    234 OK
+screen_status  STORM FRONT 42 min           9   110.0   126.0    234 OK
+screen_status  ICE CORE 3/4                 9    65.0    81.0    234 OK
+screen_status  RESCUE K-01 EN ROUTE         9   119.0   135.0    234 OK
+sign_header    PLAZA                       26    95.0   149.0    330 OK
+sign_header    RELAY CONTROL               18   165.0   319.0    330 OK
+sign_header    WATER / POWER / OXYGEN      11   165.0   319.0    330 OK
+blade          RELAY                       20    71.0   321.0    378 OK
+blade          EAST ARCADE >               10    89.0   339.0    378 OK
+text_audit_ok=True strings=26 margin_px=6
+render header    projected plate x[53..646] w=593 px, y[374..485] h=111 px; text ink x[77..616] y[398..461]
+            right-most text ink is 30 px = 5.1% inside the plate's right edge (atlas: text ends at 319/336 = 94.9%, 17 px margin; measured ink starts at +24 px, which is the measurement inset cutting the ring mark)
+render lightbox  projected plate x[18..681] w=663 px, y[351..508] h=157 px; text ink x[42..657] y[375..484]
+            right-most text ink is 24 px = 3.6% inside the plate's right edge (atlas: text ends at 319/336 = 94.9%, 17 px margin; measured ink starts at +24 px, which is the measurement inset cutting the ring mark)

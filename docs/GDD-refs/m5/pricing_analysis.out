@@ -1,0 +1,37 @@
+25 comps with price+playtime
+corr(price, median_min) = 0.17
+corr(price, log median) = 0.22
+OLS: price = 7.72 + 2.65*ln(median_min); price at 540 min = $24.42, at 1500 min = $27.13
+SEASON: A letter to the future     $24.99  med  102  avg   96  rev   2129  93
+A Short Hike                       $ 7.99  med  103  avg  186  rev  23289  99
+Lake                               $19.99  med  138  avg  174  rev   6086  87
+Terraformers                       $19.99  med  163  avg  460  rev   3806  88
+Aven Colony                        $29.99  med  169  avg  255  rev   2821  72
+art of rally                       $24.99  med  212  avg  412  rev   6815  92
+The Invincible                     $29.99  med  223  avg  330  rev  14614  87
+Mars Horizon                       $19.99  med  236  avg  236  rev   3108  84
+Jalopy                             $14.99  med  238  avg  867  rev  11461  76
+Firewatch                          $19.99  med  243  avg  325  rev 100580  91
+Outer Wilds                        $24.99  med  244  avg  757  rev 112371  96
+Sable                              $24.99  med  269  avg  445  rev   6612  86
+Pacific Drive                      $29.99  med  275  avg  830  rev  27649  83
+TOEM: A Photo Adventure            $19.99  med  282  avg  248  rev  13326  99
+Mars First Logistics               $19.99  med  307  avg  398  rev   3918  95
+The Long Drive                     $15.99  med  313  avg  859  rev  57293  88
+Per Aspera                         $29.99  med  313  avg  532  rev   5831  76
+Keep Driving                       $17.99  med  328  avg  618  rev   6927  94
+Umurangi Generation                $14.99  med  339  avg  339  rev   1246  91
+The Crust                          $31.99  med  367  avg  747  rev   4897  77
+Deliver Us Mars                    $29.99  med  427  avg  427  rev   3101  75
+Planetbase                         $14.99  med  451  avg  602  rev  10531  80
+Surviving Mars: Relaunched         $39.99  med  802  avg  801  rev   2746  57
+My Summer Car                      $14.99  med  942  avg 2778  rev 120382  95
+The Colonists                      $24.99  med 1270  avg 1270  rev   1257  85
+band $0-10: n=1 median-of-medians 103 min
+band $10-18: n=6 median-of-medians 334 min
+band $18-25: n=11 median-of-medians 243 min
+band $25-32: n=6 median-of-medians 294 min
+band $33-50: n=1 median-of-medians 802 min
+dollar per hour (median): median of price/(median_min/60) = $4.9
+dollar per hour (avg): median of price/(avg_min/60) = $3.0
+corr(log reviews, log median) = -0.04

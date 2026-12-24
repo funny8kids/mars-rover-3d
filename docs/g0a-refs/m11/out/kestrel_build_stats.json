@@ -1,0 +1,115 @@
+{
+ "meshes": {
+  "KS2_shell": {
+   "tris": 9188,
+   "verts": 4922,
+   "emin": [
+    -0.7750000357627869,
+    -1.2999999523162842,
+    0.03700000047683716
+   ],
+   "emax": [
+    0.7750000357627869,
+    1.3000000715255737,
+    1.5
+   ]
+  },
+  "KS2_chassis": {
+   "tris": 7704,
+   "verts": 4064,
+   "emin": [
+    -1.003999948501587,
+    -1.425811529159546,
+    0.17999999225139618
+   ],
+   "emax": [
+    1.003999948501587,
+    1.4364503622055054,
+    1.6267247200012207
+   ]
+  }
+ },
+ "mat_tris": {
+  "KS2_shell": {
+   "sol_graphite": 2976,
+   "sol_ivory": 1756,
+   "sol_alloy": 1528,
+   "sol_orange": 1056,
+   "sol_seal": 656,
+   "sol_stripe": 264,
+   "sol_cell": 240,
+   "sol_brake": 220,
+   "sol_glass": 184,
+   "sol_link": 176,
+   "sol_lamp": 132
+  },
+  "KS2_chassis": {
+   "sol_alloy": 3888,
+   "sol_graphite": 1720,
+   "sol_ivory": 1072,
+   "sol_seal": 464,
+   "sol_orange": 352,
+   "sol_boost": 120,
+   "sol_nav": 88
+  },
+  "KS2_wheel": {
+   "sol_tyre": 4160,
+   "sol_alloy": 1288,
+   "sol_seal": 640,
+   "sol_graphite": 456
+  }
+ },
+ "prim_slots": {
+  "KS2_shell": 11,
+  "KS2_chassis": 7
+ },
+ "wheel": {
+  "tris": 6544,
+  "verts": 3456,
+  "emin": [
+   -0.13220633566379547,
+   -0.45922979712486267,
+   -0.45922979712486267
+  ],
+  "emax": [
+   0.15800000727176666,
+   0.45922979712486267,
+   0.4592297673225403
+  ]
+ },
+ "shell_bbox_min": [
+  -0.7750000357627869,
+  -1.2999999523162842,
+  0.03700000047683716
+ ],
+ "shell_bbox_max": [
+  0.7750000357627869,
+  1.3000000715255737,
+  1.5
+ ],
+ "shell_dims_xyz": [
+  1.5500000715255737,
+  2.600000023841858,
+  1.4629999995231628
+ ],
+ "materials": [
+  "sol_alloy",
+  "sol_boost",
+  "sol_brake",
+  "sol_cell",
+  "sol_glass",
+  "sol_graphite",
+  "sol_ivory",
+  "sol_lamp",
+  "sol_link",
+  "sol_nav",
+  "sol_orange",
+  "sol_seal",
+  "sol_stripe",
+  "sol_tyre"
+ ],
+ "tris_unique_meshes": 23436,
+ "tris_in_scene_instanced": 43068,
+ "verts_unique_meshes": 12442,
+ "glb_bytes": 458296
+}

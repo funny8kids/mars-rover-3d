@@ -1,0 +1,146 @@
+[
+ {
+  "file": "crane_lod0_crane_close.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 763280,
+  "sha256": "12b05fddc07207e3",
+  "mean_luma": 70.9,
+  "subject_luma": 101.3,
+  "subject_frac_w": 0.999,
+  "subject_frac_h": 0.752,
+  "warm_frac": 0.451,
+  "nonblank": true
+ },
+ {
+  "file": "crane_lod0_crane_front.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 669586,
+  "sha256": "5674b303f9b14e0e",
+  "mean_luma": 65.9,
+  "subject_luma": 123.5,
+  "subject_frac_w": 0.924,
+  "subject_frac_h": 0.285,
+  "warm_frac": 0.238,
+  "nonblank": true
+ },
+ {
+  "file": "crane_lod0_crane_threeq.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 691340,
+  "sha256": "7ba56d9c84d2fb3d",
+  "mean_luma": 65.7,
+  "subject_luma": 114.9,
+  "subject_frac_w": 0.816,
+  "subject_frac_h": 0.313,
+  "warm_frac": 0.159,
+  "nonblank": true
+ },
+ {
+  "file": "crane_lod0_palette_crane_threeq.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 674284,
+  "sha256": "e89f53a6eed704b0",
+  "mean_luma": 60.5,
+  "subject_luma": 66.5,
+  "subject_frac_w": 0.816,
+  "subject_frac_h": 0.313,
+  "warm_frac": 0.206,
+  "nonblank": true
+ },
+ {
+  "file": "crane_lod1_crane_front.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 661123,
+  "sha256": "637cc7cc3c9c17d8",
+  "mean_luma": 66.9,
+  "subject_luma": 132.8,
+  "subject_frac_w": 0.924,
+  "subject_frac_h": 0.286,
+  "warm_frac": 0.171,
+  "nonblank": true
+ },
+ {
+  "file": "crane_lod1_crane_threeq.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 680651,
+  "sha256": "20fbf5c3bbc06ee9",
+  "mean_luma": 66.7,
+  "subject_luma": 122.3,
+  "subject_frac_w": 0.816,
+  "subject_frac_h": 0.313,
+  "warm_frac": 0.108,
+  "nonblank": true
+ },
+ {
+  "file": "old_crane_crane_close.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 714927,
+  "sha256": "3eecb3bb8fca9c32",
+  "mean_luma": 69.0,
+  "subject_luma": 109.3,
+  "subject_frac_w": 0.999,
+  "subject_frac_h": 0.669,
+  "warm_frac": 0.004,
+  "nonblank": true
+ },
+ {
+  "file": "old_crane_crane_front.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 639064,
+  "sha256": "c859fd03aebae810",
+  "mean_luma": 62.7,
+  "subject_luma": 107.3,
+  "subject_frac_w": 0.936,
+  "subject_frac_h": 0.279,
+  "warm_frac": 0.029,
+  "nonblank": true
+ },
+ {
+  "file": "old_crane_crane_threeq.png",
+  "size": [
+   700,
+   860
+  ],
+  "mode": "RGBA",
+  "bytes": 643417,
+  "sha256": "cfdbe99bba7c0b75",
+  "mean_luma": 62.3,
+  "subject_luma": 100.3,
+  "subject_frac_w": 0.824,
+  "subject_frac_h": 0.294,
+  "warm_frac": 0.031,
+  "nonblank": true
+ }
+]

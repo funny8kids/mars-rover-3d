@@ -1,0 +1,400 @@
+{
+ "schema": "rsb.signs_audit.after.v1",
+ "atlas": {
+  "file": "signs_atlas_2048.png",
+  "width": 2048,
+  "height": 2048,
+  "png_bytes": 3557571,
+  "raw_rgba_bytes": 16777216,
+  "bc7_bytes": 4194304,
+  "sha256": "74cf67ceea8e0252af4b84d38e5fe49de125a8845abf93d37a0297b8dc0eed68",
+  "entries": 9,
+  "hardware_swatches": 6
+ },
+ "assets": {
+  "sign_panel.glb": {
+   "file": "sign_panel.glb",
+   "bytes": 3737168,
+   "sha256": "1955fec29496368f7cfaf24df6e387e69cbd29b1b1e359b03e12b744694bebf8",
+   "kb": 3649.6,
+   "tris": 2520,
+   "verts": 5092,
+   "primitives": 1,
+   "meshes": 1,
+   "nodes": 2,
+   "materials": 1,
+   "material_names": [
+    "sign_panel"
+   ],
+   "images": 1,
+   "image_detail": [
+    {
+     "w": 2048,
+     "h": 2048,
+     "fmt": "png",
+     "bytes": 3557571,
+     "sha256": "74cf67ceea8e0252af4b84d38e5fe49de125a8845abf93d37a0297b8dc0eed68"
+    }
+   ],
+   "img_bytes": 3557571,
+   "tex_px": 4194304,
+   "raw_rgba_mb": 16.777,
+   "max_res_px": 2048,
+   "draw_calls": 1,
+   "double_sided": false,
+   "emissive": true,
+   "emissive_factor": [
+    1,
+    1,
+    1
+   ],
+   "emissive_tex_equals_base_tex": true,
+   "base_texture_source": 0,
+   "emissive_texture_source": 0,
+   "metallic": 0.1599999964237213,
+   "roughness": 0.4399999976158142,
+   "uv_min": [
+    0.0,
+    9.6e-05
+   ],
+   "uv_max": [
+    1.0,
+    1.0
+   ],
+   "uv_loops": 5092,
+   "bounds": {
+    "x": [
+     -4.0265,
+     4.0265
+    ],
+    "y": [
+     -0.945,
+     0.7176
+    ],
+    "z": [
+     -0.5704,
+     -0.0
+    ]
+   },
+   "uv_audit": {
+    "loops": 5092,
+    "loops_inside_manifest_rects": 5092,
+    "all_inside": true,
+    "hits": {
+     "hw:metal_dark": 2492,
+     "hw:back_plate": 192,
+     "hw:gasket": 492,
+     "district_cargo:zh": 4,
+     "hw:paint_warm": 1008,
+     "hw:steel_trim": 712,
+     "hw:hazard": 192
+    },
+    "face_rect_hits": {
+     "district_cargo:zh": 4
+    }
+   }
+  },
+  "sign_panel_en.glb": {
+   "file": "sign_panel_en.glb",
+   "bytes": 3737176,
+   "sha256": "b49d292b4c840674a871118a4691188ef40a5bc9119f43aba8782dc1f836abb7",
+   "kb": 3649.6,
+   "tris": 2520,
+   "verts": 5092,
+   "primitives": 1,
+   "meshes": 1,
+   "nodes": 2,
+   "materials": 1,
+   "material_names": [
+    "sign_panel"
+   ],
+   "images": 1,
+   "image_detail": [
+    {
+     "w": 2048,
+     "h": 2048,
+     "fmt": "png",
+     "bytes": 3557571,
+     "sha256": "74cf67ceea8e0252af4b84d38e5fe49de125a8845abf93d37a0297b8dc0eed68"
+    }
+   ],
+   "img_bytes": 3557571,
+   "tex_px": 4194304,
+   "raw_rgba_mb": 16.777,
+   "max_res_px": 2048,
+   "draw_calls": 1,
+   "double_sided": false,
+   "emissive": true,
+   "emissive_factor": [
+    1,
+    1,
+    1
+   ],
+   "emissive_tex_equals_base_tex": true,
+   "base_texture_source": 0,
+   "emissive_texture_source": 0,
+   "metallic": 0.1599999964237213,
+   "roughness": 0.4399999976158142,
+   "uv_min": [
+    0.0,
+    0.068455
+   ],
+   "uv_max": [
+    1.0,
+    1.0
+   ],
+   "uv_loops": 5092,
+   "bounds": {
+    "x": [
+     -4.0265,
+     4.0265
+    ],
+    "y": [
+     -0.945,
+     0.7176
+    ],
+    "z": [
+     -0.5704,
+     -0.0
+    ]
+   },
+   "uv_audit": {
+    "loops": 5092,
+    "loops_inside_manifest_rects": 5092,
+    "all_inside": true,
+    "hits": {
+     "hw:metal_dark": 2492,
+     "hw:back_plate": 192,
+     "hw:gasket": 492,
+     "district_cargo:en": 4,
+     "hw:paint_warm": 1008,
+     "hw:steel_trim": 712,
+     "hw:hazard": 192
+    },
+    "face_rect_hits": {
+     "district_cargo:en": 4
+    }
+   }
+  },
+  "storm_panel.glb": {
+   "file": "storm_panel.glb",
+   "bytes": 3737300,
+   "sha256": "84b00122effe9b5fb71fa7f5fa2962342711f3a6b8d6f36ad8c1059738ed5ade",
+   "kb": 3649.7,
+   "tris": 2520,
+   "verts": 5096,
+   "primitives": 1,
+   "meshes": 1,
+   "nodes": 2,
+   "materials": 1,
+   "material_names": [
+    "sign_panel"
+   ],
+   "images": 1,
+   "image_detail": [
+    {
+     "w": 2048,
+     "h": 2048,
+     "fmt": "png",
+     "bytes": 3557571,
+     "sha256": "74cf67ceea8e0252af4b84d38e5fe49de125a8845abf93d37a0297b8dc0eed68"
+    }
+   ],
+   "img_bytes": 3557571,
+   "tex_px": 4194304,
+   "raw_rgba_mb": 16.777,
+   "max_res_px": 2048,
+   "draw_calls": 1,
+   "double_sided": false,
+   "emissive": true,
+   "emissive_factor": [
+    1,
+    1,
+    1
+   ],
+   "emissive_tex_equals_base_tex": true,
+   "base_texture_source": 0,
+   "emissive_texture_source": 0,
+   "metallic": 0.1599999964237213,
+   "roughness": 0.4399999976158142,
+   "uv_min": [
+    0.090879,
+    0.410332
+   ],
+   "uv_max": [
+    0.957582,
+    0.967732
+   ],
+   "uv_loops": 5096,
+   "bounds": {
+    "x": [
+     -0.6623,
+     0.6623
+    ],
+    "y": [
+     -0.5304,
+     0.4028
+    ],
+    "z": [
+     -0.3201,
+     -0.0
+    ]
+   },
+   "uv_audit": {
+    "loops": 5096,
+    "loops_inside_manifest_rects": 5096,
+    "all_inside": true,
+    "hits": {
+     "hw:metal_dark": 2420,
+     "hw:back_plate": 192,
+     "hw:gasket": 476,
+     "storm_l3:zh": 4,
+     "hw:paint_warm": 1080,
+     "hw:steel_trim": 732,
+     "hw:hazard": 192
+    },
+    "face_rect_hits": {
+     "storm_l3:zh": 4
+    }
+   }
+  },
+  "signs_kit.glb": {
+   "file": "signs_kit.glb",
+   "bytes": 5281328,
+   "sha256": "f3e393b465cbe96c4a5216c465577885e7b89a38af977e8f4b21f5a816d0f6e7",
+   "kb": 5157.5,
+   "tris": 24380,
+   "verts": 49248,
+   "primitives": 1,
+   "meshes": 1,
+   "nodes": 2,
+   "materials": 1,
+   "material_names": [
+    "sign_panel"
+   ],
+   "images": 1,
+   "image_detail": [
+    {
+     "w": 2048,
+     "h": 2048,
+     "fmt": "png",
+     "bytes": 3557571,
+     "sha256": "74cf67ceea8e0252af4b84d38e5fe49de125a8845abf93d37a0297b8dc0eed68"
+    }
+   ],
+   "img_bytes": 3557571,
+   "tex_px": 4194304,
+   "raw_rgba_mb": 16.777,
+   "max_res_px": 2048,
+   "draw_calls": 1,
+   "double_sided": false,
+   "emissive": true,
+   "emissive_factor": [
+    1,
+    1,
+    1
+   ],
+   "emissive_tex_equals_base_tex": true,
+   "base_texture_source": 0,
+   "emissive_texture_source": 0,
+   "metallic": 0.1599999964237213,
+   "roughness": 0.4399999976158142,
+   "uv_min": [
+    0.0,
+    9.6e-05
+   ],
+   "uv_max": [
+    1.0,
+    1.0
+   ],
+   "uv_loops": 49248,
+   "bounds": {
+    "x": [
+     -4.4185,
+     4.4185
+    ],
+    "y": [
+     0.0,
+     10.6
+    ],
+    "z": [
+     -1.6601,
+     0.28
+    ]
+   },
+   "uv_audit": {
+    "loops": 49248,
+    "loops_inside_manifest_rects": 49248,
+    "all_inside": true,
+    "hits": {
+     "hw:metal_dark": 25044,
+     "hw:back_plate": 1728,
+     "hw:gasket": 4380,
+     "district_cargo:zh": 4,
+     "hw:paint_warm": 9288,
+     "hw:steel_trim": 7044,
+     "hw:hazard": 1728,
+     "district_ice:zh": 4,
+     "district_farm:zh": 4,
+     "district_hab:zh": 4,
+     "district_arcade:zh": 4,
+     "district_atrium:zh": 4,
+     "storm_l1:zh": 4,
+     "storm_l2:zh": 4,
+     "storm_l3:zh": 4
+    },
+    "face_rect_hits": {
+     "district_cargo:zh": 4,
+     "district_ice:zh": 4,
+     "district_farm:zh": 4,
+     "district_hab:zh": 4,
+     "district_arcade:zh": 4,
+     "district_atrium:zh": 4,
+     "storm_l1:zh": 4,
+     "storm_l2:zh": 4,
+     "storm_l3:zh": 4
+    }
+   }
+  }
+ },
+ "gates": {
+  "sign_panel.glb": {
+   "class": "sign_prefab",
+   "ok": true,
+   "violations": []
+  },
+  "sign_panel_en.glb": {
+   "class": "sign_prefab",
+   "ok": true,
+   "violations": []
+  },
+  "storm_panel.glb": {
+   "class": "sign_prefab",
+   "ok": true,
+   "violations": []
+  },
+  "signs_kit.glb": {
+   "class": "sign_kit",
+   "ok": true,
+   "violations": []
+  }
+ },
+ "zh_en_switch": {
+  "sign_panel_vs_sign_panel_en": {
+   "same_binary_length": true,
+   "file_sizes": [
+    3737168,
+    3737176
+   ],
+   "differing_bytes": 16,
+   "differing_bufferViews": [
+    2
+   ],
+   "uv_accessor_bufferViews": [
+    2
+   ],
+   "only_uv_changed": true,
+   "index_identical": true
+  }
+ }
+}

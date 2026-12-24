@@ -1,0 +1,4 @@
+drone
+rim_rock
+sol_kite
+sol_outposts

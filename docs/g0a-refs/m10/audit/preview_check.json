@@ -1,0 +1,137 @@
+{
+ "ok": true,
+ "images": [
+  {
+   "file": "sol_mule_back.png",
+   "size": [
+    700,
+    860
+   ],
+   "bytes": 647136,
+   "subject_fraction": 0.1881,
+   "subject_bbox": [
+    108,
+    269,
+    590,
+    648
+   ],
+   "clipped": false,
+   "orange_px": 14460,
+   "mean_rgb": [
+    71.1,
+    59.6,
+    52.3
+   ]
+  },
+  {
+   "file": "sol_mule_deployed_threeq.png",
+   "size": [
+    700,
+    860
+   ],
+   "bytes": 723902,
+   "subject_fraction": 0.1775,
+   "subject_bbox": [
+    118,
+    262,
+    635,
+    690
+   ],
+   "clipped": false,
+   "orange_px": 5351,
+   "mean_rgb": [
+    96.6,
+    91.9,
+    87.2
+   ]
+  },
+  {
+   "file": "sol_mule_front.png",
+   "size": [
+    700,
+    860
+   ],
+   "bytes": 646824,
+   "subject_fraction": 0.1856,
+   "subject_bbox": [
+    109,
+    267,
+    591,
+    646
+   ],
+   "clipped": false,
+   "orange_px": 444,
+   "mean_rgb": [
+    104.9,
+    110.2,
+    112.5
+   ]
+  },
+  {
+   "file": "sol_mule_rear34.png",
+   "size": [
+    700,
+    860
+   ],
+   "bytes": 728557,
+   "subject_fraction": 0.175,
+   "subject_bbox": [
+    103,
+    303,
+    640,
+    657
+   ],
+   "clipped": false,
+   "orange_px": 8686,
+   "mean_rgb": [
+    93.0,
+    80.7,
+    70.9
+   ]
+  },
+  {
+   "file": "sol_mule_threeq.png",
+   "size": [
+    700,
+    860
+   ],
+   "bytes": 713487,
+   "subject_fraction": 0.1735,
+   "subject_bbox": [
+    111,
+    312,
+    639,
+    643
+   ],
+   "clipped": false,
+   "orange_px": 5196,
+   "mean_rgb": [
+    92.9,
+    88.3,
+    83.8
+   ]
+  },
+  {
+   "file": "sol_mule_top.png",
+   "size": [
+    700,
+    860
+   ],
+   "bytes": 708996,
+   "subject_fraction": 0.3696,
+   "subject_bbox": [
+    149,
+    68,
+    550,
+    816
+   ],
+   "clipped": false,
+   "orange_px": 2465,
+   "mean_rgb": [
+    111.7,
+    111.0,
+    108.8
+   ]
+  }
+ ]
+}

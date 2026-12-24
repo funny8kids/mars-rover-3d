@@ -1,0 +1,17 @@
+13:09:22 | INFO: Data are loaded, start creating Blender stuff
+13:09:22 | INFO: Blender create Mesh node sign_panel_en
+13:09:22 | INFO: glTF import finished in 0.03s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/render_signs.py:27: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mats = [m for m in bpy.data.materials if m.use_nodes]
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/render_signs.py:78: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/render_signs.py:41: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes or m.name.startswith("_studio"):
+00:02.817  render           | Saved: 'previews/sign_panel_en_face_day.png'
+IMPORTED_MAT sign_panel emissionStrength=1.00 emissionLinked True baseLinked True doubleSided False
+BOUNDS [-4.027, 0.0, -0.945] [4.026, 0.57, 0.718] size 8.053
+RENDERED previews/sign_panel_en_face_day.png view face mode day dist 17.79 emission 0.45 mats 1
+RENDER_SIGNS_DONE
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

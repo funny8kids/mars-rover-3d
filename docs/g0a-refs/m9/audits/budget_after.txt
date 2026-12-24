@@ -1,0 +1,7 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+astronaut             npc             11428   12000    466    0.0     0    8  PASS
+sol_rover             vehicle         31816   45000   1392    0.0     0   13  PASS
+starship_stack        landmark        41700   45000   1521    0.0     0   12  PASS
+drum_crate            small_prop      11664   25000   1185    5.7   512    7  PASS
+
+SUMMARY assets=4 pass=4 fail=0  (exit 0)

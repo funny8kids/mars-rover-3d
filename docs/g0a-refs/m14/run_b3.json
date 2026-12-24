@@ -1,0 +1,76 @@
+{
+ "steps": [
+  {
+   "label": "patch_spec",
+   "cmd": "/opt/math/bin/python3 /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m14/patch_spec.py",
+   "rc": 0
+  },
+  {
+   "label": "storm_ref",
+   "cmd": "/opt/math/bin/python3 /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m14/storm_ref.py --out /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m14/slice-storm-golden.json --contract-out /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m14/slice-forecast-contract.json --summary",
+   "rc": 0
+  },
+  {
+   "label": "js_parity",
+   "cmd": "/opt/math/bin/python3 /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m14/js_parity.py",
+   "rc": 0,
+   "status": "ok"
+  },
+  {
+   "label": "tests",
+   "cmd": "/opt/math/bin/python3 /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m14/test_storm_ref.py -v",
+   "rc": 0
+  }
+ ],
+ "key_numbers": {
+  "phase_times_rel_from_arm": {
+   "watch": 48.016667,
+   "front": 90.033333,
+   "peak": 107.0,
+   "clearing": 133.016667,
+   "aftermath": 160.583333,
+   "calm_end": 215.6
+  },
+  "phase_mmss_abs": {
+   "watch": "7:03",
+   "front": "7:45",
+   "peak": "8:02",
+   "clearing": "8:28",
+   "aftermath": "8:56",
+   "calm_end": "9:51"
+  },
+  "phase_delta_vs_m1_s": {
+   "watch": 0.0167,
+   "front": 0.0333,
+   "peak": -5.8571,
+   "clearing": -5.8405,
+   "aftermath": -5.8294,
+   "calm": -5.8127
+  },
+  "front_to_calm_sim_s": 125.5667,
+  "habitat_dust_rel": 94.183333,
+  "habitat_clear_rel": 147.616667,
+  "night_watch_dust_rel": 99.833333,
+  "night_watch_clear_rel": 151.75,
+  "trace_digest_sha256": "5658267d73f52b626f28c58224b125cfc013fcfb856fe4b250ee533836583acd",
+  "impactIn_max_abs_err": 0.0463,
+  "timeToClear_at_arm": 172.19,
+  "true_arm_to_aftermath": 160.583
+ },
+ "js_parity": {
+  "P1_python_vs_js_original_random": true,
+  "P2_js_patched_null_vs_original": true,
+  "P3_js_patched_slice_vs_python_golden": true,
+  "P4_determinism_two_seeds": true,
+  "P5_edge_cases": true,
+  "P6_nan_calm_hold_bug_and_fix": true
+ },
+ "js_parity_status": "ok",
+ "status": {
+  "patch_spec": true,
+  "storm_ref": true,
+  "js_parity": "ok",
+  "tests": true
+ },
+ "ok": true
+}

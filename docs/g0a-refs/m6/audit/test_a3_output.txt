@@ -1,0 +1,210 @@
+PASS atlas_png_2048x2048                                        2048x2048
+PASS atlas_png_rgb8                                             bitdepth=8 colortype=2
+PASS atlas_sha256_matches_manifest                              74cf67ceea8e0252
+PASS atlas_png_bytes_recorded                                   3557571 bytes
+PASS atlas_bc7_equiv_4MB                                        4194304
+PASS entries_6_district_3_storm                                 6 + 3
+PASS storm_levels_1_2_3                                         
+PASS frontages_parsed_6                                         ['cargo', 'ice', 'farm', 'hab', 'arcade', 'atrium']
+PASS district_0_matches_FRONTAGES                               cargo/CARGO/自动物流港/#ffb63a
+PASS district_1_matches_FRONTAGES                               ice/ICE/冰矿提炼厂/#54d1ff
+PASS district_2_matches_FRONTAGES                               farm/FARM/垂直农场/#99e568
+PASS district_3_matches_FRONTAGES                               hab/HAB/中央公寓/#ff7751
+PASS district_4_matches_FRONTAGES                               arcade/EAST/东街连廊/#54d1ff
+PASS district_5_matches_FRONTAGES                               atrium/PLAZA/中央广场/#ffb63a
+PASS district_district_cargo_matches_runtime_slot               [7.831, 1.069]
+PASS district_district_ice_matches_runtime_slot                 [7.831, 1.069]
+PASS district_district_farm_matches_runtime_slot                [7.831, 1.069]
+PASS district_district_hab_matches_runtime_slot                 [7.831, 1.069]
+PASS district_district_arcade_matches_runtime_slot              [7.831, 1.069]
+PASS district_district_atrium_matches_runtime_slot              [7.831, 1.069]
+PASS storm_storm_l1_panel_1.2x0.6                               
+PASS storm_storm_l2_panel_1.2x0.6                               
+PASS storm_storm_l3_panel_1.2x0.6                               
+PASS rect_district_cargo_zh_uv_consistent                       
+PASS rect_district_cargo_zh_inside                              
+PASS rect_district_cargo_en_uv_consistent                       
+PASS rect_district_cargo_en_inside                              
+PASS strip_district_cargo_zh_en_same_size_v_offset              [0, 0, 1024, 140] -> [0, 140, 1024, 140]
+PASS rect_district_ice_zh_uv_consistent                         
+PASS rect_district_ice_zh_inside                                
+PASS rect_district_ice_en_uv_consistent                         
+PASS rect_district_ice_en_inside                                
+PASS strip_district_ice_zh_en_same_size_v_offset                [1024, 0, 1024, 140] -> [1024, 140, 1024, 140]
+PASS rect_district_farm_zh_uv_consistent                        
+PASS rect_district_farm_zh_inside                               
+PASS rect_district_farm_en_uv_consistent                        
+PASS rect_district_farm_en_inside                               
+PASS strip_district_farm_zh_en_same_size_v_offset               [0, 280, 1024, 140] -> [0, 420, 1024, 140]
+PASS rect_district_hab_zh_uv_consistent                         
+PASS rect_district_hab_zh_inside                                
+PASS rect_district_hab_en_uv_consistent                         
+PASS rect_district_hab_en_inside                                
+PASS strip_district_hab_zh_en_same_size_v_offset                [1024, 280, 1024, 140] -> [1024, 420, 1024, 140]
+PASS rect_district_arcade_zh_uv_consistent                      
+PASS rect_district_arcade_zh_inside                             
+PASS rect_district_arcade_en_uv_consistent                      
+PASS rect_district_arcade_en_inside                             
+PASS strip_district_arcade_zh_en_same_size_v_offset             [0, 560, 1024, 140] -> [0, 700, 1024, 140]
+PASS rect_district_atrium_zh_uv_consistent                      
+PASS rect_district_atrium_zh_inside                             
+PASS rect_district_atrium_en_uv_consistent                      
+PASS rect_district_atrium_en_inside                             
+PASS strip_district_atrium_zh_en_same_size_v_offset             [1024, 560, 1024, 140] -> [1024, 700, 1024, 140]
+PASS rect_storm_l1_zh_uv_consistent                             
+PASS rect_storm_l1_zh_inside                                    
+PASS rect_storm_l1_en_uv_consistent                             
+PASS rect_storm_l1_en_inside                                    
+PASS strip_storm_l1_zh_en_same_size_v_offset                    [0, 840, 512, 256] -> [0, 1096, 512, 256]
+PASS rect_storm_l2_zh_uv_consistent                             
+PASS rect_storm_l2_zh_inside                                    
+PASS rect_storm_l2_en_uv_consistent                             
+PASS rect_storm_l2_en_inside                                    
+PASS strip_storm_l2_zh_en_same_size_v_offset                    [512, 840, 512, 256] -> [512, 1096, 512, 256]
+PASS rect_storm_l3_zh_uv_consistent                             
+PASS rect_storm_l3_zh_inside                                    
+PASS rect_storm_l3_en_uv_consistent                             
+PASS rect_storm_l3_en_inside                                    
+PASS strip_storm_l3_zh_en_same_size_v_offset                    [1024, 840, 512, 256] -> [1024, 1096, 512, 256]
+PASS hw_metal_dark_inside                                       
+PASS hw_metal_dark_emissive_dark                                [26, 32, 40]
+PASS hw_paint_warm_inside                                       
+PASS hw_paint_warm_emissive_dark                                [62, 58, 52]
+PASS hw_steel_trim_inside                                       
+PASS hw_steel_trim_emissive_dark                                [69, 75, 82]
+PASS hw_hazard_inside                                           
+PASS hw_hazard_emissive_dark                                    [66, 51, 23]
+PASS hw_gasket_inside                                           
+PASS hw_gasket_emissive_dark                                    [15, 17, 20]
+PASS hw_back_plate_inside                                       
+PASS hw_back_plate_emissive_dark                                [19, 22, 26]
+PASS atlas_rects_tile_full_page_no_gap                          area=4194304
+PASS atlas_rects_no_overlap                                     
+PASS atlas_rebuild_deterministic                                
+PASS glb_exists_sign_panel.glb                                  
+PASS sign_panel.glb_one_mesh_one_primitive                      
+PASS sign_panel.glb_one_material_sign_panel                     
+PASS sign_panel.glb_doubleSided_false                           
+PASS sign_panel.glb_emissive_is_same_atlas_image                
+PASS sign_panel.glb_one_2048_png                                
+PASS sign_panel.glb_image_2048x2048_png                         
+PASS sign_panel.glb_within_budget                               tris=2520 verts=5092 KB=3649.6
+PASS sign_panel.glb_all_loops_inside_manifest_rects             bad=0 of 5092
+PASS sign_panel.glb_face_hits_expected                          {'district_cargo:zh': 4}
+PASS sign_panel.glb_uv_01_range                                 
+PASS sign_panel.glb_no_nan                                      
+PASS sign_panel.glb_normals_unit                                
+PASS sign_panel.glb_indices_in_range                            
+PASS sign_panel.glb_x_symmetric                                 x=[-4.027,4.026]
+PASS sign_panel.glb_face_normals_point_minus_Z                  n=4 nz=[-1.000,-1.000]
+PASS sign_panel.glb_face_vertical_centred_on_origin             face y=[-0.5330,0.5330] (strips=1)
+PASS sign_panel.glb_origin_on_wall_plane                        gltf z=[-0.570,-0.000]
+PASS glb_exists_sign_panel_en.glb                               
+PASS sign_panel_en.glb_one_mesh_one_primitive                   
+PASS sign_panel_en.glb_one_material_sign_panel                  
+PASS sign_panel_en.glb_doubleSided_false                        
+PASS sign_panel_en.glb_emissive_is_same_atlas_image             
+PASS sign_panel_en.glb_one_2048_png                             
+PASS sign_panel_en.glb_image_2048x2048_png                      
+PASS sign_panel_en.glb_within_budget                            tris=2520 verts=5092 KB=3649.6
+PASS sign_panel_en.glb_all_loops_inside_manifest_rects          bad=0 of 5092
+PASS sign_panel_en.glb_face_hits_expected                       {'district_cargo:en': 4}
+PASS sign_panel_en.glb_uv_01_range                              
+PASS sign_panel_en.glb_no_nan                                   
+PASS sign_panel_en.glb_normals_unit                             
+PASS sign_panel_en.glb_indices_in_range                         
+PASS sign_panel_en.glb_x_symmetric                              x=[-4.027,4.026]
+PASS sign_panel_en.glb_face_normals_point_minus_Z               n=4 nz=[-1.000,-1.000]
+PASS sign_panel_en.glb_face_vertical_centred_on_origin          face y=[-0.5330,0.5330] (strips=1)
+PASS sign_panel_en.glb_origin_on_wall_plane                     gltf z=[-0.570,-0.000]
+PASS glb_exists_storm_panel.glb                                 
+PASS storm_panel.glb_one_mesh_one_primitive                     
+PASS storm_panel.glb_one_material_sign_panel                    
+PASS storm_panel.glb_doubleSided_false                          
+PASS storm_panel.glb_emissive_is_same_atlas_image               
+PASS storm_panel.glb_one_2048_png                               
+PASS storm_panel.glb_image_2048x2048_png                        
+PASS storm_panel.glb_within_budget                              tris=2520 verts=5096 KB=3649.7
+PASS storm_panel.glb_all_loops_inside_manifest_rects            bad=0 of 5096
+PASS storm_panel.glb_face_hits_expected                         {'storm_l3:zh': 4}
+PASS storm_panel.glb_uv_01_range                                
+PASS storm_panel.glb_no_nan                                     
+PASS storm_panel.glb_normals_unit                               
+PASS storm_panel.glb_indices_in_range                           
+PASS storm_panel.glb_x_symmetric                                x=[-0.662,0.662]
+PASS storm_panel.glb_face_normals_point_minus_Z                 n=4 nz=[-1.000,-1.000]
+PASS storm_panel.glb_face_vertical_centred_on_origin            face y=[-0.2992,0.2992] (strips=1)
+PASS storm_panel.glb_origin_on_wall_plane                       gltf z=[-0.320,-0.000]
+PASS glb_exists_signs_kit.glb                                   
+PASS signs_kit.glb_one_mesh_one_primitive                       
+PASS signs_kit.glb_one_material_sign_panel                      
+PASS signs_kit.glb_doubleSided_false                            
+PASS signs_kit.glb_emissive_is_same_atlas_image                 
+PASS signs_kit.glb_one_2048_png                                 
+PASS signs_kit.glb_image_2048x2048_png                          
+PASS signs_kit.glb_within_budget                                tris=24380 verts=49248 KB=5157.5
+PASS signs_kit.glb_all_loops_inside_manifest_rects              bad=0 of 49248
+PASS signs_kit.glb_face_hits_expected                           {'district_cargo:zh': 4, 'district_ice:zh': 4, 'district_farm:zh': 4, 'district_hab:zh': 4, 'district_arcade:zh': 4, 'district_atrium:zh': 4, 'storm_l1:zh': 4, 'storm_l2:zh': 4, 'storm_l3:zh': 4}
+PASS signs_kit.glb_uv_01_range                                  
+PASS signs_kit.glb_no_nan                                       
+PASS signs_kit.glb_normals_unit                                 
+PASS signs_kit.glb_indices_in_range                             
+PASS signs_kit.glb_x_symmetric                                  x=[-4.418,4.419]
+PASS signs_kit.glb_face_normals_point_minus_Z                   n=36 nz=[-1.000,-1.000]
+PASS signs_kit.glb_9_face_strips_at_authored_row_centres        []
+PASS signs_kit.glb_kit_stands_on_z0                             gltf y(up)=[0.000,10.600]
+PASS switch_same_binary_length                                  3735636 vs 3735636
+PASS switch_POSITION_identical                                  
+PASS switch_NORMAL_identical                                    
+PASS switch_indices_identical                                   
+PASS switch_only_4_uv_loops_differ                              n=4
+PASS switch_diff_is_V_offset_zh_to_en                           [(1000, 0.0683, 0.1366), (1004, 0.0001, 0.0685), (1022, 0.0683, 0.1366), (1030, 0.0001, 0.0685)]
+PASS audit_artifact_before.json                                 
+PASS audit_artifact_after.json                                  
+PASS audit_artifact_preview_checks.json                         
+PASS audit_artifact_repro_pair_sign_panel.txt                   
+PASS audit_after_overall_pass                                   {'sign_panel.glb': True, 'sign_panel_en.glb': True, 'storm_panel.glb': True, 'signs_kit.glb': True}
+PASS audit_before_matches_source                                
+PASS previews_700x860                                           
+PASS previews_non_blank                                         
+PASS previews_night_clip_le_0.5pct                              max=0.000%
+PASS previews_face_orientation                                  
+PASS previews_count_ge_2                                        13 PNGs
+PASS glb_repro_pair_identical                                   
+PASS glyph_audit_zero_notdef                                    
+PASS glyph_audit_no_missing_cmap                                missing=0
+PASS glyph_audit_no_notdef_bitmap_collisions                    
+PASS glyph_audit_negative_probe_raises                          
+PASS glyph_covered_middot                                       periodcentered
+PASS glyph_covered_digit0                                       zero
+PASS glyph_covered_digit4                                       four
+PASS glyph_covered_space                                        space
+PASS glyph_covered_arrow                                        DejaVuSans:uni2197
+PASS glyph_covered_ring                                         DejaVuSans:uni25CE
+PASS glyph_covered_cjk_自                                        
+PASS glyph_covered_cjk_动                                        
+PASS glyph_covered_cjk_物                                        
+PASS glyph_covered_cjk_流                                        
+PASS glyph_covered_cjk_港                                        
+PASS glyph_covered_cjk_冰                                        
+PASS glyph_covered_cjk_矿                                        
+PASS glyph_covered_cjk_提                                        
+PASS glyph_covered_cjk_炼                                        
+PASS glyph_covered_cjk_厂                                        
+PASS glyph_covered_cjk_预                                        
+PASS glyph_covered_cjk_内                                        
+PASS glyph_covered_cjk_抵                                        
+PASS glyph_covered_cjk_达                                        
+PASS glyph_covered_cjk_红                                        
+PASS glyph_covered_cjk_色                                        
+PASS glyph_covered_cjk_警                                        
+PASS glyph_covered_cjk_报                                        
+PASS glyph_vector_backups_in_dejavu                             
+PASS glyph_storm_l1_digits_use_latin_fallback                   
+PASS glyph_subtitle_middot_uses_latin_fallback                  
+PASS glyph_chinese_microlabel_uses_cjk_not_lato                 
+PASS glyph_storm_top_zh_uses_cjk                                
+PASS report_crops_exist                                         7 crops
+
+SUMMARY checks=207 pass=207 fail=0
+A3_TESTS_PASS

@@ -1,0 +1,39 @@
+{
+  "schema": "rsb.b4-audit.v1",
+  "fails": [],
+  "verdict": "PASS",
+  "key_numbers": {
+    "spec_parity_rd06": true,
+    "spec_parity_t8": true,
+    "substep_max_diff_rd06": 0.0,
+    "substep_max_diff_t8": 0.0,
+    "pulse_max_err_vs_report": 0.05,
+    "pulseAvg": 71.021,
+    "pulseMin": 42.54,
+    "scores": {
+      "design": 85.3,
+      "rescue_lost": 63.3,
+      "delivery_failed": 68.7,
+      "both_failed_no_cleanup": 31.5
+    },
+    "boost_burn_base_s": 3.008,
+    "boost_burn_motor_s": 4.5,
+    "boost_duty_base_pct": 22.26,
+    "boost_duty_motor_pct": 30.39,
+    "travel_total_base_s": 48.1,
+    "travel_total_motor_s": 46.23,
+    "travel_delta_s": 1.87,
+    "delta_pulseAvg_motor": -0.01,
+    "delta_score_motor": 0.0,
+    "nav_time_to_blind_motor_s": 2.192,
+    "nav_time_to_blind_inertial_s": 3.492,
+    "nav_ratio_from_dust": 1.593,
+    "nav_ratio_from_load": 1.839,
+    "blind_seconds_motor": 48.36,
+    "blind_seconds_inertial": 47.06,
+    "catalog_valid": true
+  },
+  "files": {
+    "rigspec-golden.json": "e8770d10a6be4707d5acd20b2b3071ec4be8695146846e3ba60565d0be67ea69"
+  }
+}

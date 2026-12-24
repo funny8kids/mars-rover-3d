@@ -96,3 +96,81 @@ export function timingCurtain(){
  mesh.position.y=3.25;mesh.material.forceSinglePass=true;
  return mesh;
 }
+
+// ───────────────────────── pure feel envelopes ─────────────────────────
+// What the driver feels is modelled as a handful of scalar channels rather than as
+// ad-hoc constants scattered through the camera. Every channel is a 0..1 intensity
+// stepped with an exact exponential (`v += (target - v) * (1 - exp(-rate*dt))`), so
+// the value at time T is the same whether the frame ran at 30, 60 or 240 Hz. The
+// impact recoil is a damped spring integrated in closed form for the same reason:
+// the lens lurches back on a hit, rebounds once and settles — no frame-rate drift.
+export const FEEL_ENV = Object.freeze({
+  boostRise: 6.0, boostFall: 3.4,      // sprint/boost envelope (1/s)
+  driftRise: 6.5, driftFall: 3.4,      // slide envelope
+  stormRise: 1.8, stormFall: 1.5,      // slow weather lean (0.5 s time constant)
+  droneRise: 5.0, droneFall: 3.0,      // free-flight channel (reserved for the drone rig)
+  hitDecay: 2.4,                       // impulse envelope after an impact
+  springOmega: 17,                     // recoil spring rad/s
+  springZeta: 0.72,                    // damping ratio — one visible rebound, no ringing
+  recoilKick: 14,                      // m/s of boom kick per full-strength impact
+  recoilMax: 2.4,                      // m — hard bound on the boom displacement
+  recoilVMax: 40,                      // m/s — hard bound on the spring velocity
+  hitMax: 1,
+});
+
+const numOr = (v, d) => (typeof v === 'number' && Number.isFinite(v)) ? v : d;
+const clamp01 = v => v <= 0 ? 0 : v >= 1 ? 1 : v;
+const approachExp = (v, target, rate, dt) => target === v ? v : v + (target - v) * (1 - Math.exp(-rate * dt));
+
+export class FeelFeedback {
+  constructor() { this.reset(); }
+  reset() {
+    this.boost = 0; this.drift = 0; this.storm = 0; this.drone = 0; this.hit = 0;
+    this.recoil = 0; this.recoilV = 0; this.impact = 0;
+    return this;
+  }
+  // Add an impulse in 0..1. Direct callers (tests, tools) and step()'s impact term
+  // share this path so a hit and a scripted kick produce the exact same spring.
+  kick(strength) {
+    const s = Math.min(FEEL_ENV.hitMax, Math.max(0, numOr(strength, 0)));
+    if (s > 0) {
+      this.hit = Math.min(FEEL_ENV.hitMax, this.hit + s);
+      this.recoilV = Math.min(FEEL_ENV.recoilVMax, this.recoilV + s * FEEL_ENV.recoilKick);
+    }
+    return this;
+  }
+  // dt is held to the same 0.25 s cap as the physics step, so a backgrounded tab
+  // that resumes with a 3 s frame cannot fling the spring across the screen.
+  step(dt, boostT, driftT, stormT, droneT, impact) {
+    dt = numOr(dt, 0);
+    if (dt <= 0) { this.impact = 0; return this; }
+    if (dt > 0.25) dt = 0.25;
+    const bT = clamp01(numOr(boostT, 0)), dT = clamp01(numOr(driftT, 0));
+    const sT = clamp01(numOr(stormT, 0)), rT = clamp01(numOr(droneT, 0));
+    this.boost = approachExp(this.boost, bT, bT > this.boost ? FEEL_ENV.boostRise : FEEL_ENV.boostFall, dt);
+    this.drift = approachExp(this.drift, dT, dT > this.drift ? FEEL_ENV.driftRise : FEEL_ENV.driftFall, dt);
+    this.storm = approachExp(this.storm, sT, sT > this.storm ? FEEL_ENV.stormRise : FEEL_ENV.stormFall, dt);
+    this.drone = approachExp(this.drone, rT, rT > this.drone ? FEEL_ENV.droneRise : FEEL_ENV.droneFall, dt);
+    const imp = clamp01(numOr(impact, 0));
+    this.impact = imp;
+    if (imp > 0) this.kick(imp);
+    if (this.hit > 0) {
+      this.hit *= Math.exp(-FEEL_ENV.hitDecay * dt);
+      if (this.hit < 1e-4) this.hit = 0;
+    }
+    // closed-form damped oscillator: x'' + 2ζω x' + ω² x = 0. Skip the trig while
+    // the spring is at rest — the common cruise frame pays nothing for it.
+    if (this.recoil !== 0 || this.recoilV !== 0) {
+      const w = FEEL_ENV.springOmega, z = FEEL_ENV.springZeta;
+      const wd = w * Math.sqrt(1 - z * z), decay = Math.exp(-z * w * dt);
+      const c = Math.cos(wd * dt), s = Math.sin(wd * dt);
+      const x0 = this.recoil, v0 = this.recoilV;
+      const x1 = decay * (x0 * c + ((v0 + z * w * x0) / wd) * s);
+      const v1 = decay * (v0 * c - ((z * w * v0 + w * w * x0) / wd) * s);
+      this.recoil = x1 < -FEEL_ENV.recoilMax ? -FEEL_ENV.recoilMax : x1 > FEEL_ENV.recoilMax ? FEEL_ENV.recoilMax : x1;
+      this.recoilV = v1 < -FEEL_ENV.recoilVMax ? -FEEL_ENV.recoilVMax : v1 > FEEL_ENV.recoilVMax ? FEEL_ENV.recoilVMax : v1;
+      if (Math.abs(this.recoil) < 1e-5 && Math.abs(this.recoilV) < 1e-4) { this.recoil = 0; this.recoilV = 0; }
+    }
+    return this;
+  }
+}

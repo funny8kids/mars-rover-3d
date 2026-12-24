@@ -1,0 +1,324 @@
+{
+ "asset": "sol_kestrel.glb",
+ "glb_bytes": 458296,
+ "glb_kb": 447.6,
+ "tris_unique_meshes": 23436,
+ "tris_in_scene_instanced": 43068,
+ "verts": 12442,
+ "primitives": 22,
+ "meshes": [
+  "KS2_chassis",
+  "KS2_shell",
+  "KS2_wheel"
+ ],
+ "materials": [
+  "sol_alloy",
+  "sol_graphite",
+  "sol_seal",
+  "sol_boost",
+  "sol_orange",
+  "sol_ivory",
+  "sol_nav",
+  "sol_lamp",
+  "sol_stripe",
+  "sol_cell",
+  "sol_link",
+  "sol_glass",
+  "sol_brake",
+  "sol_tyre"
+ ],
+ "images": 0,
+ "tex_rgba_mb": 0.0,
+ "world_bbox_gltf": {
+  "min": [
+   -1.008,
+   0.001,
+   -1.436
+  ],
+  "max": [
+   1.008,
+   1.627,
+   1.426
+  ],
+  "size_xyz_up_forward": [
+   2.016,
+   1.626,
+   2.862
+  ]
+ },
+ "shell_bbox_size": [
+  1.55,
+  1.463,
+  2.6
+ ],
+ "wheel_radius_local": 0.4602,
+ "track": 1.7,
+ "wheelbase": 1.9,
+ "axle_y": 0.46,
+ "wheelpivots": {
+  "wheelpivot_0": [
+   -0.85,
+   0.46,
+   0.95
+  ],
+  "wheelpivot_1": [
+   0.85,
+   0.46,
+   0.95
+  ],
+  "wheelpivot_2": [
+   -0.85,
+   0.46,
+   -0.95
+  ],
+  "wheelpivot_3": [
+   0.85,
+   0.46,
+   -0.95
+  ]
+ },
+ "hardpoints": {
+  "hp_batt": [
+   0.0,
+   0.77,
+   -0.8
+  ],
+  "hp_bed": [
+   0.0,
+   1.4,
+   -0.78
+  ],
+  "hp_dock": [
+   0.0,
+   1.56,
+   -0.65
+  ],
+  "hp_front": [
+   0.0,
+   0.55,
+   1.35
+  ],
+  "hp_light": [
+   0.0,
+   1.19,
+   -0.215
+  ],
+  "hp_rear": [
+   0.0,
+   0.9,
+   -1.35
+  ],
+  "hp_roof": [
+   0.0,
+   1.55,
+   -0.39
+  ],
+  "hp_sideL": [
+   0.815,
+   0.95,
+   -0.39
+  ],
+  "hp_sideR": [
+   -0.815,
+   0.95,
+   -0.39
+  ],
+  "hp_susp_0": [
+   -0.4575,
+   0.4175,
+   0.95
+  ],
+  "hp_susp_1": [
+   0.4575,
+   0.4175,
+   0.95
+  ],
+  "hp_susp_2": [
+   -0.5575,
+   0.4575,
+   -0.95
+  ],
+  "hp_susp_3": [
+   0.5575,
+   0.4575,
+   -0.95
+  ]
+ },
+ "hardpoint_formula_err": {
+  "hp_roof": 0.0,
+  "hp_front": 0.0,
+  "hp_rear": 0.0,
+  "hp_bed": 0.0,
+  "hp_dock": 0.0,
+  "hp_sideL": 0.0,
+  "hp_sideR": 0.0
+ },
+ "budget_vehicle": {
+  "maxTris": 45000,
+  "maxVerts": 55000,
+  "maxKB": 4096,
+  "maxResPx": 1024,
+  "maxMats": 16,
+  "maxImgMB": 6
+ },
+ "m4_ks2_target_tris": 34000,
+ "checks": [
+  {
+   "name": "tris <= vehicle.maxTris (m14 45000)",
+   "ok": true,
+   "got": 23436,
+   "limit": 45000
+  },
+  {
+   "name": "tris <= m4 KS-2 target 34000",
+   "ok": true,
+   "got": 23436,
+   "limit": 34000
+  },
+  {
+   "name": "instanced tris <= 45000",
+   "ok": true,
+   "got": 43068,
+   "limit": 45000
+  },
+  {
+   "name": "verts <= vehicle.maxVerts (55000)",
+   "ok": true,
+   "got": 12442,
+   "limit": 55000
+  },
+  {
+   "name": "size KB <= 4096",
+   "ok": true,
+   "got": 447.6,
+   "limit": 4096
+  },
+  {
+   "name": "maxResPx <= 1024 (no images)",
+   "ok": true,
+   "got": 0,
+   "limit": 1024
+  },
+  {
+   "name": "materials <= 16",
+   "ok": true,
+   "got": 14,
+   "limit": 16
+  },
+  {
+   "name": "texture RGBA MB <= 6",
+   "ok": true,
+   "got": 0.0,
+   "limit": 6
+  },
+  {
+   "name": "all materials sol_*",
+   "ok": true,
+   "got": [
+    "sol_alloy",
+    "sol_graphite",
+    "sol_seal",
+    "sol_boost",
+    "sol_orange",
+    "sol_ivory",
+    "sol_nav",
+    "sol_lamp",
+    "sol_stripe",
+    "sol_cell",
+    "sol_link",
+    "sol_glass",
+    "sol_brake",
+    "sol_tyre"
+   ],
+   "limit": "sol_*"
+  },
+  {
+   "name": "livery recolor keys present",
+   "ok": true,
+   "got": [
+    "sol_ivory",
+    "sol_orange",
+    "sol_cell",
+    "sol_alloy",
+    "sol_graphite",
+    "sol_tyre"
+   ],
+   "limit": "required"
+  },
+  {
+   "name": "wheel radius == RIDE 0.46 (<=0.4605)",
+   "ok": true,
+   "got": 0.4602,
+   "limit": 0.46
+  },
+  {
+   "name": "track == 1.70",
+   "ok": true,
+   "got": 1.7,
+   "limit": 1.7
+  },
+  {
+   "name": "wheelbase == 1.90",
+   "ok": true,
+   "got": 1.9,
+   "limit": 1.9
+  },
+  {
+   "name": "axle height == 0.46",
+   "ok": true,
+   "got": 0.46,
+   "limit": 0.46
+  },
+  {
+   "name": "tyre touches ground (world min y == 0)",
+   "ok": true,
+   "got": 0.0008,
+   "limit": 0.0
+  },
+  {
+   "name": "highest point <= ROOF-ish 1.70",
+   "ok": true,
+   "got": 1.627,
+   "limit": 1.7
+  },
+  {
+   "name": "body shell W == 1.55",
+   "ok": true,
+   "got": 1.55,
+   "limit": 1.55
+  },
+  {
+   "name": "body shell L == 2.60",
+   "ok": true,
+   "got": 2.6,
+   "limit": 2.6
+  },
+  {
+   "name": "body shell top == 1.50",
+   "ok": true,
+   "got": 1.5,
+   "limit": 1.5
+  },
+  {
+   "name": "4 wheelpivot_i + 4 instanced wheels",
+   "ok": true,
+   "got": 4,
+   "limit": 4
+  },
+  {
+   "name": "hp_* hardpoints match m4 \u00a78.3 formulas",
+   "ok": true,
+   "got": {
+    "hp_roof": 0.0,
+    "hp_front": 0.0,
+    "hp_rear": 0.0,
+    "hp_bed": 0.0,
+    "hp_dock": 0.0,
+    "hp_sideL": 0.0,
+    "hp_sideR": 0.0
+   },
+   "limit": 0.002
+  }
+ ],
+ "verdict": "PASS"
+}

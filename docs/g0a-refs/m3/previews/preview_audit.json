@@ -1,0 +1,156 @@
+[
+ {
+  "file": "a4_fit_t8_back.png",
+  "size": [
+   700,
+   860
+  ],
+  "bytes": 626971,
+  "bg_share": 0.9229,
+  "subject_bbox": [
+   214,
+   336,
+   484,
+   554
+  ],
+  "subject_share": 0.0771,
+  "clip250_share": 0.0,
+  "lum_mean": 61.84,
+  "lum_p99": 132.1,
+  "ivory_px": 2.84,
+  "yellow_px": 0.0,
+  "cyan_px": 0.11
+ },
+ {
+  "file": "a4_fit_t8_right.png",
+  "size": [
+   700,
+   860
+  ],
+  "bytes": 650669,
+  "bg_share": 0.8846,
+  "subject_bbox": [
+   83,
+   336,
+   630,
+   537
+  ],
+  "subject_share": 0.1154,
+  "clip250_share": 0.0,
+  "lum_mean": 63.37,
+  "lum_p99": 171.6,
+  "ivory_px": 3.65,
+  "yellow_px": 0.04,
+  "cyan_px": 0.008
+ },
+ {
+  "file": "a4_fit_t8_threeq.png",
+  "size": [
+   700,
+   860
+  ],
+  "bytes": 662889,
+  "bg_share": 0.8765,
+  "subject_bbox": [
+   132,
+   311,
+   560,
+   574
+  ],
+  "subject_share": 0.1235,
+  "clip250_share": 0.0,
+  "lum_mean": 64.82,
+  "lum_p99": 187.4,
+  "ivory_px": 4.66,
+  "yellow_px": 0.05,
+  "cyan_px": 0.002
+ },
+ {
+  "file": "cargo_pod_right.png",
+  "size": [
+   700,
+   860
+  ],
+  "bytes": 682341,
+  "bg_share": 0.7435,
+  "subject_bbox": [
+   110,
+   263,
+   592,
+   638
+  ],
+  "subject_share": 0.2565,
+  "clip250_share": 0.0,
+  "lum_mean": 79.16,
+  "lum_p99": 204.1,
+  "ivory_px": 16.26,
+  "yellow_px": 0.72,
+  "cyan_px": 0.0
+ },
+ {
+  "file": "cargo_pod_threeq.png",
+  "size": [
+   700,
+   860
+  ],
+  "bytes": 713159,
+  "bg_share": 0.6599,
+  "subject_bbox": [
+   31,
+   255,
+   665,
+   701
+  ],
+  "subject_share": 0.3401,
+  "clip250_share": 0.0,
+  "lum_mean": 95.4,
+  "lum_p99": 204.1,
+  "ivory_px": 27.27,
+  "yellow_px": 0.67,
+  "cyan_px": 0.126
+ },
+ {
+  "file": "winch_module_front.png",
+  "size": [
+   700,
+   860
+  ],
+  "bytes": 644518,
+  "bg_share": 0.8771,
+  "subject_bbox": [
+   89,
+   312,
+   611,
+   573
+  ],
+  "subject_share": 0.1229,
+  "clip250_share": 0.0,
+  "lum_mean": 65.97,
+  "lum_p99": 202.0,
+  "ivory_px": 4.47,
+  "yellow_px": 0.43,
+  "cyan_px": 0.024
+ },
+ {
+  "file": "winch_module_threeq.png",
+  "size": [
+   700,
+   860
+  ],
+  "bytes": 660104,
+  "bg_share": 0.8785,
+  "subject_bbox": [
+   70,
+   316,
+   518,
+   580
+  ],
+  "subject_share": 0.1215,
+  "clip250_share": 0.0,
+  "lum_mean": 65.12,
+  "lum_p99": 198.1,
+  "ivory_px": 3.83,
+  "yellow_px": 0.45,
+  "cyan_px": 0.016
+ }
+]

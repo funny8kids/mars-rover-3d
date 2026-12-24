@@ -1,0 +1,4555 @@
+{
+  "schema_version": 1,
+  "budget": {
+    "main_minutes": [
+      480,
+      600
+    ],
+    "handwritten_share_mainline": [
+      0.43,
+      0.05
+    ],
+    "handwritten_share_total": [
+      0.191,
+      0.04
+    ]
+  },
+  "side_units": {
+    "minutes": 967.8,
+    "handwritten_minutes": 60.0,
+    "source": "d8/m5 content_ledger.json"
+  },
+  "registry": {
+    "pools": {
+      "sites": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "landmarks": [
+        "WX",
+        "OR",
+        "CR"
+      ],
+      "districts": [
+        "hub",
+        "launch",
+        "habitat",
+        "industry",
+        "comms",
+        "science",
+        "motor",
+        "watch",
+        "night"
+      ],
+      "samples": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "depots": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "letters": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "any": [
+        "N",
+        "E",
+        "S",
+        "W",
+        "WX",
+        "OR",
+        "CR",
+        "hub",
+        "launch",
+        "habitat",
+        "industry",
+        "comms",
+        "science"
+      ]
+    },
+    "characters": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6"
+    ],
+    "modifiers": [
+      "rush",
+      "fragile",
+      "style",
+      "storm",
+      "night",
+      "heavy",
+      "escort",
+      "silent"
+    ],
+    "story_tags": [
+      "afterglow",
+      "water",
+      "signal",
+      "relay",
+      "harvest"
+    ]
+  },
+  "day_cards": [
+    {
+      "id": "a1.d01",
+      "act": 1,
+      "day": 1,
+      "title": {
+        "zh": "第1班",
+        "en": "Shift 1"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a1.d01.r",
+        "a1.d01.b",
+        "a1.d01.h",
+        "a1.d01.p",
+        "a1.d01.w",
+        "a1.d01.c",
+        "a1.d01.x",
+        "a1.d01.t",
+        "a1.d01.l",
+        "a1.d01.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a1.d02",
+      "act": 1,
+      "day": 2,
+      "title": {
+        "zh": "第2班",
+        "en": "Shift 2"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a1.d02.r",
+        "a1.d02.b",
+        "a1.d02.h",
+        "a1.d02.p",
+        "a1.d02.w",
+        "a1.d02.c",
+        "a1.d02.x",
+        "a1.d02.t",
+        "a1.d02.l",
+        "a1.d02.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a1.d03",
+      "act": 1,
+      "day": 3,
+      "title": {
+        "zh": "第3班",
+        "en": "Shift 3"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a1.d03.r",
+        "a1.d03.b",
+        "a1.d03.h",
+        "a1.d03.p",
+        "a1.d03.w",
+        "a1.d03.c",
+        "a1.d03.x",
+        "a1.d03.t",
+        "a1.d03.l",
+        "a1.d03.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a1.d04",
+      "act": 1,
+      "day": 4,
+      "title": {
+        "zh": "第4班",
+        "en": "Shift 4"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a1.d04.r",
+        "a1.d04.b",
+        "a1.d04.h",
+        "a1.d04.p",
+        "a1.d04.w",
+        "a1.d04.c",
+        "a1.d04.x",
+        "a1.d04.t",
+        "a1.d04.l",
+        "a1.d04.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a1.d05",
+      "act": 1,
+      "day": 5,
+      "title": {
+        "zh": "第5班",
+        "en": "Shift 5"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a1.d05.r",
+        "a1.d05.b",
+        "a1.d05.h",
+        "a1.d05.p",
+        "a1.d05.w",
+        "a1.d05.c",
+        "a1.d05.x",
+        "a1.d05.t",
+        "a1.d05.l",
+        "a1.d05.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a1.d06",
+      "act": 1,
+      "day": 6,
+      "title": {
+        "zh": "第6班",
+        "en": "Shift 6"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a1.d06.r",
+        "a1.d06.b",
+        "a1.d06.h",
+        "a1.d06.p",
+        "a1.d06.w",
+        "a1.d06.c",
+        "a1.d06.x",
+        "a1.d06.t",
+        "a1.d06.l",
+        "a1.d06.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a1.d07",
+      "act": 1,
+      "day": 7,
+      "title": {
+        "zh": "第7班",
+        "en": "Shift 7"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a1.d07.r",
+        "a1.d07.b",
+        "a1.d07.h",
+        "a1.d07.p",
+        "a1.d07.w",
+        "a1.d07.c",
+        "a1.d07.x",
+        "a1.d07.t",
+        "a1.d07.l",
+        "a1.d07.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a2.d08",
+      "act": 2,
+      "day": 8,
+      "title": {
+        "zh": "第8班",
+        "en": "Shift 8"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a2.d08.r",
+        "a2.d08.b",
+        "a2.d08.h",
+        "a2.d08.p",
+        "a2.d08.w",
+        "a2.d08.c",
+        "a2.d08.x",
+        "a2.d08.t",
+        "a2.d08.l",
+        "a2.d08.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a2.d09",
+      "act": 2,
+      "day": 9,
+      "title": {
+        "zh": "第9班",
+        "en": "Shift 9"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a2.d09.r",
+        "a2.d09.b",
+        "a2.d09.h",
+        "a2.d09.p",
+        "a2.d09.w",
+        "a2.d09.c",
+        "a2.d09.x",
+        "a2.d09.t",
+        "a2.d09.l",
+        "a2.d09.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a2.d10",
+      "act": 2,
+      "day": 10,
+      "title": {
+        "zh": "第10班",
+        "en": "Shift 10"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a2.d10.r",
+        "a2.d10.b",
+        "a2.d10.h",
+        "a2.d10.p",
+        "a2.d10.w",
+        "a2.d10.c",
+        "a2.d10.x",
+        "a2.d10.t",
+        "a2.d10.l",
+        "a2.d10.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a2.d11",
+      "act": 2,
+      "day": 11,
+      "title": {
+        "zh": "第11班",
+        "en": "Shift 11"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a2.d11.r",
+        "a2.d11.b",
+        "a2.d11.h",
+        "a2.d11.p",
+        "a2.d11.w",
+        "a2.d11.c",
+        "a2.d11.x",
+        "a2.d11.t",
+        "a2.d11.l",
+        "a2.d11.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a2.d12",
+      "act": 2,
+      "day": 12,
+      "title": {
+        "zh": "第12班",
+        "en": "Shift 12"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a2.d12.r",
+        "a2.d12.b",
+        "a2.d12.h",
+        "a2.d12.p",
+        "a2.d12.w",
+        "a2.d12.c",
+        "a2.d12.x",
+        "a2.d12.t",
+        "a2.d12.l",
+        "a2.d12.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a2.d13",
+      "act": 2,
+      "day": 13,
+      "title": {
+        "zh": "第13班",
+        "en": "Shift 13"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a2.d13.r",
+        "a2.d13.b",
+        "a2.d13.h",
+        "a2.d13.p",
+        "a2.d13.w",
+        "a2.d13.c",
+        "a2.d13.x",
+        "a2.d13.t",
+        "a2.d13.l",
+        "a2.d13.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a2.d14",
+      "act": 2,
+      "day": 14,
+      "title": {
+        "zh": "第14班",
+        "en": "Shift 14"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a2.d14.r",
+        "a2.d14.b",
+        "a2.d14.h",
+        "a2.d14.p",
+        "a2.d14.w",
+        "a2.d14.c",
+        "a2.d14.x",
+        "a2.d14.t",
+        "a2.d14.l",
+        "a2.d14.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a3.d15",
+      "act": 3,
+      "day": 15,
+      "title": {
+        "zh": "第15班",
+        "en": "Shift 15"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a3.d15.r",
+        "a3.d15.b",
+        "a3.d15.h",
+        "a3.d15.p",
+        "a3.d15.w",
+        "a3.d15.c",
+        "a3.d15.x",
+        "a3.d15.t",
+        "a3.d15.l",
+        "a3.d15.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a3.d16",
+      "act": 3,
+      "day": 16,
+      "title": {
+        "zh": "第16班",
+        "en": "Shift 16"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a3.d16.r",
+        "a3.d16.b",
+        "a3.d16.h",
+        "a3.d16.p",
+        "a3.d16.w",
+        "a3.d16.c",
+        "a3.d16.x",
+        "a3.d16.t",
+        "a3.d16.l",
+        "a3.d16.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a3.d17",
+      "act": 3,
+      "day": 17,
+      "title": {
+        "zh": "第17班",
+        "en": "Shift 17"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a3.d17.r",
+        "a3.d17.b",
+        "a3.d17.h",
+        "a3.d17.p",
+        "a3.d17.w",
+        "a3.d17.c",
+        "a3.d17.x",
+        "a3.d17.t",
+        "a3.d17.l",
+        "a3.d17.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a3.d18",
+      "act": 3,
+      "day": 18,
+      "title": {
+        "zh": "第18班",
+        "en": "Shift 18"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a3.d18.r",
+        "a3.d18.b",
+        "a3.d18.h",
+        "a3.d18.p",
+        "a3.d18.w",
+        "a3.d18.c",
+        "a3.d18.x",
+        "a3.d18.t",
+        "a3.d18.l",
+        "a3.d18.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a3.d19",
+      "act": 3,
+      "day": 19,
+      "title": {
+        "zh": "第19班",
+        "en": "Shift 19"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a3.d19.r",
+        "a3.d19.b",
+        "a3.d19.h",
+        "a3.d19.p",
+        "a3.d19.w",
+        "a3.d19.c",
+        "a3.d19.x",
+        "a3.d19.t",
+        "a3.d19.l",
+        "a3.d19.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a3.d20",
+      "act": 3,
+      "day": 20,
+      "title": {
+        "zh": "第20班",
+        "en": "Shift 20"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a3.d20.r",
+        "a3.d20.b",
+        "a3.d20.h",
+        "a3.d20.p",
+        "a3.d20.w",
+        "a3.d20.c",
+        "a3.d20.x",
+        "a3.d20.t",
+        "a3.d20.l",
+        "a3.d20.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    },
+    {
+      "id": "a3.d21",
+      "act": 3,
+      "day": 21,
+      "title": {
+        "zh": "第21班",
+        "en": "Shift 21"
+      },
+      "est_minutes": 21,
+      "beat_ids": [
+        "a3.d21.r",
+        "a3.d21.b",
+        "a3.d21.h",
+        "a3.d21.p",
+        "a3.d21.w",
+        "a3.d21.c",
+        "a3.d21.x",
+        "a3.d21.t",
+        "a3.d21.l",
+        "a3.d21.m"
+      ],
+      "contract_template_ids": [
+        "t_survey",
+        "t_relay",
+        "t_sample"
+      ]
+    }
+  ],
+  "story_beats": [
+    {
+      "id": "a1.d01.r",
+      "day_id": "a1.d01",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第1班电台",
+        "en": "Shift 1 radio"
+      },
+      "text": {
+        "zh": "第1班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 1 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d01.b",
+      "day_id": "a1.d01",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第1班系统块 B",
+        "en": "Shift 1 systemic block B"
+      },
+      "text": {
+        "zh": "第1班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 1 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d01.h",
+      "day_id": "a1.d01",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第1班手写任务",
+        "en": "Shift 1 story mission"
+      },
+      "text": {
+        "zh": "抢修冷却泵，前往天文台北门；气压骤降，先稳住方向。",
+        "en": "Repair the coolant pump bound for the observatory north gate; pressure drops, hold the line."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a1.d01.p",
+      "day_id": "a1.d01",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第1班系统块 P",
+        "en": "Shift 1 systemic block P"
+      },
+      "text": {
+        "zh": "第1班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 1 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a1.d01.w",
+      "day_id": "a1.d01",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第1班系统块 W",
+        "en": "Shift 1 systemic block W"
+      },
+      "text": {
+        "zh": "第1班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 1 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d01.c",
+      "day_id": "a1.d01",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第1班系统块 C",
+        "en": "Shift 1 systemic block C"
+      },
+      "text": {
+        "zh": "第1班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 1 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a1.d01.x",
+      "day_id": "a1.d01",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第1班系统块 X",
+        "en": "Shift 1 systemic block X"
+      },
+      "text": {
+        "zh": "第1班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 1 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d01.t",
+      "day_id": "a1.d01",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第1班系统块 T",
+        "en": "Shift 1 systemic block T"
+      },
+      "text": {
+        "zh": "第1班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 1 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d01.l",
+      "day_id": "a1.d01",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第1班系统块 L",
+        "en": "Shift 1 systemic block L"
+      },
+      "text": {
+        "zh": "第1班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 1 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d01.m",
+      "day_id": "a1.d01",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第1班来信",
+        "en": "Shift 1 letter"
+      },
+      "text": {
+        "zh": "第1班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 1 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d02.r",
+      "day_id": "a1.d02",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第2班电台",
+        "en": "Shift 2 radio"
+      },
+      "text": {
+        "zh": "第2班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 2 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d02.b",
+      "day_id": "a1.d02",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第2班系统块 B",
+        "en": "Shift 2 systemic block B"
+      },
+      "text": {
+        "zh": "第2班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 2 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d02.h",
+      "day_id": "a1.d02",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第2班手写任务",
+        "en": "Shift 2 story mission"
+      },
+      "text": {
+        "zh": "护送冷却泵，前往天文台北门；沙尘折射路灯，放慢车速。",
+        "en": "Escort the coolant pump bound for the observatory north gate; dust bends the lamps, slow down."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a1.d02.p",
+      "day_id": "a1.d02",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第2班系统块 P",
+        "en": "Shift 2 systemic block P"
+      },
+      "text": {
+        "zh": "第2班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 2 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a1.d02.w",
+      "day_id": "a1.d02",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第2班系统块 W",
+        "en": "Shift 2 systemic block W"
+      },
+      "text": {
+        "zh": "第2班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 2 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d02.c",
+      "day_id": "a1.d02",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第2班系统块 C",
+        "en": "Shift 2 systemic block C"
+      },
+      "text": {
+        "zh": "第2班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 2 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a1.d02.x",
+      "day_id": "a1.d02",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第2班系统块 X",
+        "en": "Shift 2 systemic block X"
+      },
+      "text": {
+        "zh": "第2班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 2 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d02.t",
+      "day_id": "a1.d02",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第2班系统块 T",
+        "en": "Shift 2 systemic block T"
+      },
+      "text": {
+        "zh": "第2班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 2 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d02.l",
+      "day_id": "a1.d02",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第2班系统块 L",
+        "en": "Shift 2 systemic block L"
+      },
+      "text": {
+        "zh": "第2班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 2 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d02.m",
+      "day_id": "a1.d02",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第2班来信",
+        "en": "Shift 2 letter"
+      },
+      "text": {
+        "zh": "第2班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 2 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d03.r",
+      "day_id": "a1.d03",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第3班电台",
+        "en": "Shift 3 radio"
+      },
+      "text": {
+        "zh": "第3班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 3 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d03.b",
+      "day_id": "a1.d03",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第3班系统块 B",
+        "en": "Shift 3 systemic block B"
+      },
+      "text": {
+        "zh": "第3班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 3 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d03.h",
+      "day_id": "a1.d03",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第3班手写任务",
+        "en": "Shift 3 story mission"
+      },
+      "text": {
+        "zh": "搜寻冷却泵，前往天文台北门；副驾在电台里咳嗽了一声。",
+        "en": "Locate the coolant pump bound for the observatory north gate; the co-driver coughs on the radio."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a1.d03.p",
+      "day_id": "a1.d03",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第3班系统块 P",
+        "en": "Shift 3 systemic block P"
+      },
+      "text": {
+        "zh": "第3班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 3 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a1.d03.w",
+      "day_id": "a1.d03",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第3班系统块 W",
+        "en": "Shift 3 systemic block W"
+      },
+      "text": {
+        "zh": "第3班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 3 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d03.c",
+      "day_id": "a1.d03",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第3班系统块 C",
+        "en": "Shift 3 systemic block C"
+      },
+      "text": {
+        "zh": "第3班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 3 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a1.d03.x",
+      "day_id": "a1.d03",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第3班系统块 X",
+        "en": "Shift 3 systemic block X"
+      },
+      "text": {
+        "zh": "第3班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 3 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d03.t",
+      "day_id": "a1.d03",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第3班系统块 T",
+        "en": "Shift 3 systemic block T"
+      },
+      "text": {
+        "zh": "第3班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 3 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d03.l",
+      "day_id": "a1.d03",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第3班系统块 L",
+        "en": "Shift 3 systemic block L"
+      },
+      "text": {
+        "zh": "第3班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 3 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d03.m",
+      "day_id": "a1.d03",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第3班来信",
+        "en": "Shift 3 letter"
+      },
+      "text": {
+        "zh": "第3班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 3 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d04.r",
+      "day_id": "a1.d04",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第4班电台",
+        "en": "Shift 4 radio"
+      },
+      "text": {
+        "zh": "第4班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 4 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d04.b",
+      "day_id": "a1.d04",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第4班系统块 B",
+        "en": "Shift 4 systemic block B"
+      },
+      "text": {
+        "zh": "第4班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 4 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d04.h",
+      "day_id": "a1.d04",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第4班手写任务",
+        "en": "Shift 4 story mission"
+      },
+      "text": {
+        "zh": "校准冷却泵，前往天文台北门；履带压过旧车辙，颠了一下。",
+        "en": "Calibrate the coolant pump bound for the observatory north gate; the tracks cross an old rut and buck."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a1.d04.p",
+      "day_id": "a1.d04",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第4班系统块 P",
+        "en": "Shift 4 systemic block P"
+      },
+      "text": {
+        "zh": "第4班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 4 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a1.d04.w",
+      "day_id": "a1.d04",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第4班系统块 W",
+        "en": "Shift 4 systemic block W"
+      },
+      "text": {
+        "zh": "第4班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 4 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d04.c",
+      "day_id": "a1.d04",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第4班系统块 C",
+        "en": "Shift 4 systemic block C"
+      },
+      "text": {
+        "zh": "第4班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 4 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a1.d04.x",
+      "day_id": "a1.d04",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第4班系统块 X",
+        "en": "Shift 4 systemic block X"
+      },
+      "text": {
+        "zh": "第4班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 4 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d04.t",
+      "day_id": "a1.d04",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第4班系统块 T",
+        "en": "Shift 4 systemic block T"
+      },
+      "text": {
+        "zh": "第4班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 4 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d04.l",
+      "day_id": "a1.d04",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第4班系统块 L",
+        "en": "Shift 4 systemic block L"
+      },
+      "text": {
+        "zh": "第4班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 4 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d04.m",
+      "day_id": "a1.d04",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第4班来信",
+        "en": "Shift 4 letter"
+      },
+      "text": {
+        "zh": "第4班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 4 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d05.r",
+      "day_id": "a1.d05",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第5班电台",
+        "en": "Shift 5 radio"
+      },
+      "text": {
+        "zh": "第5班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 5 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d05.b",
+      "day_id": "a1.d05",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第5班系统块 B",
+        "en": "Shift 5 systemic block B"
+      },
+      "text": {
+        "zh": "第5班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 5 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d05.h",
+      "day_id": "a1.d05",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第5班手写任务",
+        "en": "Shift 5 story mission"
+      },
+      "text": {
+        "zh": "转运冷却泵，前往天文台北门；穹顶的灯闪了两次。",
+        "en": "Haul the coolant pump bound for the observatory north gate; the dome lights flicker twice."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a1.d05.p",
+      "day_id": "a1.d05",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第5班系统块 P",
+        "en": "Shift 5 systemic block P"
+      },
+      "text": {
+        "zh": "第5班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 5 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a1.d05.w",
+      "day_id": "a1.d05",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第5班系统块 W",
+        "en": "Shift 5 systemic block W"
+      },
+      "text": {
+        "zh": "第5班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 5 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d05.c",
+      "day_id": "a1.d05",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第5班系统块 C",
+        "en": "Shift 5 systemic block C"
+      },
+      "text": {
+        "zh": "第5班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 5 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a1.d05.x",
+      "day_id": "a1.d05",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第5班系统块 X",
+        "en": "Shift 5 systemic block X"
+      },
+      "text": {
+        "zh": "第5班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 5 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d05.t",
+      "day_id": "a1.d05",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第5班系统块 T",
+        "en": "Shift 5 systemic block T"
+      },
+      "text": {
+        "zh": "第5班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 5 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d05.l",
+      "day_id": "a1.d05",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第5班系统块 L",
+        "en": "Shift 5 systemic block L"
+      },
+      "text": {
+        "zh": "第5班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 5 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d05.m",
+      "day_id": "a1.d05",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第5班来信",
+        "en": "Shift 5 letter"
+      },
+      "text": {
+        "zh": "第5班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 5 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d06.r",
+      "day_id": "a1.d06",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第6班电台",
+        "en": "Shift 6 radio"
+      },
+      "text": {
+        "zh": "第6班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 6 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d06.b",
+      "day_id": "a1.d06",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第6班系统块 B",
+        "en": "Shift 6 systemic block B"
+      },
+      "text": {
+        "zh": "第6班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 6 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d06.h",
+      "day_id": "a1.d06",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第6班手写任务",
+        "en": "Shift 6 story mission"
+      },
+      "text": {
+        "zh": "清点冷却泵，前往天文台北门；手套箱里只剩半罐电解液。",
+        "en": "Count the coolant pump bound for the observatory north gate; only half a cell remains in the glovebox."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a1.d06.p",
+      "day_id": "a1.d06",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第6班系统块 P",
+        "en": "Shift 6 systemic block P"
+      },
+      "text": {
+        "zh": "第6班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 6 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a1.d06.w",
+      "day_id": "a1.d06",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第6班系统块 W",
+        "en": "Shift 6 systemic block W"
+      },
+      "text": {
+        "zh": "第6班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 6 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d06.c",
+      "day_id": "a1.d06",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第6班系统块 C",
+        "en": "Shift 6 systemic block C"
+      },
+      "text": {
+        "zh": "第6班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 6 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a1.d06.x",
+      "day_id": "a1.d06",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第6班系统块 X",
+        "en": "Shift 6 systemic block X"
+      },
+      "text": {
+        "zh": "第6班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 6 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d06.t",
+      "day_id": "a1.d06",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第6班系统块 T",
+        "en": "Shift 6 systemic block T"
+      },
+      "text": {
+        "zh": "第6班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 6 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d06.l",
+      "day_id": "a1.d06",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第6班系统块 L",
+        "en": "Shift 6 systemic block L"
+      },
+      "text": {
+        "zh": "第6班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 6 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d06.m",
+      "day_id": "a1.d06",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第6班来信",
+        "en": "Shift 6 letter"
+      },
+      "text": {
+        "zh": "第6班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 6 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d07.r",
+      "day_id": "a1.d07",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第7班电台",
+        "en": "Shift 7 radio"
+      },
+      "text": {
+        "zh": "第7班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 7 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d07.b",
+      "day_id": "a1.d07",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第7班系统块 B",
+        "en": "Shift 7 systemic block B"
+      },
+      "text": {
+        "zh": "第7班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 7 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d07.h",
+      "day_id": "a1.d07",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第7班手写任务",
+        "en": "Shift 7 story mission"
+      },
+      "text": {
+        "zh": "抢修陀螺仪，前往风站叶片下；气压骤降，先稳住方向。",
+        "en": "Repair the gyroscope bound for under the wind-farm blades; pressure drops, hold the line."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a1.d07.p",
+      "day_id": "a1.d07",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第7班系统块 P",
+        "en": "Shift 7 systemic block P"
+      },
+      "text": {
+        "zh": "第7班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 7 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a1.d07.w",
+      "day_id": "a1.d07",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第7班系统块 W",
+        "en": "Shift 7 systemic block W"
+      },
+      "text": {
+        "zh": "第7班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 7 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d07.c",
+      "day_id": "a1.d07",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第7班系统块 C",
+        "en": "Shift 7 systemic block C"
+      },
+      "text": {
+        "zh": "第7班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 7 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a1.d07.x",
+      "day_id": "a1.d07",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第7班系统块 X",
+        "en": "Shift 7 systemic block X"
+      },
+      "text": {
+        "zh": "第7班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 7 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a1.d07.t",
+      "day_id": "a1.d07",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第7班系统块 T",
+        "en": "Shift 7 systemic block T"
+      },
+      "text": {
+        "zh": "第7班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 7 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a1.d07.l",
+      "day_id": "a1.d07",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第7班系统块 L",
+        "en": "Shift 7 systemic block L"
+      },
+      "text": {
+        "zh": "第7班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 7 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a1.d07.m",
+      "day_id": "a1.d07",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第7班来信",
+        "en": "Shift 7 letter"
+      },
+      "text": {
+        "zh": "第7班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 7 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d08.r",
+      "day_id": "a2.d08",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第8班电台",
+        "en": "Shift 8 radio"
+      },
+      "text": {
+        "zh": "第8班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 8 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d08.b",
+      "day_id": "a2.d08",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第8班系统块 B",
+        "en": "Shift 8 systemic block B"
+      },
+      "text": {
+        "zh": "第8班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 8 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d08.h",
+      "day_id": "a2.d08",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第8班手写任务",
+        "en": "Shift 8 story mission"
+      },
+      "text": {
+        "zh": "护送陀螺仪，前往风站叶片下；沙尘折射路灯，放慢车速。",
+        "en": "Escort the gyroscope bound for under the wind-farm blades; dust bends the lamps, slow down."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a2.d08.p",
+      "day_id": "a2.d08",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第8班系统块 P",
+        "en": "Shift 8 systemic block P"
+      },
+      "text": {
+        "zh": "第8班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 8 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a2.d08.w",
+      "day_id": "a2.d08",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第8班系统块 W",
+        "en": "Shift 8 systemic block W"
+      },
+      "text": {
+        "zh": "第8班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 8 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d08.c",
+      "day_id": "a2.d08",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第8班系统块 C",
+        "en": "Shift 8 systemic block C"
+      },
+      "text": {
+        "zh": "第8班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 8 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a2.d08.x",
+      "day_id": "a2.d08",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第8班系统块 X",
+        "en": "Shift 8 systemic block X"
+      },
+      "text": {
+        "zh": "第8班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 8 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d08.t",
+      "day_id": "a2.d08",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第8班系统块 T",
+        "en": "Shift 8 systemic block T"
+      },
+      "text": {
+        "zh": "第8班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 8 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d08.l",
+      "day_id": "a2.d08",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第8班系统块 L",
+        "en": "Shift 8 systemic block L"
+      },
+      "text": {
+        "zh": "第8班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 8 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d08.m",
+      "day_id": "a2.d08",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第8班来信",
+        "en": "Shift 8 letter"
+      },
+      "text": {
+        "zh": "第8班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 8 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d09.r",
+      "day_id": "a2.d09",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第9班电台",
+        "en": "Shift 9 radio"
+      },
+      "text": {
+        "zh": "第9班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 9 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d09.b",
+      "day_id": "a2.d09",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第9班系统块 B",
+        "en": "Shift 9 systemic block B"
+      },
+      "text": {
+        "zh": "第9班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 9 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d09.h",
+      "day_id": "a2.d09",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第9班手写任务",
+        "en": "Shift 9 story mission"
+      },
+      "text": {
+        "zh": "搜寻陀螺仪，前往风站叶片下；副驾在电台里咳嗽了一声。",
+        "en": "Locate the gyroscope bound for under the wind-farm blades; the co-driver coughs on the radio."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a2.d09.p",
+      "day_id": "a2.d09",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第9班系统块 P",
+        "en": "Shift 9 systemic block P"
+      },
+      "text": {
+        "zh": "第9班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 9 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a2.d09.w",
+      "day_id": "a2.d09",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第9班系统块 W",
+        "en": "Shift 9 systemic block W"
+      },
+      "text": {
+        "zh": "第9班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 9 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d09.c",
+      "day_id": "a2.d09",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第9班系统块 C",
+        "en": "Shift 9 systemic block C"
+      },
+      "text": {
+        "zh": "第9班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 9 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a2.d09.x",
+      "day_id": "a2.d09",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第9班系统块 X",
+        "en": "Shift 9 systemic block X"
+      },
+      "text": {
+        "zh": "第9班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 9 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d09.t",
+      "day_id": "a2.d09",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第9班系统块 T",
+        "en": "Shift 9 systemic block T"
+      },
+      "text": {
+        "zh": "第9班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 9 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d09.l",
+      "day_id": "a2.d09",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第9班系统块 L",
+        "en": "Shift 9 systemic block L"
+      },
+      "text": {
+        "zh": "第9班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 9 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d09.m",
+      "day_id": "a2.d09",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第9班来信",
+        "en": "Shift 9 letter"
+      },
+      "text": {
+        "zh": "第9班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 9 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d10.r",
+      "day_id": "a2.d10",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第10班电台",
+        "en": "Shift 10 radio"
+      },
+      "text": {
+        "zh": "第10班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 10 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d10.b",
+      "day_id": "a2.d10",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第10班系统块 B",
+        "en": "Shift 10 systemic block B"
+      },
+      "text": {
+        "zh": "第10班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 10 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d10.h",
+      "day_id": "a2.d10",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第10班手写任务",
+        "en": "Shift 10 story mission"
+      },
+      "text": {
+        "zh": "校准陀螺仪，前往风站叶片下；履带压过旧车辙，颠了一下。",
+        "en": "Calibrate the gyroscope bound for under the wind-farm blades; the tracks cross an old rut and buck."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a2.d10.p",
+      "day_id": "a2.d10",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第10班系统块 P",
+        "en": "Shift 10 systemic block P"
+      },
+      "text": {
+        "zh": "第10班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 10 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a2.d10.w",
+      "day_id": "a2.d10",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第10班系统块 W",
+        "en": "Shift 10 systemic block W"
+      },
+      "text": {
+        "zh": "第10班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 10 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d10.c",
+      "day_id": "a2.d10",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第10班系统块 C",
+        "en": "Shift 10 systemic block C"
+      },
+      "text": {
+        "zh": "第10班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 10 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a2.d10.x",
+      "day_id": "a2.d10",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第10班系统块 X",
+        "en": "Shift 10 systemic block X"
+      },
+      "text": {
+        "zh": "第10班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 10 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d10.t",
+      "day_id": "a2.d10",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第10班系统块 T",
+        "en": "Shift 10 systemic block T"
+      },
+      "text": {
+        "zh": "第10班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 10 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d10.l",
+      "day_id": "a2.d10",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第10班系统块 L",
+        "en": "Shift 10 systemic block L"
+      },
+      "text": {
+        "zh": "第10班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 10 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d10.m",
+      "day_id": "a2.d10",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第10班来信",
+        "en": "Shift 10 letter"
+      },
+      "text": {
+        "zh": "第10班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 10 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d11.r",
+      "day_id": "a2.d11",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第11班电台",
+        "en": "Shift 11 radio"
+      },
+      "text": {
+        "zh": "第11班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 11 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d11.b",
+      "day_id": "a2.d11",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第11班系统块 B",
+        "en": "Shift 11 systemic block B"
+      },
+      "text": {
+        "zh": "第11班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 11 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d11.h",
+      "day_id": "a2.d11",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第11班手写任务",
+        "en": "Shift 11 story mission"
+      },
+      "text": {
+        "zh": "转运陀螺仪，前往风站叶片下；穹顶的灯闪了两次。",
+        "en": "Haul the gyroscope bound for under the wind-farm blades; the dome lights flicker twice."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a2.d11.p",
+      "day_id": "a2.d11",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第11班系统块 P",
+        "en": "Shift 11 systemic block P"
+      },
+      "text": {
+        "zh": "第11班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 11 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a2.d11.w",
+      "day_id": "a2.d11",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第11班系统块 W",
+        "en": "Shift 11 systemic block W"
+      },
+      "text": {
+        "zh": "第11班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 11 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d11.c",
+      "day_id": "a2.d11",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第11班系统块 C",
+        "en": "Shift 11 systemic block C"
+      },
+      "text": {
+        "zh": "第11班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 11 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a2.d11.x",
+      "day_id": "a2.d11",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第11班系统块 X",
+        "en": "Shift 11 systemic block X"
+      },
+      "text": {
+        "zh": "第11班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 11 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d11.t",
+      "day_id": "a2.d11",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第11班系统块 T",
+        "en": "Shift 11 systemic block T"
+      },
+      "text": {
+        "zh": "第11班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 11 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d11.l",
+      "day_id": "a2.d11",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第11班系统块 L",
+        "en": "Shift 11 systemic block L"
+      },
+      "text": {
+        "zh": "第11班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 11 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d11.m",
+      "day_id": "a2.d11",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第11班来信",
+        "en": "Shift 11 letter"
+      },
+      "text": {
+        "zh": "第11班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 11 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d12.r",
+      "day_id": "a2.d12",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第12班电台",
+        "en": "Shift 12 radio"
+      },
+      "text": {
+        "zh": "第12班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 12 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d12.b",
+      "day_id": "a2.d12",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第12班系统块 B",
+        "en": "Shift 12 systemic block B"
+      },
+      "text": {
+        "zh": "第12班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 12 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d12.h",
+      "day_id": "a2.d12",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第12班手写任务",
+        "en": "Shift 12 story mission"
+      },
+      "text": {
+        "zh": "清点陀螺仪，前往风站叶片下；手套箱里只剩半罐电解液。",
+        "en": "Count the gyroscope bound for under the wind-farm blades; only half a cell remains in the glovebox."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a2.d12.p",
+      "day_id": "a2.d12",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第12班系统块 P",
+        "en": "Shift 12 systemic block P"
+      },
+      "text": {
+        "zh": "第12班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 12 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a2.d12.w",
+      "day_id": "a2.d12",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第12班系统块 W",
+        "en": "Shift 12 systemic block W"
+      },
+      "text": {
+        "zh": "第12班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 12 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d12.c",
+      "day_id": "a2.d12",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第12班系统块 C",
+        "en": "Shift 12 systemic block C"
+      },
+      "text": {
+        "zh": "第12班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 12 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a2.d12.x",
+      "day_id": "a2.d12",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第12班系统块 X",
+        "en": "Shift 12 systemic block X"
+      },
+      "text": {
+        "zh": "第12班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 12 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d12.t",
+      "day_id": "a2.d12",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第12班系统块 T",
+        "en": "Shift 12 systemic block T"
+      },
+      "text": {
+        "zh": "第12班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 12 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d12.l",
+      "day_id": "a2.d12",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第12班系统块 L",
+        "en": "Shift 12 systemic block L"
+      },
+      "text": {
+        "zh": "第12班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 12 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d12.m",
+      "day_id": "a2.d12",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第12班来信",
+        "en": "Shift 12 letter"
+      },
+      "text": {
+        "zh": "第12班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 12 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d13.r",
+      "day_id": "a2.d13",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第13班电台",
+        "en": "Shift 13 radio"
+      },
+      "text": {
+        "zh": "第13班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 13 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d13.b",
+      "day_id": "a2.d13",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第13班系统块 B",
+        "en": "Shift 13 systemic block B"
+      },
+      "text": {
+        "zh": "第13班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 13 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d13.h",
+      "day_id": "a2.d13",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第13班手写任务",
+        "en": "Shift 13 story mission"
+      },
+      "text": {
+        "zh": "抢修冰芯罐，前往深井吊笼旁；气压骤降，先稳住方向。",
+        "en": "Repair the ice core bound for beside the mine lift; pressure drops, hold the line."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a2.d13.p",
+      "day_id": "a2.d13",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第13班系统块 P",
+        "en": "Shift 13 systemic block P"
+      },
+      "text": {
+        "zh": "第13班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 13 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a2.d13.w",
+      "day_id": "a2.d13",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第13班系统块 W",
+        "en": "Shift 13 systemic block W"
+      },
+      "text": {
+        "zh": "第13班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 13 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d13.c",
+      "day_id": "a2.d13",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第13班系统块 C",
+        "en": "Shift 13 systemic block C"
+      },
+      "text": {
+        "zh": "第13班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 13 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a2.d13.x",
+      "day_id": "a2.d13",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第13班系统块 X",
+        "en": "Shift 13 systemic block X"
+      },
+      "text": {
+        "zh": "第13班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 13 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d13.t",
+      "day_id": "a2.d13",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第13班系统块 T",
+        "en": "Shift 13 systemic block T"
+      },
+      "text": {
+        "zh": "第13班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 13 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d13.l",
+      "day_id": "a2.d13",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第13班系统块 L",
+        "en": "Shift 13 systemic block L"
+      },
+      "text": {
+        "zh": "第13班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 13 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d13.m",
+      "day_id": "a2.d13",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第13班来信",
+        "en": "Shift 13 letter"
+      },
+      "text": {
+        "zh": "第13班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 13 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d14.r",
+      "day_id": "a2.d14",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第14班电台",
+        "en": "Shift 14 radio"
+      },
+      "text": {
+        "zh": "第14班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 14 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d14.b",
+      "day_id": "a2.d14",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第14班系统块 B",
+        "en": "Shift 14 systemic block B"
+      },
+      "text": {
+        "zh": "第14班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 14 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d14.h",
+      "day_id": "a2.d14",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第14班手写任务",
+        "en": "Shift 14 story mission"
+      },
+      "text": {
+        "zh": "护送冰芯罐，前往深井吊笼旁；沙尘折射路灯，放慢车速。",
+        "en": "Escort the ice core bound for beside the mine lift; dust bends the lamps, slow down."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a2.d14.p",
+      "day_id": "a2.d14",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第14班系统块 P",
+        "en": "Shift 14 systemic block P"
+      },
+      "text": {
+        "zh": "第14班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 14 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a2.d14.w",
+      "day_id": "a2.d14",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第14班系统块 W",
+        "en": "Shift 14 systemic block W"
+      },
+      "text": {
+        "zh": "第14班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 14 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d14.c",
+      "day_id": "a2.d14",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第14班系统块 C",
+        "en": "Shift 14 systemic block C"
+      },
+      "text": {
+        "zh": "第14班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 14 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a2.d14.x",
+      "day_id": "a2.d14",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第14班系统块 X",
+        "en": "Shift 14 systemic block X"
+      },
+      "text": {
+        "zh": "第14班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 14 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a2.d14.t",
+      "day_id": "a2.d14",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第14班系统块 T",
+        "en": "Shift 14 systemic block T"
+      },
+      "text": {
+        "zh": "第14班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 14 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a2.d14.l",
+      "day_id": "a2.d14",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第14班系统块 L",
+        "en": "Shift 14 systemic block L"
+      },
+      "text": {
+        "zh": "第14班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 14 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a2.d14.m",
+      "day_id": "a2.d14",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第14班来信",
+        "en": "Shift 14 letter"
+      },
+      "text": {
+        "zh": "第14班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 14 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d15.r",
+      "day_id": "a3.d15",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第15班电台",
+        "en": "Shift 15 radio"
+      },
+      "text": {
+        "zh": "第15班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 15 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d15.b",
+      "day_id": "a3.d15",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第15班系统块 B",
+        "en": "Shift 15 systemic block B"
+      },
+      "text": {
+        "zh": "第15班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 15 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d15.h",
+      "day_id": "a3.d15",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第15班手写任务",
+        "en": "Shift 15 story mission"
+      },
+      "text": {
+        "zh": "搜寻冰芯罐，前往深井吊笼旁；副驾在电台里咳嗽了一声。",
+        "en": "Locate the ice core bound for beside the mine lift; the co-driver coughs on the radio."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a3.d15.p",
+      "day_id": "a3.d15",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第15班系统块 P",
+        "en": "Shift 15 systemic block P"
+      },
+      "text": {
+        "zh": "第15班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 15 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a3.d15.w",
+      "day_id": "a3.d15",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第15班系统块 W",
+        "en": "Shift 15 systemic block W"
+      },
+      "text": {
+        "zh": "第15班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 15 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d15.c",
+      "day_id": "a3.d15",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第15班系统块 C",
+        "en": "Shift 15 systemic block C"
+      },
+      "text": {
+        "zh": "第15班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 15 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a3.d15.x",
+      "day_id": "a3.d15",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第15班系统块 X",
+        "en": "Shift 15 systemic block X"
+      },
+      "text": {
+        "zh": "第15班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 15 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d15.t",
+      "day_id": "a3.d15",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第15班系统块 T",
+        "en": "Shift 15 systemic block T"
+      },
+      "text": {
+        "zh": "第15班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 15 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d15.l",
+      "day_id": "a3.d15",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第15班系统块 L",
+        "en": "Shift 15 systemic block L"
+      },
+      "text": {
+        "zh": "第15班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 15 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d15.m",
+      "day_id": "a3.d15",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第15班来信",
+        "en": "Shift 15 letter"
+      },
+      "text": {
+        "zh": "第15班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 15 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d16.r",
+      "day_id": "a3.d16",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第16班电台",
+        "en": "Shift 16 radio"
+      },
+      "text": {
+        "zh": "第16班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 16 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d16.b",
+      "day_id": "a3.d16",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第16班系统块 B",
+        "en": "Shift 16 systemic block B"
+      },
+      "text": {
+        "zh": "第16班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 16 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d16.h",
+      "day_id": "a3.d16",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第16班手写任务",
+        "en": "Shift 16 story mission"
+      },
+      "text": {
+        "zh": "校准冰芯罐，前往深井吊笼旁；履带压过旧车辙，颠了一下。",
+        "en": "Calibrate the ice core bound for beside the mine lift; the tracks cross an old rut and buck."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a3.d16.p",
+      "day_id": "a3.d16",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第16班系统块 P",
+        "en": "Shift 16 systemic block P"
+      },
+      "text": {
+        "zh": "第16班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 16 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a3.d16.w",
+      "day_id": "a3.d16",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第16班系统块 W",
+        "en": "Shift 16 systemic block W"
+      },
+      "text": {
+        "zh": "第16班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 16 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d16.c",
+      "day_id": "a3.d16",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第16班系统块 C",
+        "en": "Shift 16 systemic block C"
+      },
+      "text": {
+        "zh": "第16班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 16 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a3.d16.x",
+      "day_id": "a3.d16",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第16班系统块 X",
+        "en": "Shift 16 systemic block X"
+      },
+      "text": {
+        "zh": "第16班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 16 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d16.t",
+      "day_id": "a3.d16",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第16班系统块 T",
+        "en": "Shift 16 systemic block T"
+      },
+      "text": {
+        "zh": "第16班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 16 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d16.l",
+      "day_id": "a3.d16",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第16班系统块 L",
+        "en": "Shift 16 systemic block L"
+      },
+      "text": {
+        "zh": "第16班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 16 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d16.m",
+      "day_id": "a3.d16",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第16班来信",
+        "en": "Shift 16 letter"
+      },
+      "text": {
+        "zh": "第16班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 16 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d17.r",
+      "day_id": "a3.d17",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第17班电台",
+        "en": "Shift 17 radio"
+      },
+      "text": {
+        "zh": "第17班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 17 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d17.b",
+      "day_id": "a3.d17",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第17班系统块 B",
+        "en": "Shift 17 systemic block B"
+      },
+      "text": {
+        "zh": "第17班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 17 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d17.h",
+      "day_id": "a3.d17",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第17班手写任务",
+        "en": "Shift 17 story mission"
+      },
+      "text": {
+        "zh": "转运冰芯罐，前往深井吊笼旁；穹顶的灯闪了两次。",
+        "en": "Haul the ice core bound for beside the mine lift; the dome lights flicker twice."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a3.d17.p",
+      "day_id": "a3.d17",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第17班系统块 P",
+        "en": "Shift 17 systemic block P"
+      },
+      "text": {
+        "zh": "第17班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 17 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a3.d17.w",
+      "day_id": "a3.d17",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第17班系统块 W",
+        "en": "Shift 17 systemic block W"
+      },
+      "text": {
+        "zh": "第17班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 17 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d17.c",
+      "day_id": "a3.d17",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第17班系统块 C",
+        "en": "Shift 17 systemic block C"
+      },
+      "text": {
+        "zh": "第17班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 17 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a3.d17.x",
+      "day_id": "a3.d17",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第17班系统块 X",
+        "en": "Shift 17 systemic block X"
+      },
+      "text": {
+        "zh": "第17班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 17 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d17.t",
+      "day_id": "a3.d17",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第17班系统块 T",
+        "en": "Shift 17 systemic block T"
+      },
+      "text": {
+        "zh": "第17班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 17 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d17.l",
+      "day_id": "a3.d17",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第17班系统块 L",
+        "en": "Shift 17 systemic block L"
+      },
+      "text": {
+        "zh": "第17班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 17 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d17.m",
+      "day_id": "a3.d17",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第17班来信",
+        "en": "Shift 17 letter"
+      },
+      "text": {
+        "zh": "第17班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 17 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d18.r",
+      "day_id": "a3.d18",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第18班电台",
+        "en": "Shift 18 radio"
+      },
+      "text": {
+        "zh": "第18班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 18 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d18.b",
+      "day_id": "a3.d18",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第18班系统块 B",
+        "en": "Shift 18 systemic block B"
+      },
+      "text": {
+        "zh": "第18班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 18 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d18.h",
+      "day_id": "a3.d18",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第18班手写任务",
+        "en": "Shift 18 story mission"
+      },
+      "text": {
+        "zh": "清点冰芯罐，前往深井吊笼旁；手套箱里只剩半罐电解液。",
+        "en": "Count the ice core bound for beside the mine lift; only half a cell remains in the glovebox."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a3.d18.p",
+      "day_id": "a3.d18",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第18班系统块 P",
+        "en": "Shift 18 systemic block P"
+      },
+      "text": {
+        "zh": "第18班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 18 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a3.d18.w",
+      "day_id": "a3.d18",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第18班系统块 W",
+        "en": "Shift 18 systemic block W"
+      },
+      "text": {
+        "zh": "第18班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 18 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d18.c",
+      "day_id": "a3.d18",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第18班系统块 C",
+        "en": "Shift 18 systemic block C"
+      },
+      "text": {
+        "zh": "第18班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 18 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a3.d18.x",
+      "day_id": "a3.d18",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第18班系统块 X",
+        "en": "Shift 18 systemic block X"
+      },
+      "text": {
+        "zh": "第18班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 18 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d18.t",
+      "day_id": "a3.d18",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第18班系统块 T",
+        "en": "Shift 18 systemic block T"
+      },
+      "text": {
+        "zh": "第18班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 18 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d18.l",
+      "day_id": "a3.d18",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第18班系统块 L",
+        "en": "Shift 18 systemic block L"
+      },
+      "text": {
+        "zh": "第18班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 18 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d18.m",
+      "day_id": "a3.d18",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第18班来信",
+        "en": "Shift 18 letter"
+      },
+      "text": {
+        "zh": "第18班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 18 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d19.r",
+      "day_id": "a3.d19",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第19班电台",
+        "en": "Shift 19 radio"
+      },
+      "text": {
+        "zh": "第19班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 19 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d19.b",
+      "day_id": "a3.d19",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第19班系统块 B",
+        "en": "Shift 19 systemic block B"
+      },
+      "text": {
+        "zh": "第19班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 19 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d19.h",
+      "day_id": "a3.d19",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第19班手写任务",
+        "en": "Shift 19 story mission"
+      },
+      "text": {
+        "zh": "抢修备用电池，前往救援机库；气压骤降，先稳住方向。",
+        "en": "Repair the spare cell bound for the rescue hangar; pressure drops, hold the line."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a3.d19.p",
+      "day_id": "a3.d19",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第19班系统块 P",
+        "en": "Shift 19 systemic block P"
+      },
+      "text": {
+        "zh": "第19班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 19 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a3.d19.w",
+      "day_id": "a3.d19",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第19班系统块 W",
+        "en": "Shift 19 systemic block W"
+      },
+      "text": {
+        "zh": "第19班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 19 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d19.c",
+      "day_id": "a3.d19",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第19班系统块 C",
+        "en": "Shift 19 systemic block C"
+      },
+      "text": {
+        "zh": "第19班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 19 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a3.d19.x",
+      "day_id": "a3.d19",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第19班系统块 X",
+        "en": "Shift 19 systemic block X"
+      },
+      "text": {
+        "zh": "第19班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 19 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d19.t",
+      "day_id": "a3.d19",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第19班系统块 T",
+        "en": "Shift 19 systemic block T"
+      },
+      "text": {
+        "zh": "第19班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 19 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d19.l",
+      "day_id": "a3.d19",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第19班系统块 L",
+        "en": "Shift 19 systemic block L"
+      },
+      "text": {
+        "zh": "第19班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 19 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d19.m",
+      "day_id": "a3.d19",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第19班来信",
+        "en": "Shift 19 letter"
+      },
+      "text": {
+        "zh": "第19班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 19 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d20.r",
+      "day_id": "a3.d20",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第20班电台",
+        "en": "Shift 20 radio"
+      },
+      "text": {
+        "zh": "第20班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 20 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d20.b",
+      "day_id": "a3.d20",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第20班系统块 B",
+        "en": "Shift 20 systemic block B"
+      },
+      "text": {
+        "zh": "第20班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 20 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d20.h",
+      "day_id": "a3.d20",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第20班手写任务",
+        "en": "Shift 20 story mission"
+      },
+      "text": {
+        "zh": "护送备用电池，前往救援机库；沙尘折射路灯，放慢车速。",
+        "en": "Escort the spare cell bound for the rescue hangar; dust bends the lamps, slow down."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a3.d20.p",
+      "day_id": "a3.d20",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第20班系统块 P",
+        "en": "Shift 20 systemic block P"
+      },
+      "text": {
+        "zh": "第20班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 20 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a3.d20.w",
+      "day_id": "a3.d20",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第20班系统块 W",
+        "en": "Shift 20 systemic block W"
+      },
+      "text": {
+        "zh": "第20班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 20 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d20.c",
+      "day_id": "a3.d20",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第20班系统块 C",
+        "en": "Shift 20 systemic block C"
+      },
+      "text": {
+        "zh": "第20班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 20 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a3.d20.x",
+      "day_id": "a3.d20",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第20班系统块 X",
+        "en": "Shift 20 systemic block X"
+      },
+      "text": {
+        "zh": "第20班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 20 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d20.t",
+      "day_id": "a3.d20",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第20班系统块 T",
+        "en": "Shift 20 systemic block T"
+      },
+      "text": {
+        "zh": "第20班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 20 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d20.l",
+      "day_id": "a3.d20",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第20班系统块 L",
+        "en": "Shift 20 systemic block L"
+      },
+      "text": {
+        "zh": "第20班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 20 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d20.m",
+      "day_id": "a3.d20",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第20班来信",
+        "en": "Shift 20 letter"
+      },
+      "text": {
+        "zh": "第20班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 20 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d21.r",
+      "day_id": "a3.d21",
+      "order": 1,
+      "kind": "radio",
+      "handwritten": true,
+      "title": {
+        "zh": "第21班电台",
+        "en": "Shift 21 radio"
+      },
+      "text": {
+        "zh": "第21班晨报：调度员念出昨夜的风速与一段居民口述。",
+        "en": "Shift 21 morning radio: the dispatcher reads last night wind and one resident clip."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d21.b",
+      "day_id": "a3.d21",
+      "order": 2,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第21班系统块 B",
+        "en": "Shift 21 systemic block B"
+      },
+      "text": {
+        "zh": "第21班系统块 B：按当天配额完成维护与合同窗口。",
+        "en": "Shift 21 systemic block B: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d21.h",
+      "day_id": "a3.d21",
+      "order": 3,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "第21班手写任务",
+        "en": "Shift 21 story mission"
+      },
+      "text": {
+        "zh": "搜寻备用电池，前往救援机库；副驾在电台里咳嗽了一声。",
+        "en": "Locate the spare cell bound for the rescue hangar; the co-driver coughs on the radio."
+      },
+      "est_seconds": 300
+    },
+    {
+      "id": "a3.d21.p",
+      "day_id": "a3.d21",
+      "order": 4,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第21班系统块 P",
+        "en": "Shift 21 systemic block P"
+      },
+      "text": {
+        "zh": "第21班系统块 P：按当天配额完成维护与合同窗口。",
+        "en": "Shift 21 systemic block P: meet the daily quota and contract window."
+      },
+      "est_seconds": 180
+    },
+    {
+      "id": "a3.d21.w",
+      "day_id": "a3.d21",
+      "order": 5,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第21班系统块 W",
+        "en": "Shift 21 systemic block W"
+      },
+      "text": {
+        "zh": "第21班系统块 W：按当天配额完成维护与合同窗口。",
+        "en": "Shift 21 systemic block W: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d21.c",
+      "day_id": "a3.d21",
+      "order": 6,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第21班系统块 C",
+        "en": "Shift 21 systemic block C"
+      },
+      "text": {
+        "zh": "第21班系统块 C：按当天配额完成维护与合同窗口。",
+        "en": "Shift 21 systemic block C: meet the daily quota and contract window."
+      },
+      "est_seconds": 210
+    },
+    {
+      "id": "a3.d21.x",
+      "day_id": "a3.d21",
+      "order": 7,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第21班系统块 X",
+        "en": "Shift 21 systemic block X"
+      },
+      "text": {
+        "zh": "第21班系统块 X：按当天配额完成维护与合同窗口。",
+        "en": "Shift 21 systemic block X: meet the daily quota and contract window."
+      },
+      "est_seconds": 60
+    },
+    {
+      "id": "a3.d21.t",
+      "day_id": "a3.d21",
+      "order": 8,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第21班系统块 T",
+        "en": "Shift 21 systemic block T"
+      },
+      "text": {
+        "zh": "第21班系统块 T：按当天配额完成维护与合同窗口。",
+        "en": "Shift 21 systemic block T: meet the daily quota and contract window."
+      },
+      "est_seconds": 150
+    },
+    {
+      "id": "a3.d21.l",
+      "day_id": "a3.d21",
+      "order": 9,
+      "kind": "systemic",
+      "handwritten": false,
+      "title": {
+        "zh": "第21班系统块 L",
+        "en": "Shift 21 systemic block L"
+      },
+      "text": {
+        "zh": "第21班系统块 L：按当天配额完成维护与合同窗口。",
+        "en": "Shift 21 systemic block L: meet the daily quota and contract window."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "a3.d21.m",
+      "day_id": "a3.d21",
+      "order": 10,
+      "kind": "letter",
+      "handwritten": true,
+      "title": {
+        "zh": "第21班来信",
+        "en": "Shift 21 letter"
+      },
+      "text": {
+        "zh": "第21班来信：有人把旧车票夹进了信封。",
+        "en": "Shift 21 letter: someone tucked an old ticket into the envelope."
+      },
+      "est_seconds": 45
+    },
+    {
+      "id": "bookend.pro",
+      "day_id": null,
+      "bookend": true,
+      "order": 0,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "PRO",
+        "en": "PRO"
+      },
+      "text": {
+        "zh": "序章 Sol 0：六站并网、三阀、四晶、发射",
+        "en": "Prologue Sol 0: six links, three valves, four crystals, launch"
+      },
+      "est_seconds": 720
+    },
+    {
+      "id": "bookend.fin1",
+      "day_id": null,
+      "bookend": true,
+      "order": 0,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "FIN1",
+        "en": "FIN1"
+      },
+      "text": {
+        "zh": "第一幕终章：风墙合拢前的撤离",
+        "en": "Act I finale: evacuation before the dust wall closes"
+      },
+      "est_seconds": 1200
+    },
+    {
+      "id": "bookend.fin2",
+      "day_id": null,
+      "bookend": true,
+      "order": 0,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "FIN2",
+        "en": "FIN2"
+      },
+      "text": {
+        "zh": "第二幕终章：旧井下的信号源",
+        "en": "Act II finale: the signal source below the old shaft"
+      },
+      "est_seconds": 1200
+    },
+    {
+      "id": "bookend.fin3",
+      "day_id": null,
+      "bookend": true,
+      "order": 0,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "FIN3",
+        "en": "FIN3"
+      },
+      "text": {
+        "zh": "第三幕终章：最后一座城市的去留",
+        "en": "Act III finale: the city that stays"
+      },
+      "est_seconds": 1200
+    },
+    {
+      "id": "bookend.epi",
+      "day_id": null,
+      "bookend": true,
+      "order": 0,
+      "kind": "mission",
+      "handwritten": true,
+      "title": {
+        "zh": "EPI",
+        "en": "EPI"
+      },
+      "text": {
+        "zh": "尾声：二十一封来信的收束",
+        "en": "Epilogue: twenty-one letters come together"
+      },
+      "est_seconds": 720
+    }
+  ],
+  "contract_templates": [
+    {
+      "id": "t_survey",
+      "type": "survey",
+      "title": {
+        "zh": "边缘测绘",
+        "en": "Survey contract"
+      },
+      "brief": {
+        "zh": "带上测斜仪，沿沙暴边缘停车扫描三处地标，信号会随风暴漂移。",
+        "en": "Take the clinometer and stop to scan three rim landmarks; the signal drifts with the storm."
+      },
+      "reward": 420,
+      "target_count": 2,
+      "pool": "landmarks",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 0,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_relay",
+      "type": "relay",
+      "title": {
+        "zh": "电网巡回",
+        "en": "Relay contract"
+      },
+      "brief": {
+        "zh": "三座反应桩需要逐一并网，低速滑行经过光台即可记一次巡检。",
+        "en": "Link three reactor taps one by one; roll past each light pad below walking pace."
+      },
+      "reward": 520,
+      "target_count": 3,
+      "pool": "districts",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 1,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_sample",
+      "type": "sample",
+      "title": {
+        "zh": "晶体取样",
+        "en": "Sample contract"
+      },
+      "brief": {
+        "zh": "在粉尘落下前挖出晶体并装箱，连续采集能让电容回充。",
+        "en": "Bag the crystals before the dust settles; a clean chain recharges the capacitor."
+      },
+      "reward": 600,
+      "target_count": 2,
+      "pool": "samples",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 2,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_storm",
+      "type": "storm",
+      "title": {
+        "zh": "风暴压测",
+        "en": "Storm contract"
+      },
+      "brief": {
+        "zh": "沙墙压境时绕外环两站跑一圈，货舱里的电池怕摔也怕水汽。",
+        "en": "Circle two frontier stations as the dust wall closes; the weather cells hate shocks and damp."
+      },
+      "reward": 760,
+      "target_count": 2,
+      "pool": "sites",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 3,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_haul",
+      "type": "haul",
+      "title": {
+        "zh": "货站转运",
+        "en": "Haul contract"
+      },
+      "brief": {
+        "zh": "物流港到提炼厂的两只货柜按顺序卸下，刹车别太猛。",
+        "en": "Unload two containers from the cargo port to the refinery in order; brake gently."
+      },
+      "reward": 480,
+      "target_count": 2,
+      "pool": "depots",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 4,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_mail",
+      "type": "mail",
+      "title": {
+        "zh": "无线电投递",
+        "en": "Mail contract"
+      },
+      "brief": {
+        "zh": "把信箱里的磁带送到三座灯塔，夜里风大，注意导航芯片。",
+        "en": "Carry the cassette from the letterbox to three beacons; night wind jams the nav chip."
+      },
+      "reward": 450,
+      "target_count": 2,
+      "pool": "letters",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 5,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_supply",
+      "type": "supply",
+      "title": {
+        "zh": "街区补给",
+        "en": "Supply contract"
+      },
+      "brief": {
+        "zh": "四个街区各缺一箱补给，先送哪条街由你决定，但别在窄巷掉头。",
+        "en": "Four districts each wait for one crate; pick the order, but never U-turn in an alley."
+      },
+      "reward": 380,
+      "target_count": 2,
+      "pool": "districts",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 6,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_rescue",
+      "type": "rescue",
+      "title": {
+        "zh": "荒野救援",
+        "en": "Rescue contract"
+      },
+      "brief": {
+        "zh": "失联巡检机发出脉冲后停车修复，再把它护送到下一座机库。",
+        "en": "Pulse for the lost drone, park to repair it, then escort it to the next hangar."
+      },
+      "reward": 820,
+      "target_count": 3,
+      "pool": "sites",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 7,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_calibrate",
+      "type": "calibrate",
+      "title": {
+        "zh": "阵列校准",
+        "en": "Calibrate contract"
+      },
+      "brief": {
+        "zh": "通信碟偏了半度，在高台上依次校准三座反射面，手脚要轻。",
+        "en": "The dish is half a degree off; tune three reflectors from the deck without jarring the truck."
+      },
+      "reward": 560,
+      "target_count": 3,
+      "pool": "landmarks",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 8,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_patrol",
+      "type": "patrol",
+      "title": {
+        "zh": "夜巡",
+        "en": "Patrol contract"
+      },
+      "brief": {
+        "zh": "入夜后巡完九盏路灯，车速保持平稳，灯光会记录你的路线。",
+        "en": "After dark, sweep nine street lamps at steady speed; the lamps log your line."
+      },
+      "reward": 640,
+      "target_count": 3,
+      "pool": "any",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 9,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_ferry",
+      "type": "ferry",
+      "title": {
+        "zh": "摆渡",
+        "en": "Ferry contract"
+      },
+      "brief": {
+        "zh": "把两班夜班工人从公寓摆渡到风站，起步和刹车都要柔和。",
+        "en": "Ferry two night crews from the quarters to the wind farm with soft starts and stops."
+      },
+      "reward": 700,
+      "target_count": 3,
+      "pool": "depots",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 10,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    },
+    {
+      "id": "t_deep",
+      "type": "deep",
+      "title": {
+        "zh": "深井采样",
+        "en": "Deep contract"
+      },
+      "brief": {
+        "zh": "深井吊笼的矿石分装三车，坑洼路面会让矿石破碎。",
+        "en": "Split the mine ore into three loads; potholes crack the ore."
+      },
+      "reward": 880,
+      "target_count": 3,
+      "pool": "samples",
+      "modes": [
+        "scan"
+      ],
+      "unlock_sol": 11,
+      "modifiers": [
+        "rush",
+        "fragile",
+        "style"
+      ]
+    }
+  ],
+  "telemetry_events": [
+    {
+      "name": "session_start",
+      "trigger": "boot",
+      "sampling": "1/session",
+      "props": [
+        "lang",
+        "quality",
+        "version"
+      ]
+    },
+    {
+      "name": "first_link",
+      "trigger": "first grid link",
+      "sampling": "1/session",
+      "props": [
+        "elapsed_s",
+        "day",
+        "vehicle"
+      ]
+    },
+    {
+      "name": "contract_accept",
+      "trigger": "accept offer",
+      "sampling": "100%",
+      "props": [
+        "id",
+        "type",
+        "reward",
+        "day"
+      ]
+    },
+    {
+      "name": "contract_complete",
+      "trigger": "last target",
+      "sampling": "100%",
+      "props": [
+        "id",
+        "type",
+        "reward",
+        "elapsed_s",
+        "ok"
+      ]
+    },
+    {
+      "name": "contract_abandon",
+      "trigger": "abandon",
+      "sampling": "100%",
+      "props": [
+        "id",
+        "reason"
+      ]
+    },
+    {
+      "name": "storm_enter",
+      "trigger": "enter storm cell",
+      "sampling": "1/front",
+      "props": [
+        "day",
+        "elapsed_s",
+        "quality"
+      ]
+    },
+    {
+      "name": "ui_error",
+      "trigger": "window error",
+      "sampling": "100%",
+      "props": [
+        "reason",
+        "count"
+      ]
+    },
+    {
+      "name": "perf_sample",
+      "trigger": "every 60s",
+      "sampling": "1/60s",
+      "props": [
+        "fps",
+        "quality",
+        "count"
+      ]
+    },
+    {
+      "name": "trial_complete",
+      "trigger": "trial finish",
+      "sampling": "100%",
+      "props": [
+        "id",
+        "vehicle",
+        "elapsed_s",
+        "ok"
+      ]
+    },
+    {
+      "name": "shift_end",
+      "trigger": "shift finish",
+      "sampling": "100%",
+      "props": [
+        "count",
+        "reward",
+        "elapsed_s"
+      ]
+    },
+    {
+      "name": "letter_found",
+      "trigger": "letter picked",
+      "sampling": "100%",
+      "props": [
+        "id",
+        "count",
+        "day"
+      ]
+    },
+    {
+      "name": "settings_change",
+      "trigger": "toggle changed",
+      "sampling": "100%",
+      "props": [
+        "id",
+        "ok",
+        "lang"
+      ]
+    }
+  ],
+  "telemetry_prop_whitelist": [
+    "lang",
+    "quality",
+    "version",
+    "elapsed_s",
+    "day",
+    "vehicle",
+    "id",
+    "type",
+    "reward",
+    "ok",
+    "reason",
+    "count",
+    "fps"
+  ]
+}

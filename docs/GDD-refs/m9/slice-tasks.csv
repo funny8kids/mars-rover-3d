@@ -1,0 +1,24 @@
+id,mechanism,scope,milestone,estimate_pd,level,depends,files,DoD_test
+M3-T1,Bearings,df.js 核心子集 solve/gate/measure + tools/sol/df.mjs,Slice,2,S,无,src/systems/df.js; tools/sol/df.mjs,无噪声交会<1e-6m; 固定种子统计与9.4.4表一致; GDOP拒绝同点/10°
+M3-T2,Bearings,chart.draw 射线+简单置信圆+locked 目标; main.js 传 df 视图,Slice,1,S,M3-T1,src/ui/chart.js:384-530; src/main.js:269-273,3次X后 est.ok===true 且 dist<8m
+M3-T3,Bearings,HUD #df-row + KeyX + 冷却/提示 + objectiveTarget 接线 + __RSB.df,Slice,1,S,M3-T1,"src/main.js:504-514,2858-2860; index.html:54-62; src/ui.js",blind 时箭头指向 est; locked 后状态推进
+M3-T4,Bearings,隐藏短笺 3 条(1.0) 写入 rsb.radio.v1(不动 6 封 canon 信) + radioMail.hud 分支,Launch,2,M,M3-T1..T3,"src/ui/letters.js:7-21,96; src/i18n.js",extras.mjs 全绿; rsb.mail &63 不动; 隐藏短笺仅 df.locked 显示
+M3-T5,Bearings,3 个隐藏目标 + MAX_FIXES/冷却/GDOP 提示 + 2.0 移动目标/干扰,Launch,6,M,M3-T1..T3,src/systems/df.js; src/contracts.js:107-128,4条上限; 冷却2s; 3目标可锁
+M1-T1,Tether,tether.js 核心子集 hook/reel/tension/save + tools/sol/tether.mjs,Slice,2,S,无,src/vehicle/tether.js; tools/sol/tether.mjs,10k随机 0<=T<=T_MAX; 收缆30->6 <=6.0s
+M1-T2,Tether,physics.js 质量合并 3 行 + 导出 MASS,Slice,0.5,S,M1-T1,"src/vehicle/physics.js:18,112-121",拖220kg 15s 稳态13.0±0.4 m/s
+M1-T3,Tether,tetherPlan.js 锚点(复用SITES/PODS/LANDMARKS) + 1个220kg货舱 + THREE.Line 缆绳 + 拖物圆盘,Slice,1,S,M1-T1,src/world/tetherPlan.js; src/vehicle/rover.js; src/vehicle/physics.js:245-288,交付事件触发; 200轨迹无穿模; draw calls +<=2
+M1-T4,Tether,HUD #tether-row + KeyQ + 音效 + i18n + interactivePoints + __RSB.tether,Slice,0.5,S,M1-T1..T3,"src/main.js:2858-2860,2880-2890; src/audio/audio.js:9-20",__RSB.tether() 可用; 锚点可达性普查覆盖
+M1-T5,Tether,13 锚点 + 3档拖物(220/420/700) + 受风 + 完整度 + 2.0 挂车铰接,Launch,11,M,M1-T1..T4,src/vehicle/tether.js; src/deliveries.js:30-46,拖速表全过; 风暴gust横向扰动; 完整度公式
+M2-T1,Eye,eyeMask/eyewall/windAt/outlook.eyeIn/state + 纯测试,Slice,2,S,无,"src/world/storm.js:41-71,185-207,226-348,363-380; tools/sol/storm_eye.mjs",dwell 8.0±0.2s(c=0); local(eye)=0; timeToClear diff<=0.5s
+M2-T2,Eye,weatherLabel 新分支 + main.js wind->windAt + __RSB.eye()/eyePin,Slice,1,S,M2-T1,"src/main.js:1192-1215,2122-2127,2891",眼内 nav.lock 0.2->>=0.95; 顶栏风眼倒计时
+M2-T3,Eye,随机超级单体(35%)+crossOffset±60 + 风眼晶核 + 眼壁耗电 + rsb.eye.v1,Launch,10,M,M2-T1..T2,src/main.js:1355-1425; src/main.js:524-560,拾取窗口 local<0.06; 眼壁1.8s -3.6%; 每Sol 1枚
+M2-T4,Eye,第二张墙 mesh + shader 参数化 + 闪电音效 + 性能/截图回归,Launch,7,M,M2-T3,src/world/storm.js:393-576; src/audio/audio.js,cdp-frame-cost 沙暴增量<=+3%; 截图对比
+M4-T1,Riders,rider.js 状态机/公式/结算 + tools/sol/rider.mjs,Launch,2.5,S,无,src/systems/rider.js; tools/sol/rider.mjs,60s 平稳 trust=77±0.1; impact=5 -13.5; pay公式
+M4-T2,Riders,riders.js 5人x7句双语 + contracts ride 模板 + dispatch 乘客单,Launch,4,M,M4-T1,"src/story/riders.js; src/contracts.js:26-66,107-128; src/dispatch.js:16-66",i18n 无残留; ride 模板结算; 夜班120s
+M4-T3,Riders,HUD 字幕条 + 到达 postcard + astronaut 站位 + 存档,Launch,3.5,S,M4-T1..T2,src/ui/letters.js:36-52; src/world/props.js:1550; src/main.js:2090-2215,__RSB.rider(); 0新GLB; 无draw call增加
+M4-T4,Riders,切片版 1 人 6 句 (motor->habitat),Slice,4,M,M4-T1,src/systems/rider.js; src/story/riders.js,130m 平稳 trust 55±3 pay≈0.82fee; 撞击后<30 asked_off
+M5-T1,Strand,strand.js 日种子/货舱/信标/编解码/合并 + tools/sol/strand.mjs,Launch,3,S,无,src/systems/strand.js; tools/sol/strand.mjs,同日种子一致; encode/decode 10k; <=160 chars; 无网络API
+M5-T2,Strand,滞留货舱交付(接M1)+scars/echo + B键信标 + chart图标,Launch,4,M,M5-T1; M1-T1..T4,src/ui/chart.js:384; src/main.js:2858-2860,credits +120; 次日成scar; chart收到信标
+M5-T3,Strand,16条固定文案 + 面板 + 存档/__RSB/i18n,Launch,1,S,M5-T1..T2,src/ui/shell.js:100-127; src/ui/letters.js:36-52,__RSB.strand(); 损坏存档回退
+M5-T4,Strand,2.0 快照码面板+导入合并+防刷,2.0,4,M,M5-T1..T3,src/systems/strand.js,merge幂等; 8信标上限; 每Sol 1次导入
+M5-T5,Strand,2.0 可选联机(匿名快照HTTPS/隐私/限流/运维),2.0,24,XL,M5-T4,后端(新增),需后端预算与隐私声明; 不在1.0商店文案

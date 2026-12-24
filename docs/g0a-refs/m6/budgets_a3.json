@@ -1,0 +1,20 @@
+{
+ "sign_prefab": {
+  "match": "^(sign_panel|sign_panel_en|storm_panel)$",
+  "maxTris": 25000,
+  "maxVerts": 30000,
+  "maxKB": 4096,
+  "maxResPx": 2048,
+  "maxMats": 1,
+  "maxImgMB": 17.0
+ },
+ "sign_kit": {
+  "match": "^signs_kit$",
+  "maxTris": 45000,
+  "maxVerts": 60000,
+  "maxKB": 6144,
+  "maxResPx": 2048,
+  "maxMats": 1,
+  "maxImgMB": 17.0
+ }
+}

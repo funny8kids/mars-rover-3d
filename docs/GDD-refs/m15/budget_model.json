@@ -1,0 +1,121 @@
+{
+  "schema": "rsb.budget-model.v2",
+  "source": "d8/m5 content_ledger.json (accepted)",
+  "assumptions": {
+    "acts": 3,
+    "shifts_per_act": 7,
+    "shifts": 21,
+    "shift_minutes": 21.0,
+    "sol_seconds": 1200,
+    "sol_clock_scale": 4,
+    "shift_blocks_minutes": {
+      "R": {
+        "kind": "radio",
+        "handwritten": true,
+        "minutes": 1.0
+      },
+      "B": {
+        "kind": "systemic",
+        "handwritten": false,
+        "minutes": 1.0
+      },
+      "H": {
+        "kind": "mission",
+        "handwritten": true,
+        "minutes": 5.0
+      },
+      "P": {
+        "kind": "systemic",
+        "handwritten": false,
+        "minutes": 3.0
+      },
+      "W": {
+        "kind": "systemic",
+        "handwritten": false,
+        "minutes": 2.5
+      },
+      "C": {
+        "kind": "systemic",
+        "handwritten": false,
+        "minutes": 3.5
+      },
+      "X": {
+        "kind": "systemic",
+        "handwritten": false,
+        "minutes": 1.0
+      },
+      "T": {
+        "kind": "systemic",
+        "handwritten": false,
+        "minutes": 2.5
+      },
+      "L": {
+        "kind": "systemic",
+        "handwritten": false,
+        "minutes": 0.75
+      },
+      "M": {
+        "kind": "letter",
+        "handwritten": true,
+        "minutes": 0.75
+      }
+    },
+    "bookends_minutes": {
+      "pro": 12.0,
+      "fin1": 20.0,
+      "fin2": 20.0,
+      "fin3": 20.0,
+      "epi": 12.0
+    },
+    "side_units_minutes": {
+      "contracts_150": 375.0,
+      "trials_15": 75.0,
+      "freight_shift_92": 71.8,
+      "rescue_16": 40.0,
+      "landmarks_24": 36.0,
+      "rig_lab": 90.0,
+      "collection": 70.0,
+      "city_pulse": 100.0,
+      "character_lines_6": 60.0,
+      "sandbox": 50.0,
+      "total": 967.8
+    },
+    "handwritten_total_minutes": {
+      "mainline": 225.75,
+      "side": 60.0,
+      "all": 285.75
+    },
+    "zh_chars_total": 54292,
+    "zh_chars_per_authored_minute": 190
+  },
+  "totals": {
+    "shift_minutes": 441.0,
+    "bookend_minutes": 84.0,
+    "mainline_minutes": 525.0,
+    "mainline_hours": 8.75,
+    "total_minutes": 1492.8,
+    "total_hours": 24.88,
+    "handwritten_mainline_minutes": 225.75,
+    "handwritten_share_mainline": 0.43,
+    "handwritten_total_minutes": 285.75,
+    "handwritten_share_total": 0.1914,
+    "dilution": 2.84
+  },
+  "formulas": {
+    "shift_budget": "sum(beat.est_seconds) == 21*60 (±5%)",
+    "mainline_minutes": "21*21.0 + 84 = 525",
+    "handwritten_share_mainline": "(21*6.75 + 84) / 525 = 0.430",
+    "handwritten_share_total": "(225.75 + 60.0) / 1492.8 = 0.1914",
+    "reading_time_min": "cjk_chars/300 + en_words/200",
+    "contract_universe": "sum_t P(|pool_t|, k_t) * |modifiers_t| * |tags_t| ; require deduped >= 200 (target 240)",
+    "telemetry_bytes": "ring 512 * ~180 B = 92 KB; cap 200 KB; flush summary counters every 30 s"
+  },
+  "contract_universe_example": {
+    "templates": 12,
+    "modifiers": 8,
+    "story_tags": 5,
+    "raw_combinations": 102240,
+    "require_deduped_min": 200,
+    "target_deduped": 240
+  }
+}

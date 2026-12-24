@@ -1,0 +1,1623 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rsb.slice.contracts.v1.schema.json",
+  "title": "RED STARBASE G0-a slice interface contract (SOL 388 · night01)",
+  "type": "object",
+  "required": [
+    "schemaId",
+    "meta",
+    "pulse",
+    "forecast",
+    "audio",
+    "narrative",
+    "slice",
+    "migrations",
+    "conflicts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaId": {
+      "const": "rsb.slice.contracts.v1"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "version",
+        "generatedBy",
+        "repoCommit",
+        "sliceId",
+        "canonSol",
+        "authority",
+        "sources"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "generatedBy": {
+          "type": "string"
+        },
+        "repoCommit": {
+          "type": "string"
+        },
+        "sliceId": {
+          "const": "night01"
+        },
+        "canonSol": {
+          "const": 388
+        },
+        "authority": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 8
+        }
+      }
+    },
+    "pulse": {
+      "type": "object",
+      "required": [
+        "gaugeOrder",
+        "gauges",
+        "thresholds",
+        "stateOrder",
+        "stateRule",
+        "stateGlyphs",
+        "trend",
+        "expand",
+        "refreshHz",
+        "boxesPx",
+        "boxesPctAt1280x800",
+        "powerSpecialCase",
+        "sliceAdapter",
+        "pulseView",
+        "cvd",
+        "hudBudget"
+      ],
+      "properties": {
+        "gaugeOrder": {
+          "type": "array",
+          "const": [
+            "power",
+            "water",
+            "oxygen",
+            "heat",
+            "trust"
+          ]
+        },
+        "gauges": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "zh",
+              "en",
+              "color",
+              "glyph"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "power",
+                  "water",
+                  "oxygen",
+                  "heat",
+                  "trust"
+                ]
+              },
+              "zh": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              },
+              "glyph": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "thresholds": {
+          "type": "object",
+          "required": [
+            "ok",
+            "warn",
+            "crit"
+          ],
+          "properties": {
+            "ok": {
+              "const": 0.6
+            },
+            "warn": {
+              "const": 0.35
+            },
+            "crit": {
+              "const": 0.15
+            }
+          }
+        },
+        "stateOrder": {
+          "type": "array",
+          "const": [
+            "ok",
+            "warn",
+            "crit",
+            "dead"
+          ]
+        },
+        "stateRule": {
+          "type": "string"
+        },
+        "stateGlyphs": {
+          "type": "object",
+          "required": [
+            "ok",
+            "warn",
+            "crit",
+            "dead"
+          ],
+          "properties": {
+            "ok": {
+              "const": "●"
+            },
+            "warn": {
+              "const": "▲"
+            },
+            "crit": {
+              "const": "◆"
+            },
+            "dead": {
+              "const": "✕"
+            }
+          }
+        },
+        "trend": {
+          "type": "object",
+          "required": [
+            "windowS",
+            "deadband",
+            "etaMinRatePerS",
+            "etaCapS"
+          ],
+          "properties": {
+            "windowS": {
+              "const": 10
+            },
+            "deadband": {
+              "const": 0.02
+            },
+            "etaMinRatePerS": {
+              "const": 0.005
+            },
+            "etaCapS": {
+              "const": 599
+            }
+          }
+        },
+        "expand": {
+          "type": "object",
+          "required": [
+            "holdS",
+            "holdKey",
+            "gamepadButton"
+          ],
+          "properties": {
+            "holdS": {
+              "const": 6
+            },
+            "holdKey": {
+              "const": "Tab"
+            },
+            "gamepadButton": {
+              "const": 13
+            }
+          }
+        },
+        "refreshHz": {
+          "const": 4
+        },
+        "boxesPx": {
+          "type": "object",
+          "required": [
+            "collapsed",
+            "expanded"
+          ],
+          "properties": {
+            "collapsed": {
+              "const": [
+                156,
+                22
+              ]
+            },
+            "expanded": {
+              "const": [
+                250,
+                150
+              ]
+            }
+          }
+        },
+        "boxesPctAt1280x800": {
+          "type": "object",
+          "required": [
+            "collapsed",
+            "expanded"
+          ],
+          "properties": {
+            "collapsed": {
+              "type": "number",
+              "minimum": 0.32,
+              "maximum": 0.35
+            },
+            "expanded": {
+              "type": "number",
+              "minimum": 3.6,
+              "maximum": 3.7
+            }
+          }
+        },
+        "powerSpecialCase": {
+          "type": "object",
+          "required": [
+            "rule",
+            "shedLevelMap"
+          ],
+          "properties": {
+            "rule": {
+              "type": "string"
+            },
+            "shedLevelMap": {
+              "type": "object",
+              "required": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "properties": {
+                "0": {
+                  "const": "ok"
+                },
+                "1": {
+                  "const": "warn"
+                },
+                "2": {
+                  "const": "crit"
+                },
+                "3": {
+                  "const": "dead"
+                }
+              }
+            }
+          }
+        },
+        "sliceAdapter": {
+          "type": "object"
+        },
+        "pulseView": {
+          "type": "object",
+          "required": [
+            "fields",
+            "gaugeViewFields",
+            "zoneIds",
+            "zoneCodes",
+            "zoneStateMap",
+            "zoneOwners",
+            "causeKeys",
+            "aliases",
+            "m1BlockStates"
+          ],
+          "properties": {
+            "fields": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "$ref": "#/$defs/namedField"
+              }
+            },
+            "gaugeViewFields": {
+              "type": "array",
+              "minItems": 5,
+              "items": {
+                "$ref": "#/$defs/namedField"
+              }
+            },
+            "zoneIds": {
+              "type": "array",
+              "const": [
+                "hub",
+                "launch",
+                "habitat",
+                "industry",
+                "comms",
+                "science",
+                "motor"
+              ]
+            },
+            "zoneCodes": {
+              "type": "array",
+              "const": [
+                "DARK",
+                "STABLE",
+                "STRAINED",
+                "CRITICAL",
+                "FAILED"
+              ]
+            },
+            "zoneStateMap": {
+              "type": "object",
+              "required": [
+                "DARK",
+                "STABLE",
+                "STRAINED",
+                "CRITICAL",
+                "FAILED"
+              ],
+              "properties": {
+                "DARK": {
+                  "const": "dead"
+                },
+                "STABLE": {
+                  "const": "ok"
+                },
+                "STRAINED": {
+                  "const": "warn"
+                },
+                "CRITICAL": {
+                  "const": "crit"
+                },
+                "FAILED": {
+                  "const": "dead"
+                }
+              }
+            },
+            "zoneOwners": {
+              "type": "object",
+              "required": [
+                "hub",
+                "launch",
+                "habitat",
+                "industry",
+                "comms",
+                "science",
+                "motor"
+              ],
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "power",
+                    "water",
+                    "oxygen",
+                    "heat",
+                    "trust"
+                  ]
+                }
+              }
+            },
+            "causeKeys": {
+              "type": "array",
+              "minItems": 9,
+              "items": {
+                "type": "object",
+                "required": [
+                  "key",
+                  "zh",
+                  "en",
+                  "trigger"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "zh": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "trigger": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "aliases": {
+              "type": "object",
+              "required": [
+                "P",
+                "W",
+                "O",
+                "H"
+              ],
+              "properties": {
+                "P": {
+                  "const": "power"
+                },
+                "W": {
+                  "const": "water"
+                },
+                "O": {
+                  "const": "oxygen"
+                },
+                "H": {
+                  "const": "heat"
+                }
+              }
+            },
+            "m1BlockStates": {
+              "type": "object",
+              "required": [
+                "ids",
+                "mapToWorst"
+              ],
+              "properties": {
+                "ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cvd": {
+          "type": "object",
+          "required": [
+            "modes",
+            "default_status",
+            "cvd_status_okabe_ito"
+          ]
+        },
+        "hudBudget": {
+          "type": "object",
+          "required": [
+            "textPct_max",
+            "panelPct_max",
+            "cardedBoxPct_max"
+          ]
+        }
+      }
+    },
+    "forecast": {
+      "type": "object",
+      "required": [
+        "source",
+        "outlookFields",
+        "fieldAlias",
+        "phases",
+        "phaseToAudioState",
+        "templatesZh",
+        "templatesEn",
+        "ribbonPhases",
+        "ribbon",
+        "rules"
+      ],
+      "properties": {
+        "phases": {
+          "type": "array",
+          "const": [
+            "calm",
+            "watch",
+            "front",
+            "peak",
+            "clearing",
+            "aftermath"
+          ]
+        },
+        "phaseToAudioState": {
+          "type": "object",
+          "required": [
+            "calm",
+            "watch",
+            "front",
+            "peak",
+            "clearing",
+            "aftermath"
+          ],
+          "properties": {
+            "calm": {
+              "const": "CRUISE"
+            },
+            "watch": {
+              "const": "WATCH"
+            },
+            "front": {
+              "const": "STORM"
+            },
+            "peak": {
+              "const": "STORM"
+            },
+            "clearing": {
+              "const": "AFTERMATH"
+            },
+            "aftermath": {
+              "const": "AFTERMATH"
+            }
+          }
+        },
+        "ribbonPhases": {
+          "type": "array",
+          "const": [
+            "watch",
+            "front"
+          ]
+        },
+        "rules": {
+          "type": "object",
+          "required": [
+            "onVetoPhases",
+            "countdownRounding",
+            "calmNextThresholdS",
+            "calmNextRequiresFinite",
+            "skyLabels"
+          ],
+          "properties": {
+            "onVetoPhases": {
+              "type": "array",
+              "const": [
+                "watch",
+                "front",
+                "calm"
+              ]
+            },
+            "countdownRounding": {
+              "const": "floor"
+            },
+            "calmNextThresholdS": {
+              "const": 70
+            },
+            "calmNextRequiresFinite": {
+              "const": true
+            },
+            "skyLabels": {
+              "type": "array",
+              "minItems": 3
+            }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": [
+        "states",
+        "priority",
+        "priorityOrder",
+        "weatherMapping",
+        "voIsNotAState",
+        "transitions",
+        "barSeconds",
+        "barFormula",
+        "layers",
+        "ducking",
+        "radioPolicy",
+        "sliceModel"
+      ],
+      "properties": {
+        "states": {
+          "type": "array",
+          "const": [
+            "MENU",
+            "CRUISE",
+            "WATCH",
+            "STORM",
+            "AFTERMATH",
+            "RACE",
+            "FLIGHT",
+            "PAUSE"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "minLength": 10
+        },
+        "weatherMapping": {
+          "type": "object"
+        },
+        "voIsNotAState": {
+          "const": true
+        },
+        "transitions": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "from",
+              "to",
+              "trigger",
+              "quantized",
+              "fadeS"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^T[0-9]+$"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "trigger": {
+                "type": "string"
+              },
+              "quantized": {
+                "type": "boolean"
+              },
+              "fadeS": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "barSeconds": {
+          "type": "object",
+          "minProperties": 8,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "barFormula": {
+          "const": "bar = 240 / BPM"
+        },
+        "layers": {
+          "type": "object",
+          "required": [
+            "keys",
+            "tauS",
+            "drivers",
+            "laws"
+          ],
+          "properties": {
+            "keys": {
+              "type": "array",
+              "const": [
+                "bed",
+                "pulse",
+                "colour",
+                "theme",
+                "storm",
+                "static"
+              ]
+            },
+            "tauS": {
+              "type": "object",
+              "required": [
+                "bed",
+                "pulse",
+                "colour",
+                "theme",
+                "storm",
+                "static"
+              ]
+            },
+            "laws": {
+              "type": "object",
+              "required": [
+                "bed",
+                "pulse",
+                "colour",
+                "theme",
+                "storm",
+                "static"
+              ]
+            }
+          }
+        },
+        "ducking": {
+          "type": "object",
+          "required": [
+            "rule",
+            "coefficients",
+            "gains",
+            "gainDb",
+            "envelope",
+            "voClasses"
+          ],
+          "properties": {
+            "coefficients": {
+              "type": "object",
+              "required": [
+                "storm",
+                "launch",
+                "boost",
+                "voShort",
+                "voLong"
+              ],
+              "properties": {
+                "storm": {
+                  "const": 0.34
+                },
+                "launch": {
+                  "const": 0.38
+                },
+                "boost": {
+                  "const": 0.09
+                },
+                "voShort": {
+                  "const": 0.55
+                },
+                "voLong": {
+                  "const": 0.65
+                }
+              }
+            },
+            "gains": {
+              "type": "object",
+              "required": [
+                "storm",
+                "launch",
+                "boost",
+                "voShort",
+                "voLong",
+                "floor"
+              ],
+              "properties": {
+                "storm": {
+                  "const": 0.66
+                },
+                "launch": {
+                  "const": 0.62
+                },
+                "boost": {
+                  "const": 0.91
+                },
+                "voShort": {
+                  "const": 0.45
+                },
+                "voLong": {
+                  "const": 0.35
+                },
+                "floor": {
+                  "const": 0.25
+                }
+              }
+            }
+          }
+        },
+        "radioPolicy": {
+          "type": "object",
+          "required": [
+            "queue",
+            "subtitle",
+            "persistence",
+            "priorityFormula",
+            "slotPriority"
+          ],
+          "properties": {
+            "subtitle": {
+              "type": "object",
+              "required": [
+                "linesMax",
+                "maxCjkPerLine",
+                "maxTotalCjk",
+                "maxTotalLatin",
+                "queue",
+                "skip"
+              ],
+              "properties": {
+                "linesMax": {
+                  "const": 2
+                },
+                "maxCjkPerLine": {
+                  "const": 18
+                },
+                "maxTotalCjk": {
+                  "const": 40
+                },
+                "maxTotalLatin": {
+                  "const": 72
+                },
+                "queue": {
+                  "const": 2
+                }
+              }
+            },
+            "persistence": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "const": "rsb.radio.v1"
+                }
+              }
+            }
+          }
+        },
+        "sliceModel": {
+          "type": "object",
+          "required": [
+            "fixture",
+            "gdd16Remap"
+          ],
+          "properties": {
+            "fixture": {
+              "$ref": "#/$defs/sliceModelRun"
+            },
+            "gdd16Remap": {
+              "$ref": "#/$defs/sliceModelRun"
+            }
+          }
+        }
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "required": [
+        "sol",
+        "day",
+        "act",
+        "title",
+        "window",
+        "durationS",
+        "episodeOrder",
+        "episodes",
+        "episodesTotalS",
+        "formatRules",
+        "trust",
+        "channels",
+        "characters",
+        "radioLineContract"
+      ],
+      "properties": {
+        "sol": {
+          "const": 388
+        },
+        "day": {
+          "const": 2
+        },
+        "act": {
+          "const": 1
+        },
+        "title": {
+          "const": [
+            "风墙",
+            "The Wall"
+          ]
+        },
+        "durationS": {
+          "const": 900
+        },
+        "episodeOrder": {
+          "type": "array",
+          "const": [
+            "PA-102",
+            "WX-102",
+            "SIX-102",
+            "INT-102a",
+            "INT-102b",
+            "INT-102c"
+          ]
+        },
+        "episodes": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "channel",
+              "slot",
+              "priority",
+              "speakerId",
+              "speakerZh",
+              "speakerEn",
+              "voice",
+              "durS",
+              "duckClass",
+              "trigger",
+              "nominalWindowS",
+              "audio",
+              "linesZh",
+              "linesEn",
+              "textZh",
+              "textEn",
+              "subtitleZh",
+              "subtitleEn"
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "PA-102",
+                  "WX-102",
+                  "SIX-102",
+                  "INT-102a",
+                  "INT-102b",
+                  "INT-102c"
+                ]
+              },
+              "channel": {
+                "enum": [
+                  "CH-01",
+                  "CH-02",
+                  "CH-03",
+                  "CH-04"
+                ]
+              },
+              "durS": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 120
+              },
+              "duckClass": {
+                "enum": [
+                  "short",
+                  "long"
+                ]
+              },
+              "trigger": {
+                "enum": [
+                  "loadout_open",
+                  "sortie",
+                  "rescue_call",
+                  "aftermath",
+                  "letter",
+                  "wreck_optional"
+                ]
+              },
+              "audio": {
+                "type": "null"
+              },
+              "linesZh": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "linesEn": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "subtitleZh": {
+                "$ref": "#/$defs/subtitlePagination"
+              },
+              "subtitleEn": {
+                "$ref": "#/$defs/subtitlePagination"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "PA-102"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "durS": {
+                      "const": 18
+                    },
+                    "duckClass": {
+                      "const": "short"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "WX-102"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "durS": {
+                      "const": 20
+                    },
+                    "duckClass": {
+                      "const": "short"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "SIX-102"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "durS": {
+                      "const": 75
+                    },
+                    "duckClass": {
+                      "const": "long"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "INT-102a"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "durS": {
+                      "const": 20
+                    },
+                    "duckClass": {
+                      "const": "short"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "INT-102b"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "durS": {
+                      "const": 20
+                    },
+                    "duckClass": {
+                      "const": "short"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "id": {
+                      "const": "INT-102c"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "durS": {
+                      "const": 15
+                    },
+                    "duckClass": {
+                      "const": "short"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "episodesTotalS": {
+          "const": 168
+        },
+        "formatRules": {
+          "type": "object",
+          "required": [
+            "subtitleMaxCjkPerLine",
+            "subtitleMaxLines",
+            "subtitleMinSeconds",
+            "fallbackDuration",
+            "radioPriority"
+          ],
+          "properties": {
+            "subtitleMaxCjkPerLine": {
+              "const": 18
+            },
+            "subtitleMaxLines": {
+              "const": 2
+            },
+            "subtitleMinSeconds": {
+              "const": 1.6
+            }
+          }
+        },
+        "trust": {
+          "type": "object",
+          "required": [
+            "base",
+            "clamp",
+            "thresholds",
+            "slicePath"
+          ],
+          "properties": {
+            "base": {
+              "const": 40
+            },
+            "clamp": {
+              "const": [
+                0,
+                100
+              ]
+            },
+            "thresholds": {
+              "type": "object",
+              "required": [
+                "E2",
+                "E3"
+              ],
+              "properties": {
+                "E2": {
+                  "const": 60
+                },
+                "E3": {
+                  "const": 75
+                }
+              }
+            },
+            "slicePath": {
+              "type": "object",
+              "required": [
+                "start",
+                "fullPathEnd"
+              ],
+              "properties": {
+                "start": {
+                  "const": 40
+                },
+                "fullPathEnd": {
+                  "const": 70
+                }
+              }
+            }
+          }
+        },
+        "channels": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "characters": {
+          "type": "array",
+          "minItems": 18,
+          "maxItems": 18
+        },
+        "radioLineContract": {
+          "type": "object",
+          "required": [
+            "fields"
+          ]
+        }
+      }
+    },
+    "slice": {
+      "type": "object",
+      "required": [
+        "id",
+        "canonSol",
+        "durationS",
+        "hardStopS",
+        "tDriveS",
+        "autoPickAtS",
+        "dayT",
+        "beats",
+        "storm",
+        "triggerWindowsS",
+        "m1Beats",
+        "m1CanonScripts"
+      ],
+      "properties": {
+        "id": {
+          "const": "night01"
+        },
+        "canonSol": {
+          "const": 388
+        },
+        "durationS": {
+          "const": 900
+        },
+        "hardStopS": {
+          "const": 1080
+        },
+        "tDriveS": {
+          "const": 60
+        },
+        "autoPickAtS": {
+          "const": 45
+        },
+        "dayT": {
+          "const": 0.905
+        },
+        "beats": {
+          "type": "array",
+          "minItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "t0",
+              "t1",
+              "durationS",
+              "label",
+              "radio"
+            ],
+            "properties": {
+              "t0": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 900
+              },
+              "t1": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 900
+              }
+            }
+          }
+        },
+        "storm": {
+          "type": "object",
+          "required": [
+            "armAtS",
+            "leadS",
+            "headingRad",
+            "phaseChangeS",
+            "phaseChangeClock"
+          ],
+          "properties": {
+            "armAtS": {
+              "const": 375
+            },
+            "leadS": {
+              "const": 90
+            },
+            "phaseChangeS": {
+              "type": "object",
+              "required": [
+                "watch",
+                "front",
+                "peak",
+                "clearing",
+                "aftermath",
+                "calm"
+              ],
+              "properties": {
+                "watch": {
+                  "const": 423.0
+                },
+                "front": {
+                  "const": 465.0
+                }
+              }
+            }
+          }
+        },
+        "triggerWindowsS": {
+          "type": "object",
+          "required": [
+            "PA-102",
+            "WX-102",
+            "INT-102a",
+            "INT-102c",
+            "SIX-102",
+            "INT-102b"
+          ]
+        }
+      }
+    },
+    "migrations": {
+      "type": "object",
+      "required": [
+        "m1SpeakerReplacements",
+        "m1Aliases",
+        "m1CanonScripts",
+        "patchTargets"
+      ],
+      "properties": {
+        "m1SpeakerReplacements": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "m1Label",
+              "canonZh",
+              "canonEn",
+              "canonRoleZh",
+              "canonRoleEn",
+              "canonVoice"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "m1Label": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "canonZh": {
+                "type": "string",
+                "minLength": 1
+              },
+              "canonEn": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "patchTargets": {
+          "type": "array",
+          "minItems": 4
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "$ref": "#/$defs/conflict"
+      }
+    }
+  },
+  "$defs": {
+    "namedField": {
+      "type": "object",
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "subtitlePagination": {
+      "type": "object",
+      "required": [
+        "rows",
+        "rowCount",
+        "screens",
+        "screenCount",
+        "screenDurS",
+        "minScreenDurS",
+        "maxRowWidth"
+      ],
+      "properties": {
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rowCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "screens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "screenCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "screenDurS": {
+          "type": "number",
+          "minimum": 1.6
+        },
+        "minScreenDurS": {
+          "type": "number",
+          "minimum": 1.6
+        },
+        "maxRowWidth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 36
+        }
+      }
+    },
+    "sliceModelRun": {
+      "type": "object",
+      "required": [
+        "id",
+        "durationS",
+        "phaseChangesS",
+        "transitions",
+        "checkpointStates"
+      ],
+      "properties": {
+        "durationS": {
+          "const": 900
+        },
+        "phaseChangesS": {
+          "type": "array",
+          "minItems": 6
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "t",
+              "from",
+              "to",
+              "quantized",
+              "fadeS"
+            ],
+            "properties": {
+              "t": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 900
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "quantized": {
+                "type": "boolean"
+              },
+              "fadeS": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "checkpointStates": {
+          "type": "object",
+          "minProperties": 9
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "path",
+        "line",
+        "text"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 3
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "required": [
+        "id",
+        "field",
+        "severity",
+        "title",
+        "values",
+        "evidence",
+        "ruling"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^CF-[0-9]{2}$"
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "major",
+            "medium",
+            "minor",
+            "info"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4
+        },
+        "values": {
+          "type": "array",
+          "minItems": 2
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "ruling": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    }
+  }
+}

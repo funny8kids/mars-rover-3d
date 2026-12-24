@@ -1,0 +1,66 @@
+{
+ "schemaId": "rsb.slice.selftest.v1",
+ "ok": true,
+ "checks": [
+  {
+   "name": "base.contract_valid",
+   "ok": true,
+   "detail": "clean contract has 0 schema errors"
+  },
+  {
+   "name": "fault.threshold_ok_const",
+   "ok": true,
+   "detail": "pulse.thresholds.ok=0.5 rejected"
+  },
+  {
+   "name": "fault.screen_min_1_6",
+   "ok": true,
+   "detail": "subtitle screenDurS=0.5 rejected (<1.6)"
+  },
+  {
+   "name": "fault.evidence_min_items",
+   "ok": true,
+   "detail": "conflict with 1 evidence row rejected"
+  },
+  {
+   "name": "fault.audio_states_const",
+   "ok": true,
+   "detail": "missing PAUSE rejected"
+  },
+  {
+   "name": "fault.missing_gains",
+   "ok": true,
+   "detail": "missing ducking.gains rejected"
+  },
+  {
+   "name": "fault.episode_dur_total",
+   "ok": true,
+   "detail": "dur 18->19: schema errors=1, sum=169"
+  },
+  {
+   "name": "rule.state_epsilons",
+   "ok": true,
+   "detail": "epsilon below each threshold crosses band"
+  },
+  {
+   "name": "rule.power_special",
+   "ok": true,
+   "detail": "v=0.34 generic crit vs shedLevel 0 -> ok"
+  },
+  {
+   "name": "rule.evidence_recheck",
+   "ok": true,
+   "detail": "stored evidence line matches source; one-char tamper is caught"
+  },
+  {
+   "name": "report.all_pass",
+   "ok": true,
+   "detail": "89/89"
+  },
+  {
+   "name": "determinism.builder_twice",
+   "ok": true,
+   "detail": "sha256 identical across a second build run"
+  }
+ ]
+}

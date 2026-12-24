@@ -1,0 +1,18 @@
+13:23:24 | INFO: Data are loaded, start creating Blender stuff
+13:23:24 | INFO: Blender create Mesh node stop_plate
+13:23:24 | INFO: Blender create Mesh node Cylinder.027
+13:23:24 | INFO: Blender create Mesh node track
+13:23:24 | INFO: Blender create Mesh node Cylinder.030
+13:23:24 | INFO: Blender create Mesh node runway
+13:23:24 | INFO: Blender create Mesh node tr_side
+13:23:24 | INFO: glTF import finished in 0.02s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/scripts/preview_cycles_wide.py:45: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world = world; world.use_nodes = True
+00:03.479  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/crane_lod1_crane_threeq.png'
+00:06.474  render           | Saved: '/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/crane_lod1_crane_front.png'
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/crane_lod1_crane_threeq.png
+RENDERED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m16/previews/crane_lod1_crane_front.png
+PREVIEW_DONE crane_lod1 meshes 6 tris 5444
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

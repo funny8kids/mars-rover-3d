@@ -1,0 +1,691 @@
+{
+  "schema": "rsb.slice-loadout-golden.v1",
+  "pulse": {
+    "golden_report_rows": 12,
+    "golden_30s_rows": 21,
+    "max_abs_err_vs_report": 0.05,
+    "max_abs_err_vs_30s_table": 0.05,
+    "mismatches": [],
+    "pulseAvg": 71.021,
+    "pulseMin": 42.54,
+    "filmEnd": {
+      "hab": 0.0,
+      "sci": 0.0
+    },
+    "steps": 2441,
+    "table": [
+      {
+        "t": 60,
+        "P": 33.968,
+        "W": 41.987,
+        "O": 85.98,
+        "H": 61.985,
+        "pulse": 51.979,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 90,
+        "P": 30.068,
+        "W": 40.487,
+        "O": 83.58,
+        "H": 60.185,
+        "pulse": 49.399,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 120,
+        "P": 26.168,
+        "W": 38.987,
+        "O": 81.18,
+        "H": 58.385,
+        "pulse": 46.819,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 150,
+        "P": 22.268,
+        "W": 37.487,
+        "O": 78.78,
+        "H": 56.585,
+        "pulse": 44.239,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 180,
+        "P": 38.15,
+        "W": 36.154,
+        "O": 77.43,
+        "H": 55.545,
+        "pulse": 48.986,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 210,
+        "P": 92.15,
+        "W": 35.704,
+        "O": 79.23,
+        "H": 58.545,
+        "pulse": 68.733,
+        "state": "STEADY",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 240,
+        "P": 100.0,
+        "W": 35.254,
+        "O": 81.03,
+        "H": 61.545,
+        "pulse": 72.328,
+        "state": "STEADY",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 270,
+        "P": 100.0,
+        "W": 34.804,
+        "O": 82.83,
+        "H": 64.545,
+        "pulse": 73.176,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 300,
+        "P": 100.0,
+        "W": 34.354,
+        "O": 84.63,
+        "H": 67.545,
+        "pulse": 74.023,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 330,
+        "P": 100.0,
+        "W": 33.904,
+        "O": 86.43,
+        "H": 70.545,
+        "pulse": 74.871,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 360,
+        "P": 100.0,
+        "W": 33.454,
+        "O": 88.23,
+        "H": 73.545,
+        "pulse": 75.718,
+        "state": "STRAINED",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 390,
+        "P": 100.0,
+        "W": 63.004,
+        "O": 90.03,
+        "H": 76.545,
+        "pulse": 84.066,
+        "state": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 420,
+        "P": 100.0,
+        "W": 62.554,
+        "O": 91.83,
+        "H": 79.545,
+        "pulse": 84.913,
+        "state": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 450,
+        "P": 100.0,
+        "W": 62.104,
+        "O": 93.63,
+        "H": 82.545,
+        "pulse": 85.761,
+        "state": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 480,
+        "P": 95.414,
+        "W": 61.652,
+        "O": 95.43,
+        "H": 85.545,
+        "pulse": 85.003,
+        "state": "THRIVING",
+        "filmH": 0.0658,
+        "filmS": 0.0443
+      },
+      {
+        "t": 510,
+        "P": 54.626,
+        "W": 60.946,
+        "O": 97.23,
+        "H": 88.545,
+        "pulse": 71.511,
+        "state": "THRIVING",
+        "filmH": 0.5458,
+        "filmS": 0.5243
+      },
+      {
+        "t": 540,
+        "P": 30.254,
+        "W": 59.846,
+        "O": 99.03,
+        "H": 91.545,
+        "pulse": 63.665,
+        "state": "STRAINED",
+        "filmH": 0.8205,
+        "filmS": 0.8158
+      },
+      {
+        "t": 570,
+        "P": 39.704,
+        "W": 58.668,
+        "O": 100.0,
+        "H": 94.545,
+        "pulse": 67.472,
+        "state": "STEADY",
+        "filmH": 0.0,
+        "filmS": 0.8158
+      },
+      {
+        "t": 600,
+        "P": 93.704,
+        "W": 57.49,
+        "O": 100.0,
+        "H": 97.545,
+        "pulse": 86.678,
+        "state": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.8158
+      },
+      {
+        "t": 630,
+        "P": 100.0,
+        "W": 56.531,
+        "O": 100.0,
+        "H": 100.0,
+        "pulse": 89.133,
+        "state": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0
+      },
+      {
+        "t": 660,
+        "P": 100.0,
+        "W": 56.081,
+        "O": 100.0,
+        "H": 100.0,
+        "pulse": 89.02,
+        "state": "THRIVING",
+        "filmH": 0.0,
+        "filmS": 0.0
+      }
+    ],
+    "scores": {
+      "design": {
+        "pulseAvg_used_model": 71.021,
+        "score_model": 85.3,
+        "raw_model": 85.3063,
+        "score_table_71_0": 85.3,
+        "grade": "A"
+      },
+      "rescue_lost": {
+        "pulseAvg_used_model": 71.021,
+        "score_model": 63.3,
+        "raw_model": 63.3063,
+        "score_table_71_0": 63.3,
+        "grade": "B"
+      },
+      "delivery_failed": {
+        "pulseAvg_used_model": 71.021,
+        "score_model": 68.7,
+        "raw_model": 68.7063,
+        "score_table_71_0": 68.7,
+        "grade": "B"
+      },
+      "both_failed_no_cleanup": {
+        "pulseAvg_used_model": 71.021,
+        "score_model": 31.5,
+        "raw_model": 31.5063,
+        "score_table_71_0": 31.5,
+        "grade": "C"
+      }
+    },
+    "trust_full_path": 70
+  },
+  "boost": {
+    "base": {
+      "first_burst_s": 3.008,
+      "bursts": [
+        3.008,
+        1.15,
+        1.15,
+        1.15,
+        1.15
+      ],
+      "duty_60s": 0.2226
+    },
+    "motor": {
+      "first_burst_s": 4.5,
+      "bursts": [
+        4.5,
+        1.717,
+        1.717,
+        1.717,
+        1.717
+      ],
+      "duty_60s": 0.3039
+    },
+    "first_burst_ratio": 1.496,
+    "duty_ratio": 1.3652
+  },
+  "travel": {
+    "legs": [
+      {
+        "leg": "L1_motor_to_science",
+        "from": "motor_pad",
+        "to": "science_pad",
+        "distance_m": 121.5,
+        "t_stop_no_boost": 8.55,
+        "t_stop_base_boost": 6.8,
+        "t_stop_motor_boost": 6.367,
+        "t_cross_motor": 6.283,
+        "delta_motor_s": 0.433,
+        "boost_on_s_base": 3.3,
+        "boost_on_s_motor": 4.9,
+        "cumulative_delta_s": 0.433
+      },
+      {
+        "leg": "L2_science_to_habitat",
+        "from": "science_pad",
+        "to": "habitat_pad",
+        "distance_m": 48.7,
+        "t_stop_no_boost": 4.433,
+        "t_stop_base_boost": 3.433,
+        "t_stop_motor_boost": 3.433,
+        "t_cross_motor": 3.333,
+        "delta_motor_s": 0.0,
+        "boost_on_s_base": 2.567,
+        "boost_on_s_motor": 2.567,
+        "cumulative_delta_s": 0.433
+      },
+      {
+        "leg": "L3_habitat_to_coldstore",
+        "from": "habitat_pad",
+        "to": "science_pad",
+        "distance_m": 48.7,
+        "t_stop_no_boost": 4.433,
+        "t_stop_base_boost": 3.433,
+        "t_stop_motor_boost": 3.433,
+        "t_cross_motor": 3.333,
+        "delta_motor_s": 0.0,
+        "boost_on_s_base": 2.567,
+        "boost_on_s_motor": 2.567,
+        "cumulative_delta_s": 0.433
+      },
+      {
+        "leg": "L4_coldstore_to_portA",
+        "from": "science_pad",
+        "to": "port_A",
+        "distance_m": 104.7,
+        "t_stop_no_boost": 7.617,
+        "t_stop_base_boost": 5.917,
+        "t_stop_motor_boost": 5.683,
+        "t_cross_motor": 5.6,
+        "delta_motor_s": 0.234,
+        "boost_on_s_base": 3.317,
+        "boost_on_s_motor": 4.767,
+        "cumulative_delta_s": 0.667
+      },
+      {
+        "leg": "L5_portA_to_refinery",
+        "from": "port_A",
+        "to": "refinery",
+        "distance_m": 123.8,
+        "t_stop_no_boost": 8.683,
+        "t_stop_base_boost": 6.917,
+        "t_stop_motor_boost": 6.467,
+        "t_cross_motor": 6.383,
+        "delta_motor_s": 0.45,
+        "boost_on_s_base": 3.3,
+        "boost_on_s_motor": 4.883,
+        "cumulative_delta_s": 1.117
+      },
+      {
+        "leg": "L6_refinery_to_greenhouse",
+        "from": "refinery",
+        "to": "greenhouse",
+        "distance_m": 106.1,
+        "t_stop_no_boost": 7.7,
+        "t_stop_base_boost": 5.983,
+        "t_stop_motor_boost": 5.75,
+        "t_cross_motor": 5.65,
+        "delta_motor_s": 0.233,
+        "boost_on_s_base": 3.317,
+        "boost_on_s_motor": 4.8,
+        "cumulative_delta_s": 1.35
+      },
+      {
+        "leg": "L7_greenhouse_to_watch",
+        "from": "greenhouse",
+        "to": "night_watch",
+        "distance_m": 130.7,
+        "t_stop_no_boost": 9.067,
+        "t_stop_base_boost": 7.3,
+        "t_stop_motor_boost": 6.8,
+        "t_cross_motor": 6.717,
+        "delta_motor_s": 0.5,
+        "boost_on_s_base": 3.3,
+        "boost_on_s_motor": 4.867,
+        "cumulative_delta_s": 1.85
+      },
+      {
+        "leg": "L8_watch_to_hub",
+        "from": "night_watch",
+        "to": "hub_pad",
+        "distance_m": 67.5,
+        "t_stop_no_boost": 5.517,
+        "t_stop_base_boost": 4.233,
+        "t_stop_motor_boost": 4.217,
+        "t_cross_motor": 4.133,
+        "delta_motor_s": 0.016,
+        "boost_on_s_base": 3.283,
+        "boost_on_s_motor": 3.317,
+        "cumulative_delta_s": 1.866
+      },
+      {
+        "leg": "L9_hub_to_habitat",
+        "from": "hub_pad",
+        "to": "habitat_pad",
+        "distance_m": 64.0,
+        "t_stop_no_boost": 5.317,
+        "t_stop_base_boost": 4.083,
+        "t_stop_motor_boost": 4.083,
+        "t_cross_motor": 3.967,
+        "delta_motor_s": 0.0,
+        "boost_on_s_base": 3.183,
+        "boost_on_s_motor": 3.183,
+        "cumulative_delta_s": 1.866
+      }
+    ],
+    "totals_s": {
+      "no_boost": 61.32,
+      "base_boost": 48.1,
+      "motor_boost": 46.23
+    },
+    "delta_total_motor_vs_base_s": 1.87,
+    "delta_total_motor_vs_base_pct": 3.89
+  },
+  "link_slack": {
+    "science_earliest_base": 70.2,
+    "science_earliest_motor": 69.77,
+    "design_science_t": 120.0,
+    "slack_s_base": 49.8,
+    "slack_s_motor": 50.23,
+    "habitat_earliest_base": 77.03,
+    "habitat_earliest_motor": 76.6,
+    "design_habitat_t": 170.0,
+    "speedrun_floor_drive_total_base": 48.1,
+    "speedrun_floor_drive_total_motor": 46.23,
+    "m1_speedrun_floor_claim_s": 270.0
+  },
+  "timeline_shift_motor": {
+    "assumption": "仅触发型 beat 随物理行驶时间平移：sci=120-d1, hab=170-(d1+d2), deliver/storm/clean/letter=375..-(d1..d6)；设计节奏非触发等待不变",
+    "d_sci_s": 0.433,
+    "d_hab_s": 0.433,
+    "d_deliver_s": 1.35,
+    "schedule_motor": {
+      "t_start": 60.0,
+      "sci_t": 119.567,
+      "hab_t": 169.567,
+      "deliver_t": 373.65,
+      "t_arm": 373.65,
+      "clean_hab": [
+        563.65,
+        566.4499999999999
+      ],
+      "clean_sci": [
+        618.65,
+        621.4499999999999
+      ],
+      "t_end": 668.65
+    },
+    "pulseAvg_design_pace": 71.021,
+    "pulseAvg_motor_shifted": 71.011,
+    "delta_pulseAvg": -0.01,
+    "score_design_pace": 85.3,
+    "score_motor_shifted": 85.3,
+    "delta_score": 0.0,
+    "note": "惯性导航不改变行驶物理 → 与 design pace 完全相同（delta 0）"
+  },
+  "nav": {
+    "constants": {
+      "LOSS": 0.3,
+      "DECAY": 0.62,
+      "HOLD": 1.8,
+      "REACQ": 0.34,
+      "LAND_MIN": 0.3,
+      "LAND_R": 58.0,
+      "BLIND": 0.34
+    },
+    "inertial_mul": {
+      "decay": 0.45,
+      "landR": 1.25
+    },
+    "escort_legs": [
+      [
+        "night_watch",
+        495.0
+      ],
+      [
+        "hub_pad",
+        520.673437330381
+      ],
+      [
+        "habitat_pad",
+        545.0
+      ]
+    ],
+    "matrix": [
+      {
+        "fingers": 1.0,
+        "lm_mode": "pads",
+        "loadout": "motor",
+        "first_dust": 480.333,
+        "first_load": 480.975,
+        "first_blind": 482.525,
+        "time_to_blind": 2.192,
+        "time_load_to_blind": 1.55,
+        "reacquired": 530.883,
+        "time_to_reacquire": 48.358,
+        "dust_clear": 528.092,
+        "time_clear_to_reacquire": 2.792,
+        "blind_seconds": 48.36,
+        "min_lock": 0.0,
+        "lm_min": 0,
+        "lm_max": 3
+      },
+      {
+        "fingers": 1.0,
+        "lm_mode": "pads",
+        "loadout": "inertial",
+        "first_dust": 480.333,
+        "first_load": 480.975,
+        "first_blind": 483.825,
+        "time_to_blind": 3.492,
+        "time_load_to_blind": 2.85,
+        "reacquired": 530.883,
+        "time_to_reacquire": 47.058,
+        "dust_clear": 528.092,
+        "time_clear_to_reacquire": 2.792,
+        "blind_seconds": 47.06,
+        "min_lock": 0.0,
+        "lm_min": 0,
+        "lm_max": 3
+      },
+      {
+        "fingers": 1.0,
+        "lm_mode": "zero",
+        "loadout": "motor",
+        "first_dust": 480.333,
+        "first_load": 480.975,
+        "first_blind": 482.525,
+        "time_to_blind": 2.192,
+        "time_load_to_blind": 1.55,
+        "reacquired": 533.217,
+        "time_to_reacquire": 50.692,
+        "dust_clear": 528.092,
+        "time_clear_to_reacquire": 5.125,
+        "blind_seconds": 50.69,
+        "min_lock": 0.0,
+        "lm_min": 0,
+        "lm_max": 0
+      },
+      {
+        "fingers": 1.0,
+        "lm_mode": "zero",
+        "loadout": "inertial",
+        "first_dust": 480.333,
+        "first_load": 480.975,
+        "first_blind": 483.825,
+        "time_to_blind": 3.492,
+        "time_load_to_blind": 2.85,
+        "reacquired": 533.217,
+        "time_to_reacquire": 49.392,
+        "dust_clear": 528.092,
+        "time_clear_to_reacquire": 5.125,
+        "blind_seconds": 49.39,
+        "min_lock": 0.0,
+        "lm_min": 0,
+        "lm_max": 0
+      },
+      {
+        "fingers": 0.55,
+        "lm_mode": "pads",
+        "loadout": "motor",
+        "first_dust": 480.425,
+        "first_load": 481.358,
+        "first_blind": 483.442,
+        "time_to_blind": 3.017,
+        "time_load_to_blind": 2.083,
+        "reacquired": 521.15,
+        "time_to_reacquire": 37.708,
+        "dust_clear": 517.817,
+        "time_clear_to_reacquire": 3.333,
+        "blind_seconds": 37.71,
+        "min_lock": 0.0,
+        "lm_min": 0,
+        "lm_max": 3
+      },
+      {
+        "fingers": 0.55,
+        "lm_mode": "pads",
+        "loadout": "inertial",
+        "first_dust": 480.425,
+        "first_load": 481.358,
+        "first_blind": 485.175,
+        "time_to_blind": 4.75,
+        "time_load_to_blind": 3.817,
+        "reacquired": 520.608,
+        "time_to_reacquire": 35.433,
+        "dust_clear": 517.817,
+        "time_clear_to_reacquire": 2.792,
+        "blind_seconds": 35.43,
+        "min_lock": 0.0,
+        "lm_min": 0,
+        "lm_max": 4
+      },
+      {
+        "fingers": 0.55,
+        "lm_mode": "zero",
+        "loadout": "motor",
+        "first_dust": 480.425,
+        "first_load": 481.358,
+        "first_blind": 483.442,
+        "time_to_blind": 3.017,
+        "time_load_to_blind": 2.083,
+        "reacquired": 522.942,
+        "time_to_reacquire": 39.5,
+        "dust_clear": 517.817,
+        "time_clear_to_reacquire": 5.125,
+        "blind_seconds": 39.5,
+        "min_lock": 0.0,
+        "lm_min": 0,
+        "lm_max": 0
+      },
+      {
+        "fingers": 0.55,
+        "lm_mode": "zero",
+        "loadout": "inertial",
+        "first_dust": 480.425,
+        "first_load": 481.358,
+        "first_blind": 485.175,
+        "time_to_blind": 4.75,
+        "time_load_to_blind": 3.817,
+        "reacquired": 522.942,
+        "time_to_reacquire": 37.767,
+        "dust_clear": 517.817,
+        "time_clear_to_reacquire": 5.125,
+        "blind_seconds": 37.77,
+        "min_lock": 0.0,
+        "lm_min": 0,
+        "lm_max": 0
+      }
+    ],
+    "verdicts": {
+      "instant_load_bound_s": {
+        "motor": 1.0645,
+        "inertial": 2.3656,
+        "ratio": 2.222
+      },
+      "time_to_blind_from_first_dust_ratio_fingers1": 1.593,
+      "time_to_blind_from_load_ratio_fingers1": 1.839,
+      "m1_claim_1_1s_from_dust": "m1 REPORT §3.4.4 / §3.5 says ~1.1 s after dust onset; that equals the instant-load bound 0.66/0.62 = 1.064 s; with the BAND=46 m smoothstep ramp the dense model gives 2.192 s (motor) / load-onset 1.55 s",
+      "a10_1_8x_from_first_dust": 1.593,
+      "a10_1_8x_from_load_onset": 1.839,
+      "reacquire_time_clear_to_lock_pads": {
+        "motor": 2.792,
+        "inertial": 2.792
+      },
+      "blind_seconds_pads": {
+        "motor": 48.36,
+        "inertial": 47.06
+      },
+      "blind_delta_inertial_minus_motor_s": -1.3,
+      "blind_seconds_fingers055": {
+        "motor": 37.71,
+        "inertial": 35.43
+      },
+      "lm_range_pads_fingers1": {
+        "min": 0,
+        "max": 3
+      },
+      "landR_note": "LAND_R 58->72.5 m 在设计节奏护送线上没有翻转任何地标计数（fingers=1.0 pads: 两车 reacquire 同为 530.883）; 仅 fingers=0.55 时 inertial 早 0.54 s 重锁 (520.608 vs 521.15)。"
+    }
+  }
+}

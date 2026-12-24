@@ -1,0 +1,7 @@
+方向13 美术与生产管线完成。REPORT.md（807 行）为可直接并入 docs/GDD 的美术章节：
+1) 实测 1.4.0 资产库：41 个已加载根 GLB = 81.81MB / 933,679 tris / 1,261,367 verts / 209 图（RGBA 192.6MB，含 mip 256.8MB）/ 198 材质名；10 个根 GLB 从未加载（4.98MB / 156,640 tris）；18/41 单体超预算（art_budget_check.py rc=1）。
+2) 规范：永恒黄昏 2.0 色彩/光照/材质 12 family/剪影规则（数值直查 sky.js、environment.js、props.js、livery.js）；F1–F6 目标帧与阈值（clip ≤0.5%、below45=0、车体占屏 12.4%）。
+3) 1.0 清单：231 唯一模块 / 8,474 实例 / 1.379M LOD0 tris；盘 31MB 几何 + 161MB KTX2；每帧 std 1,100·hi 1,900·ultra 2,600 draw 与 1.0·2.0·3.2M tri；LOD 35/100/250m + HLOD、128m 流式瓦片、InstancedMesh、atlas→KTX2。
+4) 管线 8 道工序 + 闸门；人日：切片 15.0（2 周）/ 垂直切片 60（6 周）/ 1.0 489.4 / 2A 180。
+5) 风险 R1–R10、P0/P1/P2 砍单、Gate G0–G4、文件:行映射、附录色板。
+交付：REPORT.md、glb_art_audit.py、art_budget_check.py、budgets_3a.json、art_baseline.txt、art_budget_current.txt、baseline.json（均在 .ultramath/smy1hm2bk/m14/）。未改仓库 src/public/docs/tools。

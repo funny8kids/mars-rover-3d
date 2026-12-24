@@ -1,0 +1,146 @@
+{
+ "file": "overhead_crane.glb",
+ "path": "public/assets/overhead_crane.glb",
+ "bytes": 7328244,
+ "bytes_mb": 7.328,
+ "bytes_mib": 6.989,
+ "sha256": "a946f89937e1bc47791877675cce6f5af459c673db8f4a841d77b28bc92cd229",
+ "tris": 89964,
+ "verts": 77576,
+ "primitives": 5,
+ "draw_calls_est": 5,
+ "images": 6,
+ "image_bytes": 4300284,
+ "tex_raw_mb": 25.166,
+ "max_res": 1024,
+ "geo_bytes": 3022216,
+ "geo_mb": 3.022,
+ "materials": [
+  "overhead_crane_trim",
+  "overhead_crane"
+ ],
+ "material_count": 2,
+ "mesh_nodes": [
+  "overhead_crane_rails",
+  "overhead_crane_winch",
+  "overhead_crane"
+ ],
+ "mesh_count": 3,
+ "bbox_gltf": {
+  "min": [
+   -6.2458,
+   -3.9131,
+   -0.9552
+  ],
+  "max": [
+   6.2458,
+   1.2195,
+   3.0448
+  ],
+  "size": [
+   12.4917,
+   5.1326,
+   4.0
+  ]
+ },
+ "bbox_blender": {
+  "min": [
+   -6.2458,
+   -3.0448,
+   -3.9131
+  ],
+  "max": [
+   6.2458,
+   0.9552,
+   1.2195
+  ],
+  "size": [
+   12.4917,
+   4.0,
+   5.1326
+  ]
+ },
+ "images_detail": [
+  {
+   "name": "overhead_crane_trim_nor_gl",
+   "w": 1024,
+   "h": 1024,
+   "fmt": "jpg",
+   "bytes": 799724
+  },
+  {
+   "name": "overhead_crane_trim_diff",
+   "w": 1024,
+   "h": 1024,
+   "fmt": "jpg",
+   "bytes": 519408
+  },
+  {
+   "name": "overhead_crane_trim_metal-overhead_crane_trim_rough",
+   "w": 1024,
+   "h": 1024,
+   "fmt": "jpg",
+   "bytes": 759873
+  },
+  {
+   "name": "overhead_crane_nor_gl",
+   "w": 1024,
+   "h": 1024,
+   "fmt": "jpg",
+   "bytes": 819830
+  },
+  {
+   "name": "overhead_crane_diff",
+   "w": 1024,
+   "h": 1024,
+   "fmt": "jpg",
+   "bytes": 630084
+  },
+  {
+   "name": "overhead_crane_metal-overhead_crane_rough",
+   "w": 1024,
+   "h": 1024,
+   "fmt": "jpg",
+   "bytes": 771365
+  }
+ ],
+ "shells": [
+  {
+   "node": "overhead_crane_rails",
+   "material": "overhead_crane_trim",
+   "tris": 56,
+   "boundary_edges": 56,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "overhead_crane_winch",
+   "material": "overhead_crane_trim",
+   "tris": 13373,
+   "boundary_edges": 817,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "overhead_crane_winch",
+   "material": "overhead_crane",
+   "tris": 26911,
+   "boundary_edges": 2843,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "overhead_crane",
+   "material": "overhead_crane_trim",
+   "tris": 18468,
+   "boundary_edges": 648,
+   "nonmanifold_edges": 0
+  },
+  {
+   "node": "overhead_crane",
+   "material": "overhead_crane",
+   "tris": 31156,
+   "boundary_edges": 3804,
+   "nonmanifold_edges": 0
+  }
+ ],
+ "boundary_edges_total": 8168,
+ "nonmanifold_edges_total": 0
+}

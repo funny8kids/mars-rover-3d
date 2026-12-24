@@ -1,0 +1,365 @@
+{
+  "schema": "rsb.baseline.v1",
+  "repo": {
+    "root": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo",
+    "version": "1.4.0"
+  },
+  "src": {
+    "js_files": 65,
+    "js_lines": 23566
+  },
+  "i18n": {
+    "en_entries_total": 251,
+    "en_entries_unique": 247,
+    "en_parse_failed": [],
+    "duplicate_en_keys": [
+      "密封中…",
+      "暂无记录 · 完成一次环基地计时赛",
+      "检查点",
+      "车辆整备场"
+    ],
+    "t_literal_calls": 75,
+    "t_dynamic_calls": 13,
+    "t_literal_missing_in_en": 20,
+    "t_literal_missing_unique": 20,
+    "t_missing_by_key": {
+      "WASD 或方向键控制漫游车移动": [
+        "src/ui/tutorial.js"
+      ],
+      "交互系统": [
+        "src/ui/tutorial.js"
+      ],
+      "任务系统": [
+        "src/ui/tutorial.js"
+      ],
+      "基础驾驶": [
+        "src/ui/tutorial.js"
+      ],
+      "完成左上角显示的任务目标": [
+        "src/ui/tutorial.js"
+      ],
+      "当前路线": [
+        "src/ui/chart.js"
+      ],
+      "按 P 键进入拍照模式，自由调整视角": [
+        "src/ui/tutorial.js"
+      ],
+      "按 V 键切换无人机飞行模式": [
+        "src/ui/tutorial.js"
+      ],
+      "按住 E 修复泄漏": [
+        "src/ui/tutorial.js"
+      ],
+      "按住空格键 + 转向 = 漂移": [
+        "src/ui/tutorial.js"
+      ],
+      "无人机探索": [
+        "src/ui/tutorial.js"
+      ],
+      "欢迎来到 RED STARBASE": [
+        "src/ui/tutorial.js"
+      ],
+      "沙暴来临 - 注意导航": [
+        "src/ui/tutorial.js"
+      ],
+      "漂移过弯": [
+        "src/ui/tutorial.js"
+      ],
+      "电量不足 - 返回光台充电": [
+        "src/ui/tutorial.js"
+      ],
+      "跳过教程": [
+        "src/ui/tutorial.js"
+      ],
+      "靠近发光物体按 E 键交互": [
+        "src/ui/tutorial.js"
+      ],
+      "靠近采集火星样本": [
+        "src/ui/tutorial.js"
+      ],
+      "驶上光台重启电网": [
+        "src/ui/tutorial.js"
+      ],
+      "驾驶火星漫游车探索星舰基地": [
+        "src/ui/tutorial.js"
+      ]
+    },
+    "tr_calls_total": 265,
+    "tr_literal_pairs": 206,
+    "tr_template_pairs": 5,
+    "tr_call_sites_without_literal_pair": 54,
+    "tr_zh_equals_en": [],
+    "tr_empty_en": [],
+    "tr_placeholder_mismatch": [],
+    "en_table_words_approx": 1488,
+    "cjk_chars_in_src_js": 8561
+  },
+  "import_graph": {
+    "reachable_from_main": 61,
+    "orphans": [
+      {
+        "path": "src/fx/plume.js",
+        "lines": 216
+      },
+      {
+        "path": "src/fx/staging.js",
+        "lines": 322
+      },
+      {
+        "path": "src/ui/radar.js",
+        "lines": 168
+      },
+      {
+        "path": "src/ui/tutorial.js",
+        "lines": 353
+      }
+    ],
+    "orphan_lines": 1059
+  },
+  "content": {
+    "zones_total": 12,
+    "zone_keys": [
+      "hub",
+      "launch",
+      "habitat",
+      "industry",
+      "comms",
+      "science",
+      "motor",
+      "watch",
+      "night",
+      "storm",
+      "roadster",
+      "wild"
+    ],
+    "zones_with_padHeight": 9,
+    "zone_pad_keys": [
+      "hub",
+      "launch",
+      "habitat",
+      "industry",
+      "comms",
+      "science",
+      "motor",
+      "watch",
+      "night"
+    ],
+    "frontier_sites": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "frontier_landmarks": [
+      "WX",
+      "OR",
+      "CR"
+    ],
+    "frontier_pods": 4,
+    "contract_templates": 4,
+    "contract_template_types": [
+      "survey",
+      "relay",
+      "sample",
+      "storm"
+    ],
+    "contract_template_rewards": [
+      420,
+      520,
+      600,
+      760
+    ],
+    "contract_target_counts": [
+      3,
+      3,
+      2,
+      2
+    ],
+    "contract_modes": [
+      "scan",
+      "dock",
+      "collect",
+      "storm"
+    ],
+    "freight_runs": 5,
+    "freight_limits": [
+      95,
+      108,
+      125,
+      112,
+      138
+    ],
+    "freight_names": [
+      "给温室的第一场雨",
+      "夜班来信",
+      "最后一枚陀螺仪",
+      "深井矿石回收",
+      "风暴转运"
+    ],
+    "dispatch_depots": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "dispatch_duration_dockRadius_unload": [
+      "120",
+      "6",
+      ".85"
+    ],
+    "time_trial_courses": 3,
+    "time_trial_names": [
+      "环站短道",
+      "暮色折返",
+      "极夜穿越"
+    ],
+    "time_trial_gates": [
+      8,
+      14,
+      17
+    ],
+    "upgrades": [
+      "launch",
+      "habitat",
+      "science",
+      "motor",
+      "industry",
+      "comms"
+    ],
+    "letters": 6,
+    "letter_coords": [
+      [
+        -37,
+        57
+      ],
+      [
+        3,
+        84
+      ],
+      [
+        30,
+        7
+      ],
+      [
+        68,
+        -33
+      ],
+      [
+        -5,
+        -34
+      ],
+      [
+        -72,
+        -34
+      ]
+    ],
+    "liveries": 8,
+    "livery_names": [
+      "初航",
+      "极冰",
+      "绯樱",
+      "闪电",
+      "日蚀",
+      "夜航",
+      "极光",
+      "搜救队"
+    ]
+  },
+  "storage": {
+    "keys": {
+      "rsb.cargo.": [
+        "src/deliveries.js"
+      ],
+      "rsb.contracts.v2": [
+        "src/contracts.js"
+      ],
+      "rsb.frontier.v1": [
+        "src/frontier.js"
+      ],
+      "rsb.hangar": [
+        "src/ui/garage.js"
+      ],
+      "rsb.landmarks.v1": [
+        "src/frontier.js"
+      ],
+      "rsb.lap.": [
+        "src/expedition.js"
+      ],
+      "rsb.lap.t8.": [
+        "src/expedition.js"
+      ],
+      "rsb.mail": [
+        "src/ui/letters.js"
+      ],
+      "rsb.nightshift.v1": [
+        "src/dispatch.js"
+      ],
+      "rsb.passport": [
+        "src/world/bays.js"
+      ],
+      "rsb.settings": [
+        "src/ui/shell.js"
+      ],
+      "rsb.sol.v2": [
+        "src/expedition.js"
+      ],
+      "rsb_lang": [
+        "src/i18n.js"
+      ],
+      "rsb_muted": [
+        "src/audio/audio.js",
+        "src/main.js"
+      ]
+    },
+    "unique_patterns": 14,
+    "explicitly_versioned": {
+      "rsb.contracts.v2": [
+        "src/contracts.js"
+      ],
+      "rsb.frontier.v1": [
+        "src/frontier.js"
+      ],
+      "rsb.landmarks.v1": [
+        "src/frontier.js"
+      ],
+      "rsb.nightshift.v1": [
+        "src/dispatch.js"
+      ],
+      "rsb.sol.v2": [
+        "src/expedition.js"
+      ]
+    }
+  },
+  "tooling": {
+    "tools_files": 429,
+    "tools_top_level_scripts": 94,
+    "tools_top_level_files": 97,
+    "tools_mjs": 55,
+    "tools_js": 25,
+    "tools_py": 14,
+    "tools_cdp_scripts": 25,
+    "tools_sol_files": 25,
+    "tools_blender_files": 46,
+    "tools_logs_files": 240,
+    "public_glb_files": 142,
+    "public_glb_mb": 87.81,
+    "glb_basenames_mentioned_in_src": 72,
+    "public_files_total": 169,
+    "package_scripts": {
+      "dev": "vite --host",
+      "build": "vite build",
+      "preview": "vite preview --host",
+      "serve": "python3 tools/serve.py 5173",
+      "assets": "blender --background --python tools/blender/build_assets.py",
+      "win": "npm run build && node desktop/build.mjs",
+      "test:drive": "node tools/sol/drive.mjs"
+    },
+    "verification_ci_sentence_line": 262
+  },
+  "checks": {
+    "node_available": false,
+    "git_head": [
+      "fe0115e"
+    ]
+  }
+}

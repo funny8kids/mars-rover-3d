@@ -1,0 +1,6041 @@
+{
+  "assets": {
+    "all": {
+      "bytes": 87807404,
+      "bytes_mb": 87.81,
+      "files": 142,
+      "geo_bytes": 85002878,
+      "images": 209,
+      "img_bytes": 40269720,
+      "material_names": 240,
+      "prims": 3590,
+      "raw_rgba_bytes": 192604832,
+      "raw_rgba_mb": 192.6,
+      "tris": 1103625,
+      "verts": 1459382,
+      "with_mips_mb": 256.81
+    },
+    "full_root": [
+      {
+        "bytes": 1664076,
+        "file": "arch.glb",
+        "geo_bytes": 1450272,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "light_amber",
+          "light_cyan",
+          "light_red",
+          "pad_white",
+          "rover_alu",
+          "rover_dark",
+          "rover_orange",
+          "rover_white"
+        ],
+        "max_res": 0,
+        "name": "arch",
+        "prims": 296,
+        "raw_rgba_bytes": 0,
+        "tris": 49220,
+        "verts": 41328
+      },
+      {
+        "bytes": 2176488,
+        "file": "astronaut.glb",
+        "geo_bytes": 2096612,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "acc_orange",
+          "dark_panel",
+          "glass_pane",
+          "hull_warm",
+          "hull_white",
+          "light_cyan",
+          "steel",
+          "visor_gold"
+        ],
+        "max_res": 0,
+        "name": "astronaut",
+        "prims": 100,
+        "raw_rgba_bytes": 0,
+        "tris": 48610,
+        "verts": 72110
+      },
+      {
+        "bytes": 632600,
+        "file": "barrier_kit.glb",
+        "geo_bytes": 592471,
+        "image_dims": [
+          [
+            190,
+            190
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            134,
+            134
+          ],
+          [
+            134,
+            134
+          ],
+          [
+            134,
+            134
+          ]
+        ],
+        "images": 12,
+        "img_bytes": 467919,
+        "loaded": true,
+        "materials": [
+          "bar_cast",
+          "bar_soot",
+          "bar_stripe",
+          "bar_white",
+          "light_bar_reflector"
+        ],
+        "max_res": 330,
+        "name": "barrier_kit",
+        "prims": 46,
+        "raw_rgba_bytes": 2211264,
+        "tris": 3468,
+        "verts": 3584
+      },
+      {
+        "bytes": 1559672,
+        "file": "beacon_kit.glb",
+        "geo_bytes": 1550145,
+        "image_dims": [
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ]
+        ],
+        "images": 9,
+        "img_bytes": 1282841,
+        "loaded": true,
+        "materials": [
+          "beacon_lens",
+          "tap_cast",
+          "tap_iron",
+          "tap_soot"
+        ],
+        "max_res": 480,
+        "name": "beacon_kit",
+        "prims": 8,
+        "raw_rgba_bytes": 4762800,
+        "tris": 7804,
+        "verts": 6890
+      },
+      {
+        "bytes": 14684,
+        "file": "comm_dish.glb",
+        "geo_bytes": 9112,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "dark_panel",
+          "hull_warm",
+          "hull_white",
+          "light_amber",
+          "steel"
+        ],
+        "max_res": 0,
+        "name": "comm_dish",
+        "prims": 5,
+        "raw_rgba_bytes": 0,
+        "tris": 208,
+        "verts": 251
+      },
+      {
+        "bytes": 2401020,
+        "file": "crew_rover.glb",
+        "geo_bytes": 2154896,
+        "image_dims": [
+          [
+            360,
+            360
+          ],
+          [
+            360,
+            360
+          ],
+          [
+            360,
+            360
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            372,
+            372
+          ],
+          [
+            372,
+            372
+          ],
+          [
+            372,
+            372
+          ]
+        ],
+        "images": 15,
+        "img_bytes": 634196,
+        "loaded": true,
+        "materials": [
+          "bot_poly",
+          "crew_foil",
+          "crew_frame",
+          "crew_glass",
+          "crew_hazard",
+          "crew_metal",
+          "crew_paint",
+          "crew_pv",
+          "crew_rubber",
+          "light_crew_lamp"
+        ],
+        "max_res": 372,
+        "name": "crew_rover",
+        "prims": 311,
+        "raw_rgba_bytes": 4818096,
+        "tris": 36106,
+        "verts": 47053
+      },
+      {
+        "bytes": 1705972,
+        "file": "cryo_tank.glb",
+        "geo_bytes": 1689512,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "acc_orange",
+          "acc_red",
+          "alu_bright",
+          "composite_rub",
+          "cryo_insul",
+          "dark_panel",
+          "dust_mars",
+          "footing_cast",
+          "glass_clear",
+          "hull_warm",
+          "hull_white",
+          "light_amber",
+          "light_cyan",
+          "steel",
+          "ti_anodised",
+          "worn_metal"
+        ],
+        "max_res": 0,
+        "name": "cryo_tank",
+        "prims": 16,
+        "raw_rgba_bytes": 0,
+        "tris": 37324,
+        "verts": 45799
+      },
+      {
+        "bytes": 45432,
+        "file": "crystal.glb",
+        "geo_bytes": 44100,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "rover_glass"
+        ],
+        "max_res": 0,
+        "name": "crystal",
+        "prims": 1,
+        "raw_rgba_bytes": 0,
+        "tris": 798,
+        "verts": 1638
+      },
+      {
+        "bytes": 141272,
+        "file": "drone.glb",
+        "geo_bytes": 115680,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "drone_antenna",
+          "drone_arm",
+          "drone_body",
+          "drone_led_g",
+          "drone_led_r",
+          "drone_lens",
+          "drone_rotor",
+          "drone_sensor"
+        ],
+        "max_res": 0,
+        "name": "drone",
+        "prims": 34,
+        "raw_rgba_bytes": 0,
+        "tris": 5276,
+        "verts": 4118
+      },
+      {
+        "bytes": 1883108,
+        "file": "drum_crate.glb",
+        "geo_bytes": 1863670,
+        "image_dims": [
+          [
+            218,
+            218
+          ],
+          [
+            218,
+            218
+          ],
+          [
+            218,
+            218
+          ],
+          [
+            1000,
+            1000
+          ],
+          [
+            1000,
+            1000
+          ],
+          [
+            1000,
+            1000
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            420,
+            420
+          ],
+          [
+            420,
+            420
+          ],
+          [
+            420,
+            420
+          ],
+          [
+            240,
+            300
+          ],
+          [
+            240,
+            300
+          ],
+          [
+            240,
+            300
+          ]
+        ],
+        "images": 15,
+        "img_bytes": 1426950,
+        "loaded": true,
+        "materials": [
+          "crate_dial",
+          "crate_valve",
+          "cryo_placard",
+          "drum_yellow",
+          "gate_dark",
+          "steel",
+          "tap_iron"
+        ],
+        "max_res": 1000,
+        "name": "drum_crate",
+        "prims": 18,
+        "raw_rgba_bytes": 16242288,
+        "tris": 11664,
+        "verts": 11840
+      },
+      {
+        "bytes": 1747344,
+        "file": "feeder_pillar.glb",
+        "geo_bytes": 1697093,
+        "image_dims": [
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            134,
+            134
+          ],
+          [
+            134,
+            134
+          ],
+          [
+            134,
+            134
+          ]
+        ],
+        "images": 15,
+        "img_bytes": 1543789,
+        "loaded": true,
+        "materials": [
+          "bar_stripe",
+          "bar_white",
+          "light_pillar_lamp",
+          "tap_cast",
+          "tap_iron",
+          "tap_soot"
+        ],
+        "max_res": 480,
+        "name": "feeder_pillar",
+        "prims": 57,
+        "raw_rgba_bytes": 6285072,
+        "tris": 3584,
+        "verts": 4547
+      },
+      {
+        "bytes": 916452,
+        "file": "flag_cloth.glb",
+        "geo_bytes": 915216,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "flag_cloth"
+        ],
+        "max_res": 0,
+        "name": "flag_cloth",
+        "prims": 1,
+        "raw_rgba_bytes": 0,
+        "tris": 13080,
+        "verts": 26148
+      },
+      {
+        "bytes": 220084,
+        "file": "flag_mast.glb",
+        "geo_bytes": 177788,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "mast_dark",
+          "mast_pale",
+          "mast_steel"
+        ],
+        "max_res": 0,
+        "name": "flag_mast",
+        "prims": 52,
+        "raw_rgba_bytes": 0,
+        "tris": 4946,
+        "verts": 5374
+      },
+      {
+        "bytes": 1642448,
+        "file": "gantry_service.glb",
+        "geo_bytes": 1631568,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "alu_bright",
+          "concrete",
+          "copper",
+          "dark",
+          "glass",
+          "hull_white",
+          "light_amber",
+          "orange",
+          "panel_grey",
+          "porcelain",
+          "rust",
+          "struct",
+          "yellow"
+        ],
+        "max_res": 0,
+        "name": "gantry_service",
+        "prims": 13,
+        "raw_rgba_bytes": 0,
+        "tris": 33712,
+        "verts": 59554
+      },
+      {
+        "bytes": 17428,
+        "file": "gate.glb",
+        "geo_bytes": 10480,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "dark_panel",
+          "hull_warm",
+          "light_amber",
+          "light_cyan",
+          "light_magenta"
+        ],
+        "max_res": 0,
+        "name": "gate",
+        "prims": 7,
+        "raw_rgba_bytes": 0,
+        "tris": 252,
+        "verts": 290
+      },
+      {
+        "bytes": 1383840,
+        "file": "greenhouse.glb",
+        "geo_bytes": 1356888,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "acc_orange",
+          "alu_bright",
+          "cu_pipe",
+          "dark_panel",
+          "dust_mars",
+          "floor_grate",
+          "footing_cast",
+          "glass_clear",
+          "glass_pane",
+          "grow_soil",
+          "hull_warm",
+          "hull_white",
+          "light_amber",
+          "light_cyan",
+          "light_magenta",
+          "light_warm",
+          "plant",
+          "rust_orange",
+          "steel",
+          "worn_metal"
+        ],
+        "max_res": 0,
+        "name": "greenhouse",
+        "prims": 28,
+        "raw_rgba_bytes": 0,
+        "tris": 25360,
+        "verts": 37884
+      },
+      {
+        "bytes": 1987460,
+        "file": "hab_link.glb",
+        "geo_bytes": 1928413,
+        "image_dims": [
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            360,
+            360
+          ],
+          [
+            360,
+            360
+          ],
+          [
+            360,
+            360
+          ],
+          [
+            372,
+            372
+          ],
+          [
+            372,
+            372
+          ],
+          [
+            372,
+            372
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            168,
+            168
+          ]
+        ],
+        "images": 15,
+        "img_bytes": 1623661,
+        "loaded": true,
+        "materials": [
+          "crew_foil",
+          "crew_frame",
+          "crew_metal",
+          "crew_paint",
+          "light_link_window",
+          "tap_cast"
+        ],
+        "max_res": 480,
+        "name": "hab_link",
+        "prims": 68,
+        "raw_rgba_bytes": 7194096,
+        "tris": 7124,
+        "verts": 9000
+      },
+      {
+        "bytes": 1678360,
+        "file": "habitat_dome.glb",
+        "geo_bytes": 1662784,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "acc_orange",
+          "alu_bright",
+          "cryo_insul",
+          "dark_panel",
+          "dust_mars",
+          "floor_grate",
+          "footing_cast",
+          "glass_pane",
+          "hull_warm",
+          "light_amber",
+          "light_cyan",
+          "light_warm",
+          "rust_orange",
+          "steel",
+          "worn_metal"
+        ],
+        "max_res": 0,
+        "name": "habitat_dome",
+        "prims": 15,
+        "raw_rgba_bytes": 0,
+        "tris": 35376,
+        "verts": 45329
+      },
+      {
+        "bytes": 2501200,
+        "file": "hazard_sign.glb",
+        "geo_bytes": 2466890,
+        "image_dims": [
+          [
+            146,
+            146
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            924,
+            462
+          ],
+          [
+            924,
+            462
+          ],
+          [
+            924,
+            462
+          ]
+        ],
+        "images": 12,
+        "img_bytes": 2370690,
+        "loaded": true,
+        "materials": [
+          "bar_cast",
+          "bar_soot",
+          "bar_white",
+          "hazard_face",
+          "light_sign_reflector"
+        ],
+        "max_res": 924,
+        "name": "hazard_sign",
+        "prims": 39,
+        "raw_rgba_bytes": 7118448,
+        "tris": 2548,
+        "verts": 2854
+      },
+      {
+        "bytes": 131868,
+        "file": "high_bay.glb",
+        "geo_bytes": 116952,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "hb_detail",
+          "hb_door",
+          "hb_frame",
+          "hb_roof",
+          "hb_wall"
+        ],
+        "max_res": 0,
+        "name": "high_bay",
+        "prims": 26,
+        "raw_rgba_bytes": 0,
+        "tris": 5592,
+        "verts": 4688
+      },
+      {
+        "bytes": 2491448,
+        "file": "hub_plaza.glb",
+        "geo_bytes": 2450122,
+        "image_dims": [
+          [
+            580,
+            580
+          ],
+          [
+            580,
+            580
+          ],
+          [
+            580,
+            580
+          ],
+          [
+            380,
+            380
+          ],
+          [
+            380,
+            380
+          ],
+          [
+            380,
+            380
+          ]
+        ],
+        "images": 6,
+        "img_bytes": 2200538,
+        "loaded": true,
+        "materials": [
+          "light_plaza_stud",
+          "plaza_hazard",
+          "plaza_pave",
+          "plaza_ring",
+          "plaza_steel"
+        ],
+        "max_res": 580,
+        "name": "hub_plaza",
+        "prims": 50,
+        "raw_rgba_bytes": 5769600,
+        "tris": 8224,
+        "verts": 7998
+      },
+      {
+        "bytes": 468252,
+        "file": "lamp.glb",
+        "geo_bytes": 452756,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "acc_orange",
+          "alu_bright",
+          "composite_rub",
+          "dark_panel",
+          "dust_mars",
+          "footing_cast",
+          "glass_clear",
+          "hull_warm",
+          "hull_white",
+          "light_amber",
+          "light_cyan",
+          "light_warm",
+          "solar_cell",
+          "steel",
+          "worn_metal"
+        ],
+        "max_res": 0,
+        "name": "lamp",
+        "prims": 15,
+        "raw_rgba_bytes": 0,
+        "tris": 9104,
+        "verts": 12448
+      },
+      {
+        "bytes": 932848,
+        "file": "lander.glb",
+        "geo_bytes": 914280,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "acc_orange",
+          "acc_red",
+          "alu_bright",
+          "composite_rub",
+          "cryo_insul",
+          "cu_pipe",
+          "dark_panel",
+          "dust_mars",
+          "floor_grate",
+          "glass_clear",
+          "hull_warm",
+          "hull_white",
+          "light_amber",
+          "light_red",
+          "light_warm",
+          "steel",
+          "thruster_soot",
+          "worn_metal"
+        ],
+        "max_res": 0,
+        "name": "lander",
+        "prims": 18,
+        "raw_rgba_bytes": 0,
+        "tris": 19564,
+        "verts": 24903
+      },
+      {
+        "bytes": 358624,
+        "file": "launch_tower.glb",
+        "geo_bytes": 288048,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "tower_accent",
+          "tower_dark",
+          "tower_light",
+          "tower_steel"
+        ],
+        "max_res": 0,
+        "name": "launch_tower",
+        "prims": 122,
+        "raw_rgba_bytes": 0,
+        "tris": 12984,
+        "verts": 11779
+      },
+      {
+        "bytes": 3311824,
+        "file": "lox_stand.glb",
+        "geo_bytes": 3197990,
+        "image_dims": [
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            640,
+            640
+          ],
+          [
+            640,
+            640
+          ],
+          [
+            640,
+            640
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ]
+        ],
+        "images": 12,
+        "img_bytes": 2298990,
+        "loaded": true,
+        "materials": [
+          "stand_cast",
+          "stand_cryo",
+          "stand_glass",
+          "stand_hazard",
+          "tap_iron",
+          "tap_soot"
+        ],
+        "max_res": 640,
+        "name": "lox_stand",
+        "prims": 144,
+        "raw_rgba_bytes": 8220000,
+        "tris": 21064,
+        "verts": 25612
+      },
+      {
+        "bytes": 270732,
+        "file": "olm.glb",
+        "geo_bytes": 236664,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "olm_concrete",
+          "olm_dark",
+          "olm_rust",
+          "olm_steel",
+          "olm_water"
+        ],
+        "max_res": 0,
+        "name": "olm",
+        "prims": 56,
+        "raw_rgba_bytes": 0,
+        "tris": 12704,
+        "verts": 9664
+      },
+      {
+        "bytes": 790780,
+        "file": "optimus_bot.glb",
+        "geo_bytes": 735990,
+        "image_dims": [
+          [
+            96,
+            96
+          ],
+          [
+            96,
+            96
+          ],
+          [
+            96,
+            96
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            270,
+            270
+          ],
+          [
+            270,
+            270
+          ]
+        ],
+        "images": 12,
+        "img_bytes": 214286,
+        "loaded": true,
+        "materials": [
+          "bot_accent",
+          "bot_glass",
+          "bot_joint",
+          "bot_poly",
+          "bot_shell",
+          "crew_metal",
+          "light_bot_eye"
+        ],
+        "max_res": 270,
+        "name": "optimus_bot",
+        "prims": 61,
+        "raw_rgba_bytes": 1623024,
+        "tris": 10988,
+        "verts": 14849
+      },
+      {
+        "bytes": 7328244,
+        "file": "overhead_crane.glb",
+        "geo_bytes": 7322500,
+        "image_dims": [
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ]
+        ],
+        "images": 6,
+        "img_bytes": 4300284,
+        "loaded": true,
+        "materials": [
+          "overhead_crane",
+          "overhead_crane_trim"
+        ],
+        "max_res": 1024,
+        "name": "overhead_crane",
+        "prims": 5,
+        "raw_rgba_bytes": 25165824,
+        "tris": 89964,
+        "verts": 77576
+      },
+      {
+        "bytes": 4463964,
+        "file": "pipe_kit.glb",
+        "geo_bytes": 4454817,
+        "image_dims": [
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ]
+        ],
+        "images": 6,
+        "img_bytes": 3939657,
+        "loaded": true,
+        "materials": [
+          "modular_industrial_pipes_01_group01",
+          "modular_industrial_pipes_01_group02"
+        ],
+        "max_res": 1024,
+        "name": "pipe_kit",
+        "prims": 8,
+        "raw_rgba_bytes": 25165824,
+        "tris": 12340,
+        "verts": 13785
+      },
+      {
+        "bytes": 4185568,
+        "file": "portable_generator.glb",
+        "geo_bytes": 4179387,
+        "image_dims": [
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ],
+          [
+            1024,
+            1024
+          ]
+        ],
+        "images": 5,
+        "img_bytes": 3239817,
+        "loaded": true,
+        "materials": [
+          "portable_generator",
+          "portable_generator_glass"
+        ],
+        "max_res": 1024,
+        "name": "portable_generator",
+        "prims": 5,
+        "raw_rgba_bytes": 20971520,
+        "tris": 26419,
+        "verts": 24408
+      },
+      {
+        "bytes": 180496,
+        "file": "production_tent.glb",
+        "geo_bytes": 157032,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "tent_cover",
+          "tent_detail",
+          "tent_frame",
+          "tent_ground"
+        ],
+        "max_res": 0,
+        "name": "production_tent",
+        "prims": 40,
+        "raw_rgba_bytes": 0,
+        "tris": 7600,
+        "verts": 6400
+      },
+      {
+        "bytes": 1675168,
+        "file": "reactor_tap.glb",
+        "geo_bytes": 1590601,
+        "image_dims": [
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ]
+        ],
+        "images": 9,
+        "img_bytes": 1282841,
+        "loaded": true,
+        "materials": [
+          "light_tap_lamp",
+          "tap_cast",
+          "tap_iron",
+          "tap_porcelain",
+          "tap_soot"
+        ],
+        "max_res": 480,
+        "name": "reactor_tap",
+        "prims": 102,
+        "raw_rgba_bytes": 4762800,
+        "tris": 8524,
+        "verts": 9097
+      },
+      {
+        "bytes": 1560036,
+        "file": "rim_rock.glb",
+        "geo_bytes": 1554214,
+        "image_dims": [
+          [
+            768,
+            768
+          ],
+          [
+            768,
+            768
+          ],
+          [
+            768,
+            768
+          ]
+        ],
+        "images": 3,
+        "img_bytes": 903374,
+        "loaded": true,
+        "materials": [
+          "rock_basalt"
+        ],
+        "max_res": 768,
+        "name": "rim_rock",
+        "prims": 6,
+        "raw_rgba_bytes": 7077888,
+        "tris": 9396,
+        "verts": 18577
+      },
+      {
+        "bytes": 952808,
+        "file": "roadster.glb",
+        "geo_bytes": 891777,
+        "image_dims": [
+          [
+            180,
+            180
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            540,
+            540
+          ],
+          [
+            540,
+            540
+          ],
+          [
+            540,
+            540
+          ],
+          [
+            132,
+            132
+          ],
+          [
+            132,
+            132
+          ],
+          [
+            132,
+            132
+          ]
+        ],
+        "images": 9,
+        "img_bytes": 465913,
+        "loaded": true,
+        "materials": [
+          "car_carbon",
+          "car_glass",
+          "car_paint",
+          "car_rim",
+          "car_suit",
+          "car_trim",
+          "car_tyre",
+          "car_visor",
+          "light_car_lamp",
+          "light_car_tail"
+        ],
+        "max_res": 540,
+        "name": "roadster",
+        "prims": 72,
+        "raw_rgba_bytes": 4097088,
+        "tris": 10892,
+        "verts": 13906
+      },
+      {
+        "bytes": 15340,
+        "file": "rock_cluster.glb",
+        "geo_bytes": 10200,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "rust_orange"
+        ],
+        "max_res": 0,
+        "name": "rock_cluster",
+        "prims": 5,
+        "raw_rgba_bytes": 0,
+        "tris": 100,
+        "verts": 300
+      },
+      {
+        "bytes": 1694388,
+        "file": "rover.glb",
+        "geo_bytes": 1464832,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "hero_steel",
+          "light_amber",
+          "light_cyan",
+          "light_red",
+          "rover_alu",
+          "rover_dark",
+          "rover_glass",
+          "rover_hub",
+          "rover_orange",
+          "rover_rubber",
+          "rover_white",
+          "rover_worn",
+          "solar_cell"
+        ],
+        "max_res": 0,
+        "name": "rover",
+        "prims": 295,
+        "raw_rgba_bytes": 0,
+        "tris": 38468,
+        "verts": 43964
+      },
+      {
+        "bytes": 1896940,
+        "file": "site_kit.glb",
+        "geo_bytes": 1880468,
+        "image_dims": [
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ]
+        ],
+        "images": 6,
+        "img_bytes": 1132028,
+        "loaded": true,
+        "materials": [
+          "dark_poly",
+          "haz_band",
+          "haz_orange",
+          "tap_cast",
+          "tap_iron"
+        ],
+        "max_res": 480,
+        "name": "site_kit",
+        "prims": 16,
+        "raw_rgba_bytes": 3456000,
+        "tris": 20708,
+        "verts": 19506
+      },
+      {
+        "bytes": 3516996,
+        "file": "sol_districts.glb",
+        "geo_bytes": 3460416,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "light_amberline",
+          "light_coral",
+          "light_grow",
+          "light_ice",
+          "light_room",
+          "sol_alloy",
+          "sol_bare",
+          "sol_ceramic",
+          "sol_concrete",
+          "sol_glass",
+          "sol_hothouse",
+          "sol_inconel",
+          "sol_jade",
+          "sol_lagoon",
+          "sol_leaf",
+          "sol_safety",
+          "sol_stone",
+          "sol_vermilion",
+          "sol_weld",
+          "sol_wire"
+        ],
+        "max_res": 0,
+        "name": "sol_districts",
+        "prims": 79,
+        "raw_rgba_bytes": 0,
+        "tris": 67460,
+        "verts": 127604
+      },
+      {
+        "bytes": 472988,
+        "file": "sol_kite.glb",
+        "geo_bytes": 458040,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "light_optic",
+          "light_rescue",
+          "sol_alloy",
+          "sol_bare",
+          "sol_chilli",
+          "sol_copper",
+          "sol_inconel",
+          "sol_inox",
+          "sol_ivory",
+          "sol_safety",
+          "sol_screen",
+          "sol_ship_lip",
+          "sol_tread",
+          "sol_wire"
+        ],
+        "max_res": 0,
+        "name": "sol_kite",
+        "prims": 17,
+        "raw_rgba_bytes": 0,
+        "tris": 10496,
+        "verts": 16608
+      },
+      {
+        "bytes": 3059812,
+        "file": "sol_outposts.glb",
+        "geo_bytes": 3002820,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "post_amber",
+          "post_blue",
+          "post_ceramic",
+          "post_glass",
+          "post_graphite",
+          "post_jade",
+          "post_power",
+          "post_room",
+          "post_slate",
+          "post_steel",
+          "post_vermilion",
+          "post_warning"
+        ],
+        "max_res": 0,
+        "name": "sol_outposts",
+        "prims": 89,
+        "raw_rgba_bytes": 0,
+        "tris": 66298,
+        "verts": 109290
+      },
+      {
+        "bytes": 2544820,
+        "file": "sol_rover.glb",
+        "geo_bytes": 2525592,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "sol_alloy",
+          "sol_boost",
+          "sol_brake",
+          "sol_cell",
+          "sol_glass",
+          "sol_graphite",
+          "sol_ivory",
+          "sol_lamp",
+          "sol_link",
+          "sol_nav",
+          "sol_orange",
+          "sol_seal",
+          "sol_tyre"
+        ],
+        "max_res": 0,
+        "name": "sol_rover",
+        "prims": 24,
+        "raw_rgba_bytes": 0,
+        "tris": 58456,
+        "verts": 91092
+      },
+      {
+        "bytes": 1558860,
+        "file": "sol_tower.glb",
+        "geo_bytes": 1536984,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "light_deck",
+          "light_flood",
+          "light_red",
+          "sol_alloy",
+          "sol_bare",
+          "sol_concrete",
+          "sol_inconel",
+          "sol_safety",
+          "sol_weld",
+          "sol_wire"
+        ],
+        "max_res": 0,
+        "name": "sol_tower",
+        "prims": 29,
+        "raw_rgba_bytes": 0,
+        "tris": 31052,
+        "verts": 56448
+      },
+      {
+        "bytes": 1481744,
+        "file": "sol_truck.glb",
+        "geo_bytes": 1461216,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "sol_alloy",
+          "sol_boost",
+          "sol_brake",
+          "sol_case",
+          "sol_cell",
+          "sol_glass",
+          "sol_graphite",
+          "sol_ivory",
+          "sol_lamp",
+          "sol_link",
+          "sol_nav",
+          "sol_orange",
+          "sol_seal",
+          "sol_stripe",
+          "sol_tyre"
+        ],
+        "max_res": 0,
+        "name": "sol_truck",
+        "prims": 26,
+        "raw_rgba_bytes": 0,
+        "tris": 32720,
+        "verts": 52704
+      },
+      {
+        "bytes": 28840,
+        "file": "solar_array.glb",
+        "geo_bytes": 15560,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "dark_panel",
+          "hull_warm",
+          "light_amber",
+          "light_cyan",
+          "solar_blue",
+          "steel"
+        ],
+        "max_res": 0,
+        "name": "solar_array",
+        "prims": 15,
+        "raw_rgba_bytes": 0,
+        "tris": 288,
+        "verts": 457
+      },
+      {
+        "bytes": 3465636,
+        "file": "spaceport_gate.glb",
+        "geo_bytes": 3313537,
+        "image_dims": [
+          [
+            660,
+            660
+          ],
+          [
+            660,
+            660
+          ],
+          [
+            660,
+            660
+          ],
+          [
+            420,
+            420
+          ],
+          [
+            420,
+            420
+          ],
+          [
+            420,
+            420
+          ],
+          [
+            620,
+            620
+          ],
+          [
+            620,
+            620
+          ],
+          [
+            620,
+            620
+          ]
+        ],
+        "images": 9,
+        "img_bytes": 2714425,
+        "loaded": true,
+        "materials": [
+          "gate_cast",
+          "gate_dark",
+          "gate_hazard",
+          "gate_metal",
+          "gate_panel",
+          "gate_rubber",
+          "light_gate_channel",
+          "light_gate_flood"
+        ],
+        "max_res": 660,
+        "name": "spaceport_gate",
+        "prims": 191,
+        "raw_rgba_bytes": 11956800,
+        "tris": 15660,
+        "verts": 18548
+      },
+      {
+        "bytes": 2207272,
+        "file": "starship_stack.glb",
+        "geo_bytes": 2166792,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "sol_ablator",
+          "sol_aft_steel",
+          "sol_alloy",
+          "sol_bare",
+          "sol_copper",
+          "sol_cryo",
+          "sol_inconel",
+          "sol_inox",
+          "sol_ship_lip",
+          "sol_weld",
+          "sol_wing_carbon",
+          "sol_wire"
+        ],
+        "max_res": 0,
+        "name": "starship_stack",
+        "prims": 63,
+        "raw_rgba_bytes": 0,
+        "tris": 62996,
+        "verts": 76054
+      },
+      {
+        "bytes": 619004,
+        "file": "tank_farm.glb",
+        "geo_bytes": 541560,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": false,
+        "materials": [
+          "tank_ch4",
+          "tank_ground",
+          "tank_lox",
+          "tank_pipe",
+          "tank_support",
+          "tank_valve"
+        ],
+        "max_res": 0,
+        "name": "tank_farm",
+        "prims": 130,
+        "raw_rgba_bytes": 0,
+        "tris": 29432,
+        "verts": 21072
+      },
+      {
+        "bytes": 3023912,
+        "file": "telemetry_board.glb",
+        "geo_bytes": 2957563,
+        "image_dims": [
+          [
+            146,
+            146
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            720,
+            720
+          ],
+          [
+            720,
+            720
+          ],
+          [
+            720,
+            720
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ]
+        ],
+        "images": 12,
+        "img_bytes": 2771115,
+        "loaded": true,
+        "materials": [
+          "bar_soot",
+          "bar_white",
+          "deck_cast",
+          "light_board_beacon",
+          "tap_soot"
+        ],
+        "max_res": 720,
+        "name": "telemetry_board",
+        "prims": 78,
+        "raw_rgba_bytes": 9090192,
+        "tris": 4148,
+        "verts": 5471
+      },
+      {
+        "bytes": 374188,
+        "file": "teleport_pad.glb",
+        "geo_bytes": 323944,
+        "image_dims": [],
+        "images": 0,
+        "img_bytes": 0,
+        "loaded": true,
+        "materials": [
+          "light_amber",
+          "light_cyan",
+          "pad_glow",
+          "pad_white",
+          "rover_alu",
+          "rover_dark"
+        ],
+        "max_res": 0,
+        "name": "teleport_pad",
+        "prims": 60,
+        "raw_rgba_bytes": 0,
+        "tris": 8660,
+        "verts": 9352
+      },
+      {
+        "bytes": 1962020,
+        "file": "telescope.glb",
+        "geo_bytes": 1947480,
+        "image_dims": [
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            480,
+            480
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ],
+          [
+            330,
+            330
+          ]
+        ],
+        "images": 12,
+        "img_bytes": 1462848,
+        "loaded": true,
+        "materials": [
+          "bar_white",
+          "scope_aperture",
+          "tap_cast",
+          "tap_iron",
+          "tap_soot"
+        ],
+        "max_res": 480,
+        "name": "telescope",
+        "prims": 13,
+        "raw_rgba_bytes": 6069600,
+        "tris": 11812,
+        "verts": 12930
+      },
+      {
+        "bytes": 5448848,
+        "file": "watch_deck.glb",
+        "geo_bytes": 5203162,
+        "image_dims": [
+          [
+            22,
+            22
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            720,
+            720
+          ],
+          [
+            720,
+            720
+          ],
+          [
+            720,
+            720
+          ],
+          [
+            600,
+            600
+          ],
+          [
+            600,
+            600
+          ],
+          [
+            600,
+            600
+          ]
+        ],
+        "images": 9,
+        "img_bytes": 3993558,
+        "loaded": true,
+        "materials": [
+          "deck_black",
+          "deck_cast",
+          "deck_fascia",
+          "deck_frame",
+          "deck_glass",
+          "deck_plate",
+          "deck_red",
+          "deck_roof",
+          "deck_steel",
+          "deck_weave",
+          "light_deck_bollard"
+        ],
+        "max_res": 720,
+        "name": "watch_deck",
+        "prims": 299,
+        "raw_rgba_bytes": 10546608,
+        "tris": 39746,
+        "verts": 38628
+      }
+    ],
+    "kenney": {
+      "bytes": 1014196,
+      "bytes_mb": 1.01,
+      "files": 91,
+      "geo_bytes": 775992,
+      "images": 0,
+      "img_bytes": 0,
+      "material_names": 12,
+      "prims": 316,
+      "raw_rgba_bytes": 0,
+      "raw_rgba_mb": 0.0,
+      "tris": 13306,
+      "verts": 58073,
+      "with_mips_mb": 0.0
+    },
+    "loaded_names": [
+      "astronaut",
+      "barrier_kit",
+      "beacon_kit",
+      "comm_dish",
+      "crew_rover",
+      "cryo_tank",
+      "crystal",
+      "drone",
+      "drum_crate",
+      "feeder_pillar",
+      "flag_cloth",
+      "flag_mast",
+      "gantry_service",
+      "greenhouse",
+      "hab_link",
+      "habitat_dome",
+      "hazard_sign",
+      "hub_plaza",
+      "lamp",
+      "lander",
+      "lox_stand",
+      "optimus_bot",
+      "overhead_crane",
+      "pipe_kit",
+      "portable_generator",
+      "reactor_tap",
+      "rim_rock",
+      "roadster",
+      "site_kit",
+      "sol_districts",
+      "sol_kite",
+      "sol_outposts",
+      "sol_rover",
+      "sol_tower",
+      "sol_truck",
+      "spaceport_gate",
+      "starship_stack",
+      "telemetry_board",
+      "teleport_pad",
+      "telescope",
+      "watch_deck"
+    ],
+    "m14_cross_check": {
+      "audit_loaded_bytes": 81812412,
+      "audit_loaded_images": 209,
+      "audit_loaded_tris": 933679,
+      "audit_root_bytes": 86793208,
+      "audit_root_tris": 1090319,
+      "derived_loaded_files": 41,
+      "loaded_set_equal": true,
+      "m14_loaded_bytes": 81812412,
+      "m14_loaded_files": 41,
+      "m14_loaded_images": 209,
+      "m14_loaded_tris": 933679,
+      "m14_root_bytes": 86793208,
+      "m14_root_tris": 1090319
+    },
+    "root_all": {
+      "bytes": 86793208,
+      "bytes_mb": 86.79,
+      "files": 51,
+      "geo_bytes": 84226886,
+      "images": 209,
+      "img_bytes": 40269720,
+      "material_names": 229,
+      "prims": 3274,
+      "raw_rgba_bytes": 192604832,
+      "raw_rgba_mb": 192.6,
+      "tris": 1090319,
+      "verts": 1401309,
+      "with_mips_mb": 256.81
+    },
+    "root_loaded": {
+      "bytes": 81812412,
+      "bytes_mb": 81.81,
+      "files": 41,
+      "geo_bytes": 79935286,
+      "images": 209,
+      "img_bytes": 40269720,
+      "material_names": 198,
+      "prims": 2282,
+      "raw_rgba_bytes": 192604832,
+      "raw_rgba_mb": 192.6,
+      "tris": 933679,
+      "verts": 1261367,
+      "with_mips_mb": 256.81
+    },
+    "root_unloaded": {
+      "bytes": 4980796,
+      "bytes_mb": 4.98,
+      "files": 10,
+      "geo_bytes": 4291600,
+      "images": 0,
+      "img_bytes": 0,
+      "material_names": 44,
+      "prims": 992,
+      "raw_rgba_bytes": 0,
+      "raw_rgba_mb": 0.0,
+      "tris": 156640,
+      "verts": 139942,
+      "with_mips_mb": 0.0
+    },
+    "top_raw_rgba": [
+      {
+        "images": 6,
+        "max_res": 1024,
+        "name": "overhead_crane",
+        "raw_rgba_mb": 25.17
+      },
+      {
+        "images": 6,
+        "max_res": 1024,
+        "name": "pipe_kit",
+        "raw_rgba_mb": 25.17
+      },
+      {
+        "images": 5,
+        "max_res": 1024,
+        "name": "portable_generator",
+        "raw_rgba_mb": 20.97
+      },
+      {
+        "images": 15,
+        "max_res": 1000,
+        "name": "drum_crate",
+        "raw_rgba_mb": 16.24
+      },
+      {
+        "images": 9,
+        "max_res": 660,
+        "name": "spaceport_gate",
+        "raw_rgba_mb": 11.96
+      },
+      {
+        "images": 9,
+        "max_res": 720,
+        "name": "watch_deck",
+        "raw_rgba_mb": 10.55
+      },
+      {
+        "images": 12,
+        "max_res": 720,
+        "name": "telemetry_board",
+        "raw_rgba_mb": 9.09
+      },
+      {
+        "images": 12,
+        "max_res": 640,
+        "name": "lox_stand",
+        "raw_rgba_mb": 8.22
+      }
+    ],
+    "top_tris": [
+      {
+        "bytes": 7328244,
+        "name": "overhead_crane",
+        "tris": 89964
+      },
+      {
+        "bytes": 3516996,
+        "name": "sol_districts",
+        "tris": 67460
+      },
+      {
+        "bytes": 3059812,
+        "name": "sol_outposts",
+        "tris": 66298
+      },
+      {
+        "bytes": 2207272,
+        "name": "starship_stack",
+        "tris": 62996
+      },
+      {
+        "bytes": 2544820,
+        "name": "sol_rover",
+        "tris": 58456
+      },
+      {
+        "bytes": 1664076,
+        "name": "arch",
+        "tris": 49220
+      },
+      {
+        "bytes": 2176488,
+        "name": "astronaut",
+        "tris": 48610
+      },
+      {
+        "bytes": 5448848,
+        "name": "watch_deck",
+        "tris": 39746
+      }
+    ],
+    "unloaded_names": [
+      "arch",
+      "gate",
+      "high_bay",
+      "launch_tower",
+      "olm",
+      "production_tent",
+      "rock_cluster",
+      "rover",
+      "solar_array",
+      "tank_farm"
+    ]
+  },
+  "audio": {
+    "audio_assets_bytes": 2434485,
+    "cue_count": 6,
+    "cue_ids": [
+      "sonar",
+      "select",
+      "checkpoint",
+      "sync",
+      "miss",
+      "win"
+    ],
+    "file": "src/audio/audio.js",
+    "lines": {
+      "analyser": 91,
+      "compressor": 67,
+      "cue": 503,
+      "limiter": 70,
+      "lowpass": 80,
+      "master": 79,
+      "master_chain": 81,
+      "media_audio": 27,
+      "music_bus": 85,
+      "radio": 481,
+      "setMuted": 526,
+      "sfx_bus": 82,
+      "waveshaper_out": 73
+    },
+    "node_ctor_counts": {
+      "createAnalyser": 1,
+      "createBiquadFilter": 10,
+      "createBufferSource": 8,
+      "createConvolver": 0,
+      "createDelay": 0,
+      "createDynamicsCompressor": 2,
+      "createGain": 15,
+      "createOscillator": 9,
+      "createPanner": 3,
+      "createStereoPanner": 0,
+      "createWaveShaper": 1
+    },
+    "node_ctor_total": 49,
+    "ogg_files": {
+      "bytes": 2434003,
+      "count": 19,
+      "names": [
+        "highDown.ogg",
+        "highUp.ogg",
+        "lowDown.ogg",
+        "pepSound1.ogg",
+        "pepSound2.ogg",
+        "pepSound3.ogg",
+        "powerUp1.ogg",
+        "powerUp3.ogg",
+        "sol-explore.ogg",
+        "sol-race.ogg",
+        "spaceTrash1.ogg",
+        "threeTone1.ogg",
+        "threeTone2.ogg",
+        "tone1.ogg",
+        "twoTone1.ogg",
+        "twoTone2.ogg",
+        "zap1.ogg",
+        "zapThreeToneUp.ogg",
+        "zapTwoTone.ogg"
+      ]
+    }
+  },
+  "doc_drift": [
+    {
+      "claim": "docs/VERIFICATION.md states terrain is 250x250 segments",
+      "code_ref": "src/config.js:77 TERRAIN.seg=364",
+      "doc_line": "docs/VERIFICATION.md:137",
+      "verdict": "stale doc; code is authoritative (364 seg adaptive, 133,225 verts / 228,802 tris)"
+    },
+    {
+      "claim": "docs/VERIFICATION.md states terrain is 250x250 segments",
+      "code_ref": "src/config.js:77 TERRAIN.seg=364",
+      "doc_line": "docs/VERIFICATION.md:176",
+      "verdict": "stale doc; code is authoritative (364 seg adaptive, 133,225 verts / 228,802 tris)"
+    },
+    {
+      "claim": "docs/VERIFICATION.md states terrain is 250x250 segments",
+      "code_ref": "src/config.js:77 TERRAIN.seg=364",
+      "doc_line": "docs/VERIFICATION.md:254",
+      "verdict": "stale doc; code is authoritative (364 seg adaptive, 133,225 verts / 228,802 tris)"
+    },
+    {
+      "claim": "docs/VERIFICATION.md states terrain is 250x250 segments",
+      "code_ref": "src/config.js:77 TERRAIN.seg=364",
+      "doc_line": "docs/VERIFICATION.md:285",
+      "verdict": "stale doc; code is authoritative (364 seg adaptive, 133,225 verts / 228,802 tris)"
+    }
+  ],
+  "gdd_claims": {
+    "gdd_readme": {
+      "file": "docs/GDD/README.md",
+      "hits": {
+        "WP-09": [
+          76,
+          99,
+          154
+        ],
+        "m13（技术架构与性能预算）": [
+          154
+        ]
+      }
+    },
+    "m12_world_map": {
+      "file": "docs/GDD/06-world-map.md",
+      "hits": {
+        "32 m": [
+          139,
+          185,
+          378,
+          595,
+          677
+        ],
+        "p99 ≤": [
+          393,
+          590,
+          597,
+          628
+        ],
+        "~360k": [
+          25,
+          340,
+          385
+        ],
+        "~700k": [
+          25,
+          340,
+          385
+        ],
+        "≤ 1,200": [
+          389
+        ],
+        "≤ 500k": [
+          388
+        ],
+        "≤64 chunk": [
+          25,
+          340,
+          385,
+          589,
+          628,
+          695
+        ]
+      }
+    },
+    "m14_art": {
+      "file": "docs/GDD/12-art-pipeline.md",
+      "hits": {
+        "1,100": [
+          19,
+          334,
+          433,
+          686,
+          801
+        ],
+        "1,900": [
+          19,
+          421,
+          434,
+          591,
+          629,
+          686,
+          701,
+          764
+        ],
+        "2,600": [
+          19,
+          280,
+          281,
+          435,
+          686,
+          801
+        ]
+      }
+    },
+    "m16_risk": {
+      "file": "docs/GDD/15-risk-gates-redteam.md",
+      "hits": {
+        "WP-09": [
+          169,
+          305,
+          394,
+          495,
+          634,
+          718,
+          746,
+          749
+        ],
+        "p99≤22 ms": [
+          832
+        ],
+        "≤1,200 draw": [
+          832
+        ],
+        "≤1.6M tri": [
+          832
+        ],
+        "热启≤3 s": [
+          832
+        ]
+      }
+    }
+  },
+  "logs": {
+    "census": {
+      "file_list": [
+        {
+          "file": "tools/logs/a4-cruise-gravel-2026-09-29.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-2026-09-27-pipes.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-300-tierpin-c.log",
+          "rows": 6
+        },
+        {
+          "file": "tools/logs/tour-300-tierpin-d.log",
+          "rows": 6
+        },
+        {
+          "file": "tools/logs/tour-300-tierpin-ema.log",
+          "rows": 6
+        },
+        {
+          "file": "tools/logs/tour-a4-118.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-a4-2026-09-28-sky-after.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-a4-2026-09-28.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-a4-2026-09-29-genset.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-a4-2026-09-29-genset2.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-a4-2026-09-29-genset76.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-a4-2026-09-29-lanesolids.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-a4-2026-09-29-newshader.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-a4-2026-09-29-outward.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-crane-2026-09-29-palette.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-crane-2026-09-29.log",
+          "rows": 30
+        },
+        {
+          "file": "tools/logs/tour-leg-comms-pad4-2026-09-29-fixedbytes.log",
+          "rows": 10
+        },
+        {
+          "file": "tools/logs/tour-leg-comms-pad4-2026-09-29.log",
+          "rows": 10
+        }
+      ],
+      "files": 18,
+      "rows": 428,
+      "stats": {
+        "cast": {
+          "max": 440,
+          "mean": 318.757,
+          "min": 200,
+          "n": 428,
+          "p50": 319,
+          "p90": 399,
+          "p95": 417
+        },
+        "draws": {
+          "max": 1304,
+          "mean": 337.614,
+          "min": 66,
+          "n": 428,
+          "p50": 226,
+          "p90": 866,
+          "p95": 998
+        },
+        "meshes": {
+          "max": 1743,
+          "mean": 1733.537,
+          "min": 1716,
+          "n": 428,
+          "p50": 1735,
+          "p90": 1740,
+          "p95": 1742
+        },
+        "parts_values": [
+          7930
+        ],
+        "pools_values": [
+          11
+        ],
+        "prog": {
+          "max": 69,
+          "mean": 67.129,
+          "min": 65,
+          "n": 428,
+          "p50": 67,
+          "p90": 69,
+          "p95": 69
+        },
+        "tex": {
+          "max": 259,
+          "mean": 228.603,
+          "min": 148,
+          "n": 428,
+          "p50": 248,
+          "p90": 259,
+          "p95": 259
+        },
+        "tris": {
+          "max": 1523458,
+          "mean": 511256.012,
+          "min": 195926,
+          "n": 428,
+          "p50": 395952,
+          "p90": 1075331,
+          "p95": 1189938
+        }
+      }
+    },
+    "walls": {
+      "histogram": {
+        "692": 10,
+        "693": 7,
+        "695": 1
+      },
+      "max": 695,
+      "min": 692,
+      "n_records": 18,
+      "sources": [
+        "tools/logs/clip-crane-2026-09-29-palette.log",
+        "tools/logs/clip-crane-2026-09-29.log",
+        "tools/logs/clip-gravel-2026-09-29.log",
+        "tools/logs/clip-sweep-118.log",
+        "tools/logs/clip-sweep-2026-09-27-baseline-head.log",
+        "tools/logs/clip-sweep-2026-09-27-bloomgate.log",
+        "tools/logs/clip-sweep-2026-09-27-crystal-final2.log",
+        "tools/logs/clip-sweep-2026-09-27-crystal070.log"
+      ]
+    }
+  },
+  "meta": {
+    "no_node": true,
+    "note": "deterministic static audit; all paths relative to repo root",
+    "repo": ".",
+    "tool": "audit_src.py"
+  },
+  "physics": {
+    "camera_clearance": {
+      "clearance_line": 40,
+      "file": "src/camera/chase.js",
+      "loop_line": 45
+    },
+    "collider_discs_log": {
+      "histogram": {
+        "692": 10,
+        "693": 7,
+        "695": 1
+      },
+      "max": 695,
+      "min": 692,
+      "n_records": 18,
+      "sources": [
+        "tools/logs/clip-crane-2026-09-29-palette.log",
+        "tools/logs/clip-crane-2026-09-29.log",
+        "tools/logs/clip-gravel-2026-09-29.log",
+        "tools/logs/clip-sweep-118.log",
+        "tools/logs/clip-sweep-2026-09-27-baseline-head.log",
+        "tools/logs/clip-sweep-2026-09-27-bloomgate.log",
+        "tools/logs/clip-sweep-2026-09-27-crystal-final2.log",
+        "tools/logs/clip-sweep-2026-09-27-crystal070.log"
+      ]
+    },
+    "dt_acc_clamp_s": 0.25,
+    "file": "src/vehicle/physics.js",
+    "lines": {
+      "acc_clamp": 69,
+      "collision_for_lines": [
+        249
+      ],
+      "collision_loop": 249,
+      "platform_at": 23,
+      "step_ground": 186,
+      "substep_h": 70,
+      "substep_while": 72,
+      "update": 67
+    },
+    "max_substeps": 8,
+    "substep_hz": 120
+  },
+  "render": {
+    "lod": {
+      "instanced_mesh_sites": [
+        {
+          "file": "src/ui/guidance.js",
+          "line": 110
+        },
+        {
+          "file": "src/world/markers.js",
+          "line": 30
+        },
+        {
+          "file": "src/world/terrain.js",
+          "line": 1404
+        },
+        {
+          "file": "src/world/terrain.js",
+          "line": 1408
+        },
+        {
+          "file": "src/world/terrain.js",
+          "line": 1528
+        }
+      ],
+      "three_lod_sites": [
+        {
+          "file": "src/world/terrain.js",
+          "line": 1524
+        }
+      ]
+    },
+    "merge": {
+      "global_merge": {
+        "file": "src/world/props.js",
+        "line": 3462
+      },
+      "merge_impl_lines": {
+        "start": 14
+      },
+      "merge_into_sites": [
+        {
+          "code": "export function mergeInto(root, directOnly = false) {",
+          "file": "src/world/merge.js",
+          "line": 14
+        },
+        {
+          "code": "noMerge(body); mergeInto(body);",
+          "file": "src/world/props.js",
+          "line": 352
+        },
+        {
+          "code": "if (root && !keepsParts.has(name)) mergeInto(root);",
+          "file": "src/world/props.js",
+          "line": 356
+        },
+        {
+          "code": "if (child.isGroup && !templateRoots.has(child)) mergeInto(child);",
+          "file": "src/world/props.js",
+          "line": 3460
+        },
+        {
+          "code": "mergeInto(G, true);",
+          "file": "src/world/props.js",
+          "line": 3462
+        },
+        {
+          "code": "// `mergeInto(group)` below collapses all thirty stones into one mesh, after which nothing — live",
+          "file": "src/world/terrain.js",
+          "line": 1372
+        },
+        {
+          "code": "mergeInto(group);",
+          "file": "src/world/terrain.js",
+          "line": 1395
+        }
+      ]
+    },
+    "post": {
+      "composer_add_pass_lines": [
+        140,
+        162,
+        167,
+        171,
+        172,
+        177
+      ],
+      "file": "src/fx/post.js",
+      "half_float": true,
+      "msaa_samples": 0,
+      "passes": [
+        {
+          "code": "composer.addPass(new RenderPass(scene, camera));",
+          "line": 140,
+          "pass": "RenderPass"
+        },
+        {
+          "code": "const ssao = atScale(new DepthAOpass(camera, w, h), 0.5);",
+          "line": 154,
+          "pass": "DepthAOpass"
+        },
+        {
+          "code": "const bloom = atScale(new UnrealBloomPass(new THREE.Vector2(w, h), quality.bloomStrength, 0.55, 1.5), 0.5);",
+          "line": 166,
+          "pass": "UnrealBloomPass"
+        },
+        {
+          "code": "const finalPass = new ShaderPass(FINAL);",
+          "line": 168,
+          "pass": "ShaderPass(FINAL)"
+        },
+        {
+          "code": "composer.addPass(new OutputPass());",
+          "line": 172,
+          "pass": "OutputPass"
+        },
+        {
+          "code": "const fxaa = new ShaderPass({ ...FXAAShader, fragmentShader: FXAAShader.fragmentShader.replaceAll('-100.0','-16.0') });",
+          "line": 174,
+          "pass": "FXAAShader"
+        }
+      ],
+      "render_target_line": 138
+    },
+    "quality_tiers": {
+      "hi": {
+        "bloom": true,
+        "bloomStrength": 0.48,
+        "envUpdateHz": 1.5,
+        "godrays": true,
+        "label": "高质量",
+        "maxPixels": 3000000.0,
+        "particles": 1.2,
+        "pixelRatio": 1.5,
+        "shadow": 2048,
+        "shadowBig": 4,
+        "shadowNear": 40,
+        "shadowTall": 3.0,
+        "ssao": true,
+        "stormParticles": 5000
+      },
+      "std": {
+        "bloom": true,
+        "bloomStrength": 0.4,
+        "envUpdateHz": 2.0,
+        "godrays": true,
+        "label": "标准",
+        "maxPixels": 1600000.0,
+        "particles": 0.7,
+        "pixelRatio": 1.0,
+        "shadow": 1024,
+        "shadowBig": 6,
+        "shadowNear": 25,
+        "shadowTall": 6,
+        "ssao": true,
+        "stormParticles": 2400
+      },
+      "ultra": {
+        "bloom": true,
+        "bloomStrength": 0.55,
+        "envUpdateHz": 1.0,
+        "godrays": true,
+        "label": "极致",
+        "maxPixels": 4500000.0,
+        "particles": 1.6,
+        "pixelRatio": 1.75,
+        "shadow": 4096,
+        "shadowBig": 2,
+        "shadowNear": 50,
+        "shadowTall": 2.0,
+        "ssao": true,
+        "stormParticles": 8000
+      }
+    },
+    "shaders": {
+      "files_with_either": [
+        "src/fx/beams.js",
+        "src/fx/depth_ao.js",
+        "src/fx/horizon.js",
+        "src/fx/particles.js",
+        "src/fx/plume.js",
+        "src/fx/skids.js",
+        "src/fx/staging.js",
+        "src/vehicle/rover.js",
+        "src/world/catch.js",
+        "src/world/districts.js",
+        "src/world/escarpments.js",
+        "src/world/outposts.js",
+        "src/world/patrol.js",
+        "src/world/props.js",
+        "src/world/rim_veil.js",
+        "src/world/sky.js",
+        "src/world/storm.js",
+        "src/world/surface_detail.js",
+        "src/world/terrain.js",
+        "src/world/transit.js"
+      ],
+      "new_shader_material_count": 21,
+      "new_shader_material_files": [
+        "src/fx/beams.js",
+        "src/fx/depth_ao.js",
+        "src/fx/horizon.js",
+        "src/fx/particles.js",
+        "src/fx/plume.js",
+        "src/fx/skids.js",
+        "src/fx/staging.js",
+        "src/vehicle/rover.js",
+        "src/world/outposts.js",
+        "src/world/patrol.js",
+        "src/world/props.js",
+        "src/world/rim_veil.js",
+        "src/world/sky.js",
+        "src/world/storm.js",
+        "src/world/transit.js"
+      ],
+      "new_shader_material_sites": [
+        {
+          "file": "src/fx/beams.js",
+          "line": 115
+        },
+        {
+          "file": "src/fx/depth_ao.js",
+          "line": 231
+        },
+        {
+          "file": "src/fx/depth_ao.js",
+          "line": 252
+        },
+        {
+          "file": "src/fx/depth_ao.js",
+          "line": 260
+        },
+        {
+          "file": "src/fx/depth_ao.js",
+          "line": 269
+        },
+        {
+          "file": "src/fx/horizon.js",
+          "line": 266
+        },
+        {
+          "file": "src/fx/particles.js",
+          "line": 228
+        },
+        {
+          "file": "src/fx/plume.js",
+          "line": 142
+        },
+        {
+          "file": "src/fx/skids.js",
+          "line": 30
+        },
+        {
+          "file": "src/fx/staging.js",
+          "line": 203
+        },
+        {
+          "file": "src/vehicle/rover.js",
+          "line": 44
+        },
+        {
+          "file": "src/vehicle/rover.js",
+          "line": 99
+        },
+        {
+          "file": "src/vehicle/rover.js",
+          "line": 147
+        },
+        {
+          "file": "src/world/outposts.js",
+          "line": 88
+        },
+        {
+          "file": "src/world/patrol.js",
+          "line": 13
+        },
+        {
+          "file": "src/world/patrol.js",
+          "line": 59
+        },
+        {
+          "file": "src/world/props.js",
+          "line": 3402
+        },
+        {
+          "file": "src/world/rim_veil.js",
+          "line": 91
+        },
+        {
+          "file": "src/world/sky.js",
+          "line": 228
+        },
+        {
+          "file": "src/world/storm.js",
+          "line": 394
+        },
+        {
+          "file": "src/world/transit.js",
+          "line": 273
+        }
+      ],
+      "onbeforecompile_count": 9,
+      "onbeforecompile_files": [
+        "src/vehicle/rover.js",
+        "src/world/catch.js",
+        "src/world/districts.js",
+        "src/world/escarpments.js",
+        "src/world/props.js",
+        "src/world/surface_detail.js",
+        "src/world/terrain.js"
+      ],
+      "onbeforecompile_sites": [
+        {
+          "file": "src/vehicle/rover.js",
+          "line": 16
+        },
+        {
+          "file": "src/world/catch.js",
+          "line": 96
+        },
+        {
+          "file": "src/world/districts.js",
+          "line": 69
+        },
+        {
+          "file": "src/world/escarpments.js",
+          "line": 14
+        },
+        {
+          "file": "src/world/props.js",
+          "line": 623
+        },
+        {
+          "file": "src/world/surface_detail.js",
+          "line": 115
+        },
+        {
+          "file": "src/world/surface_detail.js",
+          "line": 116
+        },
+        {
+          "file": "src/world/terrain.js",
+          "line": 276
+        },
+        {
+          "file": "src/world/terrain.js",
+          "line": 721
+        }
+      ],
+      "total_mention_lines": 42
+    },
+    "shadow": {
+      "budget_file": "src/world/shadow_budget.js",
+      "budget_params": {
+        "big": 4,
+        "far": 45,
+        "near": 35,
+        "step": 2.5,
+        "tall": 3.5
+      },
+      "calibration": {
+        "armed_draws": 2265,
+        "armed_fps": 47.1,
+        "armed_shadow_draws": 1234,
+        "budgeted_draws": 1673,
+        "budgeted_fps": 53.4,
+        "budgeted_shadow_draws": 517,
+        "casters_intent": 1506,
+        "shadow_off_draws": 1202,
+        "shadow_off_fps": 62.6
+      },
+      "far": 450,
+      "file": "src/world/environment.js",
+      "map_size_line": 43,
+      "near": 0.5,
+      "ortho_half_extent_m": 60,
+      "shadow_cam_line": 45,
+      "texel_m": {
+        "1024": 0.1172,
+        "2048": 0.0586,
+        "4096": 0.0293
+      }
+    },
+    "terrain": {
+      "attributes": [
+        "position(3f)",
+        "normal(3f)",
+        "uv(2f)",
+        "color(3f)",
+        "aDeck(1f)",
+        "aRock(1f)",
+        "aLamp(1f)"
+      ],
+      "bytes_per_vertex": 56,
+      "clip_line": 856,
+      "config_line": 77,
+      "file": "src/world/terrain.js",
+      "plane_line": 844,
+      "surface_grid_line": 724,
+      "terrain_const": {
+        "core": 98,
+        "seg": 364,
+        "size": 570,
+        "step": 1.0714285714285714
+      }
+    }
+  },
+  "save": {
+    "keys": [
+      {
+        "key": "rsb.cargo.",
+        "occurrences": [
+          {
+            "file": "src/deliveries.js",
+            "line": 25
+          },
+          {
+            "file": "src/deliveries.js",
+            "line": 45
+          }
+        ]
+      },
+      {
+        "key": "rsb.contracts.v2",
+        "occurrences": [
+          {
+            "file": "src/contracts.js",
+            "line": 8
+          }
+        ]
+      },
+      {
+        "key": "rsb.frontier.v1",
+        "occurrences": [
+          {
+            "file": "src/frontier.js",
+            "line": 11
+          }
+        ]
+      },
+      {
+        "key": "rsb.hangar",
+        "occurrences": [
+          {
+            "file": "src/ui/garage.js",
+            "line": 8
+          },
+          {
+            "file": "src/ui/garage.js",
+            "line": 18
+          },
+          {
+            "file": "src/ui/garage.js",
+            "line": 88
+          }
+        ]
+      },
+      {
+        "key": "rsb.landmarks.v1",
+        "occurrences": [
+          {
+            "file": "src/frontier.js",
+            "line": 15
+          }
+        ]
+      },
+      {
+        "key": "rsb.lap.",
+        "occurrences": [
+          {
+            "file": "src/expedition.js",
+            "line": 57
+          }
+        ]
+      },
+      {
+        "key": "rsb.lap.t8.",
+        "occurrences": [
+          {
+            "file": "src/expedition.js",
+            "line": 57
+          }
+        ]
+      },
+      {
+        "key": "rsb.mail",
+        "occurrences": [
+          {
+            "file": "src/ui/letters.js",
+            "line": 21
+          }
+        ]
+      },
+      {
+        "key": "rsb.nightshift.v1",
+        "occurrences": [
+          {
+            "file": "src/dispatch.js",
+            "line": 12
+          }
+        ]
+      },
+      {
+        "key": "rsb.passport",
+        "occurrences": [
+          {
+            "file": "src/world/bays.js",
+            "line": 7
+          }
+        ]
+      },
+      {
+        "key": "rsb.settings",
+        "occurrences": [
+          {
+            "file": "src/ui/shell.js",
+            "line": 14
+          },
+          {
+            "file": "src/ui/shell.js",
+            "line": 163
+          },
+          {
+            "file": "src/ui/shell.js",
+            "line": 167
+          },
+          {
+            "file": "src/ui/shell.js",
+            "line": 172
+          }
+        ]
+      },
+      {
+        "key": "rsb.sol.v2",
+        "occurrences": [
+          {
+            "file": "src/expedition.js",
+            "line": 14
+          }
+        ]
+      },
+      {
+        "key": "rsb_lang",
+        "occurrences": [
+          {
+            "file": "src/i18n.js",
+            "line": 266
+          },
+          {
+            "file": "src/i18n.js",
+            "line": 323
+          }
+        ]
+      },
+      {
+        "key": "rsb_muted",
+        "occurrences": [
+          {
+            "file": "src/audio/audio.js",
+            "line": 61
+          },
+          {
+            "file": "src/audio/audio.js",
+            "line": 529
+          },
+          {
+            "file": "src/main.js",
+            "line": 2789
+          }
+        ]
+      }
+    ],
+    "localstorage_literal_count": 14,
+    "m15_registry_key_count": 15,
+    "m15_registry_keys": [
+      "rsb.sol.v2",
+      "rsb.contracts.v2",
+      "rsb.cargo.0..4",
+      "rsb.lap.0..2",
+      "rsb.lap.t8.0..2",
+      "rsb.nightshift.v1",
+      "rsb.frontier.v1",
+      "rsb.landmarks.v1",
+      "rsb.passport",
+      "rsb.hangar",
+      "rsb.mail",
+      "rsb.settings",
+      "rsb_lang",
+      "rsb_muted",
+      "rsb.telemetry.v1 (new)"
+    ],
+    "restore_run_line": 536,
+    "store_run_line": 524,
+    "version_checks": [
+      {
+        "code": "data.version!==2 -> return null (no migration)",
+        "file": "src/expedition.js",
+        "line": 24
+      },
+      {
+        "code": "saveGame writes {...data, version:2}",
+        "file": "src/expedition.js",
+        "line": 29
+      }
+    ]
+  },
+  "src": {
+    "by_dir": {
+      "src/": {
+        "files": 10,
+        "lines": 6468
+      },
+      "src/audio": {
+        "files": 1,
+        "lines": 531
+      },
+      "src/camera": {
+        "files": 1,
+        "lines": 147
+      },
+      "src/fx": {
+        "files": 14,
+        "lines": 3667
+      },
+      "src/ui": {
+        "files": 9,
+        "lines": 1819
+      },
+      "src/utils": {
+        "files": 1,
+        "lines": 39
+      },
+      "src/vehicle": {
+        "files": 4,
+        "lines": 1100
+      },
+      "src/world": {
+        "files": 25,
+        "lines": 9795
+      }
+    },
+    "css_files": 3,
+    "css_lines": 719,
+    "cycles": [],
+    "entry": "src/main.js",
+    "external_deps": {
+      "three": 39,
+      "three/addons/environments/RoomEnvironment.js": 1,
+      "three/addons/geometries/RoundedBoxGeometry.js": 3,
+      "three/addons/loaders/GLTFLoader.js": 1,
+      "three/addons/postprocessing/EffectComposer.js": 1,
+      "three/addons/postprocessing/OutputPass.js": 1,
+      "three/addons/postprocessing/Pass.js": 1,
+      "three/addons/postprocessing/RenderPass.js": 1,
+      "three/addons/postprocessing/ShaderPass.js": 1,
+      "three/addons/postprocessing/UnrealBloomPass.js": 1,
+      "three/addons/shaders/FXAAShader.js": 1,
+      "three/addons/utils/BufferGeometryUtils.js": 2
+    },
+    "files": [
+      {
+        "bytes": 30047,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 531,
+        "path": "src/audio/audio.js"
+      },
+      {
+        "bytes": 6734,
+        "fan_in": 1,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../world/height.js",
+            "to": "src/world/height.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/world/height.js"
+        ],
+        "lines": 147,
+        "path": "src/camera/chase.js"
+      },
+      {
+        "bytes": 6273,
+        "fan_in": 13,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 77,
+        "path": "src/config.js"
+      },
+      {
+        "bytes": 8578,
+        "fan_in": 1,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "./world/frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 2,
+            "spec": "./config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 3,
+            "spec": "./expedition.js",
+            "to": "src/expedition.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/config.js",
+          "src/expedition.js",
+          "src/world/frontierPlan.js"
+        ],
+        "lines": 156,
+        "path": "src/contracts.js"
+      },
+      {
+        "bytes": 4447,
+        "fan_in": 2,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "./expedition.js",
+            "to": "src/expedition.js"
+          },
+          {
+            "line": 2,
+            "spec": "./ui/guidance.js",
+            "to": "src/ui/guidance.js"
+          },
+          {
+            "line": 3,
+            "spec": "./ui.js",
+            "to": "src/ui.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/expedition.js",
+          "src/ui.js",
+          "src/ui/guidance.js"
+        ],
+        "lines": 63,
+        "path": "src/deliveries.js"
+      },
+      {
+        "bytes": 5021,
+        "fan_in": 3,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 2,
+            "spec": "./expedition.js",
+            "to": "src/expedition.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/expedition.js"
+        ],
+        "lines": 99,
+        "path": "src/dispatch.js"
+      },
+      {
+        "bytes": 4162,
+        "fan_in": 12,
+        "fan_out": 2,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "./config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 2,
+            "spec": "./i18n.js",
+            "to": "src/i18n.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/config.js",
+          "src/i18n.js"
+        ],
+        "lines": 76,
+        "path": "src/expedition.js"
+      },
+      {
+        "bytes": 5097,
+        "fan_in": 4,
+        "fan_out": 2,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "./world/frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 2,
+            "spec": "./expedition.js",
+            "to": "src/expedition.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/expedition.js",
+          "src/world/frontierPlan.js"
+        ],
+        "lines": 108,
+        "path": "src/frontier.js"
+      },
+      {
+        "bytes": 12049,
+        "fan_in": 2,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 235,
+        "path": "src/fx/beams.js"
+      },
+      {
+        "bytes": 12875,
+        "fan_in": 1,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./launch.js",
+            "to": "src/fx/launch.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/fx/launch.js"
+        ],
+        "lines": 276,
+        "path": "src/fx/combustion.js"
+      },
+      {
+        "bytes": 12190,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "three/addons/postprocessing/Pass.js",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three",
+          "three/addons/postprocessing/Pass.js"
+        ],
+        "imports_internal": [],
+        "lines": 341,
+        "path": "src/fx/depth_ao.js"
+      },
+      {
+        "bytes": 9405,
+        "fan_in": 1,
+        "fan_out": 4,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "./shore.js",
+            "to": "src/fx/shore.js"
+          },
+          {
+            "line": 2,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 3,
+            "spec": "./launch.js",
+            "to": "src/fx/launch.js"
+          },
+          {
+            "line": 4,
+            "spec": "./combustion.js",
+            "to": "src/fx/combustion.js"
+          },
+          {
+            "line": 5,
+            "spec": "./horizon.js",
+            "to": "src/fx/horizon.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/fx/combustion.js",
+          "src/fx/horizon.js",
+          "src/fx/launch.js",
+          "src/fx/shore.js"
+        ],
+        "lines": 208,
+        "path": "src/fx/director.js"
+      },
+      {
+        "bytes": 3819,
+        "fan_in": 3,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 98,
+        "path": "src/fx/feedback.js"
+      },
+      {
+        "bytes": 4153,
+        "fan_in": 1,
+        "fan_out": 2,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "../vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          },
+          {
+            "line": 2,
+            "spec": "../world/height.js",
+            "to": "src/world/height.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/vehicle/physics.js",
+          "src/world/height.js"
+        ],
+        "lines": 88,
+        "path": "src/fx/ground.js"
+      },
+      {
+        "bytes": 33664,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 763,
+        "path": "src/fx/horizon.js"
+      },
+      {
+        "bytes": 7420,
+        "fan_in": 4,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 4,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 127,
+        "path": "src/fx/launch.js"
+      },
+      {
+        "bytes": 31253,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 530,
+        "path": "src/fx/particles.js"
+      },
+      {
+        "bytes": 9481,
+        "fan_in": 0,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 216,
+        "path": "src/fx/plume.js"
+      },
+      {
+        "bytes": 10279,
+        "fan_in": 1,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "three/addons/postprocessing/EffectComposer.js",
+            "to": null
+          },
+          {
+            "line": 3,
+            "spec": "three/addons/postprocessing/RenderPass.js",
+            "to": null
+          },
+          {
+            "line": 4,
+            "spec": "three/addons/postprocessing/ShaderPass.js",
+            "to": null
+          },
+          {
+            "line": 5,
+            "spec": "three/addons/postprocessing/UnrealBloomPass.js",
+            "to": null
+          },
+          {
+            "line": 6,
+            "spec": "three/addons/postprocessing/OutputPass.js",
+            "to": null
+          },
+          {
+            "line": 7,
+            "spec": "three/addons/shaders/FXAAShader.js",
+            "to": null
+          },
+          {
+            "line": 8,
+            "spec": "./depth_ao.js",
+            "to": "src/fx/depth_ao.js"
+          }
+        ],
+        "imports_external": [
+          "three",
+          "three/addons/postprocessing/EffectComposer.js",
+          "three/addons/postprocessing/OutputPass.js",
+          "three/addons/postprocessing/RenderPass.js",
+          "three/addons/postprocessing/ShaderPass.js",
+          "three/addons/postprocessing/UnrealBloomPass.js",
+          "three/addons/shaders/FXAAShader.js"
+        ],
+        "imports_internal": [
+          "src/fx/depth_ao.js"
+        ],
+        "lines": 199,
+        "path": "src/fx/post.js"
+      },
+      {
+        "bytes": 6367,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 3,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 4,
+            "spec": "three/addons/utils/BufferGeometryUtils.js",
+            "to": null
+          },
+          {
+            "line": 5,
+            "spec": "three/addons/geometries/RoundedBoxGeometry.js",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three",
+          "three/addons/geometries/RoundedBoxGeometry.js",
+          "three/addons/utils/BufferGeometryUtils.js"
+        ],
+        "imports_internal": [],
+        "lines": 137,
+        "path": "src/fx/shore.js"
+      },
+      {
+        "bytes": 5444,
+        "fan_in": 1,
+        "fan_out": 2,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../world/height.js",
+            "to": "src/world/height.js"
+          },
+          {
+            "line": 3,
+            "spec": "../vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/vehicle/physics.js",
+          "src/world/height.js"
+        ],
+        "lines": 127,
+        "path": "src/fx/skids.js"
+      },
+      {
+        "bytes": 16467,
+        "fan_in": 0,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 322,
+        "path": "src/fx/staging.js"
+      },
+      {
+        "bytes": 25893,
+        "fan_in": 6,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 340,
+        "path": "src/i18n.js"
+      },
+      {
+        "bytes": 7297,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 138,
+        "path": "src/input.js"
+      },
+      {
+        "bytes": 334299,
+        "fan_in": 0,
+        "fan_out": 46,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "./world/outposts.js",
+            "to": "src/world/outposts.js"
+          },
+          {
+            "line": 2,
+            "spec": "./world/frontierLandmarks.js",
+            "to": "src/world/frontierLandmarks.js"
+          },
+          {
+            "line": 3,
+            "spec": "./world/frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 4,
+            "spec": "./world/patrol.js",
+            "to": "src/world/patrol.js"
+          },
+          {
+            "line": 5,
+            "spec": "./world/markers.js",
+            "to": "src/world/markers.js"
+          },
+          {
+            "line": 6,
+            "spec": "./frontier.js",
+            "to": "src/frontier.js"
+          },
+          {
+            "line": 7,
+            "spec": "./dispatch.js",
+            "to": "src/dispatch.js"
+          },
+          {
+            "line": 8,
+            "spec": "./world/bays.js",
+            "to": "src/world/bays.js"
+          },
+          {
+            "line": 9,
+            "spec": "./world/transit.js",
+            "to": "src/world/transit.js"
+          },
+          {
+            "line": 10,
+            "spec": "./ui/garage.js",
+            "to": "src/ui/garage.js"
+          },
+          {
+            "line": 11,
+            "spec": "./deliveries.js",
+            "to": "src/deliveries.js"
+          },
+          {
+            "line": 12,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 13,
+            "spec": "./config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 14,
+            "spec": "./world/sky.js",
+            "to": "src/world/sky.js"
+          },
+          {
+            "line": 15,
+            "spec": "./world/terrain.js",
+            "to": "src/world/terrain.js"
+          },
+          {
+            "line": 16,
+            "spec": "./world/environment.js",
+            "to": "src/world/environment.js"
+          },
+          {
+            "line": 17,
+            "spec": "./world/props.js",
+            "to": "src/world/props.js"
+          },
+          {
+            "line": 18,
+            "spec": "./world/height.js",
+            "to": "src/world/height.js"
+          },
+          {
+            "line": 19,
+            "spec": "./vehicle/rover.js",
+            "to": "src/vehicle/rover.js"
+          },
+          {
+            "line": 20,
+            "spec": "./vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          },
+          {
+            "line": 21,
+            "spec": "./vehicle/drone.js",
+            "to": "src/vehicle/drone.js"
+          },
+          {
+            "line": 22,
+            "spec": "./camera/chase.js",
+            "to": "src/camera/chase.js"
+          },
+          {
+            "line": 23,
+            "spec": "./input.js",
+            "to": "src/input.js"
+          },
+          {
+            "line": 24,
+            "spec": "./fx/particles.js",
+            "to": "src/fx/particles.js"
+          },
+          {
+            "line": 25,
+            "spec": "./fx/launch.js",
+            "to": "src/fx/launch.js"
+          },
+          {
+            "line": 26,
+            "spec": "./fx/feedback.js",
+            "to": "src/fx/feedback.js"
+          },
+          {
+            "line": 27,
+            "spec": "./fx/director.js",
+            "to": "src/fx/director.js"
+          },
+          {
+            "line": 28,
+            "spec": "./fx/beams.js",
+            "to": "src/fx/beams.js"
+          },
+          {
+            "line": 29,
+            "spec": "./fx/ground.js",
+            "to": "src/fx/ground.js"
+          },
+          {
+            "line": 30,
+            "spec": "./world/storm.js",
+            "to": "src/world/storm.js"
+          },
+          {
+            "line": 31,
+            "spec": "./world/rim_veil.js",
+            "to": "src/world/rim_veil.js"
+          },
+          {
+            "line": 32,
+            "spec": "./world/shadow_budget.js",
+            "to": "src/world/shadow_budget.js"
+          },
+          {
+            "line": 33,
+            "spec": "./fx/post.js",
+            "to": "src/fx/post.js"
+          },
+          {
+            "line": 34,
+            "spec": "./fx/skids.js",
+            "to": "src/fx/skids.js"
+          },
+          {
+            "line": 35,
+            "spec": "./audio/audio.js",
+            "to": "src/audio/audio.js"
+          },
+          {
+            "line": 36,
+            "spec": "./ui.js",
+            "to": "src/ui.js"
+          },
+          {
+            "line": 37,
+            "spec": "./ui/chart.js",
+            "to": "src/ui/chart.js"
+          },
+          {
+            "line": 38,
+            "spec": "./ui/guidance.js",
+            "to": "src/ui/guidance.js"
+          },
+          {
+            "line": 39,
+            "spec": "./ui/letters.js",
+            "to": "src/ui/letters.js"
+          },
+          {
+            "line": 40,
+            "spec": "./ui/gates.js",
+            "to": "src/ui/gates.js"
+          },
+          {
+            "line": 41,
+            "spec": "./expedition.js",
+            "to": "src/expedition.js"
+          },
+          {
+            "line": 42,
+            "spec": "./contracts.js",
+            "to": "src/contracts.js"
+          },
+          {
+            "line": 43,
+            "spec": "./ui/shell.js",
+            "to": "src/ui/shell.js"
+          },
+          {
+            "line": 44,
+            "spec": "./ui/telemetry.js",
+            "to": "src/ui/telemetry.js"
+          },
+          {
+            "line": 45,
+            "spec": "./i18n.js",
+            "to": "src/i18n.js"
+          },
+          {
+            "line": 46,
+            "spec": "./world/plan.js",
+            "to": "src/world/plan.js"
+          },
+          {
+            "line": 47,
+            "spec": "./world/geometryQuality.js",
+            "to": "src/world/geometryQuality.js"
+          },
+          {
+            "line": 5092,
+            "spec": "./world/height.js",
+            "to": "src/world/height.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/audio/audio.js",
+          "src/camera/chase.js",
+          "src/config.js",
+          "src/contracts.js",
+          "src/deliveries.js",
+          "src/dispatch.js",
+          "src/expedition.js",
+          "src/frontier.js",
+          "src/fx/beams.js",
+          "src/fx/director.js",
+          "src/fx/feedback.js",
+          "src/fx/ground.js",
+          "src/fx/launch.js",
+          "src/fx/particles.js",
+          "src/fx/post.js",
+          "src/fx/skids.js",
+          "src/i18n.js",
+          "src/input.js",
+          "src/ui.js",
+          "src/ui/chart.js",
+          "src/ui/garage.js",
+          "src/ui/gates.js",
+          "src/ui/guidance.js",
+          "src/ui/letters.js",
+          "src/ui/shell.js",
+          "src/ui/telemetry.js",
+          "src/vehicle/drone.js",
+          "src/vehicle/physics.js",
+          "src/vehicle/rover.js",
+          "src/world/bays.js",
+          "src/world/environment.js",
+          "src/world/frontierLandmarks.js",
+          "src/world/frontierPlan.js",
+          "src/world/geometryQuality.js",
+          "src/world/height.js",
+          "src/world/markers.js",
+          "src/world/outposts.js",
+          "src/world/patrol.js",
+          "src/world/plan.js",
+          "src/world/props.js",
+          "src/world/rim_veil.js",
+          "src/world/shadow_budget.js",
+          "src/world/sky.js",
+          "src/world/storm.js",
+          "src/world/terrain.js",
+          "src/world/transit.js"
+        ],
+        "lines": 5185,
+        "path": "src/main.js"
+      },
+      {
+        "bytes": 10989,
+        "fan_in": 3,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "./i18n.js",
+            "to": "src/i18n.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/i18n.js"
+        ],
+        "lines": 226,
+        "path": "src/ui.js"
+      },
+      {
+        "bytes": 27284,
+        "fan_in": 1,
+        "fan_out": 8,
+        "import_lines": [
+          {
+            "line": 19,
+            "spec": "../world/frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 20,
+            "spec": "../frontier.js",
+            "to": "src/frontier.js"
+          },
+          {
+            "line": 21,
+            "spec": "../expedition.js",
+            "to": "src/expedition.js"
+          },
+          {
+            "line": 22,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 23,
+            "spec": "../world/plan.js",
+            "to": "src/world/plan.js"
+          },
+          {
+            "line": 24,
+            "spec": "../world/height.js",
+            "to": "src/world/height.js"
+          },
+          {
+            "line": 25,
+            "spec": "../utils/noise.js",
+            "to": "src/utils/noise.js"
+          },
+          {
+            "line": 26,
+            "spec": "../i18n.js",
+            "to": "src/i18n.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/config.js",
+          "src/expedition.js",
+          "src/frontier.js",
+          "src/i18n.js",
+          "src/utils/noise.js",
+          "src/world/frontierPlan.js",
+          "src/world/height.js",
+          "src/world/plan.js"
+        ],
+        "lines": 562,
+        "path": "src/ui/chart.js"
+      },
+      {
+        "bytes": 5296,
+        "fan_in": 2,
+        "fan_out": 4,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "three/addons/environments/RoomEnvironment.js",
+            "to": null
+          },
+          {
+            "line": 3,
+            "spec": "../vehicle/rover.js",
+            "to": "src/vehicle/rover.js"
+          },
+          {
+            "line": 4,
+            "spec": "../world/bays.js",
+            "to": "src/world/bays.js"
+          },
+          {
+            "line": 5,
+            "spec": "../vehicle/livery.js",
+            "to": "src/vehicle/livery.js"
+          },
+          {
+            "line": 6,
+            "spec": "../expedition.js",
+            "to": "src/expedition.js"
+          }
+        ],
+        "imports_external": [
+          "three",
+          "three/addons/environments/RoomEnvironment.js"
+        ],
+        "imports_internal": [
+          "src/expedition.js",
+          "src/vehicle/livery.js",
+          "src/vehicle/rover.js",
+          "src/world/bays.js"
+        ],
+        "lines": 103,
+        "path": "src/ui/garage.js"
+      },
+      {
+        "bytes": 2828,
+        "fan_in": 1,
+        "fan_out": 2,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "../fx/feedback.js",
+            "to": "src/fx/feedback.js"
+          },
+          {
+            "line": 2,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 3,
+            "spec": "three/addons/geometries/RoundedBoxGeometry.js",
+            "to": null
+          },
+          {
+            "line": 4,
+            "spec": "../vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          }
+        ],
+        "imports_external": [
+          "three",
+          "three/addons/geometries/RoundedBoxGeometry.js"
+        ],
+        "imports_internal": [
+          "src/fx/feedback.js",
+          "src/vehicle/physics.js"
+        ],
+        "lines": 67,
+        "path": "src/ui/gates.js"
+      },
+      {
+        "bytes": 8656,
+        "fan_in": 3,
+        "fan_out": 5,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "../fx/feedback.js",
+            "to": "src/fx/feedback.js"
+          },
+          {
+            "line": 2,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 3,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 4,
+            "spec": "../world/frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 5,
+            "spec": "../world/plan.js",
+            "to": "src/world/plan.js"
+          },
+          {
+            "line": 6,
+            "spec": "../vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/config.js",
+          "src/fx/feedback.js",
+          "src/vehicle/physics.js",
+          "src/world/frontierPlan.js",
+          "src/world/plan.js"
+        ],
+        "lines": 207,
+        "path": "src/ui/guidance.js"
+      },
+      {
+        "bytes": 6945,
+        "fan_in": 2,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../expedition.js",
+            "to": "src/expedition.js"
+          },
+          {
+            "line": 3,
+            "spec": "../vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          },
+          {
+            "line": 4,
+            "spec": "./guidance.js",
+            "to": "src/ui/guidance.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/expedition.js",
+          "src/ui/guidance.js",
+          "src/vehicle/physics.js"
+        ],
+        "lines": 101,
+        "path": "src/ui/letters.js"
+      },
+      {
+        "bytes": 4907,
+        "fan_in": 0,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 5,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 6,
+            "spec": "../world/height.js",
+            "to": "src/world/height.js"
+          },
+          {
+            "line": 7,
+            "spec": "../world/plan.js",
+            "to": "src/world/plan.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/config.js",
+          "src/world/height.js",
+          "src/world/plan.js"
+        ],
+        "lines": 168,
+        "path": "src/ui/radar.js"
+      },
+      {
+        "bytes": 15892,
+        "fan_in": 1,
+        "fan_out": 8,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "./letters.js",
+            "to": "src/ui/letters.js"
+          },
+          {
+            "line": 2,
+            "spec": "../frontier.js",
+            "to": "src/frontier.js"
+          },
+          {
+            "line": 3,
+            "spec": "../dispatch.js",
+            "to": "src/dispatch.js"
+          },
+          {
+            "line": 4,
+            "spec": "./garage.js",
+            "to": "src/ui/garage.js"
+          },
+          {
+            "line": 5,
+            "spec": "../deliveries.js",
+            "to": "src/deliveries.js"
+          },
+          {
+            "line": 6,
+            "spec": "../expedition.js",
+            "to": "src/expedition.js"
+          },
+          {
+            "line": 7,
+            "spec": "../i18n.js",
+            "to": "src/i18n.js"
+          },
+          {
+            "line": 8,
+            "spec": "../ui.js",
+            "to": "src/ui.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/deliveries.js",
+          "src/dispatch.js",
+          "src/expedition.js",
+          "src/frontier.js",
+          "src/i18n.js",
+          "src/ui.js",
+          "src/ui/garage.js",
+          "src/ui/letters.js"
+        ],
+        "lines": 206,
+        "path": "src/ui/shell.js"
+      },
+      {
+        "bytes": 3282,
+        "fan_in": 1,
+        "fan_out": 2,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "../expedition.js",
+            "to": "src/expedition.js"
+          },
+          {
+            "line": 2,
+            "spec": "../fx/launch.js",
+            "to": "src/fx/launch.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/expedition.js",
+          "src/fx/launch.js"
+        ],
+        "lines": 52,
+        "path": "src/ui/telemetry.js"
+      },
+      {
+        "bytes": 8273,
+        "fan_in": 0,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 3,
+            "spec": "../i18n.js",
+            "to": "src/i18n.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/i18n.js"
+        ],
+        "lines": 353,
+        "path": "src/ui/tutorial.js"
+      },
+      {
+        "bytes": 1481,
+        "fan_in": 8,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 39,
+        "path": "src/utils/noise.js"
+      },
+      {
+        "bytes": 14667,
+        "fan_in": 1,
+        "fan_out": 4,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 2,
+            "spec": "../expedition.js",
+            "to": "src/expedition.js"
+          },
+          {
+            "line": 3,
+            "spec": "../world/height.js",
+            "to": "src/world/height.js"
+          },
+          {
+            "line": 6,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 7,
+            "spec": "../world/assets.js",
+            "to": "src/world/assets.js"
+          },
+          {
+            "line": 8,
+            "spec": "three/addons/geometries/RoundedBoxGeometry.js",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three",
+          "three/addons/geometries/RoundedBoxGeometry.js"
+        ],
+        "imports_internal": [
+          "src/config.js",
+          "src/expedition.js",
+          "src/world/assets.js",
+          "src/world/height.js"
+        ],
+        "lines": 415,
+        "path": "src/vehicle/drone.js"
+      },
+      {
+        "bytes": 1450,
+        "fan_in": 2,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 41,
+        "path": "src/vehicle/livery.js"
+      },
+      {
+        "bytes": 16001,
+        "fan_in": 10,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "../world/height.js",
+            "to": "src/world/height.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/world/height.js"
+        ],
+        "lines": 306,
+        "path": "src/vehicle/physics.js"
+      },
+      {
+        "bytes": 15447,
+        "fan_in": 2,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../world/assets.js",
+            "to": "src/world/assets.js"
+          },
+          {
+            "line": 3,
+            "spec": "./physics.js",
+            "to": "src/vehicle/physics.js"
+          },
+          {
+            "line": 4,
+            "spec": "./livery.js",
+            "to": "src/vehicle/livery.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/vehicle/livery.js",
+          "src/vehicle/physics.js",
+          "src/world/assets.js"
+        ],
+        "lines": 338,
+        "path": "src/vehicle/rover.js"
+      },
+      {
+        "bytes": 21615,
+        "fan_in": 7,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 4,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 5,
+            "spec": "three/addons/loaders/GLTFLoader.js",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three",
+          "three/addons/loaders/GLTFLoader.js"
+        ],
+        "imports_internal": [],
+        "lines": 352,
+        "path": "src/world/assets.js"
+      },
+      {
+        "bytes": 2832,
+        "fan_in": 2,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../dispatch.js",
+            "to": "src/dispatch.js"
+          },
+          {
+            "line": 3,
+            "spec": "../expedition.js",
+            "to": "src/expedition.js"
+          },
+          {
+            "line": 4,
+            "spec": "../vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/dispatch.js",
+          "src/expedition.js",
+          "src/vehicle/physics.js"
+        ],
+        "lines": 65,
+        "path": "src/world/bays.js"
+      },
+      {
+        "bytes": 6484,
+        "fan_in": 1,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./merge.js",
+            "to": "src/world/merge.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/world/merge.js"
+        ],
+        "lines": 146,
+        "path": "src/world/catch.js"
+      },
+      {
+        "bytes": 6462,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 142,
+        "path": "src/world/districts.js"
+      },
+      {
+        "bytes": 13819,
+        "fan_in": 1,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../utils/noise.js",
+            "to": "src/utils/noise.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/utils/noise.js"
+        ],
+        "lines": 240,
+        "path": "src/world/environment.js"
+      },
+      {
+        "bytes": 11323,
+        "fan_in": 1,
+        "fan_out": 4,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../utils/noise.js",
+            "to": "src/utils/noise.js"
+          },
+          {
+            "line": 3,
+            "spec": "./frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 4,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 5,
+            "spec": "./outerTerrain.js",
+            "to": "src/world/outerTerrain.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/config.js",
+          "src/utils/noise.js",
+          "src/world/frontierPlan.js",
+          "src/world/outerTerrain.js"
+        ],
+        "lines": 271,
+        "path": "src/world/escarpments.js"
+      },
+      {
+        "bytes": 1148,
+        "fan_in": 1,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./assets.js",
+            "to": "src/world/assets.js"
+          },
+          {
+            "line": 3,
+            "spec": "./frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 4,
+            "spec": "./height.js",
+            "to": "src/world/height.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/world/assets.js",
+          "src/world/frontierPlan.js",
+          "src/world/height.js"
+        ],
+        "lines": 25,
+        "path": "src/world/frontierLandmarks.js"
+      },
+      {
+        "bytes": 1087,
+        "fan_in": 11,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 17,
+        "path": "src/world/frontierPlan.js"
+      },
+      {
+        "bytes": 1595,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 33,
+        "path": "src/world/geometryQuality.js"
+      },
+      {
+        "bytes": 47450,
+        "fan_in": 15,
+        "fan_out": 4,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "../utils/noise.js",
+            "to": "src/utils/noise.js"
+          },
+          {
+            "line": 2,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 3,
+            "spec": "./plan.js",
+            "to": "src/world/plan.js"
+          },
+          {
+            "line": 4,
+            "spec": "./outerTerrain.js",
+            "to": "src/world/outerTerrain.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/config.js",
+          "src/utils/noise.js",
+          "src/world/outerTerrain.js",
+          "src/world/plan.js"
+        ],
+        "lines": 773,
+        "path": "src/world/height.js"
+      },
+      {
+        "bytes": 2901,
+        "fan_in": 1,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 3,
+            "spec": "./height.js",
+            "to": "src/world/height.js"
+          },
+          {
+            "line": 4,
+            "spec": "../frontier.js",
+            "to": "src/frontier.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/frontier.js",
+          "src/world/frontierPlan.js",
+          "src/world/height.js"
+        ],
+        "lines": 64,
+        "path": "src/world/markers.js"
+      },
+      {
+        "bytes": 3425,
+        "fan_in": 3,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "three/addons/utils/BufferGeometryUtils.js",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three",
+          "three/addons/utils/BufferGeometryUtils.js"
+        ],
+        "imports_internal": [],
+        "lines": 77,
+        "path": "src/world/merge.js"
+      },
+      {
+        "bytes": 3803,
+        "fan_in": 3,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "../utils/noise.js",
+            "to": "src/utils/noise.js"
+          },
+          {
+            "line": 2,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 3,
+            "spec": "./frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          }
+        ],
+        "imports_external": [],
+        "imports_internal": [
+          "src/config.js",
+          "src/utils/noise.js",
+          "src/world/frontierPlan.js"
+        ],
+        "lines": 86,
+        "path": "src/world/outerTerrain.js"
+      },
+      {
+        "bytes": 7854,
+        "fan_in": 1,
+        "fan_out": 2,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./assets.js",
+            "to": "src/world/assets.js"
+          },
+          {
+            "line": 3,
+            "spec": "./height.js",
+            "to": "src/world/height.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/world/assets.js",
+          "src/world/height.js"
+        ],
+        "lines": 207,
+        "path": "src/world/outposts.js"
+      },
+      {
+        "bytes": 6551,
+        "fan_in": 1,
+        "fan_out": 3,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./assets.js",
+            "to": "src/world/assets.js"
+          },
+          {
+            "line": 3,
+            "spec": "./frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 4,
+            "spec": "./height.js",
+            "to": "src/world/height.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/world/assets.js",
+          "src/world/frontierPlan.js",
+          "src/world/height.js"
+        ],
+        "lines": 138,
+        "path": "src/world/patrol.js"
+      },
+      {
+        "bytes": 23643,
+        "fan_in": 7,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 409,
+        "path": "src/world/plan.js"
+      },
+      {
+        "bytes": 232087,
+        "fan_in": 1,
+        "fan_out": 12,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./height.js",
+            "to": "src/world/height.js"
+          },
+          {
+            "line": 3,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 4,
+            "spec": "../utils/noise.js",
+            "to": "src/utils/noise.js"
+          },
+          {
+            "line": 5,
+            "spec": "./assets.js",
+            "to": "src/world/assets.js"
+          },
+          {
+            "line": 6,
+            "spec": "./merge.js",
+            "to": "src/world/merge.js"
+          },
+          {
+            "line": 7,
+            "spec": "./districts.js",
+            "to": "src/world/districts.js"
+          },
+          {
+            "line": 8,
+            "spec": "./catch.js",
+            "to": "src/world/catch.js"
+          },
+          {
+            "line": 9,
+            "spec": "./surface_detail.js",
+            "to": "src/world/surface_detail.js"
+          },
+          {
+            "line": 10,
+            "spec": "./terrain.js",
+            "to": "src/world/terrain.js"
+          },
+          {
+            "line": 12,
+            "spec": "./plan.js",
+            "to": "src/world/plan.js"
+          },
+          {
+            "line": 13,
+            "spec": "../vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          },
+          {
+            "line": 14,
+            "spec": "../fx/beams.js",
+            "to": "src/fx/beams.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/config.js",
+          "src/fx/beams.js",
+          "src/utils/noise.js",
+          "src/vehicle/physics.js",
+          "src/world/assets.js",
+          "src/world/catch.js",
+          "src/world/districts.js",
+          "src/world/height.js",
+          "src/world/merge.js",
+          "src/world/plan.js",
+          "src/world/surface_detail.js",
+          "src/world/terrain.js"
+        ],
+        "lines": 3486,
+        "path": "src/world/props.js"
+      },
+      {
+        "bytes": 1807,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 43,
+        "path": "src/world/rim_rock.js"
+      },
+      {
+        "bytes": 13360,
+        "fan_in": 1,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/config.js"
+        ],
+        "lines": 230,
+        "path": "src/world/rim_veil.js"
+      },
+      {
+        "bytes": 7037,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 109,
+        "path": "src/world/shadow_budget.js"
+      },
+      {
+        "bytes": 15858,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [],
+        "lines": 261,
+        "path": "src/world/sky.js"
+      },
+      {
+        "bytes": 35239,
+        "fan_in": 1,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "../utils/noise.js",
+            "to": "src/utils/noise.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/utils/noise.js"
+        ],
+        "lines": 576,
+        "path": "src/world/storm.js"
+      },
+      {
+        "bytes": 6995,
+        "fan_in": 1,
+        "fan_out": 0,
+        "import_lines": [],
+        "imports_external": [],
+        "imports_internal": [],
+        "lines": 144,
+        "path": "src/world/surface_detail.js"
+      },
+      {
+        "bytes": 98132,
+        "fan_in": 2,
+        "fan_out": 11,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./height.js",
+            "to": "src/world/height.js"
+          },
+          {
+            "line": 3,
+            "spec": "./outerTerrain.js",
+            "to": "src/world/outerTerrain.js"
+          },
+          {
+            "line": 4,
+            "spec": "./frontierPlan.js",
+            "to": "src/world/frontierPlan.js"
+          },
+          {
+            "line": 5,
+            "spec": "./escarpments.js",
+            "to": "src/world/escarpments.js"
+          },
+          {
+            "line": 6,
+            "spec": "../config.js",
+            "to": "src/config.js"
+          },
+          {
+            "line": 7,
+            "spec": "../utils/noise.js",
+            "to": "src/utils/noise.js"
+          },
+          {
+            "line": 8,
+            "spec": "./assets.js",
+            "to": "src/world/assets.js"
+          },
+          {
+            "line": 9,
+            "spec": "./rim_rock.js",
+            "to": "src/world/rim_rock.js"
+          },
+          {
+            "line": 10,
+            "spec": "../vehicle/physics.js",
+            "to": "src/vehicle/physics.js"
+          },
+          {
+            "line": 11,
+            "spec": "./plan.js",
+            "to": "src/world/plan.js"
+          },
+          {
+            "line": 12,
+            "spec": "./merge.js",
+            "to": "src/world/merge.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/config.js",
+          "src/utils/noise.js",
+          "src/vehicle/physics.js",
+          "src/world/assets.js",
+          "src/world/escarpments.js",
+          "src/world/frontierPlan.js",
+          "src/world/height.js",
+          "src/world/merge.js",
+          "src/world/outerTerrain.js",
+          "src/world/plan.js",
+          "src/world/rim_rock.js"
+        ],
+        "lines": 1544,
+        "path": "src/world/terrain.js"
+      },
+      {
+        "bytes": 15813,
+        "fan_in": 1,
+        "fan_out": 1,
+        "import_lines": [
+          {
+            "line": 1,
+            "spec": "three",
+            "to": null
+          },
+          {
+            "line": 2,
+            "spec": "./height.js",
+            "to": "src/world/height.js"
+          }
+        ],
+        "imports_external": [
+          "three"
+        ],
+        "imports_internal": [
+          "src/world/height.js"
+        ],
+        "lines": 357,
+        "path": "src/world/transit.js"
+      }
+    ],
+    "js_files": 65,
+    "js_lines": 23566,
+    "largest": [
+      {
+        "bytes": 334299,
+        "lines": 5185,
+        "path": "src/main.js"
+      },
+      {
+        "bytes": 232087,
+        "lines": 3486,
+        "path": "src/world/props.js"
+      },
+      {
+        "bytes": 98132,
+        "lines": 1544,
+        "path": "src/world/terrain.js"
+      },
+      {
+        "bytes": 47450,
+        "lines": 773,
+        "path": "src/world/height.js"
+      },
+      {
+        "bytes": 33664,
+        "lines": 763,
+        "path": "src/fx/horizon.js"
+      },
+      {
+        "bytes": 35239,
+        "lines": 576,
+        "path": "src/world/storm.js"
+      },
+      {
+        "bytes": 27284,
+        "lines": 562,
+        "path": "src/ui/chart.js"
+      },
+      {
+        "bytes": 30047,
+        "lines": 531,
+        "path": "src/audio/audio.js"
+      },
+      {
+        "bytes": 31253,
+        "lines": 530,
+        "path": "src/fx/particles.js"
+      },
+      {
+        "bytes": 14667,
+        "lines": 415,
+        "path": "src/vehicle/drone.js"
+      },
+      {
+        "bytes": 23643,
+        "lines": 409,
+        "path": "src/world/plan.js"
+      },
+      {
+        "bytes": 15813,
+        "lines": 357,
+        "path": "src/world/transit.js"
+      }
+    ],
+    "orphan_lines_total": 1059,
+    "orphans": [
+      {
+        "lines": 353,
+        "path": "src/ui/tutorial.js"
+      },
+      {
+        "lines": 322,
+        "path": "src/fx/staging.js"
+      },
+      {
+        "lines": 216,
+        "path": "src/fx/plume.js"
+      },
+      {
+        "lines": 168,
+        "path": "src/ui/radar.js"
+      }
+    ],
+    "tools": {
+      "mjs_js_files": 108,
+      "mjs_js_lines": 17056,
+      "py_files": 70,
+      "py_lines": 22397
+    }
+  },
+  "startup": {
+    "boot": {
+      "await_raf_count": 7,
+      "end_line": 389,
+      "line": 303,
+      "setbar": [
+        {
+          "line": 304,
+          "pct": 4,
+          "text": "正在展开地形…"
+        },
+        {
+          "line": 306,
+          "pct": 22,
+          "text": "正在展开地形…"
+        },
+        {
+          "line": 308,
+          "pct": 44,
+          "text": "正在连接地面站…"
+        },
+        {
+          "line": 309,
+          "pct": 56,
+          "text": "正在连接地面站…"
+        },
+        {
+          "line": 336,
+          "pct": 74,
+          "text": "漫游车自检…"
+        },
+        {
+          "line": 340,
+          "pct": 82,
+          "text": "正在同步光照…"
+        },
+        {
+          "line": 386,
+          "pct": 92,
+          "text": "等待出发…"
+        }
+      ],
+      "stages": [
+        {
+          "call": "createSky(scene)",
+          "line": 305,
+          "name": "sky"
+        },
+        {
+          "call": "createTerrain(scene)",
+          "line": 307,
+          "name": "terrain"
+        },
+        {
+          "call": "buildBase(scene",
+          "line": 310,
+          "name": "buildBase"
+        },
+        {
+          "call": "terrain.regrade()",
+          "line": 314,
+          "name": "regrade"
+        },
+        {
+          "call": "createPatrol(scene,base)",
+          "line": 315,
+          "name": "patrol"
+        },
+        {
+          "call": "createMarkers(scene)",
+          "line": 316,
+          "name": "markers"
+        },
+        {
+          "call": "createOutposts(scene,base,SITES)",
+          "line": 317,
+          "name": "outposts"
+        },
+        {
+          "call": "createFrontierLandmarks(scene,base)",
+          "line": 318,
+          "name": "frontierLandmarks"
+        },
+        {
+          "call": "createRocks(scene, base.colliders)",
+          "line": 323,
+          "name": "rocks"
+        },
+        {
+          "call": "createStones(scene)",
+          "line": 324,
+          "name": "stones"
+        },
+        {
+          "call": "createTransit(scene,base)",
+          "line": 337,
+          "name": "transit"
+        },
+        {
+          "call": "createBays(scene,base)",
+          "line": 338,
+          "name": "bays"
+        },
+        {
+          "call": "createRover(scene)",
+          "line": 339,
+          "name": "rovers"
+        },
+        {
+          "call": "createGates(scene,base,rover)",
+          "line": 347,
+          "name": "gates"
+        },
+        {
+          "call": "radioMail(scene,base,freeLanding)",
+          "line": 348,
+          "name": "mail"
+        },
+        {
+          "call": "addPadBeams()",
+          "line": 349,
+          "name": "padBeams"
+        },
+        {
+          "call": "enforceGeometryQuality(scene)",
+          "line": 353,
+          "name": "geometryQuality"
+        },
+        {
+          "call": "makeGuidance(scene,base",
+          "line": 382,
+          "name": "guidance"
+        },
+        {
+          "call": "new Drone(scene, camera)",
+          "line": 383,
+          "name": "drone"
+        }
+      ]
+    },
+    "boot_ms_doc": {
+      "cold_swiftshader_ms": 10042,
+      "source": "docs/VERIFICATION.md:176 (developer-machine CDP log; not re-run here)",
+      "warm_ms": 1204
+    },
+    "index_html": {
+      "css": [
+        "/src/styles.css",
+        "/src/afterglow.css",
+        "/src/dispatch.css"
+      ],
+      "dom_id_list": [
+        "battery-bar",
+        "battery-fill",
+        "battery-pct",
+        "battery-row",
+        "battery-tag",
+        "beacon",
+        "board-close",
+        "board-list",
+        "board-pop",
+        "brief",
+        "capture-note",
+        "context",
+        "contracts",
+        "controls",
+        "countdown",
+        "dispatch",
+        "enter-label",
+        "exit-game",
+        "fast",
+        "film-array-fill",
+        "film-array-tag",
+        "film-lance",
+        "film-rover-fill",
+        "film-rover-tag",
+        "film-row",
+        "flight",
+        "garage",
+        "goal",
+        "grid-row",
+        "hud",
+        "info-action",
+        "info-card",
+        "info-fact",
+        "info-name",
+        "info-params",
+        "info-tag",
+        "jet",
+        "load-bar",
+        "load-text",
+        "loader",
+        "manual",
+        "menu",
+        "mission-list",
+        "mission-panel",
+        "mission-rest",
+        "mode-race",
+        "mp-more",
+        "nav-chip",
+        "nav-chip-tag",
+        "nav-chip-tail",
+        "nav-chip-val",
+        "new-game",
+        "objective-arrow",
+        "options",
+        "orders",
+        "patrol",
+        "pause-btn",
+        "photo-share",
+        "photo-ui",
+        "power-hud",
+        "prompt",
+        "race-board-btn",
+        "race-check",
+        "race-hud",
+        "race-timer",
+        "reload",
+        "save-flag",
+        "scene",
+        "scope",
+        "sheet",
+        "sheet-content",
+        "speed-unit",
+        "speed-val",
+        "speedo",
+        "stage",
+        "start-btn",
+        "strap",
+        "sync",
+        "t-boost",
+        "t-brake",
+        "t-drift",
+        "t-gas",
+        "t-inter",
+        "t-lance",
+        "t-left",
+        "task",
+        "tb-fps",
+        "tb-quality",
+        "tb-time",
+        "tb-weather",
+        "toast",
+        "topbar",
+        "touch-ui",
+        "tune"
+      ],
+      "dom_ids": 94,
+      "importmap": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      },
+      "module_entry": "/src/main.js"
+    },
+    "loop": {
+      "degrade": {
+        "check_window_ms": 8000,
+        "fps_threshold": 30,
+        "levels": 2,
+        "lines": {
+          "renderCap": 2733,
+          "ssao_off": 2739,
+          "threshold": 2730,
+          "window": 2728
+        },
+        "render_cap": 0.72
+      },
+      "dt_clamp_default_s": 0.05,
+      "dt_clamp_line": 2701,
+      "hud_4hz_line": 2669,
+      "photo_render_line": 2697,
+      "post_render_lines": [
+        1655,
+        2697,
+        2745,
+        2796,
+        2902,
+        2903,
+        3037,
+        3241,
+        4903
+      ],
+      "set_animation_loop_line": 2867,
+      "tick_end_line": 2746,
+      "tick_line": 2692,
+      "tick_render_line": 2745,
+      "update_body_lines": 599,
+      "update_faults_line": 2725,
+      "update_line": 2090
+    },
+    "main_imports": {
+      "external": [
+        "three"
+      ],
+      "internal": [
+        "src/audio/audio.js",
+        "src/camera/chase.js",
+        "src/config.js",
+        "src/contracts.js",
+        "src/deliveries.js",
+        "src/dispatch.js",
+        "src/expedition.js",
+        "src/frontier.js",
+        "src/fx/beams.js",
+        "src/fx/director.js",
+        "src/fx/feedback.js",
+        "src/fx/ground.js",
+        "src/fx/launch.js",
+        "src/fx/particles.js",
+        "src/fx/post.js",
+        "src/fx/skids.js",
+        "src/i18n.js",
+        "src/input.js",
+        "src/ui.js",
+        "src/ui/chart.js",
+        "src/ui/garage.js",
+        "src/ui/gates.js",
+        "src/ui/guidance.js",
+        "src/ui/letters.js",
+        "src/ui/shell.js",
+        "src/ui/telemetry.js",
+        "src/vehicle/drone.js",
+        "src/vehicle/physics.js",
+        "src/vehicle/rover.js",
+        "src/world/bays.js",
+        "src/world/environment.js",
+        "src/world/frontierLandmarks.js",
+        "src/world/frontierPlan.js",
+        "src/world/geometryQuality.js",
+        "src/world/height.js",
+        "src/world/markers.js",
+        "src/world/outposts.js",
+        "src/world/patrol.js",
+        "src/world/plan.js",
+        "src/world/props.js",
+        "src/world/rim_veil.js",
+        "src/world/shadow_budget.js",
+        "src/world/sky.js",
+        "src/world/storm.js",
+        "src/world/terrain.js",
+        "src/world/transit.js"
+      ]
+    },
+    "renderer": {
+      "all_renderer_constructors": [
+        {
+          "file": "src/main.js",
+          "line": 51
+        },
+        {
+          "file": "src/ui/garage.js",
+          "line": 23
+        }
+      ],
+      "antialias": false,
+      "line": 51,
+      "powerPreference": "high-performance",
+      "preserveDrawingBuffer": true
+    },
+    "renderer_info_line": null
+  },
+  "versions": {
+    "electron_release": {
+      "chromium": "156.0.8078.48",
+      "node": "24.22.0",
+      "package_lock_version": "45.2.1",
+      "source": "https://releases.electronjs.org/release/v45.0.0 (checked 2026-12-24)",
+      "v8": "15.6"
+    },
+    "lock_exact": {
+      "electron": "45.2.1",
+      "playwright-core": "1.66.0",
+      "rcedit": "5.0.2",
+      "three": "0.169.0",
+      "vite": "5.4.21"
+    },
+    "lockfileVersion": 3,
+    "package": {
+      "dependencies": {
+        "three": "^0.169.0"
+      },
+      "devDependencies": {
+        "electron": "^45.2.1",
+        "playwright-core": "^1.66.0",
+        "rcedit": "^5.0.2",
+        "vite": "^5.4.8"
+      },
+      "name": "mars-starbase-drive",
+      "scripts": {
+        "assets": "blender --background --python tools/blender/build_assets.py",
+        "build": "vite build",
+        "dev": "vite --host",
+        "preview": "vite preview --host",
+        "serve": "python3 tools/serve.py 5173",
+        "test:drive": "node tools/sol/drive.mjs",
+        "win": "npm run build && node desktop/build.mjs"
+      },
+      "type": "module",
+      "version": "1.4.0"
+    },
+    "three_module_bytes": 1304820,
+    "three_revision": "169",
+    "vendor_csm_js": true,
+    "vendor_webgpu_build": []
+  }
+}

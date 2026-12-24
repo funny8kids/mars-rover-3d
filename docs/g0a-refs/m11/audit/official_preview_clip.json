@@ -1,0 +1,21 @@
+{
+ "script": ".scratch/blender/preview_cycles.py",
+ "view": "threeq",
+ "glb": "out/sol_kestrel.glb",
+ "pixels": [
+  700,
+  860
+ ],
+ "silhouette_x": [
+  0.0,
+  0.999
+ ],
+ "silhouette_y": [
+  0.231,
+  0.944
+ ],
+ "object_px_on_left_edge_col": 227,
+ "object_px_on_right_edge_col": 270,
+ "clipped": true,
+ "reason": "dist = size*1.9 = 5.45 m with lens 60 mm on 700x860 gives 2.66 m visible width < 2.87 m bbox length"
+}

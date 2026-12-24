@@ -1,0 +1,99 @@
+{
+ "generator": "audit/make_before_after.py",
+ "note": "art_budget_check.py (m14) run unmodified; vehicle class = maxTris 45000 / maxVerts 55000 / maxKB 4096 / maxResPx 1024 / maxMats 16 / maxImgMB 6",
+ "before": {
+  "repo_all_assets_summary": "SUMMARY assets=51 pass=30 fail=21  (exit 1)",
+  "vehicle_class": {
+   "sol_rover": {
+    "name": "sol_rover",
+    "cls": "vehicle",
+    "tris": 58456,
+    "limit": 45000,
+    "kb": 2485.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 13,
+    "verdict": "FAIL: tris 58456>45000; verts 91092>55000"
+   },
+   "sol_truck": {
+    "name": "sol_truck",
+    "cls": "vehicle",
+    "tris": 32720,
+    "limit": 45000,
+    "kb": 1447.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 15,
+    "verdict": "PASS"
+   },
+   "crew_rover": {
+    "name": "crew_rover",
+    "cls": "vehicle",
+    "tris": 36106,
+    "limit": 45000,
+    "kb": 2345.0,
+    "texMB": 4.8,
+    "res": 372,
+    "mats": 10,
+    "verdict": "PASS"
+   },
+   "roadster": {
+    "name": "roadster",
+    "cls": "vehicle",
+    "tris": 10892,
+    "limit": 45000,
+    "kb": 930.0,
+    "texMB": 4.1,
+    "res": 540,
+    "mats": 10,
+    "verdict": "PASS"
+   },
+   "drone": {
+    "name": "drone",
+    "cls": "vehicle",
+    "tris": 5276,
+    "limit": 45000,
+    "kb": 138.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 8,
+    "verdict": "PASS"
+   },
+   "sol_kite": {
+    "name": "sol_kite",
+    "cls": "vehicle",
+    "tris": 10496,
+    "limit": 45000,
+    "kb": 462.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 14,
+    "verdict": "PASS"
+   }
+  },
+  "kestrel_present": false
+ },
+ "after": {
+  "vehicle_class_plus_kestrel": {
+   "sol_rover": {
+    "name": "sol_rover",
+    "cls": "vehicle",
+    "tris": 58456,
+    "limit": 45000,
+    "kb": 2485.0,
+    "texMB": 0.0,
+    "res": 0,
+    "mats": 13,
+    "verdict": "FAIL: t
+---- after_vehicle_class.txt ----
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+sol_rover             vehicle         58456   45000   2485    0.0     0   13  FAIL: tris 58456>45000; verts 91092>55000
+sol_truck             vehicle         32720   45000   1447    0.0     0   15  PASS
+crew_rover            vehicle         36106   45000   2345    4.8   372   10  PASS
+roadster              vehicle         10892   45000    930    4.1   540   10  PASS
+drone                 vehicle          5276   45000    138    0.0     0    8  PASS
+sol_kite              vehicle         10496   45000    462    0.0     0   14  PASS
+sol_kestrel           vehicle         23436   45000    448    0.0     0   14  PASS
+
+SUMMARY assets=7 pass=6 fail=1  (exit 1)
+

@@ -1,0 +1,21 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+npc_carry_engineer_lod0npc              7436   12000    337    0.0     0    3  PASS
+npc_carry_engineer_lod1npc              1708   12000     75    0.0     0    3  PASS
+npc_carry_miner_lod0  npc              7652   12000    356    0.0     0    3  PASS
+npc_carry_miner_lod1  npc              1852   12000     90    0.0     0    3  PASS
+npc_point_engineer_lod0npc              7128   12000    322    0.0     0    3  PASS
+npc_point_engineer_lod1npc              1664   12000     75    0.0     0    3  PASS
+npc_point_miner_lod0  npc              7344   12000    344    0.0     0    3  PASS
+npc_point_miner_lod1  npc              1808   12000     88    0.0     0    3  PASS
+npc_stand_engineer_lod0npc              7392   12000    329    0.0     0    3  PASS
+npc_stand_engineer_lod1npc              1708   12000     75    0.0     0    3  PASS
+npc_stand_miner_lod0  npc              7608   12000    354    0.0     0    3  PASS
+npc_stand_miner_lod1  npc              1852   12000     90    0.0     0    3  PASS
+npc_wave_engineer_lod0npc              7128   12000    322    0.0     0    3  PASS
+npc_wave_engineer_lod1npc              1664   12000     75    0.0     0    3  PASS
+npc_wave_miner_lod0   npc              7344   12000    344    0.0     0    3  PASS
+npc_wave_miner_lod1   npc              1808   12000     88    0.0     0    3  PASS
+astronaut             npc_ref         48610   12000   2125    0.0     0    8  FAIL: tris 48610>12000; verts 72110>18000; kb 2125>2048
+optimus_bot           npc_ref         10988   12000    772    1.6   270    7  PASS
+
+SUMMARY assets=18 pass=17 fail=1  (exit 1)

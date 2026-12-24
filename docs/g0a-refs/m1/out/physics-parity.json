@@ -1,0 +1,374 @@
+{
+  "schema": "rsb.physics-parity.v1",
+  "source": "src/vehicle/physics.js (1.4.0, commit fe0115e)",
+  "constants": {
+    "G": {
+      "value": 3.71,
+      "line": 3
+    },
+    "MAX_SPEED": {
+      "value": 32.0,
+      "line": 4
+    },
+    "RIDE": {
+      "value": 0.46,
+      "line": 12
+    },
+    "BODY_R": {
+      "value": 1.6,
+      "line": 13
+    },
+    "ROOF": {
+      "value": 2.72,
+      "line": 15
+    },
+    "RHO": {
+      "value": 0.02,
+      "line": 16
+    },
+    "CD_A": {
+      "value": 1.9,
+      "line": 17
+    },
+    "MASS": {
+      "value": 260.0,
+      "line": 18
+    },
+    "topSpeed_t8": {
+      "value": 38.0,
+      "line": 112
+    },
+    "accel_t8": {
+      "value": 15.9,
+      "line": 119
+    },
+    "accel_rd06": {
+      "value": 13.4,
+      "line": 119
+    },
+    "boostAccel_t8": {
+      "value": 16.0,
+      "line": 120
+    },
+    "boostAccel_rd06": {
+      "value": 13.5,
+      "line": 120
+    },
+    "yawRate_t8": {
+      "value": 1.25,
+      "line": 146
+    },
+    "yawRate_rd06": {
+      "value": 1.56,
+      "line": 146
+    },
+    "slideRate_t8": {
+      "value": 0.9,
+      "line": 146
+    },
+    "slideRate_rd06": {
+      "value": 0.68,
+      "line": 146
+    },
+    "gripFactor_t8": {
+      "value": 0.86,
+      "line": 152
+    },
+    "gripFactor_rd06": {
+      "value": 1.0,
+      "line": 152
+    },
+    "softPenalty": {
+      "value": 0.3,
+      "line": 152
+    },
+    "bodyR_t8": {
+      "value": 1.24,
+      "line": 252
+    },
+    "spineHalf_t8": {
+      "value": 1.2,
+      "line": 257
+    },
+    "springK": {
+      "value": 46.0,
+      "line": 192
+    },
+    "springC": {
+      "value": 8.5,
+      "line": 192
+    },
+    "landMin": {
+      "value": -4.0,
+      "line": 212
+    },
+    "traumaK": {
+      "value": 0.06,
+      "line": 214
+    }
+  },
+  "anchors": [
+    {
+      "id": "A01",
+      "gdd_ref": "physics.js:3",
+      "line": 3,
+      "found": true,
+      "text": "const G = 3.71;         // Mars gravity"
+    },
+    {
+      "id": "A02",
+      "gdd_ref": "physics.js:16",
+      "line": 16,
+      "found": true,
+      "text": "const RHO = 0.020;      // kg/m³ — mean Martian surface density, 1.6% of Earth's air"
+    },
+    {
+      "id": "A03",
+      "gdd_ref": "physics.js:17",
+      "line": 17,
+      "found": true,
+      "text": "const CD_A = 1.9;       // m²·Cd for the boxy chassis and its mirror-flat solar deck"
+    },
+    {
+      "id": "A04",
+      "gdd_ref": "physics.js:18",
+      "line": 18,
+      "found": true,
+      "text": "const MASS = 260;       // kg"
+    },
+    {
+      "id": "A05",
+      "gdd_ref": "physics.js:112",
+      "line": 112,
+      "found": true,
+      "text": "const topSpeed = this.truck ? 38 : MAX_SPEED;"
+    },
+    {
+      "id": "A06",
+      "gdd_ref": "physics.js:119",
+      "line": 119,
+      "found": true,
+      "text": "const drive = (this.truck ? 15.9 : 13.4) * Math.max(.12, 1 - vf / topSpeed);"
+    },
+    {
+      "id": "A07",
+      "gdd_ref": "physics.js:120",
+      "line": 120,
+      "found": true,
+      "text": "vf += inp.gas * (drive + boost * (this.truck ? 16 : 13.5) * (1 - vf / 45)) * dt;"
+    },
+    {
+      "id": "A08",
+      "gdd_ref": "physics.js:146",
+      "line": 146,
+      "found": true,
+      "text": "const yawRate = direction * steer * ((this.truck ? 1.25 : 1.56) * pivot + (roadRate + (this.truck ? .9 : .68) * slide) * (1 - pivot));"
+    },
+    {
+      "id": "A09",
+      "gdd_ref": "physics.js:152",
+      "line": 152,
+      "found": true,
+      "text": "const gripFactor = (this.truck ? .86 : 1) * surfGrip * (1 - .30 * soft);"
+    },
+    {
+      "id": "A10",
+      "gdd_ref": "physics.js:192",
+      "line": 192,
+      "found": true,
+      "text": "const k = 46, c = 8.5;"
+    },
+    {
+      "id": "A11",
+      "gdd_ref": "physics.js:212",
+      "line": 212,
+      "found": true,
+      "text": "if (this.vy < -4) {"
+    },
+    {
+      "id": "A12",
+      "gdd_ref": "physics.js:214",
+      "line": 214,
+      "found": true,
+      "text": "this.trauma = Math.min(1, this.trauma + -this.vy * .06);"
+    },
+    {
+      "id": "A13",
+      "gdd_ref": "physics.js:252",
+      "line": 252,
+      "found": true,
+      "text": "const min = c.r + (this.truck ? 1.24 : BODY_R);"
+    },
+    {
+      "id": "A14",
+      "gdd_ref": "physics.js:257",
+      "line": 257,
+      "found": true,
+      "text": "const near = Math.max(-1.2,Math.min(1.2,-dx*sinY-dz*cosY));"
+    }
+  ],
+  "spec_parity_vs_1_4": {
+    "rd06": {
+      "match": true,
+      "mismatches": [],
+      "spec": {
+        "topSpeed": 32.0,
+        "accel": 13.4,
+        "boostAccel": 13.5,
+        "yawRate": 1.56,
+        "slideRate": 0.68,
+        "gripFactor": 1.0,
+        "bodyR": 1.6,
+        "spineHalf": 0,
+        "mass": 260,
+        "cdA": 1.9,
+        "springK": 46.0,
+        "springC": 8.5
+      },
+      "ref_1_4": {
+        "topSpeed": 32.0,
+        "accel": 13.4,
+        "boostAccel": 13.5,
+        "yawRate": 1.56,
+        "slideRate": 0.68,
+        "gripFactor": 1.0,
+        "bodyR": 1.6,
+        "spineHalf": 0.0,
+        "mass": 260.0,
+        "cdA": 1.9,
+        "springK": 46.0,
+        "springC": 8.5
+      }
+    },
+    "t8": {
+      "match": true,
+      "mismatches": [],
+      "spec": {
+        "topSpeed": 38.0,
+        "accel": 15.9,
+        "boostAccel": 16.0,
+        "yawRate": 1.25,
+        "slideRate": 0.9,
+        "gripFactor": 0.86,
+        "bodyR": 1.24,
+        "spineHalf": 1.2,
+        "mass": 260,
+        "cdA": 1.9,
+        "springK": 46.0,
+        "springC": 8.5
+      },
+      "ref_1_4": {
+        "topSpeed": 38.0,
+        "accel": 15.9,
+        "boostAccel": 16.0,
+        "yawRate": 1.25,
+        "slideRate": 0.9,
+        "gripFactor": 0.86,
+        "bodyR": 1.24,
+        "spineHalf": 1.2,
+        "mass": 260.0,
+        "cdA": 1.9,
+        "springK": 46.0,
+        "springC": 8.5
+      }
+    }
+  },
+  "substep_test": {
+    "dt": 0.008333333333333333,
+    "substeps": 10000,
+    "seed": 20261224,
+    "wind": {
+      "vx": 22.0,
+      "vz": -9.0,
+      "soft": 0.6
+    },
+    "threshold": 1e-09,
+    "vehicles": {
+      "rd06": {
+        "max_abs_diff": 0.0,
+        "per_field": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "vx": 0.0,
+          "vz": 0.0,
+          "vy": 0.0,
+          "yaw": 0.0,
+          "speed": 0.0,
+          "susp": 0.0,
+          "suspV": 0.0,
+          "pitch": 0.0,
+          "roll": 0.0,
+          "bodyRoll": 0.0,
+          "bodyPitch": 0.0,
+          "wheelAngle": 0.0,
+          "trauma": 0.0
+        },
+        "final_legacy": {
+          "x": 150.454976,
+          "z": 623.61888,
+          "speed": 5.216179,
+          "yaw": 0.547005
+        },
+        "final_spec": {
+          "x": 150.454976,
+          "z": 623.61888,
+          "speed": 5.216179,
+          "yaw": 0.547005
+        },
+        "pass": true
+      },
+      "t8": {
+        "max_abs_diff": 0.0,
+        "per_field": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "vx": 0.0,
+          "vz": 0.0,
+          "vy": 0.0,
+          "yaw": 0.0,
+          "speed": 0.0,
+          "susp": 0.0,
+          "suspV": 0.0,
+          "pitch": 0.0,
+          "roll": 0.0,
+          "bodyRoll": 0.0,
+          "bodyPitch": 0.0,
+          "wheelAngle": 0.0,
+          "trauma": 0.0
+        },
+        "final_legacy": {
+          "x": 201.019752,
+          "z": 751.051988,
+          "speed": 5.21099,
+          "yaw": 0.643859
+        },
+        "final_spec": {
+          "x": 201.019752,
+          "z": 751.051988,
+          "speed": 5.21099,
+          "yaw": 0.643859
+        },
+        "pass": true
+      }
+    }
+  },
+  "spec_injection_sanity": {
+    "tyre1": {
+      "z_base": 130.2958,
+      "z_spec": 129.8677,
+      "v_base": 25.762,
+      "v_spec": 25.6591,
+      "changed": true
+    },
+    "tyre3": {
+      "z_base": 130.2958,
+      "z_spec": 128.5472,
+      "v_base": 25.762,
+      "v_spec": 25.3426,
+      "changed": true
+    }
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rsb.slice.v1.schema.json",
+  "title": "RED STARBASE slice save — rsb.slice.v1 (G0-a, SOL 388 · The Wall)",
+  "description": "Single persisted G0-a slice key (README A8). best/runs/lastLoadout mirror m1 §3.7.3; optional `last` folds m1 §3.7.4 telemetry into the same key so that G0-a writes exactly one localStorage key.",
+  "type": "object",
+  "required": [
+    "v",
+    "runs",
+    "lastLoadout",
+    "best"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "runs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lastLoadout": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "motor",
+        "inertial",
+        null
+      ]
+    },
+    "best": {
+      "$ref": "#/$defs/best"
+    },
+    "last": {
+      "$ref": "#/$defs/telemetry"
+    },
+    "migratedFrom": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "best": {
+      "type": "object",
+      "required": [
+        "score",
+        "grade",
+        "time",
+        "pulseAvg",
+        "pulseMin",
+        "integrity",
+        "rescue",
+        "filmEnd",
+        "trust",
+        "loadout",
+        "k1",
+        "at"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "S",
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "time": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 1080
+        },
+        "pulseAvg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pulseMin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "integrity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rescue": {
+          "type": "string",
+          "enum": [
+            "home",
+            "lost"
+          ]
+        },
+        "filmEnd": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "trust": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 100
+        },
+        "loadout": {
+          "type": "string",
+          "enum": [
+            "motor",
+            "inertial"
+          ]
+        },
+        "k1": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "heat",
+            "greenhouse",
+            "comms",
+            null
+          ]
+        },
+        "at": {
+          "type": "string",
+          "minLength": 10
+        }
+      },
+      "additionalProperties": false
+    },
+    "telemetry": {
+      "type": "object",
+      "required": [
+        "v",
+        "seed",
+        "loadout",
+        "events",
+        "pulseSamples",
+        "counters",
+        "stuck",
+        "fps"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "loadout": {
+          "type": "string",
+          "enum": [
+            "motor",
+            "inertial"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 400,
+          "items": {
+            "type": "object",
+            "required": [
+              "t",
+              "k"
+            ],
+            "properties": {
+              "t": {
+                "type": "number",
+                "minimum": 0
+              },
+              "k": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "pulseSamples": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 7,
+            "maxItems": 7,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "CRITICAL",
+                  "STRAINED",
+                  "STEADY",
+                  "THRIVING"
+                ]
+              }
+            ],
+            "items": false
+          }
+        },
+        "counters": {
+          "type": "object",
+          "required": [
+            "pings",
+            "quickHits",
+            "collisions",
+            "lanceSeconds",
+            "radioSkip",
+            "radioDrop"
+          ],
+          "properties": {
+            "pings": {
+              "type": "number",
+              "minimum": 0
+            },
+            "quickHits": {
+              "type": "number",
+              "minimum": 0
+            },
+            "collisions": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lanceSeconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "radioSkip": {
+              "type": "number",
+              "minimum": 0
+            },
+            "radioDrop": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "stuck": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "fps": {
+          "type": "object",
+          "required": [
+            "median",
+            "p95ms"
+          ],
+          "properties": {
+            "median": {
+              "type": "number"
+            },
+            "p95ms": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-rsb-invariants": [
+    "score == round(100*(0.30*pulseAvg/100 + 0.20*(rescue=='home') + 0.15*integrity/100 + 0.15*(1-filmEnd) + 0.20*trust/100), 1)",
+    "grade == S if score>=92 else A if score>=78 else B if score>=62 else C",
+    "40 <= trust <= 100 (slice starts 40, full success path 70)",
+    "60 <= time <= 1080 (T_DRIVE=60, hardStop=1080)",
+    "filmEnd == 1 - clamp(max(hab.film, sci.film), 0, 1)"
+  ]
+}

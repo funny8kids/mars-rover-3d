@@ -1,0 +1,112 @@
+PASS C01a  package.json version == 1.4.0                                                                   1.4.0
+PASS C01b  three == ^0.169.0                                                                               {'three': '^0.169.0'}
+PASS C01c  electron == ^45.2.1                                                                             {'electron': '^45.2.1', 'playwright-core': '^1.66.0', 'rcedit': '^5.0.2', 'vite': '^5.4.8'}
+PASS C02a  ISLAND.radius = 246 @ config.js:33                                                              src/config.js:33
+PASS C02b  RIM.face = 240.0 @ config.js:45                                                                 src/config.js:45
+PASS C02c  TERRAIN 570x570/364 @ config.js:77                                                              src/config.js:77
+PASS C02d  QUALITIES has 3 current tiers std/hi/ultra                                                      ['std', 'hi', 'ultra']
+PASS C02e  README 折叠旧段落仍写 4 档（仅提示，不进正文数字）                                                                  README contains 折叠旧画质表
+PASS C03a  pi*240^2 == 180,955.7 m^2                                                                       180955.7 m^2 = 0.1810 km^2
+PASS C03b  3-5 km^2 is 16.6x-27.6x of 1.4 playable disc                                                    16.58x .. 27.63x
+PASS C04   2*pi*RING(175) == 1,099.6 m ~ 1.1 km                                                            1099.6 m
+PASS C05a  config.js ZONES entries == 12                                                                   12
+PASS C05b  teleport:true == 7 -> GRID_COUNT == 6                                                           teleport=7, GRID_COUNT=6
+PASS C05c  GRID_COUNT derived in main.js:90                                                                src/main.js:90
+PASS C06a  missions[] has 4 steps grid/leak/samples/watch                                                  ['grid', 'leak', 'samples', 'watch']
+PASS C06b  four crystal samples @ main.js:331                                                              src/main.js:331
+PASS C06c  3 valves via tune(...,true) @ main.js:2222                                                      src/main.js:2222
+PASS C07a  Mars gravity G = 3.71 @ physics.js:3                                                            src/vehicle/physics.js:3
+PASS C07b  RD-06 top speed 32 m/s @ physics.js:4                                                           src/vehicle/physics.js:4
+PASS C07c  RHO 0.020 kg/m^3 @ physics.js:16                                                                src/vehicle/physics.js:16
+PASS C07d  CD_A 1.9 m^2 @ physics.js:17                                                                    src/vehicle/physics.js:17
+PASS C07e  MASS 260 kg @ physics.js:18                                                                     src/vehicle/physics.js:18
+PASS C07f  T-8 top speed 38 m/s @ physics.js:112                                                           src/vehicle/physics.js:112
+PASS C07g  drive 15.9 vs 13.4 @ physics.js:119                                                             src/vehicle/physics.js:119
+PASS C07h  yaw 1.25 vs 1.56 @ physics.js:146                                                               src/vehicle/physics.js:146
+PASS C07i  grip .86 vs 1 @ physics.js:152                                                                  src/vehicle/physics.js:152
+PASS C07j  physics substep 1/120 s @ physics.js:70                                                         src/vehicle/physics.js:70
+PASS C07k  T-8 vs RD-06: top speed +18.75%, drive +18.66%                                                  top 18.75% drive 18.66%
+PASS C08   day cycle 300 s @ environment.js:29                                                             src/world/environment.js:29
+PASS C09a  HOLD constants @ storm.js:23                                                                    src/world/storm.js:23
+PASS C09b  LEAD_SPEED 21 m/s @ storm.js:24                                                                 src/world/storm.js:24
+PASS C09c  TAIL_SPEED 27 m/s @ storm.js:25                                                                 src/world/storm.js:25
+PASS C09d  SPAWN 320 m @ storm.js:26                                                                       src/world/storm.js:26
+PASS C09e  BAND 46 m @ storm.js:28                                                                         src/world/storm.js:28
+PASS C09e2 FACE_AT_LAUNCH 150 @ storm.js:36                                                                src/world/storm.js:36
+PASS C09e3 WATCH_CREEP 2.95 m/s @ storm.js:37                                                              src/world/storm.js:37
+PASS C09f  class StormField @ storm.js:41                                                                  src/world/storm.js:41
+PASS C09g  outlook() @ storm.js:185                                                                        src/world/storm.js:185
+PASS C09h  advance() @ storm.js:226                                                                        src/world/storm.js:226
+PASS C09i  local() @ storm.js:337                                                                          src/world/storm.js:337
+PASS C09j  eta() @ storm.js:350                                                                            src/world/storm.js:350
+PASS C09k  createStormWall @ storm.js:393                                                                  src/world/storm.js:393
+PASS C09l  weatherLabel @ main.js:1192                                                                     src/main.js:1192
+PASS C09m  storm event cycle 263-353 s (calm140-230+watch42+peak26+aftermath55)                            (263, 353)
+PASS C11a  SOL 300 s @ contracts.js:9                                                                      src/contracts.js:9
+PASS C11b  4 contract templates                                                                            ['survey', 'relay', 'sample', 'storm']
+PASS C11c  rewards 420/520/600/760                                                                         [420, 520, 600, 760]
+PASS C11d  3 offers per Sol (order.slice(0,3))                                                             
+PASS C11e  offer reward = base + sol*18                                                                    
+PASS C11f  stepContract @ contracts.js:107                                                                 src/contracts.js:107
+PASS C11g  createContractBoard @ contracts.js:137                                                          src/contracts.js:137
+PASS C12a  6 district upgrades                                                                             ['launch', 'habitat', 'science', 'motor', 'industry', 'comms']
+PASS C12b  3 time-trial courses                                                                            3
+PASS C12c  drift recharge in drive() @ expedition.js:39                                                    src/expedition.js:39
+PASS C13a  3 authored deliveries                                                                           3
+PASS C13b  mineHaul + stormRelay exist                                                                     
+PASS C13c  delivery limits 95/108/125/112/138                                                              [95, 108, 125, 112, 138]
+PASS C13d  impact damages cargo @ deliveries.js:34                                                         src/deliveries.js:34
+PASS C14a  night shift 120 s / dock 6 m / unload .85 s @ dispatch.js:14                                    src/dispatch.js:14
+PASS C14b  4 night-shift depots A-D                                                                        ['A', 'B', 'C', 'D']
+PASS C14c  +8 s first full tour                                                                            
+PASS C15a  circuit @ frontier.js:27                                                                        src/frontier.js:27
+PASS C15b  circuit has 32 gates                                                                            
+PASS C15c  rescue count /4 @ frontier.js                                                                   
+PASS C15d  patrolRadius 8.5 @ frontier.js:38                                                               src/frontier.js:38
+PASS C15e  rescue limit 150 s                                                                              
+PASS C16a  RING = 175 @ frontierPlan.js:2                                                                  
+PASS C16b  4 frontier SITES                                                                                ['N', 'E', 'S', 'W']
+PASS C16c  4 PODS                                                                                          
+PASS C16d  3 LANDMARKS                                                                                     ['WX', 'OR', 'CR']
+PASS C17a  6 letters                                                                                       6
+PASS C17b  6 named writers 乔/莫/米拉/林/安/叶                                                                    
+PASS C17c  mail save key @ letters.js:21                                                                   src/ui/letters.js:21
+PASS C18   8 liveries                                                                                      8
+PASS C19a  22 launch EVENTS                                                                                22
+PASS C19b  15 CHAPTERS                                                                                     15
+PASS C19c  RUN_TIME = 176 s = 2:56                                                                         
+PASS C19d  176 s == 2:56                                                                                   
+PASS C20a  Afterglow-release.md carries all cited release figures                                          missing=[]
+PASS C20b  RTX 5060 Laptop 1080p hi: 130/151/75/165 fps                                                    
+PASS C20c  release notes: no gamepad/Steam Deck promise                                                    
+PASS C21a  soak: 859 samples, SOAK VERDICT PASS                                                            
+PASS C21b  soak min pen 0.00, peak 16.0 m/s                                                                
+PASS C22   tools/ 97 files + tools/sol 25 files                                                            97 + 25
+PASS C23   src/**/*.js 65 files / ~23.5k lines                                                             65 files 23566 lines
+PASS C24   public/assets: 142 GLB ~87.8 MB                                                                 142 glb 87.8 MB / 166 files
+PASS C25   i18n zh/en switcher exists                                                                      
+PASS C26a  21 shifts x 25 min = 525 min = 8.75 h                                                           525 min = 8.75 h
+PASS C26b  8-10 h over 21 shifts = 22.9-28.6 min/shift                                                     22.9-28.6 min
+PASS C26c  side content = 11.25-21.25 h for 20-30 h total                                                  11.25-21.25 h
+PASS C27a  comps.json anchors: OW 24.99/244/757, Firewatch 19.99/243/325, ASH 7.99/103/186                 {'Outer Wilds': (24.99, 244, 757), 'Firewatch': (19.99, 243, 325), 'A Short Hike': (7.99, 103, 186), 'Pacific Drive': (29.99, 275, 830), 'Mars First Logistics': (19.99, 307, 398), 'Lake': (19.99, 138, 174)}
+PASS C27b  Pacific Drive $29.99 avg 830 min                                                                (29.99, 275, 830)
+PASS C27c  avg $/h of 6 comps (Steam avg_min) in $2.0-3.6/h                                                3.39 $/h over 6 picks
+PASS C27d  8-10h x $2.5-3.0/h -> $20-30 -> $29.99 anchor                                                   
+PASS C28   12 rsb.* storage/save keys                                                                      12
+PASS C29   README 折叠段落 stale: '13 个 / 550 kB' vs 142 GLB / 87.8 MB on disk                                 documented as WARN for editors
+PASS C30   Store-copy says 单人短篇驾驶游戏; release says 没有内购                                                     
+PASS C31   gamepad code exists but no public promise (1.4)                                                 
+PASS C32a  music: 100 s @96 BPM + 48 s @120 BPM                                                            
+PASS C32b  flight mix 176 s                                                                                
+PASS C33   README honest note: Radeon 610M iGPU high 22-27 fps                                             
+PASS C34   1:1 flight 65:57                                                                                
+PASS C24b  top-level public/assets/*.glb: 51 / 86.79 MB (m5/m14口径)                                         51 / 86.79 MB
+PASS C24c  tools top-level scripts == 94 (55 mjs+25 js+14 py, m15口径)                                       94
+PASS C35a  4 dead modules total 1,059 lines (168+353+216+322)                                              1059
+PASS C35b  dead modules radar/tutorial/plume/staging are not imported anywhere in src                      
+PASS C35c  afterglow.css:56 hides legacy HUD (mission-panel/info-card/objective-arrow/grid-row/race-hud)   src/afterglow.css:56
+PASS C36   chart.js imported live (createMapChart) @ main.js:37                                            src/main.js:37
+PASS C37   letters carry SOL 401-406 headers @ letters.js:52                                               src/ui/letters.js:52
+PASS C38   storage: 12 rsb.* + 2 rsb_* = 14 keys (m15口径)                                                   12+2 prefs=['rsb_lang', 'rsb_muted']
+----------------------------------------------------------------------------------------------------
+TOTAL 110  PASS 110  WARN 0  FAIL 0

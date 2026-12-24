@@ -1,0 +1,7567 @@
+{
+ "assets": {
+  "astronaut": {
+   "before": {
+    "bytes": 2176488,
+    "tris": 48610,
+    "verts": 72110,
+    "primitives": 100,
+    "node_struct": [
+     {
+      "name": "ankle_race",
+      "mesh": 0,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ankle_race.001",
+      "mesh": 1,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "antenna_stalk",
+      "mesh": 2,
+      "children": [],
+      "translation": [
+       0.13837361335754395,
+       1.8299874067306519,
+       -0.06889709830284119
+      ],
+      "rotation": [
+       0.22649849951267242,
+       0.7636566758155823,
+       -0.3517530560493469,
+       0.4917285442352295
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "antenna_tip",
+      "mesh": 3,
+      "children": [],
+      "translation": [
+       0.18887998163700104,
+       1.8774327039718628,
+       -0.0918545350432396
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "boot_1",
+      "mesh": 4,
+      "children": [],
+      "translation": [
+       0.1459999978542328,
+       0.0729999989271164,
+       0.03199999779462814
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "boot_-1",
+      "mesh": 5,
+      "children": [],
+      "translation": [
+       -0.1459999978542328,
+       0.0729999989271164,
+       0.03199999779462814
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "boot_collar_1",
+      "mesh": 6,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "boot_collar_-1",
+      "mesh": 7,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "camera",
+      "mesh": 8,
+      "children": [],
+      "translation": [
+       -0.0860000029206276,
+       1.8040000200271606,
+       0.09800000488758087
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "camera_lens",
+      "mesh": 9,
+      "children": [],
+      "translation": [
+       -0.0860000029206276,
+       1.8000000715255737,
+       0.12600000202655792
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "comm_cap",
+      "mesh": 10,
+      "children": [],
+      "translation": [
+       -0.13899999856948853,
+       1.7000000476837158,
+       -0.019999999552965164
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "comm_cap.001",
+      "mesh": 11,
+      "children": [],
+      "translation": [
+       0.13899999856948853,
+       1.7000000476837158,
+       -0.019999999552965164
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu",
+      "mesh": 12,
+      "children": [],
+      "translation": [
+       0,
+       1.3450000286102295,
+       0.19599999487400055
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn",
+      "mesh": 13,
+      "children": [],
+      "translation": [
+       -0.0860000029206276,
+       1.2719999551773071,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.001",
+      "mesh": 14,
+      "children": [],
+      "translation": [
+       -0.0860000029206276,
+       1.3020000457763672,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.002",
+      "mesh": 15,
+      "children": [],
+      "translation": [
+       -0.03999999910593033,
+       1.2719999551773071,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.003",
+      "mesh": 16,
+      "children": [],
+      "translation": [
+       -0.03999999910593033,
+       1.3020000457763672,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.004",
+      "mesh": 17,
+      "children": [],
+      "translation": [
+       0.006000000052154064,
+       1.2719999551773071,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.005",
+      "mesh": 18,
+      "children": [],
+      "translation": [
+       0.006000000052154064,
+       1.3020000457763672,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_lamp",
+      "mesh": 19,
+      "children": [],
+      "translation": [
+       0.07800000160932541,
+       1.3980000019073486,
+       0.22599999606609344
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_screen",
+      "mesh": 20,
+      "children": [],
+      "translation": [
+       -0.029999999329447746,
+       1.3819999694824219,
+       0.22599999606609344
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "elbow_1",
+      "mesh": 21,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "elbow_-1",
+      "mesh": 22,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "elbow_race",
+      "mesh": 23,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "elbow_race.001",
+      "mesh": 24,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "forearm_1",
+      "mesh": 25,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "forearm_-1",
+      "mesh": 26,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gas_knob",
+      "mesh": 27,
+      "children": [],
+      "translation": [
+       -0.11800000071525574,
+       1.0549999475479126,
+       -0.3799999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gas_knob.001",
+      "mesh": 28,
+      "children": [],
+      "translation": [
+       0.11800000071525574,
+       1.0549999475479126,
+       -0.3799999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gas_valve",
+      "mesh": 29,
+      "children": [],
+      "translation": [
+       -0.11800000071525574,
+       1.0549999475479126,
+       -0.35199999809265137
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gas_valve.001",
+      "mesh": 30,
+      "children": [],
+      "translation": [
+       0.11800000071525574,
+       1.0549999475479126,
+       -0.35199999809265137
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "glove_cuff_1",
+      "mesh": 31,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "glove_cuff_-1",
+      "mesh": 32,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_bubble",
+      "mesh": 33,
+      "children": [],
+      "translation": [
+       0,
+       1.7020000219345093,
+       -0.001999999862164259
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_lamp",
+      "mesh": 34,
+      "children": [],
+      "translation": [
+       -0.07226555049419403,
+       1.7639272212982178,
+       0.09405999630689621
+      ],
+      "rotation": [
+       0.494452565908432,
+       -0.26286450028419495,
+       0.1598833203315735,
+       0.8129306435585022
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_lamp.001",
+      "mesh": 35,
+      "children": [],
+      "translation": [
+       0.07226555049419403,
+       1.7639272212982178,
+       0.09405999630689621
+      ],
+      "rotation": [
+       0.494452565908432,
+       0.26286450028419495,
+       -0.1598833203315735,
+       0.8129306435585022
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_lens",
+      "mesh": 36,
+      "children": [],
+      "translation": [
+       -0.08266346901655197,
+       1.773125410079956,
+       0.10845711827278137
+      ],
+      "rotation": [
+       0.494452565908432,
+       -0.26286450028419495,
+       0.1598833203315735,
+       0.8129306435585022
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_lens.001",
+      "mesh": 37,
+      "children": [],
+      "translation": [
+       0.08266346901655197,
+       1.773125410079956,
+       0.10845711827278137
+      ],
+      "rotation": [
+       0.494452565908432,
+       0.26286450028419495,
+       -0.1598833203315735,
+       0.8129306435585022
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_shell",
+      "mesh": 38,
+      "children": [],
+      "translation": [
+       0,
+       1.7000000476837158,
+       -0.006000000052154064
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hip_race",
+      "mesh": 39,
+      "children": [],
+      "translation": [
+       -0.1120000034570694,
+       0.8619999885559082,
+       -0.00800000037997961
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hip_race.001",
+      "mesh": 40,
+      "children": [],
+      "translation": [
+       0.1120000034570694,
+       0.8619999885559082,
+       -0.00800000037997961
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hips",
+      "mesh": 41,
+      "children": [],
+      "translation": [
+       0,
+       0.8980000019073486,
+       -0.00800000037997961
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hose_1",
+      "mesh": 42,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hose_-1",
+      "mesh": 43,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hose_end",
+      "mesh": 44,
+      "children": [],
+      "translation": [
+       -0.0820000022649765,
+       1.2979999780654907,
+       0.2280000001192093
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hose_end.001",
+      "mesh": 45,
+      "children": [],
+      "translation": [
+       0.0820000022649765,
+       1.2979999780654907,
+       0.2280000001192093
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hut",
+      "mesh": 46,
+      "children": [],
+      "translation": [
+       0,
+       1.2999999523162842,
+       0.004999999888241291
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_1",
+      "mesh": 47,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_-1",
+      "mesh": 48,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_guard",
+      "mesh": 49,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_guard.001",
+      "mesh": 50,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_race",
+      "mesh": 51,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_race.001",
+      "mesh": 52,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lta",
+      "mesh": 53,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "mitten_1",
+      "mesh": 54,
+      "children": [],
+      "translation": [
+       0.35816603899002075,
+       0.7972673177719116,
+       0.15528813004493713
+      ],
+      "rotation": [
+       -0.6578779220581055,
+       -0.5737153887748718,
+       -0.25922325253486633,
+       0.4133407771587372
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "mitten_-1",
+      "mesh": 55,
+      "children": [],
+      "translation": [
+       -0.35816603899002075,
+       0.7972673177719116,
+       0.15528813004493713
+      ],
+      "rotation": [
+       -0.5737153887748718,
+       -0.6578779220581055,
+       -0.41334086656570435,
+       0.25922322273254395
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "neck_ring",
+      "mesh": 56,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "neck_soft",
+      "mesh": 57,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "patch_1",
+      "mesh": 58,
+      "children": [],
+      "translation": [
+       0.15199999511241913,
+       1.4420000314712524,
+       0.19900000095367432
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "patch_-1",
+      "mesh": 59,
+      "children": [],
+      "translation": [
+       -0.15199999511241913,
+       1.4420000314712524,
+       0.19900000095367432
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "plss",
+      "mesh": 60,
+      "children": [],
+      "translation": [
+       0,
+       1.2899999618530273,
+       -0.27000001072883606
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "plss_lta",
+      "mesh": 61,
+      "children": [],
+      "translation": [
+       0,
+       1.0149999856948853,
+       -0.24300000071525574
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "qd_port",
+      "mesh": 62,
+      "children": [],
+      "translation": [
+       -0.15199999511241913,
+       1.2979999780654907,
+       0.20600000023841858
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "qd_port.001",
+      "mesh": 63,
+      "children": [],
+      "translation": [
+       0.15199999511241913,
+       1.2979999780654907,
+       0.20600000023841858
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shin_1",
+      "mesh": 64,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shin_-1",
+      "mesh": 65,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shin_guard",
+      "mesh": 66,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shin_guard.001",
+      "mesh": 67,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shoulder_cowl",
+      "mesh": 68,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shoulder_cowl.001",
+      "mesh": 69,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shoulder_race",
+      "mesh": 70,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shoulder_race.001",
+      "mesh": 71,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sole_1",
+      "mesh": 72,
+      "children": [],
+      "translation": [
+       0.1459999978542328,
+       0.020999997854232788,
+       0.035999998450279236
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sole_-1",
+      "mesh": 73,
+      "children": [],
+      "translation": [
+       -0.1459999978542328,
+       0.020999997854232788,
+       0.035999998450279236
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator",
+      "mesh": 74,
+      "children": [],
+      "translation": [
+       0,
+       1.399999976158142,
+       -0.36800000071525574
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib",
+      "mesh": 75,
+      "children": [],
+      "translation": [
+       0,
+       1.3079999685287476,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib.001",
+      "mesh": 76,
+      "children": [],
+      "translation": [
+       0,
+       1.3559999465942383,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib.002",
+      "mesh": 77,
+      "children": [],
+      "translation": [
+       0,
+       1.4040000438690186,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib.003",
+      "mesh": 78,
+      "children": [],
+      "translation": [
+       0,
+       1.4520000219345093,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib.004",
+      "mesh": 79,
+      "children": [],
+      "translation": [
+       0,
+       1.5,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sun_brim",
+      "mesh": 80,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tank",
+      "mesh": 81,
+      "children": [],
+      "translation": [
+       -0.15000000596046448,
+       1.2300000190734863,
+       -0.2680000066757202
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tank.001",
+      "mesh": 82,
+      "children": [],
+      "translation": [
+       0.15000000596046448,
+       1.2300000190734863,
+       -0.2680000066757202
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tether",
+      "mesh": 83,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tether_snap",
+      "mesh": 84,
+      "children": [],
+      "translation": [
+       -0.15000000596046448,
+       1.0549999475479126,
+       0.13899999856948853
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tether_snap.001",
+      "mesh": 85,
+      "children": [],
+      "translation": [
+       -0.19999998807907104,
+       1.0099999904632568,
+       -0.15000000596046448
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "thigh_1",
+      "mesh": 86,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "thigh_-1",
+      "mesh": 87,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "thumb_1",
+      "mesh": 88,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "thumb_-1",
+      "mesh": 89,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "toe_cap_1",
+      "mesh": 90,
+      "children": [],
+      "translation": [
+       0.1459999978542328,
+       0.05900000035762787,
+       0.14399999380111694
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "toe_cap_-1",
+      "mesh": 91,
+      "children": [],
+      "translation": [
+       -0.1459999978542328,
+       0.05900000035762787,
+       0.14399999380111694
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "upper_arm_1",
+      "mesh": 92,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "upper_arm_-1",
+      "mesh": 93,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "visor_gold",
+      "mesh": 94,
+      "children": [],
+      "translation": [
+       0,
+       1.7020000219345093,
+       -0.001999999862164259
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "waist_bearing",
+      "mesh": 95,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wo_box",
+      "mesh": 96,
+      "children": [],
+      "translation": [
+       0.14000000059604645,
+       1.1449999809265137,
+       -0.36800000071525574
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wo_handle",
+      "mesh": 97,
+      "children": [],
+      "translation": [
+       0.14000000059604645,
+       1.159999966621399,
+       -0.39800000190734863
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wrist_ring",
+      "mesh": 98,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wrist_ring.001",
+      "mesh": 99,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "astronaut",
+      "mesh": null,
+      "children": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     }
+    ],
+    "material_params": [
+     {
+      "name": "dark_panel",
+      "baseColorFactor": [
+       0.30000001192092896,
+       0.30000001192092896,
+       0.3199999928474426,
+       1
+      ],
+      "metallicFactor": 0.25,
+      "roughnessFactor": 0.6200000047683716,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "steel",
+      "baseColorFactor": [
+       0.550000011920929,
+       0.5600000023841858,
+       0.5799999833106995,
+       1
+      ],
+      "metallicFactor": 0.8999999761581421,
+      "roughnessFactor": 0.3499999940395355,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "light_cyan",
+      "baseColorFactor": [
+       0.800000011920929,
+       0.9599999785423279,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.25,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       0.2800000011920929,
+       0.800000011920929,
+       1
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 2.200000047683716
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "hull_warm",
+      "baseColorFactor": [
+       0.7400000095367432,
+       0.7099999785423279,
+       0.6499999761581421,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.6200000047683716,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "hull_white",
+      "baseColorFactor": [
+       0.8999999761581421,
+       0.8949999809265137,
+       0.8799999952316284,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.46000000834465027,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "glass_pane",
+      "baseColorFactor": [
+       0.7200000286102295,
+       0.8799999952316284,
+       0.949999988079071,
+       0.30000001192092896
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.03999999910593033,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": "BLEND",
+      "doubleSided": true
+     },
+     {
+      "name": "acc_orange",
+      "baseColorFactor": [
+       0.8500000238418579,
+       0.33000001311302185,
+       0.07000000029802322,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.44999998807907104,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "visor_gold",
+      "baseColorFactor": [
+       0.8700000047683716,
+       0.5799999833106995,
+       0.17000000178813934,
+       1
+      ],
+      "metallicFactor": 0.550000011920929,
+      "roughnessFactor": 0.1599999964237213,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     }
+    ],
+    "nodes": 101,
+    "meshes": 100,
+    "node_names": [
+     "ankle_race",
+     "ankle_race.001",
+     "antenna_stalk",
+     "antenna_tip",
+     "astronaut",
+     "boot_-1",
+     "boot_1",
+     "boot_collar_-1",
+     "boot_collar_1",
+     "camera",
+     "camera_lens",
+     "comm_cap",
+     "comm_cap.001",
+     "dcu",
+     "dcu_btn",
+     "dcu_btn.001",
+     "dcu_btn.002",
+     "dcu_btn.003",
+     "dcu_btn.004",
+     "dcu_btn.005",
+     "dcu_lamp",
+     "dcu_screen",
+     "elbow_-1",
+     "elbow_1",
+     "elbow_race",
+     "elbow_race.001",
+     "forearm_-1",
+     "forearm_1",
+     "gas_knob",
+     "gas_knob.001",
+     "gas_valve",
+     "gas_valve.001",
+     "glove_cuff_-1",
+     "glove_cuff_1",
+     "helmet_bubble",
+     "helmet_lamp",
+     "helmet_lamp.001",
+     "helmet_lens",
+     "helmet_lens.001",
+     "helmet_shell",
+     "hip_race",
+     "hip_race.001",
+     "hips",
+     "hose_-1",
+     "hose_1",
+     "hose_end",
+     "hose_end.001",
+     "hut",
+     "knee_-1",
+     "knee_1",
+     "knee_guard",
+     "knee_guard.001",
+     "knee_race",
+     "knee_race.001",
+     "lta",
+     "mitten_-1",
+     "mitten_1",
+     "neck_ring",
+     "neck_soft",
+     "patch_-1",
+     "patch_1",
+     "plss",
+     "plss_lta",
+     "qd_port",
+     "qd_port.001",
+     "shin_-1",
+     "shin_1",
+     "shin_guard",
+     "shin_guard.001",
+     "shoulder_cowl",
+     "shoulder_cowl.001",
+     "shoulder_race",
+     "shoulder_race.001",
+     "sole_-1",
+     "sole_1",
+     "sublimator",
+     "sublimator_rib",
+     "sublimator_rib.001",
+     "sublimator_rib.002",
+     "sublimator_rib.003",
+     "sublimator_rib.004",
+     "sun_brim",
+     "tank",
+     "tank.001",
+     "tether",
+     "tether_snap",
+     "tether_snap.001",
+     "thigh_-1",
+     "thigh_1",
+     "thumb_-1",
+     "thumb_1",
+     "toe_cap_-1",
+     "toe_cap_1",
+     "upper_arm_-1",
+     "upper_arm_1",
+     "visor_gold",
+     "waist_bearing",
+     "wo_box",
+     "wo_handle",
+     "wrist_ring",
+     "wrist_ring.001"
+    ],
+    "materials": [
+     "dark_panel",
+     "steel",
+     "light_cyan",
+     "hull_warm",
+     "hull_white",
+     "glass_pane",
+     "acc_orange",
+     "visor_gold"
+    ],
+    "images": [],
+    "bbox_gltf_yup": {
+     "min": [
+      -0.41569,
+      0.001,
+      -0.4355
+     ],
+     "max": [
+      0.41569,
+      1.89143,
+      0.24334
+     ],
+     "size": [
+      0.83139,
+      1.89043,
+      0.67884
+     ]
+    },
+    "bbox_blender_zup": {
+     "size_xyz": [
+      0.83139,
+      0.67884,
+      1.89043
+     ],
+     "min_xyz": [
+      -0.41569,
+      -0.24334,
+      0.001
+     ],
+     "max_xyz": [
+      0.41569,
+      0.4355,
+      1.89143
+     ]
+    },
+    "attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "primitives_without_uv": 42,
+    "textured_primitives_missing_uv": 3
+   },
+   "after": {
+    "bytes": 476952,
+    "tris": 11428,
+    "verts": 14984,
+    "primitives": 100,
+    "node_struct": [
+     {
+      "name": "ankle_race",
+      "mesh": 0,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ankle_race.001",
+      "mesh": 1,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "antenna_stalk",
+      "mesh": 2,
+      "children": [],
+      "translation": [
+       0.13837361335754395,
+       1.8299874067306519,
+       -0.06889709830284119
+      ],
+      "rotation": [
+       0.22649849951267242,
+       0.7636566758155823,
+       -0.3517530560493469,
+       0.4917285442352295
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "antenna_tip",
+      "mesh": 3,
+      "children": [],
+      "translation": [
+       0.18887998163700104,
+       1.8774327039718628,
+       -0.0918545350432396
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "boot_1",
+      "mesh": 4,
+      "children": [],
+      "translation": [
+       0.1459999978542328,
+       0.0729999989271164,
+       0.03199999779462814
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "boot_-1",
+      "mesh": 5,
+      "children": [],
+      "translation": [
+       -0.1459999978542328,
+       0.0729999989271164,
+       0.03199999779462814
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "boot_collar_1",
+      "mesh": 6,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "boot_collar_-1",
+      "mesh": 7,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "camera",
+      "mesh": 8,
+      "children": [],
+      "translation": [
+       -0.0860000029206276,
+       1.8040000200271606,
+       0.09800000488758087
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "camera_lens",
+      "mesh": 9,
+      "children": [],
+      "translation": [
+       -0.0860000029206276,
+       1.8000000715255737,
+       0.12600000202655792
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "comm_cap",
+      "mesh": 10,
+      "children": [],
+      "translation": [
+       -0.13899999856948853,
+       1.7000000476837158,
+       -0.019999999552965164
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "comm_cap.001",
+      "mesh": 11,
+      "children": [],
+      "translation": [
+       0.13899999856948853,
+       1.7000000476837158,
+       -0.019999999552965164
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu",
+      "mesh": 12,
+      "children": [],
+      "translation": [
+       0,
+       1.3450000286102295,
+       0.19599999487400055
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn",
+      "mesh": 13,
+      "children": [],
+      "translation": [
+       -0.0860000029206276,
+       1.2719999551773071,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.001",
+      "mesh": 14,
+      "children": [],
+      "translation": [
+       -0.0860000029206276,
+       1.3020000457763672,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.002",
+      "mesh": 15,
+      "children": [],
+      "translation": [
+       -0.03999999910593033,
+       1.2719999551773071,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.003",
+      "mesh": 16,
+      "children": [],
+      "translation": [
+       -0.03999999910593033,
+       1.3020000457763672,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.004",
+      "mesh": 17,
+      "children": [],
+      "translation": [
+       0.006000000052154064,
+       1.2719999551773071,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_btn.005",
+      "mesh": 18,
+      "children": [],
+      "translation": [
+       0.006000000052154064,
+       1.3020000457763672,
+       0.22599999606609344
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_lamp",
+      "mesh": 19,
+      "children": [],
+      "translation": [
+       0.07800000160932541,
+       1.3980000019073486,
+       0.22599999606609344
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "dcu_screen",
+      "mesh": 20,
+      "children": [],
+      "translation": [
+       -0.029999999329447746,
+       1.3819999694824219,
+       0.22599999606609344
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "elbow_1",
+      "mesh": 21,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "elbow_-1",
+      "mesh": 22,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "elbow_race",
+      "mesh": 23,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "elbow_race.001",
+      "mesh": 24,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "forearm_1",
+      "mesh": 25,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "forearm_-1",
+      "mesh": 26,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gas_knob",
+      "mesh": 27,
+      "children": [],
+      "translation": [
+       -0.11800000071525574,
+       1.0549999475479126,
+       -0.3799999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gas_knob.001",
+      "mesh": 28,
+      "children": [],
+      "translation": [
+       0.11800000071525574,
+       1.0549999475479126,
+       -0.3799999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gas_valve",
+      "mesh": 29,
+      "children": [],
+      "translation": [
+       -0.11800000071525574,
+       1.0549999475479126,
+       -0.35199999809265137
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gas_valve.001",
+      "mesh": 30,
+      "children": [],
+      "translation": [
+       0.11800000071525574,
+       1.0549999475479126,
+       -0.35199999809265137
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "glove_cuff_1",
+      "mesh": 31,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "glove_cuff_-1",
+      "mesh": 32,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_bubble",
+      "mesh": 33,
+      "children": [],
+      "translation": [
+       0,
+       1.7020000219345093,
+       -0.001999999862164259
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_lamp",
+      "mesh": 34,
+      "children": [],
+      "translation": [
+       -0.07226555049419403,
+       1.7639272212982178,
+       0.09405999630689621
+      ],
+      "rotation": [
+       0.494452565908432,
+       -0.26286450028419495,
+       0.1598833203315735,
+       0.8129306435585022
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_lamp.001",
+      "mesh": 35,
+      "children": [],
+      "translation": [
+       0.07226555049419403,
+       1.7639272212982178,
+       0.09405999630689621
+      ],
+      "rotation": [
+       0.494452565908432,
+       0.26286450028419495,
+       -0.1598833203315735,
+       0.8129306435585022
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_lens",
+      "mesh": 36,
+      "children": [],
+      "translation": [
+       -0.08266346901655197,
+       1.773125410079956,
+       0.10845711827278137
+      ],
+      "rotation": [
+       0.494452565908432,
+       -0.26286450028419495,
+       0.1598833203315735,
+       0.8129306435585022
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_lens.001",
+      "mesh": 37,
+      "children": [],
+      "translation": [
+       0.08266346901655197,
+       1.773125410079956,
+       0.10845711827278137
+      ],
+      "rotation": [
+       0.494452565908432,
+       0.26286450028419495,
+       -0.1598833203315735,
+       0.8129306435585022
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "helmet_shell",
+      "mesh": 38,
+      "children": [],
+      "translation": [
+       0,
+       1.7000000476837158,
+       -0.006000000052154064
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hip_race",
+      "mesh": 39,
+      "children": [],
+      "translation": [
+       -0.1120000034570694,
+       0.8619999885559082,
+       -0.00800000037997961
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hip_race.001",
+      "mesh": 40,
+      "children": [],
+      "translation": [
+       0.1120000034570694,
+       0.8619999885559082,
+       -0.00800000037997961
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hips",
+      "mesh": 41,
+      "children": [],
+      "translation": [
+       0,
+       0.8980000019073486,
+       -0.00800000037997961
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hose_1",
+      "mesh": 42,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hose_-1",
+      "mesh": 43,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hose_end",
+      "mesh": 44,
+      "children": [],
+      "translation": [
+       -0.0820000022649765,
+       1.2979999780654907,
+       0.2280000001192093
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hose_end.001",
+      "mesh": 45,
+      "children": [],
+      "translation": [
+       0.0820000022649765,
+       1.2979999780654907,
+       0.2280000001192093
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hut",
+      "mesh": 46,
+      "children": [],
+      "translation": [
+       0,
+       1.2999999523162842,
+       0.004999999888241291
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_1",
+      "mesh": 47,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_-1",
+      "mesh": 48,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_guard",
+      "mesh": 49,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_guard.001",
+      "mesh": 50,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_race",
+      "mesh": 51,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "knee_race.001",
+      "mesh": 52,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lta",
+      "mesh": 53,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "mitten_1",
+      "mesh": 54,
+      "children": [],
+      "translation": [
+       0.35816603899002075,
+       0.7972673177719116,
+       0.15528813004493713
+      ],
+      "rotation": [
+       -0.6578779220581055,
+       -0.5737153887748718,
+       -0.25922325253486633,
+       0.4133407771587372
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "mitten_-1",
+      "mesh": 55,
+      "children": [],
+      "translation": [
+       -0.35816603899002075,
+       0.7972673177719116,
+       0.15528813004493713
+      ],
+      "rotation": [
+       -0.5737153887748718,
+       -0.6578779220581055,
+       -0.41334086656570435,
+       0.25922322273254395
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "neck_ring",
+      "mesh": 56,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "neck_soft",
+      "mesh": 57,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "patch_1",
+      "mesh": 58,
+      "children": [],
+      "translation": [
+       0.15199999511241913,
+       1.4420000314712524,
+       0.19900000095367432
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "patch_-1",
+      "mesh": 59,
+      "children": [],
+      "translation": [
+       -0.15199999511241913,
+       1.4420000314712524,
+       0.19900000095367432
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "plss",
+      "mesh": 60,
+      "children": [],
+      "translation": [
+       0,
+       1.2899999618530273,
+       -0.27000001072883606
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "plss_lta",
+      "mesh": 61,
+      "children": [],
+      "translation": [
+       0,
+       1.0149999856948853,
+       -0.24300000071525574
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "qd_port",
+      "mesh": 62,
+      "children": [],
+      "translation": [
+       -0.15199999511241913,
+       1.2979999780654907,
+       0.20600000023841858
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "qd_port.001",
+      "mesh": 63,
+      "children": [],
+      "translation": [
+       0.15199999511241913,
+       1.2979999780654907,
+       0.20600000023841858
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shin_1",
+      "mesh": 64,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shin_-1",
+      "mesh": 65,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shin_guard",
+      "mesh": 66,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shin_guard.001",
+      "mesh": 67,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shoulder_cowl",
+      "mesh": 68,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shoulder_cowl.001",
+      "mesh": 69,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shoulder_race",
+      "mesh": 70,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "shoulder_race.001",
+      "mesh": 71,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sole_1",
+      "mesh": 72,
+      "children": [],
+      "translation": [
+       0.1459999978542328,
+       0.020999997854232788,
+       0.035999998450279236
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sole_-1",
+      "mesh": 73,
+      "children": [],
+      "translation": [
+       -0.1459999978542328,
+       0.020999997854232788,
+       0.035999998450279236
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator",
+      "mesh": 74,
+      "children": [],
+      "translation": [
+       0,
+       1.399999976158142,
+       -0.36800000071525574
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib",
+      "mesh": 75,
+      "children": [],
+      "translation": [
+       0,
+       1.3079999685287476,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib.001",
+      "mesh": 76,
+      "children": [],
+      "translation": [
+       0,
+       1.3559999465942383,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib.002",
+      "mesh": 77,
+      "children": [],
+      "translation": [
+       0,
+       1.4040000438690186,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib.003",
+      "mesh": 78,
+      "children": [],
+      "translation": [
+       0,
+       1.4520000219345093,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sublimator_rib.004",
+      "mesh": 79,
+      "children": [],
+      "translation": [
+       0,
+       1.5,
+       -0.38600000739097595
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sun_brim",
+      "mesh": 80,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tank",
+      "mesh": 81,
+      "children": [],
+      "translation": [
+       -0.15000000596046448,
+       1.2300000190734863,
+       -0.2680000066757202
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tank.001",
+      "mesh": 82,
+      "children": [],
+      "translation": [
+       0.15000000596046448,
+       1.2300000190734863,
+       -0.2680000066757202
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tether",
+      "mesh": 83,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tether_snap",
+      "mesh": 84,
+      "children": [],
+      "translation": [
+       -0.15000000596046448,
+       1.0549999475479126,
+       0.13899999856948853
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tether_snap.001",
+      "mesh": 85,
+      "children": [],
+      "translation": [
+       -0.19999998807907104,
+       1.0099999904632568,
+       -0.15000000596046448
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "thigh_1",
+      "mesh": 86,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "thigh_-1",
+      "mesh": 87,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "thumb_1",
+      "mesh": 88,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "thumb_-1",
+      "mesh": 89,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "toe_cap_1",
+      "mesh": 90,
+      "children": [],
+      "translation": [
+       0.1459999978542328,
+       0.05900000035762787,
+       0.14399999380111694
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "toe_cap_-1",
+      "mesh": 91,
+      "children": [],
+      "translation": [
+       -0.1459999978542328,
+       0.05900000035762787,
+       0.14399999380111694
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "upper_arm_1",
+      "mesh": 92,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "upper_arm_-1",
+      "mesh": 93,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "visor_gold",
+      "mesh": 94,
+      "children": [],
+      "translation": [
+       0,
+       1.7020000219345093,
+       -0.001999999862164259
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "waist_bearing",
+      "mesh": 95,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wo_box",
+      "mesh": 96,
+      "children": [],
+      "translation": [
+       0.14000000059604645,
+       1.1449999809265137,
+       -0.36800000071525574
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wo_handle",
+      "mesh": 97,
+      "children": [],
+      "translation": [
+       0.14000000059604645,
+       1.159999966621399,
+       -0.39800000190734863
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wrist_ring",
+      "mesh": 98,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wrist_ring.001",
+      "mesh": 99,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "astronaut",
+      "mesh": null,
+      "children": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     }
+    ],
+    "material_params": [
+     {
+      "name": "dark_panel",
+      "baseColorFactor": [
+       0.30000001192092896,
+       0.30000001192092896,
+       0.3199999928474426,
+       1
+      ],
+      "metallicFactor": 0.25,
+      "roughnessFactor": 0.6200000047683716,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "steel",
+      "baseColorFactor": [
+       0.550000011920929,
+       0.5600000023841858,
+       0.5799999833106995,
+       1
+      ],
+      "metallicFactor": 0.8999999761581421,
+      "roughnessFactor": 0.3499999940395355,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "light_cyan",
+      "baseColorFactor": [
+       0.800000011920929,
+       0.9599999785423279,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.25,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       0.2800000011920929,
+       0.800000011920929,
+       1
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 2.200000047683716
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "hull_warm",
+      "baseColorFactor": [
+       0.7400000095367432,
+       0.7099999785423279,
+       0.6499999761581421,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.6200000047683716,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "hull_white",
+      "baseColorFactor": [
+       0.8999999761581421,
+       0.8949999809265137,
+       0.8799999952316284,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.46000000834465027,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "glass_pane",
+      "baseColorFactor": [
+       0.7200000286102295,
+       0.8799999952316284,
+       0.949999988079071,
+       0.30000001192092896
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.03999999910593033,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": "BLEND",
+      "doubleSided": true
+     },
+     {
+      "name": "acc_orange",
+      "baseColorFactor": [
+       0.8500000238418579,
+       0.33000001311302185,
+       0.07000000029802322,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.44999998807907104,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "visor_gold",
+      "baseColorFactor": [
+       0.8700000047683716,
+       0.5799999833106995,
+       0.17000000178813934,
+       1
+      ],
+      "metallicFactor": 0.550000011920929,
+      "roughnessFactor": 0.1599999964237213,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     }
+    ],
+    "nodes": 101,
+    "meshes": 100,
+    "node_names": [
+     "ankle_race",
+     "ankle_race.001",
+     "antenna_stalk",
+     "antenna_tip",
+     "astronaut",
+     "boot_-1",
+     "boot_1",
+     "boot_collar_-1",
+     "boot_collar_1",
+     "camera",
+     "camera_lens",
+     "comm_cap",
+     "comm_cap.001",
+     "dcu",
+     "dcu_btn",
+     "dcu_btn.001",
+     "dcu_btn.002",
+     "dcu_btn.003",
+     "dcu_btn.004",
+     "dcu_btn.005",
+     "dcu_lamp",
+     "dcu_screen",
+     "elbow_-1",
+     "elbow_1",
+     "elbow_race",
+     "elbow_race.001",
+     "forearm_-1",
+     "forearm_1",
+     "gas_knob",
+     "gas_knob.001",
+     "gas_valve",
+     "gas_valve.001",
+     "glove_cuff_-1",
+     "glove_cuff_1",
+     "helmet_bubble",
+     "helmet_lamp",
+     "helmet_lamp.001",
+     "helmet_lens",
+     "helmet_lens.001",
+     "helmet_shell",
+     "hip_race",
+     "hip_race.001",
+     "hips",
+     "hose_-1",
+     "hose_1",
+     "hose_end",
+     "hose_end.001",
+     "hut",
+     "knee_-1",
+     "knee_1",
+     "knee_guard",
+     "knee_guard.001",
+     "knee_race",
+     "knee_race.001",
+     "lta",
+     "mitten_-1",
+     "mitten_1",
+     "neck_ring",
+     "neck_soft",
+     "patch_-1",
+     "patch_1",
+     "plss",
+     "plss_lta",
+     "qd_port",
+     "qd_port.001",
+     "shin_-1",
+     "shin_1",
+     "shin_guard",
+     "shin_guard.001",
+     "shoulder_cowl",
+     "shoulder_cowl.001",
+     "shoulder_race",
+     "shoulder_race.001",
+     "sole_-1",
+     "sole_1",
+     "sublimator",
+     "sublimator_rib",
+     "sublimator_rib.001",
+     "sublimator_rib.002",
+     "sublimator_rib.003",
+     "sublimator_rib.004",
+     "sun_brim",
+     "tank",
+     "tank.001",
+     "tether",
+     "tether_snap",
+     "tether_snap.001",
+     "thigh_-1",
+     "thigh_1",
+     "thumb_-1",
+     "thumb_1",
+     "toe_cap_-1",
+     "toe_cap_1",
+     "upper_arm_-1",
+     "upper_arm_1",
+     "visor_gold",
+     "waist_bearing",
+     "wo_box",
+     "wo_handle",
+     "wrist_ring",
+     "wrist_ring.001"
+    ],
+    "materials": [
+     "dark_panel",
+     "steel",
+     "light_cyan",
+     "hull_warm",
+     "hull_white",
+     "glass_pane",
+     "acc_orange",
+     "visor_gold"
+    ],
+    "images": [],
+    "bbox_gltf_yup": {
+     "min": [
+      -0.41568,
+      0.001,
+      -0.4355
+     ],
+     "max": [
+      0.41118,
+      1.89143,
+      0.24334
+     ],
+     "size": [
+      0.82686,
+      1.89043,
+      0.67884
+     ]
+    },
+    "bbox_blender_zup": {
+     "size_xyz": [
+      0.82686,
+      0.67884,
+      1.89043
+     ],
+     "min_xyz": [
+      -0.41568,
+      -0.24334,
+      0.001
+     ],
+     "max_xyz": [
+      0.41118,
+      0.4355,
+      1.89143
+     ]
+    },
+    "attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "primitives_without_uv": 94,
+    "textured_primitives_missing_uv": 25
+   }
+  },
+  "sol_rover": {
+   "before": {
+    "bytes": 2544820,
+    "tris": 58456,
+    "verts": 91092,
+    "primitives": 24,
+    "node_struct": [
+     {
+      "name": "sensor_pan",
+      "mesh": 0,
+      "children": [],
+      "translation": [
+       0,
+       1.9479999542236328,
+       0.5910000205039978
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sol_chassis",
+      "mesh": 1,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_0",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": [
+       0,
+       -1,
+       0,
+       4.371138828673793e-08
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_0",
+      "mesh": null,
+      "children": [
+       2
+      ],
+      "translation": [
+       -1.0779999494552612,
+       0.46000000834465027,
+       1.1299999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_1",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_1",
+      "mesh": null,
+      "children": [
+       4
+      ],
+      "translation": [
+       1.0779999494552612,
+       0.46000000834465027,
+       1.1299999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_2",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": [
+       0,
+       -1,
+       0,
+       4.371138828673793e-08
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_2",
+      "mesh": null,
+      "children": [
+       6
+      ],
+      "translation": [
+       -1.0779999494552612,
+       0.46000000834465027,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_3",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_3",
+      "mesh": null,
+      "children": [
+       8
+      ],
+      "translation": [
+       1.0779999494552612,
+       0.46000000834465027,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_4",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": [
+       0,
+       -1,
+       0,
+       4.371138828673793e-08
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_4",
+      "mesh": null,
+      "children": [
+       10
+      ],
+      "translation": [
+       -1.0779999494552612,
+       0.46000000834465027,
+       -1.1299999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_5",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_5",
+      "mesh": null,
+      "children": [
+       12
+      ],
+      "translation": [
+       1.0779999494552612,
+       0.46000000834465027,
+       -1.1299999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     }
+    ],
+    "material_params": [
+     {
+      "name": "sol_ivory",
+      "baseColorFactor": [
+       0.9100000262260437,
+       0.8519999980926514,
+       0.7139999866485596,
+       1
+      ],
+      "metallicFactor": 0.07999999821186066,
+      "roughnessFactor": 0.3199999928474426,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_graphite",
+      "baseColorFactor": [
+       0.03099999949336052,
+       0.041999999433755875,
+       0.05999999865889549,
+       1
+      ],
+      "metallicFactor": 0.2800000011920929,
+      "roughnessFactor": 0.4099999964237213,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_glass",
+      "baseColorFactor": [
+       0.012000000104308128,
+       0.03099999949336052,
+       0.05299999937415123,
+       1
+      ],
+      "metallicFactor": 0.25999999046325684,
+      "roughnessFactor": 0.15000000596046448,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_orange",
+      "baseColorFactor": [
+       1,
+       0.15199999511241913,
+       0.013000000268220901,
+       1
+      ],
+      "metallicFactor": 0.15000000596046448,
+      "roughnessFactor": 0.3400000035762787,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_seal",
+      "baseColorFactor": [
+       0.00800000037997961,
+       0.013000000268220901,
+       0.01899999938905239,
+       1
+      ],
+      "metallicFactor": 0.03999999910593033,
+      "roughnessFactor": 0.6399999856948853,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_link",
+      "baseColorFactor": [
+       0.07000000029802322,
+       0.8299999833106995,
+       1,
+       1
+      ],
+      "metallicFactor": 0.03999999910593033,
+      "roughnessFactor": 0.18000000715255737,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       0.07000000029802322,
+       0.8299999833106995,
+       1
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 2.0999999046325684
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_alloy",
+      "baseColorFactor": [
+       0.3400000035762787,
+       0.3970000147819519,
+       0.42800000309944153,
+       1
+      ],
+      "metallicFactor": 0.75,
+      "roughnessFactor": 0.3400000035762787,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_lamp",
+      "baseColorFactor": [
+       1,
+       0.9100000262260437,
+       0.7099999785423279,
+       1
+      ],
+      "metallicFactor": 0.03999999910593033,
+      "roughnessFactor": 0.25,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       1,
+       0.9100000262260437,
+       0.7099999785423279
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 1.7999999523162842
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_nav",
+      "baseColorFactor": [
+       1,
+       0.3199999928474426,
+       0.017000000923871994,
+       1
+      ],
+      "metallicFactor": 0.03999999910593033,
+      "roughnessFactor": 0.27000001072883606,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       1,
+       0.3199999928474426,
+       0.017000000923871994
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 1.5
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_brake",
+      "baseColorFactor": [
+       1,
+       0.020999999716877937,
+       0.004999999888241291,
+       1
+      ],
+      "metallicFactor": 0.019999999552965164,
+      "roughnessFactor": 0.20000000298023224,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       1,
+       0.020999999716877937,
+       0.004999999888241291
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 2
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_cell",
+      "baseColorFactor": [
+       0.026000000536441803,
+       0.07900000363588333,
+       0.13600000739097595,
+       1
+      ],
+      "metallicFactor": 0.3199999928474426,
+      "roughnessFactor": 0.27000001072883606,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_boost",
+      "baseColorFactor": [
+       0.05400000140070915,
+       0.6600000262260437,
+       0.9100000262260437,
+       1
+      ],
+      "metallicFactor": 0.05000000074505806,
+      "roughnessFactor": 0.20000000298023224,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       0.018900000168383113,
+       0.23100000524520858,
+       0.31850000375509246
+      ],
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_tyre",
+      "baseColorFactor": [
+       0.04600000008940697,
+       0.05000000074505806,
+       0.0560000017285347,
+       1
+      ],
+      "metallicFactor": 0.009999999776482582,
+      "roughnessFactor": 0.8399999737739563,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     }
+    ],
+    "nodes": 14,
+    "meshes": 3,
+    "node_names": [
+     "sensor_pan",
+     "sol_chassis",
+     "tread_0",
+     "tread_1",
+     "tread_2",
+     "tread_3",
+     "tread_4",
+     "tread_5",
+     "wheelpivot_0",
+     "wheelpivot_1",
+     "wheelpivot_2",
+     "wheelpivot_3",
+     "wheelpivot_4",
+     "wheelpivot_5"
+    ],
+    "materials": [
+     "sol_ivory",
+     "sol_graphite",
+     "sol_glass",
+     "sol_orange",
+     "sol_seal",
+     "sol_link",
+     "sol_alloy",
+     "sol_lamp",
+     "sol_nav",
+     "sol_brake",
+     "sol_cell",
+     "sol_boost",
+     "sol_tyre"
+    ],
+    "images": [],
+    "bbox_gltf_yup": {
+     "min": [
+      -1.353,
+      0.00359,
+      -1.58641
+     ],
+     "max": [
+      1.353,
+      2.69,
+      1.58641
+     ],
+     "size": [
+      2.706,
+      2.68641,
+      3.17283
+     ]
+    },
+    "bbox_blender_zup": {
+     "size_xyz": [
+      2.706,
+      3.17283,
+      2.68641
+     ],
+     "min_xyz": [
+      -1.353,
+      -1.58641,
+      0.00359
+     ],
+     "max_xyz": [
+      1.353,
+      1.58641,
+      2.69
+     ]
+    },
+    "attributes": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "primitives_without_uv": 24,
+    "textured_primitives_missing_uv": 0
+   },
+   "after": {
+    "bytes": 1425688,
+    "tris": 31816,
+    "verts": 50772,
+    "primitives": 24,
+    "node_struct": [
+     {
+      "name": "sensor_pan",
+      "mesh": 0,
+      "children": [],
+      "translation": [
+       0,
+       1.9479999542236328,
+       0.5910000205039978
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "sol_chassis",
+      "mesh": 1,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_0",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": [
+       0,
+       -1,
+       0,
+       4.371138828673793e-08
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_0",
+      "mesh": null,
+      "children": [
+       2
+      ],
+      "translation": [
+       -1.0779999494552612,
+       0.46000000834465027,
+       1.1299999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_1",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_1",
+      "mesh": null,
+      "children": [
+       4
+      ],
+      "translation": [
+       1.0779999494552612,
+       0.46000000834465027,
+       1.1299999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_2",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": [
+       0,
+       -1,
+       0,
+       4.371138828673793e-08
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_2",
+      "mesh": null,
+      "children": [
+       6
+      ],
+      "translation": [
+       -1.0779999494552612,
+       0.46000000834465027,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_3",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_3",
+      "mesh": null,
+      "children": [
+       8
+      ],
+      "translation": [
+       1.0779999494552612,
+       0.46000000834465027,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_4",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": [
+       0,
+       -1,
+       0,
+       4.371138828673793e-08
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_4",
+      "mesh": null,
+      "children": [
+       10
+      ],
+      "translation": [
+       -1.0779999494552612,
+       0.46000000834465027,
+       -1.1299999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "tread_5",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "wheelpivot_5",
+      "mesh": null,
+      "children": [
+       12
+      ],
+      "translation": [
+       1.0779999494552612,
+       0.46000000834465027,
+       -1.1299999952316284
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     }
+    ],
+    "material_params": [
+     {
+      "name": "sol_ivory",
+      "baseColorFactor": [
+       0.9100000262260437,
+       0.8519999980926514,
+       0.7139999866485596,
+       1
+      ],
+      "metallicFactor": 0.07999999821186066,
+      "roughnessFactor": 0.3199999928474426,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_graphite",
+      "baseColorFactor": [
+       0.03099999949336052,
+       0.041999999433755875,
+       0.05999999865889549,
+       1
+      ],
+      "metallicFactor": 0.2800000011920929,
+      "roughnessFactor": 0.4099999964237213,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_glass",
+      "baseColorFactor": [
+       0.012000000104308128,
+       0.03099999949336052,
+       0.05299999937415123,
+       1
+      ],
+      "metallicFactor": 0.25999999046325684,
+      "roughnessFactor": 0.15000000596046448,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_orange",
+      "baseColorFactor": [
+       1,
+       0.15199999511241913,
+       0.013000000268220901,
+       1
+      ],
+      "metallicFactor": 0.15000000596046448,
+      "roughnessFactor": 0.3400000035762787,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_seal",
+      "baseColorFactor": [
+       0.00800000037997961,
+       0.013000000268220901,
+       0.01899999938905239,
+       1
+      ],
+      "metallicFactor": 0.03999999910593033,
+      "roughnessFactor": 0.6399999856948853,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_link",
+      "baseColorFactor": [
+       0.07000000029802322,
+       0.8299999833106995,
+       1,
+       1
+      ],
+      "metallicFactor": 0.03999999910593033,
+      "roughnessFactor": 0.18000000715255737,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       0.07000000029802322,
+       0.8299999833106995,
+       1
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 2.0999999046325684
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_alloy",
+      "baseColorFactor": [
+       0.3400000035762787,
+       0.3970000147819519,
+       0.42800000309944153,
+       1
+      ],
+      "metallicFactor": 0.75,
+      "roughnessFactor": 0.3400000035762787,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_lamp",
+      "baseColorFactor": [
+       1,
+       0.9100000262260437,
+       0.7099999785423279,
+       1
+      ],
+      "metallicFactor": 0.03999999910593033,
+      "roughnessFactor": 0.25,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       1,
+       0.9100000262260437,
+       0.7099999785423279
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 1.7999999523162842
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_nav",
+      "baseColorFactor": [
+       1,
+       0.3199999928474426,
+       0.017000000923871994,
+       1
+      ],
+      "metallicFactor": 0.03999999910593033,
+      "roughnessFactor": 0.27000001072883606,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       1,
+       0.3199999928474426,
+       0.017000000923871994
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 1.5
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_brake",
+      "baseColorFactor": [
+       1,
+       0.020999999716877937,
+       0.004999999888241291,
+       1
+      ],
+      "metallicFactor": 0.019999999552965164,
+      "roughnessFactor": 0.20000000298023224,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       1,
+       0.020999999716877937,
+       0.004999999888241291
+      ],
+      "extensions": {
+       "KHR_materials_emissive_strength": {
+        "emissiveStrength": 2
+       }
+      },
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_cell",
+      "baseColorFactor": [
+       0.026000000536441803,
+       0.07900000363588333,
+       0.13600000739097595,
+       1
+      ],
+      "metallicFactor": 0.3199999928474426,
+      "roughnessFactor": 0.27000001072883606,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_boost",
+      "baseColorFactor": [
+       0.05400000140070915,
+       0.6600000262260437,
+       0.9100000262260437,
+       1
+      ],
+      "metallicFactor": 0.05000000074505806,
+      "roughnessFactor": 0.20000000298023224,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": [
+       0.018900000168383113,
+       0.23100000524520858,
+       0.31850000375509246
+      ],
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_tyre",
+      "baseColorFactor": [
+       0.04600000008940697,
+       0.05000000074505806,
+       0.0560000017285347,
+       1
+      ],
+      "metallicFactor": 0.009999999776482582,
+      "roughnessFactor": 0.8399999737739563,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     }
+    ],
+    "nodes": 14,
+    "meshes": 3,
+    "node_names": [
+     "sensor_pan",
+     "sol_chassis",
+     "tread_0",
+     "tread_1",
+     "tread_2",
+     "tread_3",
+     "tread_4",
+     "tread_5",
+     "wheelpivot_0",
+     "wheelpivot_1",
+     "wheelpivot_2",
+     "wheelpivot_3",
+     "wheelpivot_4",
+     "wheelpivot_5"
+    ],
+    "materials": [
+     "sol_ivory",
+     "sol_graphite",
+     "sol_glass",
+     "sol_orange",
+     "sol_seal",
+     "sol_link",
+     "sol_alloy",
+     "sol_lamp",
+     "sol_nav",
+     "sol_brake",
+     "sol_cell",
+     "sol_boost",
+     "sol_tyre"
+    ],
+    "images": [],
+    "bbox_gltf_yup": {
+     "min": [
+      -1.353,
+      0.00359,
+      -1.58641
+     ],
+     "max": [
+      1.353,
+      2.69,
+      1.58641
+     ],
+     "size": [
+      2.706,
+      2.68641,
+      3.17283
+     ]
+    },
+    "bbox_blender_zup": {
+     "size_xyz": [
+      2.706,
+      3.17283,
+      2.68641
+     ],
+     "min_xyz": [
+      -1.353,
+      -1.58641,
+      0.00359
+     ],
+     "max_xyz": [
+      1.353,
+      1.58641,
+      2.69
+     ]
+    },
+    "attributes": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "primitives_without_uv": 24,
+    "textured_primitives_missing_uv": 0
+   }
+  },
+  "starship_stack": {
+   "before": {
+    "bytes": 2207272,
+    "tris": 62996,
+    "verts": 76054,
+    "primitives": 63,
+    "node_struct": [
+     {
+      "name": "booster_aft_steel",
+      "mesh": 0,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_alloy",
+      "mesh": 1,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_bare",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_copper",
+      "mesh": 3,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_cryo",
+      "mesh": 4,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_inconel",
+      "mesh": 5,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_inox",
+      "mesh": 6,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_weld",
+      "mesh": 7,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_wire",
+      "mesh": 8,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_aft_steel",
+      "mesh": 9,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_bare",
+      "mesh": 10,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_inconel",
+      "mesh": 11,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_inox",
+      "mesh": 12,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_weld",
+      "mesh": 13,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring",
+      "mesh": null,
+      "children": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "translation": [
+       0,
+       69.9000015258789,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell00",
+      "mesh": 14,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell01",
+      "mesh": 15,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell02",
+      "mesh": 16,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell03",
+      "mesh": 17,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell04",
+      "mesh": 18,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell05",
+      "mesh": 19,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell06",
+      "mesh": 20,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell07",
+      "mesh": 21,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell08",
+      "mesh": 22,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell09",
+      "mesh": 23,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell10",
+      "mesh": 24,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell11",
+      "mesh": 25,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell12",
+      "mesh": 26,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell13",
+      "mesh": 27,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell14",
+      "mesh": 28,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell15",
+      "mesh": 29,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell16",
+      "mesh": 30,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell17",
+      "mesh": 31,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell18",
+      "mesh": 32,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell19",
+      "mesh": 33,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell20",
+      "mesh": 34,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell21",
+      "mesh": 35,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell22",
+      "mesh": 36,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell23",
+      "mesh": 37,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell24",
+      "mesh": 38,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell25",
+      "mesh": 39,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell26",
+      "mesh": 40,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell27",
+      "mesh": 41,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell28",
+      "mesh": 42,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell29",
+      "mesh": 43,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell30",
+      "mesh": 44,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell31",
+      "mesh": 45,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell32",
+      "mesh": 46,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster",
+      "mesh": null,
+      "children": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_sea_bell00",
+      "mesh": 47,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_sea_bell01",
+      "mesh": 48,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_sea_bell02",
+      "mesh": 49,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_vac_bell00",
+      "mesh": 50,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_vac_bell01",
+      "mesh": 51,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_vac_bell02",
+      "mesh": 52,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_ablator",
+      "mesh": 53,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_aft_steel",
+      "mesh": 54,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_alloy",
+      "mesh": 55,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_bare",
+      "mesh": 56,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_copper",
+      "mesh": 57,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_inox",
+      "mesh": 58,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_ship_lip",
+      "mesh": 59,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_weld",
+      "mesh": 60,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_wing_carbon",
+      "mesh": 61,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_wire",
+      "mesh": 62,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship",
+      "mesh": null,
+      "children": [
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "starship",
+      "mesh": null,
+      "children": [
+       48,
+       65
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     }
+    ],
+    "material_params": [
+     {
+      "name": "sol_aft_steel",
+      "baseColorFactor": [
+       0.42500001192092896,
+       0.45899999141693115,
+       0.4749999940395355,
+       1
+      ],
+      "metallicFactor": 0.7799999713897705,
+      "roughnessFactor": 0.3499999940395355,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_alloy",
+      "baseColorFactor": [
+       0.3720000088214874,
+       0.40299999713897705,
+       0.4269999861717224,
+       1
+      ],
+      "metallicFactor": 0.5899999737739563,
+      "roughnessFactor": 0.4000000059604645,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_bare",
+      "baseColorFactor": [
+       0.11800000071525574,
+       0.14800000190734863,
+       0.17399999499320984,
+       1
+      ],
+      "metallicFactor": 0.5600000023841858,
+      "roughnessFactor": 0.46000000834465027,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_copper",
+      "baseColorFactor": [
+       0.46000000834465027,
+       0.20399999618530273,
+       0.09700000286102295,
+       1
+      ],
+      "metallicFactor": 0.6700000166893005,
+      "roughnessFactor": 0.4399999976158142,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_cryo",
+      "baseColorFactor": [
+       0.6880000233650208,
+       0.718999981880188,
+       0.7300000190734863,
+       1
+      ],
+      "metallicFactor": 0.38999998569488525,
+      "roughnessFactor": 0.44999998807907104,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_inconel",
+      "baseColorFactor": [
+       0.18400000035762787,
+       0.17100000381469727,
+       0.14499999582767487,
+       1
+      ],
+      "metallicFactor": 0.7799999713897705,
+      "roughnessFactor": 0.44999998807907104,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_inox",
+      "baseColorFactor": [
+       0.5899999737739563,
+       0.6309999823570251,
+       0.6539999842643738,
+       1
+      ],
+      "metallicFactor": 0.7799999713897705,
+      "roughnessFactor": 0.30000001192092896,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_weld",
+      "baseColorFactor": [
+       0.24199999868869781,
+       0.2680000066757202,
+       0.27900001406669617,
+       1
+      ],
+      "metallicFactor": 0.6600000262260437,
+      "roughnessFactor": 0.49000000953674316,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_wire",
+      "baseColorFactor": [
+       0.04899999871850014,
+       0.05700000002980232,
+       0.06700000166893005,
+       1
+      ],
+      "metallicFactor": 0.5799999833106995,
+      "roughnessFactor": 0.49000000953674316,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_ablator",
+      "baseColorFactor": [
+       0.03099999949336052,
+       0.03200000151991844,
+       0.03700000047683716,
+       1
+      ],
+      "metallicFactor": 0.1599999964237213,
+      "roughnessFactor": 0.7300000190734863,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_ship_lip",
+      "baseColorFactor": [
+       0.25099998712539673,
+       0.2849999964237213,
+       0.3100000023841858,
+       1
+      ],
+      "metallicFactor": 0.7400000095367432,
+      "roughnessFactor": 0.44999998807907104,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_wing_carbon",
+      "baseColorFactor": [
+       0.04100000113248825,
+       0.04399999976158142,
+       0.05000000074505806,
+       1
+      ],
+      "metallicFactor": 0.20999999344348907,
+      "roughnessFactor": 0.6600000262260437,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     }
+    ],
+    "nodes": 67,
+    "meshes": 63,
+    "node_names": [
+     "booster",
+     "booster_aft_steel",
+     "booster_alloy",
+     "booster_bare",
+     "booster_copper",
+     "booster_cryo",
+     "booster_inconel",
+     "booster_inox",
+     "booster_weld",
+     "booster_wire",
+     "hot_ring",
+     "hot_ring_aft_steel",
+     "hot_ring_bare",
+     "hot_ring_inconel",
+     "hot_ring_inox",
+     "hot_ring_weld",
+     "raptor_booster_bell00",
+     "raptor_booster_bell01",
+     "raptor_booster_bell02",
+     "raptor_booster_bell03",
+     "raptor_booster_bell04",
+     "raptor_booster_bell05",
+     "raptor_booster_bell06",
+     "raptor_booster_bell07",
+     "raptor_booster_bell08",
+     "raptor_booster_bell09",
+     "raptor_booster_bell10",
+     "raptor_booster_bell11",
+     "raptor_booster_bell12",
+     "raptor_booster_bell13",
+     "raptor_booster_bell14",
+     "raptor_booster_bell15",
+     "raptor_booster_bell16",
+     "raptor_booster_bell17",
+     "raptor_booster_bell18",
+     "raptor_booster_bell19",
+     "raptor_booster_bell20",
+     "raptor_booster_bell21",
+     "raptor_booster_bell22",
+     "raptor_booster_bell23",
+     "raptor_booster_bell24",
+     "raptor_booster_bell25",
+     "raptor_booster_bell26",
+     "raptor_booster_bell27",
+     "raptor_booster_bell28",
+     "raptor_booster_bell29",
+     "raptor_booster_bell30",
+     "raptor_booster_bell31",
+     "raptor_booster_bell32",
+     "raptor_sea_bell00",
+     "raptor_sea_bell01",
+     "raptor_sea_bell02",
+     "raptor_vac_bell00",
+     "raptor_vac_bell01",
+     "raptor_vac_bell02",
+     "ship",
+     "ship_ablator",
+     "ship_aft_steel",
+     "ship_alloy",
+     "ship_bare",
+     "ship_copper",
+     "ship_inox",
+     "ship_ship_lip",
+     "ship_weld",
+     "ship_wing_carbon",
+     "ship_wire",
+     "starship"
+    ],
+    "materials": [
+     "sol_aft_steel",
+     "sol_alloy",
+     "sol_bare",
+     "sol_copper",
+     "sol_cryo",
+     "sol_inconel",
+     "sol_inox",
+     "sol_weld",
+     "sol_wire",
+     "sol_ablator",
+     "sol_ship_lip",
+     "sol_wing_carbon"
+    ],
+    "images": [],
+    "bbox_gltf_yup": {
+     "min": [
+      -7.03006,
+      0.0,
+      -8.87
+     ],
+     "max": [
+      7.03006,
+      121.0,
+      8.87
+     ],
+     "size": [
+      14.06011,
+      121.0,
+      17.74
+     ]
+    },
+    "bbox_blender_zup": {
+     "size_xyz": [
+      14.06011,
+      17.74,
+      121.0
+     ],
+     "min_xyz": [
+      -7.03006,
+      -8.87,
+      0.0
+     ],
+     "max_xyz": [
+      7.03006,
+      8.87,
+      121.0
+     ]
+    },
+    "attributes": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "primitives_without_uv": 63,
+    "textured_primitives_missing_uv": 0
+   },
+   "after": {
+    "bytes": 1557856,
+    "tris": 41700,
+    "verts": 53662,
+    "primitives": 63,
+    "node_struct": [
+     {
+      "name": "booster_aft_steel",
+      "mesh": 0,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_alloy",
+      "mesh": 1,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_bare",
+      "mesh": 2,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_copper",
+      "mesh": 3,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_cryo",
+      "mesh": 4,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_inconel",
+      "mesh": 5,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_inox",
+      "mesh": 6,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_weld",
+      "mesh": 7,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster_wire",
+      "mesh": 8,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_aft_steel",
+      "mesh": 9,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_bare",
+      "mesh": 10,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_inconel",
+      "mesh": 11,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_inox",
+      "mesh": 12,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring_weld",
+      "mesh": 13,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "hot_ring",
+      "mesh": null,
+      "children": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "translation": [
+       0,
+       69.9000015258789,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell00",
+      "mesh": 14,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell01",
+      "mesh": 15,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell02",
+      "mesh": 16,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell03",
+      "mesh": 17,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell04",
+      "mesh": 18,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell05",
+      "mesh": 19,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell06",
+      "mesh": 20,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell07",
+      "mesh": 21,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell08",
+      "mesh": 22,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell09",
+      "mesh": 23,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell10",
+      "mesh": 24,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell11",
+      "mesh": 25,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell12",
+      "mesh": 26,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell13",
+      "mesh": 27,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell14",
+      "mesh": 28,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell15",
+      "mesh": 29,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell16",
+      "mesh": 30,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell17",
+      "mesh": 31,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell18",
+      "mesh": 32,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell19",
+      "mesh": 33,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell20",
+      "mesh": 34,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell21",
+      "mesh": 35,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell22",
+      "mesh": 36,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell23",
+      "mesh": 37,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell24",
+      "mesh": 38,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell25",
+      "mesh": 39,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell26",
+      "mesh": 40,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell27",
+      "mesh": 41,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell28",
+      "mesh": 42,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell29",
+      "mesh": 43,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell30",
+      "mesh": 44,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell31",
+      "mesh": 45,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_booster_bell32",
+      "mesh": 46,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "booster",
+      "mesh": null,
+      "children": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_sea_bell00",
+      "mesh": 47,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_sea_bell01",
+      "mesh": 48,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_sea_bell02",
+      "mesh": 49,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_vac_bell00",
+      "mesh": 50,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_vac_bell01",
+      "mesh": 51,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "raptor_vac_bell02",
+      "mesh": 52,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_ablator",
+      "mesh": 53,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_aft_steel",
+      "mesh": 54,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_alloy",
+      "mesh": 55,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_bare",
+      "mesh": 56,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_copper",
+      "mesh": 57,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_inox",
+      "mesh": 58,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_ship_lip",
+      "mesh": 59,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_weld",
+      "mesh": 60,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_wing_carbon",
+      "mesh": 61,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship_wire",
+      "mesh": 62,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "ship",
+      "mesh": null,
+      "children": [
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "starship",
+      "mesh": null,
+      "children": [
+       48,
+       65
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     }
+    ],
+    "material_params": [
+     {
+      "name": "sol_aft_steel",
+      "baseColorFactor": [
+       0.42500001192092896,
+       0.45899999141693115,
+       0.4749999940395355,
+       1
+      ],
+      "metallicFactor": 0.7799999713897705,
+      "roughnessFactor": 0.3499999940395355,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_alloy",
+      "baseColorFactor": [
+       0.3720000088214874,
+       0.40299999713897705,
+       0.4269999861717224,
+       1
+      ],
+      "metallicFactor": 0.5899999737739563,
+      "roughnessFactor": 0.4000000059604645,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_bare",
+      "baseColorFactor": [
+       0.11800000071525574,
+       0.14800000190734863,
+       0.17399999499320984,
+       1
+      ],
+      "metallicFactor": 0.5600000023841858,
+      "roughnessFactor": 0.46000000834465027,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_copper",
+      "baseColorFactor": [
+       0.46000000834465027,
+       0.20399999618530273,
+       0.09700000286102295,
+       1
+      ],
+      "metallicFactor": 0.6700000166893005,
+      "roughnessFactor": 0.4399999976158142,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_cryo",
+      "baseColorFactor": [
+       0.6880000233650208,
+       0.718999981880188,
+       0.7300000190734863,
+       1
+      ],
+      "metallicFactor": 0.38999998569488525,
+      "roughnessFactor": 0.44999998807907104,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_inconel",
+      "baseColorFactor": [
+       0.18400000035762787,
+       0.17100000381469727,
+       0.14499999582767487,
+       1
+      ],
+      "metallicFactor": 0.7799999713897705,
+      "roughnessFactor": 0.44999998807907104,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_inox",
+      "baseColorFactor": [
+       0.5899999737739563,
+       0.6309999823570251,
+       0.6539999842643738,
+       1
+      ],
+      "metallicFactor": 0.7799999713897705,
+      "roughnessFactor": 0.30000001192092896,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_weld",
+      "baseColorFactor": [
+       0.24199999868869781,
+       0.2680000066757202,
+       0.27900001406669617,
+       1
+      ],
+      "metallicFactor": 0.6600000262260437,
+      "roughnessFactor": 0.49000000953674316,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_wire",
+      "baseColorFactor": [
+       0.04899999871850014,
+       0.05700000002980232,
+       0.06700000166893005,
+       1
+      ],
+      "metallicFactor": 0.5799999833106995,
+      "roughnessFactor": 0.49000000953674316,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_ablator",
+      "baseColorFactor": [
+       0.03099999949336052,
+       0.03200000151991844,
+       0.03700000047683716,
+       1
+      ],
+      "metallicFactor": 0.1599999964237213,
+      "roughnessFactor": 0.7300000190734863,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_ship_lip",
+      "baseColorFactor": [
+       0.25099998712539673,
+       0.2849999964237213,
+       0.3100000023841858,
+       1
+      ],
+      "metallicFactor": 0.7400000095367432,
+      "roughnessFactor": 0.44999998807907104,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "sol_wing_carbon",
+      "baseColorFactor": [
+       0.04100000113248825,
+       0.04399999976158142,
+       0.05000000074505806,
+       1
+      ],
+      "metallicFactor": 0.20999999344348907,
+      "roughnessFactor": 0.6600000262260437,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     }
+    ],
+    "nodes": 67,
+    "meshes": 63,
+    "node_names": [
+     "booster",
+     "booster_aft_steel",
+     "booster_alloy",
+     "booster_bare",
+     "booster_copper",
+     "booster_cryo",
+     "booster_inconel",
+     "booster_inox",
+     "booster_weld",
+     "booster_wire",
+     "hot_ring",
+     "hot_ring_aft_steel",
+     "hot_ring_bare",
+     "hot_ring_inconel",
+     "hot_ring_inox",
+     "hot_ring_weld",
+     "raptor_booster_bell00",
+     "raptor_booster_bell01",
+     "raptor_booster_bell02",
+     "raptor_booster_bell03",
+     "raptor_booster_bell04",
+     "raptor_booster_bell05",
+     "raptor_booster_bell06",
+     "raptor_booster_bell07",
+     "raptor_booster_bell08",
+     "raptor_booster_bell09",
+     "raptor_booster_bell10",
+     "raptor_booster_bell11",
+     "raptor_booster_bell12",
+     "raptor_booster_bell13",
+     "raptor_booster_bell14",
+     "raptor_booster_bell15",
+     "raptor_booster_bell16",
+     "raptor_booster_bell17",
+     "raptor_booster_bell18",
+     "raptor_booster_bell19",
+     "raptor_booster_bell20",
+     "raptor_booster_bell21",
+     "raptor_booster_bell22",
+     "raptor_booster_bell23",
+     "raptor_booster_bell24",
+     "raptor_booster_bell25",
+     "raptor_booster_bell26",
+     "raptor_booster_bell27",
+     "raptor_booster_bell28",
+     "raptor_booster_bell29",
+     "raptor_booster_bell30",
+     "raptor_booster_bell31",
+     "raptor_booster_bell32",
+     "raptor_sea_bell00",
+     "raptor_sea_bell01",
+     "raptor_sea_bell02",
+     "raptor_vac_bell00",
+     "raptor_vac_bell01",
+     "raptor_vac_bell02",
+     "ship",
+     "ship_ablator",
+     "ship_aft_steel",
+     "ship_alloy",
+     "ship_bare",
+     "ship_copper",
+     "ship_inox",
+     "ship_ship_lip",
+     "ship_weld",
+     "ship_wing_carbon",
+     "ship_wire",
+     "starship"
+    ],
+    "materials": [
+     "sol_aft_steel",
+     "sol_alloy",
+     "sol_bare",
+     "sol_copper",
+     "sol_cryo",
+     "sol_inconel",
+     "sol_inox",
+     "sol_weld",
+     "sol_wire",
+     "sol_ablator",
+     "sol_ship_lip",
+     "sol_wing_carbon"
+    ],
+    "images": [],
+    "bbox_gltf_yup": {
+     "min": [
+      -7.03006,
+      0.0,
+      -8.87
+     ],
+     "max": [
+      7.03006,
+      121.0,
+      8.87
+     ],
+     "size": [
+      14.06011,
+      121.0,
+      17.74
+     ]
+    },
+    "bbox_blender_zup": {
+     "size_xyz": [
+      14.06011,
+      17.74,
+      121.0
+     ],
+     "min_xyz": [
+      -7.03006,
+      -8.87,
+      0.0
+     ],
+     "max_xyz": [
+      7.03006,
+      8.87,
+      121.0
+     ]
+    },
+    "attributes": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "primitives_without_uv": 63,
+    "textured_primitives_missing_uv": 0
+   }
+  },
+  "drum_crate": {
+   "before": {
+    "bytes": 1883108,
+    "tris": 11664,
+    "verts": 11840,
+    "primitives": 18,
+    "node_struct": [
+     {
+      "name": "chime_1",
+      "mesh": 0,
+      "children": [],
+      "translation": [
+       -0.5799999833106995,
+       0.18250000476837158,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "chime_2",
+      "mesh": 1,
+      "children": [],
+      "translation": [
+       0,
+       0.18250000476837158,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "chime_3",
+      "mesh": 2,
+      "children": [],
+      "translation": [
+       0.5799999833106995,
+       0.18250000476837158,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "drum_1",
+      "mesh": 3,
+      "children": [],
+      "translation": [
+       -0.5799999833106995,
+       0.8799999952316284,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "drum_2",
+      "mesh": 4,
+      "children": [],
+      "translation": [
+       0,
+       0.8799999952316284,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "drum_3",
+      "mesh": 5,
+      "children": [],
+      "translation": [
+       0.5799999833106995,
+       0.8799999952316284,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gauge_body",
+      "mesh": 6,
+      "children": [],
+      "translation": [
+       -0.6000000238418579,
+       1.7999999523162842,
+       -0.04800000041723251
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gauge_dial",
+      "mesh": 7,
+      "children": [],
+      "translation": [
+       -0.6000000238418579,
+       1.7999999523162842,
+       -0.06199999898672104
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lug_1",
+      "mesh": 8,
+      "children": [],
+      "translation": [
+       -0.8849999904632568,
+       0.2150000035762787,
+       0.4950000047683716
+      ],
+      "rotation": [
+       0,
+       -0.5058888792991638,
+       0,
+       0.8625986576080322
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lug_2",
+      "mesh": 9,
+      "children": [],
+      "translation": [
+       -0.8849999904632568,
+       0.2150000035762787,
+       -0.4950000047683716
+      ],
+      "rotation": [
+       0,
+       -0.8625986576080322,
+       0,
+       0.5058888792991638
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lug_3",
+      "mesh": 10,
+      "children": [],
+      "translation": [
+       0.8849999904632568,
+       0.2150000035762787,
+       0.4950000047683716
+      ],
+      "rotation": [
+       0,
+       0.5058888792991638,
+       0,
+       0.8625986576080322
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lug_4",
+      "mesh": 11,
+      "children": [],
+      "translation": [
+       0.8849999904632568,
+       0.2150000035762787,
+       -0.4950000047683716
+      ],
+      "rotation": [
+       0,
+       0.8625986576080322,
+       0,
+       0.5058889389038086
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "manifold",
+      "mesh": 12,
+      "children": [],
+      "translation": [
+       0.009999999776482582,
+       1.7999999523162842,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "pallet",
+      "mesh": 13,
+      "children": [],
+      "translation": [
+       0,
+       0.12300000339746475,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "placard",
+      "mesh": 14,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "strap_hi",
+      "mesh": 15,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "strap_lo",
+      "mesh": 16,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "valves",
+      "mesh": 17,
+      "children": [],
+      "translation": [
+       -0.5799999833106995,
+       1.7450000047683716,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "drum_crate",
+      "mesh": null,
+      "children": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     }
+    ],
+    "material_params": [
+     {
+      "name": "drum_yellow",
+      "baseColorFactor": null,
+      "metallicFactor": 0.05999999865889549,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "steel",
+      "baseColorFactor": null,
+      "metallicFactor": 0.6200000047683716,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "tap_iron",
+      "baseColorFactor": null,
+      "metallicFactor": 0.8600000143051147,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "crate_dial",
+      "baseColorFactor": [
+       0.8500000238418579,
+       0.8299999833106995,
+       0.7799999713897705,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.3199999928474426,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "gate_dark",
+      "baseColorFactor": null,
+      "metallicFactor": 0.41999998688697815,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "cryo_placard",
+      "baseColorFactor": null,
+      "metallicFactor": 0.05000000074505806,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "crate_valve",
+      "baseColorFactor": [
+       0.3400000035762787,
+       0.10000000149011612,
+       0.04500000178813934,
+       1
+      ],
+      "metallicFactor": 0.05000000074505806,
+      "roughnessFactor": 0.6800000071525574,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     }
+    ],
+    "nodes": 19,
+    "meshes": 18,
+    "node_names": [
+     "chime_1",
+     "chime_2",
+     "chime_3",
+     "drum_1",
+     "drum_2",
+     "drum_3",
+     "drum_crate",
+     "gauge_body",
+     "gauge_dial",
+     "lug_1",
+     "lug_2",
+     "lug_3",
+     "lug_4",
+     "manifold",
+     "pallet",
+     "placard",
+     "strap_hi",
+     "strap_lo",
+     "valves"
+    ],
+    "materials": [
+     "drum_yellow",
+     "steel",
+     "tap_iron",
+     "crate_dial",
+     "gate_dark",
+     "cryo_placard",
+     "crate_valve"
+    ],
+    "images": [
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png"
+    ],
+    "bbox_gltf_yup": {
+     "min": [
+      -0.98115,
+      -0.0,
+      -0.57577
+     ],
+     "max": [
+      0.98115,
+      1.85,
+      0.57577
+     ],
+     "size": [
+      1.9623,
+      1.85,
+      1.15153
+     ]
+    },
+    "bbox_blender_zup": {
+     "size_xyz": [
+      1.9623,
+      1.15153,
+      1.85
+     ],
+     "min_xyz": [
+      -0.98115,
+      -0.57577,
+      -0.0
+     ],
+     "max_xyz": [
+      0.98115,
+      0.57577,
+      1.85
+     ]
+    },
+    "attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "primitives_without_uv": 0,
+    "textured_primitives_missing_uv": 0
+   },
+   "after": {
+    "bytes": 1213448,
+    "tris": 11664,
+    "verts": 11826,
+    "primitives": 18,
+    "node_struct": [
+     {
+      "name": "chime_1",
+      "mesh": 0,
+      "children": [],
+      "translation": [
+       -0.5799999833106995,
+       0.18250000476837158,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "chime_2",
+      "mesh": 1,
+      "children": [],
+      "translation": [
+       0,
+       0.18250000476837158,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "chime_3",
+      "mesh": 2,
+      "children": [],
+      "translation": [
+       0.5799999833106995,
+       0.18250000476837158,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "drum_1",
+      "mesh": 3,
+      "children": [],
+      "translation": [
+       -0.5799999833106995,
+       0.8799999952316284,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "drum_2",
+      "mesh": 4,
+      "children": [],
+      "translation": [
+       0,
+       0.8799999952316284,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "drum_3",
+      "mesh": 5,
+      "children": [],
+      "translation": [
+       0.5799999833106995,
+       0.8799999952316284,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gauge_body",
+      "mesh": 6,
+      "children": [],
+      "translation": [
+       -0.6000000238418579,
+       1.7999999523162842,
+       -0.04800000041723251
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "gauge_dial",
+      "mesh": 7,
+      "children": [],
+      "translation": [
+       -0.6000000238418579,
+       1.7999999523162842,
+       -0.06199999898672104
+      ],
+      "rotation": [
+       0.7071068286895752,
+       0,
+       0,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lug_1",
+      "mesh": 8,
+      "children": [],
+      "translation": [
+       -0.8849999904632568,
+       0.2150000035762787,
+       0.4950000047683716
+      ],
+      "rotation": [
+       0,
+       -0.5058888792991638,
+       0,
+       0.8625986576080322
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lug_2",
+      "mesh": 9,
+      "children": [],
+      "translation": [
+       -0.8849999904632568,
+       0.2150000035762787,
+       -0.4950000047683716
+      ],
+      "rotation": [
+       0,
+       -0.8625986576080322,
+       0,
+       0.5058888792991638
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lug_3",
+      "mesh": 10,
+      "children": [],
+      "translation": [
+       0.8849999904632568,
+       0.2150000035762787,
+       0.4950000047683716
+      ],
+      "rotation": [
+       0,
+       0.5058888792991638,
+       0,
+       0.8625986576080322
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "lug_4",
+      "mesh": 11,
+      "children": [],
+      "translation": [
+       0.8849999904632568,
+       0.2150000035762787,
+       -0.4950000047683716
+      ],
+      "rotation": [
+       0,
+       0.8625986576080322,
+       0,
+       0.5058889389038086
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "manifold",
+      "mesh": 12,
+      "children": [],
+      "translation": [
+       0.009999999776482582,
+       1.7999999523162842,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.7071068286895752,
+       0.7071068286895752
+      ],
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "pallet",
+      "mesh": 13,
+      "children": [],
+      "translation": [
+       0,
+       0.12300000339746475,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "placard",
+      "mesh": 14,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "strap_hi",
+      "mesh": 15,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "strap_lo",
+      "mesh": 16,
+      "children": [],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "valves",
+      "mesh": 17,
+      "children": [],
+      "translation": [
+       -0.5799999833106995,
+       1.7450000047683716,
+       0
+      ],
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     },
+     {
+      "name": "drum_crate",
+      "mesh": null,
+      "children": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "translation": null,
+      "rotation": null,
+      "scale": null,
+      "matrix": null
+     }
+    ],
+    "material_params": [
+     {
+      "name": "drum_yellow",
+      "baseColorFactor": null,
+      "metallicFactor": 0.05999999865889549,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "steel",
+      "baseColorFactor": null,
+      "metallicFactor": 0.6200000047683716,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "tap_iron",
+      "baseColorFactor": null,
+      "metallicFactor": 0.8600000143051147,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "crate_dial",
+      "baseColorFactor": [
+       0.8500000238418579,
+       0.8299999833106995,
+       0.7799999713897705,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.3199999928474426,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "gate_dark",
+      "baseColorFactor": null,
+      "metallicFactor": 0.41999998688697815,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "cryo_placard",
+      "baseColorFactor": null,
+      "metallicFactor": 0.05000000074505806,
+      "roughnessFactor": null,
+      "hasBaseTex": true,
+      "hasRoughTex": true,
+      "hasNormalTex": true,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     },
+     {
+      "name": "crate_valve",
+      "baseColorFactor": [
+       0.3400000035762787,
+       0.10000000149011612,
+       0.04500000178813934,
+       1
+      ],
+      "metallicFactor": 0.05000000074505806,
+      "roughnessFactor": 0.6800000071525574,
+      "hasBaseTex": false,
+      "hasRoughTex": false,
+      "hasNormalTex": false,
+      "emissiveFactor": null,
+      "extensions": null,
+      "alphaMode": null,
+      "doubleSided": true
+     }
+    ],
+    "nodes": 19,
+    "meshes": 18,
+    "node_names": [
+     "chime_1",
+     "chime_2",
+     "chime_3",
+     "drum_1",
+     "drum_2",
+     "drum_3",
+     "drum_crate",
+     "gauge_body",
+     "gauge_dial",
+     "lug_1",
+     "lug_2",
+     "lug_3",
+     "lug_4",
+     "manifold",
+     "pallet",
+     "placard",
+     "strap_hi",
+     "strap_lo",
+     "valves"
+    ],
+    "materials": [
+     "drum_yellow",
+     "steel",
+     "tap_iron",
+     "crate_dial",
+     "gate_dark",
+     "cryo_placard",
+     "crate_valve"
+    ],
+    "images": [
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png",
+     "image/png"
+    ],
+    "bbox_gltf_yup": {
+     "min": [
+      -0.98115,
+      -0.0,
+      -0.57577
+     ],
+     "max": [
+      0.98115,
+      1.85,
+      0.57577
+     ],
+     "size": [
+      1.9623,
+      1.85,
+      1.15153
+     ]
+    },
+    "bbox_blender_zup": {
+     "size_xyz": [
+      1.9623,
+      1.15153,
+      1.85
+     ],
+     "min_xyz": [
+      -0.98115,
+      -0.57577,
+      -0.0
+     ],
+     "max_xyz": [
+      0.98115,
+      0.57577,
+      1.85
+     ]
+    },
+    "attributes": [
+     "NORMAL",
+     "POSITION",
+     "TEXCOORD_0"
+    ],
+    "primitives_without_uv": 2,
+    "textured_primitives_missing_uv": 0
+   }
+  }
+ },
+ "checks": {
+  "astronaut": {
+   "bbox_delta_m_le_0.02": true,
+   "bbox_delta_m": 0.00451,
+   "materials_same": true,
+   "material_params_same": true,
+   "node_transforms_same": true,
+   "node_names_same": true,
+   "has_normals_all": true,
+   "textured_uv_present": true,
+   "uv_missing_count_before_after": [
+    42,
+    94
+   ]
+  },
+  "sol_rover": {
+   "bbox_delta_m_le_0.02": true,
+   "bbox_delta_m": 0.0,
+   "materials_same": true,
+   "material_params_same": true,
+   "node_transforms_same": true,
+   "node_names_same": true,
+   "has_normals_all": true,
+   "textured_uv_present": true,
+   "uv_missing_count_before_after": [
+    24,
+    24
+   ]
+  },
+  "starship_stack": {
+   "bbox_delta_m_le_0.02": true,
+   "bbox_delta_m": 0.0,
+   "materials_same": true,
+   "material_params_same": true,
+   "node_transforms_same": true,
+   "node_names_same": true,
+   "has_normals_all": true,
+   "textured_uv_present": true,
+   "uv_missing_count_before_after": [
+    63,
+    63
+   ]
+  },
+  "drum_crate": {
+   "bbox_delta_m_le_0.02": true,
+   "bbox_delta_m": 0.0,
+   "materials_same": true,
+   "material_params_same": true,
+   "node_transforms_same": true,
+   "node_names_same": true,
+   "has_normals_all": true,
+   "textured_uv_present": true,
+   "uv_missing_count_before_after": [
+    0,
+    2
+   ],
+   "drum_prims_without_uv_before_after": [
+    0,
+    2
+   ]
+  }
+ },
+ "pass": true
+}

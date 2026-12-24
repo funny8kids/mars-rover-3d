@@ -1,0 +1,83 @@
+{
+ "threeq": {
+  "pixels": [
+   700,
+   860
+  ],
+  "bytes": 665614,
+  "mean_lum": 0.2962,
+  "p50": 0.2989,
+  "p99": 0.8159,
+  "clipped_px": 0,
+  "warm_pct": 1.51,
+  "cyan_pct": 0.024,
+  "bright_pct": 2.97,
+  "nonblank": true,
+  "silhouette": {
+   "x": [
+    0.14,
+    0.89
+   ],
+   "y": [
+    0.33,
+    0.74
+   ],
+   "area_pct": 15.6,
+   "touches_edge": false
+  }
+ },
+ "low34": {
+  "pixels": [
+   700,
+   860
+  ],
+  "bytes": 643183,
+  "mean_lum": 0.2803,
+  "p50": 0.2389,
+  "p99": 0.7882,
+  "clipped_px": 2,
+  "warm_pct": 1.17,
+  "cyan_pct": 0.011,
+  "bright_pct": 1.6,
+  "nonblank": true,
+  "silhouette": {
+   "x": [
+    0.13,
+    0.9
+   ],
+   "y": [
+    0.36,
+    0.68
+   ],
+   "area_pct": 13.2,
+   "touches_edge": false
+  }
+ },
+ "back": {
+  "pixels": [
+   700,
+   860
+  ],
+  "bytes": 691899,
+  "mean_lum": 0.3016,
+  "p50": 0.3031,
+  "p99": 0.7263,
+  "clipped_px": 1,
+  "warm_pct": 2.52,
+  "cyan_pct": 0.149,
+  "bright_pct": 0.68,
+  "nonblank": true,
+  "silhouette": {
+   "x": [
+    0.15,
+    0.9
+   ],
+   "y": [
+    0.37,
+    0.75
+   ],
+   "area_pct": 15.5,
+   "touches_edge": false
+  }
+ }
+}

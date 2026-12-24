@@ -1,0 +1,5 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+overhead_crane        cc0_hero        22780   30000   2107    5.5   512    7  PASS
+overhead_crane_lod1   prop_kit         5444   25000   1485    5.2   512    6  PASS
+
+SUMMARY assets=2 pass=2 fail=0  (exit 0)

@@ -1,0 +1,25 @@
+suite,tier,command,covers,runtime_budget,pass_gate,existing_asset,status
+F01,fast,node tools/qa/validate.mjs --all,"day cards, beats, templates, refs, budgets, similarity, telemetry whitelist",<5 s,0 errors; injected-fault selftest 16/16,new,slice P0
+F02,fast,node tools/qa/i18n.mjs,"tr()/t() literal coverage, EN map, duplicates, placeholders, CJK in EN",<5 s,new missing=0; legacy allowlist never grows (start 20 missing / 4 dup),src/i18n.js + new parser,slice P0
+F03,fast,node tools/qa/snapshot.mjs,"contracts makeOffers 21 sols x 3 seeds, dispatch offers, freight score",<5 s,golden hash equal; Node vs Chromium hash equal,src/contracts.js export + tools/sol/orders.mjs pattern,slice P0
+F04,fast,node tools/sol/orders.mjs && node tools/sol/flight.mjs,"dispatch 28-order rules, lap/ghost isolation, launch timeline 15-144 fps",<3 s,PASS lines; exit 0,existing,reuse
+F05,fast,node tools/qa/save.mjs,"14 save keys registry, v1/v2 fixtures -> v3, corrupt payload rejection",<2 s,migrate idempotent; bad payload rejected with code,new (src/persistence.js),slice P0 / stretch
+F06,fast,node tools/anchor-hash.mjs --selftest && node tools/code-digest.mjs src/main.js,comment-invariant evidence anchors,<2 s,ANCHOR_MATCH / selftest exit 0,existing,reuse
+F07,release,node tools/primitive_census.mjs --check && node tools/audit_double_sided.mjs --check && python3 tools/build_fonts.py --check,source-level gates already wired to sync_dist.sh,<30 s,exit 0,existing,reuse
+F08,release,python3 tools/glb-orphan-scan.py && python3 tools/glb-owner-census.py,GLB orphan list / writer ownership,<30 s,"ratchet: allowlist may only shrink; reuse d13 art_baseline.txt/loaded_files.txt (142 GLB, 51 root / 86.79 MB; 41 loaded; 10 root unloaded)",existing,needs baseline allowlist
+E01,e2e,node tools/sol/drive.mjs,"full campaign, both vehicles, deterministic 1/30 stepping",3-6 min,"mission=4, landed, separated, 0 stall, 0 page errors",existing,nightly / release
+E02,e2e,node tools/sol/drive.mjs <0..7>,"3 trials x 2 vehicles, 3 freight, night shift, rescue (track 7); circuit (track 8) entered via windows.mjs:83-92 until drive.mjs gains track 8",1-4 min each,per-track asserts in drive.mjs:85-101,existing,nightly
+E03,e2e,node tools/sol/motor.mjs,"garage switch, shift borrow/return, cancel restores vehicle",~1 min,PASS motor,existing,nightly
+E04,e2e,node tools/sol/pit.mjs,"4 stamps, aurora, 960x600 menu, EN, 6-pocket x 2 vehicles x 8 headings",~2 min,"PASS stamp, reward, small layout, pocket exits",existing,nightly
+E05,e2e,node tools/sol/extras.mjs,"freight timeout/retry, 6 letters, inbox, paint, resume save",~2 min,PASS extras,existing,nightly
+E06,e2e,node tools/sol/windows.mjs,"packaged Electron: 3 boots, offline reload, flight stereo, no __RSB",~3 min,PASS offline & reload; !window.__RSB,existing,release only (Windows)
+E07,e2e,node tools/sound/check.mjs <url> [game],"audio worklet bus levels, mute, pause",~1 min,PASS thresholds in script,existing,release
+E08,e2e,node tools/qa/slice_smoke.mjs,"15-min slice beat sheet, telemetry export, zh/en, zero errors",<=5 min wall,all beat_complete + 13 slice events + save roundtrip,new (reuses tools/sol/browser.mjs),slice P0
+E09,e2e,node tools/qa/e2e.mjs --matrix,zh/en x 1920x1080/1280x720/960x600 x std/hi subset,<=30 min,100% pass; summary.json artifacts,new orchestrator,alpha P1
+P01,perf,node tools/qa/perf.mjs (wraps tools/cdp-frame-cost.mjs),pinned-camera fps / draws / boot_ms,2-5 min,within 10% of baseline JSON; std 1080p median >=55 fps,existing probe + new baseline,alpha P1
+P02,perf,node tools/cdp-tour-audit.mjs <url> 9334 300 10,"300 s continuous drive, fps min, stuck, penetration",5+ min,"fps min >=55, stuck=0, penetration=0 (see docs/VERIFICATION.md)",existing,nightly
+R01,release,python3 tools/sol/check_store.py,10 screenshots + 10 capsule image dimensions/decode,<30 s,PASS lines,existing,release
+R02,release,python3 tools/sol/check_trailer.py,"1080 frames, cuts, no adjacent repeats",<60 s,PASS 36 s at 30 fps,existing,release
+R03,release,python3 tools/sol/pack.py RedStarbase-Win64 Steam,zip re-read SHA-256 for every member,<2 min,PASS + SHA256SUMS.txt,existing,release
+T01,manual,"blind test script from d5 (8 questions, 8-12 players)","comprehension, fantasy, fun, would-continue",45 min/player,thresholds per d5; telemetry export cross-check,new,slice P0
+T02,manual,"content review: 7-day sample, 10 contracts, l10n spot check","canned-feel, tone, factual consistency",2 h/review,reviewer score >=4/5; no duplicate briefs,new,alpha/beta

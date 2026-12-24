@@ -1,0 +1,790 @@
+{
+ "tool": "audit_crane.py (glb_art_audit.asset_stub + budgets_3a.json gates)",
+ "before": {
+  "file": "overhead_crane.glb",
+  "path": "public/assets/overhead_crane.glb",
+  "bytes": 7328244,
+  "bytes_mb": 7.328,
+  "bytes_mib": 6.989,
+  "sha256": "a946f89937e1bc47791877675cce6f5af459c673db8f4a841d77b28bc92cd229",
+  "tris": 89964,
+  "verts": 77576,
+  "primitives": 5,
+  "draw_calls_est": 5,
+  "images": 6,
+  "image_bytes": 4300284,
+  "tex_raw_mb": 25.166,
+  "max_res": 1024,
+  "geo_bytes": 3022216,
+  "geo_mb": 3.022,
+  "materials": [
+   "overhead_crane_trim",
+   "overhead_crane"
+  ],
+  "material_count": 2,
+  "mesh_nodes": [
+   "overhead_crane_rails",
+   "overhead_crane_winch",
+   "overhead_crane"
+  ],
+  "mesh_count": 3,
+  "bbox_gltf": {
+   "min": [
+    -6.2458,
+    -3.9131,
+    -0.9552
+   ],
+   "max": [
+    6.2458,
+    1.2195,
+    3.0448
+   ],
+   "size": [
+    12.4917,
+    5.1326,
+    4.0
+   ]
+  },
+  "bbox_blender": {
+   "min": [
+    -6.2458,
+    -3.0448,
+    -3.9131
+   ],
+   "max": [
+    6.2458,
+    0.9552,
+    1.2195
+   ],
+   "size": [
+    12.4917,
+    4.0,
+    5.1326
+   ]
+  },
+  "images_detail": [
+   {
+    "name": "overhead_crane_trim_nor_gl",
+    "w": 1024,
+    "h": 1024,
+    "fmt": "jpg",
+    "bytes": 799724
+   },
+   {
+    "name": "overhead_crane_trim_diff",
+    "w": 1024,
+    "h": 1024,
+    "fmt": "jpg",
+    "bytes": 519408
+   },
+   {
+    "name": "overhead_crane_trim_metal-overhead_crane_trim_rough",
+    "w": 1024,
+    "h": 1024,
+    "fmt": "jpg",
+    "bytes": 759873
+   },
+   {
+    "name": "overhead_crane_nor_gl",
+    "w": 1024,
+    "h": 1024,
+    "fmt": "jpg",
+    "bytes": 819830
+   },
+   {
+    "name": "overhead_crane_diff",
+    "w": 1024,
+    "h": 1024,
+    "fmt": "jpg",
+    "bytes": 630084
+   },
+   {
+    "name": "overhead_crane_metal-overhead_crane_rough",
+    "w": 1024,
+    "h": 1024,
+    "fmt": "jpg",
+    "bytes": 771365
+   }
+  ],
+  "shells": [
+   {
+    "node": "overhead_crane_rails",
+    "material": "overhead_crane_trim",
+    "tris": 56,
+    "boundary_edges": 56,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "overhead_crane_winch",
+    "material": "overhead_crane_trim",
+    "tris": 13373,
+    "boundary_edges": 817,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "overhead_crane_winch",
+    "material": "overhead_crane",
+    "tris": 26911,
+    "boundary_edges": 2843,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "overhead_crane",
+    "material": "overhead_crane_trim",
+    "tris": 18468,
+    "boundary_edges": 648,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "overhead_crane",
+    "material": "overhead_crane",
+    "tris": 31156,
+    "boundary_edges": 3804,
+    "nonmanifold_edges": 0
+   }
+  ],
+  "boundary_edges_total": 8168,
+  "nonmanifold_edges_total": 0
+ },
+ "after_lod0": {
+  "file": "overhead_crane.glb",
+  "path": "docs/g0a-refs/m16/out/overhead_crane.glb",
+  "bytes": 2157616,
+  "bytes_mb": 2.158,
+  "bytes_mib": 2.058,
+  "sha256": "90274fcb8a4c67eb49ff6e84452ee9696b87c766ce13d505797c54d74c3e0d95",
+  "tris": 22780,
+  "verts": 23472,
+  "primitives": 7,
+  "draw_calls_est": 7,
+  "images": 6,
+  "image_bytes": 1355574,
+  "tex_raw_mb": 5.505,
+  "max_res": 512,
+  "geo_bytes": 794136,
+  "geo_mb": 0.794,
+  "materials": [
+   "crane_decal",
+   "crane_hazard",
+   "crane_rubber",
+   "crane_steel",
+   "light_amber",
+   "overhead_crane",
+   "overhead_crane_trim"
+  ],
+  "material_count": 7,
+  "mesh_nodes": [
+   "crane_crane_decal",
+   "crane_crane_hazard",
+   "crane_crane_rubber",
+   "crane_crane_steel",
+   "crane_light_amber",
+   "crane_overhead_crane",
+   "crane_overhead_crane_trim"
+  ],
+  "mesh_count": 7,
+  "bbox_gltf": {
+   "min": [
+    -6.245,
+    -3.91,
+    -2.0
+   ],
+   "max": [
+    6.245,
+    1.22,
+    2.0
+   ],
+   "size": [
+    12.49,
+    5.13,
+    4.0
+   ]
+  },
+  "bbox_blender": {
+   "min": [
+    -6.245,
+    -2.0,
+    -3.91
+   ],
+   "max": [
+    6.245,
+    2.0,
+    1.22
+   ],
+   "size": [
+    12.49,
+    4.0,
+    5.13
+   ]
+  },
+  "images_detail": [
+   {
+    "name": "crane_decal",
+    "w": 512,
+    "h": 128,
+    "fmt": "png",
+    "bytes": 59917
+   },
+   {
+    "name": "truss_nrm",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 258948
+   },
+   {
+    "name": "truss_col",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 263077
+   },
+   {
+    "name": "paint_rgh",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 235406
+   },
+   {
+    "name": "trim_nrm",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 280495
+   },
+   {
+    "name": "trim_col",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 257731
+   }
+  ],
+  "shells": [
+   {
+    "node": "crane_crane_decal",
+    "material": "crane_decal",
+    "tris": 24,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_crane_hazard",
+    "material": "crane_hazard",
+    "tris": 648,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_crane_rubber",
+    "material": "crane_rubber",
+    "tris": 1908,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_crane_steel",
+    "material": "crane_steel",
+    "tris": 11068,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_light_amber",
+    "material": "light_amber",
+    "tris": 188,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_overhead_crane",
+    "material": "overhead_crane",
+    "tris": 4504,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_overhead_crane_trim",
+    "material": "overhead_crane_trim",
+    "tris": 4440,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  ],
+  "boundary_edges_total": 0,
+  "nonmanifold_edges_total": 0
+ },
+ "after_lod1": {
+  "file": "overhead_crane_lod1.glb",
+  "path": "docs/g0a-refs/m16/out/overhead_crane_lod1.glb",
+  "bytes": 1520704,
+  "bytes_mb": 1.521,
+  "bytes_mib": 1.45,
+  "sha256": "c6a78a0aaaa4344c20d07fed973cfb4af14628a167d016b8d40fcaa9625b6e3f",
+  "tris": 5444,
+  "verts": 6468,
+  "primitives": 6,
+  "draw_calls_est": 6,
+  "images": 5,
+  "image_bytes": 1295657,
+  "tex_raw_mb": 5.243,
+  "max_res": 512,
+  "geo_bytes": 218264,
+  "geo_mb": 0.218,
+  "materials": [
+   "crane_hazard",
+   "crane_rubber",
+   "crane_steel",
+   "light_amber",
+   "overhead_crane",
+   "overhead_crane_trim"
+  ],
+  "material_count": 6,
+  "mesh_nodes": [
+   "crane_crane_hazard",
+   "crane_crane_rubber",
+   "crane_crane_steel",
+   "crane_light_amber",
+   "crane_overhead_crane",
+   "crane_overhead_crane_trim"
+  ],
+  "mesh_count": 6,
+  "bbox_gltf": {
+   "min": [
+    -6.245,
+    -3.91,
+    -2.0
+   ],
+   "max": [
+    6.245,
+    1.22,
+    2.0
+   ],
+   "size": [
+    12.49,
+    5.13,
+    4.0
+   ]
+  },
+  "bbox_blender": {
+   "min": [
+    -6.245,
+    -2.0,
+    -3.91
+   ],
+   "max": [
+    6.245,
+    2.0,
+    1.22
+   ],
+   "size": [
+    12.49,
+    4.0,
+    5.13
+   ]
+  },
+  "images_detail": [
+   {
+    "name": "truss_nrm",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 258948
+   },
+   {
+    "name": "truss_col",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 263077
+   },
+   {
+    "name": "paint_rgh",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 235406
+   },
+   {
+    "name": "trim_nrm",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 280495
+   },
+   {
+    "name": "trim_col",
+    "w": 512,
+    "h": 512,
+    "fmt": "png",
+    "bytes": 257731
+   }
+  ],
+  "shells": [
+   {
+    "node": "crane_crane_hazard",
+    "material": "crane_hazard",
+    "tris": 224,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_crane_rubber",
+    "material": "crane_rubber",
+    "tris": 176,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_crane_steel",
+    "material": "crane_steel",
+    "tris": 2804,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_light_amber",
+    "material": "light_amber",
+    "tris": 176,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_overhead_crane",
+    "material": "overhead_crane",
+    "tris": 1528,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   },
+   {
+    "node": "crane_overhead_crane_trim",
+    "material": "overhead_crane_trim",
+    "tris": 536,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0
+   }
+  ],
+  "boundary_edges_total": 0,
+  "nonmanifold_edges_total": 0
+ },
+ "delta": {
+  "tris": -67184,
+  "tris_pct": -74.7,
+  "bytes_mb": -5.17,
+  "tex_raw_mb": -19.661,
+  "verts": -54104,
+  "materials": 5
+ },
+ "lod1_ratio_tris": 0.239,
+ "lod1_gate": {
+  "pass_": true,
+  "limit_40pct": 0.4,
+  "ratio_0_3": 0.3
+ },
+ "gates_lod0": {
+  "pass_": true,
+  "violations": [],
+  "gates": {
+   "cc0_hero": {
+    "maxTris": 30000,
+    "maxVerts": 40000,
+    "maxKB": 5120,
+    "maxResPx": 1024,
+    "maxMats": 8,
+    "maxImgMB": 6
+   },
+   "a5": {
+    "max_tris": 42000,
+    "max_bytes": 4194304,
+    "max_tex_raw_mb": 6.0
+   },
+   "landmark_reference": {
+    "maxTris": 45000,
+    "maxVerts": 70000,
+    "maxKB": 6144,
+    "maxResPx": 1024,
+    "maxMats": 16,
+    "maxImgMB": 8
+   }
+  }
+ },
+ "gates_lod1": {
+  "pass_": true,
+  "violations": [],
+  "gates": {
+   "cc0_hero": {
+    "maxTris": 30000,
+    "maxVerts": 40000,
+    "maxKB": 5120,
+    "maxResPx": 1024,
+    "maxMats": 8,
+    "maxImgMB": 6
+   },
+   "a5": {
+    "max_tris": 42000,
+    "max_bytes": 4194304,
+    "max_tex_raw_mb": 6.0
+   },
+   "landmark_reference": {
+    "maxTris": 45000,
+    "maxVerts": 70000,
+    "maxKB": 6144,
+    "maxResPx": 1024,
+    "maxMats": 16,
+    "maxImgMB": 8
+   }
+  }
+ },
+ "silhouette_iou": {
+  "recentre_shift": {
+   "old_gltf": [
+    0.0,
+    0.0,
+    1.0448
+   ],
+   "new_gltf": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "front": {
+   "iou": 0.7086,
+   "old_area_px": 26253,
+   "new_area_px": 32053,
+   "area_ratio_new_over_old": 1.2209,
+   "old_only_frac": 0.0607,
+   "new_only_frac": 0.2307,
+   "grid": [
+    480,
+    197
+   ],
+   "bands_old_new": [
+    [
+     0.1346,
+     0.5016
+    ],
+    [
+     0.9275,
+     0.9979
+    ],
+    [
+     0.8874,
+     0.957
+    ],
+    [
+     0.4044,
+     0.4426
+    ],
+    [
+     0.4598,
+     0.4564
+    ],
+    [
+     0.2465,
+     0.3191
+    ],
+    [
+     0.1221,
+     0.1904
+    ],
+    [
+     0.0233,
+     0.0993
+    ],
+    [
+     0.0217,
+     0.0124
+    ],
+    [
+     0.0521,
+     0.0545
+    ],
+    [
+     0.0212,
+     0.0305
+    ],
+    [
+     0.0271,
+     0.0132
+    ]
+   ],
+   "bbox": [
+    -6.246,
+    6.246,
+    -3.913,
+    1.22
+   ]
+  },
+  "side": {
+   "iou": 0.4883,
+   "old_area_px": 95813,
+   "new_area_px": 132800,
+   "area_ratio_new_over_old": 1.386,
+   "old_only_frac": 0.1355,
+   "new_only_frac": 0.3763,
+   "grid": [
+    480,
+    616
+   ],
+   "bands_old_new": [
+    [
+     0.2647,
+     0.5499
+    ],
+    [
+     0.4624,
+     0.7208
+    ],
+    [
+     0.5142,
+     0.7647
+    ],
+    [
+     0.6936,
+     0.9979
+    ],
+    [
+     0.762,
+     0.8915
+    ],
+    [
+     0.4315,
+     0.494
+    ],
+    [
+     0.3501,
+     0.4801
+    ],
+    [
+     0.1349,
+     0.3107
+    ],
+    [
+     0.0734,
+     0.0212
+    ],
+    [
+     0.1308,
+     0.0593
+    ],
+    [
+     0.0483,
+     0.0469
+    ],
+    [
+     0.0277,
+     0.0617
+    ]
+   ],
+   "bbox": [
+    -2.0,
+    2.0,
+    -3.913,
+    1.22
+   ]
+  },
+  "top": {
+   "iou": 0.2328,
+   "old_area_px": 18073,
+   "new_area_px": 39964,
+   "area_ratio_new_over_old": 2.2113,
+   "old_only_frac": 0.1511,
+   "new_only_frac": 0.6161,
+   "grid": [
+    480,
+    154
+   ],
+   "bands_old_new": [
+    [
+     0.0437,
+     0.0458
+    ],
+    [
+     0.0437,
+     0.7189
+    ],
+    [
+     0.0437,
+     0.9643
+    ],
+    [
+     0.0437,
+     0.9704
+    ],
+    [
+     0.0437,
+     0.6139
+    ],
+    [
+     0.0563,
+     0.6062
+    ],
+    [
+     0.1913,
+     0.6062
+    ],
+    [
+     0.2769,
+     0.6139
+    ],
+    [
+     0.8772,
+     0.9704
+    ],
+    [
+     0.9761,
+     0.1875
+    ],
+    [
+     0.274,
+     0.1147
+    ],
+    [
+     0.0437,
+     0.0423
+    ]
+   ],
+   "bbox": [
+    -6.246,
+    6.246,
+    -2.0,
+    2.0
+   ]
+  }
+ },
+ "carryon_portal_parity": {
+  "old": {
+   "half_span": 6.2458,
+   "scale_cs": 0.7711,
+   "crown_world_y": 10.8102,
+   "hook_clearance_world_y": 6.8526,
+   "world_span_x": 9.632,
+   "world_extent_z": 3.0843
+  },
+  "new_lod0": {
+   "half_span": 6.245,
+   "scale_cs": 0.7712,
+   "crown_world_y": 10.8102,
+   "hook_clearance_world_y": 6.8541,
+   "world_span_x": 9.632,
+   "world_extent_z": 3.0847
+  },
+  "delta": {
+   "half_span": -0.0008,
+   "scale_cs": 0.0001,
+   "crown_world_y": 0.0,
+   "hook_clearance_world_y": 0.0015,
+   "world_span_x": 0.0
+  },
+  "host": {
+   "file": "public/assets/gantry_service.glb",
+   "max_y": 12.57,
+   "s": 0.86,
+   "column_line": 5.6
+  },
+  "source": "src/world/props.js:1005-1022 carryOnPortal + :2009 call; GANTRY_FEET :998"
+ },
+ "verdict": "PASS"
+}

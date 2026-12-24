@@ -1,0 +1,65 @@
+{
+ "building_kit": {
+  "match": "^(sol_districts|sol_outposts)$",
+  "maxTris": 70000,
+  "maxVerts": 130000,
+  "maxKB": 4096,
+  "maxResPx": 0,
+  "maxMats": 24,
+  "maxImgMB": 0
+ },
+ "landmark": {
+  "match": "^(starship_stack|sol_tower|gantry_service|watch_deck|spaceport_gate|habitat_dome|greenhouse|cryo_tank|lox_stand|hub_plaza|reactor_tap|feeder_pillar|lander|gantry_service)$",
+  "maxTris": 45000,
+  "maxVerts": 70000,
+  "maxKB": 6144,
+  "maxResPx": 1024,
+  "maxMats": 16,
+  "maxImgMB": 8
+ },
+ "cc0_hero": {
+  "match": "^(overhead_crane|pipe_kit|portable_generator)$",
+  "maxTris": 30000,
+  "maxVerts": 40000,
+  "maxKB": 5120,
+  "maxResPx": 1024,
+  "maxMats": 8,
+  "maxImgMB": 6
+ },
+ "vehicle": {
+  "match": "^(sol_rover|sol_truck|crew_rover|roadster|drone|sol_kite|sol_kestrel)$",
+  "maxTris": 45000,
+  "maxVerts": 55000,
+  "maxKB": 4096,
+  "maxResPx": 1024,
+  "maxMats": 16,
+  "maxImgMB": 6
+ },
+ "npc": {
+  "match": "^(astronaut|optimus_bot)$",
+  "maxTris": 12000,
+  "maxVerts": 18000,
+  "maxKB": 2048,
+  "maxResPx": 1024,
+  "maxMats": 8,
+  "maxImgMB": 4
+ },
+ "small_prop": {
+  "match": "^(lamp|crystal|beacon_kit|barrier_kit|hazard_sign|telemetry_board|comm_dish|flag_mast|flag_cloth|site_kit|drum_crate|telescope|teleport_pad|rim_rock|feeder_pillar)$",
+  "maxTris": 25000,
+  "maxVerts": 30000,
+  "maxKB": 3072,
+  "maxResPx": 1024,
+  "maxMats": 8,
+  "maxImgMB": 6
+ },
+ "prop_kit": {
+  "match": ".*",
+  "maxTris": 25000,
+  "maxVerts": 30000,
+  "maxKB": 3072,
+  "maxResPx": 1024,
+  "maxMats": 12,
+  "maxImgMB": 6
+ }
+}

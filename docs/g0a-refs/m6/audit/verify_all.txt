@@ -1,0 +1,49 @@
+### cwd: /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6
+### python3 build_sign_atlas.py
+GLYPH_AUDIT strings=59 unique_chars=130 missing=0 notdef_collisions=0 negative_probe_raises=True zero_notdef=True
+ATLAS_OK /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/atlas/signs_atlas_2048.png 3557571 bytes sha256 74cf67ceea8e0252
+MANIFEST /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/atlas/signs_atlas_manifest.json entries 9 hardware 6
+rc=0
+### python3 make_crops.py
+CROP storm_l1_full_zh_x2 1024x512 463719 bytes
+rc=0
+### python3 audit_a3.py
+A3 SIGNS AUDIT — before (runtime canvas) vs after (atlas + GLB)
+before: 6 frontages -> 12 canvas textures, 12 materials, 18 meshes/draws, 4.915 MB raw RGBA, 0 GLB, unlit
+sign_panel.glb     sign_prefab tris=  2520 verts=  5092 KB=3649.6 draws=1 mats=1(sign_panel) img=2048x2048 rawRGBA=16.78MB png=3557571 emissive=True sameMap=True doubleSided=False uvInside=True -> PASS 
+sign_panel_en.glb  sign_prefab tris=  2520 verts=  5092 KB=3649.6 draws=1 mats=1(sign_panel) img=2048x2048 rawRGBA=16.78MB png=3557571 emissive=True sameMap=True doubleSided=False uvInside=True -> PASS 
+storm_panel.glb    sign_prefab tris=  2520 verts=  5096 KB=3649.7 draws=1 mats=1(sign_panel) img=2048x2048 rawRGBA=16.78MB png=3557571 emissive=True sameMap=True doubleSided=False uvInside=True -> PASS 
+signs_kit.glb      sign_kit    tris= 24380 verts= 49248 KB=5157.5 draws=1 mats=1(sign_panel) img=2048x2048 rawRGBA=16.78MB png=3557571 emissive=True sameMap=True doubleSided=False uvInside=True -> PASS 
+zh/en switch: differ_bytes=16 only_uv_changed=True index_identical=True (0 reload proof)
+OVERALL PASS
+rc=0
+### python3 check_previews.py
+PREVIEW_GATES {"all_700x860": true, "all_non_blank": true, "night_clip250_max_pct": 0.0, "night_clip_le_0_5": true, "orientation_ok": true}
+PREVIEWS_OK
+rc=0
+### python3 test_a3.py
+rc=0
+
+SUMMARY checks=207 pass=207 fail=0
+A3_TESTS_PASS
+### stock art_budget_check (A3 P0 class)
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+sign_panel            sign_prefab      2520   25000   3650   16.8  2048    1  PASS
+sign_panel_en         sign_prefab      2520   25000   3650   16.8  2048    1  PASS
+storm_panel           sign_prefab      2520   25000   3650   16.8  2048    1  PASS
+signs_kit             sign_kit        24380   45000   5158   16.8  2048    1  PASS
+
+SUMMARY assets=4 pass=4 fail=0  (exit 0)
+rc=0
+### stock art_budget_check (default classes -> expected FAIL, no sign class)
+
+SUMMARY assets=4 pass=0 fail=4  (exit 1)
+rc=1
+### sha256sum out/*.glb + atlas
+1955fec29496368f7cfaf24df6e387e69cbd29b1b1e359b03e12b744694bebf8  out/sign_panel.glb
+b49d292b4c840674a871118a4691188ef40a5bc9119f43aba8782dc1f836abb7  out/sign_panel_en.glb
+f3e393b465cbe96c4a5216c465577885e7b89a38af977e8f4b21f5a816d0f6e7  out/signs_kit.glb
+84b00122effe9b5fb71fa7f5fa2962342711f3a6b8d6f36ad8c1059738ed5ade  out/storm_panel.glb
+74cf67ceea8e0252af4b84d38e5fe49de125a8845abf93d37a0297b8dc0eed68  atlas/signs_atlas_2048.png
+fa6884b48dd274e4a26d842d425c4270e175cd60613ea0a8fd2edb5451f2114a  atlas/glyph_audit.json
+86edf5dd5c0c28c532c4977006c115fa8db7f553df8807d66d665717cbc8e36c  atlas/signs_atlas_manifest.json

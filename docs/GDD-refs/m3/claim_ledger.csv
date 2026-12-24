@@ -1,0 +1,54 @@
+id,section,claim_zh,evidence,evidence_type,status,acceptance_or_check,owner_direction
+CL-01,§1.2,1.4.0 基线：version 1.4.0；three ^0.169.0；electron ^45.2.1,"package.json:3,9-13",源码,✅ 已核验,verify_claims.py C01,方向13
+CL-02,§1.2,"可驾驶圆盘 RIM.face=240 m → π·240² = 180,956 m² = 0.181 km²",src/config.js:45 + 算式,源码+算式,✅ 已核验,C03,方向7
+CL-03,§1.2,ISLAND.radius=246；RIM face 240.0；RIM tall 8.5,"src/config.js:33,43-52",源码,✅ 已核验,C02,方向7
+CL-04,§1.2,"外环 RING=175 → 2π·175=1,099.6 m≈1.1 km；4 SITES；4 PODS；3 LANDMARKS","src/world/frontierPlan.js:2,4-17",源码+算式,✅ 已核验,C04/C16,方向7
+CL-05,§1.2,ZONES 12 项；teleport:true 7 → GRID_COUNT=6,src/config.js:54-71；src/main.js:90,源码,✅ 已核验,C05,方向2/7
+CL-06,§1.2,主线 4 步：grid → leak → samples → watch,src/main.js:96-101,源码,✅ 已核验,C06a,方向14
+CL-07,§1.2,"3 道阀门：tune(dt,'valve',true) 小游戏",src/main.js:2222,源码,✅ 已核验,C06c,方向14
+CL-08,§1.2,4 颗晶体：missions[2].total = 4,src/main.js:331,源码,✅ 已核验,C06b,方向14
+CL-09,§1.2,物理：G=3.71；MAX_SPEED=32；RHO=0.020；CD_A=1.9；MASS=260；子步 1/120 s,"src/vehicle/physics.js:3,4,16-18,70",源码,✅ 已核验,C07,方向4
+CL-10,§1.3,两车差异：T–8 vs RD-06 极速 +18.75%、驱动 +18.66%、yaw −19.9%、grip −14%,"src/vehicle/physics.js:112,119,146,152 + 算式",源码+算式,✅ 已核验,C07k,方向4
+CL-11,§1.2,6 个城区升级（launch/habitat/science/motor/industry/comms）,src/expedition.js:5-12,源码,✅ 已核验,C12a,方向4
+CL-12,§1.2,3 条计时赛（环站短道/暮色折返/极夜穿越）+ 金银铜 par,src/expedition.js:49-56,源码,✅ 已核验,C12b,方向4/6
+CL-13,§1.3,昼夜循环 dayLength=300 s；1 Sol = 300 s（合同轮换同周期）,src/world/environment.js:29；src/contracts.js:9,源码,✅ 已核验,C08,方向2/3
+CL-14,§1.3,"风暴常量：calm[140,230]/watch 42/peak 26/aftermath 55；LEAD 21 / TAIL 27 m/s；SPAWN 320；BAND 46；FACE_AT_LAUNCH 150；WATCH_CREEP 2.95",src/world/storm.js:23-37,源码,✅ 已核验,C09,方向3
+CL-15,§1.3,StormField：class/outlook/advance/local/eta/createStormWall/placeStormWall,"src/world/storm.js:41,185,226,337,350,393,547",源码,✅ 已核验,C09,方向3
+CL-16,§1.3,weatherLabel：风暴倒计时/逼近/前沿/过境/暴后降尘/阵列积尘% 写入 HUD,src/main.js:1192-1214,源码,✅ 已核验,C09l,方向3/10
+CL-17,§1.2,风暴事件周期 = 140–230 + 42 + 26 + 55 = 263–353 s,src/world/storm.js:23 + 算式,算式,✅ 已核验,C09m,方向3/5
+CL-18,§1.2,合同：4 模板 420/520/600/760 + sol×18；SOL=300；每 Sol 4 选 3 offer,"src/contracts.js:9,26-78",源码,✅ 已核验,C11,方向6
+CL-19,§1.2,货运：3 deliveries limit 95/108/125 + 深井 112 + 风暴 138；撞击损伤 −(impact−2)×2（易碎×4）,src/deliveries.js:5-47,源码,✅ 已核验,C13,方向6
+CL-20,§1.2,夜班：120 s；4 站 A–D；卸货 0.85 s；首轮四站 +8 s；连击 +25 最多 +125,"src/dispatch.js:5-15,28,44-66",源码,✅ 已核验,C14,方向6
+CL-21,§1.2,救援 4 次（SAR n/4）limit 150 +12 s/站、radius 8.5；赤峡环线 32 门,"src/frontier.js:27-43,90",源码,✅ 已核验,C15,方向6
+CL-22,§1.2,8 套涂装（初航/极冰/绯樱/闪电/日蚀/夜航/极光/搜救队）,src/vehicle/livery.js:3-38,源码,✅ 已核验,C18,方向4
+CL-23,§1.3,6 封信 = 6 坐标 + 6 署名（乔/莫/米拉/林/安/叶）+ 6 件具体小事；rsb.mail 位掩码,src/ui/letters.js:7-21,源码,✅ 已核验,C17,方向8
+CL-24,§1.2,发射：22 事件、15 章、176 s = 2:56；1:1 模式 65:57,src/fx/launch.js:5-34；docs/Afterglow-release.md:34,源码+文档,✅ 已核验,C19/C34,方向8/11
+CL-25,§1.2,"发布数字：主线 280/279 s；计时赛 20.5–42.8 s；夜班 128 s 22 单 3799 分；23 镜位 5,280 帧；22 事件；65:57","docs/Afterglow-release.md:11,34,46-54",文档,✅ 已核验,C20,全体
+CL-26,§1.2,soak：859 样本、0 穿透、峰值 16.0 m/s、姿态 0 越限、SOAK VERDICT PASS,docs/VERIFICATION.md:127-129,文档,✅ 已核验,C21,方向4/13
+CL-27,§1.6,RTX 5060 Laptop 1080p 高质量：130/151/75 fps，发射段 165 fps,docs/Afterglow-release.md:54,文档,✅ 已核验,C20b,方向13
+CL-28,§1.6,诚实下界：AMD Radeon 610M 核显 高质量 22–27 fps 并触发自动降档,README.md:196,文档,✅ 已核验,C33,方向13
+CL-29,§1.2,"规模：src 65 JS 文件 23,566 行（splitlines；wc 23,631）；tools 顶层 97 文件=94 脚本（55 mjs+25 js+14 py）+ tools/sol 25 + logs 240；public/assets 166 文件 90.25 MB：递归 142 GLB/87.8 MB，顶层 51 GLB/86.79 MB，运行时加载 41 根=81.81 MB/933,679 tris/209 图/198 材质名，10 根未加载（4.98 MB/156,640 tris）；7 张截图",磁盘扫描 + m14 审计 + m15 口径,扫描,✅ 已核验,C22–C24,方向12/13
+CL-30,§1.2,14 个存档/偏好键：12 个 rsb.* + rsb_lang + rsb_muted（仅 5 个有版本号，m15）,src/**/*.js 扫描（C28/C38）,扫描,✅ 已核验,C28,方向2/13
+CL-31,§1.2,双语：getLang/setLang/t；zh/en,src/i18n.js:269-335,源码,✅ 已核验,C25,方向15
+CL-32,§1.2,合成音频：探索 100 s @96 BPM；竞速 48 s @120 BPM；飞行混音 176 s；−19.0 LUFS,tools/sound/README.md:7-9,文档,✅ 已核验,C32,方向11
+CL-33,§1.2,当前画质 3 档 std/hi/ultra + 自动降档,src/config.js:20-24,源码,✅ 已核验,C02d,方向13
+CL-34,§1.9,"文档/代码陷阱：README 旧段 13 GLB/550 kB & 4 档画质；当前 142 GLB/87.8 MB、3 档；死代码 4 模块 1,059 行（radar/tutorial/plume/staging）不被 import；afterglow.css:56 隐藏 #mission-panel/#info-card/#objective-arrow/#grid-row/#race-hud；qa_boot.html HUD 是旧版；i18n 20 个 t() 键缺 EN","README.md:31,152 + config.js",文档/代码陷阱,✅ 已记录（WARN）,C29,编辑/全体
+CL-35,§1.3,5 量表（电/水/氧/热/信任）+ 街区状态 + cause 字段,方向 2 目标规格,目标,⬜ 待方向2,A1–A5 盲测/ DOM 断言,方向2
+CL-36,§1.3,15 min 切片：≥2 段无线电、≥1 封可读信、≥1 个具名角色,方向 8/14 目标,目标,⬜ 待切片,Gate C2 Q5/C1,方向8/14
+CL-37,§1.3,5 车 × 9 模块槽；每模块 ≥10% 物理变化或 1 个新动词 + ≥1 个代价,方向 4 目标,目标,⬜ 待方向4,B1–B5,方向4
+CL-38,§1.3,3–5 km²；5–7 城区；6 hub；20 地标；「城市」一词门槛 3 km²,方向 7 目标,目标,⬜ 待方向7,地图 Gate + R11 盲测,方向7
+CL-39,§1.1,8–10 h 主线 = 21 班次 × 25 min = 525 min = 8.75 h；8–10 h → 22.9–28.6 min/班,算式（待方向 5 逐日表替换）,目标+算式,⬜ 一致性已证（C26）,Gate C3 / 方向 5,方向5
+CL-40,§1.1,总 20–30 h → 侧内容 = 11.25–21.25 h,算式,目标+算式,⬜ 一致性已证（C26c）,方向 5 逐项分解,方向5
+CL-41,§1.5,竞品抽样：OW 24.99/244/757；Firewatch 19.99/243/325；ASH 7.99/103/186；Pacific Drive 29.99/275/830；MFL 19.99/307/398；Lake 19.99/138/174,工作区上一轮 comps.json (.ultramath/smy1hbekp/m6/comps.json),外部抽样（非官方）,✅ 已核验（workspace）,C27,方向5/发行
+CL-42,§1.5,6 抽样折合 $/h：均值 3.39、中位 2.80（Lake 离群）,算式,算式,✅ 已核验,C27c,发行
+CL-43,§1.5,推荐定价：方向 5 锚 $24.99/¥76–88（主线 $2.86/h、总量 $1.00/h；8.75h 主线 Steam n=25 第 88 百分位）；$29.99/¥98 仅 Gate C3 上限档；主线<6h → $19.99；≥12h → $39.99；不做 $59.99+,方向 5 核算 (m5 f11) + 本章,决策,⬜ Gate C3,C3 A/B,发行
+CL-44,§1.6,3A 操作定义 L1–L5（观感/手感/系统/体量/制作）；任一不过不得对外用 3A 字样,本章决策,决策,⬜ 各 Gate,§1.6.1,全体
+CL-45,§1.2,1.4 已有纪律：无内购/联机/联网；无手柄/Deck/成就承诺；不宣传未验证硬件/时长；与 SpaceX 无隶属,"docs/Afterglow-release.md:34,36,62,65",文档,✅ 已核验,C20c/C30,全体
+CL-46,§1.8,验证计划：C0 0；C1 3–5 人日；C2 5–8 人日；C3 2–3 人日；合计 10–16 人日,本章计划,计划,⬜ 排期,§1.8.5,主协调
+CL-47,§1.10,12 条反方 + kill criterion + 击毁实验 + fallback,本章决策,决策,⬜ Gate C2/C3,§1.10,方向16
+CL-48,§1.1,禁用文案：3A/8–10h/Steam Deck/开放世界/100h/官方合作——过 Gate 前不得写进商店,本章 + Afterglow-release.md:65,决策+文档,✅ 规则生效,C3,发行
+CL-49,§1.2.1b,"死代码 4 模块在 1.4.0 无任何 import：ui/radar.js(168)+ui/tutorial.js(353)+fx/plume.js(216)+fx/staging.js(322)=1,059 行=4.5% src；项目简介的『雷达』不可用",src 全量扫描；src/afterglow.css:56,代码审计（m16 f3/m10 f5/m15 f10）,✅ 已核验,C35,方向10/13/16
+CL-50,§1.2.1b,在用 HUD id = #brief #scope #topbar #speedo #power-hud #context #controls #sync #toast #beacon #nav-chip #tele-fab #pause-btn；旧 #mission-panel/#info-card/#objective-arrow/#grid-row/#race-hud 被 afterglow.css:56 display:none!important,src/afterglow.css:56；index.html,源码（m10 f5）,✅ 已核验,C35c,方向10
+CL-51,§1.1.4,方向 5 内容模型：21 班 × 21 min（场内 17+场外 4）+ 84 min 书挡 = 525 min = 8.75 h；侧内容 967.8 min → 总 24.88 h（L/M/H = 20.6/24.9/29.9 h）；1.0 需 963 人日 = 40 周 × 6.4 FTE = 3A 体量 0.5%,m5 f11（.ultramath/smy1hm2bk/m5/REPORT.md）,方向 5 产出（跨方向）,✅ 已读取,与本章 21×25 同数（525 min）,方向5
+CL-52,§1.1.4,方向 8 叙事日历：3A 主线=前传周 Sol 387–407（21 班=3 幕×7 天）；1 叙事 Sol=1200 s 主动驾驶（dayLength 300→1200 仅战役内）；contracts SOL=300 不变→每叙事 Sol 轮换 4 次；六封信写在 Sol 401–406，与 letters.js:52 的 SOL 40${i+1} 一致,m8 f6 + src/ui/letters.js:52,方向 8 产出 + 源码,✅ 已核验（头串）,C37,方向8
+CL-53,§1.6.1,"方向 12 美术审计：运行时加载 41 根 GLB=81.81 MB/933,679 tris/209 图（raw 192.6 MB, mip 256.8 MB）/198 材质名；10 根未加载（4.98 MB/156,640 tris）；18/41 超单资产预算；3A 预算 231 模块/8,474 实例/1.379M LOD0 tris；std 1,100·hi 1,900·ultra 2,600 draw；切片 15.0 人日、1.0 489.4 人日",m14 f7/f13（.ultramath/smy1hm2bk/m14/REPORT.md、art_budget_check.py）,方向 12 产出（跨方向）,✅ 已读取（judge 采纳）,§1.6.1 L1 / R9,方向12

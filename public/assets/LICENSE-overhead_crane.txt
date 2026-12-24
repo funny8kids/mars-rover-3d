@@ -1,37 +1,27 @@
-overhead_crane — CC0 intake record (shipped form of this file: ../overhead_crane.glb)
+overhead_crane — project-original rework provenance (shipped file: ../overhead_crane.glb)
 
-Source     : https://polyhaven.com/a/overhead_crane
-Author     : Timothy3D (Poly Haven)
-Staged     : 2026-09-26 via https://api.polyhaven.com/files/overhead_crane (gltf/1k)
-             staging/cc0/overhead_crane/ (overhead_crane_1k.gltf + .bin + 6 jpg + LICENSE-source.txt)
-Shipped    : 2026-09-27, merged single-file GLB by:
-             node tools/gltf_to_glb.mjs staging/cc0/overhead_crane/overhead_crane_1k.gltf public/assets/overhead_crane.glb
-Files      : overhead_crane.glb 7 328 244 B — 89 964 triangles, 77 576 unique vertices,
-             bbox 12.49 x 5.13 x 4.00 m (authored in real metres, repo convention 1 unit = 1 m)
+Source     : RED STARBASE project-original procedural model (m16 / WP-A5 rework).
+             No third-party model, mesh or texture data is used; this file supersedes
+             the earlier vendor intake record for overhead_crane.
+Build      : docs/g0a-refs/m16/scripts/build_overhead_crane.py   (Blender 5.2.6 headless)
+Textures   : docs/g0a-refs/m16/scripts/make_textures.py + docs/g0a-refs/m16/tex/*.png
+Reference  : docs/g0a-refs/m16/REPORT.md
+Shipped    : public/assets/overhead_crane.glb  (copied from docs/g0a-refs/m16/out/overhead_crane.glb)
+             2,157,616 B — 22,780 triangles, 23,472 vertices, 7 materials, 7 primitives
+             bbox 12.490 x 5.130 x 4.000 m (1 unit = 1 m)
+             sha256 90274fcb8a4c67eb49ff6e84452ee9696b87c766ce13d505797c54d74c3e0d95
 
-License as stated on the author's page (fetched 2026-09-26):
-  "CC0 1.0 Universal - public domain dedication, no attribution required"
-Original CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/
-Attribution not required, but crediting Poly Haven is good practice.
-Credit string: overhead_crane by Timothy3D / Poly Haven (https://polyhaven.com), CC0 1.0
+License    : original work created for this project; distributed under the repository's
+             project licence. No attribution to a third party is required.
 
-Conformity gates (node tools/cc0-conform.mjs public/assets/overhead_crane.glb):
-  R1_SCALE=PASS max_extent 12.49 m <= 72.88 m (starship_stack)
-  R2_BUDGET=PASS 89 964 tris <= 91 636 (launch_tower), 77 576 verts <= 129 456 — 98 % of the
-    measured triangle envelope: this is the second-heaviest asset in the library and the cap is
-    re-measured from the shipped library, so shipping it does NOT raise the cap (launch_tower stays
-    the limit) but it leaves 1 672 triangles of headroom against it.
-  R3_EMISSIVE=PASS (no emissive materials)
-  R4_COLLISION=PASS foot below 0.25 m spans the full 12.49 x 4.00 m footprint — no lamp-case wall
-  Full readout: tools/logs/cc0-conform-2026-09-27.txt
+Geometry   : closed shells — 0 open boundary edges across all 7 materials
+             (overhead_crane, overhead_crane_trim, crane_decal, crane_steel, crane_rubber,
+             crane_hazard, light_amber), so the asset is backface-culled and is intentionally
+             not listed in src/world/assets.js SHEET_MATERIALS.
 
-Palette check (props.js:113-115 "every entry has to be checked against the base palette before it
-ships"): baseColor maps mean hue 29.9 deg (body) / 29.6 deg (trim); 76.2 % / 23.6 % of pixels inside
-the 20-45 deg band the retinted `pipe_kit` sits in, remaining pixels neutral grey (75.7 % of the trim
-atlas s < 0.06). Only 4.0 % / 0.5 % of pixels fall on the cool side of the band, against 56.8 % for
-the UN-retinted pipes — so no retint pass is required for this asset.
+LOD1       : optional source docs/g0a-refs/m16/out/overhead_crane_lod1.glb
+             (5,444 tris / 1,520,704 B, sha256 c6a78a0aaaa4344c20d07fed973cfb4af14628a167d016b8d40fcaa9625b6e3f;
+             not shipped in public/assets).
 
-Open geometry: `node tools/audit_double_sided.mjs` measures overhead_crane 58 067/58 067 and
-overhead_crane_trim 31 897/31 897 triangles on a boundary, so both names must be in assets.js
-SHEET_MATERIALS (src/world/assets.js:131) before the asset ships — otherwise
-`node tools/audit_double_sided.mjs --check` exits 1.
+Budget gate: python3 docs/GDD-refs/m14/art_budget_check.py public/assets/overhead_crane.glb
+             -> PASS (22780 <= 30000 tris, 2107 <= 5120 KB, 5.5 <= 6 texMB, 512 <= 1024 px, 7 <= 8 mats)

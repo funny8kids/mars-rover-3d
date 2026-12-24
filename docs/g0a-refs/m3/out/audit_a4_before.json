@@ -1,0 +1,38 @@
+{
+ "note": "state before the A4 build: no cargo_pod / winch module GLB exists in the repo (public/assets/sol_modules.glb is not present); baseline is the shipped T-8",
+ "repo_public_assets_has_sol_modules_glb": false,
+ "repo_public_assets_has_cargo_pod_glb": false,
+ "repo_public_assets_has_winch_module_glb": false,
+ "sol_truck_glb": {
+  "file": "../../../public/assets/sol_truck.glb",
+  "bytes": 1481744,
+  "kb": 1447.0,
+  "tris": 32720,
+  "verts": 52704,
+  "primitives": 26,
+  "images": 0,
+  "img_bytes": 0,
+  "imgMB_raw_rgba": 0.0,
+  "max_res_px": 0,
+  "materials": 15,
+  "material_names": [
+   "sol_case",
+   "sol_seal",
+   "sol_graphite",
+   "sol_cell",
+   "sol_alloy",
+   "sol_stripe",
+   "sol_link",
+   "sol_orange",
+   "sol_ivory",
+   "sol_nav",
+   "sol_brake",
+   "sol_lamp",
+   "sol_glass",
+   "sol_boost",
+   "sol_tyre"
+  ],
+  "glb_sha256_prefix": null
+ },
+ "m14_baseline_note": "docs/GDD-refs/m4/GDD-RigLab.md \u00a78.4 quotes sol_truck.glb at 32,720 tris; the shipped 1.4.0 glb audits at 32720 tris"
+}

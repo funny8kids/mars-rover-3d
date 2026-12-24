@@ -1,0 +1,83 @@
+########## A. FogExp2 visibility  T(d)=exp(-(rho*d)^2)  =>  D50=sqrt(ln2)/rho ##########
+1.4 clear day  (env.js:188 rho=0.00475)        rho=0.00475  D50= 175.3 m
+1.4 clear dusk (+0.00075)                      rho=0.00550  D50= 151.4 m
+1.4 clear night(+0.0019)                       rho=0.00665  D50= 125.2 m
+1.4 full storm (0.00475+0.015+0.011)           rho=0.03075  D50=  27.1 m
+3A clear day  rho=0.0018                       rho=0.00180  D50= 462.5 m
+3A clear night rho=0.0030                      rho=0.00300  D50= 277.5 m
+3A watch haze rho=0.0040                       rho=0.00400  D50= 208.1 m
+3A front rho=0.0100                            rho=0.01000  D50=  83.3 m
+3A whiteout rho=0.0220                         rho=0.02200  D50=  37.8 m
+3A storm core rho=0.0300                       rho=0.03000  D50=  27.8 m
+3A eye rho=0.0055                              rho=0.00550  D50= 151.4 m
+
+########## B. Intensity ODE  dI/dt = alpha*A*dayF*I*(1-I) - beta(dayF)*I - delta*P*I ##########
+sand day (A=.92,P=0)       I*=0.876
+dune day (A=.72,P=.2)      I*=0.810
+city day (A=.38,P=1)       I*=0.398
+sand dusk (dayF=.35)       I*=0.241
+dune day I0=.15          t20=0.21 t40=0.27 t60=0.35 t90=0.48 t120=0.59 t180=0.73 eq=0.81
+dune day I0=.35          t20=0.43 t40=0.51 t60=0.58 t90=0.67 t120=0.73 t180=0.78 eq=0.81
+city day I0=.80          t20=0.73 t40=0.67 t60=0.63 t90=0.58 t120=0.54 t180=0.49 eq=0.40
+night dayF=0 I0=.80      t20=0.64 t40=0.51 t60=0.41 t90=0.30 t120=0.21 t180=0.11 eq=0.00
+dusk dayF=.35 I0=.15     t20=0.15 t40=0.16 t60=0.16 t90=0.16 t120=0.17 t180=0.18 eq=0.24
+dune day growth: t(0.3)=47s t(0.5)=96s t(0.7)=164s
+night 0.8->0.4: 63.0s (half-life ln2/beta_night = 63.0s)
+
+########## C. Veer amplitude (storm.js:317 existing formula) ##########
+max |theta-theta0| = 0.548 rad = 31.4 deg (code comment claims ±31deg)
+
+########## D. World-scale geometry & travel ##########
+R= 246 m area= 0.19 km2  spawn@R+300 traverse=1092 m @23.1 m/s =    47s
+R= 977 m area= 3.00 km2  spawn@R+300 traverse=2554 m @23.1 m/s =   111s
+R=1100 m area= 3.80 km2  spawn@R+300 traverse=2800 m @23.1 m/s =   121s
+R=1250 m area= 4.91 km2  spawn@R+300 traverse=3100 m @23.1 m/s =   134s
+R=1262 m area= 5.00 km2  spawn@R+300 traverse=3124 m @23.1 m/s =   135s
+reference R=1100: halfWidth=0.55R=605 m; slab=360 m -> point crossing 360/23.1=15.6 s (+band 64 -> 18.4s)
+1.4 event legs: watch42 + (160+320)/21 + peak26 + (640+260)/27 = 124s; +aftermath 55 = 179s; calm mean 185 -> cycle 364s
+
+########## E. Storm director cadence (seeded; R=1100, halfWidth=605, aim ±40deg) ##########
+act 1 day  : cells/h= 8.5  under-dust@centre=0.03  hits/h@centre= 5.4  map-has-cell=0.29
+act 2 day  : cells/h=12.1  under-dust@centre=0.04  hits/h@centre= 7.9  map-has-cell=0.42
+act 3 day  : cells/h=17.3  under-dust@centre=0.06  hits/h@centre=11.0  map-has-cell=0.60
+act 1 night: cells/h= 6.8  under-dust@centre=0.02  hits/h@centre= 4.5  map-has-cell=0.24
+act 2 night: cells/h= 9.5  under-dust@centre=0.03  hits/h@centre= 6.0  map-has-cell=0.33
+act 3 night: cells/h=13.6  under-dust@centre=0.05  hits/h@centre= 8.8  map-has-cell=0.47
+
+########## F. Forecast error Monte Carlo (N=20000 per lead) ##########
+ lead  sEta MAE_eta  cov90  sBrg MAE_brg     sI  MAE_I
+   30   6.0     4.8  0.898   3.3    2.66  0.058  0.046
+   60   9.0     7.2  0.897   4.7    3.73  0.076  0.061
+   90  12.0     9.6  0.903   6.0    4.85  0.094  0.075
+  120  15.0    11.9  0.903   7.4    5.86  0.112  0.089
+  180  21.0    16.7  0.896  10.1    8.05  0.148  0.117
+Brier (event = true arrival within ±10s of forecast window; mu_hat~N(0,25), truth~N(mu_hat, sEta)):
+  lead  30s: Brier(prob)=0.096  Brier(point)=0.138  Brier(climatology)=0.211  base-rate=0.30
+  lead  60s: Brier(prob)=0.134  Brier(point)=0.203  Brier(climatology)=0.207  base-rate=0.29
+  lead 120s: Brier(prob)=0.170  Brier(point)=0.296  Brier(climatology)=0.199  base-rate=0.27
+  lead 180s: Brier(prob)=0.171  Brier(point)=0.330  Brier(climatology)=0.183  base-rate=0.24
+
+########## G. Charge & lightning ##########
+I=0.8 gust=1.0 -> Qeq=0.67, lambda=0.0222/s
+I=0.8 gust=0.6 -> Qeq=0.53, lambda=0.0142/s
+I=0.5 gust=0.8 -> Qeq=0.38, lambda=0.0070/s
+expected strikes in a 60s mature storm (gust=.5 -> c1*I factor): 0.40
+
+########## H. Road drift & limit formula ##########
+exposure 0.3: drift +0.22 per 120s storm -> speed x0.90; 2 storms -> 0.43
+exposure 0.5: drift +0.36 per 120s storm -> speed x0.84; 2 storms -> 0.72
+exposure 0.7: drift +0.50 per 120s storm -> speed x0.77; 2 storms -> 1.00
+exposure 0.9: drift +0.65 per 120s storm -> speed x0.71; 2 storms -> 1.00
+clearing by wheels: 0.004/m -> 125m pass removes 0.50
+3A ring R=1100 perimeter=6912 m: clear=432s, drift .4+soft .6=591s, 4 stops +20s
+1.4 ring R=175 perimeter=1100 m: clear=69s vs existing stormRelay limit=138 s (4 stops)
+limit(route=1200m, stops=3, expo=0.6) = 144 s
+limit(route=2400m, stops=4, expo=0.6) = 260 s
+limit(route=600m, stops=2, expo=0.4) = 81 s
+
+########## I. local() evaluation budget per frame (static arithmetic) ##########
+std  : seeds/s=  558 want/frame= 9.3 worst particle local()/frame~ 76.5
+hi   : seeds/s= 1162 want/frame=19.4 worst particle local()/frame~126.9
+ultra: seeds/s= 1860 want/frame=31.0 worst particle local()/frame~185.0
+fixed 1.4 consumers/frame: env 9 (1 advance +5 sun +3 view), rigs 7, samples 9, nav 1, launch 1 -> ~27; total hi ~154
+3A adds: arrays 24/site checks amortised + roads 64x2Hz + zones 7x4x1Hz + storm system ~2 -> ~+8/frame (amortised)

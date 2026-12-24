@@ -1,0 +1,22 @@
+| file | tris | limit | verts | KB | mats | height m | footprint m | ok |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| npc_stand_engineer_lod0.glb | 7392 | 8000 | 9040 | 329 | 3 | 1.76 | 0.62 x 0.39 | PASS |
+| npc_stand_engineer_lod1.glb | 1708 | 2000 | 1974 | 75 | 3 | 1.76 | 0.62 x 0.39 | PASS |
+| npc_stand_miner_lod0.glb | 7608 | 8000 | 9802 | 354 | 3 | 1.77 | 0.62 x 0.43 | PASS |
+| npc_stand_miner_lod1.glb | 1852 | 2000 | 2426 | 90 | 3 | 1.77 | 0.62 x 0.42 | PASS |
+| npc_wave_engineer_lod0.glb | 7128 | 8000 | 8848 | 322 | 3 | 2.03 | 0.81 x 0.40 | PASS |
+| npc_wave_engineer_lod1.glb | 1664 | 2000 | 1974 | 75 | 3 | 2.03 | 0.80 x 0.40 | PASS |
+| npc_wave_miner_lod0.glb | 7344 | 8000 | 9511 | 344 | 3 | 2.03 | 0.81 x 0.44 | PASS |
+| npc_wave_miner_lod1.glb | 1808 | 2000 | 2380 | 88 | 3 | 2.03 | 0.80 x 0.43 | PASS |
+| npc_carry_engineer_lod0.glb | 7436 | 8000 | 9278 | 337 | 3 | 1.73 | 0.72 x 0.66 | PASS |
+| npc_carry_engineer_lod1.glb | 1708 | 2000 | 1974 | 75 | 3 | 1.73 | 0.71 x 0.65 | PASS |
+| npc_carry_miner_lod0.glb | 7652 | 8000 | 9842 | 356 | 3 | 1.74 | 0.72 x 0.70 | PASS |
+| npc_carry_miner_lod1.glb | 1852 | 2000 | 2428 | 90 | 3 | 1.74 | 0.71 x 0.69 | PASS |
+| npc_point_engineer_lod0.glb | 7128 | 8000 | 8848 | 322 | 3 | 1.75 | 0.61 x 0.93 | PASS |
+| npc_point_engineer_lod1.glb | 1664 | 2000 | 1974 | 75 | 3 | 1.75 | 0.61 x 0.93 | PASS |
+| npc_point_miner_lod0.glb | 7344 | 8000 | 9508 | 344 | 3 | 1.76 | 0.61 x 0.96 | PASS |
+| npc_point_miner_lod1.glb | 1808 | 2000 | 2380 | 88 | 3 | 1.76 | 0.61 x 0.94 | PASS |
+| astronaut.glb (before) | 48610 | 12000 | 72110 | 2126 | 8 | 1.89 | - | slice tris 48610>8000; m14 tris 48610>12000; m14 verts 72110>18000; m14 kb 2125>2048; mats 8>3 |
+| optimus_bot.glb (before) | 10988 | 12000 | 14849 | 772 | 7 | 1.66 | - | slice tris 10988>8000; mats 7>3 |
+
+SUMMARY {"assets": 16, "pass_": 16, "fail": 0, "before_fail": 2, "lod0_tris": [7128, 7652], "lod1_tris": [1664, 1852], "max_kb": 355.9, "max_verts": 9842, "max_height": 2.032, "min_min_y": 0.0, "materials_per_file": [3]}

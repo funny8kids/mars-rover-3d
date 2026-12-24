@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rsb.slice.log.v1.schema.json",
+  "title": "RED STARBASE slice telemetry (dev/DDP only; legacy alias rsb.slice.night01.log)",
+  "type": "object",
+  "required": [
+    "v",
+    "seed",
+    "loadout",
+    "events",
+    "pulseSamples",
+    "counters",
+    "stuck",
+    "fps"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "loadout": {
+      "type": "string",
+      "enum": [
+        "motor",
+        "inertial"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "required": [
+          "t",
+          "k"
+        ],
+        "properties": {
+          "t": {
+            "type": "number",
+            "minimum": 0
+          },
+          "k": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "pulseSamples": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 7,
+        "maxItems": 7,
+        "prefixItems": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "STRAINED",
+              "STEADY",
+              "THRIVING"
+            ]
+          }
+        ],
+        "items": false
+      }
+    },
+    "counters": {
+      "type": "object",
+      "required": [
+        "pings",
+        "quickHits",
+        "collisions",
+        "lanceSeconds",
+        "radioSkip",
+        "radioDrop"
+      ],
+      "properties": {
+        "pings": {
+          "type": "number",
+          "minimum": 0
+        },
+        "quickHits": {
+          "type": "number",
+          "minimum": 0
+        },
+        "collisions": {
+          "type": "number",
+          "minimum": 0
+        },
+        "lanceSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "radioSkip": {
+          "type": "number",
+          "minimum": 0
+        },
+        "radioDrop": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "stuck": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "fps": {
+      "type": "object",
+      "required": [
+        "median",
+        "p95ms"
+      ],
+      "properties": {
+        "median": {
+          "type": "number"
+        },
+        "p95ms": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

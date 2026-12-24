@@ -1,0 +1,33 @@
+JS/CSS/HTML files scanned: 69
+CJK chars in string literals (with duplicates): 5434
+unique CJK-containing literals: 517
+CJK chars in unique literals: 4742
+Top 25 files by CJK chars:
+    1601  src/i18n.js
+     826  src/world/props.js
+     720  src/ui/shell.js
+     667  src/main.js
+     296  src/deliveries.js
+     171  src/contracts.js
+     153  src/ui/tutorial.js
+     133  src/fx/launch.js
+     121  src/frontier.js
+     119  src/ui/garage.js
+      93  src/dispatch.js
+      77  src/expedition.js
+      76  src/styles.css
+      59  src/world/shadow_budget.js
+      58  src/ui/chart.js
+      48  src/ui/telemetry.js
+      43  src/ui.js
+      34  src/world/frontierPlan.js
+      26  src/world/districts.js
+      26  index.html
+      18  src/world/outposts.js
+      17  src/vehicle/livery.js
+      13  src/world/bays.js
+      12  src/vehicle/drone.js
+      11  src/world/storm.js
+JS files: 65 lines: 23566
+GLB files: 51 bytes: 86793208
+audio files: 20 bytes: 2434485

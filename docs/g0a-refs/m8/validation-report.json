@@ -1,0 +1,456 @@
+{
+ "schemaId": "rsb.slice.validation.v1",
+ "ok": true,
+ "checkCount": 89,
+ "passCount": 89,
+ "failCount": 0,
+ "checks": [
+  {
+   "id": "V-SCHEMA-01",
+   "ok": true,
+   "detail": "contract valid vs slice-contracts.schema.json"
+  },
+  {
+   "id": "V-SCHEMA-02",
+   "ok": true,
+   "detail": "32 conflicts valid"
+  },
+  {
+   "id": "V-UI-01",
+   "ok": true,
+   "detail": "gauges == ui-tokens.pulse.gauges"
+  },
+  {
+   "id": "V-UI-02",
+   "ok": true,
+   "detail": "thresholds/glyphs == ui-tokens"
+  },
+  {
+   "id": "V-UI-03",
+   "ok": true,
+   "detail": "state vectors ['ok', 'warn', 'warn', 'crit', 'crit', 'dead']"
+  },
+  {
+   "id": "V-UI-04",
+   "ok": true,
+   "detail": "trend deadband +/-0.02 strict"
+  },
+  {
+   "id": "V-UI-05",
+   "ok": true,
+   "detail": "m1 gaugeBands == m10 thresholds"
+  },
+  {
+   "id": "V-UI-06",
+   "ok": true,
+   "detail": "GDD 10 §4.1.3 threshold prose"
+  },
+  {
+   "id": "V-UI-07",
+   "ok": true,
+   "detail": "collapsed 0.335% expanded 3.662%"
+  },
+  {
+   "id": "V-UI-08",
+   "ok": true,
+   "detail": "156×22 in GDD 10"
+  },
+  {
+   "id": "V-UI-09",
+   "ok": true,
+   "detail": "expand 6 s / 4 Hz"
+  },
+  {
+   "id": "V-UI-10",
+   "ok": true,
+   "detail": "zones ['hub', 'launch', 'habitat', 'industry', 'comms', 'science', 'motor']"
+  },
+  {
+   "id": "V-UI-11",
+   "ok": true,
+   "detail": "zoneStateMap matches GDD 03"
+  },
+  {
+   "id": "V-UI-12",
+   "ok": true,
+   "detail": "zone owner keywords found in GDD 03 §3.9 table rows"
+  },
+  {
+   "id": "V-UI-13",
+   "ok": true,
+   "detail": "11 cause keys match GDD 03 §5.2"
+  },
+  {
+   "id": "V-UI-14",
+   "ok": true,
+   "detail": "every cause zh <= 6 Han"
+  },
+  {
+   "id": "V-UI-15",
+   "ok": true,
+   "detail": "power special case matches GDD 03 §5.3"
+  },
+  {
+   "id": "V-UI-16",
+   "ok": true,
+   "detail": "grid.online/6 (GRID_COUNT=6) exists"
+  },
+  {
+   "id": "V-UI-17",
+   "ok": true,
+   "detail": "stormField.amplitude exists / heat adapter"
+  },
+  {
+   "id": "V-UI-18",
+   "ok": true,
+   "detail": "motor has no owned gauge"
+  },
+  {
+   "id": "V-UI-19",
+   "ok": true,
+   "detail": "m1 tick 0.25 == m2 tick 0.25 == m10 4 Hz"
+  },
+  {
+   "id": "V-UI-20",
+   "ok": true,
+   "detail": "two threshold lines documented (display vs mechanism)"
+  },
+  {
+   "id": "V-UI-21",
+   "ok": true,
+   "detail": "dev API getter/setter/step contract"
+  },
+  {
+   "id": "V-FC-01",
+   "ok": true,
+   "detail": "outlook() emits phase/in/on/bearing/speed/load/scheduled"
+  },
+  {
+   "id": "V-FC-02",
+   "ok": true,
+   "detail": "phases == ui-tokens"
+  },
+  {
+   "id": "V-FC-03",
+   "ok": true,
+   "detail": "zh templates & ribbon phases == ui-tokens"
+  },
+  {
+   "id": "V-FC-04",
+   "ok": true,
+   "detail": "phaseToAudioState == audio-spec weather_mapping"
+  },
+  {
+   "id": "V-FC-05",
+   "ok": true,
+   "detail": "onVetoPhases == repo weatherLabel predicate"
+  },
+  {
+   "id": "V-FC-06",
+   "ok": true,
+   "detail": "skyLabels == repo weatherLabel"
+  },
+  {
+   "id": "V-FC-07",
+   "ok": true,
+   "detail": "eta alias -> in documented"
+  },
+  {
+   "id": "V-FC-08",
+   "ok": true,
+   "detail": "calm next rule 70 s + finite guard"
+  },
+  {
+   "id": "V-FC-09",
+   "ok": true,
+   "detail": "front ribbon span 320/21 = 15.238 s"
+  },
+  {
+   "id": "V-FC-10",
+   "ok": true,
+   "detail": "mmss floor rounding in repo"
+  },
+  {
+   "id": "V-AU-01",
+   "ok": true,
+   "detail": "8 states == audio-spec"
+  },
+  {
+   "id": "V-AU-02",
+   "ok": true,
+   "detail": "priority string == audio-spec"
+  },
+  {
+   "id": "V-AU-03",
+   "ok": true,
+   "detail": "weatherMapping == audio-spec"
+  },
+  {
+   "id": "V-AU-04",
+   "ok": true,
+   "detail": "T1..T10 == audio-spec"
+  },
+  {
+   "id": "V-AU-05",
+   "ok": true,
+   "detail": "quantized T2..T5 [('AFTERMATH', 'CRUISE'), ('CRUISE', 'WATCH'), ('STORM', 'AFTERMATH'), ('WATCH', 'STORM')] subset of ref QUANTIZED (9)"
+  },
+  {
+   "id": "V-AU-06",
+   "ok": true,
+   "detail": "ref FADES drift = [('T8', 0.036, 0.0)]"
+  },
+  {
+   "id": "V-AU-07",
+   "ok": true,
+   "detail": "bar=240/BPM for [72, 78, 84, 88, 90, 96, 108, 120]; cue bpms [72, 78, 84, 88, 90, 96, 108, 120]"
+  },
+  {
+   "id": "V-AU-08",
+   "ok": true,
+   "detail": "gains {'storm': 0.66, 'launch': 0.62, 'boost': 0.91, 'voShort': 0.45, 'voLong': 0.35, 'floor': 0.25} dB {'storm': -3.61, 'launch': -4.15, 'boost': -0.82, 'voShort': -6.94, 'voLong': -9.12, 'floor': -12.04}"
+  },
+  {
+   "id": "V-AU-09",
+   "ok": true,
+   "detail": "layer keys/tau == audio-spec"
+  },
+  {
+   "id": "V-AU-10",
+   "ok": true,
+   "detail": "layer laws: bounds, bed/storm/static closed forms, zero/full vectors"
+  },
+  {
+   "id": "V-AU-11",
+   "ok": true,
+   "detail": "fixture 8 transitions == ref == slice_trace.txt"
+  },
+  {
+   "id": "V-AU-12",
+   "ok": true,
+   "detail": "fixture 9/9 checkpoint states == ref"
+  },
+  {
+   "id": "V-AU-13",
+   "ok": true,
+   "detail": "GDD16 phases from storm.js constants: 423.0/465.0/487.857/513.857/541.413/596.413"
+  },
+  {
+   "id": "V-AU-14",
+   "ok": true,
+   "detail": "GDD16 remap transitions recompute == contract (6)"
+  },
+  {
+   "id": "V-AU-15",
+   "ok": true,
+   "detail": "GDD16 remap checkpoint states recompute == contract"
+  },
+  {
+   "id": "V-AU-16",
+   "ok": true,
+   "detail": "GDD16 main-path VO 148 s (73 short + 75 long) + optional INT-102b 20 = 168"
+  },
+  {
+   "id": "V-AU-17",
+   "ok": true,
+   "detail": "queue 2/4 == audio-spec"
+  },
+  {
+   "id": "V-AU-18",
+   "ok": true,
+   "detail": "subtitle queue 2 == audio-spec"
+  },
+  {
+   "id": "V-AU-19",
+   "ok": true,
+   "detail": "persistence key rsb.radio.v1"
+  },
+  {
+   "id": "V-AU-20",
+   "ok": true,
+   "detail": "dur formula documented in audio-spec"
+  },
+  {
+   "id": "V-AU-21",
+   "ok": true,
+   "detail": "measured_baseline floor .2 (CF-09 source) exists"
+  },
+  {
+   "id": "V-AU-22",
+   "ok": true,
+   "detail": "audio-spec engine_ref checkpoints == fixture checkpointTimesS"
+  },
+  {
+   "id": "V-NA-01",
+   "ok": true,
+   "detail": "episode order == m8 slice.episodes"
+  },
+  {
+   "id": "V-NA-02",
+   "ok": true,
+   "detail": "linesZh/linesEn/textZh/textEn == m8 slice.scripts verbatim"
+  },
+  {
+   "id": "V-NA-03",
+   "ok": true,
+   "detail": "channel/dur/speaker/voice == m11 slice_segments + m8 characters"
+  },
+  {
+   "id": "V-NA-04",
+   "ok": true,
+   "detail": "total 168 s == 168"
+  },
+  {
+   "id": "V-NA-05",
+   "ok": true,
+   "detail": "CF-01 source: m8 voSeconds=150 vs sum 168"
+  },
+  {
+   "id": "V-NA-06",
+   "ok": true,
+   "detail": "dur formula mismatches all 6: {'PA-102': 15.79, 'WX-102': 14.12, 'SIX-102': 22.18, 'INT-102a': 12.73, 'INT-102b': 15.23, 'INT-102c': 10.51}"
+  },
+  {
+   "id": "V-NA-07",
+   "ok": true,
+   "detail": "subtitle pagination: text preserved, <=18/36 rows, <=2 rows/screen, >=1.6 s"
+  },
+  {
+   "id": "V-NA-08",
+   "ok": true,
+   "detail": "CF-04: 9/12 zh lines exceed 18 incl. punct"
+  },
+  {
+   "id": "V-NA-09",
+   "ok": true,
+   "detail": "trust base 40 / E2 60 / E3 75 == m8"
+  },
+  {
+   "id": "V-NA-10",
+   "ok": true,
+   "detail": "trust path 40 -> 70"
+  },
+  {
+   "id": "V-NA-11",
+   "ok": true,
+   "detail": "6 m1 SPEAKERS ids + player mapped to m8 canon; no placeholder leaks into canon fields"
+  },
+  {
+   "id": "V-NA-12",
+   "ok": true,
+   "detail": "m1 CANON_SCRIPTS when/dur == contract episodes"
+  },
+  {
+   "id": "V-NA-13",
+   "ok": true,
+   "detail": "episode priority == m8 numeric formula"
+  },
+  {
+   "id": "V-NA-14",
+   "ok": true,
+   "detail": "CF-02 source: catalog PA-102 dur 25 vs script 18"
+  },
+  {
+   "id": "V-NA-15",
+   "ok": true,
+   "detail": "18 characters / 4 channels present"
+  },
+  {
+   "id": "V-NA-16",
+   "ok": true,
+   "detail": "formatRules 18/2/1.6 == m8"
+  },
+  {
+   "id": "V-NA-17",
+   "ok": true,
+   "detail": "CF-28: ending C >=75 vs m2 note >=70"
+  },
+  {
+   "id": "V-NA-18",
+   "ok": true,
+   "detail": "m1 trustEvents == contract slicePath events (sum +30)"
+  },
+  {
+   "id": "V-SL-01",
+   "ok": true,
+   "detail": "T_DRIVE 60 / autoPick 45 / dayT .905 == m1"
+  },
+  {
+   "id": "V-SL-02",
+   "ok": true,
+   "detail": "900 s design / 1080 s hard stop"
+  },
+  {
+   "id": "V-SL-03",
+   "ok": true,
+   "detail": "15 beats contiguous 0..900"
+  },
+  {
+   "id": "V-SL-04",
+   "ok": true,
+   "detail": "nominal windows lie inside their GDD16 beat"
+  },
+  {
+   "id": "V-SL-05",
+   "ok": true,
+   "detail": "m1 BEATS 12 / CANON_SCRIPTS 6 parsed"
+  },
+  {
+   "id": "V-SL-06",
+   "ok": true,
+   "detail": "arm(375, 90, -pi/4)"
+  },
+  {
+   "id": "V-CF-01",
+   "ok": true,
+   "detail": "32 conflicts, contract == conflicts.json"
+  },
+  {
+   "id": "V-CF-02",
+   "ok": true,
+   "detail": "ids CF-01.. sequential"
+  },
+  {
+   "id": "V-CF-03",
+   "ok": true,
+   "detail": "every conflict has >=2 evidence lines"
+  },
+  {
+   "id": "V-CF-04",
+   "ok": true,
+   "detail": "105 evidence pointers re-checked against repo; bad=[]"
+  },
+  {
+   "id": "V-CF-05",
+   "ok": true,
+   "detail": "severity {'major': 6, 'minor': 12, 'medium': 12, 'info': 2}"
+  },
+  {
+   "id": "V-CF-06",
+   "ok": true,
+   "detail": "all rulings non-empty"
+  },
+  {
+   "id": "V-KN-01",
+   "ok": true,
+   "detail": "key-numbers cross-checked against recomputed values"
+  },
+  {
+   "id": "V-KN-02",
+   "ok": true,
+   "detail": "KN-22 boundary vectors"
+  },
+  {
+   "id": "V-REPO-01",
+   "ok": true,
+   "detail": "no tracked modifications"
+  },
+  {
+   "id": "V-EX-01",
+   "ok": true,
+   "detail": "3 PulseView conformance examples recompute == expected (power special case demonstrated)"
+  }
+ ],
+ "conflicts": 32,
+ "contractBytes": 104317
+}

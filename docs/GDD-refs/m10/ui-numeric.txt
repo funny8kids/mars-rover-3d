@@ -1,0 +1,110 @@
+== 1. WCAG 2.2 contrast (normal text >=4.5:1, large/UI >=3:1) ==
+-- on ink #081925
+paper #fff2d7              16.10  AA
+amber #ffad63               9.70  AA
+cyan #66ffdd               14.38  AA
+hot #ff732e                 6.58  AA
+chart.AMBER #ffbe5c        10.86  AA
+chart.CYAN #5fd4e8         10.26  AA
+chart.GREEN #8ee06a        11.07  AA
+chart.RED #ff7a62           6.98  AA
+chart.DEAD #7a6a58          3.43  AA-large
+chart.INK_DIM #9a8f7f       5.62  AA
+muted #8a7a63               4.29  AA-large
+site.N #7fd3ff             10.77  AA
+site.E #54f0ce             12.53  AA
+site.S #ffd264             12.46  AA
+site.W #ff8961              7.65  AA
+bay.A #ffb140               9.88  AA
+bay.B #65d8ff              10.90  AA
+bay.C #a2e760              12.02  AA
+bay.D #ff8159               7.26  AA
+pulse.power #ffd264        12.46  AA
+pulse.water #5fd4e8        10.26  AA
+pulse.oxygen #8ee06a       11.07  AA
+pulse.heat #ff7a62          6.98  AA
+pulse.trust #e6bfff        11.28  AA
+-- on panel #081925 (e8≈opaque)
+paper #fff2d7              16.10  AA
+amber #ffad63               9.70  AA
+cyan #66ffdd               14.38  AA
+hot #ff732e                 6.58  AA
+chart.AMBER #ffbe5c        10.86  AA
+chart.CYAN #5fd4e8         10.26  AA
+chart.GREEN #8ee06a        11.07  AA
+chart.RED #ff7a62           6.98  AA
+chart.DEAD #7a6a58          3.43  AA-large
+chart.INK_DIM #9a8f7f       5.62  AA
+muted #8a7a63               4.29  AA-large
+site.N #7fd3ff             10.77  AA
+site.E #54f0ce             12.53  AA
+site.S #ffd264             12.46  AA
+site.W #ff8961              7.65  AA
+bay.A #ffb140               9.88  AA
+bay.B #65d8ff              10.90  AA
+bay.C #a2e760              12.02  AA
+bay.D #ff8159               7.26  AA
+pulse.power #ffd264        12.46  AA
+pulse.water #5fd4e8        10.26  AA
+pulse.oxygen #8ee06a       11.07  AA
+pulse.heat #ff7a62          6.98  AA
+pulse.trust #e6bfff        11.28  AA
+-- on postcard #fff1d4
+postcard.ink #1f3540       11.44  AA
+postcard.bg #fff1d4         1.00  FAIL
+
+== 2. CVD pairwise ΔE76 (normal | protan | deutan | tritan). collapse if any CVD < 20 ==
+ok.green #8ee06a     vs warn.amber #ffd264  :  50.9 |   3.0 |  15.1 |  58.1
+ok.green #8ee06a     vs crit.red #ff7a62    :  96.8 |  38.4 |  11.0 | 101.3
+warn.amber #ffd264   vs crit.red #ff7a62    :  53.8 |  40.9 |  24.3 |  46.4
+-- proposed cvd status set: ok #56b4e9, warn #f0e442, crit #d55e00
+ok #56b4e9     vs warn #f0e442  : 111.9 | 115.4 | 113.0 |  67.1
+ok #56b4e9     vs crit #d55e00  : 113.7 |  95.1 | 102.8 | 119.7
+warn #f0e442   vs crit #d55e00  :  67.6 |  46.3 |  33.1 |  64.4
+-- site/bay collision examples --
+#7fd3ff vs #65d8ff:   7.7 |   1.8 |   0.1 |   9.7
+#ffd264 vs #ffb140:  18.5 |  11.2 |  10.3 |  19.2
+#ff8961 vs #ff8159:   4.4 |   2.7 |   2.8 |   4.8
+
+== 3. display ppi & angular size (distance assumptions stated) ==
+Steam Deck LCD 7"      ppi= 215.6  12px=1.41mm/0.23deg  15.6px=1.84mm/0.30deg  19.5px=2.30mm/0.38deg
+Steam Deck OLED 7.4"   ppi= 204.0  12px=1.49mm/0.24deg  15.6px=1.94mm/0.32deg  19.5px=2.43mm/0.40deg
+Phone 812x375 6.1"     ppi= 146.6  12px=2.08mm/0.40deg  15.6px=2.70mm/0.52deg  19.5px=3.38mm/0.65deg
+Desktop 24" 1080p      ppi=  91.8  12px=3.32mm/0.32deg  15.6px=4.32mm/0.41deg  19.5px=5.40mm/0.52deg
+Laptop 14" 1440x900    ppi= 121.3  12px=2.51mm/0.29deg  15.6px=3.27mm/0.37deg  19.5px=4.08mm/0.47deg
+
+== 4. HUD pixel budget: area formula pct = w*h/(W*H)*100 ==
+1280x720: area=921600 1%=9216px2 3%=27648 5%=46080 --u=14.04px --edge=24.48px
+1280x800: area=1024000 1%=10240px2 3%=30720 5%=51200 --u=15.60px --edge=27.20px
+1440x900: area=1296000 1%=12960px2 3%=38880 5%=64800 --u=17.55px --edge=30.60px
+1920x1080: area=2073600 1%=20736px2 3%=62208 5%=103680 --u=21.06px --edge=36.72px
+812x375: area=304500 1%=3045px2 3%=9135 5%=15225 --u=14.00px --edge=18.00px
+-- nominal box areas at 1280x800 (--u 15.60px, --edge 27.20px) --
+#brief min (18em wide)                      281 x   111 =  3.05%
+#brief max (32vw wide)                      410 x   111 =  4.45%
+#topbar max-width 42vw                      538 x    41 =  2.17%
+#topbar typical (time+weather ~330px)       330 x    41 =  1.33%
+#tele-fab                                   140 x    30 =  0.41%
+#pause-btn                                   39 x    39 =  0.15%
+#battery-bar                                112 x    11 =  0.12%
+#jet track                                  236 x     7 =  0.17%
+#film-row (post-storm)                      265 x    80 =  2.06%
+#context ~14 CJK                            256 x    41 =  1.01%
+#sync (width 21em)                          328 x    59 =  1.90%
+-- 3A target quotas at 1280x800 --
+#brief collapsed chip (16em x ~2.4em)           250 x    37 =  0.91%
+#pulse collapsed (5 dots, 10em x 1.4em)         156 x    22 =  0.33%
+#pulse expanded (16em x 9.6em, 6s transient)    250 x   150 =  3.65%
+#forecast ribbon (15em x 1.4em)                 234 x    22 =  0.50%
+#topbar (20em x 2.4em)                          312 x    37 =  1.14%
+#tele-fab                                       140 x    30 =  0.41%
+#pause-btn                                       39 x    39 =  0.15%
+#battery-bar + #jet                             112 x    28 =  0.31%
+#hint card (28em x 2.6em)                       437 x    41 =  1.73%
+
+== 5. menu nav capacity (afterglow.css:16-28,128-129) ==
+1280x800: btn=38.0px 11btn=418 total=691 main=23..713 keysTop~742 spare=+0.8 buttons
+1280x720: btn=34.2px 11btn=376 total=622 main=20..642 keysTop~667 spare=+0.7 buttons
+1440x900: btn=42.7px 11btn=470 total=777 main=26..802 keysTop~836 spare=+0.8 buttons
+1920x1080: btn=51.3px 11btn=564 total=932 main=31..963 keysTop~1006 spare=+0.8 buttons
+960x600: btn=29.7px 11btn=326 total=531 main=10..542 keysTop~552 spare=+0.4 buttons

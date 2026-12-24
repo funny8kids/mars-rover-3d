@@ -1,0 +1,1084 @@
+{
+  "base_script": {
+    "path": "docs/GDD-refs/m12/final_metrics.py",
+    "sha256": "1f777b26ec793e50e7d987095f61712f1c4ece320f01180fce1a1a9b75ca5d30",
+    "untouched": true,
+    "verify_plan_path": "docs/GDD-refs/m12/verify_plan.py",
+    "verify_plan_sha256": "76d4519f2d271399a8164573bdb066ba3686e33563b99df899a215705420e0ed"
+  },
+  "checks": {
+    "selftest": true
+  },
+  "constants": {
+    "HUB_SPUR": 84.0,
+    "HW": {
+      "A": 9.0,
+      "B": 6.0,
+      "C": 4.0,
+      "D": 3.0
+    },
+    "INTERCHANGE": 172.4094,
+    "RING": 175.0,
+    "R_C2": 380.0,
+    "R_C3": 960.0,
+    "R_PETAL": 640.0,
+    "R_PETAL_DIST": 220.0,
+    "R_PETAL_LOOP": 130.0,
+    "SH": {
+      "A": 3.0,
+      "B": 1.5,
+      "C": 1.0,
+      "D": 0.5
+    },
+    "SPD": {
+      "A": 22.0,
+      "B": 16.0,
+      "C": 10.0,
+      "D": 8.0
+    }
+  },
+  "fix_note": {
+    "added_formula": "atan2(sy*30, sx*INTERCHANGE) % 360 for sx,sy in ±1",
+    "missing_angles_deg": [
+      9.87,
+      170.13,
+      189.87,
+      350.13
+    ],
+    "original_lines": "docs/GDD-refs/m12/final_metrics.py:50-54",
+    "ruling": "D12 / B7 F14",
+    "why": "C1@9.87/170.13/189.87/350.13 在旧图中度为 1，环线走不到 E/W 连接道；补角后走通。"
+  },
+  "repaired_980": {
+    "changed_constants": {
+      "R_C2": 310.0,
+      "R_C3": 820.0,
+      "R_PETAL": 560.0,
+      "WORLD_face": 980.0
+    },
+    "derived": {
+      "area_km2": 3.0172,
+      "blade_in_m": 120.0,
+      "blade_out_m": 130.0,
+      "c2_collar_clear_m": 6.6,
+      "c2_collar_core_clear_m": 26.6,
+      "c2_collar_inner_r": 286.6,
+      "c2_petal_clear_m": 30.0,
+      "c3_collar_clear_m": 16.6,
+      "c3_margin_to_petal_outer_m": 40.0,
+      "c3_to_face_band_m": 160.0,
+      "hub_entry_r": 514.0,
+      "max_outer_landmark_r": 945.0,
+      "outer_landmarks_all_inside": true,
+      "outer_margin_to_face_m": 35.0,
+      "petal_gap_m": 120.0,
+      "petal_inner_global_r": 340.0,
+      "petal_outer_global_r": 780.0,
+      "x_cap_1p5": 2.01
+    },
+    "land_area_note": "6 瓣面积 = 6*pi*220^2 = 0.9123 km²；旧核 r260 = 0.2124 km²；其余为荒野/连接带。",
+    "outer_landmarks": {
+      "L16": {
+        "bearing_deg": 75.0,
+        "collider_r": 8.0,
+        "face_margin_incl_collider_m": 32.0,
+        "face_margin_m": 40.0,
+        "r": 940.0,
+        "trail_from_c3_m": 120.0,
+        "trail_m": 120.0,
+        "x": 243.3,
+        "z": 908.0
+      },
+      "L17": {
+        "bearing_deg": 45.0,
+        "collider_r": 10.0,
+        "face_margin_incl_collider_m": 60.0,
+        "face_margin_m": 70.0,
+        "r": 910.0,
+        "trail_from_c3_m": 90.0,
+        "trail_m": 90.0,
+        "x": 643.5,
+        "z": 643.5
+      },
+      "L18": {
+        "bearing_deg": 240.0,
+        "collider_r": 6.0,
+        "face_margin_incl_collider_m": 29.0,
+        "face_margin_m": 35.0,
+        "r": 945.0,
+        "trail_from_c3_m": 125.0,
+        "trail_m": 125.0,
+        "x": -472.5,
+        "z": -818.4
+      },
+      "L19": {
+        "bearing_deg": 300.0,
+        "collider_r": 9.0,
+        "face_margin_incl_collider_m": 71.0,
+        "face_margin_m": 80.0,
+        "r": 900.0,
+        "trail_from_c3_m": 80.0,
+        "trail_m": 80.0,
+        "x": 450.0,
+        "z": -779.4
+      },
+      "L20": {
+        "bearing_deg": 180.0,
+        "collider_r": 10.0,
+        "face_margin_incl_collider_m": 25.0,
+        "face_margin_m": 35.0,
+        "r": 945.0,
+        "trail_from_c3_m": 125.0,
+        "trail_m": 125.0,
+        "x": -945.0,
+        "z": 0.0
+      }
+    },
+    "road_inventory": {
+      "by_class_km": {
+        "A": 9.04,
+        "B": 3.8,
+        "C": 5.59,
+        "D": 0.54
+      },
+      "by_class_m": {
+        "A": 9040.0,
+        "B": 3798.7,
+        "C": 5586.8,
+        "D": 540.0
+      },
+      "items": [
+        {
+          "cls": "B",
+          "length_m": 720.0,
+          "name": "core grid STREETS"
+        },
+        {
+          "cls": "B",
+          "length_m": 1099.6,
+          "name": "C1 inner ring"
+        },
+        {
+          "cls": "B",
+          "length_m": 659.3,
+          "name": "core-C1 connectors x8"
+        },
+        {
+          "cls": "A",
+          "length_m": 1947.8,
+          "name": "C2 mid ring"
+        },
+        {
+          "cls": "A",
+          "length_m": 5152.2,
+          "name": "C3 outer ring"
+        },
+        {
+          "cls": "B",
+          "length_m": 319.8,
+          "name": "station Y-fork ramps x8"
+        },
+        {
+          "cls": "A",
+          "length_m": 1230.0,
+          "name": "E/W arterials (2x615)"
+        },
+        {
+          "cls": "A",
+          "length_m": 710.0,
+          "name": "N/S arterials (2x((430-205)+(820-690)))"
+        },
+        {
+          "cls": "B",
+          "length_m": 1000.0,
+          "name": "diagonal petal blades x4"
+        },
+        {
+          "cls": "C",
+          "length_m": 4900.9,
+          "name": "petal hub loops x6"
+        },
+        {
+          "cls": "C",
+          "length_m": 504.0,
+          "name": "hub spurs x6"
+        },
+        {
+          "cls": "C",
+          "length_m": 181.9,
+          "name": "old landmark laybys x3"
+        },
+        {
+          "cls": "D",
+          "length_m": 540.0,
+          "name": "outer landmark trails x5"
+        }
+      ],
+      "paved_area_m2": {
+        "A": 162720.0,
+        "B": 45584.0,
+        "C": 44694.0,
+        "D": 3240.0
+      },
+      "paved_area_total_m2": 256238.0,
+      "total_km": 18.97,
+      "total_m": 18965.4
+    },
+    "status": "B7 F02 修复版（仅算术自洽，未做完整排布；WP-09 3 km² spike 起点）",
+    "unchanged_constants": {
+      "CHUNK": 256.0,
+      "GATE_R": 205.0,
+      "HUB_SPUR": 84.0,
+      "PETAL_LOOP": 130.0,
+      "PETAL_RADIUS": 220.0,
+      "RING": 175.0
+    }
+  },
+  "road_inventory": {
+    "by_class_km": {
+      "A": 10.92,
+      "B": 4.08,
+      "C": 5.59,
+      "D": 0.54
+    },
+    "by_class_m": {
+      "A": 10919.5,
+      "B": 4078.7,
+      "C": 5586.8,
+      "D": 540.0
+    },
+    "items": [
+      {
+        "cls": "B",
+        "length_m": 720.0,
+        "name": "core grid STREETS"
+      },
+      {
+        "cls": "B",
+        "length_m": 1099.6,
+        "name": "C1 inner ring"
+      },
+      {
+        "cls": "B",
+        "length_m": 659.3,
+        "name": "core-C1 connectors x8"
+      },
+      {
+        "cls": "A",
+        "length_m": 2387.6,
+        "name": "C2 mid ring"
+      },
+      {
+        "cls": "A",
+        "length_m": 6031.9,
+        "name": "C3 outer ring"
+      },
+      {
+        "cls": "B",
+        "length_m": 319.8,
+        "name": "station Y-fork ramps x8"
+      },
+      {
+        "cls": "A",
+        "length_m": 1510.0,
+        "name": "E/W arterials (2x755)"
+      },
+      {
+        "cls": "A",
+        "length_m": 990.0,
+        "name": "N/S arterials (2x((510-205)+(960-770)))"
+      },
+      {
+        "cls": "B",
+        "length_m": 1280.0,
+        "name": "diagonal petal blades x4"
+      },
+      {
+        "cls": "C",
+        "length_m": 4900.9,
+        "name": "petal hub loops x6"
+      },
+      {
+        "cls": "C",
+        "length_m": 504.0,
+        "name": "hub spurs x6"
+      },
+      {
+        "cls": "C",
+        "length_m": 181.9,
+        "name": "old landmark laybys x3"
+      },
+      {
+        "cls": "D",
+        "length_m": 540.0,
+        "name": "outer landmark trails x5"
+      }
+    ],
+    "paved_area_m2": {
+      "A": 196550.0,
+      "B": 48944.0,
+      "C": 44694.0,
+      "D": 3240.0
+    },
+    "paved_area_total_m2": 293429.0,
+    "total_km": 21.12,
+    "total_m": 21124.9
+  },
+  "scale_2aa": {
+    "face_derivation": {
+      "area_at_ruling_km2": 1.50005,
+      "area_over_cap_pct": 0.0034,
+      "face_exact_m": 690.988,
+      "face_ruling_m": 691.0,
+      "formula": "pi * face^2 <= 1.5e6 m2  =>  face <= sqrt(1.5e6 / pi)"
+    },
+    "m16_p2aa": {
+      "area_cap_km2": 1.5,
+      "districts": 3
+    },
+    "petal_fit_feasibility": {
+      "constraint": "rp <= min(c - 260, face_exact - c)",
+      "m12_r220_feasible": false,
+      "max_petal_radius": 215.49,
+      "optimal_center_r": 475.49,
+      "reason": "r=220 需 c>=480（内缘）且 c<=470.99（外缘），无解；r<=215.49 才可能（且零余量）"
+    },
+    "reference_areas_km2": {
+      "b7_core_plus_2_petals_r220": 0.5165,
+      "core240_plus_2_petals_r220": 0.4851,
+      "m12_R1_face980": {
+        "area": 3.0172,
+        "face": 980.0,
+        "x_cap": 2.01
+      },
+      "m12_face1140": {
+        "area": 4.0828,
+        "face": 1140.0,
+        "x_cap": 2.72
+      },
+      "old_core_face240": 0.180956,
+      "old_core_r260": 0.212372,
+      "petal_r220": 0.152053
+    },
+    "three_district_suggestion": {
+      "alternative_r210": {
+        "built_total_core240_km2": 0.458,
+        "center_r": 470.0,
+        "core_rim_clear_m": 0.0,
+        "district_area_km2": 0.1385,
+        "face_margin_m": 10.99,
+        "inner_global_r": 260.0,
+        "outer_global_r": 680.0,
+        "radius": 210.0
+      },
+      "caveat": "仅为 3 城区包络坐标建议；道路/内容/流式需按 WP-09 重排，不是可直接落地的完整世界图。",
+      "checks": {
+        "built_le_cap": true,
+        "districts_disjoint": true,
+        "fits_face": true,
+        "no_core_rim_overlap": true
+      },
+      "recommended": {
+        "built_pct_of_cap": 28.8,
+        "built_total_core240_km2": 0.4323,
+        "built_total_core260_km2": 0.4637,
+        "center_r": 465.0,
+        "core_rim_clear_m": 5.0,
+        "district_area_km2": 0.1257,
+        "districts": [
+          {
+            "area_km2": 0.181,
+            "center": [
+              0.0,
+              0.0
+            ],
+            "id": "D0",
+            "name": "旧核 · 余晖初城（1.4 原样）",
+            "note": "保留 1.4 全部 ZONES/坐标/存档键；面积为 face 240 的 0.181 km²",
+            "r_playable_face": 240.0,
+            "r_rim": 260.0
+          },
+          {
+            "area_km2": 0.1257,
+            "center": [
+              465.0,
+              0.0
+            ],
+            "id": "D1",
+            "inner_global_r": 265.0,
+            "name": "新城区 A（东 / 0°）",
+            "note": "沿 E 星门轴；内缘 265 清旧 rim 260 有 5 m，外缘 665 距 face 691 有 26 m",
+            "outer_global_r": 665.0,
+            "r": 200.0
+          },
+          {
+            "area_km2": 0.1257,
+            "center": [
+              -465.0,
+              0.0
+            ],
+            "id": "D2",
+            "inner_global_r": 265.0,
+            "name": "新城区 B（西 / 180°）",
+            "note": "与 D1 镜像；中心距 930 m，净间隙 530 m",
+            "outer_global_r": 665.0,
+            "r": 200.0
+          }
+        ],
+        "face_margin_m": 25.99,
+        "inner_global_r": 265.0,
+        "outer_global_r": 665.0,
+        "radius": 200.0,
+        "two_districts_km2": 0.2513
+      }
+    }
+  },
+  "schema": "rsb.world-map-v2.v1",
+  "title": "RED STARBASE 3A 世界地图 v2 权威指标（D12 修复 + 2AA 691 + 980 修复版）",
+  "travel": {
+    "annotated": {
+      "changed_cells": [
+        {
+          "cell": "core_to_hub:NE",
+          "legacy_graph_minus_fixed_m": 138.9,
+          "old_table_minus_fixed_m": 138.9,
+          "overestimate_pct": 16.6
+        },
+        {
+          "cell": "core_to_hub:SE",
+          "legacy_graph_minus_fixed_m": 198.9,
+          "old_table_minus_fixed_m": 198.9,
+          "overestimate_pct": 23.8
+        },
+        {
+          "cell": "core_to_hub:SW",
+          "legacy_graph_minus_fixed_m": 214.9,
+          "old_table_minus_fixed_m": 214.9,
+          "overestimate_pct": 27.7
+        },
+        {
+          "cell": "core_to_hub:NW",
+          "legacy_graph_minus_fixed_m": 198.9,
+          "old_table_minus_fixed_m": 198.9,
+          "overestimate_pct": 25.6
+        },
+        {
+          "cell": "hub_pairs:NE<->SW",
+          "legacy_graph_minus_fixed_m": 9.7,
+          "old_table_minus_fixed_m": 9.9,
+          "overestimate_pct": 0.6
+        },
+        {
+          "cell": "hub_pairs:SE<->NW",
+          "legacy_graph_minus_fixed_m": 9.7,
+          "old_table_minus_fixed_m": 9.9,
+          "overestimate_pct": 0.6
+        },
+        {
+          "cell": "core_to_c3:E",
+          "legacy_graph_minus_fixed_m": 214.9,
+          "old_table_minus_fixed_m": 214.9,
+          "overestimate_pct": 21.4
+        },
+        {
+          "cell": "core_to_c3:W",
+          "legacy_graph_minus_fixed_m": 214.9,
+          "old_table_minus_fixed_m": 214.9,
+          "overestimate_pct": 22.8
+        }
+      ],
+      "core_to_c3": {
+        "E": {
+          "delta_m": -214.9,
+          "delta_s": -13.4,
+          "dist_m": 1003.1,
+          "legacy_dist_m": 1217.7,
+          "legacy_time_s": 63.2,
+          "overestimate_pct": 21.4,
+          "reported_m": 1218,
+          "reported_s": 63.2,
+          "time_s": 49.8
+        },
+        "N": {
+          "delta_m": -0.5,
+          "delta_s": 0.0,
+          "dist_m": 1091.5,
+          "legacy_dist_m": 1091.5,
+          "legacy_time_s": 75.1,
+          "overestimate_pct": 0.0,
+          "reported_m": 1092,
+          "reported_s": 75.1,
+          "time_s": 75.1
+        },
+        "S": {
+          "delta_m": -0.5,
+          "delta_s": 0.0,
+          "dist_m": 1151.5,
+          "legacy_dist_m": 1151.5,
+          "legacy_time_s": 78.8,
+          "overestimate_pct": 0.0,
+          "reported_m": 1152,
+          "reported_s": 78.8,
+          "time_s": 78.8
+        },
+        "W": {
+          "delta_m": -214.9,
+          "delta_s": -13.4,
+          "dist_m": 943.1,
+          "legacy_dist_m": 1157.7,
+          "legacy_time_s": 59.5,
+          "overestimate_pct": 22.8,
+          "reported_m": 1158,
+          "reported_s": 59.5,
+          "time_s": 46.1
+        }
+      },
+      "core_to_hub": {
+        "N": {
+          "delta_m": 0.1,
+          "delta_s": 0.0,
+          "dist_m": 577.1,
+          "legacy_dist_m": 577.1,
+          "legacy_time_s": 34.0,
+          "overestimate_pct": 0.0,
+          "reported_m": 577,
+          "reported_s": 34.0,
+          "time_s": 34.0
+        },
+        "NE": {
+          "delta_m": -138.9,
+          "delta_s": -5.3,
+          "dist_m": 836.1,
+          "legacy_dist_m": 975.0,
+          "legacy_time_s": 54.3,
+          "overestimate_pct": 16.6,
+          "reported_m": 975,
+          "reported_s": 54.3,
+          "time_s": 49.0
+        },
+        "NW": {
+          "delta_m": -198.9,
+          "delta_s": -9.0,
+          "dist_m": 776.1,
+          "legacy_dist_m": 975.0,
+          "legacy_time_s": 54.3,
+          "overestimate_pct": 25.6,
+          "reported_m": 975,
+          "reported_s": 54.3,
+          "time_s": 45.3
+        },
+        "S": {
+          "delta_m": 0.1,
+          "delta_s": 0.0,
+          "dist_m": 637.1,
+          "legacy_dist_m": 637.1,
+          "legacy_time_s": 37.8,
+          "overestimate_pct": 0.0,
+          "reported_m": 637,
+          "reported_s": 37.8,
+          "time_s": 37.8
+        },
+        "SE": {
+          "delta_m": -198.9,
+          "delta_s": -9.1,
+          "dist_m": 836.1,
+          "legacy_dist_m": 1035.0,
+          "legacy_time_s": 58.1,
+          "overestimate_pct": 23.8,
+          "reported_m": 1035,
+          "reported_s": 58.1,
+          "time_s": 49.0
+        },
+        "SW": {
+          "delta_m": -214.9,
+          "delta_s": -12.8,
+          "dist_m": 776.1,
+          "legacy_dist_m": 990.7,
+          "legacy_time_s": 58.1,
+          "overestimate_pct": 27.7,
+          "reported_m": 991,
+          "reported_s": 58.1,
+          "time_s": 45.3
+        }
+      },
+      "hub_pair_overestimate_pct": [
+        0.6,
+        0.6
+      ],
+      "hub_pairs": {
+        "N<->NE": {
+          "delta_m": -0.1,
+          "delta_s": -0.1,
+          "dist_m": 825.9,
+          "legacy_dist_m": 825.9,
+          "legacy_time_s": 48.9,
+          "overestimate_pct": 0.0,
+          "reported_m": 826,
+          "reported_s": 49,
+          "time_s": 48.9
+        },
+        "N<->NW": {
+          "delta_m": -0.1,
+          "delta_s": -0.1,
+          "dist_m": 825.9,
+          "legacy_dist_m": 825.9,
+          "legacy_time_s": 48.9,
+          "overestimate_pct": 0.0,
+          "reported_m": 826,
+          "reported_s": 49,
+          "time_s": 48.9
+        },
+        "N<->S": {
+          "delta_m": 0.2,
+          "delta_s": -0.2,
+          "dist_m": 1214.2,
+          "legacy_dist_m": 1214.2,
+          "legacy_time_s": 71.8,
+          "overestimate_pct": 0.0,
+          "reported_m": 1214,
+          "reported_s": 72,
+          "time_s": 71.8
+        },
+        "N<->SE": {
+          "delta_m": -0.1,
+          "delta_s": 0.0,
+          "dist_m": 1223.9,
+          "legacy_dist_m": 1223.9,
+          "legacy_time_s": 67.0,
+          "overestimate_pct": 0.0,
+          "reported_m": 1224,
+          "reported_s": 67,
+          "time_s": 67.0
+        },
+        "N<->SW": {
+          "delta_m": -0.1,
+          "delta_s": 0.0,
+          "dist_m": 1223.9,
+          "legacy_dist_m": 1223.9,
+          "legacy_time_s": 67.0,
+          "overestimate_pct": 0.0,
+          "reported_m": 1224,
+          "reported_s": 67,
+          "time_s": 67.0
+        },
+        "NE<->NW": {
+          "delta_m": -0.1,
+          "delta_s": 0.2,
+          "dist_m": 1223.9,
+          "legacy_dist_m": 1223.9,
+          "legacy_time_s": 69.2,
+          "overestimate_pct": 0.0,
+          "reported_m": 1224,
+          "reported_s": 69,
+          "time_s": 69.2
+        },
+        "NE<->S": {
+          "delta_m": -0.1,
+          "delta_s": 0.0,
+          "dist_m": 1223.9,
+          "legacy_dist_m": 1223.9,
+          "legacy_time_s": 67.0,
+          "overestimate_pct": 0.0,
+          "reported_m": 1224,
+          "reported_s": 67,
+          "time_s": 67.0
+        },
+        "NE<->SE": {
+          "delta_m": -0.1,
+          "delta_s": 0.1,
+          "dist_m": 825.9,
+          "legacy_dist_m": 825.9,
+          "legacy_time_s": 51.1,
+          "overestimate_pct": 0.0,
+          "reported_m": 826,
+          "reported_s": 51,
+          "time_s": 51.1
+        },
+        "NE<->SW": {
+          "delta_m": -9.9,
+          "delta_s": 0.3,
+          "dist_m": 1612.1,
+          "legacy_dist_m": 1621.8,
+          "legacy_time_s": 87.3,
+          "overestimate_pct": 0.6,
+          "reported_m": 1622,
+          "reported_s": 87,
+          "time_s": 87.3
+        },
+        "S<->NW": {
+          "delta_m": -0.1,
+          "delta_s": 0.0,
+          "dist_m": 1223.9,
+          "legacy_dist_m": 1223.9,
+          "legacy_time_s": 67.0,
+          "overestimate_pct": 0.0,
+          "reported_m": 1224,
+          "reported_s": 67,
+          "time_s": 67.0
+        },
+        "S<->SW": {
+          "delta_m": -0.1,
+          "delta_s": -0.1,
+          "dist_m": 825.9,
+          "legacy_dist_m": 825.9,
+          "legacy_time_s": 48.9,
+          "overestimate_pct": 0.0,
+          "reported_m": 826,
+          "reported_s": 49,
+          "time_s": 48.9
+        },
+        "SE<->NW": {
+          "delta_m": -9.9,
+          "delta_s": 0.3,
+          "dist_m": 1612.1,
+          "legacy_dist_m": 1621.8,
+          "legacy_time_s": 87.3,
+          "overestimate_pct": 0.6,
+          "reported_m": 1622,
+          "reported_s": 87,
+          "time_s": 87.3
+        },
+        "SE<->S": {
+          "delta_m": -0.1,
+          "delta_s": -0.1,
+          "dist_m": 825.9,
+          "legacy_dist_m": 825.9,
+          "legacy_time_s": 48.9,
+          "overestimate_pct": 0.0,
+          "reported_m": 826,
+          "reported_s": 49,
+          "time_s": 48.9
+        },
+        "SE<->SW": {
+          "delta_m": -0.1,
+          "delta_s": 0.2,
+          "dist_m": 1223.9,
+          "legacy_dist_m": 1223.9,
+          "legacy_time_s": 69.2,
+          "overestimate_pct": 0.0,
+          "reported_m": 1224,
+          "reported_s": 69,
+          "time_s": 69.2
+        },
+        "SW<->NW": {
+          "delta_m": -0.1,
+          "delta_s": 0.1,
+          "dist_m": 825.9,
+          "legacy_dist_m": 825.9,
+          "legacy_time_s": 51.1,
+          "overestimate_pct": 0.0,
+          "reported_m": 826,
+          "reported_s": 51,
+          "time_s": 51.1
+        }
+      },
+      "overestimate_pct_range": [
+        16.6,
+        27.7
+      ],
+      "overestimate_pct_range_scope": "core_to_hub + core_to_c3 (6 cells)",
+      "ring_laps": {
+        "C1": {
+          "len_m": 1099.6,
+          "reported_s": 68.7,
+          "speed_mps": 16.0,
+          "time_s": 68.7
+        },
+        "C2": {
+          "len_m": 2387.6,
+          "reported_s": 108.5,
+          "speed_mps": 22.0,
+          "time_s": 108.5
+        },
+        "C3": {
+          "len_m": 6031.9,
+          "reported_s": 274.2,
+          "speed_mps": 22.0,
+          "time_s": 274.2
+        },
+        "petal_loop": {
+          "len_m": 816.8,
+          "reported_s": null,
+          "speed_mps": 10.0,
+          "time_s": 81.7
+        }
+      }
+    },
+    "fixed": {
+      "core_to_c3": {
+        "E": {
+          "dist_m": 1003.1,
+          "time_s": 49.8
+        },
+        "N": {
+          "dist_m": 1091.5,
+          "time_s": 75.1
+        },
+        "S": {
+          "dist_m": 1151.5,
+          "time_s": 78.8
+        },
+        "W": {
+          "dist_m": 943.1,
+          "time_s": 46.1
+        }
+      },
+      "core_to_hub": {
+        "N": {
+          "dist_m": 577.1,
+          "time_s": 34.0
+        },
+        "NE": {
+          "dist_m": 836.1,
+          "time_s": 49.0
+        },
+        "NW": {
+          "dist_m": 776.1,
+          "time_s": 45.3
+        },
+        "S": {
+          "dist_m": 637.1,
+          "time_s": 37.8
+        },
+        "SE": {
+          "dist_m": 836.1,
+          "time_s": 49.0
+        },
+        "SW": {
+          "dist_m": 776.1,
+          "time_s": 45.3
+        }
+      },
+      "hub_pairs": {
+        "N<->NE": {
+          "dist_m": 825.9,
+          "time_s": 48.9
+        },
+        "N<->NW": {
+          "dist_m": 825.9,
+          "time_s": 48.9
+        },
+        "N<->S": {
+          "dist_m": 1214.2,
+          "time_s": 71.8
+        },
+        "N<->SE": {
+          "dist_m": 1223.9,
+          "time_s": 67.0
+        },
+        "N<->SW": {
+          "dist_m": 1223.9,
+          "time_s": 67.0
+        },
+        "NE<->NW": {
+          "dist_m": 1223.9,
+          "time_s": 69.2
+        },
+        "NE<->S": {
+          "dist_m": 1223.9,
+          "time_s": 67.0
+        },
+        "NE<->SE": {
+          "dist_m": 825.9,
+          "time_s": 51.1
+        },
+        "NE<->SW": {
+          "dist_m": 1612.1,
+          "time_s": 87.3
+        },
+        "S<->NW": {
+          "dist_m": 1223.9,
+          "time_s": 67.0
+        },
+        "S<->SW": {
+          "dist_m": 825.9,
+          "time_s": 48.9
+        },
+        "SE<->NW": {
+          "dist_m": 1612.1,
+          "time_s": 87.3
+        },
+        "SE<->S": {
+          "dist_m": 825.9,
+          "time_s": 48.9
+        },
+        "SE<->SW": {
+          "dist_m": 1223.9,
+          "time_s": 69.2
+        },
+        "SW<->NW": {
+          "dist_m": 825.9,
+          "time_s": 51.1
+        }
+      },
+      "ring_laps": {
+        "C1": {
+          "len_m": 1099.6,
+          "speed_mps": 16.0,
+          "time_s": 68.7
+        },
+        "C2": {
+          "len_m": 2387.6,
+          "speed_mps": 22.0,
+          "time_s": 108.5
+        },
+        "C3": {
+          "len_m": 6031.9,
+          "speed_mps": 22.0,
+          "time_s": 274.2
+        },
+        "petal_loop": {
+          "len_m": 816.8,
+          "speed_mps": 10.0,
+          "time_s": 81.7
+        }
+      }
+    },
+    "legacy_bug": {
+      "core_to_c3": {
+        "E": {
+          "dist_m": 1217.7,
+          "time_s": 63.2
+        },
+        "N": {
+          "dist_m": 1091.5,
+          "time_s": 75.1
+        },
+        "S": {
+          "dist_m": 1151.5,
+          "time_s": 78.8
+        },
+        "W": {
+          "dist_m": 1157.7,
+          "time_s": 59.5
+        }
+      },
+      "core_to_hub": {
+        "N": {
+          "dist_m": 577.1,
+          "time_s": 34.0
+        },
+        "NE": {
+          "dist_m": 975.0,
+          "time_s": 54.3
+        },
+        "NW": {
+          "dist_m": 975.0,
+          "time_s": 54.3
+        },
+        "S": {
+          "dist_m": 637.1,
+          "time_s": 37.8
+        },
+        "SE": {
+          "dist_m": 1035.0,
+          "time_s": 58.1
+        },
+        "SW": {
+          "dist_m": 990.7,
+          "time_s": 58.1
+        }
+      },
+      "hub_pairs": {
+        "N<->NE": {
+          "dist_m": 825.9,
+          "time_s": 48.9
+        },
+        "N<->NW": {
+          "dist_m": 825.9,
+          "time_s": 48.9
+        },
+        "N<->S": {
+          "dist_m": 1214.2,
+          "time_s": 71.8
+        },
+        "N<->SE": {
+          "dist_m": 1223.9,
+          "time_s": 67.0
+        },
+        "N<->SW": {
+          "dist_m": 1223.9,
+          "time_s": 67.0
+        },
+        "NE<->NW": {
+          "dist_m": 1223.9,
+          "time_s": 69.2
+        },
+        "NE<->S": {
+          "dist_m": 1223.9,
+          "time_s": 67.0
+        },
+        "NE<->SE": {
+          "dist_m": 825.9,
+          "time_s": 51.1
+        },
+        "NE<->SW": {
+          "dist_m": 1621.8,
+          "time_s": 87.3
+        },
+        "S<->NW": {
+          "dist_m": 1223.9,
+          "time_s": 67.0
+        },
+        "S<->SW": {
+          "dist_m": 825.9,
+          "time_s": 48.9
+        },
+        "SE<->NW": {
+          "dist_m": 1621.8,
+          "time_s": 87.3
+        },
+        "SE<->S": {
+          "dist_m": 825.9,
+          "time_s": 48.9
+        },
+        "SE<->SW": {
+          "dist_m": 1223.9,
+          "time_s": 69.2
+        },
+        "SW<->NW": {
+          "dist_m": 825.9,
+          "time_s": 51.1
+        }
+      },
+      "ring_laps": {
+        "C1": {
+          "len_m": 1099.6,
+          "speed_mps": 16.0,
+          "time_s": 68.7
+        },
+        "C2": {
+          "len_m": 2387.6,
+          "speed_mps": 22.0,
+          "time_s": 108.5
+        },
+        "C3": {
+          "len_m": 6031.9,
+          "speed_mps": 22.0,
+          "time_s": 274.2
+        },
+        "petal_loop": {
+          "len_m": 816.8,
+          "speed_mps": 10.0,
+          "time_s": 81.7
+        }
+      }
+    },
+    "spawn_proxy": {
+      "config_START": [
+        -22.0,
+        -33.6
+      ],
+      "gate_577_pct3_upper_m": 594.3,
+      "n_dist_m": 588.7,
+      "n_time_s": 34.7,
+      "off_road_extra_m": 11.6,
+      "source": "src/config.js:73",
+      "table_proxy": [
+        -30.0,
+        -30.0
+      ],
+      "within_gate": true
+    }
+  }
+}

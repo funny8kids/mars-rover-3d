@@ -1,0 +1,110 @@
+=== petal centres ===
+N 0.0 -640.0 r= 640.0
+NE 554.26 -320.0 r= 640.0
+SE 554.26 320.0 r= 640.0
+S 0.0 640.0 r= 640.0
+SW -554.26 320.0 r= 640.0
+NW -554.26 -320.0 r= 640.0
+
+=== landmark clearance to nearest road centreline (road half-width + shoulder) ===
+L01  WX    (  -126.0,  -126.0) r=  178.2 where=旧核     dRoad=   3.2 hw+sh= 7.5 nearest=C1-inner       free= -10.3 fr=1.0
+L02  OR    (   126.0,  -126.0) r=  178.2 where=旧核     dRoad=   3.2 hw+sh= 7.5 nearest=C1-inner       free= -11.3 fr=1.0
+L03  CR    (   126.0,   126.0) r=  178.2 where=旧核     dRoad=   3.2 hw+sh= 7.5 nearest=C1-inner       free= -12.3 fr=1.0
+L04  N-A   (   170.0,  -640.0) r=  662.2 where=N      dRoad=  40.0 hw+sh= 5.0 nearest=N-loop         free=  27.0 fr=None
+L05  N-B   (  -170.0,  -640.0) r=  662.2 where=N      dRoad=  40.0 hw+sh= 5.0 nearest=N-loop         free=  29.0 fr=None
+L06  NE-A  (   639.3,  -172.8) r=  662.2 where=NE     dRoad=  40.0 hw+sh= 5.0 nearest=NE-loop        free=  27.0 fr=None
+L07  NE-B  (   469.3,  -467.2) r=  662.2 where=NE     dRoad=  40.0 hw+sh= 5.0 nearest=NE-loop        free=  27.0 fr=None
+L08  SE-A  (   639.3,   172.8) r=  662.2 where=SE     dRoad=  40.0 hw+sh= 5.0 nearest=SE-loop        free=  26.0 fr=None
+L09  SE-B  (   469.3,   467.2) r=  662.2 where=SE     dRoad=  40.0 hw+sh= 5.0 nearest=SE-loop        free=  27.0 fr=None
+L10  S-A   (   170.0,   640.0) r=  662.2 where=S      dRoad=  40.0 hw+sh= 5.0 nearest=S-loop         free=  27.0 fr=None
+L11  S-B   (  -170.0,   640.0) r=  662.2 where=S      dRoad=  40.0 hw+sh= 5.0 nearest=S-loop         free=  26.0 fr=None
+L12  SW-A  (  -639.3,   172.8) r=  662.2 where=SW     dRoad=  40.0 hw+sh= 5.0 nearest=SW-loop        free=  28.0 fr=None
+L13  SW-B  (  -469.3,   467.2) r=  662.2 where=SW     dRoad=  40.0 hw+sh= 5.0 nearest=SW-loop        free=  26.0 fr=None
+L14  NW-A  (  -639.3,  -172.8) r=  662.2 where=NW     dRoad=  40.0 hw+sh= 5.0 nearest=NW-loop        free=  29.0 fr=None
+L15  NW-B  (  -469.3,  -467.2) r=  662.2 where=NW     dRoad=  40.0 hw+sh= 5.0 nearest=NW-loop        free=  26.0 fr=None
+L16  RF-1  (   279.5,  1043.2) r= 1080.0 where=rift   dRoad= 120.0 hw+sh=12.0 nearest=C3-outer       free= 100.0 fr=None
+L17  RF-2  (   742.5,   742.5) r= 1050.0 where=rift   dRoad=  90.0 hw+sh=12.0 nearest=C3-outer       free=  68.0 fr=None
+L18  DS-1  (  -542.5,  -939.6) r= 1085.0 where=dune   dRoad= 125.0 hw+sh=12.0 nearest=C3-outer       free= 107.0 fr=None
+L19  DS-2  (   520.0,  -900.7) r= 1040.0 where=dune   dRoad=  80.0 hw+sh=12.0 nearest=C3-outer       free=  59.0 fr=None
+L20  PL-1  ( -1085.0,     0.0) r= 1085.0 where=playa  dRoad= 125.0 hw+sh=12.0 nearest=C3-outer       free= 103.0 fr=None
+
+=== existing frontier facts ===
+WX r= 178.19 frontierRoute= 1.0 distC1= 3.19
+OR r= 178.19 frontierRoute= 1.0 distC1= 3.19
+CR r= 178.19 frontierRoute= 1.0 distC1= 3.19
+POD1 r= 217.79 frontierRoute= 0.0 distC1= 42.79
+POD4 r= 217.79 frontierRoute= 0.0 distC1= 42.79
+SITE-N r= 175.0 frontierRoute= 1.0 distC1= 0.0
+SITE-E r= 175.0 frontierRoute= 1.0 distC1= 0.0
+
+=== landmark pairwise nearest neighbour ===
+[('L01', 252.0), ('L02', 252.0), ('L03', 252.0), ('L04', 340.0), ('L05', 340.0), ('L06', 340.0), ('L07', 340.0), ('L08', 340.0), ('L09', 340.0), ('L10', 340.0), ('L11', 340.0), ('L12', 340.0), ('L13', 340.0), ('L14', 340.0), ('L15', 340.0), ('L16', 417.8), ('L17', 387.8), ('L18', 478.1), ('L19', 436.4), ('L20', 478.0)]
+
+=== road totals by class ===
+A length m= 11039.5 km= 11.04
+B length m= 3758.8 km= 3.76
+C length m= 4900.9 km= 4.9
+total roads km= 19.7
+A paved area m2= 198710
+B paved area m2= 45106
+C paved area m2= 39207
+
+C1 junction angles [-90, 0, 80.1, 90, 99.9, 180, 260.1, 279.9]
+C2 angles [0, 30, 90, 150, 180, 210, 270, 330]
+C1 ids ['C1@-90.00', 'C1@0.00', 'C1@80.13', 'C1@90.00', 'C1@99.87', 'C1@180.00', 'C1@260.13', 'C1@279.87', 'C1@189.87', 'C1@170.13', 'C1@350.13', 'C1@9.87']
+===== final_metrics.py =====
+=== ROAD INVENTORY ===
+A km 10.92 paved/graded area m2 196550
+B km 4.08 paved/graded area m2 48944
+C km 5.59 paved/graded area m2 44694
+D km 0.54 paved/graded area m2 3240
+total km 21.12
+  B core grid STREETS                   720.0 m
+  B C1 inner ring                      1099.6 m
+  B core-C1 connectors x8               659.3 m
+  A C2 mid ring                        2387.6 m
+  A C3 outer ring                      6031.9 m
+  B station Y-fork ramps x8             319.8 m
+  A E/W arterials (2x755)              1510.0 m
+  A N/S arterials (2x(305+190))         990.0 m
+  B diagonal petal blades x4           1280.0 m
+  C petal hub loops x6                 4900.9 m
+  C hub spurs x6                        504.0 m
+  C old landmark laybys x3              181.9 m
+  D outer landmark trails x5            540.0 m
+
+=== core spawn -> petal hub forecourt ===
+N dist 577 m  time 34.0 s
+NE dist 975 m  time 54.3 s
+SE dist 1035 m  time 58.1 s
+S dist 637 m  time 37.8 s
+SW dist 991 m  time 58.1 s
+NW dist 975 m  time 54.3 s
+
+=== hub->hub (m / s) ===
+N N:0m/0s  NE:826m/49s  SE:1224m/67s  S:1214m/72s  SW:1224m/67s  NW:826m/49s
+NE N:826m/49s  NE:0m/0s  SE:826m/51s  S:1224m/67s  SW:1622m/87s  NW:1224m/69s
+SE N:1224m/67s  NE:826m/51s  SE:0m/0s  S:826m/49s  SW:1224m/69s  NW:1622m/87s
+S N:1214m/72s  NE:1224m/67s  SE:826m/49s  S:0m/0s  SW:826m/49s  NW:1224m/67s
+SW N:1224m/67s  NE:1622m/87s  SE:1224m/69s  S:826m/49s  SW:0m/0s  NW:826m/51s
+NW N:826m/49s  NE:1224m/69s  SE:1622m/87s  S:1224m/67s  SW:826m/51s  NW:0m/0s
+
+=== core -> C3 via N / E / S / W ===
+N dist 1092 time 75.1
+E dist 1218 time 63.2
+S dist 1152 time 78.8
+W dist 1158 time 59.5
+
+ring laps: C1 68.7 s @16 | C2 108.5 s @22 | C3 274.2 s @22
+WORLD face 1140.0 area km2 4.083
+core km2 0.2122 petals km2 0.9124 wild km2 2.959
+rift raw 1.289 net 0.985 inPetals 0.304
+dune raw 1.289 net 0.985 inPetals 0.304
+playa raw 1.293 net 0.988 inPetals 0.305
+active content chunks 77 (4 corner chunks excluded)
+max content chunks within 330 m: 12 within 600 m: 26
+rim discs 284 removed per gate 11 remain 240 gate half deg 6.54
+fog rho 0.00475 D50 146 T500 0.09 T1100 0.01
+fog rho 0.00085 D50 815 T500 0.65 T1100 0.39
+fog rho 0.00105 D50 660 T500 0.59 T1100 0.32
+fog rho 0.0268 D50 26 T500 0.0 T1100 0.0

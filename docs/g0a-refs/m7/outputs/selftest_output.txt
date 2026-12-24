@@ -1,0 +1,455 @@
+[PASS] T01 reference scripts rc=0
+[PASS] T01 m1 verify_slice.py stdout == archived verify_output.txt
+[PASS] T01 m2 citypulse_ref.py stdout == archived citypulse_ref_output.txt
+[PASS] T02 model m1 reference reproduction is byte-identical
+[PASS] T02 model m2 reference reproduction is byte-identical
+[PASS] T02 tolerance-aware line diff passes
+[PASS] T03 golden table has 21 rows (60..660 step 30)
+[PASS] T03 row t=60 matches
+[PASS] T03 t=60 P <=0.06
+[PASS] T03 t=60 W <=0.06
+[PASS] T03 t=60 O <=0.06
+[PASS] T03 t=60 H <=0.06
+[PASS] T03 t=60 pulse <=0.06
+[PASS] T03 t=60 raw state
+[PASS] T03 t=60 film
+[PASS] T03 row t=90 matches
+[PASS] T03 t=90 P <=0.06
+[PASS] T03 t=90 W <=0.06
+[PASS] T03 t=90 O <=0.06
+[PASS] T03 t=90 H <=0.06
+[PASS] T03 t=90 pulse <=0.06
+[PASS] T03 t=90 raw state
+[PASS] T03 t=90 film
+[PASS] T03 row t=120 matches
+[PASS] T03 t=120 P <=0.06
+[PASS] T03 t=120 W <=0.06
+[PASS] T03 t=120 O <=0.06
+[PASS] T03 t=120 H <=0.06
+[PASS] T03 t=120 pulse <=0.06
+[PASS] T03 t=120 raw state
+[PASS] T03 t=120 film
+[PASS] T03 row t=150 matches
+[PASS] T03 t=150 P <=0.06
+[PASS] T03 t=150 W <=0.06
+[PASS] T03 t=150 O <=0.06
+[PASS] T03 t=150 H <=0.06
+[PASS] T03 t=150 pulse <=0.06
+[PASS] T03 t=150 raw state
+[PASS] T03 t=150 film
+[PASS] T03 row t=180 matches
+[PASS] T03 t=180 P <=0.06
+[PASS] T03 t=180 W <=0.06
+[PASS] T03 t=180 O <=0.06
+[PASS] T03 t=180 H <=0.06
+[PASS] T03 t=180 pulse <=0.06
+[PASS] T03 t=180 raw state
+[PASS] T03 t=180 film
+[PASS] T03 row t=210 matches
+[PASS] T03 t=210 P <=0.06
+[PASS] T03 t=210 W <=0.06
+[PASS] T03 t=210 O <=0.06
+[PASS] T03 t=210 H <=0.06
+[PASS] T03 t=210 pulse <=0.06
+[PASS] T03 t=210 raw state
+[PASS] T03 t=210 film
+[PASS] T03 row t=240 matches
+[PASS] T03 t=240 P <=0.06
+[PASS] T03 t=240 W <=0.06
+[PASS] T03 t=240 O <=0.06
+[PASS] T03 t=240 H <=0.06
+[PASS] T03 t=240 pulse <=0.06
+[PASS] T03 t=240 raw state
+[PASS] T03 t=240 film
+[PASS] T03 row t=270 matches
+[PASS] T03 t=270 P <=0.06
+[PASS] T03 t=270 W <=0.06
+[PASS] T03 t=270 O <=0.06
+[PASS] T03 t=270 H <=0.06
+[PASS] T03 t=270 pulse <=0.06
+[PASS] T03 t=270 raw state
+[PASS] T03 t=270 film
+[PASS] T03 row t=300 matches
+[PASS] T03 t=300 P <=0.06
+[PASS] T03 t=300 W <=0.06
+[PASS] T03 t=300 O <=0.06
+[PASS] T03 t=300 H <=0.06
+[PASS] T03 t=300 pulse <=0.06
+[PASS] T03 t=300 raw state
+[PASS] T03 t=300 film
+[PASS] T03 row t=330 matches
+[PASS] T03 t=330 P <=0.06
+[PASS] T03 t=330 W <=0.06
+[PASS] T03 t=330 O <=0.06
+[PASS] T03 t=330 H <=0.06
+[PASS] T03 t=330 pulse <=0.06
+[PASS] T03 t=330 raw state
+[PASS] T03 t=330 film
+[PASS] T03 row t=360 matches
+[PASS] T03 t=360 P <=0.06
+[PASS] T03 t=360 W <=0.06
+[PASS] T03 t=360 O <=0.06
+[PASS] T03 t=360 H <=0.06
+[PASS] T03 t=360 pulse <=0.06
+[PASS] T03 t=360 raw state
+[PASS] T03 t=360 film
+[PASS] T03 row t=390 matches
+[PASS] T03 t=390 P <=0.06
+[PASS] T03 t=390 W <=0.06
+[PASS] T03 t=390 O <=0.06
+[PASS] T03 t=390 H <=0.06
+[PASS] T03 t=390 pulse <=0.06
+[PASS] T03 t=390 raw state
+[PASS] T03 t=390 film
+[PASS] T03 row t=420 matches
+[PASS] T03 t=420 P <=0.06
+[PASS] T03 t=420 W <=0.06
+[PASS] T03 t=420 O <=0.06
+[PASS] T03 t=420 H <=0.06
+[PASS] T03 t=420 pulse <=0.06
+[PASS] T03 t=420 raw state
+[PASS] T03 t=420 film
+[PASS] T03 row t=450 matches
+[PASS] T03 t=450 P <=0.06
+[PASS] T03 t=450 W <=0.06
+[PASS] T03 t=450 O <=0.06
+[PASS] T03 t=450 H <=0.06
+[PASS] T03 t=450 pulse <=0.06
+[PASS] T03 t=450 raw state
+[PASS] T03 t=450 film
+[PASS] T03 row t=480 matches
+[PASS] T03 t=480 P <=0.06
+[PASS] T03 t=480 W <=0.06
+[PASS] T03 t=480 O <=0.06
+[PASS] T03 t=480 H <=0.06
+[PASS] T03 t=480 pulse <=0.06
+[PASS] T03 t=480 raw state
+[PASS] T03 t=480 film
+[PASS] T03 row t=510 matches
+[PASS] T03 t=510 P <=0.06
+[PASS] T03 t=510 W <=0.06
+[PASS] T03 t=510 O <=0.06
+[PASS] T03 t=510 H <=0.06
+[PASS] T03 t=510 pulse <=0.06
+[PASS] T03 t=510 raw state
+[PASS] T03 t=510 film
+[PASS] T03 row t=540 matches
+[PASS] T03 t=540 P <=0.06
+[PASS] T03 t=540 W <=0.06
+[PASS] T03 t=540 O <=0.06
+[PASS] T03 t=540 H <=0.06
+[PASS] T03 t=540 pulse <=0.06
+[PASS] T03 t=540 raw state
+[PASS] T03 t=540 film
+[PASS] T03 row t=570 matches
+[PASS] T03 t=570 P <=0.06
+[PASS] T03 t=570 W <=0.06
+[PASS] T03 t=570 O <=0.06
+[PASS] T03 t=570 H <=0.06
+[PASS] T03 t=570 pulse <=0.06
+[PASS] T03 t=570 raw state
+[PASS] T03 t=570 film
+[PASS] T03 row t=600 matches
+[PASS] T03 t=600 P <=0.06
+[PASS] T03 t=600 W <=0.06
+[PASS] T03 t=600 O <=0.06
+[PASS] T03 t=600 H <=0.06
+[PASS] T03 t=600 pulse <=0.06
+[PASS] T03 t=600 raw state
+[PASS] T03 t=600 film
+[PASS] T03 row t=630 matches
+[PASS] T03 t=630 P <=0.06
+[PASS] T03 t=630 W <=0.06
+[PASS] T03 t=630 O <=0.06
+[PASS] T03 t=630 H <=0.06
+[PASS] T03 t=630 pulse <=0.06
+[PASS] T03 t=630 raw state
+[PASS] T03 t=630 film
+[PASS] T03 row t=660 matches
+[PASS] T03 t=660 P <=0.06
+[PASS] T03 t=660 W <=0.06
+[PASS] T03 t=660 O <=0.06
+[PASS] T03 t=660 H <=0.06
+[PASS] T03 t=660 pulse <=0.06
+[PASS] T03 t=660 raw state
+[PASS] T03 t=660 film
+[PASS] T03 max |Δ| across all 21x5 numbers <= 0.06 (requirement <=1.0)
+[PASS] T03 score fn smoke
+[PASS] T03 pulseAvg 71.0
+[PASS] T03 pulseMin 42.5
+[PASS] T03 trust 40 -> 70
+[PASS] T03 A5 point t=60 P |Δ|<=1.0
+[PASS] T03 A5 point t=60 W |Δ|<=1.0
+[PASS] T03 A5 point t=60 O |Δ|<=1.0
+[PASS] T03 A5 point t=60 H |Δ|<=1.0
+[PASS] T03 A5 point t=60 pulse |Δ|<=1.0
+[PASS] T03 A5 point t=150 P |Δ|<=1.0
+[PASS] T03 A5 point t=150 W |Δ|<=1.0
+[PASS] T03 A5 point t=150 O |Δ|<=1.0
+[PASS] T03 A5 point t=150 H |Δ|<=1.0
+[PASS] T03 A5 point t=150 pulse |Δ|<=1.0
+[PASS] T03 A5 point t=210 P |Δ|<=1.0
+[PASS] T03 A5 point t=210 W |Δ|<=1.0
+[PASS] T03 A5 point t=210 O |Δ|<=1.0
+[PASS] T03 A5 point t=210 H |Δ|<=1.0
+[PASS] T03 A5 point t=210 pulse |Δ|<=1.0
+[PASS] T03 A5 point t=270 P |Δ|<=1.0
+[PASS] T03 A5 point t=270 W |Δ|<=1.0
+[PASS] T03 A5 point t=270 O |Δ|<=1.0
+[PASS] T03 A5 point t=270 H |Δ|<=1.0
+[PASS] T03 A5 point t=270 pulse |Δ|<=1.0
+[PASS] T03 A5 point t=390 P |Δ|<=1.0
+[PASS] T03 A5 point t=390 W |Δ|<=1.0
+[PASS] T03 A5 point t=390 O |Δ|<=1.0
+[PASS] T03 A5 point t=390 H |Δ|<=1.0
+[PASS] T03 A5 point t=390 pulse |Δ|<=1.0
+[PASS] T03 A5 point t=540 P |Δ|<=1.0
+[PASS] T03 A5 point t=540 W |Δ|<=1.0
+[PASS] T03 A5 point t=540 O |Δ|<=1.0
+[PASS] T03 A5 point t=540 H |Δ|<=1.0
+[PASS] T03 A5 point t=540 pulse |Δ|<=1.0
+[PASS] T03 A5 point t=600 P |Δ|<=1.0
+[PASS] T03 A5 point t=600 W |Δ|<=1.0
+[PASS] T03 A5 point t=600 O |Δ|<=1.0
+[PASS] T03 A5 point t=600 H |Δ|<=1.0
+[PASS] T03 A5 point t=600 pulse |Δ|<=1.0
+[PASS] T03 A5 point t=660 P |Δ|<=1.0
+[PASS] T03 A5 point t=660 W |Δ|<=1.0
+[PASS] T03 A5 point t=660 O |Δ|<=1.0
+[PASS] T03 A5 point t=660 H |Δ|<=1.0
+[PASS] T03 A5 point t=660 pulse |Δ|<=1.0
+[PASS] T03 REPORT §3.1.5 table parsed 12 rows
+[PASS] T03 REPORT row t=60 exists in golden rows
+[PASS] T03 REPORT t=60 P
+[PASS] T03 REPORT t=60 W
+[PASS] T03 REPORT t=60 O
+[PASS] T03 REPORT t=60 H
+[PASS] T03 REPORT t=60 pulse
+[PASS] T03 REPORT t=60 state
+[PASS] T03 REPORT t=60 film
+[PASS] T03 REPORT row t=150 exists in golden rows
+[PASS] T03 REPORT t=150 P
+[PASS] T03 REPORT t=150 W
+[PASS] T03 REPORT t=150 O
+[PASS] T03 REPORT t=150 H
+[PASS] T03 REPORT t=150 pulse
+[PASS] T03 REPORT t=150 state
+[PASS] T03 REPORT t=150 film
+[PASS] T03 REPORT row t=210 exists in golden rows
+[PASS] T03 REPORT t=210 P
+[PASS] T03 REPORT t=210 W
+[PASS] T03 REPORT t=210 O
+[PASS] T03 REPORT t=210 H
+[PASS] T03 REPORT t=210 pulse
+[PASS] T03 REPORT t=210 state
+[PASS] T03 REPORT t=210 film
+[PASS] T03 REPORT row t=270 exists in golden rows
+[PASS] T03 REPORT t=270 P
+[PASS] T03 REPORT t=270 W
+[PASS] T03 REPORT t=270 O
+[PASS] T03 REPORT t=270 H
+[PASS] T03 REPORT t=270 pulse
+[PASS] T03 REPORT t=270 state
+[PASS] T03 REPORT t=270 film
+[PASS] T03 REPORT row t=390 exists in golden rows
+[PASS] T03 REPORT t=390 P
+[PASS] T03 REPORT t=390 W
+[PASS] T03 REPORT t=390 O
+[PASS] T03 REPORT t=390 H
+[PASS] T03 REPORT t=390 pulse
+[PASS] T03 REPORT t=390 state
+[PASS] T03 REPORT t=390 film
+[PASS] T03 REPORT row t=480 exists in golden rows
+[PASS] T03 REPORT t=480 P
+[PASS] T03 REPORT t=480 W
+[PASS] T03 REPORT t=480 O
+[PASS] T03 REPORT t=480 H
+[PASS] T03 REPORT t=480 pulse
+[PASS] T03 REPORT t=480 state
+[PASS] T03 REPORT t=480 film
+[PASS] T03 REPORT row t=510 exists in golden rows
+[PASS] T03 REPORT t=510 P
+[PASS] T03 REPORT t=510 W
+[PASS] T03 REPORT t=510 O
+[PASS] T03 REPORT t=510 H
+[PASS] T03 REPORT t=510 pulse
+[PASS] T03 REPORT t=510 state
+[PASS] T03 REPORT t=510 film
+[PASS] T03 REPORT row t=540 exists in golden rows
+[PASS] T03 REPORT t=540 P
+[PASS] T03 REPORT t=540 W
+[PASS] T03 REPORT t=540 O
+[PASS] T03 REPORT t=540 H
+[PASS] T03 REPORT t=540 pulse
+[PASS] T03 REPORT t=540 state
+[PASS] T03 REPORT t=540 film
+[PASS] T03 REPORT row t=570 exists in golden rows
+[PASS] T03 REPORT t=570 P
+[PASS] T03 REPORT t=570 W
+[PASS] T03 REPORT t=570 O
+[PASS] T03 REPORT t=570 H
+[PASS] T03 REPORT t=570 pulse
+[PASS] T03 REPORT t=570 state
+[PASS] T03 REPORT t=570 film
+[PASS] T03 REPORT row t=600 exists in golden rows
+[PASS] T03 REPORT t=600 P
+[PASS] T03 REPORT t=600 W
+[PASS] T03 REPORT t=600 O
+[PASS] T03 REPORT t=600 H
+[PASS] T03 REPORT t=600 pulse
+[PASS] T03 REPORT t=600 state
+[PASS] T03 REPORT t=600 film
+[PASS] T03 REPORT row t=630 exists in golden rows
+[PASS] T03 REPORT t=630 P
+[PASS] T03 REPORT t=630 W
+[PASS] T03 REPORT t=630 O
+[PASS] T03 REPORT t=630 H
+[PASS] T03 REPORT t=630 pulse
+[PASS] T03 REPORT t=630 state
+[PASS] T03 REPORT t=630 film
+[PASS] T03 REPORT row t=660 exists in golden rows
+[PASS] T03 REPORT t=660 P
+[PASS] T03 REPORT t=660 W
+[PASS] T03 REPORT t=660 O
+[PASS] T03 REPORT t=660 H
+[PASS] T03 REPORT t=660 pulse
+[PASS] T03 REPORT t=660 state
+[PASS] T03 REPORT t=660 film
+[PASS] T04 fixture design_pace = 85.3 A
+[PASS] T04 fixture rescue_lost = 63.3 B
+[PASS] T04 fixture delivery_failed = 68.7 B
+[PASS] T04 fixture both_no_cleanup = 31.5 C
+[PASS] T04 ledger variant rescue_lost = 56 -> 62.5
+[PASS] T04 ledger variant delivery_failed = 58 -> 67.9
+[PASS] T04 ledger variant both_no_cleanup = 38 -> 31.9
+[PASS] T04 runtime design pace 85.3
+[PASS] T04 runtime rescue lost 62.5
+[PASS] T04 runtime delivery failed 67.1
+[PASS] T04 runtime both/no-clean ~29.7
+[PASS] T04 grade boundaries S92/A78/B62
+[PASS] T05 hysteresis diverges 44 steps (4 windows x 11)
+[PASS] T05 exactly 4 hysteresis windows
+[PASS] T05 window 189.25..191.75 STRAINED->STEADY
+[PASS] T05 window 375.0..377.5 STRAINED->THRIVING
+[PASS] T05 window 567.5..570.0 STRAINED->STEADY
+[PASS] T05 window 575.75..578.25 STEADY->THRIVING
+[PASS] T05 only golden 30s row differing is t=570
+[PASS] T05 t=570 raw=STEADY, hyst=STRAINED
+[PASS] T05 7 state transitions in golden run
+[PASS] T05 state valid
+[PASS] T05 state valid
+[PASS] T05 state valid
+[PASS] T05 state valid
+[PASS] T05 state valid
+[PASS] T05 state valid
+[PASS] T05 state valid
+[PASS] T05 every worsening transition is immediate
+[PASS] T06 golden trust ledger links+delivery+rescue+cleaned
+[PASS] T06 links +6 @170 -> 46
+[PASS] T06 delivery +8 @375 -> 54
+[PASS] T06 rescue +10 @545 -> 64
+[PASS] T06 cleaned +6 @622.25 -> 70
+[PASS] T06 fresh SlicePulse initial 34/42/86/62/40
+[PASS] T06 one link only: no trust yet
+[PASS] T06 both online: +6
+[PASS] T06 award idempotent
+[PASS] T06 trust clamps at 100
+[PASS] T06 link_catchup: +6 links -4 catchup = 42
+[PASS] T06 critical_once -4 when gauge <15
+[PASS] T06 critical_once fires once
+[PASS] T06 deliver +30 W, +8 trust
+[PASS] T06 fail delivery +10 W, -4 trust
+[PASS] T06 rescue lost -4
+[PASS] T06 clean_tick 2.75s removes 0.82 film
+[PASS] T07 P charges +1.8/s for 10 s -> 52.0
+[PASS] T07 film-capped ceiling drains at 2.0/s -> 80.0
+[PASS] T07 cap formula 100*(1-0.85*film)
+[PASS] T07 offline drain 34 -> 0 at 0.13/s (~261.5 s)
+[PASS] T07 P=29 <30 -> pump off (W -0.05/s)
+[PASS] T07 P=29 >=25 -> O gains +0.06/s
+[PASS] T07 P=29 <30 -> H drains -0.06/s
+[PASS] T07 P=30 boundary -> pump on (W -0.015/s)
+[PASS] T07 P=30 boundary -> H gains +0.10/s
+[PASS] T08 A Sol1 bank 33.9/39.6
+[PASS] T08 A Sol2/Sol3 W/H/trust progression
+[PASS] T08 B film .6 -> L1 21.9%
+[PASS] T08 C storm at t=60
+[PASS] T08 D industry offline
+[PASS] T08 E hub-only grace frozen trust
+[PASS] T08 F leak O 95->71
+[PASS] T08 G bank0 sunset film .3
+[PASS] T08 G trace 12 rows and t=25 row
+[PASS] T08 H V2G water min 64.9
+[PASS] T08 I storm then film .65
+[PASS] T09 clean Sol integral 1555.7/1498.3/+57.3/13.7%
+[PASS] T09 daytime charge by clean count
+[PASS] T09 daytime charge by span
+[PASS] T09 dusk safe line 66/65/64
+[PASS] T09 branch300 idle Sol+0 = (51, 0.0, 12.5, 45.9, 54.7, 2)
+[PASS] T09 branch300 idle Sol+1 = (48, 0.0, 12.5, 37.8, 52.9, 2)
+[PASS] T09 branch300 clean3_delivery Sol+0 = (58, 0.0, 41.5, 80.1, 56.1, 2)
+[PASS] T09 branch300 clean3_delivery Sol+1 = (61, 0.0, 45.9, 82.6, 56.6, 2)
+[PASS] T09 branch300 clean6_only Sol+0 = (60, 0.0, 68.6, 62.4, 57.2, 2)
+[PASS] T09 branch300 clean6_only Sol+1 = (67, 2.5, 82.3, 71.4, 58.7, 0)
+[PASS] T09 branch300 clean6_delivery Sol+0 = (64, 0.0, 68.6, 87.4, 57.2, 2)
+[PASS] T09 branch300 clean6_delivery Sol+1 = (72, 2.5, 82.3, 96.4, 58.7, 0)
+[PASS] T09 branch1200 idle 51->48, clean6+delivery 64->72 W96.4
+[PASS] T09 §3.11 SolAggregator matches §4.5 _solscore 64/72 grades
+[PASS] T10 A@1200 33.9/39.7 same flows
+[PASS] T10 G@1200 identical to 300
+[PASS] T10 duskSafe@1200 66/65(11.4)/64(29.1)
+[PASS] T11 cp_band 4-point hysteresis sequence
+[PASS] T11 cp_band oxy thresholds 15/30 + h=4
+[PASS] T11 zone_states has 7 zones
+[PASS] T11 clean day: non-trust zones STABLE, hub/comms STRAINED on trust band1
+[PASS] T11 water band2 -> industry/science CRITICAL
+[PASS] T11 water=0 -> industry FAILED
+[PASS] T11 offline zone is DARK
+[PASS] T11 view has 5 gauges
+[PASS] T11 view has 7 zones + worst/sig/at
+[PASS] T11 view gauge v in 0..1
+[PASS] T11 power st special-case shedLevel=0 -> ok
+[PASS] T11 dawn bank 33.9% stays power=ok (not generic threshold)
+[PASS] T11 view worst enum
+[PASS] T11 SlicePulse.snapshot contract 5 gauges 0..1
+[PASS] T11 snapshot flat m1 fields + zoneStates + delta2s/delta10 present
+[PASS] T11 delta10 ~10 s and delta2s ~2 s offline drain rates
+[PASS] T12 60 s @64 Hz = 240 fixed steps
+[PASS] T12 CityPulse frame-stepped == fixed-stepped (exact)
+[PASS] T12 SlicePulse frame-stepped == fixed-stepped (exact)
+[PASS] T12 jittered 30/60 Hz frames land on same 0.25 s states
+[PASS] T13 SlicePulse 8000-step fuzz: bounds, finiteness, per-step rate bounds
+[PASS] T13 CityPulse 6000-step fuzz: bounds, finiteness, rate bounds, lvl0=>P=1
+[PASS] T13 trust per-step change bounded
+[PASS] T13 crafted bank=0.1: reference overdraws <= 0.55 pu.s vs strict cap
+[PASS] T14 m2 scenarios deterministic (identical JSON)
+[PASS] T14 m1 golden rows deterministic
+[PASS] T14 slice failure scenario deterministic
+[PASS] T15 example save exists
+[PASS] T15 example save validates against schema+invariants
+[PASS] T15 example last telemetry validates
+[PASS] T15 v=2 rejected
+[PASS] T15 score tamper rejected
+[PASS] T15 grade tamper rejected
+[PASS] T15 trust<40 rejected
+[PASS] T15 missing required field rejected
+[PASS] T15 NaN rejected
+[PASS] T15 empty -> None
+[PASS] T15 corrupt JSON -> None fallback
+[PASS] T15 null JSON -> None
+[PASS] T15 legacy rsb.slice.night01.v1 + log migrates to rsb.slice.v1
+[PASS] T15 corrupt legacy -> None
+[PASS] T15 legacy v7 rejected
+[PASS] T15 key constants
+[PASS] T16 output exists: slice-pulse-golden.json
+[PASS] T16 output exists: rsb.slice.v1.schema.json
+[PASS] T16 output exists: rsb.slice.log.v1.schema.json
+[PASS] T16 output exists: rsb.slice.v1.example.json
+[PASS] T16 output exists: reconciliation.json
+[PASS] T16 output exists: m1_reference_reproduction.txt
+[PASS] T16 output exists: m2_reference_reproduction.txt
+[PASS] T16 golden JSON content matches live model
+[PASS] T16 reproduction txt files == reference archives
+[PASS] T16 reconciliation has >=15 ruled items
+
+==== SUMMARY: 453 passed, 0 failed ====

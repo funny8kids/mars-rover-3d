@@ -1,0 +1,449 @@
+{
+ "contract": "rsb.slice.forecast.v1",
+ "purpose": "Slice #forecast ribbon + #tb-weather countdown subset of m6 Forecast/outlook",
+ "g0a_note": "G0-a shows frontIn/impactHab countdown + ribbon (bearing/speed/visibility); no error band (SLICE-PLAN.md:105).",
+ "g0b_note": "G0-b adds etaUncertainty/sigmaBearingDeg/coneDeg from m6 §8.3; fields already present so the contract does not change.",
+ "fields": [
+  {
+   "name": "phase",
+   "type": "enum",
+   "unit": "",
+   "g0a": true,
+   "source": "storm.js:191 (outlook.phase)",
+   "note": "calm|watch|front|peak|clearing|aftermath"
+  },
+  {
+   "name": "scheduled",
+   "type": "bool",
+   "unit": "",
+   "g0a": true,
+   "source": "storm.js:197",
+   "note": "true = armed by the chain (slice: true from holdSky/arm)"
+  },
+  {
+   "name": "on",
+   "type": "bool",
+   "unit": "",
+   "g0a": true,
+   "source": "storm.js:192",
+   "note": "local(focus) > 0.03 — dust already falling; vetoes any countdown"
+  },
+  {
+   "name": "in",
+   "type": "number",
+   "unit": "s",
+   "g0a": true,
+   "source": "storm.js:186-189",
+   "note": "raw outlook.in: calm = hold−t (to WATCH start, NOT front), watch = 42−t, front = eta(focus), else 0. Do not show in calm for the slice (m1 defect 2)."
+  },
+  {
+   "name": "frontIn",
+   "type": "number",
+   "unit": "s",
+   "g0a": true,
+   "source": "derived: m16 §3.3.4",
+   "note": "calm: (hold−t)+42; watch: 42−t; else 0. The 90 s promise the radio announces."
+  },
+  {
+   "name": "frontInMmss",
+   "type": "string",
+   "unit": "m:ss",
+   "g0a": true,
+   "source": "m10 §4.1.4",
+   "note": "floor-to-second countdown; non-finite → --:--"
+  },
+  {
+   "name": "impactHab",
+   "type": "number",
+   "unit": "s",
+   "g0a": true,
+   "source": "P-STORM impactIn(habitat_pad)",
+   "note": "-1 unscheduled; corrected veer-aware ETA to first dust at 生活舱 (−44,62)"
+  },
+  {
+   "name": "impactHabMmss",
+   "type": "string",
+   "unit": "m:ss",
+   "g0a": true,
+   "source": "m16 §3.3.4",
+   "note": "slice weatherLabel second number"
+  },
+  {
+   "name": "impactFocus",
+   "type": "number",
+   "unit": "s",
+   "g0a": true,
+   "source": "P-STORM impactIn(focus)",
+   "note": "generic focus point"
+  },
+  {
+   "name": "bearingDeg",
+   "type": "number",
+   "unit": "deg 0..360",
+   "g0a": true,
+   "source": "storm.js:193",
+   "note": "(atan2(wx,wz)*180/π+360)%360; heading −π/4 → 135.00"
+  },
+  {
+   "name": "speedMs",
+   "type": "number",
+   "unit": "m/s",
+   "g0a": true,
+   "source": "storm.js:194 (field.speed)",
+   "note": "wind scalar; 9 in watch, 23 in front, 26 in peak"
+  },
+  {
+   "name": "load",
+   "type": "number",
+   "unit": "0..1",
+   "g0a": true,
+   "source": "storm.js:194 (field.dustLoad)",
+   "note": "island-wide settled deposit, not the film ledger"
+  },
+  {
+   "name": "visibilityM",
+   "type": "number",
+   "unit": "m",
+   "g0a": true,
+   "source": "environment.js:188-197 + m6 §5.1",
+   "note": "D50 = sqrt(ln2)/ρ, ρ = .00475 + .0019 nightF + .00075 duskF + .015 column + .011 stormMix, column = local(focus) (isotropic); slice night nightF=1"
+  },
+  {
+   "name": "visibilityLoS_M",
+   "type": "number",
+   "unit": "m",
+   "g0a": true,
+   "source": "environment.js:189-197",
+   "note": "same law with 3 line-of-sight probes 40/110/220 m along viewDir (1,−1) (fixed for the golden; HUD may pass camera dir)"
+  },
+  {
+   "name": "progress",
+   "type": "number",
+   "unit": "0..1",
+   "g0a": true,
+   "source": "m10 §4.1.4 (corrected)",
+   "note": "watch: 1−in/42 (0→1 over the 42 s build-up); front: 1−impactFocus / ((alongFocus+FACE_AT_LAUNCH)/LEAD_SPEED) (0 at launch → 1 at arrival of focus); m10 uses SPAWN/LEAD_SPEED=15.24 s (see conflicts FC-3)"
+  },
+  {
+   "name": "leadSec",
+   "type": "number",
+   "unit": "s",
+   "g0a": false,
+   "source": "derived",
+   "note": "L for m6 σ: remaining frontIn (0 when not scheduled)"
+  },
+  {
+   "name": "etaUncertainty",
+   "type": "number",
+   "unit": "s",
+   "g0a": false,
+   "source": "m6 §8.3 σ_eta(L)",
+   "note": "k_s(3+0.10L); G0-b band only; m10 ForecastView.etaUncertainty"
+  },
+  {
+   "name": "sigmaBearingDeg",
+   "type": "number",
+   "unit": "deg",
+   "g0a": false,
+   "source": "m6 §8.3",
+   "note": "max(1.5, k_s(2+0.045L))"
+  },
+  {
+   "name": "sigmaI",
+   "type": "number",
+   "unit": "0..1",
+   "g0a": false,
+   "source": "m6 §8.3",
+   "note": "k_s(0.04+0.0006L)"
+  },
+  {
+   "name": "coneDeg",
+   "type": "number",
+   "unit": "deg",
+   "g0a": false,
+   "source": "m6 §8.3",
+   "note": "1.645·sigmaBearingDeg"
+  },
+  {
+   "name": "pWindow",
+   "type": "number",
+   "unit": "0..1",
+   "g0a": false,
+   "source": "m6 §8.3",
+   "note": "2Φ(15/σ_eta)−1 (m6 ±15 s window; its Brier event uses ±10 s — flagged)"
+  },
+  {
+   "name": "exact",
+   "type": "bool",
+   "unit": "",
+   "g0a": false,
+   "source": "m6 §8.4 / slice arm()",
+   "note": "slice: true (armed schedule is exact); m6: true only when eta ≤ 42 s. G0-b band mode sets exact = leadSec ≤ 42 to match m6."
+  },
+  {
+   "name": "stationLevel",
+   "type": "int",
+   "unit": "0..2",
+   "g0a": false,
+   "source": "m6 §8.5",
+   "note": "slice has no WX stations → 0 (k_s=1)"
+  },
+  {
+   "name": "bandMode",
+   "type": "enum",
+   "unit": "",
+   "g0a": false,
+   "source": "m10 §4.1.4 / SLICE-PLAN:105",
+   "note": "none = G0-a (no ±σ); sigma = G0-b (show ±σ and cone)"
+  }
+ ],
+ "sigma_table_stationLevel0": [
+  {
+   "L": 0,
+   "sigmaEta": 3.0,
+   "sigmaBearingDeg": 2.0,
+   "sigmaI": 0.04,
+   "coneDeg": 3.29,
+   "pWindow": 1.0
+  },
+  {
+   "L": 30,
+   "sigmaEta": 6.0,
+   "sigmaBearingDeg": 3.35,
+   "sigmaI": 0.058,
+   "coneDeg": 5.511,
+   "pWindow": 0.9876
+  },
+  {
+   "L": 42,
+   "sigmaEta": 7.2,
+   "sigmaBearingDeg": 3.89,
+   "sigmaI": 0.0652,
+   "coneDeg": 6.399,
+   "pWindow": 0.9628
+  },
+  {
+   "L": 60,
+   "sigmaEta": 9.0,
+   "sigmaBearingDeg": 4.7,
+   "sigmaI": 0.076,
+   "coneDeg": 7.731,
+   "pWindow": 0.9044
+  },
+  {
+   "L": 90,
+   "sigmaEta": 12.0,
+   "sigmaBearingDeg": 6.05,
+   "sigmaI": 0.094,
+   "coneDeg": 9.952,
+   "pWindow": 0.7887
+  },
+  {
+   "L": 120,
+   "sigmaEta": 15.0,
+   "sigmaBearingDeg": 7.4,
+   "sigmaI": 0.112,
+   "coneDeg": 12.173,
+   "pWindow": 0.6827
+  },
+  {
+   "L": 180,
+   "sigmaEta": 21.0,
+   "sigmaBearingDeg": 10.1,
+   "sigmaI": 0.148,
+   "coneDeg": 16.614,
+   "pWindow": 0.5249
+  }
+ ],
+ "m6_example_checks": [
+  {
+   "L": 62,
+   "sigmaEta": 9.2,
+   "sigmaBearingDeg": 4.79,
+   "sigmaI": 0.0772,
+   "coneDeg": 7.9,
+   "pWindow": 0.898,
+   "source": "m6 REPORT.md:527"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "FC-1",
+   "field": "in (calm)",
+   "issue": "outlook.in in calm = hold−t = time to watch start (48 s at arm(90)), not the 90 s front promise; m16 §3.3.4 adds +42. Slice must show frontIn, never outlook.in in calm.",
+   "evidence": "src/world/storm.js:189 vs docs/GDD/16-slice-15min.md:428,484"
+  },
+  {
+   "id": "FC-2",
+   "field": "impactHab",
+   "issue": "m16 formula frontIn+(alongHab−46+320)/21 = +9.48 s after front; actual face starts at −150 (watch creep 124 m) → +(alongHab+150)/21 = +3.57 s; plus veer ≈ +0.6 s. Slice must use impactIn(hab), not the closed form in m16 §3.3.4.",
+   "evidence": "src/world/storm.js:36-37,247 vs docs/GDD/16-slice-15min.md:484"
+  },
+  {
+   "id": "FC-3",
+   "field": "progress (front)",
+   "issue": "m10 §4.1.4 bar denominator is SPAWN/LEAD_SPEED = 15.24 s; the real front starts with face at −150, so origin ETA is 150/21 = 7.14 s at launch. Corrected here.",
+   "evidence": "docs/GDD/10-ui-ux.md (4.1.4 front row) vs src/world/storm.js:36,215,247"
+  },
+  {
+   "id": "FC-4",
+   "field": "exact / etaUncertainty",
+   "issue": "m6 §8.4 says exact only when eta ≤ 42 s, >42 s shows ±σ; the slice arm() schedule is exact from the moment it is armed (90 s). Slice: exact=true in G0-a, bandMode=sigma in G0-b (display band only).",
+   "evidence": "docs/GDD-refs/m6/REPORT.md:560-564 vs docs/GDD/16-slice-15min.md:459"
+  },
+  {
+   "id": "FC-5",
+   "field": "pWindow window",
+   "issue": "m6 §8.3 defines pWindow as P(±15 s) but the Brier event (§8.3 table) uses ±10 s. Ribbon uses the ±15 s definition; Brier stays ±10 s.",
+   "evidence": "docs/GDD-refs/m6/REPORT.md:539-541 vs 557-560"
+  },
+  {
+   "id": "FC-6",
+   "field": "bearing convention",
+   "issue": "outlook.bearing = atan2(wx,wz) in degrees; heading −π/4 → 135°. The text calls it wind direction while it is the toward-vector; keep the numeric contract (135°) and label it as the field does to avoid a compass flip.",
+   "evidence": "src/world/storm.js:193; docs/GDD/10-ui-ux.md:401"
+  }
+ ],
+ "sample_snapshots": {
+  "at_arm_exact": {
+   "t_rel": 0.0,
+   "t_abs": 375.0,
+   "phase": "calm",
+   "scheduled": true,
+   "on": false,
+   "in": 48.0,
+   "frontIn": 90.0,
+   "frontInMmss": "1:30",
+   "impactHab": 94.148,
+   "impactHabMmss": "1:34",
+   "impactFocus": 94.148,
+   "bearingDeg": 135.0,
+   "speedMs": 1.706,
+   "load": 0.0,
+   "visibilityM": 125.2,
+   "visibilityLoS_M": 125.2,
+   "progress": 0.0,
+   "leadSec": 90.0,
+   "etaUncertainty": 12.0,
+   "sigmaBearingDeg": 6.05,
+   "sigmaI": 0.094,
+   "coneDeg": 9.95,
+   "pWindow": 0.7887,
+   "exact": true,
+   "stationLevel": 0,
+   "bandMode": "none"
+  },
+  "at_arm_first_frame": {
+   "t_rel": 0.017,
+   "t_abs": 375.017,
+   "phase": "calm",
+   "scheduled": true,
+   "on": false,
+   "in": 47.983333333333334,
+   "frontIn": 89.9833,
+   "frontInMmss": "1:29",
+   "impactHab": 94.132,
+   "impactHabMmss": "1:34",
+   "impactFocus": 94.132,
+   "bearingDeg": 135.0,
+   "speedMs": 1.703,
+   "load": 0.0,
+   "visibilityM": 125.2,
+   "visibilityLoS_M": 125.2,
+   "progress": 0.0,
+   "leadSec": 89.983,
+   "etaUncertainty": 12.0,
+   "sigmaBearingDeg": 6.05,
+   "sigmaI": 0.094,
+   "coneDeg": 9.95,
+   "pWindow": 0.7888,
+   "exact": true,
+   "stationLevel": 0,
+   "bandMode": "none"
+  },
+  "at_watch": {
+   "t_rel": 49.0,
+   "t_abs": 424.0,
+   "phase": "watch",
+   "scheduled": true,
+   "on": false,
+   "in": 41.016666666666666,
+   "frontIn": 41.0167,
+   "frontInMmss": "0:41",
+   "impactHab": 45.165,
+   "impactHabMmss": "0:45",
+   "impactFocus": 45.165,
+   "bearingDeg": 134.81,
+   "speedMs": 4.061,
+   "load": 0.0,
+   "visibilityM": 125.2,
+   "visibilityLoS_M": 125.2,
+   "progress": 0.0234,
+   "leadSec": 41.017,
+   "etaUncertainty": 7.1,
+   "sigmaBearingDeg": 3.85,
+   "sigmaI": 0.0646,
+   "coneDeg": 6.33,
+   "pWindow": 0.9653,
+   "exact": true,
+   "stationLevel": 0,
+   "bandMode": "none"
+  },
+  "at_front": {
+   "t_rel": 91.0,
+   "t_abs": 466.0,
+   "phase": "front",
+   "scheduled": true,
+   "on": false,
+   "in": 3.197068530293587,
+   "frontIn": 0.0,
+   "frontInMmss": "0:00",
+   "impactHab": 3.179,
+   "impactHabMmss": "0:03",
+   "impactFocus": 3.179,
+   "bearingDeg": 109.95,
+   "speedMs": 14.366,
+   "load": 0.0,
+   "visibilityM": 125.2,
+   "visibilityLoS_M": 125.2,
+   "progress": 0.2369,
+   "leadSec": 0.0,
+   "etaUncertainty": 3.0,
+   "sigmaBearingDeg": 2.0,
+   "sigmaI": 0.04,
+   "coneDeg": 3.29,
+   "pWindow": 1.0,
+   "exact": true,
+   "stationLevel": 0,
+   "bandMode": "none"
+  },
+  "at_peak": {
+   "t_rel": 107.0,
+   "t_abs": 482.0,
+   "phase": "peak",
+   "scheduled": true,
+   "on": true,
+   "in": 0.0,
+   "frontIn": 0.0,
+   "frontInMmss": "0:00",
+   "impactHab": 0.0,
+   "impactHabMmss": "0:00",
+   "impactFocus": 0.0,
+   "bearingDeg": 116.1,
+   "speedMs": 22.997,
+   "load": 0.106,
+   "visibilityM": 26.7,
+   "visibilityLoS_M": 26.8,
+   "progress": 0.0,
+   "leadSec": 0.0,
+   "etaUncertainty": 3.0,
+   "sigmaBearingDeg": 2.0,
+   "sigmaI": 0.04,
+   "coneDeg": 3.29,
+   "pWindow": 1.0,
+   "exact": true,
+   "stationLevel": 0,
+   "bandMode": "none"
+  }
+ }
+}

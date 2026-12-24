@@ -1,0 +1,14 @@
+=== stowed build ===
+MULE_BUILD stowed /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m10/out/sol_mule.glb 1170196
+MULE_STATS tris_mesh_defs=25732 tris_instanced=40916 verts_defs=13748 verts_inst=21976 mats=13 bbox=[2.832, 5.395, 2.295]
+MULE_BBOX {'min': [-1.416, -2.697, -0.001], 'max': [1.416, 2.698, 2.294], 'dims': [2.832, 5.395, 2.295]}
+MULE_NODES 41
+=== deployed build ===
+MULE_BUILD deployed /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m10/out/sol_mule_deployed.glb 1170228
+MULE_STATS tris_mesh_defs=25732 tris_instanced=40916 verts_defs=13748 verts_inst=21976 mats=13 bbox=[2.832, 5.4571, 3.1951]
+MULE_BBOX {'min': [-1.416, -2.697, -0.001], 'max': [1.416, 2.7601, 3.1941], 'dims': [2.832, 5.4571, 3.1951]}
+MULE_NODES 41
+=== lod1 ===
+LOD1 base_inst_tris 40916 ratio 0.3079
+LOD1 after_inst_tris 12593
+LOD1_EXPORTED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m10/out/sol_mule_lod1.glb 676500 tris 12593 meshes 15

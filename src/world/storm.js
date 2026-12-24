@@ -92,8 +92,14 @@ export class StormField {
   // make a storm a deadline with a name — "复电四区，然后你有 100 秒" — rather than background noise.
   // Arming also takes the weather off the dice for good: from the first beat on, a front arrives
   // because a mission called for one. `freeSky()` hands the island back to its own weather.
-  arm(lead = 100) {
+  arm(lead = 100, heading = null) {
     this.enabled = true; this.pinned = false; this.scheduled = true;
+    // P-STORM: a finite heading pins the wind axis for slice/QA; null keeps the 1.4 dice.
+    this.pendingHeading = Number.isFinite(heading) ? heading : null;
+    if (Number.isFinite(this.pendingHeading) && this.phase === 'calm') {
+      this.heading = this.targetHeading = this.h0 = this.pendingHeading; this.veer = 0;
+      this.wx = Math.cos(this.heading); this.wz = Math.sin(this.heading);
+    }
     // A beat that lands while a slab is still crossing queues behind that slab. Two fronts cannot
     // occupy one sky, and silently dropping the second would drop the mission beat with it.
     if (this.phase !== 'calm') { this.pendingLead = lead; return this; }
@@ -107,12 +113,13 @@ export class StormField {
   // front during them is noise the player has no reason to read yet.
   holdSky() {
     this.enabled = true; this.pinned = false; this.scheduled = true; this.pendingLead = 0;
+    this.pendingHeading = null;
     this.phase = 'calm'; this.t = 0; this.hold = Infinity;
     return this;
   }
   // ...and the sandbox keeps its own storms once the chain is over.
   freeSky() {
-    this.scheduled = false; this.pendingLead = 0;
+    this.scheduled = false; this.pendingLead = 0; this.pendingHeading = null;
     if (this.phase === 'calm') { this.t = 0; this.hold = lerp(...HOLD.calm); }
     return this;
   }
@@ -207,6 +214,7 @@ export class StormField {
   // Put the field into a phase. The mission chain schedules storms through here instead of
   // rolling dice on top of the player, and the QA rig uses it to hold one for a screenshot.
   force(phase) {
+    this.pendingHeading = null;
     this.phase = phase; this.t = 0;
     this.hold = phase === 'calm' ? (this.scheduled ? Infinity : lerp(...HOLD.calm)) : 0;
     if (phase === 'watch' || phase === 'front') this._startEvent();
@@ -217,7 +225,8 @@ export class StormField {
   }
 
   _startEvent() {
-    this.targetHeading = this.heading = Math.random() * Math.PI * 2;
+    const fixed = this.pendingHeading; this.pendingHeading = null;
+    this.targetHeading = this.heading = Number.isFinite(fixed) ? fixed : Math.random() * Math.PI * 2;
     this.h0 = this.heading; this.veer = 0;
     this.wx = Math.cos(this.heading); this.wz = Math.sin(this.heading);
     this.edge = -SPAWN; this.trail = -SPAWN - SLAB_TAIL;
@@ -286,7 +295,7 @@ export class StormField {
           this.phase = 'calm'; this.t = 0;
           // The sky goes back to whoever owns it: a queued mission beat, an armed schedule holding
           // for its next beat, or — after the chain is done — the island's own dice.
-          if (this.pendingLead) { const lead = this.pendingLead; this.pendingLead = 0; this.arm(lead); }
+          if (this.pendingLead) { const lead = this.pendingLead, hd = this.pendingHeading; this.pendingLead = 0; this.arm(lead, hd); }
           else this.hold = this.scheduled ? Infinity : lerp(...HOLD.calm);
         }
         break;
@@ -302,10 +311,12 @@ export class StormField {
     // total swing to ±31° — so the front really does come down the bearing the warning named. The
     // previous form added a positive rate for the whole phase: 410° per watch, measured, which is the
     // wall circling the settlement and every arrival estimate being fiction.
-    this.veer += dt;
-    this.targetHeading = this.h0 + Math.sin(this.veer * 0.045) * 0.35 + Math.sin(this.veer * 0.013) * 0.2;
-    this.heading = damp(this.heading, this.targetHeading, 0.4, dt);
-    this.wx = Math.cos(this.heading); this.wz = Math.sin(this.heading);
+    if (!(this.phase === 'calm' && Number.isFinite(this.pendingHeading))) {
+      this.veer += dt;
+      this.targetHeading = this.h0 + Math.sin(this.veer * 0.045) * 0.35 + Math.sin(this.veer * 0.013) * 0.2;
+      this.heading = damp(this.heading, this.targetHeading, 0.4, dt);
+      this.wx = Math.cos(this.heading); this.wz = Math.sin(this.heading);
+    }
 
     // Two incommensurate sines over the envelope, so the buffeting never laps.
     this.gustEnv = this.gust * (0.55 + 0.45 * Math.sin(this.tick * 1.7 + Math.sin(this.tick * 0.43) * 2));
@@ -358,6 +369,49 @@ export class StormField {
     const rem = Math.max(0, HOLD.watch - this.t);
     const creep = WATCH_CREEP * rem;
     return gap <= creep ? gap / WATCH_CREEP : rem + (gap - creep) / LEAD_SPEED;
+  }
+
+  // ── P-STORM: veer-aware impactIn(x, z) ────────────────────────────────────────────
+  // Exact damped heading of the deterministic veer law at clock v (storm.js:305-308):
+  //   h' = 0.4 (h0 + 0.35 sin(0.045 v) + 0.2 sin(0.013 v) − h), h(0) = h0.
+  _headingAt(v) {
+    const k = 0.4; let h = this.h0;
+    for (const [A, w] of [[0.35, 0.045], [0.2, 0.013]]) {
+      const den = k * k + w * w;
+      h += A * (k * k * Math.sin(w * v) - k * w * Math.cos(w * v) + k * w * Math.exp(-k * v)) / den;
+    }
+    return h;
+  }
+  _alongAt(x, z, v) { const h = this._headingAt(v); return x * Math.cos(h) + z * Math.sin(h); }
+  // Seconds from now until the leading face first reaches (x,z). Pure read.
+  // -1 = nothing scheduled (calm unscheduled / holdSky); 0 = already reached or no future hit.
+  impactIn(x, z) {
+    if (this.phase === 'calm') {
+      if (!this.scheduled || !Number.isFinite(this.hold)) return -1;
+      const toWatch = Math.max(0, this.hold - this.t);
+      let tw = HOLD.watch + Math.max(0, this._alongAt(x, z, HOLD.watch) + FACE_AT_LAUNCH) / LEAD_SPEED;
+      for (let i = 0; i < 6; i++) {
+        const v = Math.min(tw, HOLD.watch);
+        const a = this._alongAt(x, z, v);
+        tw = a <= -SPAWN + WATCH_CREEP * v + BAND
+          ? Math.max(0, (a - (-SPAWN + BAND)) / WATCH_CREEP)
+          : HOLD.watch + (this._alongAt(x, z, tw) + FACE_AT_LAUNCH) / LEAD_SPEED;
+      }
+      return toWatch + Math.max(0, tw);
+    }
+    if (this.phase === 'watch' || this.phase === 'front' || this.phase === 'peak') {
+      const rem = this.phase === 'watch' ? Math.max(0, HOLD.watch - this.t) : 0;
+      const edgeNow = this.edge, v0 = this.veer, eL = -FACE_AT_LAUNCH - BAND;
+      let tau = Math.max(0, (this.along(x, z) - (edgeNow + BAND)) / LEAD_SPEED);
+      for (let i = 0; i < 6; i++) {
+        const a = this._alongAt(x, z, v0 + tau);
+        if (rem > 0 && tau <= rem) tau = Math.max(0, (a - (edgeNow + BAND)) / WATCH_CREEP);
+        else if (rem > 0) tau = rem + Math.max(0, (a - (eL + BAND)) / LEAD_SPEED);
+        else tau = Math.max(0, (a - (edgeNow + BAND)) / LEAD_SPEED);
+      }
+      return Math.max(0, tau);
+    }
+    return 0;
   }
 
   get state() {

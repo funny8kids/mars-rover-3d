@@ -1,0 +1,50 @@
+{
+ "note": "official .scratch/blender/preview_cycles.py at 1.9x distance on the clean identity-transform GLBs: horizontal crop on 700x860 portrait; delivered PNGs use local preview_a4.py identical except dist*1.42 (0 border-touch pixels).",
+ "rows": [
+  {
+   "file": "cargo_pod_threeq.png",
+   "size": [
+    700,
+    860
+   ],
+   "bbox": [
+    0,
+    184,
+    699,
+    849
+   ],
+   "border_touch_left": 416,
+   "border_touch_right": 422
+  },
+  {
+   "file": "winch_module_front.png",
+   "size": [
+    700,
+    860
+   ],
+   "bbox": [
+    0,
+    266,
+    699,
+    642
+   ],
+   "border_touch_left": 100,
+   "border_touch_right": 77
+  },
+  {
+   "file": "winch_module_threeq.png",
+   "size": [
+    700,
+    860
+   ],
+   "bbox": [
+    0,
+    274,
+    578,
+    650
+   ],
+   "border_touch_left": 152,
+   "border_touch_right": 0
+  }
+ ]
+}

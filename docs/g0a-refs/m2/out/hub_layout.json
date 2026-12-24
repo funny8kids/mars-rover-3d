@@ -1,0 +1,286 @@
+{
+ "room": {
+  "interior_xy_m": [
+   18.0,
+   12.0
+  ],
+  "height_m": 4.2,
+  "wall_t_m": 0.3,
+  "floor_z": 0.0,
+  "ceiling_z": 4.2,
+  "frame": "metres, z up, +Y = street/entrance side (exports to -Z)"
+ },
+ "modules": [
+  {
+   "name": "hub_floor",
+   "glb": "hub_floor.glb",
+   "anchor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "tris": 748,
+   "mesh_verts": 456,
+   "objects": 41,
+   "materials": [
+    "hub_amber",
+    "hub_deck",
+    "hub_rubber",
+    "hub_steel"
+   ],
+   "note": "deck slab 18x12, margin trim, amber guide inlay, door mat, drain grate, hatch, plates"
+  },
+  {
+   "name": "hub_walls",
+   "glb": "hub_walls.glb",
+   "anchor": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "tris": 1708,
+   "mesh_verts": 1012,
+   "objects": 79,
+   "materials": [
+    "hub_amber",
+    "hub_steel",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "note": "perimeter shell with 3 front openings, corner posts, pilasters, wainscot, trunking, vents"
+  },
+  {
+   "name": "hub_ceiling",
+   "glb": "hub_ceiling.glb",
+   "anchor": [
+    0.0,
+    0.0,
+    4.2
+   ],
+   "yaw_deg": 0.0,
+   "tris": 1240,
+   "mesh_verts": 700,
+   "objects": 40,
+   "materials": [
+    "hub_rubber",
+    "hub_steel",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "note": "slab + coffer beams, cornice, hatch, 4 recessed downlights, sprinklers, detectors"
+  },
+  {
+   "name": "hub_portal",
+   "glb": "hub_portal.glb",
+   "anchor": [
+    0.0,
+    6.15,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "tris": 1856,
+   "mesh_verts": 1056,
+   "objects": 64,
+   "materials": [
+    "hub_amber",
+    "hub_screen",
+    "hub_steel",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "note": "door frame 3.2x2.7, threshold, sliding track, 2 leaves parked open, header sign, canopy, bollards"
+  },
+  {
+   "name": "hub_window",
+   "glb": "hub_window.glb",
+   "anchor": [
+    -5.7,
+    6.15,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "tris": 1184,
+   "mesh_verts": 704,
+   "objects": 56,
+   "materials": [
+    "hub_amber",
+    "hub_steel",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "note": "warm window band 6.2x1.5: sill, mullions, 3 emissive panes, bars, cassette, eyebrow, spots"
+  },
+  {
+   "name": "hub_wayfind",
+   "glb": "hub_wayfind.glb",
+   "anchor": [
+    5.7,
+    6.15,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "tris": 876,
+   "mesh_verts": 536,
+   "objects": 49,
+   "materials": [
+    "hub_amber",
+    "hub_deck",
+    "hub_screen",
+    "hub_steel",
+    "hub_warm"
+   ],
+   "note": "exterior lightbox + interior status board, hanging blade, plaques, notice board"
+  },
+  {
+   "name": "hub_console",
+   "glb": "hub_console.glb",
+   "anchor": [
+    0.0,
+    -4.35,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "tris": 2252,
+   "mesh_verts": 1244,
+   "objects": 59,
+   "materials": [
+    "hub_amber",
+    "hub_rubber",
+    "hub_screen",
+    "hub_steel",
+    "hub_warm"
+   ],
+   "note": "City Pulse relay console: desk, 3 angled monitors, keyboard, beacon stack, 2 stools, overhead display, rack"
+  },
+  {
+   "name": "hub_lounge",
+   "glb": "hub_lounge.glb",
+   "anchor": [
+    -7.9,
+    1.0,
+    0.0
+   ],
+   "yaw_deg": -90.0,
+   "tris": 1736,
+   "mesh_verts": 980,
+   "objects": 56,
+   "materials": [
+    "hub_amber",
+    "hub_deck",
+    "hub_rubber",
+    "hub_screen",
+    "hub_steel",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "note": "sofa, low table, credenza, floor lamp, rug, framed board, floor cushions"
+  },
+  {
+   "name": "hub_storage",
+   "glb": "hub_storage.glb",
+   "anchor": [
+    -8.35,
+    -4.2,
+    0.0
+   ],
+   "yaw_deg": -90.0,
+   "tris": 1832,
+   "mesh_verts": 1024,
+   "objects": 55,
+   "materials": [
+    "hub_amber",
+    "hub_rubber",
+    "hub_steel",
+    "hub_wall"
+   ],
+   "note": "pallet rack with bins/crates/drums, locker bank, floor crates, cable coil"
+  },
+  {
+   "name": "hub_planter",
+   "glb": "hub_planter.glb",
+   "anchor": [
+    -5.7,
+    5.45,
+    0.0
+   ],
+   "yaw_deg": 180.0,
+   "tris": 1724,
+   "mesh_verts": 1040,
+   "objects": 89,
+   "materials": [
+    "hub_amber",
+    "hub_leaf",
+    "hub_rubber",
+    "hub_steel",
+    "hub_wall",
+    "hub_warm"
+   ],
+   "note": "hydroponic trough, grow-light bar, 6 plant stations, 2 pots, irrigation tank"
+  },
+  {
+   "name": "hub_lights",
+   "glb": "hub_lights.glb",
+   "anchor": [
+    0.0,
+    0.0,
+    4.2
+   ],
+   "yaw_deg": 0.0,
+   "tris": 1652,
+   "mesh_verts": 934,
+   "objects": 54,
+   "materials": [
+    "hub_amber",
+    "hub_steel",
+    "hub_warm"
+   ],
+   "note": "4 pendants, 4 wall wash bars, emergency beacon"
+  },
+  {
+   "name": "hub_duct",
+   "glb": "hub_duct.glb",
+   "anchor": [
+    0.0,
+    0.0,
+    4.2
+   ],
+   "yaw_deg": 0.0,
+   "tris": 1244,
+   "mesh_verts": 740,
+   "objects": 59,
+   "materials": [
+    "hub_amber",
+    "hub_rubber",
+    "hub_steel"
+   ],
+   "note": "main rect duct + flanges + hangers, 2 pipes, extract fan, 2 registers, valves, cable tray"
+  }
+ ],
+ "materials": [
+  "hub_wall",
+  "hub_deck",
+  "hub_steel",
+  "hub_amber",
+  "hub_rubber",
+  "hub_warm",
+  "hub_leaf",
+  "hub_screen"
+ ],
+ "combined": {
+  "glb": "hub_shell_v1.glb",
+  "tris": 18052,
+  "draws": 8,
+  "materials": [
+   "hub_wall",
+   "hub_deck",
+   "hub_steel",
+   "hub_amber",
+   "hub_rubber",
+   "hub_warm",
+   "hub_leaf",
+   "hub_screen"
+  ]
+ }
+}

@@ -90,8 +90,9 @@ const PALE_FOIL = new Set(['crew_metal', 'crew_frame']);
 // classed as a solid. Culled, the skirt vanished when the rover drove under the ship, and the
 // overhead chopstick arm vanished from the pad — 2 739 and 17 546 changed pixels at those two
 // vantages. So the test is now the honest binary one: any boundary edge at all means the shell is
-// not closed. 257 504 of 744 168 library triangles are open, over the 50 material names below
-// (404 472 triangles, 54.4%). The over-retention is forced by the runtime's granularity — the decision
+// not closed. `node tools/audit_double_sided.mjs` currently measures 207 871 of 951 323 library
+// triangles open, over the 60 material names below (402 989 triangles, 42.4%). The over-retention is
+// forced by the runtime's granularity — the decision
 // is per material, so a material with one open primitive stays DoubleSide everywhere.
 // Both counts are `node tools/audit_double_sided.mjs` output, not a hand-tallied figure: the list has
 // grown since the sweep below was run, so re-read the tool before quoting these numbers again.
@@ -117,10 +118,12 @@ const SHEET_MATERIALS = new Set([
   'deck_roof', 'floor_grate', 'cu_pipe', 'dark', 'dark_panel', 'rust_orange', 'cryo_insul',
   'steel', 'deck_steel', 'deck_cast', 'pad_white', 'glass_clear', 'hero_steel',
   'rover_alu', 'rover_dark', 'rover_glass', 'solar_cell', 'grow_soil', 'thruster_soot',
-  // Starship stack: the aft skirt, skin, nozzles, fins, wordmark and glazing are all authored as
-  // open shells, not as solids of revolution — this is the group the ratio test got wrong.
-  'rocket_struct', 'rocket_skin', 'rocket_nozzle', 'rocket_burnt', 'rocket_burnt_tex',
-  'rocket_wordmark', 'rocket_glass',
+  // Reworked `starship_stack` and the Sol series (sol_districts, sol_kite, sol_tower, sol_truck,
+  // sol_rover): the aft skirt, skin, nozzles, fins, wordmark and glazing are still authored as open
+  // shells, now under `sol_*` names (the old `rocket_*` materials were retired with the m9 reshape).
+  'sol_ablator', 'sol_aft_steel', 'sol_alloy', 'sol_bare', 'sol_ceramic', 'sol_copper',
+  'sol_cryo', 'sol_glass', 'sol_inconel', 'sol_inox', 'sol_lagoon', 'sol_stone',
+  'sol_weld', 'sol_wing_carbon', 'sol_wire',
   // Emitters and Kenney kit detail — lamps, straps, panel decals and suits, all single-sided quads.
   'light_cyan', 'light_amber', 'light_warm', 'acc_orange',
   'metal', 'metalDark', 'metalRed', 'skin',
@@ -129,13 +132,12 @@ const SHEET_MATERIALS = new Set([
   // asset measures 12 340 of 12 340 triangles on a boundary. Names come from
   // `node tools/audit_double_sided.mjs --emit`, not from looking at the model.
   'modular_industrial_pipes_01_group01', 'modular_industrial_pipes_01_group02',
-  // The two other CC0 heroes (`overhead_crane`, `portable_generator`, also Poly Haven). The crane is
-  // a kit of I-beams, cable and a hook block — every one of them an extruded profile with open ends —
-  // and the generator is a tub frame around a louvred canopy. Both assets measure 100 % boundary over
-  // every material, so this is not a case of one open primitive dragging a closed material along:
-  // 58 067/58 067 + 31 897/31 897 and 26 365/26 365 + 54/54, from
+  // The remaining CC0 hero (`portable_generator`, Poly Haven): a tub frame around a louvred canopy,
+  // both materials 100 % boundary — 26 365/26 365 + 54/54, so this is not one open primitive
+  // dragging a closed material along. The reworked `overhead_crane` is now a closed 7-material mesh
+  // with 0 boundary edges, so its two old shell materials are no longer listed. From
   // `node tools/audit_double_sided.mjs --emit`.
-  'overhead_crane', 'overhead_crane_trim', 'portable_generator', 'portable_generator_glass',
+  'portable_generator', 'portable_generator_glass',
 ]);
 
 function unstub(root) {

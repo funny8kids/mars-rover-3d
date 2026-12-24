@@ -1,0 +1,532 @@
+{
+  "checks": [
+    {
+      "detail": "8 组 pad 距离由 config.js ZONES + props.js 偏移重算，与 verify_output 一致",
+      "evidence": [
+        "src/config.js:54",
+        "src/world/props.js:1432"
+      ],
+      "id": "R-DIST",
+      "ok": true
+    },
+    {
+      "detail": "冰芯路线 334.6 m (期望 334.6)；护送 131.5 m (期望 131.5)",
+      "evidence": [],
+      "id": "R-ROUTE",
+      "ok": true
+    },
+    {
+      "detail": "m1 spawn (1.5, -51.5) == motor pad (1.5, -51.5)",
+      "evidence": [
+        "docs/GDD-refs/m1/draft-firstNightData.js:29"
+      ],
+      "id": "R-SPAWN",
+      "ok": true
+    },
+    {
+      "detail": "四站坐标与 props/dispatch/deliveries 三方一致: {'pickup': (4.0, 70.0), 'portA': (16.0, -34.0), 'refinery': (50.0, 85.0), 'greenhouse': (-54.0, 64.0)}",
+      "evidence": [
+        "src/dispatch.js:6",
+        "src/deliveries.js:8",
+        "src/deliveries.js:8"
+      ],
+      "id": "R-STOPS",
+      "ok": true
+    },
+    {
+      "detail": "arm(90, -pi/4) 相对时刻: watch=48.000, front=90.000, peak=112.857, clearing=138.857, aftermath=166.413, calm=221.413",
+      "evidence": [
+        "src/world/storm.js:23",
+        "src/world/storm.js:24"
+      ],
+      "id": "R-STORM",
+      "ok": true
+    },
+    {
+      "detail": "生活舱起尘 +99.48s（期望 99.5±0.6，verify 99.5）；观星丘 +105.07s（期望 105.1±0.6）；生活舱清尘 +153.49s",
+      "evidence": [],
+      "id": "R-DUST",
+      "ok": true
+    },
+    {
+      "detail": "21 行黄金表重算 vs verify_output：max|Δ|=0.000，state 不一致=0",
+      "evidence": [
+        "docs/GDD-refs/m1/verify_output.txt"
+      ],
+      "id": "R-GOLDEN-VERIFY",
+      "ok": true
+    },
+    {
+      "detail": "pulseAvg=71.0 pulseMin=42.5（verify 71.0/42.5）",
+      "evidence": [],
+      "id": "R-TOTALS",
+      "ok": true
+    },
+    {
+      "detail": "trust 全成路径 40+6+8+10+6 = 70（verify 70）",
+      "evidence": [],
+      "id": "R-TRUST",
+      "ok": true
+    },
+    {
+      "detail": "16-slice §3.1.5 的 12 行黄金表 vs 重算：max|Δ|=0.00；问题=无",
+      "evidence": [
+        "docs/GDD/16-slice-15min.md:350"
+      ],
+      "id": "R-GOLDEN-DOC",
+      "ok": true
+    },
+    {
+      "detail": "t=210 P=92.2(≥60)；t=540 filmH=0.82(≥0.5) P=30.3(≤60)；t=660 P=100.0(≥80)",
+      "evidence": [],
+      "id": "R-A5-INEQ",
+      "ok": true
+    },
+    {
+      "detail": "初值 34/42/86/62 → pulse=52.0；权重和=1.00",
+      "evidence": [
+        "docs/GDD-refs/m1/draft-firstNightData.js:115"
+      ],
+      "id": "R-PULSE0",
+      "ok": true
+    },
+    {
+      "detail": "SCORE 权重和 = 1.00",
+      "evidence": [
+        "docs/GDD-refs/m1/draft-firstNightData.js:206"
+      ],
+      "id": "R-SCOREW",
+      "ok": true
+    },
+    {
+      "detail": "四场景评分重算 = design pace 85.3(A), rescue lost 63.3(B), delivery failed 68.7(B), both, no clean-up 31.5(C)",
+      "evidence": [
+        "docs/GDD/16-slice-15min.md:580"
+      ],
+      "id": "R-SCORES",
+      "ok": true
+    },
+    {
+      "consistent": false,
+      "detail": "评分场景 T 与 trustEvents 推导：given 60/62/36 vs derived 56/58/38|34 → 不一致（见 crosscheck X-03）",
+      "evidence": [
+        "docs/GDD-refs/m1/draft-firstNightData.js:123"
+      ],
+      "finding": "X-03",
+      "id": "R-TRUST-SCEN",
+      "ok": true
+    },
+    {
+      "consistent": false,
+      "detail": "SLICE-PLAN:94 声称 t=600 pulse 56.3 STRAINED（film 0.82）；重算 t=600 pulse=86.7 THRIVING filmH=0.00 filmS=0.82；t=540 pulse=63.7 STRAINED filmH=0.82",
+      "evidence": [
+        "docs/GDD/SLICE-PLAN.md:94"
+      ],
+      "finding": "X-07",
+      "id": "R-PLAN-TRAJ",
+      "ok": true
+    },
+    {
+      "detail": "m1 BEATS 对齐重算里程碑：B4_warning=375==T_ARM；B8_aftermath=541 vs 重算 541.41（≤1 s）；B9_clean=565；deadlines 300/480/625/760/1080、auto 900",
+      "evidence": [
+        "docs/GDD-refs/m1/draft-firstNightData.js:191"
+      ],
+      "id": "R-BEATS",
+      "ok": true
+    },
+    {
+      "detail": "python3 verify_slice.py 复跑 == verify_output.txt: True (md5 3f1eb7d2a199)",
+      "evidence": [],
+      "id": "R-VERIFY-PY",
+      "ok": true
+    },
+    {
+      "detail": "python3 citypulse_ref.py 复跑 == citypulse_ref_output.txt: True (md5 90ece2683386)",
+      "evidence": [],
+      "id": "R-M2-PY",
+      "ok": true
+    },
+    {
+      "detail": "python3 verify_riglab.py rc=0, ALL CHECKS PASSED",
+      "evidence": [],
+      "id": "R-M4-PY",
+      "ok": true
+    },
+    {
+      "detail": "riglab-data: 5 vehicles / 9 slots / 27 parts",
+      "evidence": [
+        "docs/GDD-refs/m4/riglab-data.json"
+      ],
+      "id": "R-M4-SHAPE",
+      "ok": true
+    }
+  ],
+  "facts": {
+    "distances": {
+      "greenhouse->night_watch": 130.7,
+      "hub_pad->habitat_pad": 64.0,
+      "motor_pad->science_pad": 121.5,
+      "night_watch->hub_pad": 67.5,
+      "port_A->refinery": 123.8,
+      "refinery->greenhouse": 106.1,
+      "science_pad->habitat_pad": 48.7,
+      "science_pad->port_A": 104.7
+    },
+    "dust": {
+      "habitat_clear": 153.49,
+      "habitat_pad": 99.48,
+      "night_watch": 105.07
+    },
+    "escort_m": 131.5,
+    "golden_rows": [
+      {
+        "H": 62.0,
+        "O": 86.0,
+        "P": 34.0,
+        "W": 42.0,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 52.0,
+        "state": "STRAINED",
+        "t": 60
+      },
+      {
+        "H": 60.2,
+        "O": 83.6,
+        "P": 30.1,
+        "W": 40.5,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 49.4,
+        "state": "STRAINED",
+        "t": 90
+      },
+      {
+        "H": 58.4,
+        "O": 81.2,
+        "P": 26.2,
+        "W": 39.0,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 46.8,
+        "state": "STRAINED",
+        "t": 120
+      },
+      {
+        "H": 56.6,
+        "O": 78.8,
+        "P": 22.3,
+        "W": 37.5,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 44.2,
+        "state": "STRAINED",
+        "t": 150
+      },
+      {
+        "H": 55.5,
+        "O": 77.4,
+        "P": 38.2,
+        "W": 36.2,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 49.0,
+        "state": "STRAINED",
+        "t": 180
+      },
+      {
+        "H": 58.5,
+        "O": 79.2,
+        "P": 92.2,
+        "W": 35.7,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 68.7,
+        "state": "STEADY",
+        "t": 210
+      },
+      {
+        "H": 61.5,
+        "O": 81.0,
+        "P": 100.0,
+        "W": 35.3,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 72.3,
+        "state": "STEADY",
+        "t": 240
+      },
+      {
+        "H": 64.5,
+        "O": 82.8,
+        "P": 100.0,
+        "W": 34.8,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 73.2,
+        "state": "STRAINED",
+        "t": 270
+      },
+      {
+        "H": 67.5,
+        "O": 84.6,
+        "P": 100.0,
+        "W": 34.4,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 74.0,
+        "state": "STRAINED",
+        "t": 300
+      },
+      {
+        "H": 70.5,
+        "O": 86.4,
+        "P": 100.0,
+        "W": 33.9,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 74.9,
+        "state": "STRAINED",
+        "t": 330
+      },
+      {
+        "H": 73.5,
+        "O": 88.2,
+        "P": 100.0,
+        "W": 33.5,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 75.7,
+        "state": "STRAINED",
+        "t": 360
+      },
+      {
+        "H": 76.5,
+        "O": 90.0,
+        "P": 100.0,
+        "W": 63.0,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 84.1,
+        "state": "THRIVING",
+        "t": 390
+      },
+      {
+        "H": 79.5,
+        "O": 91.8,
+        "P": 100.0,
+        "W": 62.6,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 84.9,
+        "state": "THRIVING",
+        "t": 420
+      },
+      {
+        "H": 82.5,
+        "O": 93.6,
+        "P": 100.0,
+        "W": 62.1,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 85.8,
+        "state": "THRIVING",
+        "t": 450
+      },
+      {
+        "H": 85.5,
+        "O": 95.4,
+        "P": 95.4,
+        "W": 61.7,
+        "filmH": 0.07,
+        "filmS": 0.04,
+        "pulse": 85.0,
+        "state": "THRIVING",
+        "t": 480
+      },
+      {
+        "H": 88.5,
+        "O": 97.2,
+        "P": 54.6,
+        "W": 60.9,
+        "filmH": 0.55,
+        "filmS": 0.52,
+        "pulse": 71.5,
+        "state": "THRIVING",
+        "t": 510
+      },
+      {
+        "H": 91.5,
+        "O": 99.0,
+        "P": 30.3,
+        "W": 59.8,
+        "filmH": 0.82,
+        "filmS": 0.82,
+        "pulse": 63.7,
+        "state": "STRAINED",
+        "t": 540
+      },
+      {
+        "H": 94.5,
+        "O": 100.0,
+        "P": 39.7,
+        "W": 58.7,
+        "filmH": 0.0,
+        "filmS": 0.82,
+        "pulse": 67.5,
+        "state": "STEADY",
+        "t": 570
+      },
+      {
+        "H": 97.5,
+        "O": 100.0,
+        "P": 93.7,
+        "W": 57.5,
+        "filmH": 0.0,
+        "filmS": 0.82,
+        "pulse": 86.7,
+        "state": "THRIVING",
+        "t": 600
+      },
+      {
+        "H": 100.0,
+        "O": 100.0,
+        "P": 100.0,
+        "W": 56.5,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 89.1,
+        "state": "THRIVING",
+        "t": 630
+      },
+      {
+        "H": 100.0,
+        "O": 100.0,
+        "P": 100.0,
+        "W": 56.1,
+        "filmH": 0.0,
+        "filmS": 0.0,
+        "pulse": 89.0,
+        "state": "THRIVING",
+        "t": 660
+      }
+    ],
+    "m4_shape": {
+      "n_parts": 27,
+      "slots": [
+        "arm",
+        "batt",
+        "cabin",
+        "cargo",
+        "dock",
+        "light",
+        "susp",
+        "tyre",
+        "winch"
+      ],
+      "vehicles": [
+        "b7",
+        "ks2",
+        "m2",
+        "rd06",
+        "t8"
+      ]
+    },
+    "plan_trajectory_claim": "黄金轨迹（设计节奏，`verify_slice.py` 可复跑）**：t=60 pulse 49.4 STRAINED → t=210 68.7 STEADY → t=390 84.1 THRIVING（水 63）→ t=600 56.3 STRAINED（film 0.82）→ t=690 86.7 THRIVING；`pulseAvg=71.0, pulseMin=42.5`。速度上限 32 m/s；传送/并网半径 11 m；K–01 修复 8.5 m/1.2 s；护送中继 8.5 m 圈。",
+    "pulse": {
+      "avg": 71.0,
+      "min": 42.5,
+      "n": 2441,
+      "pulse0": 52.0,
+      "trust_full": 70.0
+    },
+    "route_m": 334.6,
+    "scores": {
+      "both, no clean-up": {
+        "grade": "C",
+        "score": 31.5,
+        "trust_in": 36,
+        "want": 31.5
+      },
+      "delivery failed": {
+        "grade": "B",
+        "score": 68.7,
+        "trust_in": 62,
+        "want": 68.7
+      },
+      "design pace": {
+        "grade": "A",
+        "score": 85.3,
+        "trust_in": 70,
+        "want": 85.3
+      },
+      "rescue lost": {
+        "grade": "B",
+        "score": 63.3,
+        "trust_in": 60,
+        "want": 63.3
+      }
+    },
+    "storm_legs": {
+      "aftermath_len": 55,
+      "clear_len": 27.556,
+      "front_len": 22.857,
+      "peak_len": 26,
+      "total": 131.413
+    },
+    "storm_rel": {
+      "aftermath": 166.413,
+      "calm": 221.413,
+      "clearing": 138.857,
+      "front": 90.0,
+      "peak": 112.857,
+      "watch": 48.0
+    },
+    "trust_arithmetic": {
+      "derived_from_events": {
+        "both, no clean-up (+criticalOnce)": 34.0,
+        "both, no clean-up (no critical)": 38.0,
+        "delivery failed": 58.0,
+        "design pace": 70.0,
+        "rescue lost": 56.0
+      },
+      "given": {
+        "both, no clean-up": 36,
+        "delivery failed": 62,
+        "design pace": 70,
+        "rescue lost": 60
+      },
+      "scores_with_derived_trust": {
+        "both @34": 31.1,
+        "both @38": 31.9,
+        "delivery failed @58": 67.9,
+        "rescue lost @56": 62.5
+      }
+    }
+  },
+  "root_ok": true,
+  "runs": {
+    "citypulse_ref": {
+      "identical_to_output": true,
+      "md5": "90ece268338604d034c0dae207d0df47",
+      "rc": 0
+    },
+    "verify_riglab": {
+      "all_passed": true,
+      "rc": 0,
+      "tail": "ALL CHECKS PASSED"
+    },
+    "verify_slice": {
+      "identical_to_verify_output": true,
+      "md5": "3f1eb7d2a19954698a04905eae87149e",
+      "rc": 0
+    }
+  },
+  "schema": "rsb.g0a.recompute.v1",
+  "summary": {
+    "failed": [],
+    "n": 21,
+    "ok": 21,
+    "verdict": "PASS"
+  }
+}

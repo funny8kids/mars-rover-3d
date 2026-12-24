@@ -1,0 +1,18 @@
+{
+ "count_png": 50,
+ "all_700x860": true,
+ "all_nonempty": true,
+ "all_have_bytes": true,
+ "lod_iou_min": 0.8681,
+ "lod_iou_mean": 0.913,
+ "pose_diff_max": 0.7972,
+ "nface34_present": true,
+ "nbust_present": true,
+ "official_views_present": true
+}
+LOD IoU: {"stand_engineer": 0.9386, "wave_engineer": 0.935, "carry_engineer": 0.9361, "point_engineer": 0.9148, "stand_miner": 0.9123, "wave_miner": 0.9151, "carry_miner": 0.8681, "point_miner": 0.8837}
+pose diff: {"wave_vs_stand_engineer": 0.5324, "carry_vs_stand_engineer": 0.7581, "point_vs_stand_engineer": 0.7972, "wave_vs_stand_miner": 0.5138, "carry_vs_stand_miner": 0.6848, "point_vs_stand_miner": 0.7529}
+outfit sep: {"stand": {"white_eng": 0.686, "white_min": 0.095, "orange_eng": 0.0, "orange_min": 0.53, "orange_delta": 0.53}, "wave": {"white_eng": 0.687, "white_min": 0.078, "orange_eng": 0.001, "orange_min": 0.527, "orange_delta": 0.526}, "carry": {"white_eng": 0.577, "white_min": 0.105, "orange_eng": 0.0, "orange_min": 0.484, "orange_delta": 0.484}, "point": {"white_eng": 0.683, "white_min": 0.102, "orange_eng": 0.0, "orange_min": 0.55, "orange_delta": 0.55}}
+SHEET contact_sheet_lod0_nface34.png
+SHEET contact_sheet_lod0_threeq.png
+SHEET contact_sheet_lod1_nface.png

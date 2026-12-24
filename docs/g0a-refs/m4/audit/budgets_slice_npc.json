@@ -1,0 +1,20 @@
+{
+ "npc_lod1": {
+  "match": "_lod1$",
+  "maxTris": 2000,
+  "maxVerts": 18000,
+  "maxKB": 2048,
+  "maxResPx": 1024,
+  "maxMats": 8,
+  "maxImgMB": 4
+ },
+ "npc_lod0": {
+  "match": "_lod0$",
+  "maxTris": 8000,
+  "maxVerts": 18000,
+  "maxKB": 2048,
+  "maxResPx": 1024,
+  "maxMats": 8,
+  "maxImgMB": 4
+ }
+}

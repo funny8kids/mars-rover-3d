@@ -1,0 +1,37 @@
+== RED STARBASE baseline metrics ==
+repo: /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo
+version: 1.4.0 | deps: three | devDeps: electron,playwright-core,rcedit,vite
+scripts: dev,build,preview,serve,assets,win,test:drive
+src js files: 65 lines: 23566 | css lines: 719
+src/main.js lines: 5185
+  update(dt) starts line 2090 ; tick() starts line 2692 => update body ~ 602 lines
+tools scripts: 182 lines: 39556
+tools/sol files: 25 lines: 1107
+tools CDP/probe/audit scripts: 55 | tools/logs files: 240
+glb: 51 files 86.79 MB | audio: 20 files 2.43 MB | assets total: 166 files 90.25 MB
+largest glb: overhead_crane.glb 7.3MB, watch_deck.glb 5.4MB, pipe_kit.glb 4.5MB, portable_generator.glb 4.2MB, sol_districts.glb 3.5MB
+ISLAND: { radius: 246, rim: 260 } | RIM face via code (RIM_DISC_R-RIM_DISC): 240.0
+TERRAIN: { size: 570, seg: 364, core: 98, step: 15/14 }
+playable area (radius 240 m): 180956 m2 = 0.181 km2
+ring RING=175 => ring road circumference: 1100 m (release doc: ~1.1 km outer ring)
+ZONES keys: 12
+LIVERIES: 8
+upgrades: 6
+courses: 3
+deliveries: 5 (3 story + mineHaul + stormRelay)
+contracts TEMPLATES: 4 | SOL= 300
+dispatch depots: 4 | duration= 120 s | unload= .85 s
+frontier circuit gates: 32 (Array.from length in src/frontier.js:29)
+letters: 6
+audio cue ids: 8
+localStorage keys (rsb.* literals): rsb.cargo., rsb.contracts.v2, rsb.frontier.v1, rsb.hangar, rsb.landmarks.v1, rsb.lap., rsb.lap.t8., rsb.mail, rsb.nightshift.v1, rsb.passport, rsb.settings, rsb.sol.v2
+src modules never imported by any src module: 4
+    src/fx/plume.js 216 lines
+    src/fx/staging.js 322 lines
+    src/ui/radar.js 168 lines
+    src/ui/tutorial.js 353 lines
+CJK chars in string literals (crude, duplicates): 6542 | unique literals: 612 | CJK in unique literals: 5111
+git commits: 284
+git commit dates: 53 2026-09-29;      1 2026-12-09;      1 2026-12-24;
+1.4.0 commit (fe0115e): fe0115e 2026-12-24   122 files changed, 14188 insertions(+), 4110 deletions(-)
+1.4.0 src insertions/deletions: 8338 / 3707

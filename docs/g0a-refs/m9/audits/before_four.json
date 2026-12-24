@@ -1,0 +1,94 @@
+{
+ "astronaut": {
+  "bytes": 2176488,
+  "tris": 48610,
+  "verts": 72110,
+  "images": 0,
+  "img_bytes": 0,
+  "tex_px": 0,
+  "max_res": 0,
+  "geo_bytes": 2096612,
+  "materials": [
+   "dark_panel",
+   "steel",
+   "light_cyan",
+   "hull_warm",
+   "hull_white",
+   "glass_pane",
+   "acc_orange",
+   "visor_gold"
+  ],
+  "loaded": true
+ },
+ "drum_crate": {
+  "bytes": 1883108,
+  "tris": 11664,
+  "verts": 11840,
+  "images": 15,
+  "img_bytes": 1426950,
+  "tex_px": 4060572,
+  "max_res": 1000,
+  "geo_bytes": 436720,
+  "materials": [
+   "drum_yellow",
+   "steel",
+   "tap_iron",
+   "crate_dial",
+   "gate_dark",
+   "cryo_placard",
+   "crate_valve"
+  ],
+  "loaded": true
+ },
+ "sol_rover": {
+  "bytes": 2544820,
+  "tris": 58456,
+  "verts": 91092,
+  "images": 0,
+  "img_bytes": 0,
+  "tex_px": 0,
+  "max_res": 0,
+  "geo_bytes": 2525592,
+  "materials": [
+   "sol_ivory",
+   "sol_graphite",
+   "sol_glass",
+   "sol_orange",
+   "sol_seal",
+   "sol_link",
+   "sol_alloy",
+   "sol_lamp",
+   "sol_nav",
+   "sol_brake",
+   "sol_cell",
+   "sol_boost",
+   "sol_tyre"
+  ],
+  "loaded": true
+ },
+ "starship_stack": {
+  "bytes": 2207272,
+  "tris": 62996,
+  "verts": 76054,
+  "images": 0,
+  "img_bytes": 0,
+  "tex_px": 0,
+  "max_res": 0,
+  "geo_bytes": 2166792,
+  "materials": [
+   "sol_aft_steel",
+   "sol_alloy",
+   "sol_bare",
+   "sol_copper",
+   "sol_cryo",
+   "sol_inconel",
+   "sol_inox",
+   "sol_weld",
+   "sol_wire",
+   "sol_ablator",
+   "sol_ship_lip",
+   "sol_wing_carbon"
+  ],
+  "loaded": true
+ }
+}

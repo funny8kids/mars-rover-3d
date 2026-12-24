@@ -1,0 +1,46 @@
+{
+  "direction": "d2 / B1 技术架构与性能预算（补 m13）",
+  "files": [
+    {
+      "bytes": 68820,
+      "file": "REPORT.md",
+      "sha256": "3aebf88ce969cded922225c6e9f49ac54c106007fcfcf091a0d55d44f4deefe7"
+    },
+    {
+      "bytes": 39911,
+      "file": "audit_src.py",
+      "sha256": "bdf65533a55b558a47fd50c9bacc3f507febe44745952df2281bd115b859ebb5"
+    },
+    {
+      "bytes": 132991,
+      "file": "audit.json",
+      "sha256": "6526a1b8699f29105249bc3d1efc0b771de266e127e52b9d92d5c7205223d4c9"
+    },
+    {
+      "bytes": 42203,
+      "file": "budget_model.py",
+      "sha256": "c983bcd01b97db132e4c2adc66fadab6bc9164970b79d069ef7a6138432233fb"
+    },
+    {
+      "bytes": 53663,
+      "file": "budget-golden.json",
+      "sha256": "9ef3aca6dd1712dc63ce6962bee4c76e14810dece83bf2cc0fa556e6ab8bed62"
+    },
+    {
+      "bytes": 20813,
+      "file": "verify_m13.py",
+      "sha256": "ca090464860af4293bf7056be51c081536207b1fed49f0e0cfad256967a31717"
+    },
+    {
+      "bytes": 744,
+      "file": "verify-output.txt",
+      "sha256": "456cd1831de79c4604f7c5f31009076cfdc53044b5f3a17b620b25c1bcc55878"
+    },
+    {
+      "bytes": 71148,
+      "file": "build_report.py",
+      "sha256": "628ab0cd58ec75efd0b25c22d152334646dbcd3d99ad227515812c69d444ba09"
+    }
+  ],
+  "member": "m13"
+}

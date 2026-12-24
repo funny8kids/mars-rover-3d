@@ -1,0 +1,36 @@
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/build_sign_panel.py:62: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.scratch/blender/squashfs-root/lib/libbf_intern_meshopt_bridge.so
+13:08:36 | INFO: Starting glTF 2.0 export
+13:08:36 | INFO: Extracting primitive: sign_panel
+13:08:36 | INFO: Primitives created: 1
+13:08:36 | INFO: Finished glTF 2.0 export in 0.1831207275390625 s
+
+EXPORTED sign_panel.glb 3737168
+SIGN_BUILT sign_panel.glb parts=48 tris=2520 bounds_x=[-4.027,4.026] y=[0.000,0.570] z=[-0.945,0.718] mats=1
+13:08:36 | INFO: Starting glTF 2.0 export
+13:08:36 | INFO: Extracting primitive: sign_panel_en
+13:08:36 | INFO: Primitives created: 1
+13:08:36 | INFO: Finished glTF 2.0 export in 0.009491205215454102 s
+
+EXPORTED sign_panel_en.glb 3737176
+SIGN_BUILT sign_panel_en.glb parts=48 tris=2520 bounds_x=[-4.027,4.026] y=[0.000,0.570] z=[-0.945,0.718] mats=1
+13:08:37 | INFO: Starting glTF 2.0 export
+13:08:37 | INFO: Extracting primitive: storm_panel
+13:08:37 | INFO: Primitives created: 1
+13:08:37 | INFO: Finished glTF 2.0 export in 0.01784825325012207 s
+
+EXPORTED storm_panel.glb 3737300
+SIGN_BUILT storm_panel.glb parts=48 tris=2520 bounds_x=[-0.662,0.662] y=[0.000,0.320] z=[-0.530,0.403] mats=1
+13:09:02 | INFO: Starting glTF 2.0 export
+13:09:02 | INFO: Extracting primitive: signs_kit
+13:09:02 | INFO: Primitives created: 1
+13:09:02 | INFO: Finished glTF 2.0 export in 0.04757809638977051 s
+
+EXPORTED signs_kit.glb 5281328
+SIGN_BUILT signs_kit.glb parts=459 tris=24380 bounds_x=[-4.418,4.419] y=[-0.280,1.660] z=[0.000,10.600] mats=1
+SIGN_PANEL_DONE
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

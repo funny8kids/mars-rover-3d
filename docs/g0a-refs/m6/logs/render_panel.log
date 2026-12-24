@@ -1,0 +1,27 @@
+13:09:08 | INFO: Data are loaded, start creating Blender stuff
+13:09:08 | INFO: Blender create Mesh node sign_panel
+13:09:08 | INFO: glTF import finished in 0.02s
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/render_signs.py:27: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mats = [m for m in bpy.data.materials if m.use_nodes]
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/render_signs.py:78: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m6/render_signs.py:41: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes or m.name.startswith("_studio"):
+00:02.294  render           | Saved: 'previews/sign_panel_face_day.png'
+00:03.605  render           | Saved: 'previews/sign_panel_threeq_day.png'
+00:05.460  render           | Saved: 'previews/sign_panel_rear_day.png'
+00:08.074  render           | Saved: 'previews/sign_panel_closeup_day.png'
+00:11.732  render           | Saved: 'previews/sign_panel_detail_day.png'
+00:14.302  render           | Saved: 'previews/sign_panel_face_night.png'
+IMPORTED_MAT sign_panel emissionStrength=1.00 emissionLinked True baseLinked True doubleSided False
+BOUNDS [-4.027, 0.0, -0.945] [4.026, 0.57, 0.718] size 8.053
+RENDERED previews/sign_panel_face_day.png view face mode day dist 17.79 emission 0.45 mats 1
+RENDERED previews/sign_panel_threeq_day.png view threeq mode day dist 17.95 emission 0.45 mats 1
+RENDERED previews/sign_panel_rear_day.png view rear mode day dist 18.03 emission 0.45 mats 1
+RENDERED previews/sign_panel_closeup_day.png view closeup mode day dist 9.28 emission 0.45 mats 1
+RENDERED previews/sign_panel_detail_day.png view detail mode day dist 4.63 emission 0.45 mats 1
+RENDERED previews/sign_panel_face_night.png view face mode night dist 17.79 emission 1.92 mats 1
+RENDER_SIGNS_DONE
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

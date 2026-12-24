@@ -1,0 +1,9 @@
+old        tris= 89964 verts= 77576 bytes=7328244 (7.33 MB) tex=25.17 MB res=1024 mats= 2 prims=5 bbox=12.492x4.000x5.133
+lod0       tris= 22780 verts= 23472 bytes=2157616 (2.16 MB) tex= 5.50 MB res= 512 mats= 7 prims=7 bbox=12.490x4.000x5.130
+lod1       tris=  5444 verts=  6468 bytes=1520704 (1.52 MB) tex= 5.24 MB res= 512 mats= 6 prims=6 bbox=12.490x4.000x5.130
+LOD1 tris ratio 0.239 (<=0.40 and <=0.30): True
+gates lod0: PASS
+gates lod1: PASS
+silhouette IoU front/side/top: 0.709 / 0.488 / 0.233
+carryOnPortal delta: {'half_span': -0.0008, 'scale_cs': 0.0001, 'crown_world_y': 0.0, 'hook_clearance_world_y': 0.0015, 'world_span_x': 0.0}
+VERDICT PASS

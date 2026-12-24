@@ -1,0 +1,101 @@
+{
+ "note": "pre-merge per-part world-AABB union-find, tol=0.0 m, from build_npc.py",
+ "rows": [
+  {
+   "asset": "stand_engineer_lod0",
+   "parts": 105,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "stand_engineer_lod1",
+   "parts": 38,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "stand_miner_lod0",
+   "parts": 109,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "stand_miner_lod1",
+   "parts": 43,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "wave_engineer_lod0",
+   "parts": 99,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "wave_engineer_lod1",
+   "parts": 37,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "wave_miner_lod0",
+   "parts": 103,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "wave_miner_lod1",
+   "parts": 42,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "carry_engineer_lod0",
+   "parts": 106,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "carry_engineer_lod1",
+   "parts": 38,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "carry_miner_lod0",
+   "parts": 110,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "carry_miner_lod1",
+   "parts": 43,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "point_engineer_lod0",
+   "parts": 99,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "point_engineer_lod1",
+   "parts": 37,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "point_miner_lod0",
+   "parts": 103,
+   "clusters": 1,
+   "stray": "[]"
+  },
+  {
+   "asset": "point_miner_lod1",
+   "parts": 42,
+   "clusters": 1,
+   "stray": "[]"
+  }
+ ]
+}

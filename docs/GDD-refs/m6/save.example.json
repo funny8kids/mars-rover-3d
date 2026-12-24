@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "time": 374.5,
+  "pose": [-22, -33.6, -1.5707963267948966],
+  "power": 0.62,
+  "day": 0.318,
+  "complete": false,
+  "weather": {
+    "gust": 0.2, "gustEnv": 0.12, "tick": 128.4, "veer": 128.4,
+    "scheduled": false, "pendingLead": 0, "dustLoad": 0.18,
+    "phase": "watch", "t": 11.2, "hold": 42,
+    "edge": -210.4, "trail": -470.4, "amplitude": 0.2, "speed": 9.0,
+    "heading": 2.41, "h0": 2.41, "wx": -0.75, "wz": 0.67
+  },
+  "stormSys": {
+    "v": 1, "sol": 12, "seed": 15934, "spawnIx": 7,
+    "nextSpawnAt": 421.0, "maxActive": 2, "reservedOnly": false,
+    "cells": [
+      [3, 0, 412.5, -180.2, 2.41, 22.8, 0.64, 0.38, 48.2, 180, 1, null],
+      [4, 1, -1260.0, 410.0, 0.62, 28.9, 0.42, 0.21, 12.0, 150, 0, null]
+    ],
+    "roadDrift": [["ring-3", 0.52], ["east-2", 0.31]],
+    "forecast": {
+      "cellId": 3, "issuedAt": 374.5, "eta": 96.4, "sigmaEta": 9.2,
+      "bearingDeg": 251.3, "intensity": 0.64, "issueTick": 749
+    },
+    "stats": {"strikes": 1, "devils": 2, "eyes": 0, "driftCleared": 1}
+  }
+}

@@ -1,0 +1,684 @@
+{
+ "version": 1,
+ "unit": "minute",
+ "baseline_1_4": {
+  "area_km2": 0.181,
+  "radius_m": 240.0,
+  "island_r": 246.0,
+  "ring_r": 175.0,
+  "ring_circ_m": 1100,
+  "streets_m": 720,
+  "rd06_top_mps": 32.0,
+  "t8_top_mps": 38.0,
+  "tt_avg_mps": [
+   10.7,
+   11.4,
+   12.0
+  ],
+  "sol_s": 300.0,
+  "storm_phase_s": {
+   "calm": [
+    140,
+    230
+   ],
+   "watch": 42,
+   "peak": 26,
+   "aftermath": 55
+  },
+  "storm_cycle_s": [
+   263,
+   353
+  ],
+  "link_s": 3.4,
+  "link_radius_m": 11.0,
+  "scripted_mainline_s": 280,
+  "tt_len_m": [
+   234,
+   454,
+   456
+  ],
+  "tt_t_s": [
+   20.5,
+   37.9,
+   42.8
+  ],
+  "freight_len_m": [
+   238,
+   258,
+   504,
+   566,
+   990
+  ],
+  "freight_limit_s": [
+   95,
+   108,
+   125,
+   112,
+   138
+  ],
+  "rift_circ_m": 1100,
+  "rift_par_s": [
+   58,
+   79,
+   115
+  ],
+  "night_shift_s": 120,
+  "night_bonus_s": 8,
+  "depots_1_4": 4,
+  "patrol_limit_s": 150,
+  "patrol_bonus_s": 12,
+  "patrol_legs_1_4": 4,
+  "contract_templates_1_4": 4,
+  "contract_rewards": [
+   420,
+   520,
+   600,
+   760
+  ],
+  "contract_sol_step": 18,
+  "sample_sites": 9,
+  "zones": 12,
+  "grid_rigs": 6,
+  "valves": 3,
+  "samples_required": 4,
+  "letters_1_4": 6,
+  "liveries_1_4": 8,
+  "upgrades_1_4": 6,
+  "sites_1_4": 4,
+  "pods_1_4": 4,
+  "landmarks_1_4": 3,
+  "cjk_unique": 4742,
+  "cjk_all": 5434,
+  "en_chars_i18n": 6787,
+  "glb_n": 51,
+  "glb_mb": 86.8,
+  "js_lines": 23566,
+  "js_files": 65,
+  "commits": 284,
+  "days_to_1_4": 95,
+  "v14_src_added": 8338,
+  "v14_src_deleted": 3707
+ },
+ "shift_template": [
+  {
+   "code": "R",
+   "name": "晨报 / 电台分集",
+   "min": 1.0,
+   "authored": true,
+   "note": "每班 1 段 ~250 字 zh 电台稿（authored）"
+  },
+  {
+   "code": "B",
+   "name": "合同板 + 地图选路",
+   "min": 1.0,
+   "authored": false,
+   "note": "复用 src/contracts.js offers 结构，3 选 1"
+  },
+  {
+   "code": "H",
+   "name": "主线节拍（手写任务）",
+   "min": 5.0,
+   "authored": true,
+   "note": "1–2 个手写 beat：目标 / 对白 / 脚本触发"
+  },
+  {
+   "code": "P",
+   "name": "City Pulse 运转",
+   "min": 3.0,
+   "authored": false,
+   "note": "巡检 / 配额 / 故障处置（事件卡驱动）"
+  },
+  {
+   "code": "W",
+   "name": "风暴事件（1 必发）",
+   "min": 2.5,
+   "authored": false,
+   "note": "复用 src/world/storm.js 六相状态机（calm/watch/front/peak/clearing/aftermath）"
+  },
+  {
+   "code": "C",
+   "name": "系统化合同 1–2 单",
+   "min": 3.5,
+   "authored": false,
+   "note": "模板 × 目标 × 修饰 × 故事标签"
+  },
+  {
+   "code": "X",
+   "name": "探索 / 地标 / 偶发",
+   "min": 1.0,
+   "authored": false,
+   "note": "landmark scan / 偶发事件"
+  },
+  {
+   "code": "T",
+   "name": "通勤驾驶（deadhead）",
+   "min": 2.5,
+   "authored": false,
+   "note": "均速 12 m/s → ~1.8 km；目标 ≤ 12% 主线"
+  },
+  {
+   "code": "L",
+   "name": "Rig Lab 改装（摊销）",
+   "min": 0.75,
+   "authored": false,
+   "note": "每 2–3 班进一次车间"
+  },
+  {
+   "code": "M",
+   "name": "来信 / 信箱（摊销）",
+   "min": 0.75,
+   "authored": true,
+   "note": "21 封 = 21 班，每封 ~90 zh 字"
+  }
+ ],
+ "bookends": [
+  {
+   "id": "PRO",
+   "name": "序章 Sol 0（1.4 主线骨架）",
+   "min": 12.0,
+   "authored": true,
+   "note": "复用 1.4：6 并网+3 阀+4 晶+发射影片"
+  },
+  {
+   "id": "FIN1",
+   "name": "第一幕终章（Sol 7）",
+   "min": 20.0,
+   "authored": true,
+   "note": "含现有 2:56 发射影片的扩写版"
+  },
+  {
+   "id": "FIN2",
+   "name": "第二幕终章（Sol 14）",
+   "min": 20.0,
+   "authored": true,
+   "note": "新 set piece"
+  },
+  {
+   "id": "FIN3",
+   "name": "第三幕终章（Sol 21）",
+   "min": 20.0,
+   "authored": true,
+   "note": "新 set piece + 结局分支"
+  },
+  {
+   "id": "EPI",
+   "name": "尾声",
+   "min": 12.0,
+   "authored": true,
+   "note": "6 封信 → 21 封信的收束"
+  }
+ ],
+ "side": [
+  {
+   "id": "S1",
+   "name": "合同板（程序化合同）",
+   "count": 150,
+   "min_each": 2.5,
+   "authored": false,
+   "pd_each": 0.2,
+   "source_1_4": "contracts.js:26-63 4 族 → 12 族"
+  },
+  {
+   "id": "S2",
+   "name": "计时赛 15 路线 × 3 牌 + 残影",
+   "count": 15,
+   "min_each": 5.0,
+   "authored": false,
+   "pd_each": 0.6,
+   "source_1_4": "expedition.js:49-57 3 → 15；frontier.js:28 环线"
+  },
+  {
+   "id": "S3",
+   "name": "货运 8 条 + 夜班调度 20 班",
+   "count": 92,
+   "min_each": 0.78,
+   "authored": false,
+   "pd_each": 0.035,
+   "source_1_4": "deliveries.js:5-24 5→8；dispatch.js 4→8 站"
+  },
+  {
+   "id": "S4",
+   "name": "荒野救援 16 次",
+   "count": 16,
+   "min_each": 2.5,
+   "authored": false,
+   "pd_each": 0.25,
+   "source_1_4": "frontier.js:38-90 4 → 16"
+  },
+  {
+   "id": "S5",
+   "name": "地标 / 探索 / 扫描 24 处",
+   "count": 24,
+   "min_each": 1.5,
+   "authored": false,
+   "pd_each": 0.4,
+   "source_1_4": "frontierPlan.js:13-17 3 → 24"
+  },
+  {
+   "id": "S6",
+   "name": "Rig Lab 5 车 × 8 槽 收集/试车",
+   "count": 1,
+   "min_each": 90.0,
+   "authored": false,
+   "pd_each": 52.0,
+   "source_1_4": "physics.js 2 车→5；livery.js 8→24"
+  },
+  {
+   "id": "S7",
+   "name": "收集（40 印章/涂装/纪录）",
+   "count": 1,
+   "min_each": 70.0,
+   "authored": false,
+   "pd_each": 4.0,
+   "source_1_4": "bays.js 印章 + livery.js"
+  },
+  {
+   "id": "S8",
+   "name": "City Pulse 长期目标 / 街区 100%",
+   "count": 1,
+   "min_each": 100.0,
+   "authored": false,
+   "pd_each": 12.0,
+   "source_1_4": "main.js grid 六区状态机 → 街区状态机"
+  },
+  {
+   "id": "S9",
+   "name": "角色支线（6 条居民线 × 10 min）",
+   "count": 6,
+   "min_each": 10.0,
+   "authored": true,
+   "pd_each": 2.5,
+   "source_1_4": "新写；格式复用 letters.js"
+  },
+  {
+   "id": "S10",
+   "name": "沙盒（拍照 / 无人机 / 自由驾驶）",
+   "count": 1,
+   "min_each": 50.0,
+   "authored": false,
+   "pd_each": 0.0,
+   "source_1_4": "drone.js / 拍照模式已有"
+  }
+ ],
+ "totals": {
+  "mainline_min": 525.0,
+  "side_min": 967.76,
+  "total_min": 1492.76,
+  "authored_min": 285.75,
+  "authored_share": 0.1914,
+  "mainline_authored_share": 0.43,
+  "zh_chars_total": 54292,
+  "content_pd": 267.05,
+  "total_pd": 963
+ },
+ "calendar": [
+  {
+   "act": 1,
+   "sol": 1,
+   "beat": "教学：驾驶/刹停/并网 + City Pulse 首读",
+   "firsts": [
+    "City Pulse 五量表 HUD",
+    "风暴预警条"
+   ],
+   "storm": "无"
+  },
+  {
+   "act": 1,
+   "sol": 2,
+   "beat": "第一次预报→躲/穿风暴",
+   "firsts": [
+    "风暴预报条",
+    "无线电预警"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 1,
+   "sol": 3,
+   "beat": "合同板开张：三选一送货",
+   "firsts": [
+    "合同板",
+    "故事标签",
+    "目标盖章"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 1,
+   "sol": 4,
+   "beat": "Rig Lab 开门：首个模块槽",
+   "firsts": [
+    "模块槽",
+    "第一辆改装",
+    "价格表"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 1,
+   "sol": 5,
+   "beat": "计时赛 + 首段救援",
+   "firsts": [
+    "计时门/残影",
+    "巡检无人机"
+   ],
+   "storm": "calm"
+  },
+  {
+   "act": 1,
+   "sol": 6,
+   "beat": "风暴改写：样本点被沙埋",
+   "firsts": [
+    "覆沙账本（stormF 改写 POI）"
+   ],
+   "storm": "2 连发"
+  },
+  {
+   "act": 1,
+   "sol": 7,
+   "beat": "第一幕终章：星舰发射",
+   "firsts": [
+    "发射影片扩写版（复用 1.4 2:56）"
+   ],
+   "storm": "静默"
+  },
+  {
+   "act": 2,
+   "sol": 8,
+   "beat": "第二城区接入电网",
+   "firsts": [
+    "街区状态机",
+    "跨区调度"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 2,
+   "sol": 9,
+   "beat": "多城并网：争电",
+   "firsts": [
+    "配额分配（电/水/氧/热/信任 冲突）"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 2,
+   "sol": 10,
+   "beat": "新风暴类型：电气风暴",
+   "firsts": [
+    "浮尘电场",
+    "车载仪表扰动"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 2,
+   "sol": 11,
+   "beat": "夜班调度扩到 8 站",
+   "firsts": [
+    "8 站环形",
+    "双线路"
+   ],
+   "storm": "calm"
+  },
+  {
+   "act": 2,
+   "sol": 12,
+   "beat": "第三辆车解锁",
+   "firsts": [
+    "第二驾驶手感（T-8 已有 → 第 3 辆）"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 2,
+   "sol": 13,
+   "beat": "救援链升级：两段护送",
+   "firsts": [
+    "移动风暴下的护送判定"
+   ],
+   "storm": "2 连发"
+  },
+  {
+   "act": 2,
+   "sol": 14,
+   "beat": "第二幕终章：长夜",
+   "firsts": [
+    "新 set piece（街区全黑→重启）"
+   ],
+   "storm": "大风暴"
+  },
+  {
+   "act": 3,
+   "sol": 15,
+   "beat": "外环长线：赤峡环线",
+   "firsts": [
+    "32 门环线升级 64 门",
+    "分段"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 3,
+   "sol": 16,
+   "beat": "第四辆车解锁",
+   "firsts": [
+    "重型载具",
+    "货舱槽"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 3,
+   "sol": 17,
+   "beat": "风暴眼：穿眼采样",
+   "firsts": [
+    "风暴眼窗口",
+    "计时窗口"
+   ],
+   "storm": "风暴眼"
+  },
+  {
+   "act": 3,
+   "sol": 18,
+   "beat": "街区 100% 目标",
+   "firsts": [
+    "街区状态机终态",
+    "城市记忆"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 3,
+   "sol": 19,
+   "beat": "20 封信的收束",
+   "firsts": [
+    "信箱 v2",
+    "广播剧分集"
+   ],
+   "storm": "calm"
+  },
+  {
+   "act": 3,
+   "sol": 20,
+   "beat": "最终准备：整备/补给",
+   "firsts": [
+    "Rig Lab 顶级模块解锁"
+   ],
+   "storm": "1 必发"
+  },
+  {
+   "act": 3,
+   "sol": 21,
+   "beat": "第三幕终章：余晖",
+   "firsts": [
+    "结局分支（2–3 结局）"
+   ],
+   "storm": "大风暴"
+  }
+ ],
+ "reuse_1_4": [
+  {
+   "item": "6 反应桩并网 + 6 升级",
+   "where": "src/main.js:90,96-105; src/expedition.js:5-13",
+   "size_1_4": "6 站",
+   "dest": "序章主体 + Sol 1 复习",
+   "level": "R1 直接",
+   "min": 8.0
+  },
+  {
+   "item": "3 阀 + 4 晶 + 发射",
+   "where": "src/main.js:331; docs/Afterglow-release.md 2:56 影片",
+   "size_1_4": "3+4+176 s",
+   "dest": "序章收尾 + FIN1",
+   "level": "R1 直接",
+   "min": 4.0
+  },
+  {
+   "item": "风暴六相状态机（calm/watch/front/peak/clearing/aftermath）",
+   "where": "src/world/storm.js:23 HOLD",
+   "size_1_4": "263–353 s/周期",
+   "dest": "Living Storm 基底（全部 21 班 W 块）",
+   "level": "R1 直接",
+   "min": 52.5
+  },
+  {
+   "item": "9 样本点（6 露 + 3 埋）",
+   "where": "src/world/props.js:2501-2510",
+   "size_1_4": "9 点",
+   "dest": "覆沙账本 → 风暴改写 POI",
+   "level": "R1 直接",
+   "min": 6.0
+  },
+  {
+   "item": "4 合同模板",
+   "where": "src/contracts.js:26-63",
+   "size_1_4": "4 族 / reward 420–760",
+   "dest": "12 族中的 4 族（新增 8 族）",
+   "level": "R2 扩写",
+   "min": 30.0
+  },
+  {
+   "item": "3 计时赛 + 32 门环线",
+   "where": "src/expedition.js:49-57; src/frontier.js:28-36",
+   "size_1_4": "3 条 / 32 门",
+   "dest": "15 条路线（3 条原样）",
+   "level": "R2 扩写",
+   "min": 15.0
+  },
+  {
+   "item": "5 条货运",
+   "where": "src/deliveries.js:5-24",
+   "size_1_4": "limit 95–138 s",
+   "dest": "8 条（5 条原样）",
+   "level": "R2 扩写",
+   "min": 20.0
+  },
+  {
+   "item": "夜班调度 4 站 120 s",
+   "where": "src/dispatch.js",
+   "size_1_4": "4 站",
+   "dest": "8 站",
+   "level": "R2 扩写",
+   "min": 40.0
+  },
+  {
+   "item": "4 段荒野救援 150 s",
+   "where": "src/frontier.js:38-90",
+   "size_1_4": "4 段",
+   "dest": "16 段",
+   "level": "R2 扩写",
+   "min": 40.0
+  },
+  {
+   "item": "3 地标扫描",
+   "where": "src/world/frontierPlan.js:13-17",
+   "size_1_4": "3 处",
+   "dest": "24 处",
+   "level": "R2 扩写",
+   "min": 36.0
+  },
+  {
+   "item": "6 封信",
+   "where": "src/ui/letters.js:7-20",
+   "size_1_4": "6 封",
+   "dest": "21 封",
+   "level": "R2 扩写",
+   "min": 15.75
+  },
+  {
+   "item": "8 涂装",
+   "where": "src/vehicle/livery.js:3-41",
+   "size_1_4": "8 套",
+   "dest": "24 套",
+   "level": "R2 扩写",
+   "min": 0.0
+  },
+  {
+   "item": "2 辆车",
+   "where": "src/vehicle/physics.js:4,112; rover.js; sol_truck",
+   "size_1_4": "2 辆",
+   "dest": "5 辆",
+   "level": "R2 扩写",
+   "min": 20.0
+  },
+  {
+   "item": "246 m 图 + 12 ZONES",
+   "where": "src/config.js:33-77",
+   "size_1_4": "0.181 km²",
+   "dest": "3–5 km² 的第 1 城区（坐标保留）",
+   "level": "R2 扩写",
+   "min": 0.0
+  },
+  {
+   "item": "2 首配乐 176 s",
+   "where": "public/assets/audio/sol-*.ogg; tools/sound/sol.py",
+   "size_1_4": "2 轨",
+   "dest": "6 轨",
+   "level": "R2 扩写",
+   "min": 0.0
+  }
+ ],
+ "phases": [
+  {
+   "name": "P0 垂直切片（1 班 = 15 min）",
+   "weeks": 6,
+   "people": 4,
+   "pd": 120,
+   "mainline_min": 15,
+   "gate": "盲测 8 问 ≥ 6 过；帧率 ≥ 55 fps"
+  },
+  {
+   "name": "P1 第一幕 Sol 0–7（切片外新增 164）",
+   "weeks": 10,
+   "people": 7,
+   "pd": 350,
+   "mainline_min": 164,
+   "gate": "7 班可通 + City Pulse/风暴/合同闭环"
+  },
+  {
+   "name": "P2 第二幕 Sol 8–14",
+   "weeks": 10,
+   "people": 7,
+   "pd": 350,
+   "mainline_min": 167,
+   "gate": "系统化产能 ≥ 15 min/周；无同一模板连发"
+  },
+  {
+   "name": "P3 第三幕 + 结局 Sol 15–21",
+   "weeks": 8,
+   "people": 7,
+   "pd": 280,
+   "mainline_min": 167,
+   "gate": "全流程可通；2–3 结局可达；无阻断 bug"
+  },
+  {
+   "name": "P4 打磨 / 本地化 / 发行",
+   "weeks": 6,
+   "people": 6,
+   "pd": 180,
+   "mainline_min": 12,
+   "gate": "性能/可读性/双语/存档 4 门全绿"
+  }
+ ]
+}

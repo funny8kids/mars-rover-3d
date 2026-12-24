@@ -1,0 +1,60 @@
+{
+ "rules_total": 489,
+ "rules_by_act": {
+  "1": 219,
+  "2": 437,
+  "3": 489
+ },
+ "offers_total": 252,
+ "offers_procedural": 216,
+ "distinct_rules_used": 176,
+ "orig_reward_stats": {
+  "n": 216,
+  "min": 306,
+  "median": 647,
+  "mean": 720.3,
+  "max": 1459
+ },
+ "unified_reward_stats": {
+  "n": 216,
+  "min": 395,
+  "median": 720,
+  "mean": 775.0,
+  "max": 1435
+ },
+ "unified_by_act": {
+  "1": {
+   "n": 72,
+   "median": 605,
+   "mean": 638.1,
+   "min": 395,
+   "max": 1115
+  },
+  "2": {
+   "n": 72,
+   "median": 725,
+   "mean": 788.5,
+   "min": 430,
+   "max": 1225
+  },
+  "3": {
+   "n": 72,
+   "median": 875,
+   "mean": 898.3,
+   "min": 450,
+   "max": 1435
+  }
+ },
+ "unified_core_mean_by_act": {
+  "1": 554.5833,
+  "2": 698.5417,
+  "3": 808.3333
+ },
+ "matches_frozen_tce_report": true,
+ "frozen_tce_report": {
+  "reward_min": 306,
+  "reward_median": 647,
+  "reward_mean": 720.3,
+  "reward_max": 1459
+ }
+}

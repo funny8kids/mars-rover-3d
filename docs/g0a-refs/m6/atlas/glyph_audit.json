@@ -1,0 +1,2277 @@
+{
+ "schema": "rsb.signs_glyph_audit.v1",
+ "fonts": {
+  "Lato-Black.ttf": {
+   "path": "/usr/share/fonts/truetype/lato/Lato-Black.ttf",
+   "cmap_size": 2164,
+   "sha256": "4ed66fa3928ae769205635c916b4f9e6a63f6a77f5d9693ac31a83d0d96ae1ef"
+  },
+  "Lato-Bold.ttf": {
+   "path": "/usr/share/fonts/truetype/lato/Lato-Bold.ttf",
+   "cmap_size": 2164,
+   "sha256": "bf1b8130069b44b9148eeece35e5423bedac49777ba746615b826b8276574a7b"
+  },
+  "Lato-Semibold.ttf": {
+   "path": "/usr/share/fonts/truetype/lato/Lato-Semibold.ttf",
+   "cmap_size": 2164,
+   "sha256": "2dc5d31e2cf1e29f3430eb2dfa1ba9911e08ee401b61dd12f40e0acb047a17a3"
+  },
+  "Lato-Heavy.ttf": {
+   "path": "/usr/share/fonts/truetype/lato/Lato-Heavy.ttf",
+   "cmap_size": 2164,
+   "sha256": "4ce7ec20cd9c391b271b4149ad8cf5a71301d98965403f14fc5530d017146dbb"
+  },
+  "DejaVuSansMono-Bold.ttf": {
+   "path": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+   "cmap_size": 3261,
+   "sha256": "2d67eed9b325ee2e69f906ce4f3f6264d5105230a13352c8494daad4f17b12c8"
+  },
+  "DroidSansFallbackFull.ttf": {
+   "path": "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+   "cmap_size": 28601,
+   "sha256": "acb6440a713d880a13a21b468ba7cd43f5a2b2934972e51be791c880730777b8"
+  },
+  "DejaVuSans.ttf": {
+   "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+   "cmap_size": 5918,
+   "sha256": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c"
+  },
+  "DejaVuSans-Bold.ttf": {
+   "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+   "cmap_size": 5898,
+   "sha256": "e1d733afbbfce842a1b43dced0c9885a76a4e67290dc7e690c4e9b76ebfc7d23"
+  }
+ },
+ "strings_drawn": 59,
+ "unique_chars": 130,
+ "chars": [
+  {
+   "char": " ",
+   "codepoint": "U+0020",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "space",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf",
+    "DroidSansFallbackFull.ttf",
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "&",
+   "codepoint": "U+0026",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "ampersand",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "-",
+   "codepoint": "U+002D",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "hyphen",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ]
+  },
+  {
+   "char": "/",
+   "codepoint": "U+002F",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "slash",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ]
+  },
+  {
+   "char": "0",
+   "codepoint": "U+0030",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "zero",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "1",
+   "codepoint": "U+0031",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "one",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "2",
+   "codepoint": "U+0032",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "two",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "3",
+   "codepoint": "U+0033",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "three",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "4",
+   "codepoint": "U+0034",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "four",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "5",
+   "codepoint": "U+0035",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "five",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ]
+  },
+  {
+   "char": "6",
+   "codepoint": "U+0036",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "six",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ]
+  },
+  {
+   "char": "A",
+   "codepoint": "U+0041",
+   "kind": "text",
+   "font": "Lato-Black.ttf",
+   "glyph_name": "A",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "B",
+   "codepoint": "U+0042",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "B",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "C",
+   "codepoint": "U+0043",
+   "kind": "text",
+   "font": "Lato-Black.ttf",
+   "glyph_name": "C",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "D",
+   "codepoint": "U+0044",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "D",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "E",
+   "codepoint": "U+0045",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "E",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "F",
+   "codepoint": "U+0046",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "F",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "G",
+   "codepoint": "U+0047",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "G",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "H",
+   "codepoint": "U+0048",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "H",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "I",
+   "codepoint": "U+0049",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "I",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "K",
+   "codepoint": "U+004B",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "K",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "L",
+   "codepoint": "U+004C",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "L",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "M",
+   "codepoint": "U+004D",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "M",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "N",
+   "codepoint": "U+004E",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "N",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "O",
+   "codepoint": "U+004F",
+   "kind": "text",
+   "font": "Lato-Black.ttf",
+   "glyph_name": "O",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "P",
+   "codepoint": "U+0050",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "P",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "Q",
+   "codepoint": "U+0051",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "Q",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "R",
+   "codepoint": "U+0052",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "R",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "S",
+   "codepoint": "U+0053",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "S",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "T",
+   "codepoint": "U+0054",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "T",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "U",
+   "codepoint": "U+0055",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "U",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "V",
+   "codepoint": "U+0056",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "V",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "W",
+   "codepoint": "U+0057",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "W",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf",
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "X",
+   "codepoint": "U+0058",
+   "kind": "text",
+   "font": "DejaVuSansMono-Bold.ttf",
+   "glyph_name": "X",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ]
+  },
+  {
+   "char": "Y",
+   "codepoint": "U+0059",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "Y",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "Z",
+   "codepoint": "U+005A",
+   "kind": "text",
+   "font": "Lato-Black.ttf",
+   "glyph_name": "Z",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Black.ttf",
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "·",
+   "codepoint": "U+00B7",
+   "kind": "text",
+   "font": "Lato-Semibold.ttf",
+   "glyph_name": "periodcentered",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ]
+  },
+  {
+   "char": "↗",
+   "codepoint": "U+2197",
+   "kind": "vector",
+   "glyph_name": "DejaVuSans:uni2197",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "note": "drawn as vector strokes in draw_code_block (same geometry as districts.js); DejaVuSans has the tent glyph as backup",
+   "fonts": []
+  },
+  {
+   "char": "◎",
+   "codepoint": "U+25CE",
+   "kind": "vector",
+   "glyph_name": "DejaVuSans:uni25CE",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "note": "drawn as vector strokes in draw_code_block (same geometry as districts.js); DejaVuSans has the tent glyph as backup",
+   "fonts": []
+  },
+  {
+   "char": "东",
+   "codepoint": "U+4E1C",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni4E1C",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "中",
+   "codepoint": "U+4E2D",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni4E2D",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "仓",
+   "codepoint": "U+4ED3",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni4ED3",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "休",
+   "codepoint": "U+4F11",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni4F11",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "会",
+   "codepoint": "U+4F1A",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni4F1A",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "住",
+   "codepoint": "U+4F4F",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni4F4F",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "体",
+   "codepoint": "U+4F53",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni4F53",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "停",
+   "codepoint": "U+505C",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni505C",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "储",
+   "codepoint": "U+50A8",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni50A8",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "公",
+   "codepoint": "U+516C",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni516C",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "内",
+   "codepoint": "U+5185",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5185",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "农",
+   "codepoint": "U+519C",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni519C",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "冰",
+   "codepoint": "U+51B0",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni51B0",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "分",
+   "codepoint": "U+5206",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5206",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "割",
+   "codepoint": "U+5272",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5272",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "务",
+   "codepoint": "U+52A1",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni52A1",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "动",
+   "codepoint": "U+52A8",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni52A8",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "医",
+   "codepoint": "U+533B",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni533B",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "危",
+   "codepoint": "U+5371",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5371",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "即",
+   "codepoint": "U+5373",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5373",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "卸",
+   "codepoint": "U+5378",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5378",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "厂",
+   "codepoint": "U+5382",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5382",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "台",
+   "codepoint": "U+53F0",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni53F0",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "商",
+   "codepoint": "U+5546",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5546",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "回",
+   "codepoint": "U+56DE",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni56DE",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "地",
+   "codepoint": "U+5730",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5730",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "场",
+   "codepoint": "U+573A",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni573A",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "垂",
+   "codepoint": "U+5782",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5782",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "培",
+   "codepoint": "U+57F9",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni57F9",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "基",
+   "codepoint": "U+57FA",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni57FA",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "外",
+   "codepoint": "U+5916",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5916",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "央",
+   "codepoint": "U+592E",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni592E",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "寓",
+   "codepoint": "U+5BD3",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5BD3",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "导",
+   "codepoint": "U+5BFC",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5BFC",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "尘",
+   "codepoint": "U+5C18",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5C18",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "居",
+   "codepoint": "U+5C45",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5C45",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "广",
+   "codepoint": "U+5E7F",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5E7F",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "廊",
+   "codepoint": "U+5ECA",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni5ECA",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "意",
+   "codepoint": "U+610F",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni610F",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "戒",
+   "codepoint": "U+6212",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6212",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "户",
+   "codepoint": "U+6237",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6237",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "报",
+   "codepoint": "U+62A5",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni62A5",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "抵",
+   "codepoint": "U+62B5",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni62B5",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "掩",
+   "codepoint": "U+63A9",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni63A9",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "提",
+   "codepoint": "U+63D0",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni63D0",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "收",
+   "codepoint": "U+6536",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6536",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "整",
+   "codepoint": "U+6574",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6574",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "星",
+   "codepoint": "U+661F",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni661F",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "暂",
+   "codepoint": "U+6682",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6682",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "暴",
+   "codepoint": "U+66B4",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni66B4",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "服",
+   "codepoint": "U+670D",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni670D",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "次",
+   "codepoint": "U+6B21",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6B21",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "气",
+   "codepoint": "U+6C14",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6C14",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "水",
+   "codepoint": "U+6C34",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6C34",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "沙",
+   "codepoint": "U+6C99",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6C99",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "注",
+   "codepoint": "U+6CE8",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6CE8",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "流",
+   "codepoint": "U+6D41",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6D41",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "测",
+   "codepoint": "U+6D4B",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6D4B",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "港",
+   "codepoint": "U+6E2F",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni6E2F",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "炼",
+   "codepoint": "U+70BC",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni70BC",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "物",
+   "codepoint": "U+7269",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni7269",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "班",
+   "codepoint": "U+73ED",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni73ED",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "疗",
+   "codepoint": "U+7597",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni7597",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "直",
+   "codepoint": "U+76F4",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni76F4",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "矿",
+   "codepoint": "U+77FF",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni77FF",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "立",
+   "codepoint": "U+7ACB",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni7ACB",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "等",
+   "codepoint": "U+7B49",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni7B49",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "红",
+   "codepoint": "U+7EA2",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni7EA2",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "级",
+   "codepoint": "U+7EA7",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni7EA7",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "育",
+   "codepoint": "U+80B2",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni80B2",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "自",
+   "codepoint": "U+81EA",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni81EA",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "色",
+   "codepoint": "U+8272",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8272",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "苗",
+   "codepoint": "U+82D7",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni82D7",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "街",
+   "codepoint": "U+8857",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8857",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "装",
+   "codepoint": "U+88C5",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni88C5",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "观",
+   "codepoint": "U+89C2",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni89C2",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "视",
+   "codepoint": "U+89C6",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni89C6",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "警",
+   "codepoint": "U+8B66",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8B66",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "计",
+   "codepoint": "U+8BA1",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8BA1",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "象",
+   "codepoint": "U+8C61",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8C61",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "货",
+   "codepoint": "U+8D27",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8D27",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "赤",
+   "codepoint": "U+8D64",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8D64",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "达",
+   "codepoint": "U+8FBE",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8FBE",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "运",
+   "codepoint": "U+8FD0",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8FD0",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "返",
+   "codepoint": "U+8FD4",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8FD4",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "连",
+   "codepoint": "U+8FDE",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni8FDE",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "钟",
+   "codepoint": "U+949F",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni949F",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "铺",
+   "codepoint": "U+94FA",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni94FA",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "险",
+   "codepoint": "U+9669",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni9669",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "集",
+   "codepoint": "U+96C6",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni96C6",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  },
+  {
+   "char": "预",
+   "codepoint": "U+9884",
+   "kind": "text",
+   "font": "DroidSansFallbackFull.ttf",
+   "glyph_name": "uni9884",
+   "cmap_hit": true,
+   "bitmap_equals_notdef": false,
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ]
+  }
+ ],
+ "strings": [
+  {
+   "text": "A",
+   "size": 83,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "01 / 06",
+   "size": 15,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "赤星基地 · 导视",
+   "size": 15,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "·"
+   ]
+  },
+  {
+   "text": "自动物流港",
+   "size": 66,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "货运 · 仓储 · 装卸",
+   "size": 22,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "·"
+   ]
+  },
+  {
+   "text": "RED STARBASE · WAYFINDING",
+   "size": 15,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "CARGO",
+   "size": 80,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "FREIGHT · STORAGE · LOADING",
+   "size": 21,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "B",
+   "size": 83,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "02 / 06",
+   "size": 15,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "冰矿提炼厂",
+   "size": 66,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "冰矿 · 提炼 · 储运",
+   "size": 22,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "·"
+   ]
+  },
+  {
+   "text": "ICE",
+   "size": 80,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "ICE REFINERY · MINING",
+   "size": 21,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "C",
+   "size": 83,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "03 / 06",
+   "size": 15,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "垂直农场",
+   "size": 66,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "水培 · 育苗 · 收割",
+   "size": 22,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "·"
+   ]
+  },
+  {
+   "text": "FARM",
+   "size": 80,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "VERTICAL FARM · HYDROPONICS",
+   "size": 21,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "D",
+   "size": 83,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "04 / 06",
+   "size": 15,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "中央公寓",
+   "size": 66,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "居住 · 休整 · 医疗",
+   "size": 22,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "·"
+   ]
+  },
+  {
+   "text": "HAB",
+   "size": 80,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "CENTRAL HABITAT · CREW QUARTERS",
+   "size": 21,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "05 / 06",
+   "size": 15,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "东街连廊",
+   "size": 66,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "商铺 · 连廊 · 服务",
+   "size": 22,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "·"
+   ]
+  },
+  {
+   "text": "EAST",
+   "size": 80,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "EAST ARCADE · SHOPS & LINK",
+   "size": 21,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "06 / 06",
+   "size": 15,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "中央广场",
+   "size": 66,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "广场 · 集会 · 观测",
+   "size": 22,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "·"
+   ]
+  },
+  {
+   "text": "PLAZA",
+   "size": 80,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "CENTRAL PLAZA · ASSEMBLY",
+   "size": 21,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "WX-01",
+   "size": 19,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "气象台 · 沙尘预警",
+   "size": 16,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "·"
+   ]
+  },
+  {
+   "text": "沙尘注意",
+   "size": 64,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "预计 40 分钟内抵达",
+   "size": 30,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "0",
+    "4"
+   ]
+  },
+  {
+   "text": "预警等级 1 · 注意 · 红星基地气象台",
+   "size": 15,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "1",
+    "·"
+   ]
+  },
+  {
+   "text": "WEATHER DESK · DUST ALERT",
+   "size": 16,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "DUST ADVISORY",
+   "size": 41,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "FRONT ETA 40 MIN",
+   "size": 26,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "LEVEL 1 · ADVISORY · RSB WEATHER DESK",
+   "size": 15,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "WX-02",
+   "size": 19,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "沙暴警戒",
+   "size": 64,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "立即返回掩体",
+   "size": 30,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "预警等级 2 · 警戒 · 红星基地气象台",
+   "size": 15,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "2",
+    "·"
+   ]
+  },
+  {
+   "text": "STORM WARNING",
+   "size": 37,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "SEEK SHELTER NOW",
+   "size": 26,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "LEVEL 2 · WARNING · RSB WEATHER DESK",
+   "size": 15,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "WX-03",
+   "size": 19,
+   "primary": "DejaVuSansMono-Bold.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "DejaVuSansMono-Bold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "红色警报",
+   "size": 64,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Black.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "户外班次暂停",
+   "size": 30,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "预警等级 3 · 危险 · 红星基地气象台",
+   "size": 15,
+   "primary": "DroidSansFallbackFull.ttf",
+   "secondary": "Lato-Semibold.ttf",
+   "fonts": [
+    "DroidSansFallbackFull.ttf",
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": [
+    "3",
+    "·"
+   ]
+  },
+  {
+   "text": "RED ALERT",
+   "size": 56,
+   "primary": "Lato-Black.ttf",
+   "secondary": "DejaVuSans-Bold.ttf",
+   "fonts": [
+    "Lato-Black.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "OUTDOOR SHIFTS SUSPENDED",
+   "size": 21,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  },
+  {
+   "text": "LEVEL 3 · DANGER · RSB WEATHER DESK",
+   "size": 15,
+   "primary": "Lato-Semibold.ttf",
+   "secondary": "DejaVuSans.ttf",
+   "fonts": [
+    "Lato-Semibold.ttf"
+   ],
+   "fallback_chars": []
+  }
+ ],
+ "missing": [],
+ "notdef_collisions": [],
+ "vector_glyphs": [
+  "↗",
+  "◎"
+ ],
+ "vector_glyphs_backup_in_dejavu": true,
+ "negative_probe_unassigned_codepoint_raises": true,
+ "zero_notdef": true
+}

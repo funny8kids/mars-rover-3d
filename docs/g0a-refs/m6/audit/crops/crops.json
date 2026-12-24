@@ -1,0 +1,111 @@
+{
+ "schema": "rsb.signs_crops.v1",
+ "atlas": "atlas/signs_atlas_2048.png",
+ "crops": [
+  {
+   "file": "cargo_topright_x4.png",
+   "src_rect_px": [
+    640,
+    2,
+    372,
+    34
+   ],
+   "scale": 4,
+   "out_px": [
+    1488,
+    136
+   ],
+   "bytes": 119883
+  },
+  {
+   "file": "cargo_subtitle_x4.png",
+   "src_rect_px": [
+    132,
+    98,
+    412,
+    36
+   ],
+   "scale": 4,
+   "out_px": [
+    1648,
+    144
+   ],
+   "bytes": 159775
+  },
+  {
+   "file": "storm_l1_line_x4.png",
+   "src_rect_px": [
+    140,
+    972,
+    356,
+    46
+   ],
+   "scale": 4,
+   "out_px": [
+    1424,
+    184
+   ],
+   "bytes": 193640
+  },
+  {
+   "file": "storm_l1_top_x4.png",
+   "src_rect_px": [
+    140,
+    856,
+    356,
+    28
+   ],
+   "scale": 4,
+   "out_px": [
+    1424,
+    112
+   ],
+   "bytes": 102772
+  },
+  {
+   "file": "storm_l3_bottom_x4.png",
+   "src_rect_px": [
+    1164,
+    1034,
+    356,
+    28
+   ],
+   "scale": 4,
+   "out_px": [
+    1424,
+    112
+   ],
+   "bytes": 125170
+  },
+  {
+   "file": "cargo_full_zh_x2.png",
+   "src_rect_px": [
+    0,
+    0,
+    1024,
+    140
+   ],
+   "scale": 2,
+   "out_px": [
+    2048,
+    280
+   ],
+   "bytes": 513255
+  },
+  {
+   "file": "storm_l1_full_zh_x2.png",
+   "src_rect_px": [
+    0,
+    840,
+    512,
+    256
+   ],
+   "scale": 2,
+   "out_px": [
+    1024,
+    512
+   ],
+   "bytes": 463719
+  }
+ ]
+}

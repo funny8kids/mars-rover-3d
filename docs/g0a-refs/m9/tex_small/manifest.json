@@ -1,0 +1,47 @@
+{
+ "steel": {
+  "maps": {
+   "basecolor": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/steel_col.png",
+   "rough": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/steel_rgh.png",
+   "normal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/steel_nrm.png"
+  },
+  "u_m": 2.5,
+  "v_m": 2.5
+ },
+ "gate_dark": {
+  "maps": {
+   "basecolor": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/gate_dark_col.png",
+   "rough": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/gate_dark_rgh.png",
+   "normal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/gate_dark_nrm.png"
+  },
+  "u_m": 0.7,
+  "v_m": 0.7
+ },
+ "tap_iron": {
+  "maps": {
+   "basecolor": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/tap_iron_col.png",
+   "rough": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/tap_iron_rgh.png",
+   "normal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/tap_iron_nrm.png"
+  },
+  "u_m": 0.4,
+  "v_m": 0.4
+ },
+ "drum_yellow": {
+  "maps": {
+   "basecolor": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/drum_yellow_col.png",
+   "rough": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/drum_yellow_rgh.png",
+   "normal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/drum_yellow_nrm.png"
+  },
+  "u_m": 0.42,
+  "v_m": 0.42
+ },
+ "cryo_placard": {
+  "maps": {
+   "basecolor": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/cryo_placard_col.png",
+   "rough": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/cryo_placard_rgh.png",
+   "normal": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy1jjz8j/m9/tex_small/cryo_placard_nrm.png"
+  },
+  "u_m": 0.24,
+  "v_m": 0.3
+ }
+}

@@ -11,7 +11,13 @@
     "serve": "python3 tools/serve.py 5173",
     "assets": "blender --background --python tools/blender/build_assets.py",
     "win": "npm run build && node desktop/build.mjs",
-    "test:drive": "node tools/sol/drive.mjs"
+    "test:drive": "node tools/sol/drive.mjs",
+    "check:js": "node tools/qa/check-js.mjs",
+    "check:fonts": "python3 tools/build_fonts.py --check",
+    "check:docs": "python3 docs/GDD/check-consistency.py && python3 docs/GDD/canon/verify_asset_code_contracts.py",
+    "check": "npm run check:js && npm run check:fonts && npm run check:docs",
+    "check:arch": "node tools/qa/check-js.mjs --arch-check docs/ARCHITECTURE.md",
+    "check:all": "npm run check && npm run check:arch"
   },
   "dependencies": {
     "three": "^0.169.0"

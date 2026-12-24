@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "direction": "d14",
+    "member": "m10",
+    "repo_commit": "fe0115e",
+    "note": "机器可读 token / 阈值，供主协调者并入 GDD 与切片实现；所有值来源见 report.md 与 ui-numeric.txt"
+  },
+  "breakpoints_px": [812, 720, 1280, 800, 1440, 900, 1920, 1080],
+  "ui_unit": "clamp(14px * var(--ui-scale), 1.95vh * var(--ui-scale), 22px * var(--ui-scale))",
+  "edge": "clamp(18px * var(--ui-scale), 3.4vh * var(--ui-scale), 54px * var(--ui-scale))",
+  "text_scale_options": [1.0, 1.15, 1.3],
+  "type_floor_px": 12,
+  "type_ladder_px": [12, 13, 15, 18, 22, 32, 52, 72],
+  "tracking_rule": "<=14px: <=0.06em; >=18px: 0.15-0.5em allowed",
+  "hud_budget": {
+    "source": "tools/hud-audit-probe.js:886 BAR",
+    "textPct_max": 5.0,
+    "panelPct_max": 5.0,
+    "cardedBoxPct_max": 3.0,
+    "probe_box_min_height_px": 14,
+    "reference_viewport": [1280, 800],
+    "one_percent_px2_at_1280x800": 10240,
+    "afterglow_nominal_current": {
+      "resting_no_film_pct_range": [4.94, 7.18],
+      "resting_with_film_pct_range": [7.00, 9.24],
+      "brief_min_pct": 3.05,
+      "brief_max_pct": 4.45,
+      "film_row_pct": 2.06
+    },
+    "target_3a_quotas_pct": {
+      "brief_collapsed": 0.91,
+      "pulse_collapsed": 0.33,
+      "topbar": 1.14,
+      "tele_fab": 0.41,
+      "pause_btn": 0.15,
+      "sum_probe_counted": 2.94,
+      "forecast_ribbon": 0.50,
+      "pulse_expanded_transient": 3.65,
+      "hint_card": 1.73
+    }
+  },
+  "contrast_on_ink_081925": {
+    "paper_fff2d7": 16.10,
+    "amber_ffad63": 9.70,
+    "cyan_66ffdd": 14.38,
+    "hot_ff732e": 6.58,
+    "chart_amber_ffbe5c": 10.86,
+    "chart_cyan_5fd4e8": 10.26,
+    "chart_green_8ee06a": 11.07,
+    "chart_red_ff7a62": 6.98,
+    "chart_dead_7a6a58": 3.43,
+    "chart_ink_dim_9a8f7f": 5.62,
+    "legacy_muted_8a7a63_FAIL": 4.29,
+    "legacy_8d7a63_FAIL": 4.33,
+    "legacy_7f7159_FAIL": 3.75,
+    "postcard_ink_1f3540_on_fff1d4": 11.44
+  },
+  "pulse": {
+    "gauges": [
+      {"id": "power", "zh": "电", "en": "Power", "color": "#ffd264", "glyph": "ϟ"},
+      {"id": "water", "zh": "水", "en": "Water", "color": "#5fd4e8", "glyph": "≋"},
+      {"id": "oxygen", "zh": "氧", "en": "Oxygen", "color": "#8ee06a", "glyph": "O₂"},
+      {"id": "heat", "zh": "热", "en": "Heat", "color": "#ff7a62", "glyph": "△"},
+      {"id": "trust", "zh": "信任", "en": "Trust", "color": "#e6bfff", "glyph": "✉"}
+    ],
+    "thresholds": {"ok": 0.60, "warn": 0.35, "crit": 0.15},
+    "state_glyphs": {"ok": "●", "warn": "▲", "crit": "◆", "dead": "✕"},
+    "trend_deadband_10s": 0.02,
+    "expand_hold_s": 6,
+    "update_hz": 4
+  },
+  "cvd": {
+    "modes": ["off", "deutan", "protan", "tritan", "contrast"],
+    "default_status": {"ok": "#8ee06a", "warn": "#ffd264", "crit": "#ff7a62"},
+    "cvd_status_okabe_ito": {"ok": "#56b4e9", "warn": "#f0e442", "crit": "#d55e00"},
+    "cvd_status_min_deltaE": 33.1,
+    "default_min_deltaE_by_deficiency": {"protan": 3.0, "deutan": 11.0, "tritan": 46.4},
+    "redundancy": ["shape", "text", "pattern", "color"]
+  },
+  "forecast": {
+    "source": "src/world/storm.js:185-199 outlook(focus)",
+    "phases": ["calm", "watch", "front", "peak", "clearing", "aftermath"],
+    "zh": {
+      "calm": "晴朗",
+      "calm_next": "晴朗 · 下一场沙暴 {mmss}",
+      "watch": "⚠ 沙暴逼近 {mmss}",
+      "front": "⚠ 沙暴前沿 {mmss}",
+      "peak": "◈ 沙暴过境",
+      "clearing": "◈ 沙暴过境 · 剩余 {mmss}",
+      "aftermath": "暴后降尘 · 积尘 {n}%",
+      "on": "◈ 沙暴过境",
+      "ribbon": "风向 {bearing}° · {speed} m/s · 能见度 {vis} m"
+    },
+    "ribbon_phases": ["watch", "front"],
+    "countdown_rounding": "floor seconds; never show 00:00 when on"
+  },
+  "gamepad": {
+    "mapping": "standard (W3C) 17 buttons / 4 axes",
+    "drive": {"steer": "axis0", "throttle": "button7", "brake": "button6", "handbrake": "button0", "boost": "button1", "interact": "button2", "lance": "button5", "map": "button3", "pause": "button9", "board": "button8", "pulse": "button13", "drone": "button10", "photo": "button11"},
+    "menu": {"focus": ["button12", "button13", "button14", "button15", "axis0", "axis1"], "confirm": "button0", "back": "button1", "tabs": ["button4", "button5"]},
+    "repeat": {"delay_s": 0.35, "rate_hz": 30}
+  },
+  "onboarding": {
+    "storage_key": "rsb.onboarding.v1",
+    "mandatory_steps": ["move", "stop", "sync", "map"],
+    "slice_steps": ["move", "stop", "sync", "map", "pulse", "forecast", "board", "rescue"],
+    "skip_rules": {"never": ["move", "stop", "sync", "map"], "after_fail_s": 8},
+    "no_timers": true
+  },
+  "settings_v2": {
+    "storage_key": "rsb.settings",
+    "version": 2,
+    "fields": ["v", "music", "effects", "muted", "quality", "assist", "motion", "fps", "textScale", "cvd", "hudBackdrop", "flashReduce", "padLayout", "holdMode"]
+  },
+  "estimates_person_days": {
+    "scale": {"S": 0.5, "M": 1.5, "L": 4},
+    "slice_total": 15.5,
+    "slice_dev_only": 10.5,
+    "six_week_total": 22,
+    "twelve_week_increment": 22,
+    "twelve_week_cumulative": 59.5
+  }
+}

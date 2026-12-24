@@ -1,0 +1,2951 @@
+{
+ "schema": "rsb.econ.ledger.v1",
+ "P2AA": {
+  "purchases": [
+   {
+    "t": 14.867,
+    "act": 1,
+    "id": "light1",
+    "kind": "part",
+    "price": 220,
+    "balance": 2.247
+   },
+   {
+    "t": 15.8,
+    "act": 1,
+    "id": "tyre1",
+    "kind": "part",
+    "price": 240,
+    "balance": 2.953
+   },
+   {
+    "t": 16.883,
+    "act": 1,
+    "id": "cargo1",
+    "kind": "part",
+    "price": 280,
+    "balance": 3.32
+   },
+   {
+    "t": 35.783,
+    "act": 1,
+    "id": "batt1",
+    "kind": "part",
+    "price": 360,
+    "balance": 1.4
+   },
+   {
+    "t": 57.117,
+    "act": 1,
+    "id": "t8",
+    "kind": "vehicle",
+    "price": 1000,
+    "balance": 1.067
+   },
+   {
+    "t": 97.017,
+    "act": 2,
+    "id": "light2",
+    "kind": "part",
+    "price": 620,
+    "balance": 0.217
+   },
+   {
+    "t": 99.383,
+    "act": 2,
+    "id": "tyre2",
+    "kind": "part",
+    "price": 680,
+    "balance": 3.0
+   },
+   {
+    "t": 119.55,
+    "act": 2,
+    "id": "cargo2",
+    "kind": "part",
+    "price": 740,
+    "balance": 2.333
+   },
+   {
+    "t": 140.55,
+    "act": 2,
+    "id": "batt2",
+    "kind": "part",
+    "price": 980,
+    "balance": 2.083
+   },
+   {
+    "t": 183.1,
+    "act": 3,
+    "id": "light3",
+    "kind": "part",
+    "price": 1500,
+    "balance": 2.25
+   },
+   {
+    "t": 223.483,
+    "act": 3,
+    "id": "tyre3",
+    "kind": "part",
+    "price": 1600,
+    "balance": 1.85
+   },
+   {
+    "t": 286.0,
+    "act": 3,
+    "id": "cargo3",
+    "kind": "part",
+    "price": 1900,
+    "balance": 110.821
+   },
+   {
+    "t": 307.0,
+    "act": 3,
+    "id": "batt3",
+    "kind": "part",
+    "price": 2400,
+    "balance": 61.158
+   },
+   {
+    "t": 348.0,
+    "act": 3,
+    "id": "m2",
+    "kind": "vehicle",
+    "price": 4600,
+    "balance": 49.912
+   }
+  ],
+  "repairs": [
+   {
+    "t": 31.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 148.6
+   },
+   {
+    "t": 52.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 709.6
+   },
+   {
+    "t": 52.5,
+    "slot": "light",
+    "part": "light1",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 699.6
+   },
+   {
+    "t": 73.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 620.6
+   },
+   {
+    "t": 73.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 610.6
+   },
+   {
+    "t": 114.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 300.35
+   },
+   {
+    "t": 114.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 290.35
+   },
+   {
+    "t": 135.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 540.1
+   },
+   {
+    "t": 135.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 530.1
+   },
+   {
+    "t": 156.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 539.85
+   },
+   {
+    "t": 156.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 529.85
+   },
+   {
+    "t": 197.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 101.85
+   },
+   {
+    "t": 197.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 81.85
+   },
+   {
+    "t": 218.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 1153.85
+   },
+   {
+    "t": 218.5,
+    "slot": "light",
+    "part": "light3",
+    "wear": 0.05,
+    "cost": 20,
+    "balance": 1133.85
+   },
+   {
+    "t": 239.5,
+    "slot": "tyre",
+    "part": "tyre3",
+    "wear": 0.112,
+    "cost": 50,
+    "balance": 575.85
+   },
+   {
+    "t": 239.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 555.85
+   }
+  ],
+  "income_events": [
+   {
+    "t0": 14.0,
+    "t1": 17.5,
+    "act": 1,
+    "shift": 1,
+    "income": 898.6
+   },
+   {
+    "t0": 35.0,
+    "t1": 38.5,
+    "act": 1,
+    "shift": 2,
+    "income": 931.0
+   },
+   {
+    "t0": 56.0,
+    "t1": 59.5,
+    "act": 1,
+    "shift": 3,
+    "income": 931.0
+   },
+   {
+    "t0": 97.0,
+    "t1": 100.5,
+    "act": 2,
+    "shift": 4,
+    "income": 1009.75
+   },
+   {
+    "t0": 118.0,
+    "t1": 121.5,
+    "act": 2,
+    "shift": 5,
+    "income": 1009.75
+   },
+   {
+    "t0": 139.0,
+    "t1": 142.5,
+    "act": 2,
+    "shift": 6,
+    "income": 1009.75
+   },
+   {
+    "t0": 180.0,
+    "t1": 183.5,
+    "act": 3,
+    "shift": 7,
+    "income": 1092.0
+   },
+   {
+    "t0": 201.0,
+    "t1": 204.5,
+    "act": 3,
+    "shift": 8,
+    "income": 1092.0
+   },
+   {
+    "t0": 222.0,
+    "t1": 225.5,
+    "act": 3,
+    "shift": 9,
+    "income": 1092.0
+   }
+  ]
+ },
+ "P2AA_KS2": {
+  "purchases": [
+   {
+    "t": 14.867,
+    "act": 1,
+    "id": "light1",
+    "kind": "part",
+    "price": 220,
+    "balance": 2.247
+   },
+   {
+    "t": 15.8,
+    "act": 1,
+    "id": "tyre1",
+    "kind": "part",
+    "price": 240,
+    "balance": 2.953
+   },
+   {
+    "t": 17.033,
+    "act": 1,
+    "id": "susp1",
+    "kind": "part",
+    "price": 320,
+    "balance": 2.14
+   },
+   {
+    "t": 35.933,
+    "act": 1,
+    "id": "batt1",
+    "kind": "part",
+    "price": 360,
+    "balance": 1.3
+   },
+   {
+    "t": 57.267,
+    "act": 1,
+    "id": "t8",
+    "kind": "vehicle",
+    "price": 1000,
+    "balance": 0.967
+   },
+   {
+    "t": 97.167,
+    "act": 2,
+    "id": "light2",
+    "kind": "part",
+    "price": 620,
+    "balance": 3.492
+   },
+   {
+    "t": 99.517,
+    "act": 2,
+    "id": "tyre2",
+    "kind": "part",
+    "price": 680,
+    "balance": 1.467
+   },
+   {
+    "t": 120.1,
+    "act": 2,
+    "id": "susp2",
+    "kind": "part",
+    "price": 860,
+    "balance": 1.008
+   },
+   {
+    "t": 141.1,
+    "act": 2,
+    "id": "batt2",
+    "kind": "part",
+    "price": 980,
+    "balance": 0.758
+   },
+   {
+    "t": 201.25,
+    "act": 3,
+    "id": "light3",
+    "kind": "part",
+    "price": 1500,
+    "balance": 5.05
+   },
+   {
+    "t": 224.0,
+    "act": 3,
+    "id": "tyre3",
+    "kind": "part",
+    "price": 1600,
+    "balance": 3.05
+   },
+   {
+    "t": 288.0,
+    "act": 3,
+    "id": "susp3",
+    "kind": "part",
+    "price": 2000,
+    "balance": 74.662
+   },
+   {
+    "t": 309.0,
+    "act": 3,
+    "id": "batt3",
+    "kind": "part",
+    "price": 2400,
+    "balance": 25.0
+   },
+   {
+    "t": 340.0,
+    "act": 3,
+    "id": "ks2",
+    "kind": "vehicle",
+    "price": 3400,
+    "balance": 94.545
+   }
+  ],
+  "repairs": [
+   {
+    "t": 31.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 108.6
+   },
+   {
+    "t": 52.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 669.6
+   },
+   {
+    "t": 52.5,
+    "slot": "light",
+    "part": "light1",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 659.6
+   },
+   {
+    "t": 73.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 580.6
+   },
+   {
+    "t": 73.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 570.6
+   },
+   {
+    "t": 114.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 260.35
+   },
+   {
+    "t": 114.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 250.35
+   },
+   {
+    "t": 135.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 380.1
+   },
+   {
+    "t": 135.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 370.1
+   },
+   {
+    "t": 156.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 379.85
+   },
+   {
+    "t": 156.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 369.85
+   },
+   {
+    "t": 197.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 1441.85
+   },
+   {
+    "t": 197.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 1421.85
+   },
+   {
+    "t": 218.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 993.85
+   },
+   {
+    "t": 218.5,
+    "slot": "light",
+    "part": "light3",
+    "wear": 0.05,
+    "cost": 20,
+    "balance": 973.85
+   },
+   {
+    "t": 239.5,
+    "slot": "tyre",
+    "part": "tyre3",
+    "wear": 0.112,
+    "cost": 50,
+    "balance": 415.85
+   },
+   {
+    "t": 239.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 395.85
+   }
+  ],
+  "income_events": [
+   {
+    "t0": 14.0,
+    "t1": 17.5,
+    "act": 1,
+    "shift": 1,
+    "income": 898.6
+   },
+   {
+    "t0": 35.0,
+    "t1": 38.5,
+    "act": 1,
+    "shift": 2,
+    "income": 931.0
+   },
+   {
+    "t0": 56.0,
+    "t1": 59.5,
+    "act": 1,
+    "shift": 3,
+    "income": 931.0
+   },
+   {
+    "t0": 97.0,
+    "t1": 100.5,
+    "act": 2,
+    "shift": 4,
+    "income": 1009.75
+   },
+   {
+    "t0": 118.0,
+    "t1": 121.5,
+    "act": 2,
+    "shift": 5,
+    "income": 1009.75
+   },
+   {
+    "t0": 139.0,
+    "t1": 142.5,
+    "act": 2,
+    "shift": 6,
+    "income": 1009.75
+   },
+   {
+    "t0": 180.0,
+    "t1": 183.5,
+    "act": 3,
+    "shift": 7,
+    "income": 1092.0
+   },
+   {
+    "t0": 201.0,
+    "t1": 204.5,
+    "act": 3,
+    "shift": 8,
+    "income": 1092.0
+   },
+   {
+    "t0": 222.0,
+    "t1": 225.5,
+    "act": 3,
+    "shift": 9,
+    "income": 1092.0
+   }
+  ]
+ },
+ "P3A_legacy": {
+  "purchases": [
+   {
+    "t": 14.867,
+    "act": 1,
+    "id": "light1",
+    "kind": "part",
+    "price": 220,
+    "balance": 2.247
+   },
+   {
+    "t": 15.8,
+    "act": 1,
+    "id": "cabin1",
+    "kind": "part",
+    "price": 240,
+    "balance": 2.953
+   },
+   {
+    "t": 16.717,
+    "act": 1,
+    "id": "tyre1",
+    "kind": "part",
+    "price": 240,
+    "balance": 0.187
+   },
+   {
+    "t": 35.483,
+    "act": 1,
+    "id": "cargo1",
+    "kind": "part",
+    "price": 280,
+    "balance": 1.6
+   },
+   {
+    "t": 36.683,
+    "act": 1,
+    "id": "susp1",
+    "kind": "part",
+    "price": 320,
+    "balance": 0.8
+   },
+   {
+    "t": 37.967,
+    "act": 1,
+    "id": "arm1",
+    "kind": "part",
+    "price": 340,
+    "balance": 2.167
+   },
+   {
+    "t": 57.167,
+    "act": 1,
+    "id": "batt1",
+    "kind": "part",
+    "price": 360,
+    "balance": 4.367
+   },
+   {
+    "t": 58.667,
+    "act": 1,
+    "id": "dock1",
+    "kind": "part",
+    "price": 400,
+    "balance": 3.367
+   },
+   {
+    "t": 78.05,
+    "act": 1,
+    "id": "winch1",
+    "kind": "part",
+    "price": 420,
+    "balance": 4.333
+   },
+   {
+    "t": 99.75,
+    "act": 1,
+    "id": "t8",
+    "kind": "vehicle",
+    "price": 1000,
+    "balance": 1.533
+   },
+   {
+    "t": 180.0,
+    "act": 2,
+    "id": "cabin2",
+    "kind": "part",
+    "price": 600,
+    "balance": 1404.6
+   },
+   {
+    "t": 180.0,
+    "act": 2,
+    "id": "light2",
+    "kind": "part",
+    "price": 620,
+    "balance": 784.6
+   },
+   {
+    "t": 180.0,
+    "act": 2,
+    "id": "tyre2",
+    "kind": "part",
+    "price": 680,
+    "balance": 104.6
+   },
+   {
+    "t": 183.2,
+    "act": 2,
+    "id": "cargo2",
+    "kind": "part",
+    "price": 740,
+    "balance": 4.108
+   },
+   {
+    "t": 204.333,
+    "act": 2,
+    "id": "susp2",
+    "kind": "part",
+    "price": 860,
+    "balance": 2.325
+   },
+   {
+    "t": 225.583,
+    "act": 2,
+    "id": "arm2",
+    "kind": "part",
+    "price": 900,
+    "balance": 4.2
+   },
+   {
+    "t": 247.267,
+    "act": 2,
+    "id": "batt2",
+    "kind": "part",
+    "price": 980,
+    "balance": 1.092
+   },
+   {
+    "t": 268.383,
+    "act": 2,
+    "id": "dock2",
+    "kind": "part",
+    "price": 1000,
+    "balance": 4.5
+   },
+   {
+    "t": 308.85,
+    "act": 2,
+    "id": "winch2",
+    "kind": "part",
+    "price": 1100,
+    "balance": 1.633
+   },
+   {
+    "t": 370.417,
+    "act": 3,
+    "id": "light3",
+    "kind": "part",
+    "price": 1500,
+    "balance": 2.05
+   },
+   {
+    "t": 412.283,
+    "act": 3,
+    "id": "cabin3",
+    "kind": "part",
+    "price": 1600,
+    "balance": 4.45
+   },
+   {
+    "t": 455.033,
+    "act": 3,
+    "id": "tyre3",
+    "kind": "part",
+    "price": 1600,
+    "balance": 2.45
+   },
+   {
+    "t": 537.0,
+    "act": 3,
+    "id": "cargo3",
+    "kind": "part",
+    "price": 1900,
+    "balance": 89.9
+   },
+   {
+    "t": 555.0,
+    "act": 3,
+    "id": "susp3",
+    "kind": "part",
+    "price": 2000,
+    "balance": 104.475
+   },
+   {
+    "t": 574.0,
+    "act": 3,
+    "id": "arm3",
+    "kind": "part",
+    "price": 2200,
+    "balance": 30.971
+   },
+   {
+    "t": 596.0,
+    "act": 3,
+    "id": "batt3",
+    "kind": "part",
+    "price": 2400,
+    "balance": 93.229
+   },
+   {
+    "t": 618.0,
+    "act": 3,
+    "id": "dock3",
+    "kind": "part",
+    "price": 2500,
+    "balance": 55.487
+   },
+   {
+    "t": 641.0,
+    "act": 3,
+    "id": "winch3",
+    "kind": "part",
+    "price": 2600,
+    "balance": 29.666
+   },
+   {
+    "t": 672.0,
+    "act": 3,
+    "id": "ks2",
+    "kind": "vehicle",
+    "price": 3400,
+    "balance": 99.212
+   },
+   {
+    "t": 713.0,
+    "act": 3,
+    "id": "m2",
+    "kind": "vehicle",
+    "price": 4600,
+    "balance": 87.966
+   },
+   {
+    "t": 773.0,
+    "act": 3,
+    "id": "b7",
+    "kind": "vehicle",
+    "price": 6800,
+    "balance": 3.215
+   }
+  ],
+  "repairs": [
+   {
+    "t": 31.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 188.6
+   },
+   {
+    "t": 31.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 148.6
+   },
+   {
+    "t": 52.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 129.6
+   },
+   {
+    "t": 52.5,
+    "slot": "light",
+    "part": "light1",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 119.6
+   },
+   {
+    "t": 52.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 79.6
+   },
+   {
+    "t": 52.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 49.6
+   },
+   {
+    "t": 73.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 210.6
+   },
+   {
+    "t": 73.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 170.6
+   },
+   {
+    "t": 73.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 140.6
+   },
+   {
+    "t": 94.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 641.6
+   },
+   {
+    "t": 94.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 631.6
+   },
+   {
+    "t": 94.5,
+    "slot": "light",
+    "part": "light1",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 621.6
+   },
+   {
+    "t": 94.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 601.6
+   },
+   {
+    "t": 94.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 561.6
+   },
+   {
+    "t": 94.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 531.6
+   },
+   {
+    "t": 115.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 452.6
+   },
+   {
+    "t": 115.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 432.6
+   },
+   {
+    "t": 115.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 392.6
+   },
+   {
+    "t": 115.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 362.6
+   },
+   {
+    "t": 136.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 1283.6
+   },
+   {
+    "t": 136.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 1273.6
+   },
+   {
+    "t": 136.5,
+    "slot": "light",
+    "part": "light1",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 1263.6
+   },
+   {
+    "t": 136.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 1243.6
+   },
+   {
+    "t": 136.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 1203.6
+   },
+   {
+    "t": 136.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 1173.6
+   },
+   {
+    "t": 157.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 2094.6
+   },
+   {
+    "t": 157.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 2074.6
+   },
+   {
+    "t": 157.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 2034.6
+   },
+   {
+    "t": 157.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 2004.6
+   },
+   {
+    "t": 198.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 354.35
+   },
+   {
+    "t": 198.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 344.35
+   },
+   {
+    "t": 198.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 334.35
+   },
+   {
+    "t": 198.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 314.35
+   },
+   {
+    "t": 198.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 214.35
+   },
+   {
+    "t": 198.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 184.35
+   },
+   {
+    "t": 219.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 314.1
+   },
+   {
+    "t": 219.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 294.1
+   },
+   {
+    "t": 219.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 194.1
+   },
+   {
+    "t": 219.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 164.1
+   },
+   {
+    "t": 219.5,
+    "slot": "dock",
+    "part": "dock1",
+    "wear": 0.056,
+    "cost": 10,
+    "balance": 154.1
+   },
+   {
+    "t": 240.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 243.85
+   },
+   {
+    "t": 240.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 233.85
+   },
+   {
+    "t": 240.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 223.85
+   },
+   {
+    "t": 240.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 203.85
+   },
+   {
+    "t": 240.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 103.85
+   },
+   {
+    "t": 240.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 33.85
+   },
+   {
+    "t": 261.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 43.6
+   },
+   {
+    "t": 261.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 23.6
+   },
+   {
+    "t": 282.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 13.35
+   },
+   {
+    "t": 282.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 3.35
+   },
+   {
+    "t": 303.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 993.1
+   },
+   {
+    "t": 303.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.113,
+    "cost": 30,
+    "balance": 963.1
+   },
+   {
+    "t": 303.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.36,
+    "cost": 40,
+    "balance": 923.1
+   },
+   {
+    "t": 303.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 1.0,
+    "cost": 150,
+    "balance": 773.1
+   },
+   {
+    "t": 303.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.9,
+    "cost": 210,
+    "balance": 563.1
+   },
+   {
+    "t": 324.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 452.85
+   },
+   {
+    "t": 324.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 442.85
+   },
+   {
+    "t": 324.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 392.85
+   },
+   {
+    "t": 324.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 292.85
+   },
+   {
+    "t": 324.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 222.85
+   },
+   {
+    "t": 365.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 1294.85
+   },
+   {
+    "t": 365.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 1274.85
+   },
+   {
+    "t": 365.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 1224.85
+   },
+   {
+    "t": 365.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 1124.85
+   },
+   {
+    "t": 365.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 1054.85
+   },
+   {
+    "t": 386.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 626.85
+   },
+   {
+    "t": 386.5,
+    "slot": "light",
+    "part": "light3",
+    "wear": 0.05,
+    "cost": 20,
+    "balance": 606.85
+   },
+   {
+    "t": 386.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 556.85
+   },
+   {
+    "t": 386.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 456.85
+   },
+   {
+    "t": 386.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 386.85
+   },
+   {
+    "t": 386.5,
+    "slot": "dock",
+    "part": "dock2",
+    "wear": 0.056,
+    "cost": 20,
+    "balance": 366.85
+   },
+   {
+    "t": 407.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 1438.85
+   },
+   {
+    "t": 407.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 1418.85
+   },
+   {
+    "t": 407.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 1368.85
+   },
+   {
+    "t": 407.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 1268.85
+   },
+   {
+    "t": 407.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 1198.85
+   },
+   {
+    "t": 428.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 670.85
+   },
+   {
+    "t": 428.5,
+    "slot": "light",
+    "part": "light3",
+    "wear": 0.05,
+    "cost": 20,
+    "balance": 650.85
+   },
+   {
+    "t": 428.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 600.85
+   },
+   {
+    "t": 428.5,
+    "slot": "cabin",
+    "part": "cabin3",
+    "wear": 0.601,
+    "cost": 250,
+    "balance": 350.85
+   },
+   {
+    "t": 428.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 280.85
+   },
+   {
+    "t": 449.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 1352.85
+   },
+   {
+    "t": 449.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 1332.85
+   },
+   {
+    "t": 449.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 1282.85
+   },
+   {
+    "t": 449.5,
+    "slot": "cabin",
+    "part": "cabin3",
+    "wear": 0.601,
+    "cost": 250,
+    "balance": 1032.85
+   },
+   {
+    "t": 449.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 962.85
+   },
+   {
+    "t": 470.5,
+    "slot": "tyre",
+    "part": "tyre3",
+    "wear": 0.112,
+    "cost": 50,
+    "balance": 404.85
+   },
+   {
+    "t": 470.5,
+    "slot": "susp",
+    "part": "susp2",
+    "wear": 0.051,
+    "cost": 20,
+    "balance": 384.85
+   },
+   {
+    "t": 470.5,
+    "slot": "light",
+    "part": "light3",
+    "wear": 0.05,
+    "cost": 20,
+    "balance": 364.85
+   },
+   {
+    "t": 470.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 314.85
+   },
+   {
+    "t": 470.5,
+    "slot": "cabin",
+    "part": "cabin3",
+    "wear": 0.601,
+    "cost": 250,
+    "balance": 64.85
+   },
+   {
+    "t": 491.5,
+    "slot": "tyre",
+    "part": "tyre3",
+    "wear": 0.112,
+    "cost": 50,
+    "balance": 1106.85
+   },
+   {
+    "t": 491.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 1086.85
+   },
+   {
+    "t": 491.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 1036.85
+   },
+   {
+    "t": 491.5,
+    "slot": "cabin",
+    "part": "cabin3",
+    "wear": 0.601,
+    "cost": 250,
+    "balance": 786.85
+   },
+   {
+    "t": 491.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.6,
+    "cost": 140,
+    "balance": 646.85
+   }
+  ],
+  "income_events": [
+   {
+    "t0": 14.0,
+    "t1": 17.5,
+    "act": 1,
+    "shift": 1,
+    "income": 898.6
+   },
+   {
+    "t0": 35.0,
+    "t1": 38.5,
+    "act": 1,
+    "shift": 2,
+    "income": 931.0
+   },
+   {
+    "t0": 56.0,
+    "t1": 59.5,
+    "act": 1,
+    "shift": 3,
+    "income": 931.0
+   },
+   {
+    "t0": 77.0,
+    "t1": 80.5,
+    "act": 1,
+    "shift": 4,
+    "income": 931.0
+   },
+   {
+    "t0": 98.0,
+    "t1": 101.5,
+    "act": 1,
+    "shift": 5,
+    "income": 931.0
+   },
+   {
+    "t0": 119.0,
+    "t1": 122.5,
+    "act": 1,
+    "shift": 6,
+    "income": 931.0
+   },
+   {
+    "t0": 140.0,
+    "t1": 143.5,
+    "act": 1,
+    "shift": 7,
+    "income": 931.0
+   },
+   {
+    "t0": 181.0,
+    "t1": 184.5,
+    "act": 2,
+    "shift": 8,
+    "income": 1009.75
+   },
+   {
+    "t0": 202.0,
+    "t1": 205.5,
+    "act": 2,
+    "shift": 9,
+    "income": 1009.75
+   },
+   {
+    "t0": 223.0,
+    "t1": 226.5,
+    "act": 2,
+    "shift": 10,
+    "income": 1009.75
+   },
+   {
+    "t0": 244.0,
+    "t1": 247.5,
+    "act": 2,
+    "shift": 11,
+    "income": 1009.75
+   },
+   {
+    "t0": 265.0,
+    "t1": 268.5,
+    "act": 2,
+    "shift": 12,
+    "income": 1009.75
+   },
+   {
+    "t0": 286.0,
+    "t1": 289.5,
+    "act": 2,
+    "shift": 13,
+    "income": 1009.75
+   },
+   {
+    "t0": 307.0,
+    "t1": 310.5,
+    "act": 2,
+    "shift": 14,
+    "income": 1009.75
+   },
+   {
+    "t0": 348.0,
+    "t1": 351.5,
+    "act": 3,
+    "shift": 15,
+    "income": 1092.0
+   },
+   {
+    "t0": 369.0,
+    "t1": 372.5,
+    "act": 3,
+    "shift": 16,
+    "income": 1092.0
+   },
+   {
+    "t0": 390.0,
+    "t1": 393.5,
+    "act": 3,
+    "shift": 17,
+    "income": 1092.0
+   },
+   {
+    "t0": 411.0,
+    "t1": 414.5,
+    "act": 3,
+    "shift": 18,
+    "income": 1092.0
+   },
+   {
+    "t0": 432.0,
+    "t1": 435.5,
+    "act": 3,
+    "shift": 19,
+    "income": 1092.0
+   },
+   {
+    "t0": 453.0,
+    "t1": 456.5,
+    "act": 3,
+    "shift": 20,
+    "income": 1092.0
+   },
+   {
+    "t0": 474.0,
+    "t1": 477.5,
+    "act": 3,
+    "shift": 21,
+    "income": 1092.0
+   }
+  ]
+ },
+ "P3A_tce": {
+  "purchases": [
+   {
+    "t": 14.9,
+    "act": 1,
+    "id": "light1",
+    "kind": "part",
+    "price": 220,
+    "balance": 3.147
+   },
+   {
+    "t": 15.85,
+    "act": 1,
+    "id": "cabin1",
+    "kind": "part",
+    "price": 240,
+    "balance": 0.649
+   },
+   {
+    "t": 16.817,
+    "act": 1,
+    "id": "tyre1",
+    "kind": "part",
+    "price": 240,
+    "balance": 2.928
+   },
+   {
+    "t": 35.617,
+    "act": 1,
+    "id": "cargo1",
+    "kind": "part",
+    "price": 280,
+    "balance": 3.311
+   },
+   {
+    "t": 36.85,
+    "act": 1,
+    "id": "susp1",
+    "kind": "part",
+    "price": 320,
+    "balance": 1.305
+   },
+   {
+    "t": 38.167,
+    "act": 1,
+    "id": "arm1",
+    "kind": "part",
+    "price": 340,
+    "balance": 0.786
+   },
+   {
+    "t": 57.3,
+    "act": 1,
+    "id": "batt1",
+    "kind": "part",
+    "price": 360,
+    "balance": 1.914
+   },
+   {
+    "t": 58.85,
+    "act": 1,
+    "id": "dock1",
+    "kind": "part",
+    "price": 400,
+    "balance": 1.555
+   },
+   {
+    "t": 78.4,
+    "act": 1,
+    "id": "winch1",
+    "kind": "part",
+    "price": 420,
+    "balance": 0.114
+   },
+   {
+    "t": 100.25,
+    "act": 1,
+    "id": "t8",
+    "kind": "vehicle",
+    "price": 1000,
+    "balance": 1.689
+   },
+   {
+    "t": 180.0,
+    "act": 2,
+    "id": "cabin2",
+    "kind": "part",
+    "price": 600,
+    "balance": 1204.516
+   },
+   {
+    "t": 180.0,
+    "act": 2,
+    "id": "light2",
+    "kind": "part",
+    "price": 620,
+    "balance": 584.516
+   },
+   {
+    "t": 181.3,
+    "act": 2,
+    "id": "tyre2",
+    "kind": "part",
+    "price": 680,
+    "balance": 4.398
+   },
+   {
+    "t": 183.633,
+    "act": 2,
+    "id": "cargo2",
+    "kind": "part",
+    "price": 740,
+    "balance": 0.371
+   },
+   {
+    "t": 204.467,
+    "act": 2,
+    "id": "susp2",
+    "kind": "part",
+    "price": 860,
+    "balance": 1.759
+   },
+   {
+    "t": 225.4,
+    "act": 2,
+    "id": "arm2",
+    "kind": "part",
+    "price": 900,
+    "balance": 4.69
+   },
+   {
+    "t": 246.733,
+    "act": 2,
+    "id": "batt2",
+    "kind": "part",
+    "price": 980,
+    "balance": 3.787
+   },
+   {
+    "t": 268.067,
+    "act": 2,
+    "id": "dock2",
+    "kind": "part",
+    "price": 1000,
+    "balance": 2.885
+   },
+   {
+    "t": 289.283,
+    "act": 2,
+    "id": "winch2",
+    "kind": "part",
+    "price": 1100,
+    "balance": 5.183
+   },
+   {
+    "t": 350.383,
+    "act": 3,
+    "id": "light3",
+    "kind": "part",
+    "price": 1500,
+    "balance": 4.625
+   },
+   {
+    "t": 391.333,
+    "act": 3,
+    "id": "cabin3",
+    "kind": "part",
+    "price": 1600,
+    "balance": 2.658
+   },
+   {
+    "t": 414.367,
+    "act": 3,
+    "id": "tyre3",
+    "kind": "part",
+    "price": 1600,
+    "balance": 0.969
+   },
+   {
+    "t": 475.633,
+    "act": 3,
+    "id": "cargo3",
+    "kind": "part",
+    "price": 1900,
+    "balance": 1.125
+   },
+   {
+    "t": 540.0,
+    "act": 3,
+    "id": "susp3",
+    "kind": "part",
+    "price": 2000,
+    "balance": 52.738
+   },
+   {
+    "t": 558.0,
+    "act": 3,
+    "id": "arm3",
+    "kind": "part",
+    "price": 2200,
+    "balance": 20.954
+   },
+   {
+    "t": 578.0,
+    "act": 3,
+    "id": "batt3",
+    "kind": "part",
+    "price": 2400,
+    "balance": 30.082
+   },
+   {
+    "t": 599.0,
+    "act": 3,
+    "id": "dock3",
+    "kind": "part",
+    "price": 2500,
+    "balance": 59.667
+   },
+   {
+    "t": 621.0,
+    "act": 3,
+    "id": "winch3",
+    "kind": "part",
+    "price": 2600,
+    "balance": 109.709
+   },
+   {
+    "t": 649.0,
+    "act": 3,
+    "id": "ks2",
+    "kind": "vehicle",
+    "price": 3400,
+    "balance": 82.489
+   },
+   {
+    "t": 687.0,
+    "act": 3,
+    "id": "m2",
+    "kind": "vehicle",
+    "price": 4600,
+    "balance": 59.833
+   },
+   {
+    "t": 743.0,
+    "act": 3,
+    "id": "b7",
+    "kind": "vehicle",
+    "price": 6800,
+    "balance": 5.393
+   }
+  ],
+  "repairs": [
+   {
+    "t": 31.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 160.017
+   },
+   {
+    "t": 31.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 120.017
+   },
+   {
+    "t": 52.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 72.433
+   },
+   {
+    "t": 52.5,
+    "slot": "light",
+    "part": "light1",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 62.433
+   },
+   {
+    "t": 52.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 22.433
+   },
+   {
+    "t": 73.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 154.85
+   },
+   {
+    "t": 73.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 114.85
+   },
+   {
+    "t": 73.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.6,
+    "cost": 60,
+    "balance": 54.85
+   },
+   {
+    "t": 94.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 527.266
+   },
+   {
+    "t": 94.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 517.266
+   },
+   {
+    "t": 94.5,
+    "slot": "light",
+    "part": "light1",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 507.266
+   },
+   {
+    "t": 94.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 487.266
+   },
+   {
+    "t": 94.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 447.266
+   },
+   {
+    "t": 94.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 417.266
+   },
+   {
+    "t": 115.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 309.683
+   },
+   {
+    "t": 115.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 289.683
+   },
+   {
+    "t": 115.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 249.683
+   },
+   {
+    "t": 115.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 219.683
+   },
+   {
+    "t": 136.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 1112.1
+   },
+   {
+    "t": 136.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 1102.1
+   },
+   {
+    "t": 136.5,
+    "slot": "light",
+    "part": "light1",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 1092.1
+   },
+   {
+    "t": 136.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 1072.1
+   },
+   {
+    "t": 136.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 1032.1
+   },
+   {
+    "t": 136.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 1002.1
+   },
+   {
+    "t": 157.5,
+    "slot": "tyre",
+    "part": "tyre1",
+    "wear": 0.112,
+    "cost": 10,
+    "balance": 1894.516
+   },
+   {
+    "t": 157.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 1874.516
+   },
+   {
+    "t": 157.5,
+    "slot": "cabin",
+    "part": "cabin1",
+    "wear": 0.601,
+    "cost": 40,
+    "balance": 1834.516
+   },
+   {
+    "t": 157.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 1804.516
+   },
+   {
+    "t": 198.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 248.475
+   },
+   {
+    "t": 198.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 238.475
+   },
+   {
+    "t": 198.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 228.475
+   },
+   {
+    "t": 198.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 208.475
+   },
+   {
+    "t": 198.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 108.475
+   },
+   {
+    "t": 198.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 78.475
+   },
+   {
+    "t": 219.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 302.433
+   },
+   {
+    "t": 219.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 282.433
+   },
+   {
+    "t": 219.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 182.433
+   },
+   {
+    "t": 219.5,
+    "slot": "arm",
+    "part": "arm1",
+    "wear": 0.3,
+    "cost": 30,
+    "balance": 152.433
+   },
+   {
+    "t": 219.5,
+    "slot": "dock",
+    "part": "dock1",
+    "wear": 0.056,
+    "cost": 10,
+    "balance": 142.433
+   },
+   {
+    "t": 240.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 326.391
+   },
+   {
+    "t": 240.5,
+    "slot": "batt",
+    "part": "batt1",
+    "wear": 0.076,
+    "cost": 10,
+    "balance": 316.391
+   },
+   {
+    "t": 240.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 306.391
+   },
+   {
+    "t": 240.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 286.391
+   },
+   {
+    "t": 240.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 186.391
+   },
+   {
+    "t": 240.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 116.391
+   },
+   {
+    "t": 261.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 220.35
+   },
+   {
+    "t": 261.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 200.35
+   },
+   {
+    "t": 261.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 100.35
+   },
+   {
+    "t": 261.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 30.35
+   },
+   {
+    "t": 282.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 114.308
+   },
+   {
+    "t": 282.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 94.308
+   },
+   {
+    "t": 282.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 84.308
+   },
+   {
+    "t": 282.5,
+    "slot": "winch",
+    "part": "winch1",
+    "wear": 0.18,
+    "cost": 20,
+    "balance": 64.308
+   },
+   {
+    "t": 303.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 48.267
+   },
+   {
+    "t": 324.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 1132.225
+   },
+   {
+    "t": 324.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 1112.225
+   },
+   {
+    "t": 324.5,
+    "slot": "light",
+    "part": "light2",
+    "wear": 0.05,
+    "cost": 10,
+    "balance": 1102.225
+   },
+   {
+    "t": 324.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.36,
+    "cost": 100,
+    "balance": 1002.225
+   },
+   {
+    "t": 324.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 1.0,
+    "cost": 150,
+    "balance": 852.225
+   },
+   {
+    "t": 324.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.9,
+    "cost": 210,
+    "balance": 642.225
+   },
+   {
+    "t": 365.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 379.892
+   },
+   {
+    "t": 365.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 329.892
+   },
+   {
+    "t": 365.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 229.892
+   },
+   {
+    "t": 365.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 159.892
+   },
+   {
+    "t": 386.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 1397.558
+   },
+   {
+    "t": 386.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 1377.558
+   },
+   {
+    "t": 386.5,
+    "slot": "light",
+    "part": "light3",
+    "wear": 0.05,
+    "cost": 20,
+    "balance": 1357.558
+   },
+   {
+    "t": 386.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 1307.558
+   },
+   {
+    "t": 386.5,
+    "slot": "cabin",
+    "part": "cabin2",
+    "wear": 0.601,
+    "cost": 100,
+    "balance": 1207.558
+   },
+   {
+    "t": 386.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 1137.558
+   },
+   {
+    "t": 386.5,
+    "slot": "dock",
+    "part": "dock2",
+    "wear": 0.056,
+    "cost": 20,
+    "balance": 1117.558
+   },
+   {
+    "t": 407.5,
+    "slot": "tyre",
+    "part": "tyre2",
+    "wear": 0.112,
+    "cost": 20,
+    "balance": 755.225
+   },
+   {
+    "t": 407.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 705.225
+   },
+   {
+    "t": 407.5,
+    "slot": "cabin",
+    "part": "cabin3",
+    "wear": 0.601,
+    "cost": 250,
+    "balance": 455.225
+   },
+   {
+    "t": 407.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 385.225
+   },
+   {
+    "t": 428.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 22.891
+   },
+   {
+    "t": 428.5,
+    "slot": "light",
+    "part": "light3",
+    "wear": 0.05,
+    "cost": 20,
+    "balance": 2.891
+   },
+   {
+    "t": 449.5,
+    "slot": "tyre",
+    "part": "tyre3",
+    "wear": 0.223,
+    "cost": 90,
+    "balance": 1170.558
+   },
+   {
+    "t": 449.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.36,
+    "cost": 100,
+    "balance": 1070.558
+   },
+   {
+    "t": 449.5,
+    "slot": "cabin",
+    "part": "cabin3",
+    "wear": 1.0,
+    "cost": 400,
+    "balance": 670.558
+   },
+   {
+    "t": 449.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.6,
+    "cost": 140,
+    "balance": 530.558
+   },
+   {
+    "t": 470.5,
+    "slot": "tyre",
+    "part": "tyre3",
+    "wear": 0.112,
+    "cost": 50,
+    "balance": 1738.225
+   },
+   {
+    "t": 470.5,
+    "slot": "susp",
+    "part": "susp2",
+    "wear": 0.051,
+    "cost": 20,
+    "balance": 1718.225
+   },
+   {
+    "t": 470.5,
+    "slot": "batt",
+    "part": "batt2",
+    "wear": 0.076,
+    "cost": 20,
+    "balance": 1698.225
+   },
+   {
+    "t": 470.5,
+    "slot": "light",
+    "part": "light3",
+    "wear": 0.05,
+    "cost": 20,
+    "balance": 1678.225
+   },
+   {
+    "t": 470.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 1628.225
+   },
+   {
+    "t": 470.5,
+    "slot": "cabin",
+    "part": "cabin3",
+    "wear": 0.601,
+    "cost": 250,
+    "balance": 1378.225
+   },
+   {
+    "t": 470.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 1308.225
+   },
+   {
+    "t": 491.5,
+    "slot": "tyre",
+    "part": "tyre3",
+    "wear": 0.112,
+    "cost": 50,
+    "balance": 615.891
+   },
+   {
+    "t": 491.5,
+    "slot": "winch",
+    "part": "winch2",
+    "wear": 0.18,
+    "cost": 50,
+    "balance": 565.891
+   },
+   {
+    "t": 491.5,
+    "slot": "cabin",
+    "part": "cabin3",
+    "wear": 0.601,
+    "cost": 250,
+    "balance": 315.891
+   },
+   {
+    "t": 491.5,
+    "slot": "arm",
+    "part": "arm2",
+    "wear": 0.3,
+    "cost": 70,
+    "balance": 245.891
+   }
+  ],
+  "income_events": [
+   {
+    "t0": 14.0,
+    "t1": 17.5,
+    "act": 1,
+    "shift": 1,
+    "income": 870.017
+   },
+   {
+    "t0": 35.0,
+    "t1": 38.5,
+    "act": 1,
+    "shift": 2,
+    "income": 902.417
+   },
+   {
+    "t0": 56.0,
+    "t1": 59.5,
+    "act": 1,
+    "shift": 3,
+    "income": 902.417
+   },
+   {
+    "t0": 77.0,
+    "t1": 80.5,
+    "act": 1,
+    "shift": 4,
+    "income": 902.417
+   },
+   {
+    "t0": 98.0,
+    "t1": 101.5,
+    "act": 1,
+    "shift": 5,
+    "income": 902.417
+   },
+   {
+    "t0": 119.0,
+    "t1": 122.5,
+    "act": 1,
+    "shift": 6,
+    "income": 902.417
+   },
+   {
+    "t0": 140.0,
+    "t1": 143.5,
+    "act": 1,
+    "shift": 7,
+    "income": 902.417
+   },
+   {
+    "t0": 181.0,
+    "t1": 184.5,
+    "act": 2,
+    "shift": 8,
+    "income": 1103.958
+   },
+   {
+    "t0": 202.0,
+    "t1": 205.5,
+    "act": 2,
+    "shift": 9,
+    "income": 1103.958
+   },
+   {
+    "t0": 223.0,
+    "t1": 226.5,
+    "act": 2,
+    "shift": 10,
+    "income": 1103.958
+   },
+   {
+    "t0": 244.0,
+    "t1": 247.5,
+    "act": 2,
+    "shift": 11,
+    "income": 1103.958
+   },
+   {
+    "t0": 265.0,
+    "t1": 268.5,
+    "act": 2,
+    "shift": 12,
+    "income": 1103.958
+   },
+   {
+    "t0": 286.0,
+    "t1": 289.5,
+    "act": 2,
+    "shift": 13,
+    "income": 1103.958
+   },
+   {
+    "t0": 307.0,
+    "t1": 310.5,
+    "act": 2,
+    "shift": 14,
+    "income": 1103.958
+   },
+   {
+    "t0": 348.0,
+    "t1": 351.5,
+    "act": 3,
+    "shift": 15,
+    "income": 1257.667
+   },
+   {
+    "t0": 369.0,
+    "t1": 372.5,
+    "act": 3,
+    "shift": 16,
+    "income": 1257.667
+   },
+   {
+    "t0": 390.0,
+    "t1": 393.5,
+    "act": 3,
+    "shift": 17,
+    "income": 1257.667
+   },
+   {
+    "t0": 411.0,
+    "t1": 414.5,
+    "act": 3,
+    "shift": 18,
+    "income": 1257.667
+   },
+   {
+    "t0": 432.0,
+    "t1": 435.5,
+    "act": 3,
+    "shift": 19,
+    "income": 1257.667
+   },
+   {
+    "t0": 453.0,
+    "t1": 456.5,
+    "act": 3,
+    "shift": 20,
+    "income": 1257.667
+   },
+   {
+    "t0": 474.0,
+    "t1": 477.5,
+    "act": 3,
+    "shift": 21,
+    "income": 1257.667
+   }
+  ]
+ }
+}

@@ -1,0 +1,1046 @@
+{
+ "asset": "M-2 Mule / sol_mule",
+ "m4_contract": {
+  "model": "sol_mule",
+  "dims": [
+   2.2,
+   5.4,
+   2.1
+  ],
+  "wheelbase": 3.2,
+  "track": 2.3,
+  "wheels": 6,
+  "cargoBase": 420,
+  "slotCaps": {
+   "tyre": 1,
+   "susp": 1,
+   "batt": 1,
+   "light": 1,
+   "winch": 1,
+   "cargo": 3,
+   "cabin": 1,
+   "arm": 0,
+   "dock": 0
+  },
+  "slotPoints": 9,
+  "spec": {
+   "topSpeed": 25,
+   "accel": 12.2,
+   "boostAccel": 11.0,
+   "yawRate": 1.02,
+   "slideRate": 0.55,
+   "gripFactor": 0.95,
+   "bodyR": 1.48,
+   "spineHalf": 1.6,
+   "mass": 430,
+   "cdA": 3.1,
+   "springK": 42,
+   "springC": 8.5,
+   "curbMass": 430
+  },
+  "tri_target_lod0_m14": 42000,
+  "tri_target_lod1_m14": 12600,
+  "budget_vehicle": {
+   "maxTris": 45000,
+   "maxVerts": 55000,
+   "maxKB": 4096,
+   "maxResPx": 1024,
+   "maxMats": 16,
+   "maxImgMB": 6
+  }
+ },
+ "files": {
+  "sol_mule": {
+   "file": "sol_mule.glb",
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m10/out/sol_mule.glb",
+   "bytes": 1170196,
+   "kb": 1142.8,
+   "tris_mesh_defs": [
+    1412,
+    688,
+    784,
+    808,
+    1728,
+    980,
+    16860,
+    2472
+   ],
+   "tris_mesh_defs_sum": 25732,
+   "tris_instanced": 40916,
+   "verts_mesh_defs": 41100,
+   "verts_instanced": 65784,
+   "prims": 40,
+   "mesh_count": 8,
+   "mesh_nodes": 15,
+   "node_count": 41,
+   "materials": 13,
+   "mat_names": [
+    "sol_alloy",
+    "sol_brake",
+    "sol_case",
+    "sol_cell",
+    "sol_glass",
+    "sol_graphite",
+    "sol_ivory",
+    "sol_lamp",
+    "sol_nav",
+    "sol_orange",
+    "sol_seal",
+    "sol_stripe",
+    "sol_tyre"
+   ],
+   "images": 0,
+   "img_bytes": 0,
+   "img_mb_raw": 0.0,
+   "max_res": 0,
+   "animations": 0,
+   "bbox_gltf": {
+    "min": [
+     -1.416,
+     -0.001,
+     -2.698
+    ],
+    "max": [
+     1.416,
+     2.2984,
+     2.697
+    ],
+    "dims": [
+     2.832,
+     2.2994,
+     5.395
+    ]
+   },
+   "node_world_translation": {
+    "cargo_pod_0": [
+     0.0,
+     1.395,
+     -0.64
+    ],
+    "cargo_pod_1": [
+     0.0,
+     1.395,
+     -1.42
+    ],
+    "cargo_pod_2": [
+     0.0,
+     1.395,
+     -2.2
+    ],
+    "M2_crane_hook": [
+     0.0,
+     2.1657,
+     -0.6997
+    ],
+    "crane_hook": [
+     0.0,
+     2.1657,
+     -0.6997
+    ],
+    "M2_crane_jib": [
+     0.0,
+     1.94,
+     -1.98
+    ],
+    "crane_jib_pivot": [
+     0.0,
+     1.94,
+     -1.98
+    ],
+    "M2_crane_boom": [
+     0.0,
+     1.72,
+     0.02
+    ],
+    "crane_boom_pivot": [
+     0.0,
+     1.72,
+     0.02
+    ],
+    "M2_crane_turret": [
+     0.0,
+     1.3,
+     0.28
+    ],
+    "crane_turret": [
+     0.0,
+     1.3,
+     0.28
+    ],
+    "hp_bed": [
+     0.0,
+     1.13,
+     -1.62
+    ],
+    "hp_dock": [
+     0.0,
+     2.16,
+     -1.35
+    ],
+    "hp_front": [
+     0.0,
+     0.55,
+     2.7
+    ],
+    "hp_rear": [
+     0.0,
+     0.9,
+     -2.7
+    ],
+    "hp_roof": [
+     0.0,
+     2.11,
+     1.3
+    ],
+    "hp_sideL": [
+     -1.14,
+     0.95,
+     -0.81
+    ],
+    "hp_sideR": [
+     1.14,
+     0.95,
+     -0.81
+    ],
+    "hp_slot_batt": [
+     0.0,
+     0.78,
+     0.0
+    ],
+    "hp_slot_cabin": [
+     0.0,
+     1.3,
+     1.68
+    ],
+    "hp_slot_cargo0": [
+     0.0,
+     1.13,
+     -0.64
+    ],
+    "hp_slot_cargo1": [
+     0.0,
+     1.13,
+     -1.42
+    ],
+    "hp_slot_cargo2": [
+     0.0,
+     1.13,
+     -2.2
+    ],
+    "hp_slot_light": [
+     0.0,
+     2.11,
+     1.3
+    ],
+    "hp_slot_susp": [
+     0.88,
+     0.68,
+     -0.8
+    ],
+    "hp_slot_tyre": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "hp_slot_winch": [
+     0.0,
+     0.64,
+     2.64
+    ],
+    "M2_crane_pedestal": [
+     0,
+     0,
+     0
+    ],
+    "M2_shell": [
+     0,
+     0,
+     0
+    ],
+    "M2_tread_0": [
+     -1.15,
+     0.54,
+     1.6
+    ],
+    "wheelpivot_0": [
+     -1.15,
+     0.54,
+     1.6
+    ],
+    "M2_tread_1": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "wheelpivot_1": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "M2_tread_2": [
+     -1.15,
+     0.54,
+     0.0
+    ],
+    "wheelpivot_2": [
+     -1.15,
+     0.54,
+     0.0
+    ],
+    "M2_tread_3": [
+     1.15,
+     0.54,
+     0.0
+    ],
+    "wheelpivot_3": [
+     1.15,
+     0.54,
+     0.0
+    ],
+    "M2_tread_4": [
+     -1.15,
+     0.54,
+     -1.6
+    ],
+    "wheelpivot_4": [
+     -1.15,
+     0.54,
+     -1.6
+    ],
+    "M2_tread_5": [
+     1.15,
+     0.54,
+     -1.6
+    ],
+    "wheelpivot_5": [
+     1.15,
+     0.54,
+     -1.6
+    ]
+   },
+   "parent": {
+    "M2_crane_hook": "crane_hook",
+    "crane_hook": "crane_jib_pivot",
+    "M2_crane_jib": "crane_jib_pivot",
+    "crane_jib_pivot": "crane_boom_pivot",
+    "M2_crane_boom": "crane_boom_pivot",
+    "crane_boom_pivot": "crane_turret",
+    "M2_crane_turret": "crane_turret",
+    "M2_tread_0": "wheelpivot_0",
+    "M2_tread_1": "wheelpivot_1",
+    "M2_tread_2": "wheelpivot_2",
+    "M2_tread_3": "wheelpivot_3",
+    "M2_tread_4": "wheelpivot_4",
+    "M2_tread_5": "wheelpivot_5"
+   },
+   "has_skins": false,
+   "budget": {
+    "ok": true,
+    "violations": [],
+    "instanced_within_45k": true,
+    "instanced_within_42k_target": true
+   },
+   "contract": {
+    "wheelpivots_exact": true,
+    "wheelpivots": {
+     "wheelpivot_0": [
+      -1.15,
+      0.54,
+      1.6
+     ],
+     "wheelpivot_1": [
+      1.15,
+      0.54,
+      1.6
+     ],
+     "wheelpivot_2": [
+      -1.15,
+      0.54,
+      0.0
+     ],
+     "wheelpivot_3": [
+      1.15,
+      0.54,
+      0.0
+     ],
+     "wheelpivot_4": [
+      -1.15,
+      0.54,
+      -1.6
+     ],
+     "wheelpivot_5": [
+      1.15,
+      0.54,
+      -1.6
+     ]
+    },
+    "wheelpivots_expected": {
+     "wheelpivot_0": [
+      -1.15,
+      0.54,
+      1.6
+     ],
+     "wheelpivot_1": [
+      1.15,
+      0.54,
+      1.6
+     ],
+     "wheelpivot_2": [
+      -1.15,
+      0.54,
+      0.0
+     ],
+     "wheelpivot_3": [
+      1.15,
+      0.54,
+      0.0
+     ],
+     "wheelpivot_4": [
+      -1.15,
+      0.54,
+      -1.6
+     ],
+     "wheelpivot_5": [
+      1.15,
+      0.54,
+      -1.6
+     ]
+    },
+    "slot_anchors": [
+     "hp_slot_batt",
+     "hp_slot_cabin",
+     "hp_slot_cargo0",
+     "hp_slot_cargo1",
+     "hp_slot_cargo2",
+     "hp_slot_light",
+     "hp_slot_susp",
+     "hp_slot_tyre",
+     "hp_slot_winch"
+    ],
+    "slot_anchor_count": 9,
+    "slots_expected": 9,
+    "slots_ok": true,
+    "hardpoint_anchors": [
+     "hp_bed",
+     "hp_dock",
+     "hp_front",
+     "hp_rear",
+     "hp_roof",
+     "hp_sideL",
+     "hp_sideR"
+    ],
+    "hardpoint_anchor_count": 7,
+    "crane_chain_ok": true,
+    "crane_nodes": {
+     "crane_turret": [
+      0.0,
+      1.3,
+      0.28
+     ],
+     "crane_boom_pivot": [
+      0.0,
+      1.72,
+      0.02
+     ],
+     "crane_jib_pivot": [
+      0.0,
+      1.94,
+      -1.98
+     ],
+     "crane_hook": [
+      0.0,
+      2.1657,
+      -0.6997
+     ]
+    },
+    "material_names_sol_prefix": true,
+    "images_zero": true
+   }
+  },
+  "sol_mule_lod1": {
+   "file": "sol_mule_lod1.glb",
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m10/out/sol_mule_lod1.glb",
+   "bytes": 676500,
+   "kb": 660.6,
+   "tris_mesh_defs": [
+    434,
+    434,
+    434,
+    211,
+    241,
+    248,
+    532,
+    301,
+    5192,
+    761,
+    761,
+    761,
+    761,
+    761,
+    761
+   ],
+   "tris_mesh_defs_sum": 12593,
+   "tris_instanced": 12593,
+   "verts_mesh_defs": 24230,
+   "verts_instanced": 24230,
+   "prims": 75,
+   "mesh_count": 15,
+   "mesh_nodes": 15,
+   "node_count": 41,
+   "materials": 13,
+   "mat_names": [
+    "sol_alloy",
+    "sol_brake",
+    "sol_case",
+    "sol_cell",
+    "sol_glass",
+    "sol_graphite",
+    "sol_ivory",
+    "sol_lamp",
+    "sol_nav",
+    "sol_orange",
+    "sol_seal",
+    "sol_stripe",
+    "sol_tyre"
+   ],
+   "images": 0,
+   "img_bytes": 0,
+   "img_mb_raw": 0.0,
+   "max_res": 0,
+   "animations": 0,
+   "bbox_gltf": {
+    "min": [
+     -1.416,
+     -0.001,
+     -2.698
+    ],
+    "max": [
+     1.416,
+     2.3007,
+     2.6978
+    ],
+    "dims": [
+     2.832,
+     2.3017,
+     5.3958
+    ]
+   },
+   "node_world_translation": {
+    "cargo_pod_0": [
+     0.0,
+     1.395,
+     -0.64
+    ],
+    "cargo_pod_1": [
+     0.0,
+     1.395,
+     -1.42
+    ],
+    "cargo_pod_2": [
+     0.0,
+     1.395,
+     -2.2
+    ],
+    "M2_crane_hook": [
+     0.0,
+     2.1657,
+     -0.6997
+    ],
+    "crane_hook": [
+     0.0,
+     2.1657,
+     -0.6997
+    ],
+    "M2_crane_jib": [
+     0.0,
+     1.94,
+     -1.98
+    ],
+    "crane_jib_pivot": [
+     0.0,
+     1.94,
+     -1.98
+    ],
+    "M2_crane_boom": [
+     0.0,
+     1.72,
+     0.02
+    ],
+    "crane_boom_pivot": [
+     0.0,
+     1.72,
+     0.02
+    ],
+    "M2_crane_turret": [
+     0.0,
+     1.3,
+     0.28
+    ],
+    "crane_turret": [
+     0.0,
+     1.3,
+     0.28
+    ],
+    "hp_bed": [
+     0.0,
+     1.13,
+     -1.62
+    ],
+    "hp_dock": [
+     0.0,
+     2.16,
+     -1.35
+    ],
+    "hp_front": [
+     0.0,
+     0.55,
+     2.7
+    ],
+    "hp_rear": [
+     0.0,
+     0.9,
+     -2.7
+    ],
+    "hp_roof": [
+     0.0,
+     2.11,
+     1.3
+    ],
+    "hp_sideL": [
+     -1.14,
+     0.95,
+     -0.81
+    ],
+    "hp_sideR": [
+     1.14,
+     0.95,
+     -0.81
+    ],
+    "hp_slot_batt": [
+     0.0,
+     0.78,
+     0.0
+    ],
+    "hp_slot_cabin": [
+     0.0,
+     1.3,
+     1.68
+    ],
+    "hp_slot_cargo0": [
+     0.0,
+     1.13,
+     -0.64
+    ],
+    "hp_slot_cargo1": [
+     0.0,
+     1.13,
+     -1.42
+    ],
+    "hp_slot_cargo2": [
+     0.0,
+     1.13,
+     -2.2
+    ],
+    "hp_slot_light": [
+     0.0,
+     2.11,
+     1.3
+    ],
+    "hp_slot_susp": [
+     0.88,
+     0.68,
+     -0.8
+    ],
+    "hp_slot_tyre": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "hp_slot_winch": [
+     0.0,
+     0.64,
+     2.64
+    ],
+    "M2_crane_pedestal": [
+     0,
+     0,
+     0
+    ],
+    "M2_shell": [
+     0,
+     0,
+     0
+    ],
+    "M2_tread_0": [
+     -1.15,
+     0.54,
+     1.6
+    ],
+    "wheelpivot_0": [
+     -1.15,
+     0.54,
+     1.6
+    ],
+    "M2_tread_1": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "wheelpivot_1": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "M2_tread_2": [
+     -1.15,
+     0.54,
+     0.0
+    ],
+    "wheelpivot_2": [
+     -1.15,
+     0.54,
+     0.0
+    ],
+    "M2_tread_3": [
+     1.15,
+     0.54,
+     0.0
+    ],
+    "wheelpivot_3": [
+     1.15,
+     0.54,
+     0.0
+    ],
+    "M2_tread_4": [
+     -1.15,
+     0.54,
+     -1.6
+    ],
+    "wheelpivot_4": [
+     -1.15,
+     0.54,
+     -1.6
+    ],
+    "M2_tread_5": [
+     1.15,
+     0.54,
+     -1.6
+    ],
+    "wheelpivot_5": [
+     1.15,
+     0.54,
+     -1.6
+    ]
+   },
+   "parent": {
+    "M2_crane_hook": "crane_hook",
+    "crane_hook": "crane_jib_pivot",
+    "M2_crane_jib": "crane_jib_pivot",
+    "crane_jib_pivot": "crane_boom_pivot",
+    "M2_crane_boom": "crane_boom_pivot",
+    "crane_boom_pivot": "crane_turret",
+    "M2_crane_turret": "crane_turret",
+    "M2_tread_0": "wheelpivot_0",
+    "M2_tread_1": "wheelpivot_1",
+    "M2_tread_2": "wheelpivot_2",
+    "M2_tread_3": "wheelpivot_3",
+    "M2_tread_4": "wheelpivot_4",
+    "M2_tread_5": "wheelpivot_5"
+   },
+   "has_skins": false,
+   "budget": {
+    "ok": true,
+    "violations": []
+   }
+  },
+  "sol_mule_deployed": {
+   "file": "sol_mule_deployed.glb",
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/m10/out/sol_mule_deployed.glb",
+   "bytes": 1170228,
+   "kb": 1142.8,
+   "tris_mesh_defs": [
+    1412,
+    688,
+    784,
+    808,
+    1728,
+    980,
+    16860,
+    2472
+   ],
+   "tris_mesh_defs_sum": 25732,
+   "tris_instanced": 40916,
+   "verts_mesh_defs": 41100,
+   "verts_instanced": 65784,
+   "prims": 40,
+   "mesh_count": 8,
+   "mesh_nodes": 15,
+   "node_count": 41,
+   "materials": 13,
+   "mat_names": [
+    "sol_alloy",
+    "sol_brake",
+    "sol_case",
+    "sol_cell",
+    "sol_glass",
+    "sol_graphite",
+    "sol_ivory",
+    "sol_lamp",
+    "sol_nav",
+    "sol_orange",
+    "sol_seal",
+    "sol_stripe",
+    "sol_tyre"
+   ],
+   "images": 0,
+   "img_bytes": 0,
+   "img_mb_raw": 0.0,
+   "max_res": 0,
+   "animations": 0,
+   "bbox_gltf": {
+    "min": [
+     -1.416,
+     -0.001,
+     -2.7719
+    ],
+    "max": [
+     1.416,
+     3.1941,
+     2.697
+    ],
+    "dims": [
+     2.832,
+     3.1951,
+     5.4689
+    ]
+   },
+   "node_world_translation": {
+    "cargo_pod_0": [
+     0.0,
+     1.395,
+     -0.64
+    ],
+    "cargo_pod_1": [
+     0.0,
+     1.395,
+     -1.42
+    ],
+    "cargo_pod_2": [
+     0.0,
+     1.395,
+     -2.2
+    ],
+    "M2_crane_hook": [
+     0.0,
+     2.5866,
+     -2.6741
+    ],
+    "crane_hook": [
+     0.0,
+     2.5866,
+     -2.6741
+    ],
+    "M2_crane_jib": [
+     0.0,
+     3.0736,
+     -1.4687
+    ],
+    "crane_jib_pivot": [
+     0.0,
+     3.0736,
+     -1.4687
+    ],
+    "M2_crane_boom": [
+     0.0,
+     1.72,
+     0.02
+    ],
+    "crane_boom_pivot": [
+     0.0,
+     1.72,
+     0.02
+    ],
+    "M2_crane_turret": [
+     0.0,
+     1.3,
+     0.28
+    ],
+    "crane_turret": [
+     0.0,
+     1.3,
+     0.28
+    ],
+    "hp_bed": [
+     0.0,
+     1.13,
+     -1.62
+    ],
+    "hp_dock": [
+     0.0,
+     2.16,
+     -1.35
+    ],
+    "hp_front": [
+     0.0,
+     0.55,
+     2.7
+    ],
+    "hp_rear": [
+     0.0,
+     0.9,
+     -2.7
+    ],
+    "hp_roof": [
+     0.0,
+     2.11,
+     1.3
+    ],
+    "hp_sideL": [
+     -1.14,
+     0.95,
+     -0.81
+    ],
+    "hp_sideR": [
+     1.14,
+     0.95,
+     -0.81
+    ],
+    "hp_slot_batt": [
+     0.0,
+     0.78,
+     0.0
+    ],
+    "hp_slot_cabin": [
+     0.0,
+     1.3,
+     1.68
+    ],
+    "hp_slot_cargo0": [
+     0.0,
+     1.13,
+     -0.64
+    ],
+    "hp_slot_cargo1": [
+     0.0,
+     1.13,
+     -1.42
+    ],
+    "hp_slot_cargo2": [
+     0.0,
+     1.13,
+     -2.2
+    ],
+    "hp_slot_light": [
+     0.0,
+     2.11,
+     1.3
+    ],
+    "hp_slot_susp": [
+     0.88,
+     0.68,
+     -0.8
+    ],
+    "hp_slot_tyre": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "hp_slot_winch": [
+     0.0,
+     0.64,
+     2.64
+    ],
+    "M2_crane_pedestal": [
+     0,
+     0,
+     0
+    ],
+    "M2_shell": [
+     0,
+     0,
+     0
+    ],
+    "M2_tread_0": [
+     -1.15,
+     0.54,
+     1.6
+    ],
+    "wheelpivot_0": [
+     -1.15,
+     0.54,
+     1.6
+    ],
+    "M2_tread_1": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "wheelpivot_1": [
+     1.15,
+     0.54,
+     1.6
+    ],
+    "M2_tread_2": [
+     -1.15,
+     0.54,
+     0.0
+    ],
+    "wheelpivot_2": [
+     -1.15,
+     0.54,
+     0.0
+    ],
+    "M2_tread_3": [
+     1.15,
+     0.54,
+     0.0
+    ],
+    "wheelpivot_3": [
+     1.15,
+     0.54,
+     0.0
+    ],
+    "M2_tread_4": [
+     -1.15,
+     0.54,
+     -1.6
+    ],
+    "wheelpivot_4": [
+     -1.15,
+     0.54,
+     -1.6
+    ],
+    "M2_tread_5": [
+     1.15,
+     0.54,
+     -1.6
+    ],
+    "wheelpivot_5": [
+     1.15,
+     0.54,
+     -1.6
+    ]
+   },
+   "parent": {
+    "M2_crane_hook": "crane_hook",
+    "crane_hook": "crane_jib_pivot",
+    "M2_crane_jib": "crane_jib_pivot",
+    "crane_jib_pivot": "crane_boom_pivot",
+    "M2_crane_boom": "crane_boom_pivot",
+    "crane_boom_pivot": "crane_turret",
+    "M2_crane_turret": "crane_turret",
+    "M2_tread_0": "wheelpivot_0",
+    "M2_tread_1": "wheelpivot_1",
+    "M2_tread_2": "wheelpivot_2",
+    "M2_tread_3": "wheelpivot_3",
+    "M2_tread_4": "wheelpivot_4",
+    "M2_tread_5": "wheelpivot_5"
+   },
+   "has_skins": false,
+   "budget": {
+    "ok": true,
+    "violations": []
+   }
+  }
+ }
+}

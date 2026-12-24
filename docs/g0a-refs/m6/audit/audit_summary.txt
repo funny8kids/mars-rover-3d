@@ -1,0 +1,8 @@
+A3 SIGNS AUDIT — before (runtime canvas) vs after (atlas + GLB)
+before: 6 frontages -> 12 canvas textures, 12 materials, 18 meshes/draws, 4.915 MB raw RGBA, 0 GLB, unlit
+sign_panel.glb     sign_prefab tris=  2520 verts=  5092 KB=3649.6 draws=1 mats=1(sign_panel) img=2048x2048 rawRGBA=16.78MB png=3557571 emissive=True sameMap=True doubleSided=False uvInside=True -> PASS 
+sign_panel_en.glb  sign_prefab tris=  2520 verts=  5092 KB=3649.6 draws=1 mats=1(sign_panel) img=2048x2048 rawRGBA=16.78MB png=3557571 emissive=True sameMap=True doubleSided=False uvInside=True -> PASS 
+storm_panel.glb    sign_prefab tris=  2520 verts=  5096 KB=3649.7 draws=1 mats=1(sign_panel) img=2048x2048 rawRGBA=16.78MB png=3557571 emissive=True sameMap=True doubleSided=False uvInside=True -> PASS 
+signs_kit.glb      sign_kit    tris= 24380 verts= 49248 KB=5157.5 draws=1 mats=1(sign_panel) img=2048x2048 rawRGBA=16.78MB png=3557571 emissive=True sameMap=True doubleSided=False uvInside=True -> PASS 
+zh/en switch: differ_bytes=16 only_uv_changed=True index_identical=True (0 reload proof)
+OVERALL PASS

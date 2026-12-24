@@ -13,42 +13,25 @@ import { coverDiscs, discLayout, streetEncroach, STREETS, STREET_HW, CORRIDOR, M
 import { RIDE, BODY_R, ROOF } from '../vehicle/physics.js';
 import { UNIT_BEAM, shaftMaterial } from '../fx/beams.js';
 
-// ─── RED STARBASE · compact diorama ───
-// One ~110 m island, six readable landmarks, everything hand-placed.
-// Structures are Kenney Space Kit (CC0, 1-unit grid → scaled 3.5×); the hero
-// pieces — the rover, the arch, the teleport pads, the ship, the domes — come
-// from our own Blender builds so the silhouette language stays toy-soft.
+// RED STARBASE · compact diorama: one ~110 m island, six readable landmarks; Kenney Space Kit (CC0, 1-unit grid × S=3.5) + own Blender heroes.
 
 const K = (name) => `kenney/space/${name}`;
 const S = 3.5; // Kenney grid → diorama scale
 
 const G = new THREE.Group();
 
-// Shadow flags for a whole hierarchy. Everything here is armed after loadModel()/unstub() has
-// already decided which meshes are glazing, so a plain `castShadow = true` walk used to override
-// that decision and put solid rectangles of shadow under every quarter-opaque pane — the greenhouse
-// blacked out its own crops, and the lamp globes and the cupola did the same on the decks below
-// them. assets.js leaves the verdict on the object itself, and that verdict survives cloneModel().
+// Shadow flags: glazing (rsbPane) never casts; assets.js verdict survives cloneModel().
 const shade = (o) => {
   if (o.isMesh) { o.castShadow = !(o.userData.rsbPane || isLightSurface(o)); o.receiveShadow = true; }
 };
 
-// The shadow pass reads depth and knows nothing about alpha, so a mesh that only *adds* light —
-// a searchlight cone, a crystal's ground ring, a lamp's pool, a painted wordmark — still stamps its
-// full silhouette at opacity 0. Five 56 m show-beams did exactly that across PAD ONE in every
-// daylight frame. Rather than re-marking every effect by hand at its call site, where the next one
-// would forget, the verdict is read off the material: anything that cannot write depth in the
-// colour pass has no body to take light away in the shadow pass either.
+// Meshes whose material cannot write depth (additive / depthWrite:false) never cast shadows.
 const isLightSurface = (o) => {
   const mats = Array.isArray(o.material) ? o.material : [o.material];
   return mats.some(m => m && (m.blending === THREE.AdditiveBlending || m.depthWrite === false));
 };
 
-// A lamp's pool on the deck is a falloff, not a shape. The grid taps drew theirs as
-// `CircleGeometry(1.35, 6)` under a flat additive material — a cyan hexagon stamped on the concrete,
-// its six straight edges running out of the light instead of the light running out. The ramp below is
-// that disc's alpha, so the pool lands, thins, and has no rim at all. One texture shared by all six
-// taps; `CircleGeometry`'s UVs already map the disc into the unit square.
+// Shared 128px radial falloff alphaMap for lamp pools; CircleGeometry UVs already map the disc into the unit square.
 let poolTex = null;
 const lightPool = () => {
   if (poolTex) return poolTex;
@@ -67,13 +50,8 @@ const lightPool = () => {
   return poolTex;
 };
 
-// ── 落位 walk 的纯核：候选穷尽必须可报告，不能伪装成"留在原处" ──
-// 旧实现的最后一步是静默的 `return [x, z]`：一次收紧判据的试验（2026-09-26，MOUTH_GAP）里，
-// 样点就此坐在冷冻农场的碰撞盘内侧 1.59 m，而审计对此一无所知 —— "没找到"被写成了"找到"。
-// 判据函数在这里被注入：`blocked(cx, cz)` 返回 null 表示净空，否则必须给出
-// { escape, violation, rule, by }。walk 的半径步长、17 方位角、away 取自 escape 的算式与旧代码
-// 逐字节相同 —— 这些任何一处变了，每个种子的落点都会漂；唯一的增量是失败时顺路记下
-// 可达范围内违规量最小的候选，退回锚点的行为本身一个坐标都不动。
+// 落位 walk 纯核：失败返回 miss（锚点+可达最优候选），坐标退回锚点；半径步长 0.5、17 方位角、away 取自 escape 与旧实现一致。
+// blocked(cx,cz) → null | { escape, violation, rule, by }；违规量顺路采样，不参与取舍。
 export function siteWalk(x, z, reach, blocked) {
   const block = blocked(x, z);
   if (!block) return { at: [x, z], miss: null };
@@ -91,8 +69,7 @@ export function siteWalk(x, z, reach, blocked) {
   return { at: [x, z], miss: best };  // 落空：坐标照旧退回锚点，但 miss 带着证据上账
 }
 
-// 体检条目的成形：坐标与 audit 的其余读数一样取到 0.1 m，点名对象/退回锚点/最优候选/
-// 违规量/超标判据一项不缺 —— 没有读者的降级等于没有降级。
+// 体检条目：坐标取 0.1 m；含 who/bar/need/reach/anchor/best/violation/rule/by。
 export function siteMissEntry(x, z, miss, need, reach, who, bar) {
   if (!miss) return null;
   return {
@@ -111,9 +88,7 @@ export async function buildBase(scene, quality) {
     'crystal', 'lander', 'teleport_pad', 'gantry_service', 'astronaut', 'barrier_kit', 'flag_mast', 'flag_cloth',
     'hazard_sign', 'telemetry_board', 'feeder_pillar', 'rim_rock', 'beacon_kit', 'telescope', 'site_kit',
     'drum_crate', 'comm_dish'];
-  // Authored elsewhere and licensed CC0, so it is listed apart from our own heroes: every entry here
-  // has to be checked against the base palette before it ships (tools/retint_modular_industrial_pipes_01.py
-  // is that check for `pipe_kit`, and tools/cc0-conform.mjs is the grid that says whether it fits).
+// CC0 authored elsewhere, checked against base palette (tools/retint_modular_industrial_pipes_01.py; tools/cc0-conform.mjs).
   const CC0 = ['pipe_kit', 'portable_generator', 'overhead_crane'];
   const KENNEY = ['hangar_roundA', 'hangar_largeA', 'hangar_smallA',
     'platform_low', 'platform_large', 'machine_generator',
@@ -123,74 +98,40 @@ export async function buildBase(scene, quality) {
   const entries = [...HERO, ...CC0, ...KENNEY.map(K)];
   const models = {};
   await Promise.all(entries.map(async (n) => { models[n.split('/').pop()] = await loadModel(n); }));
-  // glTF emissives arrive at full strength; under the sun + bloom band they blow out into
-  // white discs. One art-direction pass over the shared hero materials fixes every instance.
-  // GlTF says a material with no metallic-roughness texture and factors left at 1/1 is a perfectly
-  // rough pure conductor — which is to say, a black hole that reflects nothing. That is what every
-  // Kenney material exported as, and it silently overrode their painted albedo: 411 of the base's
-  // 1279 meshes (railings, platforms, rocks, the entire mid-ground) drew as black cut-outs.
-  // loadModel() repairs the stubs now, so nothing here has to.
+// One art-direction pass over shared hero materials (emissives; loadModel() repairs stub materials).
   const padGlow = [], heroLights = [];
   for (const root of Object.values(models)) {
     root?.traverse(o => {
-      // Glazing must not shadow: an opaque shadow map would black out the crops
-      // the whole greenhouse exists to show off. assets.js already marks the panes it converted
-      // out of KHR transmission; the name test catches the ones authored as plain BLEND glass in
-      // Blender, which arrive at unstub() still opaque enough to pass its filter.
+// Glazing must not shadow (rsbPane); name test catches plain BLEND glass glass_pane/_glass$.
       if (o.isMesh && /glass_pane|_glass$/.test(o.name)) { o.userData.rsbPane = true; o.castShadow = false; }
       for (const mt of (Array.isArray(o.material) ? o.material : o.material ? [o.material] : [])) {
         const n = mt.name || '';
         if (n === 'glass_pane') { mt.transparent = true; mt.opacity = 0.30; mt.depthWrite = false; mt.roughness = 0.06; o.userData.rsbPane = true; o.castShadow = false; }
-        // A lamp's clear globe exported at 0.95 albedo is a white block by day — the short pale
-        // stubs ringed with cyan in the cryo field are lamp heads whose glass out-shines their
-        // bulb. Real smoked glass is dark, hard and reflective, and reads as glass precisely
-        // because it mirrors the sky instead of replacing it.
+// glass_clear: smoked dark glass (0.16,0.185,0.20, rough 0.1, metal 0.1) instead of a 0.95 white block.
         else if (n === 'glass_clear') { mt.color.setRGB(0.16, 0.185, 0.20); mt.roughness = 0.1; mt.metalness = 0.1; }
         else if (n === 'pad_glow') { mt.emissiveIntensity = 0.12; padGlow.push(mt); }   // daylight: a read-able disc, not a bloom hole
         else if (/^light_/.test(n)) {
-          // A near-white strip at the same drive as a saturated one blows the bloom into the
-          // vertical flare that was eating the top-left of every launch view. Frosted fittings
-          // are lit, not on fire; the coloured accents keep the full drive.
+// Near-white light strips get 0.34 drive; saturated accents keep 1.45 (bloom flare guard).
           const c = mt.color, wash = (c.r + c.g + c.b) / 3;
           const white = wash > 0.72 && Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) < 0.22;
           mt.emissiveIntensity = white ? 0.34 : 1.45;
-          // A lamp's albedo should be the housing, not the bulb. Exported at full colour it means a
-          // fitting reads as a solid block of saturated plastic by day and then has to fight its own
-          // emissive term at night; the emissive alone carries the colour from here.
+// Emissive lamps: albedo is the housing, not the bulb (scale colour ×0.3 when emissive > 0.05).
           if (mt.emissive && mt.emissive.r + mt.emissive.g + mt.emissive.b > 0.05) c.multiplyScalar(0.3);
-          // What reaches the eye from a fitting is its drive times its emitting area, and the shared
-          // night drive was set against the thin authored tubes in the packs. The gate's leg channels
-          // are 8.1 m of lit strip down each pylon rebate (measured by raycasting the strip's own
-          // top and bottom pixels) — the largest lit surface on the base — and at that shared drive
-          // they alone owned 150 of the 170 blown pixels in the gateway frame (raycast of the blown
-          // band, 2026-09-24), i.e. two flat white bars standing where the settlement's front door
-          // is. Sweeping the drive down, the frame's clip falls off a cliff — 1.05 % at 1.92,
-          // 0.93 % at 0.90, 0.21 % at 0.75 — and hits its 0.08 % floor at 0.72, while the strip's own
-          // peak holds at 224 across the whole move. So the luminaire stops being a hole in the
-          // picture without becoming an unlit groove in the pylon. A wide emitter declares its own
-          // night ceiling here, the same way a saturated accent declares its day floor below.
+// light_gate_channel (8.1 m/pylon, largest lit surface): userData.nightCap = 0.72 from measured bloom sweep (1.92→0.72, peak holds 224).
           if (/^light_gate_channel$/.test(n)) mt.userData.nightCap = 0.72;
           heroLights.push(mt);
         }
         else if (n === 'plant' || n === 'crystal_mat') mt.emissiveIntensity = 0.7;
         else if (n === 'solar_cell') {
-          // A PV panel is glass over silicon: it should mirror the sky. At metalness 0 / roughness
-          // 0.9 it took no environment at all and drew as a black card propped in the plaza.
+// solar_cell: PV glass over silicon — 0x27395f, metalness 0.62, roughness 0.17.
           mt.color.setHex(0x27395f); mt.metalness = 0.62; mt.roughness = 0.17;
         }
-        // The packs ship a near-black 'dark_panel' family for panel shadows. Outdoors, under a
-        // 3.4 sun and an ochre sky, that is not shadow — it is missing geometry, so it becomes
-        // graphite instead. Real shading comes from the light pass, not from the albedo.
+// dark_* pack panel shadows → graphite 0x6e6860 (real shade comes from lighting, not albedo).
         else if (/^dark_/.test(n)) { mt.color.setHex(0x6e6860); mt.roughness = 0.66; mt.metalness = 0.34; }
       }
     });
   }
-  // The teleport pads are the objects the player aims at most and the last ones still drawing as
-  // a cake: a glossy near-white disc (0.90 albedo at roughness 0.35) ringed by a full mirror
-  // (metalness 1) and topped with saturated gold lamps — three blown values and no material read.
-  // A fast-travel pad on a dust planet is worn ceramic over anodised alloy, so the albedos drop
-  // into the plaza's value band and the lamps go back to being glass housings that only the
-  // emissive term makes bright.
+// teleport_pad: worn ceramic + anodised alloy value band (pad_white/rover_alu/rover_dark/lights); emissive carries lamp colour.
   {
     const pad = models.teleport_pad;
     pad?.traverse(o => {
@@ -206,31 +147,15 @@ export async function buildBase(scene, quality) {
       }
     });
   }
-  // The kit pack is dust-coloured now, but the Blender heroes still ship their authored housings:
-  // hull_white at 0.845, cryo_insul at 0.905, and steel/alu_bright as full mirrors. Under a 3.4 sun
-  // on an ochre sky those are three independent ways to clip to 255,255,255 before bloom even runs —
-  // and bloom then turns the cryo row into a wall of white fog in which the 24 rings of panel detail,
-  // the best modelling work in the base, simply vanish. Nothing outdoors on a dust planet keeps a
-  // moulded-ceramic white or a polished flank for a season: paint chalks to a grey-tan and bare
-  // aluminium anodises and streaks. Only the two silhouettes that are *meant* to be the pale
-  // landmarks — the habitat domes and the starship — keep a high albedo, and even they come off white.
+// SHELL: chalked/grime palette for authored hull_white/hull_warm/cryo_insul/steel/alu_bright/acc_orange/orange; LANDMARKS lift 1.34×.
   const SHELL = {
     hull_white: [[0.455, 0.435, 0.40], 0.62, 0.06],
     hull_warm: [[0.40, 0.36, 0.315], 0.66, 0.06],
     cryo_insul: [[0.46, 0.44, 0.415], 0.8, 0.2],
-    // Raycast forensics on the launch view: the white bars fogging out the service tower at every
-    // platform were not lamps at all — they were the railings. `steel` at metalness 0.86 /
-    // roughness 0.55 is a semi-mirror, and a 40 mm tube is a near-perfect sun-reflector: each
-    // railing threw a clipped specular streak that bloom then smeared across the whole tower.
-    // Weathered gantry steel is galvanised or painted and dusted over, closer to a diffuse grey
-    // with a hint of sheen than to a mirror.
+// steel railings: semi-mirror 0.86 threw clipped streaks; weathered galv 0.30/0.305/0.32, 0.74, 0.42.
     steel: [[0.30, 0.305, 0.32], 0.74, 0.42],
     alu_bright: [[0.335, 0.34, 0.355], 0.68, 0.5],
-    // The 4 m macro pass found the last two >70 %-saturation albedos in the world hiding here: the
-    // kit pack's `acc_orange` (hsl 29,86,59) and `orange` (hsl 29,76,57). Under the noon key a
-    // saturated diffuse reads as a flat candy chip even with no emissive at all, so they come down
-    // to the dust-faded vermilion the rover's `metalRed` already uses — still the loudest hue on
-    // the structure, no longer a highlighter.
+// acc_orange/orange: >70 % saturation albedos lowered to dust-faded vermilion (rover metalRed hue).
     acc_orange: [[0.468, 0.144, 0.032], 0.62, 0.12],
     orange: [[0.50, 0.155, 0.038], 0.6, 0.14],
   };
@@ -249,17 +174,7 @@ export async function buildBase(scene, quality) {
       }
     });
   }
-  // The rover is the one object permanently in the player's own frame, and it was still authored as
-  // a gold plate on chrome: `metalRed` at (1.0, 0.63, 0.2) is a saturated toy-yellow body, and its
-  // `metal` flank at 0.84 albedo clips with the cryo tanks. Real rovers are body-primed in one
-  // safety colour over anodised structure, and safety orange on Mars reads vermilion once the dust
-  // has had a season with it. The accent stays the base's loudest hue — it identifies the vehicle —
-  // it just stops being a highlighter.
-  // Raycasting the arrival view proved the rest of it too: the pale boards and white frames filling
-  // the bottom of every driving shot are the rover's own solar wings and deck plating, not the
-  // plaza. `rover_white` at 0.82 linear clips to cream under the key, and `solar_cell` is a dark
-  // navy that renders periwinkle purely because it is a 0.18-roughness mirror of a bright sky — so
-  // the cells go rougher and darker, and the deck plating comes down into the base's value band.
+// rover materials: metalRed → vermilion, rover_white → tan, solar_cell darker/rougher; deck plating and wings into base value band.
   {
     const r = models.rover;
     r?.traverse(o => {
@@ -276,16 +191,7 @@ export async function buildBase(scene, quality) {
       }
     });
   }
-  // The bridge crane arrived as *one* albedo for both of its materials — 0.30/0.275/0.245 on the
-  // truss and the identical value on the trim (`CRANE_LUMA_SPAN 0`, tools/logs/crane-palette-2026-
-  // 09-29.log) — and that value is the portal it rides on's own painted steel to within 0.03
-  // luminance (`steel` 0.305). So the machine had no internal tone separation and matched its host:
-  // from the avenue the crane beam and the gantry beam read as one thicker beam. Real gantry cranes
-  // are painted structure with a safety-coloured hoist, and the base already owns that safety hue —
-  // it is the rover's vermilion — so the trim takes it and the truss goes a neutral, faintly cooler
-  // dark with a metal sheen the matte-painted portal does not have. No new hue, no `dy`-style
-  // guessed constant: both numbers are the base's own bands, and the separation is gated by the
-  // probe that names these two facts.
+// overhead_crane: truss 0.26 neutral + trim in rover vermilion for tone separation from portal steel (crane-palette log).
   {
     const c = models.overhead_crane;
     c?.traverse(o => {
@@ -295,51 +201,13 @@ export async function buildBase(scene, quality) {
       }
     });
   }
-  // A pack's parts are separate objects only because a modelling tool made them so. Baking each
-  // template down to one mesh per material fixes every clone placed from it afterwards, and the
-  // merged buffers stay shared instead of being duplicated per instance.
-  // `crystal` is the exception: the sample pickup spins its own mesh, so it keeps its parts.
-  // `barrier_kit` is the other kind of exception — a *kit* whose child nodes are each cloned out
-  // on their own. Baking would sweep every mesh up into the scene root and leave `post` and `bay`
-  // empty shells; the run that clones them then instals nothing. Its own parts still collapse,
-  // one batch per material, when the assembled barrier run is merged later.
-  // `rim_rock` is a third of the same kind, and the reason is harder: its three nodes are
-  // alternative clasts, and each one's collision discs in rim_rock.js are measured about *that
-  // node's* origin. Baking the kit into one mesh would delete the nodes the rampart clones from.
+// Bake each template to one mesh per material (shared buffers), except keepsParts:
+// crystal (spins), barrier_kit/beacon_kit/site_kit (child nodes cloned), rim_rock (rim_rock.js discs about node origins),
+// starship_stack/sol_tower (bodies/prepareRing), sol_districts, pipe_kit.
   const keepsParts = new Set(['sol_districts', 'crystal', 'barrier_kit', 'rim_rock', 'starship_stack', 'sol_tower', 'beacon_kit', 'site_kit',
-    // `pipe_kit` is a seventh of the `barrier_kit` kind: Poly Haven ships its eight modules as sibling
-    // nodes on a packing sheet, and the feed duct clones `pipe02`/`pipe05`/`pipe07` out individually.
     'pipe_kit']);
-  // `beacon_kit` is a kit for the same reason as `barrier_kit`, with one more thing riding on it:
-  // the optical drum has to survive as its own node, because the night pulse reaches the beacons
-  // through `beacons[]` — the placement code clones the fitting and hands over the mesh named
-  // `lens`. Baking the kit into one mesh per material would delete the node the five sites clone
-  // from and silently take the blinking out of the base.
-  // `starship_stack` is a fifth of the same kind, for the hardest reason to see: the launch flies
-  // it as two vehicles, so the export carries `booster` and `ship` as nodes and baking the root
-  // would weld them back into one buffer no animation can pull apart. Each body collapses to one
-  // mesh per material on its own, which keeps the draw-call win and the separation.
-  // The bodies are looked up by name rather than read off `children`, and that distinction is the
-  // whole bug: the template's outer node is the glTF scene wrapper, so treating `children[0]` as a
-  // body flagged the wrapper, left both vehicles' parts exposed, and the pad's own merge pass then
-  // pulled 193 parts from the two bodies into shared buffers welded across the seam — a stack that
-  // could never come apart while every count still looked healthy.
-  // The engine clusters are counted off the asset, not typed in here: a Raptor is authored as four
-  // parts, exactly one of which is its bell, so a `raptor_*_bell` node is one engine. Two details the
-  // tally has to respect, both measured off the export rather than assumed — the interstage gas vents
-  // and the RCS thrusters are also bell-shaped and would be counted as engines by a `*_bell` match,
-  // and the thirteen instances of one engine type come through the exporter as
-  // `raptor_o_bell`, `raptor_o_bell.001`, …, so a bare `endsWith` finds one engine per type.
-  // The third trap is the loader, and it is the reason stripping `.001` still read 2 engines:
-  // GLTFLoader names every object through `PropertyBinding.sanitizeNodeName`, whose reserved-character
-  // set is `[].:\/` and it *deletes* those rather than escaping them. So the scene never holds
-  // `raptor_o_bell.001` — it holds `raptor_o_bell001`, and the dot-stripping regex matched only the
-  // unnumbered original of each type. The suffix is therefore consumed inside the test, and a name
-  // is only trusted as one engine while the parts are still separate: this tally runs *before*
-  // `mergeInto` below, because after a signature merge one bucket per material would look like one
-  // engine per type again, which is the number this bug shipped with.
-  // The flight HUD lights this many engines, which means adding or removing one in Blender changes
-  // the panel by itself instead of leaving it confidently reporting a number the model never had.
+// beacon_kit keeps its `lens` node (beacons[] clones it); starship_stack keeps `booster`/`ship` nodes (launch flies them apart).
+// STACK_ENGINES = count of /^raptor_.+_bell[0-9]*$/ per body before merge (GLTFLoader strips '.', .001 → 001; vents/RCS not *_bell).
   const STACK_ENGINES = { booster: 0, upper: 0 };
   const BELLOF = /^raptor_.+_bell\d*$/;
   for (const [key, slot] of [['booster', 'booster'], ['ship', 'upper']]) {
@@ -355,75 +223,39 @@ export async function buildBase(scene, quality) {
   for (const [name, root] of Object.entries(models)) {
     if (root && !keepsParts.has(name)) mergeInto(root);
   }
-  // Cloned packs are already collapsed above; hand-built groups still need their own pass.
+// Cloned packs already collapsed above; hand-built groups still need their own pass.
   const templateRoots = new Set();
-  // `heightAt` rather than `surfaceAt`: the terrain *mesh* is a 1.36 m lattice sampled before this
-  // function has graded a single footing, so a prop standing where a deck is about to be cut would
-  // otherwise seat itself on the dune that is about to be removed. The analytic field already knows
-  // every lot claimed so far and is exact on a level deck, so props and ground agree from the first
-  // placement; the mesh is re-surveyed to match once the plan is complete.
+// put uses heightAt (analytic, knows claimed lots/grade), not surfaceAt mesh (sampled before grading).
   const put = (name, x, z, s, ry, dy = -0.05, at) => {
     const o = cloneModel(models[name]);
     templateRoots.add(o);
     o.scale.setScalar(s);
     o.position.set(x, at !== undefined ? at : heightAt(x, z) + dy, z);
     o.rotation.y = ry || 0;
-    // A placed pack that reaches the collider emitter with no scope becomes `looseN` — an index whose
-    // meaning depends on how many anonymous units were built before it, so every renumbering by an
-    // upstream stamp renames all of them and a reported trap (`hub:spaceport-gate#1 | hub:loose15#1`)
-    // cannot be walked to the object it names. The asset and the stance it was sited at are both known
-    // here, so the name is written where the placement is. Nothing else about the partition changes:
-    // one unit still owns its own discs, and the seams/traps censuses count the same pairs after.
+// put stamps rsbScope with placement name so traps are named (not looseN); disc partition unchanged.
     CUR.add(tagScope(o, `${name}@${x.toFixed(1)},${z.toFixed(1)}`)); return o;
   };
   const k = (name, x, z, ry, sc = 1) => put(name, x, z, S * sc, ry);
 
-  // ─── site engineering ───
-  // Anything with a wall line gets its own graded footing (see height.js): the ground under it is
-  // cut level, the rims of the model therefore all touch down, and the building stands on the top
-  // of its own pad rather than on `surfaceAt` at its centre plus a constant nobody can defend.
-  // Below this footprint a prop is furniture — a crate, a person, a lamp — and belongs *on*
-  // somebody's deck, not on a 7 m slab of its own.
+// site engineering: footprint ≥ GRADE_MIN (4.5) gets a graded footing via claimLot; smaller props are furniture on a deck.
   const GRADE_MIN = 4.5;
   const grade = (id, x, z, w, d, ry) => claimLot({ id: `${ZONE}:${id}`, x, z, w, d, ry });
 
-  // Every teleport pad is one authored asset plus one marking decal, and both have to move
-  // together when the pad is re-sited (see the pad-siting pass above the grid).
+// padMeshes: pad + marking decal re-site together.
   const padMeshes = [];
-  // The teleport pad's own driveable surface, in the asset's metres. `build_teleport` lathes the
-  // deck through (r 1.90 → 0, z 0.30) then steps up to z 0.36 for the ring the emitter teeth stand
-  // on, so 0.30 is the height a wheel touches and 0.06 is the kerb at its rim.
+// PAD_DECK_Z = 0.30: pad driveable deck height; ring kerb steps up to 0.36.
   const PAD_DECK_Z = 0.30;
   const putDeck = (name, x, z, s, ry, bias = 0) => {
     const b = footOf(name);
-    // `bias` is now purely how far the asset's own plinth is inset below its deck. It used to carry
-    // a second job — cancelling the slope the pad was standing on — and that is what made every
-    // number at every call site unrepeatable.
+// bias: how far the asset plinth is inset below its deck (no longer cancels slope).
     const lid = name === 'teleport_pad' ? `pad${padSeq}` : name;
     const foot = { w: b.w * s, d: b.d * s, ry: ry || 0 };
-    // A pad used to wear −0.08 at every call site, i.e. its plinth sat 8 cm under the *footing*
-    // while its deck stood the whole drum's height above it. `grade` cuts a lot to the highest
-    // natural ground under its own outline, so that left every one of the seven pads wearing a
-    // 0.22–0.30 m step no part of the physics knows about: with the rover parked on the deck,
-    // `R.ground(x, z)` returned the same height for the drawn sand, the analytic surface and the
-    // stand line at r 0/1.2/2.05/2.6/3.4 (2026-09-25, /tmp/rsb_padground.js), while the plate's
-    // own top vertex read 0.28–0.37 m higher — the wheels were drawn *inside* the pad. So the pad
-    // is now laid into its footing at its own deck height, which is the same site engineering
-    // every other building gets: the drum and its skirt bury themselves in the apron, the 6 cm
-    // step ring stays a kerb, and the 16 teeth — 0.32 m over the deck, under the 0.46 m ride
-    // height — become something the rover drives over instead of a wall the collision pass owes
-    // a disc for and the fast-travel keep-out then refuses to raise.
+// Pads lay at deck height (−0.30·s) into a graded footing: plinth buries in apron, 6 cm kerb ring stays,
+// 16 teeth (0.32 m, under 0.46 ride height) are driveable; old −0.08 left a 0.22–0.30 m invisible step.
     const seat = name === 'teleport_pad' ? -PAD_DECK_Z * s : bias;
     const y = grade(lid, x, z, foot.w, foot.d, foot.ry) + seat;
     const o = put(name, x, z, s, ry, 0, y);
-    // `put` takes its scope stamp from the group it is added into, and a pad is added straight to the
-    // island, so every pad has been inventoried under a name the collision pass made up on the spot:
-    // the hub's pad was `hub:loose3`, which is a work item nobody can go and look at. The footing
-    // already carries a unique id, so the discs now answer to the same one — `hub:pad0#0`, and after
-    // this change 21 of the map's discs read `padN#k` where they used to be `looseNNN#k`. Labels only:
-    // the driven gate is unchanged across the rename (scan(): discs 695, seams 39, traps 9, pockets 0,
-    // tight 0, unreachable 0, measured 2026-09-26 with the same probe byte-compared either side of
-    // befbc9e). One of the nine traps is now nameable as `hub:lamp-ring-1 | hub:pad0#0`.
+// Pad discs answer to footing id (e.g. hub:pad0#0) instead of looseN; rsbScope = lid, rsbZone = ZONE.
     o.userData.rsbScope = lid;
     o.userData.rsbZone = ZONE;
     if (name === 'teleport_pad') {
@@ -439,32 +271,15 @@ export async function buildBase(scene, quality) {
     return o;
   };
 
-  // ── the pad's emitter posts are solid, and until now they were solid *invisibly* ──
-  // `build_showcase.py:990` stands three 0.16 × 0.16 m posts on a 2.42 m ring at i·τ/3 + π/6. The GLTF
-  // import mirrors the authored plane, so in world xz they measure at −30° + i·120° off the pad's own
-  // centre — verified on every outer pad on 2026-09-26 (launch ring 2.666 at −29.9/90/−150.1, habitat
-  // 2.540, comms 2.420, motor 2.542, each at −30/90/−150; the ring is exactly 2.42·s and the discs
-  // exactly 0.11, which is the box's own half-diagonal). They are not in `colliders` when the districts
-  // are dressed: `solidify()` measures them off the drawn geometry at the end of the build. So a prop
-  // sited beside a pad chose its ground against a wall it could not see, and a pad relocated by
-  // `sitePads()` walked its posts into furniture that had already been cleared. The driven census
-  // caught both shapes on 2026-09-26, and in each case it was the fail-safe, not the driver, that
-  // emptied the crease: the motor-pool workbench stood 2.34 m from the pad's east post (1.49 m of
-  // mouth, at 3.7,-52.8) and the crew-rover's cradle rail 2.90 m from its south-west post (2.50 m of
-  // mouth, at -0.7,-52.8). Both posts are the pad's own hardware, which is why the census named the
-  // stances after a `looseNN` family rather than after anything anybody wrote in a district.
-  // These are siting blockers only. The physics gets its discs from the geometry, and a second copy in
-  // `colliders` would double them — and give a post a wall that stops moving when the pad does.
+// PAD_POST_RING = 2.42, PAD_POST_R = 0.11: three 0.16×0.16 m emitter posts (build_showcase.py:990) at −30° + i·120° (world) around each pad;
+// siting blockers only, not colliders (solidify measures drawn geometry; a dupe would stop moving with the pad).
   const PAD_POST_RING = 2.42, PAD_POST_R = 0.11;
   const padPost = (p, i) => {
     const a = -Math.PI / 6 - p.foot.ry + i * (Math.PI * 2 / 3);
     return { x: p.x + Math.cos(a) * PAD_POST_RING * p.s, z: p.z + Math.sin(a) * PAD_POST_RING * p.s,
       r: PAD_POST_R, prop: `${p.zone}:pad-post` };
   };
-  // The one question every siting helper asks, asked once: of everything standing at that ground —
-  // authored discs, and the three posts of every pad placed so far — which is the tightest, and how
-  // much daylight does it leave? `off` names the object, because the disc that is in the way is the
-  // one that says where the way out is.
+// tightestAgainst: min gap to authored discs + every placed pad's 3 posts; `off` names the object.
   const tightestAgainst = (x, z, r) => {
     let gap = Infinity, off = null;
     for (const q of colliders) {
@@ -481,17 +296,10 @@ export async function buildBase(scene, quality) {
     return { gap, off };
   };
 
-  // The Blender deck is a clean lathe surface, and a clean 6.5 m disc on a dust planet is a lie:
-  // pads carry chipped hazard paint, tyre scuffs from the drive-on and a stencil code. One static
-  // canvas per pad — drawn at load, uploaded once, never re-drawn — puts all three back and gives
-  // every fast-travel node an identity readable from the air. Paint is confined to the outer rim
-  // band so the dark bowl in the middle still shows through.
+// PAD_MARKS: one static 512px canvas per pad (hazard rim, tyre scuffs, stencil label) at deck + 0.366·s.
   const PAD_MARKS = ['HUB 01', 'PAD ONE 02', 'SETTLE 03', 'INDUSTRY 04', 'COMMS 05', 'SCIENCE 06', 'ROVER 07'];
   let padSeq = 0;
-  // RETAINED RUNTIME PRIMITIVE — paint, not a part: it is put on the pad's own asset (`tagScope` at the
-  // `teleport_pad` branch, props.js:411) as a flush decal — `rotation.x = -PI/2`, 366 mm above that
-  // asset's deck, `noMerge`, no collider, per-pad canvas drawn once at load — so a Blender pass would
-  // author a silhouette that does not exist; the only thing here to make is the stencil.
+// RETAINED RUNTIME PRIMITIVE — pad stencil decal: CircleGeometry(2.52, 64), flush decal, noMerge, no collider.
   const padMarkGeo = new THREE.CircleGeometry(2.52, 64);
   const padMarkMat = (label, seed) => {
     const cv = document.createElement('canvas');
@@ -559,8 +367,7 @@ export async function buildBase(scene, quality) {
     });
   };
 
-  // Rocks and crystals are modelled around their own centre, so every `dy` that assumed the origin
-  // sat on the ground left their bottom halves hanging in the air. Sink by the measured box instead.
+// Rocks/crystals are modelled about their centre: sink by measured Box3 min.y (+ sink·scale).
   const seat = (o, sink = 0) => {
     o.updateMatrixWorld(true);
     o.position.y -= new THREE.Box3().setFromObject(o).min.y + sink * o.scale.x;
@@ -568,58 +375,30 @@ export async function buildBase(scene, quality) {
   };
 
   const M = {
-    // Frames, girders and housings used to sit at 0x33302c — linear 0.03, i.e. a hole in the
-    // picture. Against a bright ochre sky every one of them became a black cut-out, which is most
-    // of what "the modelling looks cheap" actually was. They are painted steel now.
+// M.dark/struct: painted steel 0x767068 / 0x8d867a (old 0x33302c was a hole against the sky).
     dark: new THREE.MeshStandardMaterial({ color: 0x767068, roughness: 0.62, metalness: 0.38 }),
     struct: new THREE.MeshStandardMaterial({ color: 0x8d867a, roughness: 0.5, metalness: 0.72 }),
     white: new THREE.MeshStandardMaterial({ color: 0xb3aa9c, roughness: 0.74, metalness: 0.08 }),
-    // Gate legs are the heaviest thing on the airfield and they are cast concrete, not moulded
-    // plastic. Painted white on a 12 m pylon is a sky-card: it was the brightest surface at the
-    // spawn view by day and glowed like a lamp column under the moon.
+// concrete 0x6b655b: gate legs are cast concrete (white pylons clipped by day, glowed at night).
     concrete: new THREE.MeshStandardMaterial({ color: 0x6b655b, roughness: 0.95, metalness: 0.02 }),
     orange: new THREE.MeshStandardMaterial({ color: 0xe07a2a, roughness: 0.5, metalness: 0.3 }),
     hazard: new THREE.MeshStandardMaterial({ color: 0x9c4226, roughness: 0.78, metalness: 0.18 }),
     warmWin: new THREE.MeshStandardMaterial({ color: 0xffdca0, emissive: 0xffb050, emissiveIntensity: 1.6 }),
     beacon: new THREE.MeshStandardMaterial({ color: 0x3f1712, emissive: 0xff2010, emissiveIntensity: 4 }),
-    // A lamp fitting's albedo is its glass and housing, not its bulb. At 0x9ff0ff the plaza's flush
-    // studs and bollard lamps drew as blown white discs by day — sixteen of them scattered across
-    // every plaza frame, each one a bloom hole with no fixture shape left. The emissive term carries
-    // the colour from here, and these two join heroLights so the day/night cycle actually drives
-    // them: a marker lamp that is at full drive under a noon sun is not a lamp, it is a decal.
+// goldLight/cyanLight: albedo is housing/glass, emissive carries colour; both join heroLights for day/night drive.
     goldLight: new THREE.MeshStandardMaterial({ color: 0x4a3316, emissive: 0xffb040, emissiveIntensity: 1.4 }),
     cyanLight: new THREE.MeshStandardMaterial({ color: 0x2b464e, emissive: 0x35c8e8, emissiveIntensity: 1.0 }),
-    // Faceted mineral, not a lava lamp: pale icy body, a shallow skin-deep glow, and a polish
-    // sharp enough that the low sun throws a hard highlight off each prism.
-    // The first pass was mint-pale and read as candy. A crystal is a body of stone with light stuck
-    // inside it: saturated dark teal, near-polished facets, and an emissive that only shows through
-    // where the prism is thin. metalness 0.22 gives the faces a hard sun highlight without turning
-    // the whole cluster into a mirror.
+// crystal: saturated dark teal 0x196766, emissive 0x36d8bd, roughness 0.16, metalness 0.22, flatShading.
     crystal: new THREE.MeshStandardMaterial({ color: 0x196766, emissive: 0x36d8bd, emissiveIntensity: 0.9, roughness: 0.16, metalness: 0.22, flatShading: true }),
-    // scree is *local regolith that the crystal broke*, so it is rust-dark with a mineral sheen,
-    // not the pale grey-green the first pass had — that read as a plastic flowerpot
+// crystalRubble: rust-dark local scree 0x3d2a20 (flatShading).
     crystalRubble: new THREE.MeshStandardMaterial({ color: 0x3d2a20, roughness: 0.9, metalness: 0.16, flatShading: true }),
-    // Freshly settled storm sand is terrain, so it is made of the terrain's own language: one
-    // MeshStandardMaterial whose ripple maps are sampled in world space, in terrain.js. See
-    // makeDriftMaterial for why the airborne film's ochre is the wrong colour for a pile of it.
+// drift sand uses terrain.js makeDriftMaterial (world-space ripple maps).
   };
-  // Deck furniture lamps join the hero lamps so the day/night cycle drives them instead of leaving
-  // them at full emissive under a noon sun. The saturated cyan is the exception: even at the shared
-  // 0.26 day drive its emissive dominated the dark albedo and the plaza studs still drew as bright
-  // candy discs at noon, so it gets its own lower daytime floor; the loop compensates the night
-  // term so after-dark output is unchanged.
+// cyanLight.userData.dimDay = 0.10 (day floor); both materials join heroLights.
   M.cyanLight.userData.dimDay = 0.10;
   heroLights.push(M.goldLight, M.cyanLight);
-  // The comment on `crystal` above promises "an emissive that only shows through where the prism is
-  // thin", and a uniform `emissiveIntensity` cannot deliver that: at night every one of the cluster's
-  // 798 triangles got the same value, so the whole thing drew as one flat mint cutout — no summit, no
-  // flank, nothing the eye could read as a body of stone (the night/sample:4 frame, 2026-09-27).
-  // Turning the drive down was tried first and is not a fix: the clip gate was already green at 0.70
-  // and the cutout stayed, only smaller. The mesh has no UV attribute at all, so an emissiveMap is not
-  // available without re-exporting the asset; the facet's own orientation is free, so the glow rides
-  // on that instead: light escapes at the thin summits, the flanks stay dark rock. The facet normal is
-  // recomputed from the view-position derivatives rather than reusing the shader's `normal`, so the
-  // patch does not depend on where in main() it landed.
+// crystal onBeforeCompile: emissive ramps by facet-up normal (cross dFdx/dFdy of vViewPosition), not uniform — no UVs for emissiveMap;
+// daylit facets get +vec3(0.014,0.204,0.178) and smoothstep(−0.15..0.85, facet·up) multiplier.
   M.crystal.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', `
       #include <emissivemap_fragment>
@@ -631,15 +410,8 @@ export async function buildBase(scene, quality) {
       totalEmissiveRadiance *= 0.27 + 0.73 * smoothstep(-0.15, 0.85, dot(rsbFacet, rsbUp));
     `);
   };
-  // A crystal meeting the deck along a clean line looks pasted on. Its own scree gives it geology:
-  // mineral fractures into angular chips, and the pile buries the base of the growth. One wide flat
-  // collar mesh was the first attempt and it read as a paper mat — the rubble has to be individual
-  // stones, each half-sunk into whatever the surface is actually doing under it.
-  // RETAINED RUNTIME PRIMITIVE — scree, not a fitting: one icosahedron pushed out by its own
-  // vertex-position noise (below, once), then scattered by `scree()` — 16 chips per crystal, each at a
-  // random bearing and radius, each Y-scaled 0.6–1.1 and seated on `heightAt`, the analytic field that
-  // already knows every footing claimed up to this line. A shipped pile would be a fixed pile: it
-  // cannot answer a deck cut under it after the asset was authored.
+// Crystal scree: 16 noisy icosahedron chips per crystal (chipGeo displaced once), random bearing/radius, Y-scaled 0.6–1.1, seated on heightAt;
+// RETAINED RUNTIME PRIMITIVE — a baked pile cannot answer a deck cut after authoring.
   const chipGeo = new THREE.IcosahedronGeometry(1, 0);
   {
     const cp = chipGeo.attributes.position;
@@ -654,8 +426,7 @@ export async function buildBase(scene, quality) {
     const grp = new THREE.Group();
     grp.position.set(x, heightAt(x, z), z);
     grp.rotation.y = ry;
-    // Fracture debris is densest right at the source and thins out fast; an even scatter out to 3 m
-    // reads as a gravel field rather than the foot of a crystal.
+// Scree scatter radius (0.30–0.72)·s, densest at source.
     for (let i = 0; i < n; i++) {
       const a = screeRnd() * Math.PI * 2;
       const rad = (0.30 + screeRnd() * 0.42) * s;
@@ -671,8 +442,7 @@ export async function buildBase(scene, quality) {
     (parent || CUR).add(grp); return grp;
   };
   const colliders = [];
-  // Keep old-town site selection deterministic. The planning boundary
-  // never reaches the physics solver. Replace it once all sites are seated.
+// oldTownRadius = 115.6: deterministic planning boundary (replaced by RIM ring below).
   const oldTownRadius = 115.6;
   const rimDiscs = radius => {
     const count = Math.ceil(Math.PI * 2 * radius / RIM.arc);
@@ -684,27 +454,14 @@ export async function buildBase(scene, quality) {
   };
   const planningRing = rimDiscs(oldTownRadius);
   colliders.push(...planningRing);
-  // ─── footprints ───
-  // A prop's collision discs used to be typed by hand in the line below the code that drew it, and
-  // the two drifted apart: an r=3.4 disc around a deck whose furniture spanned 6 m, an r=1.6 disc
-  // around a 0.6 m telescope, and three gantry legs 3.6 m apart wearing r=5.0 armour — which is how
-  // the base ended up with 43 pairs of overlapping discs and pockets the rover could enter but never
-  // leave. So props are now drawn inside an authoring scope, and their collision comes from the lot
-  // rectangle they occupy: measured off the geometry by default, authored where the measurement
-  // would be wrong (an arch you drive under, a rotated gantry). Discs are then the fewest that cover
-  // that rectangle, which is why a long low building no longer carries one absurd central balloon.
+// footprints: collision comes from the lot rectangle measured off geometry (or authored for arch/rotated gantry),
+// covered by the fewest discs; props are drawn inside a scope (CUR), then endProp() dissolves it.
   let CUR = G;
   let ZONE = '?';                       // the district being composed; the audit's grouping key
-  // Which authoring scope drew which object. `endProp` dissolves its group into the island right
-  // after taking the measurement, so by the time anything else looks, thirty struts of one gantry
-  // are thirty anonymous children of `G` and there is no way back to the structure they came from.
-  // The scope is therefore written onto the object at the moment it is added, and `solidify` below
-  // reads it to decide what counts as one rigid body: discs of one prop are exempt from each other
-  // in `audit` (their lens always has an escape), discs of two different props are a wedge.
+// tagScope: stamps rsbScope/rsbZone at add time; solidify groups discs of one scope as one rigid body.
   const tagScope = (o, placed = null) => {
     if (o.userData.rsbScope === undefined) {
-      // A structure's own scope outranks the placement name: a strut inside a gantry belongs to the
-      // gantry in the audit, not to itself. `placed` only names what was laid straight on the island.
+// A structure's own scope (CUR.name) outranks the placement name.
       o.userData.rsbScope = CUR === G ? (placed ?? null) : CUR.name;
       o.userData.rsbZone = ZONE;
     }
@@ -724,32 +481,22 @@ export async function buildBase(scene, quality) {
     });
     return n ? b : null;
   };
-  // one rectangle → the discs that hold it, placed in world space. `maxR` tightens the tiling: the
-  // fewest discs that cover a long thin rectangle bulge past its ends by (r − half the short side),
-  // which is fine in open sand and wrong when the lot's own end has to stop at something.
+// lot(): rectangle → covering discs in world space; maxR caps disc radius.
   const lot = (id, cx, cz, w, d, ry = 0, maxR = 9) => {
     const cos = Math.cos(ry), sin = Math.sin(ry);
-    // The lot's own outline, shared by every disc placed in it. A disc seen on its own cannot say
-    // whether its rim stands outside the drawn wall by more than the tiling maths had to allow —
-    // that needs the outline it was generated from, and the number is unrecoverable once the discs
-    // exist. tools/disc-audit-probe.js is the reader.
+// lot outline shared on every disc (tools/disc-audit-probe.js reads it); discs carry share{hw,hd}.
     const outline = { cx, cz, hw: w / 2, hd: d / 2, ry };
     for (const p of coverDiscs(w, d, maxR)) {
       colliders.push({ x: cx + p.dx * cos + p.dz * sin, z: cz - p.dx * sin + p.dz * cos,
                        r: p.r, prop: `${ZONE}:${id}`, zone: ZONE, lot: outline,
-                       // the disc's own share of the rectangle, as half-sides along the lot's axes:
-                       // `hw` with the lot's length, `hd` across it. The bulge the tiling is
-                       // entitled to is exactly r − min(hw, hd); past that is an invisible wall.
+// share: disc's half-sides along lot axes; bulge allowed is r − min(hw, hd).
                        share: { hw: p.hw, hd: p.hd } });
     }
-    // `ry` travels with the rectangle. A consumer that tests containment without it sees the lot as
-    // its own axis-aligned bounding box, which for a rotated lot is a different piece of ground.
+// lots[] records ry (rotated containment needs it).
     lots.push({ id: `${ZONE}:${id}`, x: cx, z: cz, w: +w.toFixed(1), d: +d.toFixed(1), ry });
     return id;
   };
-  // A model template's own XZ outline, measured once and reused for every clone. The hand-typed
-  // radius it used to be replaced with is what drifted: an r=1.6 disc around a 0.62 m telescope,
-  // an r=0.8 disc around a flag mast, an r=3.4 disc around 6 m of deck furniture.
+// tplBox/footOf: template XZ outline measured once per model, reused for every clone.
   const tplBox = new Map();
   const footOf = name => {
     let b = tplBox.get(name);
@@ -763,24 +510,19 @@ export async function buildBase(scene, quality) {
     }
     return b;
   };
-  // The footprint a model actually has at an absolute scale — for the places where a prop is drawn
-  // by `k`/`put` (which take the scale directly) rather than by `kSolid`, and which therefore have no
-  // `putSolid` to measure them. A lot typed by eye next to a model placed by scale is the second
-  // hand-typed guess the plan was rebuilt to end: the two speeders and the crystal shards are sized
-  // this way, and both came out of the face sweep with wall geometry 3-5 m outside their own discs.
+// measuredSlot(name, s): footprint at absolute scale for k/put placements.
   const measuredSlot = (name, s) => {
     const b = footOf(name);
     return [b.w * s, b.d * s];
   };
-  // place a model and give it the collision its geometry actually occupies
+// kSolid: place model + geometry-derived collision.
   const kSolid = (name, x, z, ry, sc = 1, id) => {
     putSolid(name, x, z, S * sc, ry, id);
   };
   const putSolid = (name, x, z, s, ry, id) => {
     const b = footOf(name);
     const keyed = id || name;
-    // One footing per collision group: a pressure module, its corridor and its glasshouse are one
-    // structure and must not be separated by a fold in the ground.
+// One footing per collision id (e.g. hab-module); only footprints ≥ GRADE_MIN graded.
     const y = Math.min(b.w, b.d) * s >= GRADE_MIN
       ? grade(keyed, x, z, b.w * s, b.d * s, ry || 0)
       : undefined;
@@ -788,37 +530,16 @@ export async function buildBase(scene, quality) {
     lot(keyed, x, z, b.w * s, b.d * s, ry || 0);
     return id;
   };
-  // A lamp's collision is its base drum, not its bounding box. `lamp.glb` spans 2.04 × 1.92 m only
-  // because a 1.9 m cross-arm hangs 3 m above the deck, which the rover drives under; `footOf` would
-  // have wrapped that arm in a wall and parked an invisible metre of barrier on every shoulder.
-  // Measured off the mesh instead: every vertex below 0.25 m fits a 600 × 608 mm rectangle centred
-  // 114 mm off the model origin, so the disc circumscribes that rectangle at its own centre — which
-  // is why the wheel stops at the bolted plinth rather than a metre short of the mast.
+// LAMP_BASE = [−0.114, 0.60, 0.61]: lamp.glb collision is its base drum (verts < 0.25 m), not the 2.04 m cross-arm.
   const LAMP_BASE = [-0.114, 0.60, 0.61];
-  // A drum must not touch another prop's discs: two raw discs with no daylight between them have no
-  // legal position in the crease, which is the "WASD stopped working" bug. How much daylight is
-  // settled by the audit, not by taste: the driven census (tools/cdp-seam-drive.mjs, 2026-09-25)
-  // parked the rover on every one of the 33 seams `plan()` reported and drove out on six headings —
-  // 8 held, and a lamp post standing beside a gantry stanchion was one of them. The bar it used to
-  // ask for was 0.3 m on the reasoning that a pole that close to a wall is one the rover can never
-  // wedge into; that is backwards. The wedge is the space between the two *inflated* bodies, and it
-  // exists for any pair under 2 × BODY_R apart, which is exactly `CORRIDOR`.
+// LAMP_CLEAR = CORRIDOR (2·BODY_R): two discs with no daylight form an inescapable crease.
   const LAMP_CLEAR = CORRIDOR;
-  // A wider bar was tried for post-against-post pairs (`2·(MOUTH + BODY_R)`, the mouth the scan judges
-  // a seam by) and it is the wrong instrument: measured on the build it dropped two of the hub plaza's
-  // four ring lights, moved a gate lamp 1.5 m off its axis, and opened one pocket the previous build
-  // did not have, because a refusal is a hole in a run. The ring's own pitch is where the hub's wedges
-  // came from, and that is set from `MOUTH` at the layout site, where the geometry being laid out is
-  // known — see the hub's lamp ring below.
+// Wider post-vs-post bar (2·(MOUTH+BODY_R)) rejected: dropped ring lights, opened pockets.
   const lampDrum = (x, z, s, ry) => {
     const [ox, w, d] = LAMP_BASE, c = Math.cos(ry), si = Math.sin(ry);
     return discLayout(w * s, d * s, x + ox * s * c, z - ox * s * si, ry);
   };
-  // A pole the rover cannot see coming is worse than a pole that is missing, so a lamp is drawn only
-  // where its drum actually fits: clear of every carriageway, and clear of everything already
-  // standing. This catches the two placements that were always wrong but invisible — a street lamp
-  // at an intersection, whose 8.2 m shoulder offset is the crossing lane, and a plaza lamp on the
-  // hub's lamp ring, which swept straight through the building line's hangars.
+// lampFits: lamp drawn only if its drum clears streets and tightestAgainst ≥ LAMP_CLEAR.
   const lampFits = (x, z, s, ry) => {
     for (const o of lampDrum(x, z, s, ry)) {
       if (streetEncroach(o.x, o.z, o.r) > 0) return false;
@@ -826,14 +547,7 @@ export async function buildBase(scene, quality) {
     }
     return true;
   };
-  // Where a lamp's slot is taken it slides along its own run rather than being dropped: an avenue
-  // with a 50 m hole where one post refused to fit is a worse defect than a post 3 m down the kerb,
-  // and the alternative — a pole standing inside another structure's clearance — is the defect this
-  // whole pass exists to end.
-  // Of the places that fit, the *widest* is chosen. Taking the first fit is what put the hub's two
-  // east ring posts 4.61 m apart (0.70 m of hull daylight, pinned on the driven census) when the
-  // candidate 1 m the other way held the 6.67 m beat the ring was laid for: a slide is a search, and
-  // a search that stops at the first answer is not choosing, it is accepting.
+// putLamp: if blocked, slides ±0.5..2 m along run choosing widest gap; refuses if none.
   const drumGap = (x, z, s, ry) => {
     let worst = Infinity;
     for (const o of lampDrum(x, z, s, ry))
@@ -844,11 +558,7 @@ export async function buildBase(scene, quality) {
   const putLamp = (id, x, z, s, ry, along = null) => {
     if (!lampFits(x, z, s, ry)) {
       let found = null, best = -Infinity;
-      // Capped at 2 m, which is an eighth of the avenue's own post spacing: a slide that long is still
-      // the same rhythm on the kerb, and a longer one is a different post standing somewhere else. The
-      // first version of this allowed 8 m and moved a south-street lamp 5.5 m, which parked it dead
-      // centre in the spaceport gate's drive-through lane — clear of every collider, wrong in the
-      // picture, and the reason the cap is a number rather than a comment.
+// Slide capped at 2 m (1/8 avenue pitch): 8 m moved a lamp into the gate lane.
       if (along) {
         for (let n = 1; n <= 4; n++)
           for (const t of n % 2 ? [n * 0.5, -n * 0.5] : [-n * 0.5, n * 0.5]) {
@@ -863,8 +573,7 @@ export async function buildBase(scene, quality) {
     }
     const post = put('lamp', x, z, s, ry, 0);
     post.updateMatrixWorld(true);
-    // Use the lens centre from the actual exported fixture. A height offset
-    // keeps the little halo on the lit face of the reflector housing.
+// lens centre from exported fixture: point.y = lens.min.y − 0.115.
     const lens = new THREE.Box3();
     post.traverse(o => {
       if (o.material?.name === 'light_warm') lens.expandByObject(o);
@@ -878,13 +587,7 @@ export async function buildBase(scene, quality) {
     lot(id, x + ox * s * c, z - ox * s * si, w * s, d * s, ry);
     return true;
   };
-  // ── satellites are sited by the rule the audit judges, where they are committed ──
-  // A district's small furniture is the side of a seam that can move, so it asks for the nearest
-  // ground that holds `CORRIDOR` against everything already standing and off the carriageway, and its
-  // mesh, footing and collider are then built at that answer — one object moved, so the collider stays
-  // the geometry it was measured from rather than a second guess typed after it.
-  // The carriageway is a blocker like any other disc, and it gets the same answer: the way out of it
-  // is off the lane, perpendicular to the centreline it is standing in.
+// small furniture sited by siteClear (nearest ground holding CORRIDOR, off carriageway).
   const offStreet = (x, z) => {
     let best = null, bd = Infinity;
     for (const s of STREETS) {
@@ -896,16 +599,14 @@ export async function buildBase(scene, quality) {
     }
     return best;
   };
-  // 判据测量：null = 净空；否则给出去向 escape + 最严重的一处违规（量、类型、肇事盘）。
-  // escape 仍是"第一块违规盘"给出的旧向量，接受/拒绝的比较也与旧代码逐字相同 ——
-  // 违规量只是顺路采样，不参与任何一次取舍，所以这条改动对落位结果是 byte-level 等价的。
+// corridorBreak: null = clear; else { escape, violation, rule, by }; escape from first offending disc.
   const corridorBreak = (x, z, w, d, ry, need = CORRIDOR) => {
     let escape = null, worst = null;
     const note = (v, rule, by) => { if (!worst || v > worst.violation) worst = { violation: v, rule, by }; };
     for (const p of discLayout(w, d, x, z, ry)) {
       const s = streetEncroach(p.x, p.z, p.r);
       if (s > 0) {
-        // the disc that is in the way names the way out of it —— 第一次违规决定去向，和旧实现一样
+// 第一次违规决定去向，与旧实现一致。
         if (!escape) escape = offStreet(p.x, p.z);
         let sid = '?', bd = Infinity;
         for (const t of STREETS) {
@@ -925,27 +626,23 @@ export async function buildBase(scene, quality) {
     }
     return escape ? { escape, ...worst } : null;
   };
-  // 落空点名用的账本：`auditPlan()` 以 `misses` 上账，主页面经 main.js 的 `plan` 调试口读出。
+// siteMisses ledger → auditPlan().misses (exposed via main.js plan).
   const siteMisses = [];
-  // `who` 只用于点名上报，绝不参与判据；缺省点到当前区。
+// who 仅用于点名，不参与判据；缺省为当前区。
   const siteClear = (x, z, w, d, ry = 0, reach = 9, need = CORRIDOR, who = null) => {
     const { at, miss } = siteWalk(x, z, reach, (cx, cz) => corridorBreak(cx, cz, w, d, ry, need));
     if (miss) siteMisses.push(siteMissEntry(x, z, miss, need, reach,
       who || ZONE, need === MOUTH_GAP ? 'MOUTH_GAP' : need === CORRIDOR ? 'CORRIDOR' : 'custom'));
     return at;
   };
-  // the same, for an asset authored in real metres (the hero set): `s` is the absolute scale
+// putClear: same for real-metre hero assets (s = absolute scale).
   const putClear = (name, x, z, ry, s = 1, id, reach = 9) => {
     const b = footOf(name);
     const [cx, cz] = siteClear(x, z, b.w * s, b.d * s, ry || 0, reach);
     putSolid(name, cx, cz, s, ry, id);
     return id;
   };
-  // A pipe run is laid by its own length. Two segments 6 m apart of a model that is 3.15 m long is
-  // not a pipeline, it is isolated culverts parked on the apron, and once they carry collision a
-  // player bumps into the gaps between them. So the run is divided into as many segments as its
-  // length needs, each turned to face the next, and all of them share the host structure's id: the
-  // joints are one rigid object, and the audit is right to read them that way.
+// pipeRun: touching segments (k = max(1, round(dist/len))), all sharing host id.
   const pipeRun = (id, x0, z0, x1, z1, sc, from = 0) => {
     const b = footOf('pipe_straight'), s = S * sc, len = b.d * s;
     const dx = x1 - x0, dz = z1 - z0, dist = Math.hypot(dx, dz);
@@ -957,22 +654,15 @@ export async function buildBase(scene, quality) {
     }
     return k;
   };
-  // place a model on ground that holds the corridor, and give it the collision its geometry occupies
+// kClear: k-scale variant of putClear.
   const kClear = (name, x, z, ry, sc = 1, id, reach = 9) => {
     const b = footOf(name), s = S * sc;
     const [cx, cz] = siteClear(x, z, b.w * s, b.d * s, ry || 0, reach);
     putSolid(name, cx, cz, s, ry, id);
     return id;
   };
-  // ─── thin furniture is sited against the mouth, not the corridor ───
-  // `CORRIDOR` is 2 × BODY_R, so a pair of props that clears it leaves the hull no daylight at all, and
-  // a pair of 0.4 m drums standing 4.3 m apart is then a crease a rover can drive into and cannot turn
-  // inside. That is not hypothetical: the hub plaza's barrels, its crew and its lamp ring measured as
-  // 8 of the 10 stances the driven census pinned there (2026-09-25), and neither the audit's same-family
-  // exemption nor the seam census's `root(a) !== root(b)` rule can see them, because the two walls of
-  // those creases belong to one drawn object each. Small furniture is the side of that seam that can
-  // move, so it is walked out to ground that holds `MOUTH` of hull daylight — moved, not refused: a
-  // refusal leaves a hole in a run, which the hub's light ring showed is the worse defect.
+// MOUTH_GAP = 2·(MOUTH + BODY_R): thin furniture walked to ground holding MOUTH hull daylight;
+// moved rather than refused (refusal leaves a hole in a run).
   const MOUTH_GAP = 2 * (MOUTH + BODY_R);
   const putMouth = (name, x, z, s, ry, dy = -0.05, reach = 14) => {
     const b = footOf(name);
@@ -982,26 +672,16 @@ export async function buildBase(scene, quality) {
   };
   const kMouth = (name, x, z, ry, sc = 1, dy = -0.05) =>
     putMouth(name, x, z, S * sc, ry, dy);
-  // A gantry portal is four stanchions carrying a girder. The bay under it is driveable ground, so
-  // the collision is the feet and nothing else — a disc on the centre would wall off the very space
-  // the portal is built to enclose, and one oversized disc per foot eats 3.2 m of daylight each.
+// GANTRY_FEET: portal bay is driveable; collision only at 4 feet.
   const GANTRY_FEET = [[-5.6, -1.9], [5.6, -1.9], [-5.6, 1.9], [5.6, 1.9]];
-  // The two end bays, measured off the export rather than typed: everything that stands between the
-  // ground and the rover's roof at either end of the span. `GANTRY_FEET` gave each corner a
-  // 1.5 × 1.5 m disc, but the asset carries a cast end rack — measured at x 5.03..6.75, z ±3.05,
-  // y up to 0.99 on both ends — so a metre of concrete stood in the player's path at every portal in
-  // the base while the collision map knew only about the posts. The band between the two ends stays
-  // open ground, which is the whole point of a portal.
+// GANTRY_ENDS [[±5.89, 0, 1.72, 6.10]]: end racks measured from export (y up to 0.99); middle stays open.
   const GANTRY_ENDS = [[5.89, 0, 1.72, 6.10], [-5.89, 0, 1.72, 6.10]];
   const portal = (id, x, z, s, ry) => {
     beginProp(id);
     put('gantry_service', x, z, s, ry, 0);
     endProp({ legs: GANTRY_ENDS.map(([a, b, w, d]) => [a * s, b * s, w * s, d * s]), at: [x, z], ry });
   };
-  // A carried prop stands on another prop's measured box instead of on the island. Both numbers the
-  // bridge crane needs come out of the two files: the scale puts the bridge ends on the portal's own
-  // column line, and the elevation brings the bridge crown level with the portal crown. A typed `dy`
-  // would be a 12 m span hung on a guess — the same failure the footing work removed for buildings.
+// carryOnPortal: scale from portal column line, elevation from host box top (no typed dy).
   const carryOnPortal = (id, name, hostName, x, z, s, ry) => {
     const host = new THREE.Box3().setFromObject(models[hostName]);
     const cr = new THREE.Box3().setFromObject(models[name]);
@@ -1010,14 +690,11 @@ export async function buildBase(scene, quality) {
     const top = heightAt(x, z) + host.max.y * s;
     beginProp(id);
     put(name, x, z, cs, ry, 0, top - cr.max.y * cs);
-    // No ground discs: the hook block is the crane's lowest geometry and it stays above the rover's
-    // own roof, while the host portal already owns the feet. `legs: []` closes the scope without
-    // inventing a collider — a disc under a bridge you drive through is a wall, not a collision.
+// carryOnPortal legs: [] — hook stays above rover roof; portal owns the feet.
     endProp({ legs: [], at: [x, z], ry });
   };
   const beginProp = id => { CUR = new THREE.Group(); CUR.name = id; G.add(CUR); return CUR; };
-  // opts: w/d/ry override the measurement; legs [[dx,dz,w,d],...] replaces it entirely (a prop you
-  // drive under or between); platform makes the whole footprint driveable deck instead of a wall.
+// endProp opts: w/d/ry override measurement; legs [[dx,dz,w,d],...] replaces it; platform = driveable deck.
   const endProp = (opts = {}) => {
     const id = CUR.name;
     const b = measured();
@@ -1029,8 +706,7 @@ export async function buildBase(scene, quality) {
       }
       lots.push({ id: `${ZONE}:${id}`, x: cx, z: cz, w: +(b.max.x - b.min.x).toFixed(1), d: +(b.max.z - b.min.z).toFixed(1) });
     } else if (opts.legs) {
-      // legs are given in the prop's own local metres, so an open portal can be authored as
-      // "its four stanchions" wherever it stands instead of re-solving the rotation per call site
+// legs are in prop-local metres, rotated by opts.ry around opts.at.
       const ox = opts.at ? opts.at[0] : 0, oz = opts.at ? opts.at[1] : 0;
       const c = Math.cos(opts.ry || 0), si = Math.sin(opts.ry || 0);
       for (const [i, [dx, dz, w, d]] of opts.legs.entries())
@@ -1046,9 +722,7 @@ export async function buildBase(scene, quality) {
     CUR = G;
     return id;
   };
-  // The report the old layout could not produce: which districts touch each other, which ones are
-  // standing in a carriageway, and how much of the drawn geometry is actually collision-bearing.
-  // `rim` is the one measurement `audit` structurally cannot make — see sealCheck in plan.js.
+// auditPlan(): audit() + counts, zones, rimReport, padAudit, siteMisses.
   let rimReport = null;
   const auditPlan = () => {
     const a = audit(colliders.filter(c => c.floor === undefined)
@@ -1060,14 +734,10 @@ export async function buildBase(scene, quality) {
   const infoZones = [];
   const sparkPoints = [];
   const beacons = [];
-  // One fitting, five sites. A site buys these in a box of twelve, so the base places the same
-  // The exported beacon assembly is placed at whatever scale its host needs. `y` is where the
-  // original drum's centre sat, so sinking the kit by 0.31·s keeps the authored lens at the height
-  // used by the surrounding layout.
+// beaconAt: clone beacon_kit (scale s, sink 0.31·s), tagScope, push lens node to beacons.
   const beaconAt = (x, y, z, s) => {
     const kit = models.beacon_kit;
-    // A missing authored beacon is a load error. Leaving the site empty is preferable to
-    // silently drawing a featureless cylinder that reads as unfinished scenery.
+// Missing beacon_kit returns silently (prefer empty site over unfinished cylinder).
     if (!kit) return;
     const g = cloneModel(kit);
     g.position.set(x, y - 0.31 * s, z);
@@ -1077,10 +747,7 @@ export async function buildBase(scene, quality) {
     if (lens) return beacons.push(lens);
     g.traverse(o => { if (o.isMesh && /beacon_lens/.test(o.material?.name || '')) beacons.push(o); });
   };
-  // The rest of the kit: delineators, cones, a pit cover, a docking cradle, a stub mast and the
-  // pad's floodlights. One clone per placement, aimed by yaw, and the caller reads a named node
-  // back out of the clone when it needs an anchor that is not the origin (`kitNode`) — which is how
-  // the flood lamps hand the beam rig a lens position that cannot drift from the housing.
+// kitAt/kitNode: clone named site_kit node by yaw; tagScope kit:<name>@x,z.
   const kitNode = (name) => models.site_kit?.getObjectByName(name);
   const kitAt = (name, x, y, z, ry = 0) => {
     const src = kitNode(name);
@@ -1088,29 +755,12 @@ export async function buildBase(scene, quality) {
     const g = cloneModel(src);
     g.position.set(x, y, z);
     g.rotation.y = ry;
-    // Same reason as `put`: a cradle or a stub mast laid straight on the island is a rigid object the
-    // audit has to be able to name, and `loose89` is not a name anyone can go and look at.
+// Same reason as put: tagScope names the clone for the audit.
     G.add(tagScope(g, `kit:${name}@${x.toFixed(1)},${z.toFixed(1)}`));
     return g;
   };
-  // ─── the CC0 pipe kit, laid one section per ground sample ───
-  // `pipe_kit` is Poly Haven's `modular_industrial_pipes_01` (CC0, 12 340 triangles, authored in real
-  // metres) with both of its texture sets pulled into the base palette: the pack ships at hue 62.2°
-  // and 21.3°, the band every other fitting sits in is 25-40°, and
-  // tools/retint_modular_industrial_pipes_01.py is what moves it there without touching a vertex.
-  // It replaces the fourteen hand-drawn `box()` sections on the seven tap→pad feed runs.
-  //
-  // What the asset does not remove is why those were sections at all. Each module's node transform
-  // still carries its slot on the pack's packing sheet (`pipe02` at local y −0.025, `pipe01` at
-  // x +0.40), so `pipeModule` strips that and hands back a clone placed on its own centre; `ductRun`
-  // then seats every section on the chord between its own two height reads. One rigid span from tap
-  // to pad floats in the air where the ground falls away between the two graded bases, and the
-  // comment at the old loop said so — a fixed-length model has to answer the same need, it just
-  // answers it with flanges instead of boxes.
-  // Calibre read off the POSITION accessor of `pipe02`, not off a preview: its authored box is
-  // ⌀0.208 × 0.206 m, so the one scale factor below puts a ⌀0.32 m pipe where the 0.52 × 0.19 m
-  // flat-pack duct used to be — narrower across, because a duct that wide was only ever wide
-  // because a box has to fake a silhouette, and a pipe does not.
+// CC0 pipe kit (Poly Haven modular_industrial_pipes_01, 12 340 tris, real metres; retint via tools/retint_modular_industrial_pipes_01.py).
+// pipeModule strips packing-sheet slot offsets; PIPE_K 1.55 puts ⌀0.32 m pipe (pipe02 authored ⌀0.208) per ground sample.
   const PIPE_K = 1.55;
   const pipeModule = short => {
     const src = models.pipe_kit?.getObjectByName(`modular_industrial_pipes_01_${short}`);
@@ -1121,8 +771,7 @@ export async function buildBase(scene, quality) {
     const bb = m.geometry.boundingBox;
     return { m, len: bb.max.y - bb.min.y };   // every module is authored along its own +Y
   };
-  // Lay one run down a host group's local +Z, from `from` to `to` metres out of the host's origin.
-  // The host is yawed but never pitched, so one ground read per section end is the whole slope.
+// ductRun: lay sections along host local +Z from `from` to `to`, one ground sample per end.
   const ductRun = (host, from, to) => {
     const capA = pipeModule('pipe05'), capB = pipeModule('pipe07'), straight = pipeModule('pipe02');
     if (!straight) return 0;
@@ -1132,8 +781,7 @@ export async function buildBase(scene, quality) {
       const h0 = ground(z0), h1 = ground(z1), dz = z1 - z0, dy = h1 - h0;
       const o = mod.m;
       o.position.set(0, (h0 + h1) / 2 - host.position.y, (z0 + z1) / 2);
-      // three composes T·R·S, so a rotation about X carries the module's +Y onto the chord; reading
-      // that angle as atan2(run, rise) is the chord itself, and a flat section lands on π/2.
+// three T·R·S: rotation.x = atan2(dz, dy) carries module +Y onto chord; flat → π/2.
       o.rotation.x = Math.atan2(dz, dy);
       o.scale.set(PIPE_K, Math.hypot(dz, dy) / mod.len, PIPE_K);
       o.traverse(shade);
@@ -1142,8 +790,7 @@ export async function buildBase(scene, quality) {
     const la = capA ? capA.len * PIPE_K : 0, lb = capB ? capB.len * PIPE_K : 0;
     const inner = (to - from) - la - lb;
     if (!capA || !capB || inner <= 0.1) { seg(straight, from, to); return 1; }
-    // `n` snaps to the nearest whole straight, so a leftover module is stretched by at most half its
-    // own length and the joints still close exactly at both ends.
+// n = max(1, round(inner/(straight.len·PIPE_K))); each straight stretches ≤ half its length.
     const n = Math.max(1, Math.round(inner / (straight.len * PIPE_K))), each = inner / n;
     let z = from;
     seg(capA, z, z + la); z += la;
@@ -1157,34 +804,19 @@ export async function buildBase(scene, quality) {
   const teleports = [];
   const padAudit = [];
   let showBeams = null;
-  // The two bodies of the launch stack, filled where the stack is placed. See the LAUNCH district.
+// launchRig/shipGroup filled by LAUNCH district.
   let launchRig = null;
   let shipGroup = null;
 
   const zoneY = (zz) => heightAt(zz.pos[0], zz.pos[1]);
 
-  // ══════════ HUB — plaza, arch gate, flagpole, teleport ══════════
+// ══════════ HUB — plaza, arch gate, flagpole, teleport ══════════
   {
     const [hx, hz] = ZONES.hub.pos;
     ZONE = 'hub';
     const deckBox = (o) => { o.updateMatrixWorld(true); return new THREE.Box3().setFromObject(o); };
     {
-      // A 24 m blank slab in the middle of the player's arrival shot was the loudest "nothing has
-      // been modelled here" in the base. A plaza is paved: inset panels with shadowed seams, a
-      // landing disc, a hazard ring and flush studs that light up at night.
-      // A plaza is ground, and ground is the one thing the site pass has to be able to see. The slab
-      // used to be laid straight onto the natural sand with the usual −0.05, and since it is 0.66 m
-      // thick it stood as a raised dais that claims no footing: measured 2026-09-26 its lid drew at
-      // y 1.21 while `heightAt` and the terrain mesh both read 0.60 under it. That single missing
-      // datum produced both of the hub's last two pinned seams and the wrong picture behind them —
-      // the tap's 6.5 m footing was sited *through* the dais (deck 0.60, so the substation's lower
-      // 0.61 m is inside a wall), the flag mast's boot likewise, and the slab's twelve perimeter
-      // discs walled the plaza into an island whose interior the deadlock census nevertheless kept
-      // choosing stances in, because a 2D oracle cannot tell a room from a courtyard.
-      // So the slab now takes a graded footing like every building in the base and is seated with its
-      // lid on that deck. Flush paving is also what the collision pass then owes it: a rim face whose
-      // top is at grade is under the 0.46 m ride height, so `solidify` skips the whole unit and the
-      // ground the player can drive on and the ground the physics can drive on are the same 13 m.
+// Plaza slab gets a graded footing, lid on deck (old dais measured y 1.21 vs 0.60); flush paving skipped by solidify.
       const slab = k('platform_large', hx, hz, 0, 1.9);
       const laid = deckBox(slab);
       const thick = laid.max.y - laid.min.y;
@@ -1194,16 +826,13 @@ export async function buildBase(scene, quality) {
       const top = bb.max.y, x0 = bb.min.x + 0.55, x1 = bb.max.x - 0.55;
       const z0 = bb.min.z + 0.55, z1 = bb.max.z - 0.55;
       const cw = (x1 - x0) / 6, cd = (z1 - z0) / 6;
-      // One authored 20 m plate instead of thirty-six boxes: broomed concrete sawn into
-      // quarter-metre slabs at its expansion joints, a kerb around the rim, the landing
-      // disc raised on its hazard ring, and the apron studs ground flush with the deck.
+// One authored 20 m hub_plaza plate instead of 36 boxes; scaled to slab width + 1.1.
       const pave = cloneModel(models.hub_plaza);
       pave.scale.setScalar((x1 - x0 + 1.1) / 20);
       pave.position.set(hx, top, hz);
       pave.traverse(shade);
       G.add(pave);
-      // A landing disc is marked, not painted one flat colour: a painted "H", a threshold band and
-      // the four corner markings a pilot actually lines up against.
+// Landing disc: canvas ring + "H" + corner marks, CircleGeometry(3.48, 48) at top + 0.196.
       {
         const mark = new THREE.MeshStandardMaterial({
           map: (() => {
@@ -1228,9 +857,7 @@ export async function buildBase(scene, quality) {
           transparent: true, depthWrite: false, roughness: 0.88, metalness: 0,
           polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
         });
-        // RETAINED RUNTIME PRIMITIVE — the deck's painted stamp: a level plate (rotation.x = −π/2) at
-        // the plaza lid + 0.196 m, polygonOffset −3, `noMerge`, no collider, whose entire content is the
-        // canvas ring and "H" — geometry the GLB of the paving underneath cannot carry.
+// RETAINED RUNTIME PRIMITIVE — deck stamp decal (canvas ring/H): polygonOffset −3, noMerge, no collider.
         const disc = new THREE.Mesh(new THREE.CircleGeometry(3.48, 48), mark);
         disc.rotation.x = -Math.PI / 2;
         disc.position.set(hx, top + 0.196, hz);
@@ -1238,35 +865,18 @@ export async function buildBase(scene, quality) {
         G.add(disc);
       }
     }
-    // Two raised decks framed the plaza with nothing on them, so this tried to give them a comms
-    // mast, a feeder pillar, a stair and ground gear. Measured against the plan it does not fit:
-    // the plaza already owns seven ring structures, the gate's four legs, the watch deck, the hub
-    // tap and the flag mast, and the only mirrored pair of lots left inside the building line is on
-    // the spawn axis. Twelve collider pairs came out overlapping. The ring is the skyline; the
-    // plaza keeps its drivable ground, and the service deck that carries the pillar is built at
-    // launch instead, where the ground is spare.
-    // Spaceport Gate 01 spans the south approach, i.e. the first thing in frame at spawn. The Blender
-    // `arch` pack wrapped both legs in an emissive cyan skin and hung the name in front of them on a
-    // DoubleSide plane, so from the approach it read as a hologram: two glowing poles, a ghost board,
-    // and the letters mirrored backwards behind themselves. A gate is the heaviest structure on an
-    // airfield, so it is built as one — jointed pylons carrying a box-girder beam with the sign
-    // painted on both faces.
+// Service quad removed (no legal bay on plaza ring; 12 collider overlaps) — built at launch instead.
+// Spaceport Gate 01: spaceport_gate.glb (pylons, box girder, catwalk) + canvas lettering on both faces (FrontSide, never mirrored).
     {
       beginProp('spaceport-gate');
       const gx = hx, gz = hz - 13.5;
       const gy = heightAt(gx, gz);
       const beamY = gy + 0.78 + 4 * 2.35;
-      // One authored asset: jointed precast pylons with their bolt bands, a box girder with
-      // chords, verticals, soffit joists and a recessed service panel, a railed catwalk, the
-      // lane light channels set into rebates, and the beam-top kit.
       const gate = cloneModel(models.spaceport_gate);
       gate.position.set(gx, gy, gz);
       gate.traverse(shade);
       G.add(gate);
       {
-        // The name is the one part of a gate that has to be legible rather than built, so the
-        // boards are modelled and the lettering stays a painted canvas — mounted on both faces,
-        // each single-sided, so it is never mirrored.
         const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 200;
         const g = cv.getContext('2d');
         g.fillStyle = '#26241f'; g.fillRect(0, 0, 1024, 200);
@@ -1284,31 +894,18 @@ export async function buildBase(scene, quality) {
           roughness: 0.52, metalness: 0.08, side: THREE.FrontSide,
         });
         for (const sgn of [-1, 1]) {
-          // RETAINED RUNTIME PRIMITIVE — the lettering, not the board: `spaceport_gate.glb` supplies the
-          // beam and both mounting faces, and this is the painted canvas that bolts to them (FrontSide,
-          // one per face so the name is never mirrored, emissive from the same texture at 0.42). Baking
-          // "RED STARBASE" into a mesh would put the text where the texture already is.
+// RETAINED RUNTIME PRIMITIVE — lettering planes (12.6×1.86 m, emissiveMap 0.42), one per face; text stays canvas.
           const p = new THREE.Mesh(new THREE.PlaneGeometry(12.6, 1.86), face);
           p.position.set(gx, beamY + 1.4, gz + sgn * 1.34);
           p.rotation.y = sgn > 0 ? 0 : Math.PI;
           p.castShadow = false; p.receiveShadow = true; G.add(p);
         }
       }
-      // s=1.3 keeps the optic where the old red ball was (lens ⌀0.39 vs the ball's ⌀0.42) and just
-      // adds the mount, sink and shade around it. `beaconAt` hands back the lens, so the light show
-      // keeps blinking the optic only — not the metalwork behind it.
+// beaconAt(gx+9.6, beamY+6.4, gz, 1.3): lens ⌀0.39 matches old red ball ⌀0.42; only optic blinks.
       beaconAt(gx + 9.6, beamY + 6.4, gz, 1.3);
     }
     endProp({ legs: [[hx - 8.1, hz - 13.5, 4.3, 3.6], [hx + 8.1, hz - 13.5, 4.3, 3.6]] });
-    // The pack's `rail` is a flat painted panel: edge-on to a moving camera it vanished, face-on it
-    // read as a lane stripe trowelled onto the sand. A barrier has three depths of silhouette —
-    // kerb, lower tube, top tube — and posts to interrupt it, so it survives every viewpoint.
-    //
-    // Both runs are instantiated from the two nodes of one Blender kit (tools/blender/
-    // build_barriers.py) into a single group that is deliberately not a `put()` template root, so
-    // the merge pass bakes all eighteen modules into one batch per material instead of eighteen
-    // draws each. Placement stays here because it is the terrain sampling that has to follow the
-    // dune; the geometry is what was missing.
+// gate-barrier-run: 18 barrier_kit post/bay clones (tools/blender/build_barriers.py) in one group (merged to one batch/material), seated per post height.
     const barRun = new THREE.Group();
     barRun.name = 'gate-barrier-run';
     G.add(barRun);
@@ -1326,8 +923,7 @@ export async function buildBase(scene, quality) {
       for (let i = 0; i < zs.length - 1; i++) {
         const len = zs[i + 1] - zs[i];
         const z = (zs[i] + zs[i + 1]) * 0.5;
-        // seat each segment on its own two posts rather than the run's chord, or the dune curve
-        // floats the kerb in air at one end and buries it at the other
+// each bay tilted between its two posts (atan2(dy, len)); no dune float/bury.
         const tilt = Math.atan2(ys[i] - ys[i + 1], len);
         const b = cloneModel(barBay);
         b.position.set(bx, (ys[i] + ys[i + 1]) * 0.5, z);
@@ -1337,27 +933,15 @@ export async function buildBase(scene, quality) {
       }
     };
     barrier(hx - 5.2); barrier(hx + 5.2);
-    // Each barrier is the kerb of its own gate leg, so it carries that leg's collision id: audited
-    // as a separate prop it reported a −1.7 m crease with the plinth, and a crease inside one
-    // structure is not a trap, it is a corner.
+// barriers carry gate leg ids spaceport-gate#0/#1 (own-structure crease is not a trap).
     lot('spaceport-gate#0', hx - 5.2, hz - 16.68, 0.36, 8.7);
     lot('spaceport-gate#1', hx + 5.2, hz - 16.68, 0.36, 8.7);
-    // flag mast — one Blender asset (tools/blender/build_flagmast.py): bolted boot, winch, cleat,
-    // sectional tube with flanges, sheave truck, halyard and rings. A tapered cylinder with a
-    // sphere on top could not carry any of that, and at 8 m the mast is the tallest thing in the
-    // plaza, so its silhouette is read from every district.
+// flag_mast — one Blender asset (tools/blender/build_flagmast.py); 8 m, tallest plaza silhouette.
     const mastY = heightAt(hx + 5.5, hz + 4);
     put('flag_mast', hx + 5.5, hz + 4, 1, 0, 0);
     {
-      // The panel itself is solved, not drawn: `tools/blender/build_flag_cloth.py` holds the hoist
-      // edge on the halyard, lets gravity and a wind field run, and freezes the frame whose
-      // silhouette carries the window's own mean angle. That is where the catenary droop, the
-      // creases from the hoist corners and the wavelength that changes across the field come from —
-      // none of which a plane and a sine in a loop can produce. What stays here is the printed
-      // face: the insignia, the stitched hem, the hoist sleeve and the sun-bleached folds, attached
-      // to the loaded material the way the telemetry board's live face reaches its screen mesh.
-      // Weave is neither modelled nor forged: at the plaza's nearest vantage a 1.6 mm thread is
-      // well under a pixel, so a weave field would rasterise to noise.
+// Flag cloth solved in tools/blender/build_flag_cloth.py (gravity+wind frozen frame: droop/creases/wavelength);
+// face texture (insignia, hem, hoist sleeve, sun-bleach) applied to loaded material; weave under a pixel, omitted.
       const flagTex = (() => {
         const cv = document.createElement('canvas');
         cv.width = 460; cv.height = 270;
@@ -1404,15 +988,8 @@ export async function buildBase(scene, quality) {
         t.colorSpace = THREE.SRGBColorSpace;
         return t;
       })();
-      // Rigged by the corner the halyard leaves the sheave at, which is the asset's own origin:
-      // `flag_cloth` opts out of recentring in assets.js because a flag hangs from that point, not
-      // from the middle of its box. It is the same datum the quad was hung at — that plane put its
-      // *centre* at (hx + 6.85, mastY + 6.35), so its hoist-top corner stood at (hx + 5.70,
-      // mastY + 7.025), 0.20 m off the pole axis where the mast's rings are threaded. The solved
-      // sheet hangs 6.02 deg off horizontal with its leech averaging 1.879 m downwind of that line
-      // and its farthest hem point 2.089 m (`CLOTH exported` / `CLOTH blender x`, run 10), so the
-      // banner's outer edge lands 0.21 m inboard of where the flat quad's did. That is the catenary
-      // being paid for: the quad's bottom edge was straight because nothing had pulled on it.
+// flag_cloth origin = halyard corner (opts out of recentring); hoist-top (hx+5.70, mastY+7.025), 0.20 m off pole axis.
+// Solved sheet hangs 6.02°, leech 1.879 m, farthest hem 2.089 m (CLOTH run 10).
       const flag = put('flag_cloth', hx + 5.70, hz + 4, 1, 0, 0, mastY + 7.025);
       flag.traverse((o) => {
         if (!o.isMesh) return;
@@ -1422,30 +999,13 @@ export async function buildBase(scene, quality) {
         }
       });
     }
-    // The pad is authored where the siting pass would put it, not merely where it looks right, and the
-    // reason is a dependency: the lamp ring below sites its bearings against this pad's keep-out, and a
-    // pad that moves after the ring is dressed invalidates every bearing the ring chose. Measured
-    // 2026-09-26: authored at (−8.5, +11) the siting pass moved it 2.0 m to (−6.77, +9.98) because the
-    // authored spot encroached a carriageway, and the ring had already spent its north-west bearing on
-    // the old position — which is how a lamp drum came to stand 3.08 m from the pad's rim hardware.
+// hub pad authored at siting-pass spot (−6.77, +9.98, s 1.25): ring bearings measured against its keep-out first.
     putDeck('teleport_pad', hx - 6.77, hz + 9.98, 1.25, 0, -0.08);
     teleports.push({ key: 'hub', name: ZONES.hub.name, x: hx - 6.77, z: hz + 9.98 });
-    // The plaza's service quad used to be drawn here with no collider at all, so the rover drove
-    // through it. Giving it the collision its body actually has made it a 3.5 × 3.7 m object, and
-    // there is no bay on the plaza's own ring that holds the corridor: sited at (10, 1) it came to
-    // 2.83 m from the flag mast, at (19, -6) 1.56 m from a transformer ring, and a 16 m search found
-    // nothing legal either. The plaza keeps its flag, its gate and its machines; the vehicles live
-    // in the district built for them.
-    // A flag mast is a 16 cm pole. Wrapping it in an r=0.8 disc meant the plaza had an invisible
-    // metre-wide column nobody could see, in the exact line the player drives to reach the pad.
-    // The rectangle now is the asset's own ground-level extent measured from its bounding box: the
-    // 0.50 m boot plus the winch and crank that overhang its flag-side rim, which is why the centre
-    // sits 30 mm off the pole axis rather than on it.
+// service quad removed (no corridor legal); flagmast lot = measured ground extent 0.55×0.49 centred 30 mm off 16 cm pole axis.
     lot('flagmast', hx + 5.53, hz + 4, 0.55, 0.49);
     {
-      // The shaded street fronts replace the two warehouse shells,
-      // spare gantry and duplicate generators. They are placed before
-      // street furniture so every later lamp can yield to a storefront.
+// FRONTAGES street fronts graded & placed before furniture (later lamps yield to storefronts).
       const levels = {};
       for (const spec of FRONTAGES) {
         ZONE = spec.zone;
@@ -1456,81 +1016,41 @@ export async function buildBase(scene, quality) {
         building.position.set(x,y,z);
         building.rotation.y = yaw;
         G.add(tagScope(building,name));
-        // Include the recessed airlocks and projecting coolant sockets in
-        // the footprint. The elevated awnings never meet the cab.
+// include recessed airlocks/coolant sockets in footprint (depth 5.85 ice / 5.46 others; awnings clear).
         const depth = name === 'ice' ? 5.85 : 5.46;
         const dx = Math.sin(yaw), dz = Math.cos(yaw);
         const nose = name === 'ice' ? .16 : 0;
         lot(name,x+nose*dx,z+nose*dz,width+.09,depth,yaw,depth/2+.14);
-        // Bake a pool of light into the paving below the transom.
+// pool of light under transom
         lampSources.push(new THREE.Vector3(x+dx*2.65,y+3.46,z+dz*2.65));
       }
       ZONE = 'hub';
       const skywalk = connectPlaza(models.sol_districts, levels);
       G.add(tagScope(skywalk, 'skywalk'));
-      // The underside lights cover the passage, leaving its mouth clear.
+// underside passage light
       lampSources.push(skywalk.localToWorld(new THREE.Vector3(0,-.07,.84)));
-      // An ungated lamp ring dropped a post dead-centre in the carriageway, i.e. directly in the
-      // rover's path at spawn. Same south exclusion as the structures, plus two lamps squared up on
-      // the barrier ends so the approach reads as an avenue rather than a gap in the ring.
-      // The lamp ring used to share its radius with the machine ring: both at 13.8 m, so every post
-      // stood inside a 2-2.9 m disc's clearance and the avenue of lights the plaza was designed
-      // around could not be built at all once the drum had to hold CORRIDOR. Two rings on one radius
-      // is the mistake, not the corridor. The lights move inside, to the brim of the paved core, and
-      // the machines keep the outer ring they were already reading as their own edge.
-      // Closed as a ring, six posts on a 7 m brim turn the plaza's core into a carousel of aisles:
-      // the scan found a 15-20 m blind run between the fifth lamp and the spaceport gate's own leg.
-      // Open as an arc across the north side, the same lights frame the heart of the plaza and leave
-      // every approach lane unobstructed. Four, not five: the fifth stood at (-5.9, -4.1), and 12.6 m
-      // due south of it is the spaceport gate's own west leg, which together with a street lamp made a
-      // 15 m blind run the scan reports as a trap.
-      // Post pitch is set by the mouth the rover needs, not by the rhythm of the arc. Two drums of r
-      // LAMP_R standing `c` apart leave `c − 2·LAMP_R` of raw gap, and physics holds the hull's centre
-      // BODY_R off each face, so the channel through the crease is `c − 2·(LAMP_R + BODY_R)` wide — and
-      // `scan()` files that crease as a seam unless it is at least 2·MOUTH across. The ring used to be
-      // laid at 0.20·π on a 7 m brim: a 4.33 m chord, 3.27 m of raw gap, which clears `CORRIDOR` by
-      // 0.07 m and leaves the hull 0.03 m of daylight. The driven census (2026-09-25,
-      // tools/cdp-seam-drive.mjs only=hub) pinned 11 of the hub's 13 stances on these creases; the
-      // same arithmetic is what the leak cordon's ten stakes died of.
-      // The bearings are then chosen, not enumerated. `putLamp` slides a refused post along its own
-      // run, and a slide can only see what is standing when it runs — so a post could open its gap to
-      // the machines and close it on the next lamp, which is not committed yet. Measured: the
-      // widest-gap slide moved the east post 1 m and took its crease from 4.61 m to 3.77 m. So the beat
-      // is enforced here against every bearing already taken (which makes it order-independent: a later
-      // post cannot come closer than the beat to an earlier one either), and the slide is switched off.
+// Hub lamp ring: arc BRIM 7 m, ARC 0.03π–0.97π, 4 posts at PITCH = 2·(MOUTH+BODY_R)+2·LAMP_R;
+// bearings chosen greedily against taken drum centres (order-independent), pad keep-out PAD_KEEP = 3.15+0.43+2·BODY_R+LAMP_R;
+// gate lamps outboard at ±10.5, z −19.5; no lamp in south lane.
       const LAMP_R = Math.hypot(LAMP_BASE[1], LAMP_BASE[2]) / 2 * 1.25;
       const BRIM = 7, ARC0 = 0.03 * Math.PI, ARC1 = 0.97 * Math.PI;
       const PITCH = 2 * (MOUTH + BODY_R) + 2 * LAMP_R;
-      // The pad's keep-out is measured from its rim hardware, not from its centre. At 1.25 scale the
-      // emitter posts of `teleport_pad` stand 3.00 and 3.03 m off the hub pad's centre — matching
-      // `PAD_POST_RING · s` — and its third post reads 3.15 m out with a disc of r 0.43 instead of
-      // 0.11, i.e. that one swallowed a second piece of rim hardware in the measurement pass (task
-      // #94). Both numbers are the hub's own: read out of the built scene on 2026-09-26 at (−6.8, 13.0),
-      // (−9.4, 8.4) and (−3.9, 8.7). The old test asked only that a drum land 5.4 m from the pad
-      // *centre*, which is 0.9 m less than the reach of the pad's own rim ring once physics pads it by
-      // BODY_R; a drum that passed it still stood 3.08 m from that post, and with the plaza's corner
-      // needle 3.37 m beyond that the three faces bound at once and the 3.2 m hull has nowhere to
-      // turn. The driven census pinned stance (−6.3, 8.2) on exactly that tripod. Below is the same
-      // both-bind arithmetic the census uses, solved for the drum.
+// Pad rim measured 3.00/3.03 m (PAD_POST_RING·s); PAD_RIM 3.15, PAD_POST 0.43 from built scene.
       const hubPad = teleports.find(t => t.key === 'hub');
       const PAD_RIM = 3.15, PAD_POST = 0.43;
       const PAD_KEEP = PAD_RIM + PAD_POST + 2 * BODY_R + LAMP_R;
       const chosen = [];
       for (let i = 0; i < 4; i++) {
         let pick = null;
-        // ±2° steps out to ±27° of arc — 3.3 m, the most that is still the same rhythm on the brim.
+// ±0.035 rad steps out to ±13 (≈±27° / 3.3 m) around ideal bearing.
         for (let n = 0; n <= 13 && pick === null; n++)
           for (const sgn of n ? [1, -1] : [0]) {
             const a = ARC0 + i * (ARC1 - ARC0) / 3 + sgn * n * 0.035;
             if (a < ARC0 - 1e-9 || a > ARC1 + 1e-9) continue;
             const lx = hx + Math.cos(a) * BRIM, lz = hz + Math.sin(a) * BRIM;
-            // Fast-travel nodes keep their own clear envelope: no drum may stand inside the pad's
-            // rim ring once both discs are padded by the hull's half-width.
+// fast-travel keep-out: no drum within PAD_KEEP of hub pad.
             if (hubPad && Math.hypot(lx - hubPad.x, lz - hubPad.z) < PAD_KEEP) continue;
-            // The beat is measured between drum centres, not between the sites on the brim: a drum is
-            // set 0.114·s off its model origin along its own face, and at 1.25 scale that offset is
-            // enough to turn a 6.67 m site chord into a 6.48 m drum pair — 1.14 m of daylight against
-            // the 1.2 the rule asks for, which is the whole margin this rule exists to hold.
+// beat checked between drum centres (0.114·s offset makes a 6.67 m site chord a 6.48 m drum pair).
             const here = lampDrum(lx, lz, 1.25, a)[0];
             if (chosen.some(c => Math.hypot(c.x - here.x, c.z - here.z) + 1e-9 < PITCH)) continue;
             if (!lampFits(lx, lz, 1.25, a)) continue;
@@ -1541,12 +1061,10 @@ export async function buildBase(scene, quality) {
         putLamp(`lamp-ring-${i}`, pick[0], pick[1], 1.25, pick[2], null);
       }
       for (const sgn of [-1, 1]) {
-        // Outboard of the gate's own legs, not between them: the pylons' discs reach to x 6.66 and a
-        // drum needs 3.73 m past that, which is where a driver's eye lands on the lamps anyway — the
-        // pair frames the portal from outside instead of standing in its opening.
+// gate lamps outboard of pylons (x ±10.5, z −19.5).
         putLamp(`gate-lamp-${sgn}`, hx + sgn * 10.5, hz - 19.5, 1.15, sgn > 0 ? -1.57 : 1.57, [sgn, 0]);
       }
-      // Keep a pedestrian by the square, with a clear approach to the pad.
+// pedestrian astronaut near pad (Mouth clear).
       putMouth('astronaut', hx + 3, hz + 6, 1, 2.4, -0.02);   // the Blender EMU: 1.85 m, real metres
     }
     infoZones.push({
@@ -1556,25 +1074,16 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ LAUNCH — pad, tower, starship & rocket stack ══════════
+// ══════════ LAUNCH — pad, tower, starship & rocket stack ══════════
   {
     const [px, pz] = ZONES.launch.pos;
     const [ox, oz] = ZONES.hub.pos;                // the plaza the pad's feeder pillar feeds
     ZONE = 'launch';
-    // The GLB launch mount below is the only deck beneath the booster.
+// GLB launch mount is the only deck beneath the booster.
     {
-      // The apron's second platform was a 2.8 m plinth with nothing on it and no collider, so the
-      // rover drove straight through a solid-looking structure and the deck framed the pad for free.
-      // It is the stand for the pad's comms mast and the feeder pillar that drops conduit into it:
-      // 1.4 m of clearance off the dust the booster kicks up, and line of sight over the tower.
-      // Sited by search rather than by eye. The deck's collider is one 2 m disc, so its whole
-      // footprint must hold the 3.2 m corridor clear of everything the district already owns; the
-      // first try sat 0.7 m *inside* the umbilical portal's north foot, and every position between
-      // here and the pad is taken by that foot. This is the nearest point on the apron that clears
-      // every collider and encroaches no road: 3.8 m to that foot, measured.
+// feeder-stand: platform_low (s 0.8) at (px+18, pz+7), deckTopY raycast; nearest spot clearing umbilical north foot 3.8 m.
       const [sx, sz] = [px + 18, pz + 7], ss = 0.8;
-      // The deck's walking surface, surveyed — not its bounding box. The max.y of the box is the top
-      // of the tallest thing welded to the platform, which on a railed deck sits well over the floor.
+// deckTopY: raycast from above centre down (Box3 max.y is railing top).
       const deckTopY = (o) => {
         o.updateMatrixWorld(true);
         const b = new THREE.Box3().setFromObject(o);
@@ -1589,45 +1098,29 @@ export async function buildBase(scene, quality) {
       const pl = k('platform_low', sx, sz, dr, ss);
       const floorY = deckTopY(pl);
       const onDeck = (name, dx, dz, s, ry) => {
-        // Seated on the surveyed deck level, not on a `dy` constant: `dy` is an offset from the
-        // terrain under that one item's own footprint, and the pad apron is not flat.
+// onDeck seats on surveyed floorY, not dy.
         const x = sx + dx * Math.cos(dr) + dz * Math.sin(dr);
         const z = sz - dx * Math.sin(dr) + dz * Math.cos(dr);
         return put(name, x, z, s, ry, floorY - heightAt(x, z));
       };
       onDeck('machine_wireless', -0.4, 0.25, S * 0.45, dr - 0.4);
-      // The pillar is a Blender asset: a hinged door with a three-point latch, tilted louvres on the
-      // flanks and back, a pitched rain roof over a drip edge, glands and a strapped conduit out of
-      // its foot, all grouted onto a cast plinth. It used to be one `box()` the same 0.7 × 0.5 m —
-      // which read as a drawing of a cabinet's silhouette, not the cabinet.
+// feeder_pillar cloned onto floorY, yawed at plaza (+π for exporter +Y→−Z).
       const [plx, plz] = [sx + 0.85 * Math.cos(dr) - 0.65 * Math.sin(dr),
                           sz - 0.85 * Math.sin(dr) - 0.65 * Math.cos(dr)];
       const pillar = cloneModel(models.feeder_pillar);
       pillar.position.set(plx, floorY, plz);              // its datum is the deck it grouts onto
-      // Aimed back at the plaza it feeds, so the latch, warning tile and nameplate read from the
-      // approach the rover comes in on. The `+ PI` is the exporter turning the authored +Y face
-      // into app -Z.
+// +π: exporter turns authored +Y face into app −Z (same as hazard_sign).
       pillar.rotation.y = Math.atan2(ox - plx, oz - plz) + Math.PI;
       pillar.traverse(shade);
       CUR.add(pillar);
       const df = footOf('platform_low');
       endProp({ w: df.w * S * ss, d: df.d * S * ss, x: sx, z: sz, ry: dr });
     }
-    // A 33 m disc of injection-moulded white plastic was the brightest surface in the scene and it
-    // filled the entire driving view. A launch deck is concrete over steel mat: dusty grey-brown.
-    // Two colours in the packs do not exist outdoors on Mars: a saturated safety-yellow and a
-    // bright cool injection-moulded white. Both are the loudest "kit prop" in any frame — the
-    // yellow was the only thing on the island brighter than the sky, and the white is why the
-    // machines, corridors and rails read as plastic rather than built structures. Marking paint
-    // fades to ochre inside a season of dust and moulded plastic scuffs to a matte grey-brown, so
-    // that is what they are now. The emissive guard is what keeps the hero lamps lit: their accents
-    // carry a real emissive term and are the base's night lighting, not a surface colour.
+// Pack colour pass: yellow → ochre 0.21/0.152/0.078; white/plastic → dusty grey-brown (deck darker); emissives untouched.
     for (const [mname, root] of Object.entries(models)) {
       if (!root || /^(starship_stack|sol_tower|sol_districts|crew_rover|optimus_bot|watch_deck|spaceport_gate|hub_plaza|reactor_tap|lox_stand|roadster|crystal|rover|lamp|habitat_dome|greenhouse|cryo_tank|lander|teleport_pad|beacon_kit)$/.test(mname)) continue;
       const deck = /^platform_/.test(mname);
-      // A pipe elbow weathered to flat matte pale grey lost the one thing that says "manufactured":
-      // a specular streak along its length. Outdoors it read as a 4 m cream boulder sitting in the
-      // player's path. Enamel-coated steel is darker and much glossier than the dust around it.
+// pipes: enamel steel 0.235/0.232/0.222, roughness 0.44, metalness 0.58.
       const pipe = /^pipe_/.test(mname);
       root.traverse(o => {
         if (!o.isMesh) return;
@@ -1645,22 +1138,13 @@ export async function buildBase(scene, quality) {
         }
       });
     }
-    // ── The mount's perimeter marker: a channel cast into the deck, not a tube laid on it ──
+// Launch mount perimeter marker: channel cast into deck (RingGeometry arcs trimmed to footing clear arcs).
     const py = zoneY(ZONES.launch);
-    // The strongback's footing is declared here, ahead of the deck furniture that has to dodge it,
-    // because the channel's termination and the flood ring are both solved from this rectangle.
-    // Repeating the four numbers at the tower is how the two would drift apart.
+// Strongback footing TW=11.40, TD=3.81 at (px−11, pz), RING_R=9.5; declared before furniture.
     const TW = 11.40, TD = 3.81, tx = px - 11, tz = pz;
     const RING_R = 9.5;
-    // What the old one was, measured rather than guessed: a ⌀0.14 torus at py + 0.045 spans y
-    // 0.575–0.715 over a deck `surfaceAt` reports level at exactly 0.6 for all 720 bearings. So it was
-    // not floating — it was 90 mm of round tube standing on top of a flat slab, drawing a hard shadow
-    // band across the pad, and running straight through the strongback's footing for 23.2° of arc.
-    // Pad edge lighting is poured in, not laid on: a cast frame set into the slab with a short diffuser
-    // face standing out of it, and it stops where a foundation stops it. Per span that is two meshes —
-    // the flat frame (the flush-decal case of the primitive rule) and the 60 mm emitter face above it.
-    // Neither has volume to float or interior to shadow, and nothing samples the terrain, because the pad
-    // deck they sit on is itself level by construction.
+// Ring: cast frame 0.20 m wide at py+0.010 (flat RingGeometry arcs) + 0.060 m emitter kerb (CylinderGeometry arc)
+// at py+0.040; arcs cut where strongback footing crosses (ARC_INSET 0.10/RING_R).
     const ringClearArcs = () => {
       const N = 2880;
       const inside = i => {
@@ -1668,8 +1152,7 @@ export async function buildBase(scene, quality) {
         return Math.abs(px + Math.cos(a) * RING_R - tx) < TW / 2 &&
                Math.abs(pz + Math.sin(a) * RING_R - tz) < TD / 2;
       };
-      // Rotate the scan to start on a transition, so one footing straddling 0 rad still resolves as a
-      // single gap instead of two arcs that meet at the north bearing.
+// scan starts on a transition so a footing straddling 0 rad resolves as one gap.
       let from = -1;
       for (let i = 0; i < N; i++) if (inside(i) !== inside(i - 1)) { from = i; break; }
       if (from < 0) return inside(0) ? [] : [{ a0: 0, a1: Math.PI * 2 }];
@@ -1683,85 +1166,49 @@ export async function buildBase(scene, quality) {
       if (run) arcs.push(run);
       return arcs;
     };
-    // Inset each end by half the frame's own width. The solved arc stops where the circle *crosses*
-    // the footing's outline, so its last vertices sit on that line and a 0.2 m band left untrimmed
-    // would poke 30 mm into the concrete it is supposed to stop against.
+// ARC_INSET = 0.10/RING_R trims half frame width from each arc end.
     const ARC_INSET = 0.10 / RING_R;
     const arcs = ringClearArcs()
       .map(({ a0, a1 }) => ({ a0: a0 + ARC_INSET, a1: a1 - ARC_INSET }))
       .filter(({ a0, a1 }) => a1 - a0 > 0);
     const channelMat = M.dark.clone();
     const lensMat = M.cyanLight.clone();
-    // The tube's own colours were the tell: albedo 0x8fd8e8 is a brighter cool surface than anything
-    // on the deck by day, and emissive 0x2f9fbf has no red term at all, so the whole circuit drew as
-    // one hue. A recessed marker is dust-covered marking glass in a cast frame — desaturated, and it
-    // carries its colour in the emissive only. The clone keeps `cyanLight`'s userData.dimDay 0.10, so
-    // the day/night drive stays in the same place as the deck lamps'.
+// lensMat clone: color 0x8b938e, emissive 0x4a8ba1; keeps dimDay 0.10; DoubleSide (inside view); heroLights + lightStrips.
     lensMat.color.setHex(0x8b938e); lensMat.emissive.setHex(0x4a8ba1);
-    // The mount interior is drivable too, and an open cylinder has no back face — without this the
-    // circuit would vanish the moment the rover stands inside it, which is where the pad is used.
     lensMat.side = THREE.DoubleSide;
     heroLights.push(lensMat);   // a clone escapes the deck-lamp registration; put it back
     lightStrips.push(lensMat);  // and keep it in the ship's light show, which strobes the pad's strips
     for (const { a0, a1 } of arcs) {
       const span = a1 - a0;
-      // One segment per half metre of run, so a 28 m arc is as smooth as the full circle it replaced.
+// one segment per 0.5 m of arc (min 6).
       const segs = Math.max(6, Math.round(span * RING_R / 0.5));
-      // `RingGeometry` fans out from +x toward +y in its own plane; tipping it by π/2 about x makes the
-      // theta angle the world's atan2(z, x), which is the angle `a` is measured in throughout here.
+// RingGeometry fans from +x toward +y; rotation.x=π/2 maps theta to atan2(z, x).
       const band = (width, y, mat) => {
-        // RETAINED RUNTIME PRIMITIVE — a painted arc, 200 mm wide and 10 mm above the deck: the segment
-        // count is derived from the span it is handed (`segs` above, one per half metre of run), so the
-        // mesh is a function of where the lamp ring sits, not a shape; and being coplanar with the pad
-        // it has no profile, no interior and nothing to cast.
+// RETAINED RUNTIME PRIMITIVE — painted arc band (RingGeometry, 200 mm wide, 10 mm above deck, segs runtime-derived); coplanar, no volume.
         const b = new THREE.Mesh(new THREE.RingGeometry(RING_R - width / 2, RING_R + width / 2, segs, 1, a0, span), mat);
         b.rotation.x = Math.PI / 2; b.position.set(px, y, pz); G.add(b);
       };
-      // 10 mm of cast frame proud of the slab, and the emitter standing 60 mm out of its middle.
-      // The emitter cannot be a second flat band: measured at the vantage a player actually has, the
-      // sight line from eye 1.55 m to the near point of the ring descends at 5.7°, so a ribbon lying
-      // in the deck projects width·sinθ·(px/rad)/distance — a 55 mm glass face 9.5 m out is 0.39 px
-      // on an 800 px column, and the night frame came back with the whole circuit invisible even at
-      // the full 1.92 drive. Vertical extent is the only thing a grazing view can catch, which is why
-      // this is a diffuser *face* and why the tube it replaces read so loudly at 140 mm of silhouette.
-      // 60 mm of it, on top of the frame, in the primitive case the rule allows: a ground-hugging
-      // fitting with no volume to sculpt, no interior to float, and nothing to sample the terrain.
+// Frame 10 mm proud + emitter face 60 mm (grazing sight line 5.7°: flat ribbon at 9.5 m is 0.39 px);
+// RETAINED RUNTIME PRIMITIVE — kerb CylinderGeometry open arc (segs runtime, θ mirrored).
       band(0.20, py + 0.010, channelMat);
-      // `CylinderGeometry` walks its angle as (sin θ, cos θ) while every bearing here is (cos a, sin a),
-      // so the arc is handed over mirrored rather than by rotating the mesh — no constant `ry` fixes a
-      // change of handedness. θ = π/2 − a, so a runs a0…a1 as θ runs π/2 − a1…π/2 − a0.
-      // RETAINED RUNTIME PRIMITIVE — a 60 mm kerb standing 40 mm proud of the deck, cut to an arc the
-      // siting pass only knows at run time (`segs` from the measured span, θ handed over mirrored so the
-      // bearing matches every other angle in this file). An asset could not be re-cut per site.
+// CylinderGeometry angle is (sinθ, cosθ), bearings are (cos a, sin a): θ = π/2 − a (a0..a1 → π/2−a1..π/2−a0).
       const kerb = new THREE.Mesh(
         new THREE.CylinderGeometry(RING_R, RING_R, 0.060, segs, 1, true, Math.PI / 2 - a1, span), lensMat);
       kerb.position.set(px, py + 0.040, pz); G.add(kerb);
     }
-    // Every lens position is handed to `fx/beams.js` as the only honest anchor a pad shaft has: a
-    // beam that starts at a lamp is lit by that lamp, and one that starts at a hand-typed coordinate
-    // next to the pad is the two 44 m cones this replaced — which floated 11 m off the axis with
-    // nothing under them.
+// Flood lens positions from cloned flood_lens nodes (fallback [rx, py+0.18, rz]) feed beams.js.
     const floods = [];
-    // The pitch the 24-lamp circuit was laid out at (2πR/24 = 2.49 m), now walked along the clear arcs
-    // rather than the whole circle. Foundations displace luminaires; that is why the count follows the
-    // available arc instead of the lamp's own geometry being buried in one — one of the old twenty-four
-    // stood at the strongback's footing, and this circuit drops it and keeps the spacing.
+// FLOOD_PITCH = 2π·RING_R/24 = 2.49 m; n = max(1, round(span·R/FLOOD_PITCH)); inset half pitch.
     const FLOOD_PITCH = 2 * Math.PI * RING_R / 24;
     for (const { a0, a1 } of arcs) {
       const span = a1 - a0;
       const n = Math.max(1, Math.round(span * RING_R / FLOOD_PITCH));
-      // Inset by half a pitch at both ends, so no housing sits on a footing curb.
       for (let i = 0; i < n; i++) {
         const a = a0 + (i + 0.5) / n * span;
         const rx = px + Math.cos(a) * RING_R, rz = pz + Math.sin(a) * RING_R;
-        // The kit's lens faces its own local +z, so aiming that at the pad axis takes π/2 − θ, not θ.
-        // Yaw and bearing are one conversion apart here, which is what keeps the shafts' `axisR` on the
-        // ring radius the beam rig checks them against.
+// kit lens faces local +z; aiming at pad axis takes ry = π/2 − a.
         const ry = Math.PI / 2 - a;
-        // Two boxes used to be the lamp: a dark slab and a smaller one in the ring's own material
-        // above it. The fixture now has a housing with fins, a yoke it tilts on and a glass face —
-        // and the anchor the beam rig needs is read back out of the clone's `flood_lens` node, so it
-        // cannot drift from the housing the way the hand-typed +0.18 did.
+// lamp = kitAt('flood', rx, py, rz, ry); beam anchor from flood_lens node (fallback py+0.18).
         const fl = kitAt('flood', rx, py, rz, ry);
         const lens = fl?.getObjectByName('flood_lens');
         if (lens) {
@@ -1775,21 +1222,12 @@ export async function buildBase(scene, quality) {
       }
     }
 
-    // Flight-space origin is the underside of the lowest bell. The
-    // fixed launch table, gantry and articulated arms share a world
-    // datum on the concrete, 13 metres below the vehicle.
+// SHIP_H=121, SHIP_R=4.5, STAGE_H=71; flight origin = underside of lowest bell; concrete datum 13 m below vehicle.
     const SHIP_H = 121, SHIP_R = 4.5, STAGE_H = 71;
     const ship = new THREE.Group();
     const stack = cloneModel(models['starship_stack']);
     stack.traverse(shade);
-    // The two vehicles the export was authored as. Mated, both sit at their authored offset and the
-    // silhouette is the asset itself; from staging onward each carries its own motion, which is the
-    // only reason the launch can show a ship pulling away from a booster instead of a decal sliding
-    // up a cylinder. A stack that lost its body nodes is a stale asset, so this fails loudly — a
-    // silent fallback would let the sequence "work" while nothing separates.
-    // Spelled `upper` here rather than `ship`: this file already has a `ship`, and it is the pad
-    // mount that holds the whole stack. The GLB node keeps its authored name `ship` — that is the
-    // Starship stage; `base.shipGroup` is the thing it rides on.
+// stack nodes booster/ship must exist (throw otherwise); `upper` = node 'ship'; base.shipGroup is the pad mount.
     const booster = stack.getObjectByName('booster');
     const upper = stack.getObjectByName('ship');
     if (!booster || !upper) {
@@ -1800,13 +1238,10 @@ export async function buildBase(scene, quality) {
     templateRoots.add(ship);
     launchRig = { stack, mount: ship, booster, upper,
       pad: [px, py, pz], y: py, h: SHIP_H, r: SHIP_R, seam: STAGE_H, engines: STACK_ENGINES, floods,
-      // The separation animation moves each body off its rest offset. Reading those offsets now,
-      // before anything has touched them, is the only way to know what "mated" was; hardcoding zero
-      // would silently re-derive the whole 121 m stack's stance from an assumption.
+// rest: booster/upper rest offsets cloned before any animation.
       rest: { booster: booster.position.clone(), upper: upper.position.clone() } };
     G.add(ship); shipGroup = ship;
-    // At rover height the swept outline is the launch table's base.
-    // Its six piers flare outward only above the driving envelope.
+// rover-height swept outline = launch table base r 4.52; piers flare above.
     colliders.push({ x: px, z: pz, r: 4.52, prop: `${ZONE}:starship`, zone: ZONE });
     lots.push({ id: `${ZONE}:starship`, x: px, z: pz, w: 9.04, d: 9.04 });
     grade('chopstick-tower', tx, tz, TW, TD);
@@ -1814,91 +1249,41 @@ export async function buildBase(scene, quality) {
     lot('chopstick-tower', tx - 0.572, tz - 0.168, 10.14, 3.48, 0, 2);
     bindTower(launchRig, tower);
 
-    // support gantries + FATO tanks around the pad
+// support gantries + FATO tanks around the pad
     {
       const sx = px + 6, sz = pz - 12, sy = heightAt(sx, sz);
-      // A kit scaffold frame standing over empty ground was the last bare prop on the pad. This is
-      // the pad's LOX stand instead: a bundled cryo drum on its saddles inside a four-leg cage with
-      // a guard ring, its manhole and relief valve, and a transfer line slung out of the bund on
-      // clamps, running over two lattice trestles bolted to grade, and landing on a distribution
-      // manifold on its own concrete pad short of the mount — the pad's umbilicals take it from there.
+// lox_stand at (px+6, pz−12): cryo drum in 4-leg cage, bund, transfer line with 2 trestles + terminal manifold.
       put('lox_stand', sx, sz, 1, 0, 0);
-      // The bund is a poured saucer, and it is the widest thing the stand puts on the ground: measured
-      // off the export, `bund` reaches 1.709 m and `bund_lip` 1.715 m, the cage's own leg feet land at
-      // 1.327 m inside it, and the one thing that overhangs the concrete is the relief valve on the
-      // drum's top at 1.729 m. `coverDiscs` circumscribes a rectangle to half its diagonal, so a round
-      // pour has to be authored as the square whose diagonal *is* its diameter: a 2.45 m side yields
-      // the 1.732 m drum that holds the valve with 3 mm to spare. The 3.5 × 3.5 lot this replaces read
-      // the saucer's ⌀ as a square edge and then circumscribed that, which spent the diagonal twice
-      // and parked a 0.75 m invisible wall in the ring all the way around the concrete.
+// lox-stand lot 2.45²: coverDiscs circumscribes to half-diagonal → 1.732 m holds bund 1.715 m / relief valve 1.729 m (was 3.5²).
       lot('lox-stand', sx, sz, 2.45, 2.45);
-      // The drum crate is body-height solid, so it takes the same ruling as every other drum group in
-      // the world (pad-drums, drum-crate, lubricant-drums): sized off the model's own measured
-      // footprint, not a constant. All four moved off the Kenney `barrels` striped box — a 0.55 m
-      // crate printed with four black bands, which was the last piece of programmer art at body size
-      // anywhere in the base — to `drum_crate.glb`, the welded skid built in tools/blender/build_crate.py.
-      // As `k()` this one carried no collider at all and the rover drove straight through a crate of
-      // cryo drums. Its centre used to be solved by hand against the bund at
-      // `LAMP_CLEAR` = 0.3 m; that bar has since become the audit's `CORRIDOR`, which no offset this
-      // side of the light ring can satisfy by arithmetic, so the crate asks for its ground instead —
-      // bounded to 4 m because it belongs to this pipe run and must not wander off the pad.
-      // Colliders follow the line's height, not its extent — the same ruling that keeps `lamp.glb`'s
-      // cross-arm wall-less (see LAMP_BASE). The band a drum has to cover is set by the vehicle, not
-      // by a person standing in the apron: parked on this pad with the suspension settled, the rover
-      // measures 2.63 m from wheel to camera mast and tops out 2.72 m above the grade it stands on
-      // (read off `phys.groundY` at the stand, the mid-span and the terminal, which all return 0.60 —
-      // the apron is one flat pour). So a span below that is something the mast shears rather than
-      // something it drives under. Measured off the export, the transfer line's lowest vertex outside
-      // the bund sits at 3.945 m over the same datum, which leaves 1.2 m of clearance with the rover
-      // parked directly under the sagged middle, so the ground beneath the bridge really is open and
-      // a disc there would be a wall on nothing. Only the three things that stand *in* the apron get
-      // discs: two trestle foot plates and the terminal pad, all sized off the export instead of off
-      // the builder's own constants. The plates are 0.34 m squares and circumscribe to 0.24 m, and
-      // the widest member of either lattice — a leg foot at the plate — reaches 0.224 m, so one drum
-      // owns the whole tower. The pad is 1.15 m and circumscribes to 0.813 m, and everything stacked
-      // on it, manifold gauge dial included, reaches 0.812 m.
-      // That the trestles *carry* the span rather than standing next to it is the same class of claim
-      // and gets the same treatment — measured off the export, not off the builder's intent. The line's
-      // underside at the two tower centres is 4.118 and 3.945; the saddle bands run 4.121-4.176 and
-      // 3.897-3.952 and the clamp bands 4.206-4.296 and 3.982-4.072, so the two bracket the pipe's own
-      // circumference instead of stopping under it. The towers' topmost hoop band, at 3.673 and 3.450,
-      // clears the line by 0.445 and 0.495 m, so a lattice built up to its hoops would be scenery;
-      // what holds the span is the four legs, which run unbroken from the 0.000-0.090 foot plate to
-      // 4.206 and 3.983 at the clamps. The invariant that checks all of it: no
-      // vertex from 0.15 m up to the rover's own 2.72 m ceiling may sit outside these four discs, and
-      // it reports 0 — where the drum's relief valve at 1.729 m is the tightest case and the guard
-      // ring, at 2.240 m out but 3.010 m up, is the one thing the sweep clears *because* it is above
-      // the ceiling. Run it half a metre higher, to 3.27 m, and those four braces are the only
-      // strays it finds (192 vertices, no other node), which is the reading that says the band's top
-      // has to be the vehicle and not a round number. All three keep the
-      // stand's own prop id, so the audit reads them as one structure and never asks a drum to hold
-      // corridor distance from its own pipe.
+// lox drum_crate (putClear s=1, reach 4): measured drum_crate.glb (tools/blender/build_crate.py) footprint; 3 trestle feet + terminal discs (0.34²→r0.24, pad 1.15→r0.813).
+// transfer line lowest vertex 3.945 m > rover 2.72 m mast ceiling, so ground under span stays open (no disc).
+// lot ids keep lox-stand#n (same prop as stand).
       for (const [n, dx, dz, side] of [[1, -0.71, 1.42, 0.34], [2, -1.42, 2.83, 0.34],
                                        [3, -2.55, 5.10, 1.15]])
         lot(`lox-stand#${n}`, sx + dx, sz + dz, side, side);
-      // Sited after the trestle feet exist rather than before them: placement order is clearance
-      // order, and the crate's nearest neighbour on this pad is the terminal drum the line ends on.
+// crate sited after trestle feet exist (placement order = clearance order).
       putClear('drum_crate', sx - 3.5, sz + 0.9, 0.5, 1, 'lox-drums', 4);
       sparkPoints.push({ x: sx, y: sy + 2.4, z: sz, rate: 0.22 });
     }
     kSolid('machine_generatorLarge', px - 8, pz - 10, 1.9, 0.35, 'pad-diesel');
-    // The lamp housings at the launch perimeter carry the pad display.
+// pad show beams (5 × 56 m)
     showBeams = new THREE.Group();
     showBeams.position.set(px, py, pz);
     for (let i = 0; i < 5; i++) {
       const a = i / 5 * Math.PI * 2 + 0.6;
       const bm = new THREE.Mesh(UNIT_BEAM, shaftMaterial([0x8fd4ff, 0xffb066, 0xc79cff, 0x8fffe0, 0xff9ab0][i], 0, 0.15));
-      // `UNIT_BEAM` is a unit shaft: metres go in through the scale, y = length, x/z = tip radius.
+// UNIT_BEAM unit shaft: scale (tipR, length, tipR).
       bm.scale.set(3.9, 56, 3.9);
       bm.position.set(Math.cos(a) * 13.5, 0.72, Math.sin(a) * 13.5);
       bm.rotation.z = -Math.cos(a) * 0.14;
       bm.rotation.x = Math.sin(a) * 0.14;
-      // The VS pushes the far end of the column sideways past the geometry's own bounding sphere.
+// frustumCulled=false: VS bends shaft past bounding sphere.
       bm.frustumCulled = false;
       showBeams.add(bm); showBeamMats.push(bm.material);
     }
     G.add(showBeams);
-    // teleport pad, clear of the blast ring
+// teleport pad clear of blast ring
     putDeck('teleport_pad', px + 4, pz + 17, 1.1, 0, -0.08);
     teleports.push({ key: 'launch', name: ZONES.launch.name, x: px + 4, z: pz + 17 });
 
@@ -1910,21 +1295,14 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ HABITAT — two dwelling domes, a glasshouse, one real corridor ══════════
+// ══════════ HABITAT — two dwelling domes, a glasshouse, one real corridor ══════════
   {
     const [vx, vz] = ZONES.habitat.pos;
     ZONE = 'habitat';
-    // A corridor can only bolt to a hatch, so this district is sited from the doors its models
-    // actually have. tools/door_bearing.py measures each shipped GLB: `ax` is the bearing the
-    // modelled door faces in the asset's own frame, `face` how far its flange stands out from the
-    // footprint centre recentre() puts at the origin. One equation then places a hull — aim the
-    // hatch at the corridor (`ry = β − ax`) and drop the origin back along that bearing until the
-    // flange lands on the corridor's end cap. The block used to rotate by eye and fit rectangles,
-    // so all three joints met blank wall, and a four-hull tree asked six door-uses of three doors.
+// DOOR { dome:{ax:0,face:4.84}, glass:{ax:π/2,face:5.46} } from shipped GLB (tools/door_bearing.py):
+// hatch at ry = β − ax, origin dropped back face·s so flange lands on corridor cap. CAP = 2.75, SPINE = vz − 8.
     const DOOR = {
-      // Re-measured on the rebuilt asset: the porch frame face stands at +Z 4.890 and the door
-      // leaf itself at 4.700, so the flange is set 50 mm inside the frame it bolts to. The old
-      // 5.07 came from the previous shell, whose porch was 370 mm deeper.
+// face re-measured on rebuilt asset: porch frame +Z 4.890, door leaf 4.700 (50 mm inset); old 5.07 was previous shell.
       dome:  { ax: 0,           face: 4.84 },   // airlock porch: yellow door and steps, on +Z
       glass: { ax: Math.PI / 2, face: 5.46 },   // people door in the +X gable; -X is the air handler
     };
@@ -1934,23 +1312,15 @@ export async function buildBase(scene, quality) {
       const d = DOOR[key];
       putSolid(name, cx - Math.sin(β) * d.face * s, cz - Math.cos(β) * d.face * s, s, β - d.ax, id);
     };
-    // One airtight volume, not three props touching: glasshouse, link and dwelling dome A are
-    // bolted door to door and carry one collision id, so the audit reads the joints as seams the
-    // rover cannot be pinched in. Both flanges bury 50 mm into their frames on purpose.
+// hab-module: hab_link + greenhouse + dome A share one collider id (joints are same-structure seams).
     putSolid('hab_link', vx, SPINE, 1, Math.PI / 2, 'hab-module');
     hatch('glass', 'greenhouse', vx - CAP, SPINE, Math.PI / 2, 1.25, 'hab-module');
     hatch('dome', 'habitat_dome', vx + CAP, SPINE, -Math.PI / 2, 1.1, 'hab-module');
-    // Dome B has its own airlock, so its crew walk down those steps rather than through a tunnel —
-    // facing south puts the lit porch and the steps at the corner the avenue delivers a rover to,
-    // instead of into a neighbour's wall.
+// dome B: own airlock, faces south (π) toward avenue.
     putSolid('habitat_dome', vx + 13.5, vz + 14, 0.9, Math.PI, 'hab-domeB');
-    // hangar_roundA is an octagonal drum with no hatch anywhere on it, and measuring it is what
-    // dethroned it from MODULE A: a settlement does not park a 15 m windowless drum on its frontage
-    // and call it living space. It is the yard's dry store and LOX drum now, at the back of the
-    // block where that is exactly what belongs.
+// hangar_roundA (no hatch, 15 m drum) = dry store/LOX drum at back of block, s = S·1.3.
     const drum = { x: vx - 8, z: vz + 14, s: S * 1.3 };
-    // The drum is a 15 m structure, so it is moved the few metres the rampart asks for rather than
-    // re-sited: `siteClear` searches outwards and takes the nearest legal ground.
+// drum sited by siteClear (reach 5) — nearest legal ground.
     {
       const b = footOf('hangar_roundA'), s = drum.s;
       const [hx2, hz2] = siteClear(drum.x, drum.z, b.w * s, b.d * s, 0, 5);
@@ -1958,18 +1328,13 @@ export async function buildBase(scene, quality) {
       putSolid('hangar_roundA', hx2, hz2, s, 0, 'hab-drum');
       drum.top = new THREE.Box3().setFromObject(CUR.children.at(-1)).max.y;
     }
-    // Yard life, all of it in the courtyard the two rows leave open and none of it on a disc, so the
-    // crew read as a settlement's people rather than props standing in a wall.
+// yard life: stairs (roof hatch), astronaut, pad — clear of colliders.
     k('stairs', drum.x + 5.2, drum.z - 4.2, Math.PI / 2);   // the drum's only way to its roof hatch
     put('astronaut', vx + 6, vz + 3, 1, -0.9, -0.02);
     putDeck('teleport_pad', vx + 16, vz + 2, 1.05, 0, -0.08);
     teleports.push({ key: 'habitat', name: ZONES.habitat.name, x: vx + 16, z: vz + 2 });
 
-    // The night-side marker the autopilot aims at. It used to be one flat-ended cylinder argued
-    // into staying a primitive because "it has to be sampled from terrain, which no exported GLB
-    // can be" — but the terrain sampling is the caller's `vy`, and the asset never had to know
-    // about it; what the primitive could not do is be a light: no heat sink, no shade hood, no
-    // bolt circle, no conduit. Ø0.70 m at the drum roof, the biggest of the five.
+// beaconAt drum roof (s 1.6, Ø0.70 m) — night-side autopilot marker.
     beaconAt(drum.x, drum.top + 0.31 * 1.6, drum.z, 1.6);
     infoZones.push({
       key: 'habitat', pos: [vx, vz], r: 28, tag: 'SETTLEMENT · MODULE A-D',
@@ -1978,56 +1343,31 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ INDUSTRY — fab, cryo tanks, pipe racks + the leak skid ══════════
+// ══════════ INDUSTRY — fab, cryo tanks, pipe racks + the leak skid ══════════
   {
     const [ix, iz] = ZONES.industry.pos;
     ZONE = 'industry';
-    // The works yard keeps its heavy end — fab hall and generator block — off the two frontages and
-    // puts the light stuff, the masts and the drum crates, on the street side, so the block reads
-    // from the avenue as a skyline with a base line rather than four boxes dropped at random.
+// industry: heavy end (fab hangar, generator) off frontages; light masts/crates on street side.
     kSolid('hangar_largeA', ix - 6, iz + 6, 0.35, 0.35, 'fab-hall');
-    // The generator block used to land with its measured footprint right on top of the middle cryo
-    // tank: machine_generatorLarge's geometry sits ~10 m off its own origin, so the placement point
-    // and the obstacle are different places. It is sited by where its discs end up now.
+// machine_generatorLarge geometry ~10 m off its origin: placed by measured discs.
     kSolid('machine_generatorLarge', ix - 4.2, iz - 10.5, 1.0, 1.2, 'genset-a');
     kSolid('machine_generator', ix + 12, iz + 7, 2.6, 1.4, 'genset-b');
-    // The standby set that used to be a box-and-cylinder pile. Its own disc is 0.50 m (measured off
-    // `portable_generator.glb`: 0.818 × 0.564 m footprint, datum honoured), which is thinner than the
-    // hull's 1.6 m ring — the shape that wedges a rover when it stands in a seam. So the site was
-    // searched, not eyeballed: over the paved yard this point is 7.98 m from the nearest edge of any
-    // other solid disc, the widest gap inside r 17 m of the zone centre, so no cradle can form with it.
-    // The yaw puts the dials and the toggle (file-space +Z) facing the avenue the rover arrives on.
+// portable_generator.glb disc r 0.50 (0.818×0.564 footprint); sited 7.98 m clear, yaw −1.57 faces dials to avenue.
     putSolid('portable_generator', ix - 15, iz - 6, 1.0, -1.57, 'portable-genset');
     kSolid('machine_wireless', ix - 14, iz + 14, 0.9, 1.1, 'yard-mast');
     portal('fab-substation', ix + 2, iz + 16, 0.86, 1.1);   // fab substation gantry, an open portal
-    // The bridge crane: 7.2 MB of authored steel that no site loaded. It cannot be seated on the
-    // ground — `tools/logs/scratch-crane-survey.mjs` measures the file at 12.49 × 4.00 m with its
-    // lowest geometry at y −3.91, and that bottom is the hoist and hook block, not a foot.
-    // An overhead crane rides a runway, so this one rides the portal it belongs to (measured in
-    // `tools/logs/scratch-crane-runway.mjs`) and its hook hangs over the fab apron lane, which is
-    // what the crane is for.
+// fab-crane: overhead_crane (12.49×4.00 m, hook y −3.91; tools/logs/scratch-crane-survey.mjs) rides gantry_service portal at (ix+2, iz+16) s 0.86.
     carryOnPortal('fab-crane', 'overhead_crane', 'gantry_service', ix + 2, iz + 16, 0.86, 1.1);
-    // cryo row: three Blender tanks with hazard stripes, stringed along the yard's north edge on
-    // their own skid pads so a rover can walk between the drums and the fab wall. One facility, one
-    // collision id — a row of drums 0.9 m apart is one long wall to a 3.2 m rover, not a field of
-    // pinches, and auditing it as separate props reported a trap that cannot exist.
+// cryo row: 3 cryo_tank at (ix+17, iz−14+6.5i), s 0.95, one id `cryo-farm`.
     for (let i = 0; i < 3; i++) {
       const tx = ix + 17, tz = iz - 14 + i * 6.5;
       putSolid('cryo_tank', tx, tz, 0.95, 0.5 + i, 'cryo-farm');
       sparkPoints.push({ x: tx, y: heightAt(tx, tz) + 1.8, z: tz - 1.6, rate: 0.45 + i * 0.1 });
     }
-    // The rack from the tank farm toward the fab: 1.9 m of steel laid on the ground, and until now
-    // it had no collision at all — the face sweep found its skin outside every disc. It carries the
-    // farm's own prop id with a `#n` suffix, because that is what it is: the manifold welded to the
-    // tanks it drains. The audit groups `#n` discs into one rigid object, so neither the joints
-    // between the segments nor the overlap where the line lands on a tank's footing reads as a crease
-    // a rover could be trapped in — and it is not one.
-    // It stops at ix + 8.5 rather than running on to the fab: the west end of the apron is a genset,
-    // and a rack laid against it leaves 2.87 m of daylight, which is a seam.
+// cryo-farm pipeRun (ix+15,iz−7.5)→(ix+8.5,iz−7.5) s 0.9 (stops 2.87 m from genset).
     pipeRun('cryo-farm', ix + 15, iz - 7.5, ix + 8.5, iz - 7.5, 0.9);
     putSolid('drum_crate', ix - 13, iz + 6, 1.1, 2.0, 'drum-crate');   // crate of drums by the rail
-    // The parked work rover: a 1.4 m body the rover drove through, because `k` draws and never
-    // collides. Measured off the model like every other body in the world.
+// work rover kClear (reach 12) — measured collision.
     kClear('rover', ix - 1, iz + 3, 1.8, 1, 'work-rover', 12);
     putDeck('teleport_pad', ix - 3, iz + 20, 1.05, 0, -0.08);
     teleports.push({ key: 'industry', name: ZONES.industry.name, x: ix - 3, z: iz + 20 });
@@ -2038,72 +1378,21 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ── leak skid at LEAK_POS — the repair mission's focal point ──
+// ── leak skid at LEAK_POS — the repair mission's focal point ──
   {
     const [mx, mz] = LEAK_POS;
     ZONE = 'leak';
-    // The valve group stands 6 m up-slope of the rupture, not 2.5 m. The driven seam census
-    // (tools/cdp-seam-drive.mjs, 2026-09-25) pinned a stance in the 3.90 m of edge-to-edge room
-    // between this housing's r 1.23 disc and the cryo farm's r 2.79 keep-out: 3.9 m passes the
-    // placement rule because `CORRIDOR` is 2 × BODY_R, and hands the hull 0.35 m of daylight, which
-    // is a wall. 6 m off the skid centre is the nearest siting that holds ≥ 1.2 m of daylight against
-    // every disc measured within 16 m (worst pair 1.30, second 1.38) — solved on a 0.5 m grid, with
-    // the mission's 12 m reach and the placard both still covering it.
+// valve-housing at (mx+1, mz+6) s 0.8: 6 m up-slope holds ≥ 1.2 m daylight (solved on 0.5 m grid; tools/cdp-seam-drive.mjs).
     kSolid('machine_generator', mx + 1, mz + 6, 1.4, 0.8, 'valve-housing');
-    // The BOG line the leak comes from. It is drawn by `k`, and since the measured-collider pass the
-    // two pipe props here no longer sail through the rover: they contribute leak:loose70 and
-    // leak:loose71 discs of r 0.6-1.0 each, so their route is a collision decision and not only a
-    // silhouette. It is still not connected to the tank farm, and the geometry says it cannot be on
-    // the ground: the housing's measured disc (r 1.23) stands 7.9 m from the cryo farm's r 2.79 disc,
-    // which is 3.9 m of edge-to-edge room, while a pipe drum of r 1.0 needs 5.4 m from the housing and
-    // 4.2 m from the tanks to hold `CORRIDOR` against both. Laid south it reaches the street shoulder
-    // and reads as an intrusion. The honest fix is an overhead trestle from the farm's own structure,
-    // which belongs to the cryo farm's rebuild, not to a constant here.
-    // red beacon on a hooded mast, and the hazard markers that go with it
-    // There is no stake cordon here, and the arithmetic is why. A post carries an emitted disc of
-    // r 0.05 (measured off the 830 mm pin), physics pads it by BODY_R 1.6, and the corridor the audit
-    // polices is 3.2 m — so two posts must stand 2(0.05+1.6)+3.2 = 6.5 m apart to leave a rover its
-    // own width of daylight. The apron south of the housing is 11 m wide between the cryo farm's
-    // r 2.79 keep-out, the street shoulder (`streetEncroach` wants 7.55 m off the z=30 centreline)
-    // and the rock field, so at that pitch the site holds a line of at most two posts — and a line of
-    // two is not a cordon, it is two posts.
-    // What used to stand here was ten stakes on a 5.4 m radius, 3.39 m apart, and the tour fell into
-    // them on 2026-09-25: every adjacent pair reported `gap 3.29 ≥ CORRIDOR` to the placement rules —
-    // which is true, and worthless, because CORRIDOR *is* 2 × BODY_R, so passing it leaves 0.02 m of
-    // daylight and physics reads a closed fence. The west post was then refused by the collider audit
-    // against the tank farm, which opened a single 3.04 m hole in that fence: an entry with no exit,
-    // into a 7.5 m room that cannot pivot a rover with a 4.18 m turn. The scan's mouth rule
-    // (main.js, `MOUTH`) and the 0.5 m enclosure census now both name this class; the ring is what
-    // proved them.
-    // The warning the cordon was for is carried by the placard on the shoulder and the hooded beacon,
-    // which is what the mission's 12 m reach actually stands behind.
-    // South-west, off the housing's own bund. Laid west it crossed the tank farm's footings — the
-    // line does belong to that farm, but three blocks in the collision map is not how to say so.
-    // It is now laid by `pipeRun`, i.e. as segments that touch, and it stops where the elbow starts.
-    // One prop standing 6.5 m short of the next was both the visual defect (`pipeRun`'s own note:
-    // isolated culverts, not a pipeline) and the driven one: the gap between them was the throat a
-    // rover could drive into, and the census pinned its stance at 84.3,43.6 with 0.7 m of way out.
+// bog-line pipeRun south-west (mx−4,mz−1.7)→(mx+1.5,mz−2.1) s 1 + pipe_corner; no stake cordon (2 posts need 6.5 m pitch,
+// old 10-stake ring left a 3.04 m hole/fence trap). Warning carried by placard + hooded beacon at (mx+3.5, mz+7.5).
     pipeRun('bog-line', mx - 4, mz - 1.7, mx + 1.5, mz - 2.1, 1);
     k('pipe_corner', mx + 4.5, mz - 2.5, 2.4);
-    // The hooded mast the placard is there to warn about. Two primitives used to stand in for it —
-    // a red drum and a 0.9 m square cap plate under it, which read as a lantern balanced on a
-    // box. The fitting's own cast mounting plate *is* the cap now, so the plate is gone and the
-    // mast carries an obstruction light with a hood, struts, a clamp band and a conduit stub.
-    // It stands on the valve skid now instead of out in the apron. An 830 mm pin out in the apron is
-    // the worst obstacle the map can carry: it is nearly invisible, it takes no room itself, and it
-    // converts a lane into a wedge. Two of the five stances the driven census pinned here named it
-    // (against the BOG line at 1.26 m of edge-to-edge room, and against the housing at 5.53 m), and
-    // there is no position left in this district that is 5.6 m clear of everything at once. Beside
-    // the housing the two leave no legal position between them at all, so there is nothing to wedge.
+// hooded mast kitAt('mast') at (mx+3.5, mz+7.5) instead of 830 mm pin in apron.
     const bx2 = mx + 3.5, bz2 = mz + 7.5, by2 = heightAt(bx2, bz2);
     kitAt('mast', bx2, by2, bz2);
     beaconAt(bx2, by2 + 1.85, bz2, 1.8);
-    // The placard at the road end of the skid. It warns the driver who is about to reach the hazard,
-    // so it stands on the *street* side of everything it warns about and its face is aimed at the
-    // nearest street centreline. It used to stand at mz + 5.6, behind the skid relative to the road
-    // it faces — a sign you have already driven past — and the stake ring it was set against is the
-    // note above. The `+ PI` is what makes the aim land on the printed side: the exporter turns the
-    // authored +Y face into the app's -Z, so a bare atan2 shows the rover the sign's back legs.
+// placard at (mx+0.5, mz−5.4), aimed at nearest street centreline, +π so printed side faces road.
     const px0 = mx + 0.5, pz0 = mz - 5.4;
     let roadDist = 1e9, aimX = 20, aimZ = 6;
     for (const s of STREETS) {
@@ -2113,20 +1402,11 @@ export async function buildBase(scene, quality) {
       if (d < roadDist) { roadDist = d; aimX = s.a[0] + ex * t; aimZ = s.a[1] + ez * t; }
     }
     const bRy = Math.atan2(aimX - px0, aimZ - pz0) + Math.PI;
-    // Sited after the aim, not before: the board's three foot discs are strung across its own 2.24 m,
-    // so the rotation is part of what has to hold the corridor.
+// board sited after aim (siteClear 2.24 span, 0.55 depth).
     const [bx, bz] = siteClear(px0, pz0, 2.24, 0.55, bRy);
     beginProp('leak-board');
     put('hazard_sign', bx, bz, 1, bRy, 0);
-    // Three discs spanned across the board's own 2.24 m, not one blob at its centre: the panel is
-    // the thing that stops a rover and the ground between the legs is driveable.
-    // The 0.62 is measured, not chosen. The plate's drawn rim sits at ±1.12 from its centre and the
-    // outer feet at ±0.72, so a foot disc has to reach hypot(0.40, 0.06) = 0.404 to own its own rim
-    // (0.62 → r 0.438). The feet I shipped before this carried 0.55 → r 0.389, which fell 1 cm short:
-    // the measurement pass then found two unshielded 3 cm slivers at the two ends, joined them because
-    // they were under its 3 m share, and covered the pair with ONE disc of r 1.12 centred on the board
-    // — 1.06 m of invisible wall in front of and behind a 12 cm plate, and the driven seam census
-    // (2026-09-25) pinned two of its five stances on that disc alone.
+// leak-board legs: 3 discs of 0.62 m across 2.24 m (foot r must reach 0.438 to cover plate rim ±1.12; old 0.55 was 1 cm short → r 1.12 blanket).
     endProp({ legs: [[-0.72, 0, 0.62, 0.62], [0, 0, 0.62, 0.62], [0.72, 0, 0.62, 0.62]],
               at: [bx, bz], ry: bRy });
     infoZones.push({
@@ -2137,22 +1417,15 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ COMMS — dish knoll ══════════
+// ══════════ COMMS — dish knoll ══════════
   {
     const [cx2, cz2] = ZONES.comms.pos;
     ZONE = 'comms';
-    // The listening post is laid out as an antenna farm should be: the big ear on its own deck at
-    // the centre of the block, the secondaries fanned out to the north frontage at the spacing their
-    // own dish spans require, and the huts and the feed portal set back off the avenue.
-    // The dish and console have their own feet. Seat both on the slab.
+// comms: main ear (comm_dish s 1.24) centre; satelliteDish b/c/d, array-mast, portal, listening-post, astronaut, pad.
     putSolid('comm_dish', cx2 - 1, cz2 - 1, 1.24, 2.25, 'main-ear');
     kSolid('satelliteDish', cx2 + 10, cz2 - 9, 1.2, 0.85, 'dish-b');
     kSolid('satelliteDish', cx2 + 2, cz2 + 13, 2.9, 0.7, 'dish-c');
-    // The plaza's fourth ear, moved out of the arrival avenue (see the hub ring). It stands on the
-    // farm's west flank, still inside the pad — 15.8 m from the zone centre against its 20 m radius,
-    // so the graded footing under it covers the dish the way the other three are covered — and the
-    // collider table has its nearest neighbour, the array mast, 9.5 m away. It is turned to bear
-    // west-south-west, which is the one heading none of the other three ears holds.
+// dish-d moved from plaza to (cx2−15, cz2−5) s 0.9, bearing WSW; 15.8 m from zone centre.
     kSolid('satelliteDish', cx2 - 15, cz2 - 5, 2.6, 0.9, 'dish-d');
     kSolid('machine_wireless', cx2 - 12, cz2 + 4, 0.5, 1.1, 'array-mast');
     portal('array-feed', cx2 + 17, cz2 - 3, 0.78, 0.9);   // array feed portal, clear of the dish rim
@@ -2170,27 +1443,21 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ SCIENCE — crystal grove & field lab ══════════
+// ══════════ SCIENCE — crystal grove & field lab ══════════
   {
     const [sx, sz] = ZONES.science.pos;
     ZONE = 'science';
-    // a big alien growth the whole zone orbits around
+// anomaly-07 crystal grove (s 2.6) + scree
     const big = seat(put('crystal', sx - 2, sz - 3, 2.6, 0.5, 0.6), 0.5);
     big.traverse(o => { if (o.isMesh) o.material = M.crystal; });
     scree(sx - 2, sz - 3, 6.2, 0.7);
-    // A crystal is a hard spire in a skirt of loose scree: only the spire is an obstacle, and the
-    // rubble is what the rover drives over. Ringing the footprints at r=1.2 left the grove reading
-    // as invisible bollards in a field of glass.
-    // The spire cluster is 2.6× its model, and the model is a grove, not a needle: the typed
-    // 4.4 × 4.4 lot left over a thousand wall faces of the outermost spires outside the disc, which
-    // is a rock the rover drives through. Measured off the same model the grove is drawn from.
+// crystal lot measuredSlot (s 2.6); scree is drive-over.
     {
       const [aw, ad] = measuredSlot('crystal', 2.6);
       lot('anomaly-07', sx - 2, sz - 3, aw, ad);
     }
     for (const [dx, dz, cs] of [[7, 4, 1.05], [-9, 5, 0.8], [3, 9, 0.62], [-5, -9, 0.9]]) {
-      // a crystal the size of a rover is a boulder, and the survey scatter does not know what the
-      // anomaly's own lot already occupies, so each one takes the nearest ground that holds the corridor
+// shards: siteClear each, measuredSlot, seat, scree, lot.
       const [sw2, sd2] = measuredSlot('crystal', cs);
       const [pxx, pzz] = siteClear(sx + dx, sz + dz, sw2, sd2, dx * dz, 6);
       const c = seat(put('crystal', pxx, pzz, cs, dx * dz, cs * 0.34), 0.22);
@@ -2208,39 +1475,21 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ MOTOR POOL — the crew-rover bay and the robots that service it ══════════
+// ══════════ MOTOR POOL — the crew-rover bay and the robots that service it ══════════
   {
     const [mx, mz] = ZONES.motor.pos;
     ZONE = 'motor';
-    // The district the map never filled in: a bay, a cradle and the two vehicles that were supposed
-    // to live here. A bay you cannot drive into is not a bay, so the canopy keeps its collision to
-    // the four stanchions it stands on, and the apron is one service pad sized to the rover rather
-    // than two 14 m kit decks that buried it.
+// motor pool: portal 'rover-bay' (s 0.92, ry π/2); apron ground = heightAt.
     portal('rover-bay', mx - 0.6, mz - 5.2, 0.92, Math.PI / 2);
-    // The bots stand on the apron's graded deck, so the ground under a foot is the deck: no rim
-    // survey needed.
     const pit = (x, z) => heightAt(x, z);
 
-    // ── the fast-travel node, laid first ──
-    // Order is not decoration here. Every siting helper in this district asks the geometry that exists
-    // *at the moment it runs*, and the pad is solid from the instant `putDeck` registers its record:
-    // three emitter posts on a 2.42·s ring, standing 0.42–0.98 m over the deck, i.e. squarely in the
-    // band the hull can reach. Placed last, the pad's posts were invisible to everything sited before
-    // them, and the driven census found two motor-pool stances where the unstick state machine, not
-    // the driver, emptied the crease (2026-09-26: `rescued` 2/56 — the workbench 1.49 m of raw gap
-    // from a post, and the crew-rover cradle rail 2.50 m). Both are gone once the pad is on the ground
-    // first; see `padPost` for the posts themselves.
+// pad laid FIRST: putDeck registers padMeshes immediately (posts on 2.42·s ring are siting blockers);
+// otherwise posts invisible to earlier siting → two motor-pool creases (rescued 2/56).
     putDeck('teleport_pad', mx + 1.5, mz + 8.5, 1.05, 0, -0.08);
     const motorPad = padMeshes[padMeshes.length - 1];
     teleports.push({ key: 'motor', name: ZONES.motor.name, x: motorPad.x, z: motorPad.z });
 
-    // ── the crew rover, parked nose-out on its cradle at the mouth of the bay ──
-    // It used to stand *between* the portal's four stanchions, and that is not a garage: the posts are
-    // 3.4 m apart and the hull is 3.2 m across, so every one of the four creases came to 1.83 m of
-    // daylight, and the driven census found the rover sitting in one of them at full throttle on all
-    // six headings. Widening the portal to hold the corridor would have made it an 18 m carport, so
-    // the vehicle lives on the apron where a rover actually leaves it and the bay is the open space
-    // behind it — which is the thing the district's own note already wanted: a bay you can drive into.
+// crew rover parked outside portal on platform_low cradle (lot 4.1×2.44, ry0 = π/2); bay posts only 3.4 m apart.
     const ry0 = Math.PI / 2;
     const [rx, rz] = siteClear(mx - 0.6, mz + 3.4, 4.1, 2.44, ry0, 7);
     const cradle = putDeck('platform_low', rx, rz, 1.4, ry0, -0.1);
@@ -2250,17 +1499,13 @@ export async function buildBase(scene, quality) {
     rover.rotation.y = ry0;
     rover.traverse(shade);
     G.add(rover);
-    // (w, d) are the footprint in the model's own axes and the rover is long along local X, so
-    // passing them the other way round strung the two cover discs across the hull instead of
-    // along it — a collider standing sideways through a 4.1 m vehicle, and a nose-in pin at each
-    // end of it.
+// crew-rover lot: 4.1 (local X length) × 2.44, ry0 = π/2; swapping strung discs across hull.
     lot('crew-rover', rx, rz, 4.1, 2.44, ry0);
-    // the stand it docks on: a low cradle the rover's rockers sit in, so it reads parked, not fallen
+// cradle kitAt ×2 on cradleTop.
     for (const dx of [-1.2, 1.2]) kitAt('cradle', rx + dx, cradleTop, rz, ry0);
 
-    // ── two Optimus on the apron: one checking the airlock, one waiting at the mast ──
+// two optimus bots: sited via siteClear, kitAt cover ring, sparkPoint.
     for (const [i, [bx0, bz0, turn]] of [[mx - 3.9, mz - 3.4, 2.3], [mx + 4.2, mz + 1.6, -1.1]].entries()) {
-      // a 0.62 m robot does not need the crease it was making with the bay posts it stands beside
       const [bx, bz] = siteClear(bx0, bz0, 0.62, 0.62);
       const bot = cloneModel(models.optimus_bot);
       bot.position.set(bx, pit(bx, bz), bz);
@@ -2268,24 +1513,16 @@ export async function buildBase(scene, quality) {
       bot.traverse(shade);
       G.add(bot);
       lot(`optimus-0${i + 1}`, bx, bz, 0.62, 0.62);
-      // a robot on bare regolith leaves no story; the boot scuff ring and its charge lead do
+// kitAt cover ring + sparkPoint under bot.
       kitAt('cover', bx, pit(bx, bz), bz);
       sparkPoints.push({ x: bx, y: pit(bx, bz) + 0.9, z: bz - 0.2, rate: 0.12 });
     }
 
-    // ── the pit: mast, workbench, drums and the second vehicle that still runs on wheels ──
-    // The pit's three machines used to be pinned to hand-typed offsets, which is how the apron ended
-    // up with three of the eight creases the driven census found the rover cannot drive out of: a
-    // charger, a workbench and a drum stack each standing inside a bay stanchion's clearance. They are
-    // now sited from the corridor the audit judges, at the offset they were drawn for.
+// pit: charge-mast, pit-desk, lubricant-drums sited by kClear/putClear.
     kClear('machine_wireless', mx + 6.5, mz - 2.5, 0, 1.15, 'charge-mast');
     kClear('desk_computer', mx + 1.6, mz + 6.8, 0.6, 1.5, 'pit-desk');
     putClear('drum_crate', mx + 5.6, mz + 4.2, 1.2, 1.28, 'lubricant-drums');
-    // The Kenney `craft_speederA` is 2.0 × 2.1 m in its own units, and the diorama scale is 3.5, so
-    // at sc 1.35 it drew a 9.5 × 9.9 m vehicle beside a 4.1 m crew rover while its typed lot claimed
-    // 2.2 × 3.4 — a wall-thin collider around a body the rover drove straight through (the face sweep
-    // found its skin 5.0 m outside that disc). Sized to what a light rover-quad should be next to the
-    // crew rover, and the collision now comes off the same measurement as the mesh.
+// craft_speederA utility: S·0.45 (model 2.0×2.1 × 3.5·0.45 ≈ 3.2 m), measuredSlot + siteClear + lot.
     const [usw, usd] = measuredSlot('craft_speederA', S * 0.45);
     const [ux2, uz2] = siteClear(mx - 6.4, mz + 1.4, usw, usd, 1.1);
     k('craft_speederA', ux2, uz2, 1.1, 0.45);
@@ -2301,32 +1538,25 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ WATCH DECK — the grandstand for the launch ══════════
+// ══════════ WATCH DECK — the grandstand for the launch ══════════
   {
     const [wx, wz] = ZONES.watch.pos;
     ZONE = 'watch';
     const [lpx, lpz] = ZONES.launch.pos;
-    // Azimuth the crowd looks down, and the opposite side of the deck where the seating sits.
+// face = atan2(lpx − wx, lpz − wz); back = face + π.
     const face = Math.atan2(lpx - wx, lpz - wz);
     const back = face + Math.PI;
-    // The plinth is circular with an 8.56 m authored radius. A rotated
-    // bounding rectangle used to close both neighbouring streets despite
-    // there being clear pavement at all four corners.
+// plinth circular radius 8.56 m × deckScale 0.615 = 5.263; grade lot is square 2r.
     const deckScale = 0.615;
     const radius = 8.56 * deckScale;
     const wy = grade('watch-deck', wx, wz, radius * 2, radius * 2, 0);
     const deckTop = wy + 1.08 * deckScale;
-    // The whole grandstand is one Blender asset now: a cast drum with its form joints, four
-    // stepped tiers of woven seats, a canopy on tapered columns, a two-rail fence, bollard
-    // lamps and the broadcast camera — 270-odd bevelled parts welded into eleven buffers, with
-    // precast-concrete and woven-vinyl fields carrying the millimetre detail.
+// watch_deck: one Blender asset (270 parts, 11 buffers), scale 0.615, datum = pad under drum.
     const deck = cloneModel(models.watch_deck);
     deck.position.set(wx, wy, wz);          // the asset's own datum is the pad under the drum
     deck.scale.setScalar(deckScale);
     deck.rotation.y = face;                 // its local +Y is the pad
-    // Named, so the audit's work item is "the watch deck" rather than an invented `loose98`, and given
-    // the lot its own footprint measures — the thing that lets the road set-backs and the district
-    // keep-outs see a 14 m building where they previously saw nothing.
+// rsbScope = 'watch-deck' so audit names it; collider r = radius; lots 2r².
     deck.userData.rsbScope = 'watch-deck';
     deck.userData.rsbZone = ZONE;
     deck.traverse(shade);
@@ -2335,22 +1565,15 @@ export async function buildBase(scene, quality) {
     lots.push({ id: 'watch:watch-deck', x: wx, z: wz, w: radius*2, d: radius*2 });
     const boardX = wx + Math.sin(back - 1.28) * 5.4 * deckScale;
     const boardZ = wz + Math.cos(back - 1.28) * 5.4 * deckScale;
-    // The enclosure is a Blender asset: a bolted bezel around a recessed bay, a shrouded fin heat
-    // sink on the back, a visor on corner-welded brackets, conduit up the post's back into a gland
-    // plate, and a cast plinth grouted into the deck. It was five `box()`s — a dark slab, a hood,
-    // a square post, a plate and a glowing chip — which read as a drawing of a monitor.
+// telemetry_board clone at local (5.4·deckScale off back−1.28), rotation faces deck centre (+π).
     const board = cloneModel(models.telemetry_board);
     board.scale.setScalar(deckScale);
     board.position.set(boardX, deckTop, boardZ);   // its own datum is the deck surface it bolts to
-    // Aim the panel at the deck centre, where the crowd and the parked rover are. The `+ PI` is the
-    // exporter turning the authored +Y face into the app's -Z — same contract as `hazard_sign`.
+// +π: exporter +Y face → app −Z (same as hazard_sign).
     board.rotation.y = Math.atan2(wx - boardX, wz - boardZ) + Math.PI;
     board.traverse(shade);
-    // RETAINED RUNTIME PRIMITIVE — the flight display itself, and the only part of this asset that
-    // is not allowed to be baked: the aperture shows a different frame every second (countdown,
-    // ascent arc, telemetry bars), so it has to be a live CanvasTexture. The `box()`s that used to
-    // build the cabinet around it are gone; what is left here is one plane dropped into the hole
-    // the model cuts, 15 mm proud of the recess floor at the bay's own centre.
+// RETAINED RUNTIME PRIMITIVE — flight display screenTex (live CanvasTexture, aperture cut at z 2.69, floor y 0.02 → app z −0.02;
+// glass 15 mm proud); screenMesh 3.2×1.55 m at (0, 2.69, −0.035), ry π.
     const screenTex = (() => {
       const cv = document.createElement('canvas'); cv.width = 512; cv.height = 288;
       const c = cv.getContext('2d');
@@ -2388,13 +1611,8 @@ export async function buildBase(scene, quality) {
       map: screenTex, emissiveMap: screenTex, emissive: 0xffffff, emissiveIntensity: 1.05,
       roughness: 0.34, metalness: 0,
     });
-    // RETAINED RUNTIME PRIMITIVE — the display aperture; the full reason is on the texture it carries,
-    // above at `screenTex`. Named again here so the census (`tools/primitive_census.mjs`) can find it
-    // from the call, which is where the rule says the exception has to live.
+// RETAINED RUNTIME PRIMITIVE — display aperture plane (screenMesh); live texture, cannot bake (tools/primitive_census.mjs marker).
     const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.55), screenMat);
-    // The bay's own coordinates, read off the builder: the aperture is cut at z = 2.69 m and its
-    // floor left at Blender y = 0.02, which the Y-up export turns into app z = -0.02. The glass
-    // sits 15 mm proud of that floor and faces app -Z, i.e. the way the enclosure is aimed.
     screenMesh.position.set(0, 2.69, -0.035);
     screenMesh.rotation.y = Math.PI;
     board.add(screenMesh);
@@ -2408,34 +1626,21 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ NIGHT HILL — scope + lantern ring on the rim ══════════
+// ══════════ NIGHT HILL — scope + lantern ring on the rim ══════════
   {
     const [nx, nz] = ZONES.night.pos;
     ZONE = 'night';
     putSolid('habitat_dome', nx + 6, nz - 4, 0.7, 1.7, 'dome');
-    // A 1.2 m pier on a tripod does not need the r=1.6 armour it used to wear — that was a 3.2 m
-    // invisible drum around a 0.9 m column, on a hill the player walks around to find the scope.
-    // Registered before the lanterns because placement order is clearance order: a lamp yields to
-    // ground it can already see, and drawn after them the pier sat inside a lamp's drum by 30 mm.
+// telescope lot 1.0² (was r 1.6 armour); registered before lanterns (placement order = clearance order).
     lot('telescope', nx - 7, nz - 6, 1.0, 1.0);
-    // Six posts on a 9 m arc are 3.86 m apart, which is 3 cm short of the corridor, and the arc ran
-    // through the telescope's own bearing. Five steps over the same sweep on a wider ring clears both:
-    // the lanterns light the hill's edge instead of crowding the scope.
+// 6 lanterns on r 11.5 arc angle 2.4..5.0, skip within 5.4 m of telescope.
     for (let i = 0; i < 6; i++) {
       const a = i / 5 * 2.6 + 2.4;
       const lx = nx + Math.cos(a) * 11.5, lz = nz + Math.sin(a) * 11.5;
       if (Math.hypot(lx - (nx - 7), lz - (nz - 6)) < 5.4) continue;
       putLamp(`lantern-${i}`, lx, lz, 1.3, a, [-Math.sin(a), Math.cos(a)]);
     }
-    // Three cylinders used to stand here: a tapered pier, a white tube tipped over at -0.7 rad,
-    // and a matte black disc glued onto the tube's end at +1.43. The disc was the tell — a
-    // telescope's business end is an aperture, a mirror set down inside a dew shield, so the dark
-    // you see sits in a rim of shadow rather than being a coin on a stick. The asset carries the
-    // grouted footing, the pier's conduit, the azimuth ring and fork yoke, the counterweight bar
-    // that stops a 2.8 m tube tipping, the tube rings on their dovetail, the carry handle, the
-    // focuser with its diagonal, eyepiece and two knobs, the finder on its own dovetail, and the
-    // recessed mirror cell. Its 40° elevation is baked in, tipped toward the same app -Z bearing
-    // the old `rotation.x` produced, so this place call carries no rotation.
+// telescope.glb clone at (nx−7, nz−6), elevation 40° baked, faces app −Z (no rotation).
     const tel = cloneModel(models.telescope);
     if (tel) {
       tel.position.set(nx - 7, heightAt(nx - 7, nz - 6), nz - 6);
@@ -2448,7 +1653,7 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ WRECK FIELD — the Dawn-7 freight lander ══════════
+// ══════════ WRECK FIELD — the Dawn-7 freight lander ══════════
   let wreckPos = null;
   {
     const [yx, yz] = ZONES.storm.pos;
@@ -2459,15 +1664,14 @@ export async function buildBase(scene, quality) {
     w.rotation.z = 1.45; w.rotation.x = 0.25;         // down on its side
     lot('dawn7', yx, yz, 10, 10);
     {
-      // the rescue craft that found it, on ground that holds the corridor with the lander's own lot
+// rescue craft_speederA s S·0.55 at siteClear(yx−8, yz+8); lot rescue-speeder.
       const [rsw, rsd] = measuredSlot('craft_speederA', S * 0.55);
       const [rx, rz] = siteClear(yx - 8, yz + 8, rsw, rsd, 0.9);
       k('craft_speederA', rx, rz, 0.9, 0.55);
       lot('rescue-speeder', rx, rz, rsw, rsd, 0.9);
     }
     kitAt('mast_tall', yx - 8, wy2, yz - 7);
-    // The light sits on the mast's receiving flange at 5.80 m, not 0.6 m above it — the stub-mast
-    // rule, applied: the beacon's own mounting plate is the top of the mast.
+// beaconAt on mast_tall flange: wy2 + 5.80 + 0.31·2.2, s 2.2.
     beaconAt(yx - 8, wy2 + 5.80 + 0.31 * 2.2, yz - 7, 2.2);
 
     infoZones.push({
@@ -2477,12 +1681,10 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ ROADSTER easter egg ══════════
+// ══════════ ROADSTER easter egg ══════════
   {
     const [rx, rz] = ZONES.roadster.pos;
-    // The one car in the scene that is not driven has to be recognised as a Roadster from
-    // 60 m: a lofted body with its shoulder line, a glass canopy, arches over spoked rims,
-    // splitter, diffuser and spoiler, shut lines on the panels, and Starman in the seat.
+// roadster easter egg at ZONES.roadster, s 1, ry 2.55; lot 2.4×5.0.
     const car = put('roadster', rx, rz, 1, 2.55, 0);
     lot('roadster', rx, rz, 2.4, 5.0, 2.55);
     infoZones.push({
@@ -2492,12 +1694,8 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ SAMPLES — mineral sites a front rewrites ══════════
-  // Nine sites, six of them on the map at the start. The other three are under a sand lens and
-  // stay there until a front's deflation strips them (main.js's 覆沙账本), which is how a storm
-  // adds science as well as burying it. The first six keep the exact anchors and rand() order
-  // they always had, so every placement verified before this block still holds; the three new
-  // ones are appended so they only consume noise *after* the sixth.
+// ══════════ SAMPLES — mineral sites a front rewrites ══════════
+// 9 sites (0..5 visible, 6..8 masked); rand = mulberry32(1234), anchors/order stable.
   const samples = [];
   {
     const rand = mulberry32(1234);
@@ -2505,40 +1703,25 @@ export async function buildBase(scene, quality) {
       [86, 60], [-80, 66], [95, -30], [-30, 95], [35, -92], [-90, -35],
       [-46, -86], [-100, 14], [44, 92],   // masked: they surface where the wind takes, not where we hid them
     ];
-    // Beyond the old street ends, place the spire and the whole drifting
-    // apron on the verge. This keeps IDs and survey order stable in saves.
+// onVerge keeps site IDs/survey order stable beyond old street ends (|v| > 90).
     const onVerge = v => {
       const offset = Math.abs(v) - 30;
       return Math.abs(offset) < 10 ? Math.sign(v) * (offset < 0 ? 20 : 40) : v;
     };
-    // A site is named for the district you drive past to reach it, never for a compass point:
-    // the map's N and the props' +z disagree by a mirror, and a wrong bearing in a toast is worse
-    // than no bearing. `near` is resolved against ZONES here, so it cannot drift from the map text.
+// nearZone = closest named ZONES entry (no compass bearing).
     const nearZone = (x, z) => Object.values(ZONES).filter(zz => zz.name)
       .reduce((a, zz) => Math.hypot(x - zz.pos[0], z - zz.pos[1]) < Math.hypot(x - a.pos[0], z - a.pos[1]) ? zz : a);
-    // One shared hemisphere used to be every lens on the island, and it read as a flat orange balloon:
-    // no grain in the material and no landform in the form either. A drift is *deposition*, so this is
-    // authored as one — crown blown off-centre to the lee, a plan that scallops where the flow
-    // separated, and a foot that feathers out instead of ending on a knife edge. The mesh carries its
-    // own metres, because main.js's sand ledger has to grow and shrink the same landform every frame —
-    // rule B2's ground effect, and the reason it cannot be a baked GLB. The grain comes from terrain.js,
-    // which lays the desert's own ripple across it in world space.
+// driftRnd = mulberry32(0xd11f) private stream; drift geo authored in metres for main.js sand ledger growth (not GLB); makeDriftMaterial from terrain.js.
     const driftRnd = mulberry32(0xd11f);   // its own stream: the audited site anchors cannot move
-    // The skirt is deliberately deep: the cap's boundary has to stay underground on every azimuth of a
-    // dune field whose local relief over a 2 m radius measures up to 0.14 m, or the feathered foot ends
-    // as a visible lip. Measured with the 0.55 it replaced, the worst clearance was 2 cm on one site;
-    // at 0.92 the whole rim ring still buries itself by a hand's width at every cover level.
+// APRON = 1.34, SKIRT = 0.92: skirt stays buried at every cover level (0.55 gave 2 cm rim on one site).
     const APRON = 1.34, SKIRT = 0.92;      // how far the foot reaches, and how deep it buries itself
-    // Authored at its mature size, in metres: a full-grown cap is ~4.0 m along the wind, ~3.1 m across
-    // and 0.45 m of crest over a 0.43 m skirt. main.js then blends 0→1 over this shape, so the sand
-    // ledger is a growth curve and not a unit conversion. It used to be the conversion, and the
-    // constants in it multiplied out to an 8.3 × 5.9 × 1.0 m dune burying a fist-sized rock.
+// FW = 1.65, SIDE = 1.28, HI = 0.47: mature cap ~4.0 m along wind, ~3.1 m across, 0.45 crest over 0.43 skirt.
     const FW = 1.65, SIDE = 1.28, HI = 0.47;
     function makeDriftGeo() {
       const RINGS = 14, SECT = 44, TAU = Math.PI * 2;
-      // +x is the wind axis: main.js yaws every cap to the heading of the front that built it.
+// +x is wind axis (main.js yaws cap to front heading).
       const cx = 0.16 + driftRnd() * 0.10, cz = (driftRnd() - 0.5) * 0.14;
-      // three low harmonics: lobed, never star-like
+// three low harmonics: lobed, never star-like
       const lobes = [[2, 0.055 + driftRnd() * 0.050, driftRnd() * TAU],
                      [3, 0.034 + driftRnd() * 0.040, driftRnd() * TAU],
                      [5, 0.014 + driftRnd() * 0.026, driftRnd() * TAU]];
@@ -2551,10 +1734,10 @@ export async function buildBase(scene, quality) {
           const px = Math.cos(a) * r, pz = Math.sin(a) * r;
           let y;
           if (u <= 1) {
-            // the crown, measured from its own blown centre and renormalised against the lobed rim
+// crown from blown centre, renormalised against lobed rim
             const dx = px - cx, dz = pz - cz;
             const t = Math.min(1, Math.hypot(dx, dz) / rho(Math.atan2(dz, dx)));
-            // cos^1.55 arrives on the rim along a horizontal tangent: a drift's foot is feathered sand
+// cos^1.55 → horizontal tangent at rim (feathered foot)
             const crest = Math.max(0, Math.cos(t * Math.PI / 2)) ** 1.55;
             y = crest * (0.88 + 0.24 * vnoise(px * 1.7 + 3, pz * 1.7 + 7));
           } else {
@@ -2570,12 +1753,7 @@ export async function buildBase(scene, quality) {
           idx.push(a, b, c, b, d, c);              // windings face +y, which is up
         }
       }
-      // RETAINED RUNTIME PRIMITIVE — a deflation, not a prop: the lattice (14 rings × 44 sectors, plus a
-      // 3-ring apron skirt) is built from the lobe set it is handed — three low harmonics off a private
-      // `mulberry32` stream, so every cap in the base is a different footprint of the same wind, with a
-      // cos^1.55 crown feathered by `vnoise` — and it carries its own metres because main.js's sand
-      // ledger grows and shrinks this same landform every frame. Baked into a GLB it would be one shape
-      // repeated, and it would stop moving.
+// RETAINED RUNTIME PRIMITIVE — drift lattice (14 rings × 44 sectors + 3-ring apron skirt); grown/shrunk per frame by main.js.
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       geo.setIndex(idx);
@@ -2586,26 +1764,9 @@ export async function buildBase(scene, quality) {
     SITES.forEach(([ax2, az2], si) => {
       let x = ax2 + (rand() - 0.5) * 14, z = az2 + (rand() - 0.5) * 14;
       const cs = 0.6 + rand() * 0.35;
-      // A mineral site is a spire the rover has to be able to walk around, and four of the nine
-      // landed inside a carriageway's keep-out. `solidify` then refused the wall it had measured
-      // (the audit's `refused: road … mesh=crystal001` rows, 1.5-2.6 m into the lane) and left a
-      // solid rock standing in the road with no collision on it at all — a prop you drive through
-      // on the road you drive along. The site is the thing that is free to move, so it asks the
-      // corridor before its drift is laid down, exactly as a satellite prop does.
-      // The mouth bar was tried here and measured away. Tightening this one call from `CORRIDOR` to
-      // `MOUTH_GAP` left site 0 exactly where it started — the `mulberry32(1234)` anchor (80.03, 62.85)
-      // that the audit reads back as (80.0, 62.8) — because no ground within its 14 m reach clears the
-      // mouth against everything standing there, so `siteClear` fell through to its last line. The
-      // anchor is not a neutral place to be left: it puts the spire 1.59 m *inside* `industry:cryo-farm`,
-      // where the corridor bar had left a 1.05 m pinch. A stricter bar that finds nothing is therefore
-      // worse than a looser bar that answers, and it says so nowhere — see the note on `siteClear`
-      // before any future bar is tightened across the map. 那句 "nowhere" 如今已补上：落空会带着
-      // 退回锚点、最优候选与违规量上账 `plan().misses`（核在导出的 `siteWalk`），收紧判据前先去看它。
-      // And the clock it was bought for was never
-      // there: the tour prints `sample:0 25.0` on both bytes, so that leg's cost is the route into the
-      // site, not the site's position.
+// Site settles via siteClear(..., 14, CORRIDOR, samples:siteN); measuredSlot('crystal', cs) footprint;
+// strict MOUTH_GAP rejected (all 14 m candidates fail → anchor 1.59 m inside cryo-farm); siteWalk misses now recorded in plan().misses.
       const [cw, cd] = measuredSlot('crystal', cs);
-      // 点名到样点：落空时 `plan().misses` 里要能看见是哪个 site 退回了哪个锚点
       const settle = (u, v) => siteClear(u, v, cw, cd, 0, 14, CORRIDOR, `samples:site${si}`);
       [x, z] = settle(x, z);
       const nx = Math.abs(z) > 90 ? onVerge(x) : x;
@@ -2614,9 +1775,7 @@ export async function buildBase(scene, quality) {
       const y = heightAt(x, z);
       const masked = si >= 6;
       const g4 = new THREE.Group(); g4.position.set(x, y, z);
-      // One family per site rather than a `looseNNN` this pass invented by counting: the audit names
-      // the work item after the disc's family, and "the crystal at the field lab" is a thing someone
-      // can go and look at while "loose136" is a numbering of a loop's own index.
+// rsbScope = site${si}; rsbZone = 'samples' (audit names site, not looseN).
       g4.userData.rsbScope = `site${si}`;
       g4.userData.rsbZone = 'samples';
       const c = cloneModel(models['crystal']);
@@ -2626,51 +1785,26 @@ export async function buildBase(scene, quality) {
       c.traverse(o => { if (o.isMesh) o.material = M.crystal; });
       noMerge(c); g4.add(c);
       const rubble = scree(x, z, c.scale.x * 1.9, rand() * 6.28);
-      // The gravel at the spire's foot is a terrain-sampled micro-attachment, so 【B】2 allows it as
-      // geometry — and it has to leave the collider pass too, for a reason measured rather than
-      // declared: a chip is `cs = (0.055..0.165) × s` across with `s ≈ 1.1..1.8`, and it is sunk
-      // `0.35 × cs`, so its crown stands at most 0.65 × 0.27 ≈ 0.18 m over the sand beneath it —
-      // under the hull floor at RIDE 0.46. The rover drives over it, which is what gravel is for.
-      // What it did do while it stayed in the pass is arm the site against itself. `solidify` judges
-      // a unit's band against three ground samples across its *whole* box, and this one spans 2.9 m
-      // of dune, so the scatter was measured against its lowest corner, found to reach the band, and
-      // given discs — an `island:loose129#0` of r 0.08 and a `loose131#0` of r 0.63. Those are
-      // foreign families to `samples:siteN`, so `overlapsForeign` refused the spire's own walls: site 1
-      // lost two of four discs and site 2 all four it asked for, which is the audit9 `refused: block …
-      // mesh=crystal001` rows and the one `unwalled` site — a 1.9 m rock the licence had just declared
-      // un-wallable, standing where the game tells the player to drive laps.
+// Scree rubble is rsbNoSolid: chips ≤ 0.18 m under RIDE 0.46 (drive-over); without flag solidify walls them
+// and overlapsForeign refuses the spire's own discs (site1 lost 2/4, site2 4/4).
       rubble.userData.rsbNoSolid = true;
-      // No light column: a beam riding on top of a rock is the one cue that says "video-game
-      // pickup". The mineral's own glow plus the ground ring carry it, and the map does the rest.
-      // RETAINED RUNTIME PRIMITIVE — a glow, not a fitting: 70 mm above the deck, additive, DoubleSide,
-      // opacity 0.10 and `noMerge` so the merge pass cannot fold it into the rock it rings. It has no
-      // silhouette to author — only an annulus the eye reads as light leaving the ground.
+// RETAINED RUNTIME PRIMITIVE — ground glow RingGeometry(1.05, 1.42) at y 0.07, additive 0.10, DoubleSide, noMerge; no light beam.
       const pad2 = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.42, 28),
         new THREE.MeshBasicMaterial({ color: 0x8fdccf, transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
       pad2.rotation.x = -Math.PI / 2; pad2.position.y = 0.07; noMerge(pad2); g4.add(pad2);
-      // The cap is sunk a hand's width so its feathered foot always has ground to disappear into;
-      // a sand drift does not end on a knife edge, and this one's parent already sits on the survey.
+// drift lens sunk −0.10; spin rand()*6.28; cast/receive shadow.
       const lens = new THREE.Mesh(makeDriftGeo(), driftSand);
       const spin = rand() * 6.28;
       lens.scale.setScalar(1); lens.position.y = -0.10;
       lens.rotation.y = spin;
       lens.castShadow = true; lens.receiveShadow = true;
       noMerge(lens); g4.add(lens);
-      // The group is never hidden for a masked site: a buried mineral is a sand mound, which is
-      // exactly what the lens is, and hiding it would delete the only thing on the ground that says
-      // "dig here". main.js dresses every site from its ledger before the first frame, so the mound
-      // is already there when the player takes the wheel and the crystal underneath is not.
+// masked site mound stays visible (lens); crystal hidden by main.js ledger, not group.visible.
       G.add(g4);
-      // Box3 reads world matrices, and g4 has not been rendered yet to fill its own in.
+// updateMatrixWorld before Box3 read.
       g4.updateMatrixWorld(true);
       const rise = new THREE.Box3().setFromObject(c).max.y - heightAt(x, z);
-      // A masked site starts under a drift, not under a tomb: 0.75 is deep enough to hide the crystal
-      // and shallow enough that one scoured flank brings it back out inside a single crossing.
-      // `rise` is how tall the spire actually stands; `sink` is how far the drift has to pull it to be
-      // gone. They are two numbers on purpose: the hiding depth has a 0.9 m floor so a short spire
-      // still disappears, and a floor in the *height* would arm the collider ring out taller than the
-      // rock the player can see. Both are re-sampled below, after the last grader has moved the sand
-      // under this group — see the re-seat in front of `solidify()`.
+// buried = masked ? 0.75 : 0; rise = crystal top − heightAt; sink = max(0.9, rise); re-sampled before solidify.
       samples.push({
         id: si, near: nearZone(x, z).name, group: g4, crystal: c, ring: pad2, lens, rubble, x, z,
         taken: false, buried: masked ? 0.75 : 0, seen: !masked, buriedWarned: false,
@@ -2685,23 +1819,11 @@ export async function buildBase(scene, quality) {
     });
   }
 
-  // ══════════ ROAD SETTING — street furniture on the terrain's own carriageway ══════════
-  // The avenue's posts are *measured* here and *placed* after the measurement pass at the end of the
-  // build, because a lamp that cannot move is one thing and a lamp that can slide is another: the
-  // walls it has to keep off are not all in `colliders` yet when this block runs. See the note on
-  // `siteStreetLamps` below.
+// ══════════ ROAD SETTING — street furniture on the terrain's own carriageway ══════════
+// Slots measured here, placed after solidify (siteStreetLamps) because walls exist only then.
   let siteStreetLamps = null;
   {
-    // The road used to be painted along hand-picked zone-to-zone lines, which is why the carriageway
-    // you could see did not match the carriageway the terrain shader flattened. Now the same STREETS
-    // list that height.js compacts and plan.js audits is what gets lit.
-    //
-    // It used to get kit tiles as well, and that is what is gone here. A row of `terrain_roadStraight`
-    // slabs laid every 8.7 m is a *second* carriageway sitting on top of the first: the shader's is
-    // welded to `roadAt()` and therefore to the same field the wheels drive on, the tiles are rigid
-    // ribbons at a fixed y. Where a dune rose over the avenue the tiles buried the paint, where the
-    // sand dipped they stood proud of it, and the seam between those two cases is what made the
-    // street read as pasted-down cards rather than ground. One street, one representation.
+// STREETS (height.js/plan.js) drive lamp slots; TILE = S·1.7, lamps every 3rd slot at ±8.2 m shoulder, alternating side every 6.
     const TILE = S * 1.7;                       // spacing of the lamp posts along the lane
     ZONE = 'road';       // the lamps below are the street's own furniture, not any district's
     const slots = [];
@@ -2713,34 +1835,17 @@ export async function buildBase(scene, quality) {
         const t = i / n;
         const x = s.a[0] + dx * t, z = s.a[1] + dz * t;
         if (i % 3 === 1) {
-          // lamps stand on the shoulder, clear of the trafficable width but inside the setback
           const ox = dz / l * 8.2, oz = -dx / l * 8.2;
           const side = (i % 6 < 3) ? 1 : -1;
-          // Skip the east avenue slot directly in front of the skywalk.
+// skip east-avenue slot in front of skywalk.
           if (s.id === 'east-avenue' && x + ox * side < x && z > 3 && z < 15) continue;
           slots.push({ id: `lamp-${si}-${i}`, x, z, ox, oz, side,
                        yaw, along: [dx / l, dz / l] });
         }
       }
     }
-    // Placed after `solidify()`, and the reason is a build-order bug the driven census caught: a lamp
-    // tests itself against `colliders` before the walls drawn by the measurement pass exist, so the
-    // post is dressed against a world it will not meet. Measured 2026-09-26 on 30 avenue lamps — two
-    // of them standing inside a band wall's clearance: `road:lamp-0-13` at (−21.80,−11.88) held 0.44 m
-    // of daylight against the watch deck's own perimeter railing, and `road:lamp-1-1` at (38.20,−83.88)
-    // held 0.37 m against a mineral site's spire foot. Both offenders are the small discs the census
-    // files under the pair's `looseNN` family, whose numbers move with build order — the two lamp
-    // positions above are the stable half of the reading. CORRIDOR asks for 3.2 m, and the stance the
-    // census parked between the lamp and the railing is the one place on the avenue where a driver has
-    // to give up forward gear.
-    //
-    // Deferring the placement — rather than deleting the railing or moving a district landmark — is
-    // the direction that fixes the class: the lamp is the object with a licence to move (it slides
-    // along its own run), so it is the object that has to be sited against the finished wall list.
-    // A post whose slot is taken by structure now crosses to the opposite shoulder before it refuses,
-    // because an empty kerb is a visible hole in the avenue and the carriageway has the same rhythm on
-    // both sides. `holes` lists what still refused, so a gap in the run is a reported defect rather
-    // than a `return false` nobody reads — `__RSB.solid().lampRun` carries it.
+// Deferred after solidify (before, 2/30 lamps stood 0.44/0.37 m from walls); slot taken → opposite shoulder, else
+// holes[] reported in solidReport.lampRun.
     siteStreetLamps = () => {
       ZONE = 'road';
       const holes = [], crossed = [];
@@ -2759,24 +1864,9 @@ export async function buildBase(scene, quality) {
 
   G.traverse(shade);
 
-  // ══════════ PAD SITING — a charger has to stand on ground the rover can occupy ══════════
-  // Pads took a hand-typed district offset that was checked against nothing. The hub one ended up
-  // 3.20 m from the centre of a service deck carrying an r=2.47 collider, and the physics loop pads
-  // every collider by the rover's 1.6 m half-width — so the charger sat 0.87 m *inside* a wall. When
-  // the battery died the tow wrote that pose verbatim and the collision solver fired the rover out
-  // of the plaza at 62 m per frame. So every pad is now re-sited against the same discs the physics
-  // loop reads, before the reactor taps, UI markers and capture radius take their positions from it.
-  //
-  // It is a function, not a block, because the disc set it has to clear is not finished here: the
-  // measurement pass at the end of the build (`solidify`) adds the colliders that the drawn geometry
-  // was always owed, and a pad that was legal against 360 discs is not necessarily legal against 546.
-  // That pass yields to the pad rather than moving it, because the reactor tap, its footing and its
-  // duct run are sited *beside the pad's position* further down — a pad relocated after them would
-  // leave its substation standing where nothing now triggers. So `padKeep` records, for every pad the
-  // siting pass accepts, the radius inside which no wall may be raised, in the same units `legal`
-  // below uses; `solidify` refuses candidates that fall inside one and names the offending family in
-  // `refused`, which makes "a prop is standing on a fast-travel pad" a listed defect to fix at the
-  // prop instead of a sealed interactive point the connectivity audit fails on.
+// ══════════ PAD SITING — a charger has to stand on ground the rover can occupy ══════════
+// Pads re-sited against physics discs before taps/UI; sitePads() is a function because solidify adds discs later;
+// solidify refuses walls inside padKeep (names family in refused).
   const padKeep = [];
   const PAD_MARGIN = 0.35;         // a pad you land on with 5 cm to spare is not a pad
   const sitePads = () => {
@@ -2794,19 +1884,10 @@ export async function buildBase(scene, quality) {
       }
       return m;
     };
-    // The body ring must clear every wall, the drawn pad must not underlap one, and a fast-travel
-    // node must not sit in a carriageway.
+// legal(x,z,rim): body room ≥ PAD_MARGIN (0.35), rim room ≥ 0, no street encroach.
     const legal = (x, z, rim) => roomAt(x, z, BODY) >= MARGIN
       && roomAt(x, z, rim) >= 0 && streetEncroach(x, z, rim) <= 0;
-    // The three emitter posts stand 2.42·s *outside* the pad's centre, so the two tests above, which
-    // are both measured from the centre, do not describe them: a wall can stand in the annulus between
-    // the post ring and the drawn rim and be perfectly legal, and the hull then has a crease with a
-    // lamp post that only appears once `solidify()` measures the post. Reading first, no gate yet —
-    // this says how much daylight each pad's posts actually hold against the discs authored before
-    // this pass, in the same units `roomAt` reports.
-    // Measured against `colliders` only, never `tightestAgainst`: the pad's own record is what is
-    // being moved, so its posts are in that list and would read as the tightest thing standing at the
-    // spot it is being asked to move to.
+// postRoom: gap of 3 emitter posts vs colliders (excluding floors); never tightestAgainst (pad's own posts).
     const postRoom = (x, z, s, ry, zone) => {
       const stand = { x, z, s, foot: { ry }, zone };
       let m = Infinity, who = null;
@@ -2825,20 +1906,13 @@ export async function buildBase(scene, quality) {
       if (!m) continue;
       const ox = tp.x, oz = tp.z, rim = rimOf * m.s;
       let found = null;
-      // Two bars, one search. `legal` is the pad's *centre*: body room, rim room, no carriageway.
-      // `postRoom` is its three emitter posts, which stand 2.42·s outside that centre and are the half
-      // the centre tests cannot see. Either one short and the pad goes looking for a spot; both of them
-      // are measured at the candidate too, so a search that ends up no wider is not taken — the pad
-      // that cannot be improved stays at its authored coordinates and `postRoom`/`postVs` name the
-      // district prop that has to move instead. That is the other half of the same order problem:
-      // industry's yard mast (props.js:1900) and the science shards (:2097) are both dressed before
-      // their pad is laid, so on those two the pad is the object with a licence to move, while the
-      // hub's machine ring (:1282) is dressed after its pad and is the one that has to keep off.
+// Two bars: legal(centre) + postRoom(posts); if either short, search rings rr 0.5..9 (24 headings) for legal spots
+// with post gap ≥ CORRIDOR; else widest post then body (or keep authored spot if legal).
+// Ordering note (旧行号 props.js:1900 / :2097 / :1282): yard mast & science shards precede their pad; hub machine ring follows it.
       const authoredLegal = legal(ox, oz, rim);
       const postShort = postRoom(ox, oz, m.s, m.foot.ry, tp.key).gap < CORRIDOR;
       if (!authoredLegal || postShort) {
-        // Nearest legal approach first — the authored spot encodes the district's arrival line, and
-        // a pad moved 9 m sideways still beats one moved 9 m behind a hangar.
+// nearest ring first (0.5 m steps).
         for (let rr = 0.5; rr <= 9 && !found; rr += 0.5) {
           const cands = [];
           for (let i = 0; i < 24; i++) {
@@ -2847,10 +1921,6 @@ export async function buildBase(scene, quality) {
             if (!legal(x, z, rim)) continue;
             cands.push({ x, z, body: roomAt(x, z, BODY), post: postRoom(x, z, m.s, m.foot.ry, tp.key).gap });
           }
-          // Of the spots the old bar accepts, take the one whose emitter posts hold the corridor; a
-          // pad that satisfies the centre tests but parks a post against a dome is exactly the crease
-          // the driven census reads. Only when no ring spot does is the body room the tiebreak, and
-          // then `postRoom` is the reading that names the prop to move.
           const wide = cands.filter(c => c.post >= CORRIDOR);
           const pool = wide.length ? wide : (authoredLegal ? [] : cands);
           if (pool.length) found = pool.sort((p, q) => q.post - p.post || q.body - p.body)[0];
@@ -2859,22 +1929,13 @@ export async function buildBase(scene, quality) {
       if (found) {
         m.o.position.x = tp.x = found.x;
         m.o.position.z = tp.z = found.z;
-        // The pad is found again by its own coordinates, so a move has to carry the record with it —
-        // otherwise a second siting pass cannot see the pads the first pass moved, and would report
-        // them as absent rather than as legal.
+// move carries m.x/m.z, tp.x/tp.z, decal position and regrades footing (claimLot move).
         m.x = tp.x; m.z = tp.z;
-        // The footing moves with the pad: the slab it was cut into is re-graded where the deck now
-        // stands rather than the pad being lifted or dropped by whatever the new ground happens to
-        // be under its centre — that centre-plus-rim-max reading is what used to leave a pad
-        // hovering over a slope it had just been moved onto.
         m.o.position.y = claimLot({ id: m.lotId, x: tp.x, z: tp.z,
           w: m.foot.w, d: m.foot.d, ry: m.foot.ry, move: true }) + m.bias;
         m.d.position.set(tp.x, m.o.position.y + 0.366 * m.s, tp.z);
       }
-      // Both halves of `legal` are the same shape — the pad's ring of room must exceed some radius,
-      // the hull's half-width plus the margin for one, the drawn rim for the other — so they collapse
-      // into one keep-out radius that `solidify` tests a candidate wall against: a disc of radius r
-      // may not have its centre within r + keep of a pad.
+// padKeep: keep = max(BODY + MARGIN, rim); solidify refuses discs within r + keep.
       padKeep.push({ id: tp.key, x: tp.x, z: tp.z, owner: m.o,
         keep: Math.max(BODY + MARGIN, rim) });
       const pr = postRoom(tp.x, tp.z, m.s, m.foot.ry, tp.key);
@@ -2891,28 +1952,15 @@ export async function buildBase(scene, quality) {
   };
   sitePads();
 
-  // ══════════ BASE GRID — one reactor tap beside every teleport pad ══════════
-  // Five outer districts start blacked out and the rover's battery is the only mobile relay,
-  // so each tap needs its own materials: the base-wide emissive sets are shared and cannot be
-  // dimmed per district. Deliberately emissive-only (no PointLight) — the whole scene is lit by
-  // sun/hemi plus bloom, and six extra dynamic lights would recompile every standard shader.
+// ══════════ BASE GRID — one reactor tap beside every teleport pad ══════════
+// five outer districts start blacked out; taps emissive-only (no PointLight — sun/hemi + bloom, avoid shader recompiles).
   const gridRigs = [];
-  // `runs` should equal the number of teleport pads and `refused` should be empty; both are read live
-  // off `__RSB.solid().tapDuct`, because a tap whose duct silently vanished is a pad with a wide
-  // empty stripe across the paving and no report saying so.
+// ductAudit { runs, sections, refused } read live via __RSB.solid().tapDuct.
   const ductAudit = { runs: 0, sections: 0, refused: [] };
   {
     ZONE = 'grid';
-    // The tap has to stand beside its pad, out of the carriageway, and clear of everything the
-    // district already owns. It used to wear a hand-typed 4.4 m offset, which in the habitat put
-    // the rig four metres inside a hangar. So it asks the plan for a free lot instead.
-    //
-    // It must also stand outside the pad's own trigger circle. That circle is r 3.9 m and the rig's
-    // collision disc is r 1.84 m, so a lot on the ring drives the substation through the middle of
-    // the stand the pad is asking you to park in: measured at pad:industry, the rig at 3.90 m left
-    // 0.46 m of hull room at the centre and made the whole approach side illegal, which is what kept
-    // handing the connectivity audit an unstick instead of a park. minR keeps the disc clear of the
-    // ring by one body width, so every point inside the trigger circle stays drivable.
+// Tap sited by siteFor on rings 3.9..11.5 m × 16 bearings, must clear road, lots/aprons (lotAt sd<0 ranks last), colliders;
+// TAP_STANDOFF = 3.9 + 1.84 + 1.6 keeps rig disc outside pad trigger circle (r 3.9).
     const TAP_STANDOFF = 3.9 + 1.84 + 1.6;
     const siteFor = (px, pz, away, w, d, minR = 0) => {
       const legal = [], best = [], apron = [];
@@ -2923,14 +1971,7 @@ export async function buildBase(scene, quality) {
           const x = px + Math.sin(b) * rr, z = pz + Math.cos(b) * rr;
           const ds = discLayout(w, d, x, z, b);
           if (ds.some(o => streetEncroach(o.x, o.z, o.r) > 0)) continue;
-          // A building does not stand in another building's apron. This is the same authority the
-          // carriageway test above uses, applied to graded ground: a lot is a cut somebody made and
-          // owns, and until the plaza claimed a footing of its own the tap had no way to know a 13 m
-          // slab was sitting where it wanted to stand — it measured clear of every *collider* in the
-          // district and still drove its 6.5 m footing through a dais. The test reads the candidate's
-          // own footprint discs, so a tap may stand beside its pad; it is the apron it must keep out
-          // of, not the neighbour. Apron sites rank last rather than out, because the alternative
-          // fallback is the pad's own centre and that is worse for the player, not better.
+// onApron: candidate discs over a claimed lot (lotAt.sd<0) rank last; others need clear ≥ CORRIDOR.
           const onApron = ds.some(o => { const l = lotAt(o.x, o.z); return l && l.sd < 0; });
           let clear = Infinity;
           for (const c of colliders) {
@@ -2940,15 +1981,7 @@ export async function buildBase(scene, quality) {
           (onApron ? apron : clear >= CORRIDOR ? legal : best).push({ x, z, yaw: b, rr, clear });
         }
       }
-      // Hugging the pad beats a wide but distant lot — the tap is meant to be seen from the pad —
-      // so legal sites rank by radius first. If the district owns every one of the 96 candidates the
-      // emptiest loser is used, which is never as bad as the blind 4.4 m offset it replaced.
-      // Tried and withdrawn the same day (measured on the built scene): ranking the tight bucket
-      // widest-first does clear the hub crease — the tap leaves `hub:ring-135` and `scan().traps`
-      // falls 9 → 7 — but the tap it buys is 13.4 m from its own pad, which breaks the one thing the
-      // bucket's ordering exists to keep ("the tap is meant to be seen from the pad") and drags the
-      // feed duct 10 m across the plaza. The crease is therefore not this pass's to solve: see the
-      // note on `TAP_STANDOFF` — the hub's north-west quadrant is over-subscribed.
+// pick legal (by rr then clear desc), else best, else apron; fallback pad centre.
       const pick = (legal.length ? legal : best.length ? best : apron).sort((p, q) => p.rr - q.rr || q.clear - p.clear)[0];
       return pick || { x: px, z: pz, yaw: away };
     };
@@ -2957,9 +1990,7 @@ export async function buildBase(scene, quality) {
       const site = siteFor(tp.x, tp.z, Math.atan2(tp.x / rad, tp.z / rad), 2.6, 2.6, TAP_STANDOFF);
       const rx = site.x, rz = site.z;
       const yaw = Math.atan2(tp.x - rx, tp.z - rz);
-      // A substation is a building, so it takes a footing of its own like every other tap on the
-      // grid; the 6 cm below that is the plinth deliberately *embedded* in its slab so the joint
-      // reads flush, not a slope cancelled by a constant.
+// tap is a building: grade(...) − 0.06 (plinth embedded).
       const tf = footOf('reactor_tap');
       const tapY = grade(`tap:${tp.key}`, rx, rz, tf.w, tf.d, yaw) - 0.06;
       const rig = new THREE.Group();
@@ -2967,83 +1998,48 @@ export async function buildBase(scene, quality) {
       rig.rotation.y = yaw;
       G.add(rig);
 
-      // ── the tap has to read as a substation you can drive up to and recognise from 100 m:
-      // bolted octagonal footing, finned transformer drum, porcelain bushings, a braced
-      // lattice mast and a service deck with its cage. One authored asset, cloned to each pad.
+// reactor_tap clone at (rx, tapY, rz), yaw toward pad; templateRoots.add.
       const tap = cloneModel(models.reactor_tap);
       tap.position.copy(rig.position);
       tap.rotation.y = rig.rotation.y;
       tap.traverse(shade);
       templateRoots.add(tap);          // already baked as a template; re-merging would copy it
       G.add(tap);
-      // The tap feeds its pad, and the run between them has to read as one installation from the
-      // road. The four 11 cm anchor blocks this replaces were invisible past a few metres. This is
-      // a duct now: sections sampled where they actually land, because the ground falls away between
-      // the two graded bases and a single rigid span would float mid-run or bury itself at an end.
-      // Both ends have to be anchored to something the eye can find, or the run reads as a random
-      // dash in the middle of the paving — so it starts at the transformer drum's own face and ends
-      // on the pad's bright apron, where dark-on-light carries it. The span is measured, not typed:
-      // the tap stands wherever the plan gave it a lot. Local +Z is the side the rig was yawed to
-      // face, which is its pad. The sections survive the move to an asset — every one of them still
-      // gets its own ground sample — what went away is the fourteen boxes they were drawn with.
+// ductRun(rig, 1.05, hypot(tp.x−rx, tp.z−rz) − 3.05) feeds pad; local +Z toward pad; witness ductAudit.
       const laid = ductRun(rig, 1.05, Math.hypot(tp.x - rx, tp.z - rz) - 3.05);
       ductAudit.runs++; ductAudit.sections += laid;
       if (!laid) ductAudit.refused.push(tp.key);   // the kit did not load: a bare apron, on the record
 
       const coreMat = new THREE.MeshStandardMaterial({ color: 0x101a1f, emissive: 0x4fe2ff, emissiveIntensity: 0, roughness: 0.2, metalness: 0.1 });
-      // RETAINED RUNTIME PRIMITIVE — the grid readout, not a fitting: main.js's tick spins this rotor
-      // at `dt*(0.4 + power*2.6)` and scales emissive 0.10→2.1×nightF per frame (both drop as the film
-      // coats it), and a regular octahedron is already the exact silhouette of a faceted crystal —
-      // ⌀1.24 m of eight flat faces — so a Blender pass would model nothing the drive is not saying.
+// RETAINED RUNTIME PRIMITIVE — grid rotor core: OctahedronGeometry(0.62), y 5.85, noMerge; spun/scaled per frame by main.js.
       const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), coreMat);
       core.position.y = 5.85; core.castShadow = true; noMerge(core); rig.add(core);
       const plateMat = new THREE.MeshBasicMaterial({ color: 0x4fe2ff, transparent: true, opacity: 0, alphaMap: lightPool(), blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-      // 1.35 → 1.75 m: the ramp puts most of a flat hexagon's light back on the inside, so the disc
-      // has to reach further to pool the same area of deck.
-      // RETAINED RUNTIME PRIMITIVE — the pool of light the rotor throws on its own deck: local y 0.42
-      // on a rig datumed 60 mm into the graded sand, so 360 mm clear of the deck, additive,
-      // `depthWrite:false`, alphaMap-carved, and its opacity is written every frame
-      // with the grid's power and nightF (same driver as the core above). A mesh can be a lampshade;
-      // this one only has to be the shape the light is not.
+// RETAINED RUNTIME PRIMITIVE — light pool plate CircleGeometry(1.75, 40; was 1.35, ramp returns most light inward) alphaMap lightPool(), y 0.42, additive, opacity per frame.
       const plate = new THREE.Mesh(new THREE.CircleGeometry(1.75, 40), plateMat);
       plate.rotation.x = -Math.PI / 2; plate.position.y = 0.42; rig.add(plate);
-      // The shaft is the pad floods' shaft — same unit cone, same grazing-edge falloff, same run-out
-      // instead of a cap. It used to be a `MeshBasicMaterial` on a 6-segment open cylinder at constant
-      // opacity, which drew its own silhouette: three flat quads of cyan with a straight rim on either
-      // side, and because the shell is DoubleSide and additive the two walls stacked into a brighter
-      // seam down the middle. `fx/beams.js` was written to remove exactly that from the launch pad;
-      // this was the last of the seven grid rigs still doing it (the loop walks `teleports`, and there
-      // are seven of them). The launch pad's five light-show searchlights (the `showBeams` loop, in the
-      // launch block) were the other answer, and they joined this one on the same shader, so inside this
-      // file there is no second way left to draw a shaft — every column of light in the base is a
-      // `UNIT_BEAM` on `shaftMaterial`, driven through `uLevel`.
+// beam: UNIT_BEAM + shaftMaterial(0x6fe8ff, 0, 0.22), scale (1.05, 15, 1.05), y = core.y; non-beam/plate children cast+receive.
       const beamMat = shaftMaterial(0x6fe8ff, 0, 0.22);
       const beam = new THREE.Mesh(UNIT_BEAM, beamMat);
-      // shallow flare, and it dies away in daylight — the cone opens to 1.05 m over 15 m of rise
       beam.scale.set(1.05, 15, 1.05);
       beam.position.y = core.position.y; rig.add(beam);
-      // the additive halo meshes must not cast — a shadow-casting light shaft reads as a solid pole
+// halo meshes (beam/plate) cast no shadow.
       for (const o of rig.children) if (o !== beam && o !== plate) { o.castShadow = true; o.receiveShadow = true; }
 
-      // `film` is the dust the last front left on this tap's array. The model is a merged clone and
-      // cannot carry a per-copy material without six new shader programs, so the coating is expressed
-      // through the two emissive readouts props.js already gives each rig its own copy of — see
-      // 沙尘作为账本 in main.js, which integrates it from the storm field's local reading.
+// film: dust coating readout on gridRigs; main.js storm ledger scales core/plate emissives.
       gridRigs.push({ key: tp.key, name: tp.name, tp, x: rx, z: rz, power: 0, shown: -1, film: 0, filmWarned: false, cleaned: false, core, beam, plate, mats: [coreMat, plateMat, beamMat] });
-      // The tap plate is 1.35 m across; the r=2.2 drum it used to wear was wide enough to keep the
-      // rover out of the very stand it had to park in.
+// grid-rig lot 2.6² (tap plate 1.35 m; old r 2.2 kept rover off pad).
       lot('grid-rig', rx, rz, 2.6, 2.6);
     }
   }
 
-  // Only the outside edge blocks the rover. Keep the original arc spacing
-  // and sample the annulus at the same angular distance in metres.
+// RIM colliders: replace planningRing with rimDiscs(RIM.discR), same arc spacing in metres.
   {
     ZONE = 'rim';
     const TAU = Math.PI * 2;
     const ring = rimDiscs(RIM.discR);
     colliders.splice(0, planningRing.length, ...ring);
-    // Sparse hub-facing warning signs, clear of the new approach roads.
+// 8 sparse hazard signs at RIM.face−5, skip within 11 m of samples.
     let boards = 0;
     for (let k = 0; k < 8; k++) {
       const a = (k / 8) * TAU + 0.31;
@@ -3052,48 +2048,23 @@ export async function buildBase(scene, quality) {
       const bRy = Math.atan2(bx, bz);
       beginProp(`rim-board${boards}`);
       put('hazard_sign', bx, bz, 1, bRy, 0);
-      // 0.62 for the same measured reason as the leak board's feet: the foot disc has to reach the
-      // plate's drawn rim at ±1.12, and a foot that stops short hands the rim slivers to `solidify`,
-      // which welds them into one r 1.12 blanket in front of the plate.
+// 0.62 leg discs (same measured reason as leak board: r 0.438 covers plate rim ±1.12).
       endProp({ legs: [[-0.72, 0, 0.62, 0.62], [0, 0, 0.62, 0.62], [0.72, 0, 0.62, 0.62]],
                 at: [bx, bz], ry: bRy });
       boards++;
     }
-    // `audit` exempts same-object overlaps, which is exactly right for an interlocking wall and
-    // completely blind to a hole in one. This is the measurement that replaces the check the
-    // exemption gave up: flood the annulus over every point a rover centre could hold, and if open
-    // ground still reaches the outside, the ring has a gap in it.
+// rimReport = sealCheck(ring, r0 RIM.discR−11.6, r1 +14.4, na 480·RIM.discR/oldTownRadius) + disc count + boards.
     rimReport = { ...sealCheck(ring, {
       r0: RIM.discR - 11.6, r1: RIM.discR + 14.4,
       na: Math.ceil(480 * RIM.discR / oldTownRadius),
     }), discs: ring.length, boards };
   }
 
-  // ─── collision from the geometry that is actually standing there ───
-  // Every disc in `colliders` above was emitted by one of a handful of authoring helpers — `putSolid`,
-  // `lot`, `portal`, `putLamp`, `endProp`. A prop drawn by any other route (a `put()` with no footing,
-  // a `box()` strut, a template cloned straight onto the island with `G.add`) is visible, solid in the
-  // picture, and made of air to the physics. That is not a hypothetical: the first full sweep of the
-  // drawn geometry (tools/disc-audit-probe.js, 2026-09-25) counted 2 248 band faces across 51 cells the
-  // rover can drive onto at full speed, and every one of those cells sits outside the outline of every
-  // lot in the site plan — the geometry behind them had never passed through `lot()` in its life.
-  //
-  // So the last pass before the merge sweeps what is left and gives it the collision its own triangles
-  // imply. Three things keep it honest:
-  //   * the envelope is `RIDE`/`ROOF`/`BODY_R` imported from physics.js, not a copy — a face is a wall
-  //     only if it stands up, runs at least BAND_STEP vertically, and overlaps the band the hull can
-  //     reach. Floors, kerbs, girders and doorheads are therefore not walls, and the number that says
-  //     so is the one the solver enforces.
-  //   * a point already inside an existing disc's own radius is protected by that disc (physics keeps
-  //     the hull's *centre* at r + BODY_R, so nothing the skin can touch is outside the raw radius), so
-  //     the ~360 discs the helpers already emitted are the first thing consulted and are not duplicated.
-  //   * the discs come from `coverPointDiscs`, which measures each radius off the points assigned to
-  //     it and carries the resulting box as the disc's `lot`/`share`. A disc can then only ever bulge
-  //     past drawn geometry by the amount its own tiling maths had to allow, which is the claim the
-  //     probe's licensing arithmetic checks; emitting from a measured cloud is what makes it provable
-  //     rather than plausible.
-  // It runs before `mergeInto` because merging destroys the grouping: after it, one material bucket
-  // holds a hundred unrelated props and there is no way back to what moved together.
+// ─── solidify(): collision from the geometry actually standing there ───
+// First sweep (tools/disc-audit-probe.js, 2026-09-25): 2 248 band faces across 51 drivable cells outside every lot.
+// Sweeps leftover drawn geometry (outside helper emitted discs) into measured discs; envelope RIDE..ROOF,
+// vertical ≥ BAND_STEP, |normal.y| ≤ BAND_NY; already-shielded points skipped; coverPointDiscs carries lot/share;
+// runs before mergeInto (merge destroys grouping).
   const CELL = 5;                     // metres of ground per measurement bucket
   const GD = 12;                      // collider index cell, ≥ the largest authored radius
   const solidIndex = new Map();
@@ -3113,25 +2084,8 @@ export async function buildBase(scene, quality) {
     for (const c of a) if (Math.hypot(x - c.x, z - c.z) <= c.r) return true;
     return false;
   };
-  // Two licences a candidate wall disc has to hold before it ships. Both are rules the rest of the
-  // build already enforces somewhere else, not a third opinion invented here:
-  //   * it must not stand in a carriageway — `streetEncroach` > 0 is exactly what `audit` reports as
-  //     an intrusion;
-  //   * its raw circle must not overlap a *different* prop's — `audit` calls that pair a `block`, and
-  //     two props whose clearance rings interpenetrate are what used to throw the rover from one ring
-  //     to the other every substep, i.e. the original "WASD stopped working".
-  //   * it must not raise a wall inside a teleport pad's keep-out ring — the radius `sitePads` used to
-  //     accept the pad's own spot.
-  // A face that can only be walled by breaking one of those is not a missing collider: it is two props
-  // standing inside each other, a prop out in the lane, or a prop on a fast-travel pad. Each is
-  // counted and named in `refused`, and the fix belongs at the placement site, not here.
-  // Both helpers hand back *what* the candidate collided with, not just that it did. The refusal is
-  // the last thing standing between a residual and a fix, and the fix differs by partner: a disc
-  // that was authored before this pass runs is another prop's wall, so the two really are two
-  // objects in each other and the placement is the defect; a disc this pass emitted itself is
-  // usually another mesh of the same structure, since a bare mesh laid straight on `G` has no scope
-  // stamp and so gets its own fallback family. Calling the second case a placement bug would send
-  // someone to move a paving plate that is already where the art wants it.
+// Three licences before a candidate disc ships: not in street (streetEncroach), no foreign overlap (audit block),
+// not in a pad keep-out; refusals counted + named in refused/refusedAt with partner and emitted flag.
   const overlapsForeign = (x, z, r, family) => {
     for (let i = Math.floor((x - r) / GD); i <= Math.floor((x + r) / GD); i++) {
       for (let j = Math.floor((z - r) / GD); j <= Math.floor((z + r) / GD); j++) {
@@ -3143,41 +2097,20 @@ export async function buildBase(scene, quality) {
     }
     return null;
   };
-  // A wall may not be raised inside a teleport pad's keep-out ring — but the ring protects the pad
-  // from *other* props, and a pad is not another prop to itself. Without the exemption the licence
-  // reads the pad's own geometry as an intruder standing on the pad it owns and refuses every disc
-  // it asks for, so the keep-out that keeps a fast-travel node open simultaneously leaves its three
-  // lamp posts, standing 0.9 m over the deck, with nothing in the collider set: measured on
-  // 2026-09-25 that was 16 refusal rows across exactly the seven pads (`launch:loose35`,
-  // `hub:loose8`, … — the fallback family every pad gets, because a pad placed while `CUR === G` is
-  // stamped `rsbScope: null`) and 13 of the audit's 24 drive-through cells. `own` is the pad key
-  // whose clone drew the faces being walled; a foreign prop passing `null` is still refused.
+// pad keep-out exempts the pad's own discs via padOf(owner) → pad key (own); foreign props still refused.
   const padOf = new Map();
   for (const p of padKeep) if (p.owner) padOf.set(p.owner, p.id);
   const sealsPad = (x, z, r, own) =>
     padKeep.find(p => p.id !== own && Math.hypot(p.x - x, p.z - z) < r + p.keep) || null;
-  // Every disc this pass stands up, keyed by the family it was measured from. A prop that keeps
-  // moving after the build — a mineral spire sinking into and rising out of its own drift — cannot be
-  // armoured by a one-shot measurement: the wall would be right in exactly one of the two states. So
-  // the mover is handed the discs that came off its own geometry and owns their life in the list.
+// discsByFamily: emitted discs keyed by zone:base for movers (mineral sites) to own.
   const discsByFamily = new Map();
   const solidify = () => {
     const rep = { units: 0, swept: 0, meshes: 0, bandFaces: 0, exposed: 0, discs: 0,
       families: 0, cells: 0, top: [], skipped: { invisible: 0, noSolid: 0, low: 0, high: 0 },
       refused: { road: 0, block: 0, pad: 0 }, refusedNames: [], refusedAt: [],
       blockVsEmitted: 0, blockVsAuthored: 0 };
-    // Name each refusing family once, not once per disc: the worklist is "which props stand inside
-    // each other / out in the lane", and a per-disc tally would bury it under the count.
-    // `refusedAt` is the same list located, keyed by `kind + family + cell`, because a family name
-    // alone sends someone to grep a prop that is placed at a dozen coordinates: the residual a refusal
-    // causes is pinned to one cell by the audit probe, so the refusal is reported in the judge's 10 m
-    // units — not this pass's own `CELL`, which would make the two lists unmatchable.
-    // `partner` is whichever disc or pad the licence test actually hit, or a plain string when the
-    // test measures an amount instead of an object (how far the disc reaches into a lane). A family
-    // name says "go look at a class of objects"; the partner's own `prop` says which two of them are
-    // in each other, and its `emitted` flag says who put it there — a wall this pass stood up is an
-    // identity artefact of the fallback naming, a wall authored in a `lot()` is a real placement
-    // clash. Those are different files.
+// refusedNames dedupes per family (worklist); refusedAt locates by same 10 m cell as audit probe;
+// partner = hit disc/pad or lane string; blockVsEmitted vs blockVsAuthored split.
     const refuse = (kind, B, d, partner) => {
       rep.refused[kind]++;
       if (kind === 'block') {
@@ -3197,9 +2130,7 @@ export async function buildBase(scene, quality) {
     };
     G.updateMatrixWorld(true);
     for (const c of colliders) if (c.floor === undefined) indexAdd(c);
-    // The three shape tests are the judge's, restated here on purpose: tools/disc-audit-probe.js keeps
-    // its own copies for the same reason, so a predicate loosened at the emitter still loses the
-    // argument instead of quietly winning it.
+// Shape tests restated from tools/disc-audit-probe.js: NY = BAND_NY, STEP = BAND_STEP.
     const NY = BAND_NY, STEP = BAND_STEP;
     const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
     const ab = new THREE.Vector3(), ac = new THREE.Vector3(), nn = new THREE.Vector3();
@@ -3209,15 +2140,11 @@ export async function buildBase(scene, quality) {
     for (const unit of G.children) {
       rep.units++;
       if (!unit.visible) { rep.skipped.invisible++; continue; }
-      // A prop that was told not to armour a wall is not a prop that failed to appear. The two read
-      // the same way in `rsbNoSolid`'s absence and a hidden-geometry bug would hide inside the count.
+// rsbNoSolid units skipped (counted separately, not failures).
       if (unit.userData.rsbNoSolid) { rep.skipped.noSolid++; continue; }
       bb.setFromObject(unit);
       if (bb.isEmpty()) continue;
-      // The band is measured from the ground under the face, so a structure on a graded deck is
-      // judged against its own deck. Three samples across the footprint's span catch the worst of the
-      // island's relief (the dunes run ~5 m over 100 m); `heightAt`, the analytic field, is what every
-      // placement above seated the prop on, so the two agree by construction.
+// ground band sampled 3×3 over bbox (heightAt); low/high skips.
       let gmin = Infinity, gmax = -Infinity;
       for (const gx of [bb.min.x, (bb.min.x + bb.max.x) / 2, bb.max.x]) {
         for (const gz of [bb.min.z, (bb.min.z + bb.max.z) / 2, bb.max.z]) {
@@ -3226,8 +2153,7 @@ export async function buildBase(scene, quality) {
           if (gy > gmax) gmax = gy;
         }
       }
-      // Sound in both directions: a unit whose highest point is under the band's floor, or whose
-      // lowest is over its ceiling, has no wall in it at any sample point.
+// skip if bbox top < gmin+RIDE or bottom > gmax+ROOF.
       if (bb.max.y - gmin < RIDE) { rep.skipped.low++; continue; }
       if (bb.min.y - gmax > ROOF) { rep.skipped.high++; continue; }
       const slot = `loose${loose++}`;
@@ -3237,21 +2163,15 @@ export async function buildBase(scene, quality) {
         const pos = m.geometry.attributes?.position;
         if (!pos) return;
         const mats = Array.isArray(m.material) ? m.material : (m.material ? [m.material] : []);
-        // An effect sheet is drawn *through*, not against: transparent, depth-write-less, or
-        // additively blended material is light or haze, and a wall the player cannot see is exactly
-        // the defect this pass is meant to remove, not one it should add.
+// skip effects: all materials transparent / depthWrite false / non-normal blending.
         if (mats.length && mats.every(mt => mt && (mt.transparent || mt.depthWrite === false ||
             (mt.blending !== undefined && mt.blending !== THREE.NormalBlending)))) return;
         const idx = m.geometry.index, tri = idx ? idx.count : pos.count;
-        // Which authored thing this mesh is part of. The nearest stamped ancestor answers; a mesh
-        // with no stamp was laid straight on the island and gets a name of its own, which is the
-        // conservative direction — two unrelated props may then be audited as two objects when they
-        // are one, never as one object when they are two.
+// scope: nearest ancestor with rsbScope; hidden subtree skipped; unstamped mesh gets looseN.
         let scope = slot, zone = 'island', hidden = false, onPad = null;
         for (let o = m; o && o !== G; o = o.parent) {
           if (!o.visible) hidden = true;
-          // Asked before the scope break: the pad's clone root is the node that carries both, and a
-          // licence that never saw its holder would keep refusing the geometry it exists to free.
+// padOf checked before scope break (pad clone root carries both).
           if (!onPad && padOf.has(o)) onPad = padOf.get(o);
           if (o.userData.rsbScope !== undefined) {
             zone = o.userData.rsbZone || 'island';
@@ -3281,9 +2201,7 @@ export async function buildBase(scene, quality) {
           rep.exposed++;
           const ck = base + '@' + Math.floor(mx / CELL) + ',' + Math.floor(mz / CELL);
           let B = buckets.get(ck);
-          // `u` is the mesh that drew the face. Without it a refusal row names a family (`loose35`)
-          // that is a numbering of this pass's own invention; with it the row names the actual scene
-          // object to go and look at.
+// bucket u = mesh name (named in refusal rows).
           if (!B) buckets.set(ck, B = { base, zone, pts: [], u: m.name || unit.name || '', pad: onPad });
           B.pts.push(mx, mz);
         }
@@ -3291,16 +2209,11 @@ export async function buildBase(scene, quality) {
       if (!buckets.size) continue;
       rep.swept++;
       for (const B of buckets.values()) {
-        // A disc's family is its `prop` minus the trailing `#n`, which is also what `audit` compares
-        // when it decides whether two rings belong to one rigid object — so the zone prefix has to be
-        // part of it, and the strip itself comes from plan.js rather than a second copy here.
+// family = zone:base via discFamily (strip #n).
         const fam = `${B.zone}:${B.base}`;
         for (const d of coverPointDiscs(B.pts, 3)) {
           const x = +d.x.toFixed(2), z = +d.z.toFixed(2), r = +Math.max(d.r, 0.05).toFixed(2);
-          // All three licences are tested before the disc is numbered, so a refusal costs nothing but
-          // the wall: the family's disc indices stay contiguous and the face stays in `exposed` for
-          // the ruler to keep counting. The refused disc is reported with the same rounded numbers it
-          // would have shipped with, so the row can be compared against the audit's cell.
+// test all three licences before numbering (contiguous indices; refusals keep exposed count).
           const D = { x, z, r };
           const hitRoad = streetEncroach(x, z, r);
           if (hitRoad > 0) { refuse('road', B, D, `lane ${(+hitRoad.toFixed(2))} m`); continue; }
@@ -3324,46 +2237,30 @@ export async function buildBase(scene, quality) {
       }
     }
     rep.families = discOf.size;
-    // Which authored things the pass had to stand up a wall for, worst first. A name in this list is
-    // a prop that drew geometry and never declared it, so the reading is also the worklist: the fix
-    // for the next one is a measured `lot()` at its placement site, not another disc from here.
+// rep.top = worst families by disc count (worklist).
     rep.top = [...discOf.entries()].sort((x, y) => y[1] - x[1]).slice(0, 14)
       .map(([k, v]) => `${k}:${v}`);
     return rep;
   };
-  // One datum, sampled last. A mineral site is seated where `heightAt` stood when its block ran, but
-  // the build keeps grading after that: a footing claimed later drags its `skirt` blend across the
-  // sand underneath. Site 8 measured 0.395 m *below* the finished field at its own position
-  // (`grid:tap:industry`, skirt 12 m), so its drift mound was buried, and the stored `rise` — taken
-  // from the pre-regrade ground — over-read the drawn crown by the same amount. That second half is
-  // the physics bug: the collider predicate in main.js keeps a site walled while `rise - sink × k`
-  // clears the hull floor, so the rover met a wall 0.4 m before the rock it was supposed to be
-  // avoiding. Re-seat from the finished field and re-measure the drawn box against it, so the discs
-  // below, the dressing and that predicate all read one ground.
+// Re-seat samples from finished heightAt and re-measure rise/sink (site 8 was 0.395 m off; walls must match rock);
+// rubble sibling gets same y (s.footY).
   for (const s of samples) {
     const y = heightAt(s.x, s.z);
     s.group.position.y = y;
     s.group.updateMatrixWorld(true);
-    // The gravel foot is a sibling of the spire's group, not a child — it hangs off `G` directly — so
-    // it needs the same seat given to it on its own line, or the re-seat would lift the rock and leave
-    // its scree behind under the sand.
     s.rubble.position.y = s.footY = y;
     s.rise = new THREE.Box3().setFromObject(s.crystal).max.y - y;
     s.sink = Math.max(0.9, s.rise);
   }
   const solidReport = solidify();
 
-  // The avenue's posts are dressed now that every wall the deck, the spires and the gantries drew is
-  // in the list they are tested against. Must run before the merge below: a `put` clone is skipped by
-  // it on purpose, and a lamp added afterwards would not be shaded into the same pass.
+// Street lamps placed after solidify(), before merge (put clones skipped by merge; lamp needs shading pass).
   solidReport.lampRun = siteStreetLamps();
-  // Thin masts, lamp posts and stanchions are not colliders, so the chase camera happily parks
-  // itself directly behind one and the shot becomes a black slab. Give every slender vertical
-  // instance its own materials so the rig can fade it out while it sits on the camera→rover line.
+// occluders: slender vertical instances (lamp, or sz.y ≥ 2.2 & max xz ≤ 2.0) get cloned materials for camera fade.
   const occluders = [];
   {
     const box = new THREE.Box3(), sz = new THREE.Vector3(), ctr = new THREE.Vector3();
-    // cloning a material the per-frame rig still animates would silently disconnect it
+// skip animated materials (padGlow, beacons, lightStrips, lightRings, showBeamMats).
     const animated = new Set([...padGlow, ...beacons.map(b => b.material), ...lightStrips, ...lightRings.map(r => r.material), ...showBeamMats]);
     G.updateMatrixWorld(true);
     for (const inst of G.children) {
@@ -3394,10 +2291,8 @@ export async function buildBase(scene, quality) {
     }
   }
 
-  // One draw for all marker lenses. The cores remain depth tested, so a
-  // distant post never shines through a building or its own lamp head.
+// RETAINED RUNTIME PRIMITIVE — one additive Points draw batches marker lenses (depth tested), scene 'street-lights' + lightDeck.
   if (lampSources.length) {
-    // RETAINED RUNTIME PRIMITIVE — point sprites batch the authored marker lenses into one draw.
     const dots = new THREE.BufferGeometry().setFromPoints(lampSources);
     const material = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -3426,43 +2321,21 @@ export async function buildBase(scene, quality) {
   }
   solidReport.tapDuct = ductAudit;
 
-  // Is a site's spire standing inside the rover's band right now? Two things take it out of the band:
-  // the drift it is buried under (the taller `k`, the deeper the same rock sits) and the sample having
-  // been collected, which hides the group. Written as one predicate because both of them change it, in
-  // two different places, and a wall with no geometry behind it is the defect — not a detail to be
-  // remembered at each call site separately. Read off the *measured* crown, not the sink depth: the
-  // drift's hiding depth has a 0.9 m floor so a short spire still vanishes, and a predicate borrowed
-  // from it would wall a rock out taller than it stands. `rise` and `sink` are re-sampled above, after
-  // the last grader has moved the sand under this group, for the same reason — a seat taken mid-build
-  // goes stale under every footing claimed afterwards, and a stale one reported this line true over a
-  // crown already at 0.358 m, i.e. under the hull floor at RIDE 0.46. tools/site-wall-probe.js is the
-  // ruler. It lives here rather than in main.js because the numbers are the ledger's own, and
-  // tools/offline-world.mjs has to reach them to reproduce the wall membership the solver reads — a
-  // second copy of `0.03 / 0.85 / RIDE` over there would be a host this census cannot see.
+// siteK = smoothstep(buried, 0.03, 0.85); siteWallUp = visible && rise − sink·k > RIDE (measured crown, not sink depth).
+// Lives here (not main.js) so tools/offline-world.mjs reproduces solver membership; tools/site-wall-probe.js is the ruler.
   const siteK = s => THREE.MathUtils.smoothstep(s.buried, 0.03, 0.85);
   const siteWallUp = s => s.group.visible && s.rise - s.sink * siteK(s) > RIDE;
-  // The drawn half of the same sentence. `siteWallUp` decides whether the ring is in the list the
-  // solver reads; this decides how high the rock the player sees stands. A harness that takes one and
-  // not the other draws a buried spire at its raised height and counts its band as exposure — which is
-  // how tools/offline-world.mjs came to call this instead of doing its own arithmetic. The two readings
-  // either side of that call: 412 band faces past 0, with `crystal001` in the two worst cells (past
-  // 8.63 m, 8.57 m) and 407 faces filed under drawn root `Group`
-  // (`tools/logs/phantom-census-2026-09-27-full.log:60,63,64,70`); then 5 faces, `Group` gone from the
-  // tally, `stone-field` alone in it, and no crystal row in the worst-cells list at all
-  // (`…-writer.log:62,64,67`). One `k`, one host, so pose and membership cannot be argued apart.
+// siteSinkY = seatY − sink·k: drawn half of the same predicate (harness parity tools/offline-world.mjs).
   const siteSinkY = s => s.seatY - s.sink * siteK(s);
   for (const s of samples) s.discs = discsByFamily.get(`samples:site${s.id}`) || [];
 
-  // Collapse the hand-built groups and the several hundred loose struts, tiles and crates placed
-  // straight onto the island. Packs placed with `put` are skipped: their template was already
-  // baked, and re-merging a clone would duplicate a shared buffer for no gain.
+// merge hand-built groups (not templateRoots), then mergeInto(G, true).
   for (const child of G.children) {
     if (child.isGroup && !templateRoots.has(child)) mergeInto(child);
   }
   mergeInto(G, true);
 
-  // One shading pass over the finished island adds the panel joints, fasteners and weathering that
-  // no CC0 kit ships with. Must run after the merge so every surviving material gets patched once.
+// applySurfaceDetail after merge (patches each surviving material once); finishFlightMaterials(launchRig).
   applySurfaceDetail(G);
   finishFlightMaterials(launchRig);
 
@@ -3473,12 +2346,7 @@ export async function buildBase(scene, quality) {
     plan: auditPlan, lots, solidReport, siteK, siteWallUp, siteSinkY,
     leakPoint: new THREE.Vector3(LEAK_POS[0], heightAt(LEAK_POS[0], LEAK_POS[1]) + 1.8, LEAK_POS[1]),
     flamePoint,
-    // `ZONES.*.pos` is a 2-tuple [x, z], so spreading it into a Vector3 — which the two lines above
-    // and below this one do field by field, for exactly that reason — landed the zone's *z* in `.y`
-    // and left `.z` at 0. Measured live before the fix: the pad rumble's panner sat at (−60, −54, 0)
-    // while the stack stood at (−60, 0.6, −60), i.e. 60 m downwind in the wreck field and 55 m under
-    // the sand, and `launch.audioAlt` read 63 m for a vehicle at 3 m. `launchRig.pad` already carries
-    // the honest three numbers, so it is the source rather than a second hand-typed copy.
+// launchPadPos = launchRig.pad (Vector3) — ZONES.*.pos is [x,z], spreading would put z in y.
     launchPadPos: new THREE.Vector3(...launchRig.pad),
     wreckPos,
     watchPos: new THREE.Vector3(ZONES.watch.pos[0], heightAt(...ZONES.watch.pos), ZONES.watch.pos[1]),

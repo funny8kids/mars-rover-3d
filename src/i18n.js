@@ -9,7 +9,7 @@
 // ─────────────────────────────────────────────────────────────────────────────────────
 
 const EN = {
-  '车辆整备场':'Motor pool', '正在展开地形…':'Surveying terrain…',
+  '正在展开地形…':'Surveying terrain…',
   '正在连接地面站…':'Linking ground stations…','漫游车自检…':'Checking rover…',
   '正在同步光照…':'Synchronizing light…','等待出发…':'Ready to drive…',
   // ── districts ───────────────────────────────────────────────────────────────────
@@ -220,7 +220,7 @@ const EN = {
   电量不足: 'Charge too low', '无法并网，先回光台补电': 'cannot link — recharge at a pad first',
   按住: 'Hold', 点亮星舰灯光秀: 'to start the Starship light show',
   '靠近白色雾流，按住': 'Get to the white vent cloud and hold',
-  修复: 'to repair', '密封中…': 'Sealing…', 检查点: 'Checkpoints',
+  修复: 'to repair', 检查点: 'Checkpoints',
 
   // ── boot sequence, menu, static chrome ──────────────────────────────────────────
   '正在建立下行链路…': 'Establishing downlink…',
@@ -255,11 +255,34 @@ const EN = {
   // the collapsed log's way back (§7) — the count is a hole in the sentence, like the mission lines
   '还有 {n} 条': '{n} more', 收起任务: 'collapse',
   '环基地计时赛 · 排行榜': 'Base lap · leaderboard', 关闭: 'Close',
-  '检查点': 'Checkpoints',
-  '暂无记录 · 完成一次环基地计时赛': 'No times yet · finish one lap of the base',
   '拍照模式 — 拖动旋转视角 · 滚轮变焦 ·':
     'Photo mode — drag to orbit · wheel to zoom ·',
   快门: 'shutter', 退出: 'exit', 分享截图: 'Share screenshot',
+
+  // ── strings behind t() calls outside the boot/menu blocks ────────────────────────
+  // src/ui/chart.js draws this label into the map canvas.
+  当前路线: 'Current route',
+  // src/ui/tutorial.js is currently unreferenced, but its catalogue is kept whole so a t() call can
+  // never fall back to Chinese silently if the module is wired back in.
+  '欢迎来到 RED STARBASE': 'Welcome to RED STARBASE',
+  '驾驶火星漫游车探索星舰基地': 'Drive a rover across the Red Starbase',
+  基础驾驶: 'Basic driving',
+  'WASD 或方向键控制漫游车移动': 'WASD or the arrow keys drive the rover',
+  漂移过弯: 'Drift through corners',
+  '按住空格键 + 转向 = 漂移': 'Hold Space + steer to drift',
+  交互系统: 'Interaction',
+  '靠近发光物体按 E 键交互': 'Press E near a glowing object to interact',
+  无人机探索: 'Drone exploration',
+  '按 V 键切换无人机飞行模式': 'Press V to toggle drone flight',
+  '按 P 键进入拍照模式，自由调整视角': 'Press P for photo mode and a free camera',
+  任务系统: 'Mission system',
+  '完成左上角显示的任务目标': 'Complete the objective shown in the top left',
+  '驶上光台重启电网': 'Drive onto a pad to restart the grid',
+  '按住 E 修复泄漏': 'Hold E to repair the leak',
+  '靠近采集火星样本': 'Drive close to collect Martian samples',
+  '电量不足 - 返回光台充电': 'Low charge — return to a pad to recharge',
+  '沙暴来临 - 注意导航': 'Dust storm incoming — watch your navigation',
+  '跳过教程': 'Skip tutorial',
 };
 
 let lang = 'zh';

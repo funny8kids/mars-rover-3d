@@ -1,0 +1,12 @@
+WORLD face 1140.0 area km2 4.083
+core km2 0.2122 petals km2 0.9124 wild km2 2.959
+rift raw 1.289 net 0.985 inPetals 0.304
+dune raw 1.289 net 0.985 inPetals 0.304
+playa raw 1.293 net 0.988 inPetals 0.305
+active content chunks 77 (4 corner chunks excluded)
+max content chunks within 330 m: 12 within 600 m: 26
+rim discs 284 removed per gate 11 remain 240 gate half deg 6.54
+fog rho 0.00475 D50 146 T500 0.09 T1100 0.01
+fog rho 0.00085 D50 815 T500 0.65 T1100 0.39
+fog rho 0.00105 D50 660 T500 0.59 T1100 0.32
+fog rho 0.0268 D50 26 T500 0.0 T1100 0.0

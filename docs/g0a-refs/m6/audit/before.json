@@ -1,0 +1,49 @@
+{
+ "schema": "rsb.signs_audit.before.v1",
+ "source": "src/world/districts.js (runtime canvas signs, 1.4.0)",
+ "evidence": {
+  "file": "src/world/districts.js",
+  "FRONTAGES_line": 7,
+  "signMaterial_line": 16,
+  "canvas_width_line": 18,
+  "canvas_height_line": 19,
+  "front_plane_line": 117,
+  "side_blade_line": 123
+ },
+ "frontages": [
+  "cargo",
+  "ice",
+  "farm",
+  "hab",
+  "arcade",
+  "atrium"
+ ],
+ "frontage_count": 6,
+ "front_canvas_px": [
+  1024,
+  160
+ ],
+ "side_canvas_px": [
+  256,
+  160
+ ],
+ "front_plane_m": [
+  7.831,
+  1.069
+ ],
+ "side_blade_m": [
+  1.776,
+  1.036
+ ],
+ "sign_textures": 12,
+ "sign_materials": 12,
+ "sign_meshes_draw_calls": 18,
+ "material_type": "MeshBasicMaterial (unlit, no emissive, no atlas)",
+ "raw_rgba_bytes": 4915200,
+ "raw_rgba_mb": 4.915,
+ "texel_count": 1228800,
+ "glb_bytes": 0,
+ "language_switch": "canvas rebuilt per building in JS; zh/en needs a code change + texture rebuild (m12 §3.4 line 270-271)",
+ "emissive": false,
+ "atlas": false
+}

@@ -1,0 +1,9 @@
+== m13 (B1) verification ==
+$ python3 audit_src.py --check -> rc=0: AUDIT_CHECK OK: audit.json reproduced byte-for-byte
+$ python3 budget_model.py --check -> rc=0: BUDGET_CHECK OK: budget-golden.json reproduced byte-for-byte
+PASS audit invariants (src graph / startup / render / physics / save / audio / assets / logs / docs)
+PASS budget invariants (terrain / kernel simulation / draw / frame / vram / memory / load / gates / G0-a / WP-09)
+PASS file:line anchors (58/58)
+PASS repo unchanged (git status clean for src/public/tools/index.html/package*.json/README.md)
+PASS negative tests: 6/6 mutations rejected (audit.js_lines, audit.assets.tris, budget.kernel.max_verts, budget.calib.slope, budget.gates.draw_hard, anchor.move)
+RESULT: ALL PASS

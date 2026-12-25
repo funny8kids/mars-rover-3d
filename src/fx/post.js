@@ -4,8 +4,37 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 import { DepthAOpass } from './depth_ao.js';
+
+// RED STARBASE · Round 7 "Neon Afterglow" — cyberpunk night-city post chain.
+//
+// The public surface is the one main.js / fx/director.js already drive: createPost() still returns
+// { composer, bloom, ssao, final, fxaa, setSize }, and every uniform those two files write every frame
+// (uTime, uSunUV, uGodRay, uCA, uGrain, uVignette, uDirt, uDirtTex, uFlash, uFlashCol, uHeat, uHotspot,
+// uStorm, uGrade, uNight, uRes, uExposure) keeps its name, type and old meaning. Bloom's three knobs are
+// still owned by main.js and are never touched here.
+//
+// On top of that chain the night city gets four additions, all driven by the uNight / uTime / uStorm the
+// existing callers already write, so no integration edit in main.js is required:
+//
+//  1. Anamorphic horizontal streaks. An AnamorphicPass after bloom (and before FINAL) thresholds the
+//     HDR frame at half resolution, runs four horizontal 9-tap Gaussian passes with growing UV steps,
+//     and hands the resulting blue-cyan bar to FINAL as tStreak. FINAL adds it with a weight that runs
+//     0.10 by day to 0.35–0.60 at night, damped by storms. Half resolution and 4 passes = 5 fullscreen
+//     quads, see REPORT.md for the measured cost estimate.
+//  2. Cyan/magenta split-tone. Shadows go indigo/cyan, highlights go magenta, warm highlights go amber;
+//     the weight is ~0.12 by day and 1.0 at night so the daylight Martian grade is left alone.
+//  3. Radial RGB split at night. uNight drives the split from 0 (day) to 0.002 (midnight), the range
+//     asked for is 0.0008–0.002 for night; uCyberCA (default 0) pins it by hand when non-zero.
+//  4. Holographic scanline + drifting holo noise, night only, amplitude <= 0.012 linear (cap 0.015).
+//
+// Everything is a pure function of uNight/uStorm/uTime, so two runs on the same clock give the same
+// pixels; nothing here allocates in render() or in the per-frame sync.
+//
+// NOTE: docs/ARCHITECTURE.md carries a generated line-count row for src/fx/post.js (check-js --arch-check);
+// re-run `node tools/qa/check-js.mjs --arch-write docs/ARCHITECTURE.md` after integrating this file.
 
 // EffectComposer.setSize() re-sizes every pass to the full effective buffer, so a pass that only
 // needs to work in a blurry half-resolution world has to opt out by hand. Without this the
@@ -16,6 +45,203 @@ function atScale(pass, k) {
   return pass;
 }
 
+// ── Night-city look curves ───────────────────────────────────────────────────────────────────────
+// Pure, allocation-free functions of the two state channels every caller already publishes. They are
+// exported so the selftest can pin the ranges (and so the numbers in REPORT.md have one source).
+
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const mixNum = (a, b, t) => a + (b - a) * t;
+function smooth01(a, b, x) {
+  const t = clamp01((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+}
+
+// Anamorphic add weight: 0.10 by day, 0.60 at midnight, 0.35–0.60 across most of the night band.
+// Storms scatter the light, so the bar is damped up to 30 % inside one.
+export function cyberAnamorphicStrength(night, storm) {
+  const n = clamp01(Number.isFinite(night) ? night : 0);
+  const s = clamp01(Number.isFinite(storm) ? storm : 0);
+  return mixNum(0.10, 0.35 + 0.25 * n, n) * (1 - 0.30 * s);
+}
+
+// Radial chromatic split: exactly 0 by day, 0.0008–0.002 across the night band (0.002 at midnight).
+export function cyberChromaticAmount(night) {
+  const n = clamp01(Number.isFinite(night) ? night : 0);
+  return (0.0008 + 0.0012 * n) * smooth01(0.02, 0.5, n);
+}
+
+// Cyan/magenta split-tone weight: 0.12 by day (so daylight keeps its old hue), 1.0 at night.
+export function cyberToneWeight(night, storm) {
+  const n = clamp01(Number.isFinite(night) ? night : 0);
+  const s = clamp01(Number.isFinite(storm) ? storm : 0);
+  return mixNum(0.12, 1.0, smooth01(0.02, 0.85, n)) * (1 - 0.30 * s);
+}
+
+// Scanline + holo noise amplitude: 0 by day, 0.014 at night, and the shader spends at most 0.86 of it
+// (0.72 darkening + 0.28 * 0.5 signed noise), i.e. <= 0.012 linear, safely under the 0.015 cap.
+export function cyberScanAmount(night, storm) {
+  const n = clamp01(Number.isFinite(night) ? night : 0);
+  const s = clamp01(Number.isFinite(storm) ? storm : 0);
+  return 0.014 * smooth01(0.10, 0.85, n) * (1 - 0.35 * s);
+}
+
+// Highlight-extraction threshold for the streak pass: 2.0 by day (only the sun / specular survives) down
+// to 0.8 at night (neon cores, lit windows, beacon lamps), raised a little inside a storm.
+export function cyberAnaThreshold(night, storm) {
+  const n = clamp01(Number.isFinite(night) ? night : 0);
+  const s = clamp01(Number.isFinite(storm) ? storm : 0);
+  return mixNum(2.0, 0.8, smooth01(0.0, 1.0, n)) * (1 + 0.25 * s);
+}
+
+// Publish the five derived floats onto the FINAL uniform block. Called from the AnamorphicPass and from
+// the wrapped FINAL render so the values are always current in the same frame main.js wrote uNight.
+function syncCyber(u) {
+  const night = Number.isFinite(u.uNight.value) ? u.uNight.value : 0;
+  const storm = Number.isFinite(u.uStorm.value) ? u.uStorm.value : 0;
+  u.uAnaStrength.value = cyberAnamorphicStrength(night, storm);
+  u.uCaAmount.value = cyberChromaticAmount(night);
+  u.uCyberTone.value = cyberToneWeight(night, storm);
+  u.uScanAmt.value = cyberScanAmount(night, storm);
+  u.uAnaThreshold.value = cyberAnaThreshold(night, storm);
+}
+
+// ── Anamorphic streak pass ───────────────────────────────────────────────────────────────────────
+// Half-resolution, horizontal only: that shape — a bright core with long thin wings left and right —
+// is the "anamorphic" signature, and doing it at half resolution is what keeps it affordable (the
+// signal is a blur by definition). needsSwap = false: the pass only writes its own two targets; the
+// composer's readBuffer keeps the bloomed frame, and FINAL samples the streak through tStreak.
+
+const ANA_VERT = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+
+// 2x2 box downsample + soft-knee highlight extraction, tinted blue-cyan while keeping a little of the
+// emitter's own hue so magenta and amber signs leave a faint signature in the bar.
+const ANA_EXTRACT_FRAG = /* glsl */`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tInput;
+uniform vec2 uTexel;
+uniform float uThreshold;
+void main() {
+  vec2 h = uTexel * 0.5;
+  vec3 c = 0.25 * (
+    texture2D(tInput, vUv + vec2(-h.x, -h.y)).rgb +
+    texture2D(tInput, vUv + vec2( h.x, -h.y)).rgb +
+    texture2D(tInput, vUv + vec2(-h.x,  h.y)).rgb +
+    texture2D(tInput, vUv + vec2( h.x,  h.y)).rgb
+  );
+  c = min(max(c, vec3(0.0)), vec3(8.0));
+  float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  float k = smoothstep(uThreshold, uThreshold * 1.45 + 0.06, lum);
+  vec3 hi = c * k;
+  float hl = dot(hi, vec3(0.2126, 0.7152, 0.0722));
+  vec3 tinted = vec3(0.32, 0.74, 1.00) * (hl * 0.55) + hi * 0.10;
+  gl_FragColor = vec4(tinted, 1.0);
+}`;
+
+// Horizontal 9-tap Gaussian. uStep is a UV offset per tap (a fraction of the frame width), so the bar
+// spans the same share of the frame at every resolution and pixel ratio. The gaussian is normalised in
+// the loop, so the weights sum to 1 and blurring conserves the extracted energy.
+const ANA_BLUR_FRAG = /* glsl */`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tInput;
+uniform float uStep;
+void main() {
+  vec3 acc = vec3(0.0);
+  float wsum = 0.0;
+  for (int i = -4; i <= 4; i++) {
+    float fi = float(i);
+    float w = exp(-fi * fi * 0.125);
+    acc += texture2D(tInput, vec2(vUv.x + fi * uStep, vUv.y)).rgb * w;
+    wsum += w;
+  }
+  gl_FragColor = vec4(acc / wsum, 1.0);
+}`;
+
+// Four horizontal passes with exponentially growing steps (1.4, 3.5, 9, 22 texels at a 960 px half-res
+// width). Variances add: sigma = 2 * sqrt(sum(step^2)) = 0.050 of the frame width, so the bar reaches
+// roughly +-15 % of the width either side of a neon core. 4 is inside the 4–8 pass budget.
+const ANA_BLUR_STEPS = [1.4 / 960, 3.5 / 960, 9 / 960, 22 / 960];
+
+class AnamorphicPass extends Pass {
+  constructor(w, h) {
+    super();
+    this.isAnamorphicPass = true;
+    this.needsSwap = false; // only writes its own targets; the composer's readBuffer is untouched
+    const rtOpts = {
+      type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+      depthBuffer: false, stencilBuffer: false,
+    };
+    const hw = Math.max(2, Math.round(w * 0.5)), hh = Math.max(2, Math.round(h * 0.5));
+    this.rtA = new THREE.WebGLRenderTarget(hw, hh, rtOpts);
+    this.rtB = new THREE.WebGLRenderTarget(hw, hh, rtOpts);
+    this.rtA.texture.name = 'Anamorphic.rtA';
+    this.rtB.texture.name = 'Anamorphic.rtB';
+    this.extractMaterial = new THREE.ShaderMaterial({
+      name: 'AnamorphicExtract',
+      uniforms: { tInput: { value: null }, uTexel: { value: new THREE.Vector2(1 / Math.max(1, w), 1 / Math.max(1, h)) }, uThreshold: { value: cyberAnaThreshold(0, 0) } },
+      vertexShader: ANA_VERT, fragmentShader: ANA_EXTRACT_FRAG,
+      depthTest: false, depthWrite: false,
+    });
+    this.blurMaterial = new THREE.ShaderMaterial({
+      name: 'AnamorphicBlur',
+      uniforms: { tInput: { value: null }, uStep: { value: ANA_BLUR_STEPS[0] } },
+      vertexShader: ANA_VERT, fragmentShader: ANA_BLUR_FRAG,
+      depthTest: false, depthWrite: false,
+    });
+    this.fsQuad = new FullScreenQuad(this.extractMaterial);
+    this.linkedUniforms = null; // FINAL's uniform block, attached once that pass exists
+    this.output = this.rtA;     // even number of blur passes lands back on rtA
+    this.blurPasses = ANA_BLUR_STEPS.length;
+    this.width = w; this.height = h;
+  }
+
+  setSize(w, h) {
+    this.width = w; this.height = h;
+    const hw = Math.max(2, Math.round(w * 0.5)), hh = Math.max(2, Math.round(h * 0.5));
+    this.rtA.setSize(hw, hh);
+    this.rtB.setSize(hw, hh);
+    this.extractMaterial.uniforms.uTexel.value.set(1 / Math.max(1, w), 1 / Math.max(1, h));
+  }
+
+  render(renderer, writeBuffer, readBuffer) {
+    const fu = this.linkedUniforms;
+    if (fu) {
+      syncCyber(fu);
+      this.extractMaterial.uniforms.uThreshold.value = fu.uAnaThreshold.value;
+    }
+    // The fullscreen quad overwrites every pixel, so clearing the target is wasted bandwidth.
+    const prevAutoClear = renderer.autoClear;
+    renderer.autoClear = false;
+    const q = this.fsQuad;
+    q.material = this.extractMaterial;
+    this.extractMaterial.uniforms.tInput.value = readBuffer.texture;
+    renderer.setRenderTarget(this.rtA);
+    q.render(renderer);
+    q.material = this.blurMaterial;
+    let src = this.rtA, dst = this.rtB;
+    for (let i = 0; i < ANA_BLUR_STEPS.length; i++) {
+      this.blurMaterial.uniforms.tInput.value = src.texture;
+      this.blurMaterial.uniforms.uStep.value = ANA_BLUR_STEPS[i];
+      renderer.setRenderTarget(dst);
+      q.render(renderer);
+      const swap = src; src = dst; dst = swap;
+    }
+    this.output = src;
+    if (fu && fu.tStreak.value !== src.texture) fu.tStreak.value = src.texture;
+    renderer.autoClear = prevAutoClear;
+  }
+
+  dispose() {
+    this.rtA.dispose();
+    this.rtB.dispose();
+    this.extractMaterial.dispose();
+    this.blurMaterial.dispose();
+    // FullScreenQuad.dispose() frees the module-shared triangle geometry; leave it to the composer.
+  }
+}
+
+// ── FINAL colour pass ────────────────────────────────────────────────────────────────────────────
 const FINAL = {
   uniforms: {
     tDiffuse: { value: null },
@@ -28,24 +254,35 @@ const FINAL = {
     uDirt: { value: 0 },
     uDirtTex: { value: null },
     uFlash: { value: 0 },
-    uHeat: { value: 0 },uHotspot: { value: new THREE.Vector2(.5,.5) },
+    uHeat: { value: 0 }, uHotspot: { value: new THREE.Vector2(.5, .5) },
     uFlashCol: { value: new THREE.Color(1, 0.5, 0.2) },
     uStorm: { value: 0 },
     uGrade: { value: 1 },
     uNight: { value: 0 },
     uRes: { value: new THREE.Vector2(1, 1) },
     uExposure: { value: 1 }, // renderer.toneMappingExposure owns the exposure
+    // ── Round 7 night-city additions ──
+    tStreak: { value: null }, // half-res anamorphic streak buffer from AnamorphicPass
+    uCyberCA: { value: 0 }, // > 0 pins the radial RGB split by hand; 0 = automatic from uNight
+    uCyberAna: { value: 0 }, // > 0 pins the anamorphic add by hand; 0 = automatic from uNight/uStorm
+    uCaAmount: { value: 0 }, // derived per frame: 0 by day, 0.0008–0.002 at night
+    uAnaStrength: { value: 0.1 }, // derived per frame: 0.10 by day, 0.35–0.60 at night
+    uCyberTone: { value: 0.12 }, // derived per frame: 0.12 by day, 1.0 at night
+    uScanAmt: { value: 0 }, // derived per frame: 0 by day, 0.014 at night
+    uAnaThreshold: { value: 2.0 }, // derived per frame: 2.0 by day, 0.8 at night (feeds AnamorphicPass)
+    uAnaGate: { value: 1 }, // 1 while the AnamorphicPass is enabled; 0 makes FINAL ignore the stored streak
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
   fragmentShader: `
 precision highp float;
 varying vec2 vUv;
-uniform sampler2D tDiffuse, uDirtTex;
+uniform sampler2D tDiffuse, uDirtTex, tStreak;
 uniform float uTime, uGodRay, uCA, uGrain, uVignette, uDirt, uFlash, uGrade, uNight, uStorm, uExposure;
 uniform vec2 uSunUV, uRes;
 uniform vec3 uFlashCol;
 uniform float uHeat;
 uniform vec2 uHotspot;
+uniform float uCyberCA, uCyberAna, uCaAmount, uAnaStrength, uCyberTone, uScanAmt, uAnaGate;
 float h12(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 void main(){
   vec2 uv = vUv;
@@ -58,8 +295,13 @@ void main(){
   vec2 fromCenter = uv - 0.5;
   float r2 = dot(fromCenter, fromCenter);
   vec3 col = texture2D(tDiffuse, uv).rgb;
-  if(uCA > 0.001){
-    vec2 shift = fromCenter * uCA * r2 * 0.002;
+  // Radial chromatic split. uCA is the legacy knob (main.js keeps it at 0); the night-city lens split is
+  // uCaAmount, derived from uNight on the CPU (0 by day, 0.0008–0.002 at night), and uCyberCA overrides
+  // it by hand when non-zero. uStorm eats a little of it because dust is not a lens.
+  float caAmt = uCyberCA > 0.00001 ? uCyberCA : uCaAmount;
+  float caTot = uCA * r2 * 0.002 + caAmt * (0.5 + r2 * 2.5) * (1.0 - 0.35 * uStorm);
+  if(caTot > 0.000001){
+    vec2 shift = fromCenter * caTot;
     col.rb = vec2(texture2D(tDiffuse, uv + shift).r, texture2D(tDiffuse, uv - shift).b);
   }
   // god rays: radial march toward the sun's screen position.
@@ -89,6 +331,29 @@ void main(){
   vec3 split = max(mix(vec3(lum2),col,1.065),0.0) * mix(warm,cold,toe);
   split += vec3(0.0018,0.0042,0.0075) * toe;
   col = mix(col,split,uGrade);
+  // Night-city split-tone: indigo/cyan shadows, magenta highlights, amber for highlights that were
+  // already warm (lamps, sodium, fire). uCyberTone is ~0.12 by day and 1.0 at night, so daylight keeps
+  // the Martian grade above untouched and nothing in the day frame is pushed toward clipping.
+  if (uCyberTone > 0.001){
+    float cLum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+    float shW = 1.0 - smoothstep(0.015, 0.30, cLum);
+    float hiW = smoothstep(0.32, 1.05, cLum);
+    float warmPix = clamp((col.r - col.b) / (abs(col.r) + abs(col.b) + 0.06) + 0.5, 0.0, 1.0);
+    vec3 cool = vec3(0.82, 1.01, 1.20);
+    vec3 hot = mix(vec3(1.14, 0.88, 1.14), vec3(1.16, 1.00, 0.78), smoothstep(0.52, 0.92, warmPix));
+    vec3 ctint = mix(vec3(1.0), cool, 0.90 * shW * uCyberTone);
+    ctint *= mix(vec3(1.0), hot, 0.85 * hiW * uCyberTone);
+    col *= ctint;
+    // Indigo floor in the crushed toe: night shadows keep a hue instead of going neutral black.
+    col += vec3(0.0009, 0.0028, 0.0080) * (shW * uCyberTone);
+  }
+  // Anamorphic horizontal streaks: blue-cyan additive bar bled sideways out of the bright neon.
+  // uAnaGate is 0 whenever the AnamorphicPass is disabled (perf degrade), so the last rendered
+  // streak texture is never re-used frozen on screen.
+  float ana = (uCyberAna > 0.0001 ? uCyberAna : uAnaStrength) * uAnaGate;
+  if (ana > 0.001){
+    col += texture2D(tStreak, uv).rgb * ana;
+  }
   // Dust stratification. The column of air between you and a pixel near the bottom of the frame is
   // far longer than the one to a pixel near the zenith, so the cast has to fall the same way. One
   // tint multiplied over the whole image is what made the old storm read as a sepia filter rather
@@ -107,6 +372,16 @@ void main(){
   col *= clamp(1.0 - r2 * uVignette * mix(1.45, 0.85, uNight), 0.0, 1.5);
   // launch flash / color bias — a bias, not a whiteout: the frame has to keep its structure
   col = mix(col, col * vec3(1.35, 0.78, 0.58) + uFlashCol * 0.18, uFlash);
+  // Night-only holographic scanline + drifting holo noise. uRes.y is the physical row count, so the
+  // raster stays one line per four pixels; the rolling envelope hides the pattern in motion and the
+  // signed holo noise is banded. Worst case is 0.72 + 0.28*0.5 = 0.86 of uScanAmt <= 0.012 linear.
+  if (uScanAmt > 0.0001){
+    float sl = 0.5 + 0.5 * sin(uv.y * uRes.y * 1.5708 + uTime * 7.0);
+    float roll = 0.62 + 0.38 * sin(uv.y * 17.0 - uTime * 1.6);
+    col *= 1.0 - uScanAmt * 0.72 * sl * roll;
+    float holo = h12(vec2(floor(uv.y * 240.0), floor((uv.x + uTime * 0.11) * 48.0))) - 0.5;
+    col += holo * uScanAmt * 0.28;
+  }
   // film grain, scaled by luminance so a night frame never fills with grey snow
   float g = h12(uv * (uRes + uTime * 60.0)) - 0.5;
   col += g * uGrain * (0.06 + 0.54 * clamp(lum2 * 2.4, 0.0, 1.0));
@@ -116,14 +391,28 @@ void main(){
 }`,
 };
 
+// Deterministic dirt canvas: the old makeDirtTexture() called Math.random() 4 200 times, so two boots
+// drew two different screen-dirt layers and no capture could be repeated bit-for-bit. mulberry32 with
+// a fixed seed keeps the same look (420 orange specks, r 1–15 px) and makes the layer reproducible.
+function mulberry32(seed) {
+  let a = seed | 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function makeDirtTexture() {
   const s = 512, c = document.createElement('canvas'); c.width = c.height = s;
   const g = c.getContext('2d');
   g.fillStyle = '#000'; g.fillRect(0, 0, s, s);
+  const rnd = mulberry32(0x5EED7A11);
   for (let i = 0; i < 420; i++) {
-    const x = Math.random() * s, y = Math.random() * s, r = 1 + Math.random() * 14;
+    const x = rnd() * s, y = rnd() * s, r = 1 + rnd() * 14;
     const grad = g.createRadialGradient(x, y, 0, x, y, r);
-    grad.addColorStop(0, `rgba(${140 + Math.random() * 80 | 0},100,60,${0.05 + Math.random() * 0.16})`);
+    grad.addColorStop(0, `rgba(${140 + rnd() * 80 | 0},100,60,${0.05 + rnd() * 0.16})`);
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grad; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   }
@@ -163,11 +452,26 @@ export function createPost(renderer, scene, camera, quality, w, h) {
   }
   // Bloom mips are by definition blurry, so the chain starts at a quarter of the frame's pixels
   // rather than its full size — the same four bright hull pixels, at a quarter the bandwidth.
+  // The three knobs (strength/threshold/radius) stay owned by main.js; this pass never writes them.
   const bloom = atScale(new UnrealBloomPass(new THREE.Vector2(w, h), quality.bloomStrength, 0.55, 1.5), 0.5);
   composer.addPass(bloom);
+  // Anamorphic streaks read the bloomed HDR frame (neon cores are already hot there) and publish a
+  // half-res texture that FINAL adds back. It never swaps buffers, so FINAL still reads the beauty frame.
+  const anamorphic = new AnamorphicPass(w, h);
+  composer.addPass(anamorphic);
   const finalPass = new ShaderPass(FINAL);
   finalPass.uniforms.uDirtTex.value = makeDirtTexture();
   finalPass.uniforms.uRes.value.set(w, h);
+  anamorphic.linkedUniforms = finalPass.uniforms;
+  finalPass.uniforms.tStreak.value = anamorphic.output.texture;
+  // The derived cyber floats follow uNight/uStorm in the same frame main.js writes them. Hooking the
+  // FINAL render (not only the AnamorphicPass) keeps them in sync even if the streak pass is disabled.
+  const finalRender = finalPass.render.bind(finalPass);
+  finalPass.render = (r, writeBuffer, readBuffer, deltaTime, maskActive) => {
+    syncCyber(finalPass.uniforms);
+    finalPass.uniforms.uAnaGate.value = anamorphic.enabled ? 1 : 0;
+    return finalRender(r, writeBuffer, readBuffer, deltaTime, maskActive);
+  };
   composer.addPass(finalPass);
   composer.addPass(new OutputPass());
   // D3D restricts the explicit bias used for FXAA to [-16,16).
@@ -184,7 +488,7 @@ export function createPost(renderer, scene, camera, quality, w, h) {
       composer.setSize(w, h);
       // WebGLRenderTarget.setSize() re-sizes the colour texture and leaves depthTexture.image behind
       // at the old size, and the renderer refuses to bind a depth attachment that disagrees with its
-      // render target. Re-publish it here rather than trusting the renderer to heal the buffer.
+      // render target. Re-publish it here rather than letting the renderer heal the buffer.
       for (const buf of [composer.renderTarget1, composer.renderTarget2]) {
         const d = buf.depthTexture;
         if (d) {

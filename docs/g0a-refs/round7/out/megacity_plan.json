@@ -1,0 +1,7992 @@
+{
+ "schema": "rsb.megacity_plan/v1",
+ "round": "RED STARBASE Round 7 — Neon Afterglow megacity",
+ "generated_by": ".ultramath/smy2g33zh/m16/scripts/make_plan.py",
+ "coordinate_system": {
+  "up": "+Y",
+  "east": "+X",
+  "south": "+Z",
+  "units": "m",
+  "yaw": "three.js rotation.y: local +Z -> (sin ry, cos ry); local +X -> (cos ry, -sin ry); facing hub = atan2(-x, -z)",
+  "az_deg": "atan2(dz, dx): 0=+X(east), 90=+Z(south), 180=-X(west), -90=-Z(north)"
+ },
+ "eye_height_m": 3.0,
+ "thresholds": {
+  "cone_deg": 120.0,
+  "half_cone_deg": 60.0,
+  "elev_deg": 10.0,
+  "width_deg": 12.0,
+  "min_mega_in_cone": 2,
+  "min_hero_in_cone": 1
+ },
+ "palette_materials": [
+  "mega_dark",
+  "mega_steel",
+  "mega_hull",
+  "mega_rust",
+  "mega_glass",
+  "mega_trim",
+  "neon_cyan",
+  "neon_magenta",
+  "neon_amber",
+  "neon_white",
+  "neon_red",
+  "mega_windows",
+  "mega_ads"
+ ],
+ "sources": {
+  "instances": "m15 brief standard layout (problem statement WP m15)",
+  "giant_dimensions": "m1..m9 brief; measured from sibling GLBs where present",
+  "measured_glbs": [
+   "mega_airships <- mega_airships.glb",
+   "mega_arcology_a <- mega_arcology_a.glb",
+   "mega_arcology_b <- mega_arcology_b.glb",
+   "mega_gate <- mega_gate.glb",
+   "mega_holo_ads <- mega_holo_ads.glb",
+   "mega_maglev <- mega_maglev.glb",
+   "mega_refinery <- mega_refinery.glb",
+   "mega_skyline <- mega_skyline.glb",
+   "mega_spire <- mega_spire.glb"
+  ],
+  "skyline": "glb:mega_skyline.glb",
+  "start_heading": "src/config.js START.heading=-Math.PI/2; src/vehicle/physics.js:40 fwd=(sin yaw, cos yaw)"
+ },
+ "counts": {
+  "instances": 98,
+  "giants": 7,
+  "transit": 59,
+  "props": 28,
+  "airships": 4,
+  "silhouettes": 71,
+  "counted_megas": 37,
+  "skyline_nodes": 31,
+  "min_instance_radius_m": 300.0
+ },
+ "instances": [
+  {
+   "name": "spire",
+   "asset": "mega_spire",
+   "node": null,
+   "group": "giant",
+   "x": -300.0,
+   "y": 0.0,
+   "z": -700.0,
+   "ry": 0.0,
+   "scale": 1.0,
+   "note": "brief: ry 0, s 1.0"
+  },
+  {
+   "name": "arcology_a_1",
+   "asset": "mega_arcology_a",
+   "node": null,
+   "group": "giant",
+   "x": 720.0,
+   "y": 0.0,
+   "z": -320.0,
+   "ry": -1.152572,
+   "scale": 1.0,
+   "note": "ry=atan2(-x,-z) faces hub"
+  },
+  {
+   "name": "arcology_a_2",
+   "asset": "mega_arcology_a",
+   "node": null,
+   "group": "giant",
+   "x": 980.0,
+   "y": 0.0,
+   "z": 240.0,
+   "ry": -1.810967,
+   "scale": 0.72,
+   "note": "clone s 0.72; m15 ryFrom arcology_a_1 -> same heading as the first"
+  },
+  {
+   "name": "arcology_b",
+   "asset": "mega_arcology_b",
+   "node": null,
+   "group": "giant",
+   "x": -640.0,
+   "y": 0.0,
+   "z": 520.0,
+   "ry": 3.823909,
+   "scale": 1.0,
+   "note": "ry=atan2(-x,-z)+pi/2 (twin axis radial)"
+  },
+  {
+   "name": "gate",
+   "asset": "mega_gate",
+   "node": null,
+   "group": "giant",
+   "x": 170.0,
+   "y": 0.0,
+   "z": 520.0,
+   "ry": -2.825622,
+   "scale": 1.0,
+   "note": "ry=atan2(-x,-z) faces hub; ring axis Z"
+  },
+  {
+   "name": "refinery",
+   "asset": "mega_refinery",
+   "node": null,
+   "group": "giant",
+   "x": 520.0,
+   "y": 0.0,
+   "z": 160.0,
+   "ry": -1.869295,
+   "scale": 1.0,
+   "note": "ry=atan2(-x,-z) faces hub"
+  },
+  {
+   "name": "skyline",
+   "asset": "mega_skyline",
+   "node": null,
+   "group": "giant",
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0,
+   "ry": 0.0,
+   "scale": 1.0,
+   "note": "ring r=820 around the origin"
+  },
+  {
+   "name": "maglev_span_r1_00",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 340.0,
+   "y": 24.0,
+   "z": 0.0,
+   "ry": -1.570796,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 0,
+   "az_deg": 0.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_01",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 319.4955,
+   "y": 24.0,
+   "z": 116.2868,
+   "ry": -1.919862,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 1,
+   "az_deg": 20.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_02",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 260.4551,
+   "y": 24.0,
+   "z": 218.5478,
+   "ry": -2.268928,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 2,
+   "az_deg": 40.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_03",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 170.0,
+   "y": 24.0,
+   "z": 294.4486,
+   "ry": -2.617994,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 3,
+   "az_deg": 60.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_04",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 59.0404,
+   "y": 24.0,
+   "z": 334.8346,
+   "ry": -2.96706,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 4,
+   "az_deg": 80.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_05",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -59.0404,
+   "y": 24.0,
+   "z": 334.8346,
+   "ry": -3.316126,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 5,
+   "az_deg": 100.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_06",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -170.0,
+   "y": 24.0,
+   "z": 294.4486,
+   "ry": -3.665191,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 6,
+   "az_deg": 120.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_07",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -260.4551,
+   "y": 24.0,
+   "z": 218.5478,
+   "ry": -4.014257,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 7,
+   "az_deg": 140.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_08",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -319.4955,
+   "y": 24.0,
+   "z": 116.2868,
+   "ry": -4.363323,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 8,
+   "az_deg": 160.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_09",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -340.0,
+   "y": 24.0,
+   "z": 0.0,
+   "ry": -4.712389,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 9,
+   "az_deg": 180.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_10",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -319.4955,
+   "y": 24.0,
+   "z": -116.2868,
+   "ry": -5.061455,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 10,
+   "az_deg": 200.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_11",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -260.4551,
+   "y": 24.0,
+   "z": -218.5478,
+   "ry": -5.410521,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 11,
+   "az_deg": 220.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_12",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -170.0,
+   "y": 24.0,
+   "z": -294.4486,
+   "ry": -5.759587,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 12,
+   "az_deg": 240.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_13",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -59.0404,
+   "y": 24.0,
+   "z": -334.8346,
+   "ry": -6.108652,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 13,
+   "az_deg": 260.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_14",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 59.0404,
+   "y": 24.0,
+   "z": -334.8346,
+   "ry": -6.457718,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 14,
+   "az_deg": 280.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_15",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 170.0,
+   "y": 24.0,
+   "z": -294.4486,
+   "ry": -6.806784,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 15,
+   "az_deg": 300.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_16",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 260.4551,
+   "y": 24.0,
+   "z": -218.5478,
+   "ry": -7.15585,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 16,
+   "az_deg": 320.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r1_17",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 319.4955,
+   "y": 24.0,
+   "z": -116.2868,
+   "ry": -7.504916,
+   "scale": [
+    0.999186,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 0,
+   "index": 17,
+   "az_deg": 340.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_pylon_r1_00",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 340.0,
+   "y": 0.0,
+   "z": 0.0,
+   "ry": -1.570796,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 0,
+   "az_deg": 0.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_pylon_r1_01",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 260.4551,
+   "y": 0.0,
+   "z": 218.5478,
+   "ry": -2.268928,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 2,
+   "az_deg": 40.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_pylon_r1_02",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 59.0404,
+   "y": 0.0,
+   "z": 334.8346,
+   "ry": -2.96706,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 4,
+   "az_deg": 80.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_pylon_r1_03",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -170.0,
+   "y": 0.0,
+   "z": 294.4486,
+   "ry": -3.665191,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 6,
+   "az_deg": 120.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_pylon_r1_04",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -319.4955,
+   "y": 0.0,
+   "z": 116.2868,
+   "ry": -4.363323,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 8,
+   "az_deg": 160.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_pylon_r1_05",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -319.4955,
+   "y": 0.0,
+   "z": -116.2868,
+   "ry": -5.061455,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 10,
+   "az_deg": 200.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_pylon_r1_06",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -170.0,
+   "y": 0.0,
+   "z": -294.4486,
+   "ry": -5.759587,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 12,
+   "az_deg": 240.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_pylon_r1_07",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 59.0404,
+   "y": 0.0,
+   "z": -334.8346,
+   "ry": -6.457718,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 14,
+   "az_deg": 280.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_pylon_r1_08",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 260.4551,
+   "y": 0.0,
+   "z": -218.5478,
+   "ry": -7.15585,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 0,
+   "index": 16,
+   "az_deg": 320.0,
+   "note": "every other span (i mod 2 == 0); sy=1.0000 -> top y=24"
+  },
+  {
+   "name": "maglev_span_r2_00",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 368.3797,
+   "y": 32.0,
+   "z": 51.7724,
+   "ry": -1.710423,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 0,
+   "az_deg": 8.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_01",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 334.3514,
+   "y": 32.0,
+   "z": 163.0741,
+   "ry": -2.024582,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 1,
+   "az_deg": 26.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_02",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 267.5944,
+   "y": 32.0,
+   "z": 258.4129,
+   "ry": -2.338741,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 2,
+   "az_deg": 44.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_03",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 174.6434,
+   "y": 32.0,
+   "z": 328.4565,
+   "ry": -2.6529,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 3,
+   "az_deg": 62.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_04",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 64.5971,
+   "y": 32.0,
+   "z": 366.3485,
+   "ry": -2.96706,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 4,
+   "az_deg": 80.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_05",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -51.7724,
+   "y": 32.0,
+   "z": 368.3797,
+   "ry": -3.281219,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 5,
+   "az_deg": 98.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_06",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -163.0741,
+   "y": 32.0,
+   "z": 334.3514,
+   "ry": -3.595378,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 6,
+   "az_deg": 116.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_07",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -258.4129,
+   "y": 32.0,
+   "z": 267.5944,
+   "ry": -3.909538,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 7,
+   "az_deg": 134.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_08",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -328.4565,
+   "y": 32.0,
+   "z": 174.6434,
+   "ry": -4.223697,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 8,
+   "az_deg": 152.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_09",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -366.3485,
+   "y": 32.0,
+   "z": 64.5971,
+   "ry": -4.537856,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 9,
+   "az_deg": 170.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_10",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -368.3797,
+   "y": 32.0,
+   "z": -51.7724,
+   "ry": -4.852015,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 10,
+   "az_deg": 188.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_11",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -334.3514,
+   "y": 32.0,
+   "z": -163.0741,
+   "ry": -5.166175,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 11,
+   "az_deg": 206.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_12",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -267.5944,
+   "y": 32.0,
+   "z": -258.4129,
+   "ry": -5.480334,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 12,
+   "az_deg": 224.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_13",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -174.6434,
+   "y": 32.0,
+   "z": -328.4565,
+   "ry": -5.794493,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 13,
+   "az_deg": 242.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_14",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": -64.5971,
+   "y": 32.0,
+   "z": -366.3485,
+   "ry": -6.108652,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 14,
+   "az_deg": 260.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_15",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 51.7724,
+   "y": 32.0,
+   "z": -368.3797,
+   "ry": -6.422812,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 15,
+   "az_deg": 278.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_16",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 163.0741,
+   "y": 32.0,
+   "z": -334.3514,
+   "ry": -6.736971,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 16,
+   "az_deg": 296.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_17",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 258.4129,
+   "y": 32.0,
+   "z": -267.5944,
+   "ry": -7.05113,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 17,
+   "az_deg": 314.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_18",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 328.4565,
+   "y": 32.0,
+   "z": -174.6434,
+   "ry": -7.365289,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 18,
+   "az_deg": 332.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_span_r2_19",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "group": "transit",
+   "x": 366.3485,
+   "y": 32.0,
+   "z": -64.5971,
+   "ry": -7.679449,
+   "scale": [
+    0.981984,
+    1.0,
+    1.0
+   ],
+   "m15_name": "maglev_span",
+   "ring": 1,
+   "index": 19,
+   "az_deg": 350.0,
+   "note": "ry=-az-pi/2: local +X = CCW tangent (verified in three.js); sx=2R*tan(pi/n)/120 closes the ring exactly"
+  },
+  {
+   "name": "maglev_pylon_r2_00",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 368.3797,
+   "y": 0.0,
+   "z": 51.7724,
+   "ry": -1.710423,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 0,
+   "az_deg": 8.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_01",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 267.5944,
+   "y": 0.0,
+   "z": 258.4129,
+   "ry": -2.338741,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 2,
+   "az_deg": 44.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_02",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 64.5971,
+   "y": 0.0,
+   "z": 366.3485,
+   "ry": -2.96706,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 4,
+   "az_deg": 80.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_03",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -163.0741,
+   "y": 0.0,
+   "z": 334.3514,
+   "ry": -3.595378,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 6,
+   "az_deg": 116.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_04",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -328.4565,
+   "y": 0.0,
+   "z": 174.6434,
+   "ry": -4.223697,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 8,
+   "az_deg": 152.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_05",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -368.3797,
+   "y": 0.0,
+   "z": -51.7724,
+   "ry": -4.852015,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 10,
+   "az_deg": 188.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_06",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -267.5944,
+   "y": 0.0,
+   "z": -258.4129,
+   "ry": -5.480334,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 12,
+   "az_deg": 224.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_07",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": -64.5971,
+   "y": 0.0,
+   "z": -366.3485,
+   "ry": -6.108652,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 14,
+   "az_deg": 260.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_08",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 163.0741,
+   "y": 0.0,
+   "z": -334.3514,
+   "ry": -6.736971,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 16,
+   "az_deg": 296.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_pylon_r2_09",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "group": "transit",
+   "x": 328.4565,
+   "y": 0.0,
+   "z": -174.6434,
+   "ry": -7.365289,
+   "scale": [
+    1.0,
+    1.333333,
+    1.0
+   ],
+   "m15_name": "maglev_pylon",
+   "ring": 1,
+   "index": 18,
+   "az_deg": 332.0,
+   "note": "every other span (i mod 2 == 0); sy=1.3333 -> top y=32"
+  },
+  {
+   "name": "maglev_station_0",
+   "asset": "mega_maglev",
+   "node": "maglev_station",
+   "group": "transit",
+   "x": 294.4486,
+   "y": 24.0,
+   "z": 170.0,
+   "ry": -2.094395,
+   "scale": 1.0,
+   "m15_name": "maglev_station",
+   "az_deg": 30.0,
+   "note": "y=24 = R340 deck height (m15 subtracts a measured deck child named *deck*); az 30/210 are ring-0 span joints"
+  },
+  {
+   "name": "maglev_station_1",
+   "asset": "mega_maglev",
+   "node": "maglev_station",
+   "group": "transit",
+   "x": -294.4486,
+   "y": 24.0,
+   "z": -170.0,
+   "ry": -5.235988,
+   "scale": 1.0,
+   "m15_name": "maglev_station",
+   "az_deg": 210.0,
+   "note": "y=24 = R340 deck height (m15 subtracts a measured deck child named *deck*); az 30/210 are ring-0 span joints"
+  },
+  {
+   "name": "billboard_a_00",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "group": "prop",
+   "x": 315.0,
+   "y": 0.0,
+   "z": 0.0,
+   "ry": -1.570796,
+   "scale": 1.0,
+   "az_deg": 0,
+   "note": "r=315, every 60deg from az 0, faces hub"
+  },
+  {
+   "name": "billboard_a_01",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "group": "prop",
+   "x": 157.5,
+   "y": 0.0,
+   "z": 272.798,
+   "ry": -2.617994,
+   "scale": 1.08,
+   "az_deg": 60,
+   "note": "r=315, every 60deg from az 0, faces hub"
+  },
+  {
+   "name": "billboard_a_02",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "group": "prop",
+   "x": -157.5,
+   "y": 0.0,
+   "z": 272.798,
+   "ry": 2.617994,
+   "scale": 0.94,
+   "az_deg": 120,
+   "note": "r=315, every 60deg from az 0, faces hub"
+  },
+  {
+   "name": "billboard_a_03",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "group": "prop",
+   "x": -315.0,
+   "y": 0.0,
+   "z": 0.0,
+   "ry": 1.570796,
+   "scale": 1.12,
+   "az_deg": 180,
+   "note": "r=315, every 60deg from az 0, faces hub"
+  },
+  {
+   "name": "billboard_a_04",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "group": "prop",
+   "x": -157.5,
+   "y": 0.0,
+   "z": -272.798,
+   "ry": 0.523599,
+   "scale": 1.04,
+   "az_deg": 240,
+   "note": "r=315, every 60deg from az 0, faces hub"
+  },
+  {
+   "name": "billboard_a_05",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "group": "prop",
+   "x": 157.5,
+   "y": 0.0,
+   "z": -272.798,
+   "ry": -0.523599,
+   "scale": 0.97,
+   "az_deg": 300,
+   "note": "r=315, every 60deg from az 0, faces hub"
+  },
+  {
+   "name": "billboard_b_00",
+   "asset": "mega_holo_ads",
+   "node": "billboard_b",
+   "group": "prop",
+   "x": 346.4102,
+   "y": 0.0,
+   "z": 200.0,
+   "ry": -2.094395,
+   "scale": 1.05,
+   "az_deg": 30,
+   "note": "r=400, every 90deg from az 30 (+30deg offset vs billboard_a), faces hub"
+  },
+  {
+   "name": "billboard_b_01",
+   "asset": "mega_holo_ads",
+   "node": "billboard_b",
+   "group": "prop",
+   "x": -200.0,
+   "y": 0.0,
+   "z": 346.4102,
+   "ry": 2.617994,
+   "scale": 0.92,
+   "az_deg": 120,
+   "note": "r=400, every 90deg from az 30 (+30deg offset vs billboard_a), faces hub"
+  },
+  {
+   "name": "billboard_b_02",
+   "asset": "mega_holo_ads",
+   "node": "billboard_b",
+   "group": "prop",
+   "x": -346.4102,
+   "y": 0.0,
+   "z": -200.0,
+   "ry": 1.047198,
+   "scale": 1.1,
+   "az_deg": 210,
+   "note": "r=400, every 90deg from az 30 (+30deg offset vs billboard_a), faces hub"
+  },
+  {
+   "name": "billboard_b_03",
+   "asset": "mega_holo_ads",
+   "node": "billboard_b",
+   "group": "prop",
+   "x": 200.0,
+   "y": 0.0,
+   "z": -346.4102,
+   "ry": -0.523599,
+   "scale": 0.98,
+   "az_deg": 300,
+   "note": "r=400, every 90deg from az 30 (+30deg offset vs billboard_a), faces hub"
+  },
+  {
+   "name": "billboard_c_00",
+   "asset": "mega_holo_ads",
+   "node": "billboard_c",
+   "group": "prop",
+   "x": -79.0099,
+   "y": 0.0,
+   "z": 448.0875,
+   "ry": 2.96706,
+   "scale": 1.0,
+   "az_deg": 100,
+   "note": "r=455, az 100 / 280, faces hub"
+  },
+  {
+   "name": "billboard_c_01",
+   "asset": "mega_holo_ads",
+   "node": "billboard_c",
+   "group": "prop",
+   "x": 79.0099,
+   "y": 0.0,
+   "z": -448.0875,
+   "ry": -0.174533,
+   "scale": 1.06,
+   "az_deg": 280,
+   "note": "r=455, az 100 / 280, faces hub"
+  },
+  {
+   "name": "neon_arch_00",
+   "asset": "mega_holo_ads",
+   "node": "neon_arch",
+   "group": "prop",
+   "x": 212.132,
+   "y": 0.0,
+   "z": 212.132,
+   "ry": -2.356194,
+   "scale": 1.0,
+   "az_deg": 45,
+   "note": "r=300, every 90deg from az 45, faces hub"
+  },
+  {
+   "name": "neon_arch_01",
+   "asset": "mega_holo_ads",
+   "node": "neon_arch",
+   "group": "prop",
+   "x": -212.132,
+   "y": 0.0,
+   "z": 212.132,
+   "ry": 2.356194,
+   "scale": 1.08,
+   "az_deg": 135,
+   "note": "r=300, every 90deg from az 45, faces hub"
+  },
+  {
+   "name": "neon_arch_02",
+   "asset": "mega_holo_ads",
+   "node": "neon_arch",
+   "group": "prop",
+   "x": -212.132,
+   "y": 0.0,
+   "z": -212.132,
+   "ry": 0.785398,
+   "scale": 0.95,
+   "az_deg": 225,
+   "note": "r=300, every 90deg from az 45, faces hub"
+  },
+  {
+   "name": "neon_arch_03",
+   "asset": "mega_holo_ads",
+   "node": "neon_arch",
+   "group": "prop",
+   "x": 212.132,
+   "y": 0.0,
+   "z": -212.132,
+   "ry": -0.785398,
+   "scale": 1.05,
+   "az_deg": 315,
+   "note": "r=300, every 90deg from az 45, faces hub"
+  },
+  {
+   "name": "light_pylon_00",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": 289.7777,
+   "y": 0.0,
+   "z": 77.6457,
+   "ry": -1.832596,
+   "scale": 0.9,
+   "az_deg": 15.0,
+   "r": 300.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_01",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": 339.4113,
+   "y": 0.0,
+   "z": 339.4113,
+   "ry": -2.356194,
+   "scale": 1.1,
+   "az_deg": 45.0,
+   "r": 480.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_02",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": 77.6457,
+   "y": 0.0,
+   "z": 289.7777,
+   "ry": -2.879793,
+   "scale": 0.96,
+   "az_deg": 75.0,
+   "r": 300.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_03",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": -124.2331,
+   "y": 0.0,
+   "z": 463.6444,
+   "ry": 2.879793,
+   "scale": 1.14,
+   "az_deg": 105.0,
+   "r": 480.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_04",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": -339.4113,
+   "y": 0.0,
+   "z": 339.4113,
+   "ry": 2.356194,
+   "scale": 1.02,
+   "az_deg": 135.0,
+   "r": 480.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_05",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": -463.6444,
+   "y": 0.0,
+   "z": 124.2331,
+   "ry": 1.832596,
+   "scale": 0.92,
+   "az_deg": 165.0,
+   "r": 480.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_06",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": -289.7777,
+   "y": 0.0,
+   "z": -77.6457,
+   "ry": 1.308997,
+   "scale": 1.12,
+   "az_deg": 195.0,
+   "r": 300.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_07",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": -339.4113,
+   "y": 0.0,
+   "z": -339.4113,
+   "ry": 0.785398,
+   "scale": 0.98,
+   "az_deg": 225.0,
+   "r": 480.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_08",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": -77.6457,
+   "y": 0.0,
+   "z": -289.7777,
+   "ry": 0.261799,
+   "scale": 1.06,
+   "az_deg": 255.0,
+   "r": 300.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_09",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": 124.2331,
+   "y": 0.0,
+   "z": -463.6444,
+   "ry": -0.261799,
+   "scale": 0.9,
+   "az_deg": 285.0,
+   "r": 480.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_10",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": 339.4113,
+   "y": 0.0,
+   "z": -339.4113,
+   "ry": -0.785398,
+   "scale": 1.15,
+   "az_deg": 315.0,
+   "r": 480.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "light_pylon_11",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "group": "prop",
+   "x": 463.6444,
+   "y": 0.0,
+   "z": -124.2331,
+   "ry": -1.308997,
+   "scale": 1.0,
+   "az_deg": 345.0,
+   "r": 480.0,
+   "note": "az 15+30k, r=300/480 alternating except k=4,10 pushed to 480 (clear of neon_arch)"
+  },
+  {
+   "name": "airship_a_1",
+   "asset": "mega_airships",
+   "node": "airship_a",
+   "group": "airship",
+   "x": 120.0,
+   "y": 250.0,
+   "z": -420.0,
+   "ry": 1.292497,
+   "scale": 1.0,
+   "mode": "orbit",
+   "direction": 1,
+   "speed": 4.5,
+   "bob": 1.5,
+   "note": "orbit r=437, dir +1, 4.5 m/s; ry = tangent at t=0"
+  },
+  {
+   "name": "airship_a_2",
+   "asset": "mega_airships",
+   "node": "airship_a",
+   "group": "airship",
+   "x": -430.0,
+   "y": 310.0,
+   "z": 180.0,
+   "ry": 1.967238,
+   "scale": 1.0,
+   "mode": "static",
+   "bob": 1.2,
+   "note": "static hover + bob 1.2 m @0.1 Hz; ry = faceCentre"
+  },
+  {
+   "name": "airship_b_1",
+   "asset": "mega_airships",
+   "node": "airship_b",
+   "group": "airship",
+   "x": 430.0,
+   "y": 190.0,
+   "z": 320.0,
+   "ry": -0.571337,
+   "scale": 1.0,
+   "mode": "pingpong",
+   "target": [
+    250,
+    196,
+    600
+   ],
+   "speed": 5.0,
+   "bob": 1.2,
+   "note": "pingpong (430,190,320)<->(250,196,600); ry = atan2(dx,dz) outbound"
+  },
+  {
+   "name": "airship_b_2",
+   "asset": "mega_airships",
+   "node": "airship_b",
+   "group": "airship",
+   "x": -150.0,
+   "y": 280.0,
+   "z": 520.0,
+   "ry": 1.289959,
+   "scale": 1.0,
+   "mode": "orbit",
+   "direction": -1,
+   "speed": 3.5,
+   "bob": 1.6,
+   "note": "orbit r=541, dir -1, 3.5 m/s; ry = tangent(dir -1)"
+  }
+ ],
+ "maglev_rings": [
+  {
+   "ring": "r1",
+   "ring_index": 0,
+   "R": 340.0,
+   "y": 24.0,
+   "spans": 18,
+   "angle_step_deg": 20.0,
+   "az0_deg": 0.0,
+   "chord_tan_m": 119.9023,
+   "sx": 0.999186,
+   "chord_inscribed_m": 118.0808,
+   "sx_inscribed": 0.984006,
+   "seam_gap_if_inscribed_m": 1.822,
+   "pylons": 9,
+   "vertex_radius_m": 345.245,
+   "seam_gap_m": 0.0,
+   "polygon_perimeter_m": 2158.242,
+   "circle_circumference_m": 2136.283,
+   "by_36_spans_overlap_x": 2.022
+  },
+  {
+   "ring": "r2",
+   "ring_index": 1,
+   "R": 372.0,
+   "y": 32.0,
+   "spans": 20,
+   "angle_step_deg": 18.0,
+   "az0_deg": 8.0,
+   "chord_tan_m": 117.838,
+   "sx": 0.981984,
+   "chord_inscribed_m": 116.3872,
+   "sx_inscribed": 0.969894,
+   "seam_gap_if_inscribed_m": 1.451,
+   "pylons": 10,
+   "vertex_radius_m": 376.637,
+   "seam_gap_m": 0.0,
+   "polygon_perimeter_m": 2356.76,
+   "circle_circumference_m": 2337.345,
+   "by_36_spans_overlap_x": 1.848
+  }
+ ],
+ "skyline": {
+  "source": "glb:mega_skyline.glb",
+  "ring_radius_m": 820.0,
+  "towers": [
+   {
+    "id": "sky_tower_00",
+    "az_deg": 340.0,
+    "radius_m": 46.4716,
+    "top_m": 419.5,
+    "hero": true,
+    "kind": "measured node bbox, r=46, az=340.0"
+   },
+   {
+    "id": "sky_tower_01",
+    "az_deg": 330.0,
+    "radius_m": 41.3274,
+    "top_m": 415.784,
+    "hero": true,
+    "kind": "measured node bbox, r=41, az=330.0"
+   },
+   {
+    "id": "sky_tower_02",
+    "az_deg": 320.0,
+    "radius_m": 40.5108,
+    "top_m": 416.14,
+    "hero": true,
+    "kind": "measured node bbox, r=41, az=320.0"
+   },
+   {
+    "id": "sky_tower_03",
+    "az_deg": 309.9201,
+    "radius_m": 17.4608,
+    "top_m": 418.0,
+    "hero": true,
+    "kind": "measured node bbox, r=17, az=309.9"
+   },
+   {
+    "id": "sky_tower_04",
+    "az_deg": 289.9917,
+    "radius_m": 85.8212,
+    "top_m": 334.2,
+    "hero": true,
+    "kind": "measured node bbox, r=86, az=290.0"
+   },
+   {
+    "id": "sky_tower_05",
+    "az_deg": 280.0,
+    "radius_m": 40.4594,
+    "top_m": 360.095,
+    "hero": true,
+    "kind": "measured node bbox, r=40, az=280.0"
+   },
+   {
+    "id": "sky_tower_06",
+    "az_deg": 270.0,
+    "radius_m": 41.1642,
+    "top_m": 364.5,
+    "hero": true,
+    "kind": "measured node bbox, r=41, az=270.0"
+   },
+   {
+    "id": "sky_tower_07",
+    "az_deg": 260.1433,
+    "radius_m": 25.0345,
+    "top_m": 377.0,
+    "hero": true,
+    "kind": "measured node bbox, r=25, az=260.1"
+   },
+   {
+    "id": "sky_tower_08",
+    "az_deg": 250.0,
+    "radius_m": 38.1809,
+    "top_m": 316.13,
+    "hero": true,
+    "kind": "measured node bbox, r=38, az=250.0"
+   },
+   {
+    "id": "sky_tower_09",
+    "az_deg": 230.0,
+    "radius_m": 39.5877,
+    "top_m": 366.22,
+    "hero": true,
+    "kind": "measured node bbox, r=40, az=230.0"
+   },
+   {
+    "id": "sky_tower_10",
+    "az_deg": 220.0704,
+    "radius_m": 74.4854,
+    "top_m": 299.2,
+    "hero": false,
+    "kind": "measured node bbox, r=74, az=220.1"
+   },
+   {
+    "id": "sky_tower_11",
+    "az_deg": 210.0,
+    "radius_m": 47.9948,
+    "top_m": 314.5,
+    "hero": true,
+    "kind": "measured node bbox, r=48, az=210.0"
+   },
+   {
+    "id": "sky_tower_12",
+    "az_deg": 200.1251,
+    "radius_m": 23.7499,
+    "top_m": 330.0,
+    "hero": true,
+    "kind": "measured node bbox, r=24, az=200.1"
+   },
+   {
+    "id": "sky_tower_13",
+    "az_deg": 190.0,
+    "radius_m": 44.3283,
+    "top_m": 277.05,
+    "hero": false,
+    "kind": "measured node bbox, r=44, az=190.0"
+   },
+   {
+    "id": "sky_tower_14",
+    "az_deg": 169.6615,
+    "radius_m": 63.2168,
+    "top_m": 316.3,
+    "hero": true,
+    "kind": "measured node bbox, r=63, az=169.7"
+   },
+   {
+    "id": "sky_tower_15",
+    "az_deg": 159.6919,
+    "radius_m": 82.9958,
+    "top_m": 259.2,
+    "hero": false,
+    "kind": "measured node bbox, r=83, az=159.7"
+   },
+   {
+    "id": "sky_tower_16",
+    "az_deg": 150.0,
+    "radius_m": 45.7939,
+    "top_m": 279.5,
+    "hero": false,
+    "kind": "measured node bbox, r=46, az=150.0"
+   },
+   {
+    "id": "sky_tower_17",
+    "az_deg": 140.0,
+    "radius_m": 35.7867,
+    "top_m": 233.085,
+    "hero": false,
+    "kind": "measured node bbox, r=36, az=140.0"
+   },
+   {
+    "id": "sky_tower_18",
+    "az_deg": 130.0463,
+    "radius_m": 17.0066,
+    "top_m": 275.0,
+    "hero": false,
+    "kind": "measured node bbox, r=17, az=130.0"
+   },
+   {
+    "id": "sky_tower_19",
+    "az_deg": 109.7809,
+    "radius_m": 73.1331,
+    "top_m": 219.2,
+    "hero": false,
+    "kind": "measured node bbox, r=73, az=109.8"
+   },
+   {
+    "id": "sky_tower_20",
+    "az_deg": 100.0,
+    "radius_m": 45.6554,
+    "top_m": 269.5,
+    "hero": false,
+    "kind": "measured node bbox, r=46, az=100.0"
+   },
+   {
+    "id": "sky_tower_21",
+    "az_deg": 90.0,
+    "radius_m": 39.6109,
+    "top_m": 194.005,
+    "hero": false,
+    "kind": "measured node bbox, r=40, az=90.0"
+   },
+   {
+    "id": "sky_tower_22",
+    "az_deg": 80.0,
+    "radius_m": 45.2208,
+    "top_m": 244.5,
+    "hero": false,
+    "kind": "measured node bbox, r=45, az=80.0"
+   },
+   {
+    "id": "sky_tower_23",
+    "az_deg": 70.0233,
+    "radius_m": 20.446,
+    "top_m": 233.0,
+    "hero": false,
+    "kind": "measured node bbox, r=20, az=70.0"
+   },
+   {
+    "id": "sky_tower_24",
+    "az_deg": 50.0416,
+    "radius_m": 76.0528,
+    "top_m": 184.2,
+    "hero": false,
+    "kind": "measured node bbox, r=76, az=50.0"
+   },
+   {
+    "id": "sky_tower_25",
+    "az_deg": 40.0,
+    "radius_m": 36.3549,
+    "top_m": 204.5,
+    "hero": false,
+    "kind": "measured node bbox, r=36, az=40.0"
+   },
+   {
+    "id": "sky_tower_26",
+    "az_deg": 30.5999,
+    "radius_m": 59.5265,
+    "top_m": 227.9,
+    "hero": false,
+    "kind": "measured node bbox, r=60, az=30.6"
+   },
+   {
+    "id": "sky_tower_27",
+    "az_deg": 19.6813,
+    "radius_m": 66.8772,
+    "top_m": 139.2,
+    "hero": false,
+    "kind": "measured node bbox, r=67, az=19.7"
+   },
+   {
+    "id": "sky_landmark_antenna",
+    "az_deg": 120.0,
+    "radius_m": 53.7891,
+    "top_m": 422.2,
+    "hero": true,
+    "kind": "measured landmark bbox 108x104, top 422"
+   },
+   {
+    "id": "sky_landmark_dome",
+    "az_deg": 0.0,
+    "radius_m": 177.5235,
+    "top_m": 167.4275,
+    "hero": true,
+    "kind": "measured landmark bbox 355x355, top 167"
+   },
+   {
+    "id": "sky_landmark_monolith",
+    "az_deg": 240.0,
+    "radius_m": 55.4328,
+    "top_m": 428.2,
+    "hero": true,
+    "kind": "measured landmark bbox 111x111, top 428"
+   }
+  ],
+  "landmarks": []
+ },
+ "silhouettes": [
+  {
+   "id": "spire",
+   "asset": "mega_spire",
+   "role": "hero",
+   "hero": true,
+   "counted": true,
+   "top_m": 2608.5,
+   "source": "glb:mega_spire.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -300.0,
+     "cz": -700.0,
+     "r": 95.0,
+     "top": 2608.5
+    }
+   ],
+   "note": "measured: base r=95.0, overall top=2608.5"
+  },
+  {
+   "id": "arcology_a_1",
+   "asset": "mega_arcology_a",
+   "role": "hero",
+   "hero": true,
+   "counted": true,
+   "top_m": 521.4,
+   "source": "glb:mega_arcology_a.glb",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 720.0,
+     "cz": -320.0,
+     "hx": 187.1807,
+     "hz": 167.3333,
+     "poly": [
+      [
+       796.8898203014063,
+       -559.0083749063983
+      ],
+      [
+       948.9323840945191,
+       -216.91260380541377
+      ],
+      [
+       643.1101796985937,
+       -80.99162509360167
+      ],
+      [
+       491.0676159054809,
+       -423.08739619458623
+      ]
+     ],
+     "top": 521.4
+    }
+   ],
+   "note": "measured bbox 374.4 x 334.7 m, top 521.4 m"
+  },
+  {
+   "id": "arcology_a_2",
+   "asset": "mega_arcology_a",
+   "role": "hero",
+   "hero": true,
+   "counted": true,
+   "top_m": 375.408,
+   "source": "glb:mega_arcology_a.glb",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 980.0,
+     "cz": 240.0,
+     "hx": 134.770104,
+     "hz": 120.47997600000001,
+     "poly": [
+      [
+       1129.0794359747877,
+       137.75652921300747
+      ],
+      [
+       1064.9643367951387,
+       399.5602300765878
+      ],
+      [
+       830.9205640252123,
+       342.24347078699253
+      ],
+      [
+       895.0356632048613,
+       80.4397699234122
+      ]
+     ],
+     "top": 375.40799999999996
+    }
+   ],
+   "note": "measured bbox 374.4 x 334.7 m, top 521.4 m"
+  },
+  {
+   "id": "arcology_b",
+   "asset": "mega_arcology_b",
+   "role": "hero",
+   "hero": true,
+   "counted": true,
+   "top_m": 520.0,
+   "source": "glb:mega_arcology_b.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -546.8663042113059,
+     "cz": 444.32890440373563,
+     "r": 54.05,
+     "top": 520.0
+    },
+    {
+     "type": "circle",
+     "cx": -733.10635960541,
+     "cz": 595.704740143868,
+     "r": 53.543350000000004,
+     "top": 460.0
+    },
+    {
+     "type": "rect",
+     "cx": -640.0,
+     "cz": 520.0,
+     "hx": 196.0,
+     "hz": 89.0,
+     "poly": [
+      [
+       -431.7589009779035,
+       465.47803490271633
+      ],
+      [
+       -735.9956405543044,
+       712.6702805171799
+      ],
+      [
+       -848.2410990220965,
+       574.5219650972837
+      ],
+      [
+       -544.0043594456956,
+       327.3297194828201
+      ]
+     ],
+     "top": 121.85
+    }
+   ],
+   "note": "measured node bboxes (twin_a/twin_b/podium)"
+  },
+  {
+   "id": "gate",
+   "asset": "mega_gate",
+   "role": "hero",
+   "hero": true,
+   "counted": true,
+   "top_m": 254.475,
+   "source": "glb:mega_gate.glb",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 170.0,
+     "cz": 520.0,
+     "hx": 95.6,
+     "hz": 35.0,
+     "poly": [
+      [
+       271.7432144164389,
+       523.5606628892021
+      ],
+      [
+       90.00853091715955,
+       582.9740015718311
+      ],
+      [
+       68.25678558356113,
+       516.4393371107979
+      ],
+      [
+       249.99146908284047,
+       457.025998428169
+      ]
+     ],
+     "top": 254.475
+    }
+   ],
+   "note": "measured bbox 191.2 x 70.0 m, top 254.5 m"
+  },
+  {
+   "id": "refinery",
+   "asset": "mega_refinery",
+   "role": "hero",
+   "hero": true,
+   "counted": true,
+   "top_m": 267.8,
+   "source": "glb:mega_refinery.glb",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 520.0,
+     "cz": 160.0,
+     "hx": 170.0,
+     "hz": 130.0,
+     "poly": [
+      [
+       694.2458333320495,
+       35.74868384431646
+      ],
+      [
+       594.256728692066,
+       360.71357264508276
+      ],
+      [
+       345.75416666795047,
+       284.2513161556835
+      ],
+      [
+       445.7432713079341,
+       -40.71357264508276
+      ]
+     ],
+     "top": 267.8
+    }
+   ],
+   "note": "measured bbox 340.0 x 260.0 m, top 267.8 m"
+  },
+  {
+   "id": "maglev_station_0",
+   "asset": "mega_maglev",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 43.56,
+   "source": "glb:mega_maglev.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 295.48783054597726,
+     "cz": 170.59999989358985,
+     "hx": 45.0,
+     "hz": 16.72,
+     "poly": [
+      [
+       332.4677721628801,
+       139.98885293679558
+      ],
+      [
+       287.4677801436401,
+       217.93114388508843
+      ],
+      [
+       258.5078889290744,
+       201.21114685038415
+      ],
+      [
+       303.5078809483144,
+       123.26885590209129
+      ]
+     ],
+     "top": 19.56
+    }
+   ],
+   "note": "90 m deck (proxy, deck at y=24)"
+  },
+  {
+   "id": "maglev_station_1",
+   "asset": "mega_maglev",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 43.56,
+   "source": "glb:mega_maglev.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -295.48783033813106,
+     "cz": -170.6000002535899,
+     "hx": 45.0,
+     "hz": 16.72,
+     "poly": [
+      [
+       -332.4677825590455,
+       -139.98886610702667
+      ],
+      [
+       -287.46776353980306,
+       -217.93114146685832
+      ],
+      [
+       -258.5078781172167,
+       -201.21113440015313
+      ],
+      [
+       -303.5078971364591,
+       -123.26885904032147
+      ]
+     ],
+     "top": 19.56
+    }
+   ],
+   "note": "90 m deck (proxy, deck at y=24)"
+  },
+  {
+   "id": "billboard_a_00",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 65.0,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 315.7,
+     "cz": -2.2875642757669682e-07,
+     "hx": 40.45,
+     "hz": 3.8,
+     "poly": [
+      [
+       319.4999867811462,
+       -40.450001470574875
+      ],
+      [
+       319.5000132188533,
+       40.44999852942081
+      ],
+      [
+       311.90001321885376,
+       40.45000101306202
+      ],
+      [
+       311.8999867811466,
+       -40.449998986933664
+      ]
+     ],
+     "top": 65.0
+    }
+   ],
+   "note": "80x46 frame on legs (proxy)"
+  },
+  {
+   "id": "billboard_a_01",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 70.2,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 157.84999992603628,
+     "cz": 273.4042178253521,
+     "hx": 43.68600000000001,
+     "hz": 4.104,
+     "poly": [
+      [
+       197.735187947156,
+       255.11539094881547
+      ],
+      [
+       122.068811037639,
+       298.80138171687423
+      ],
+      [
+       117.96481190491654,
+       291.6930447018887
+      ],
+      [
+       193.63118881443353,
+       248.00705393382992
+      ]
+     ],
+     "top": 70.2
+    }
+   ],
+   "note": "80x46 frame on legs (proxy)"
+  },
+  {
+   "id": "billboard_a_02",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 61.1,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -157.84999992603628,
+     "cz": 273.4042178253521,
+     "hx": 38.023,
+     "hz": 3.5719999999999996,
+     "poly": [
+      [
+       -126.70711330094976,
+       295.5091567679732
+      ],
+      [
+       -192.56488579627012,
+       257.48616480318134
+      ],
+      [
+       -188.99288655112278,
+       251.29927888273096
+      ],
+      [
+       -123.13511405580243,
+       289.3222708475228
+      ]
+     ],
+     "top": 61.099999999999994
+    }
+   ],
+   "note": "80x46 frame on legs (proxy)"
+  },
+  {
+   "id": "billboard_a_03",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 72.8,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -315.7,
+     "cz": -2.2875642757669682e-07,
+     "hx": 45.30400000000001,
+     "hz": 4.256,
+     "poly": [
+      [
+       -319.95601480511573,
+       45.303998380402085
+      ],
+      [
+       -319.95598519488374,
+       -45.3040016195931
+      ],
+      [
+       -311.4439851948842,
+       -45.30399883791494
+      ],
+      [
+       -311.4440148051162,
+       45.30400116208025
+      ]
+     ],
+     "top": 72.80000000000001
+    }
+   ],
+   "note": "80x46 frame on legs (proxy)"
+  },
+  {
+   "id": "billboard_a_04",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 67.6,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -157.8500001360363,
+     "cz": -273.4042177041085,
+     "hx": 42.068000000000005,
+     "hz": 3.952,
+     "poly": [
+      [
+       -196.2579528703958,
+       -255.79274148105424
+      ],
+      [
+       -123.39404893772087,
+       -297.8607578318393
+      ],
+      [
+       -119.44204740167679,
+       -291.0156939271628
+      ],
+      [
+       -192.30595133435173,
+       -248.9476775763777
+      ]
+     ],
+     "top": 67.60000000000001
+    }
+   ],
+   "note": "80x46 frame on legs (proxy)"
+  },
+  {
+   "id": "billboard_a_05",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 63.05,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 157.8500001360363,
+     "cz": -273.4042177041085,
+     "hx": 39.2365,
+     "hz": 3.686,
+     "poly": [
+      [
+       125.71319949914594,
+       -296.2146445540112
+      ],
+      [
+       193.67280220558314,
+       -256.97812930375983
+      ],
+      [
+       189.98680077292664,
+       -250.59379085420574
+      ],
+      [
+       122.02719806648945,
+       -289.8303061044572
+      ]
+     ],
+     "top": 63.05
+    }
+   ],
+   "note": "80x46 frame on legs (proxy)"
+  },
+  {
+   "id": "billboard_b_00",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 104.16,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 348.25050409183467,
+     "cz": 201.0624998115654,
+     "hx": 18.742500000000003,
+     "hz": 3.75375,
+     "poly": [
+      [
+       360.8725954814764,
+       186.7078923887192
+      ],
+      [
+       342.130098805463,
+       219.17085656868318
+      ],
+      [
+       335.62841270219286,
+       215.4171072344116
+      ],
+      [
+       354.37090937820636,
+       182.9541430544476
+      ]
+     ],
+     "top": 104.16000000000001
+    }
+   ],
+   "note": "34x88 blade (proxy)"
+  },
+  {
+   "id": "billboard_b_01",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 91.264,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -201.06249977546724,
+     "cz": 348.2505041126759,
+     "hx": 16.422,
+     "hz": 3.289,
+     "poly": [
+      [
+       -188.4851292451836,
+       359.30986013117683
+      ],
+      [
+       -216.92886961070317,
+       342.88786360155495
+      ],
+      [
+       -213.6398703057509,
+       337.191148094175
+      ],
+      [
+       -185.19612994023132,
+       353.61314462379687
+      ]
+     ],
+     "top": 91.26400000000001
+    }
+   ],
+   "note": "34x88 blade (proxy)"
+  },
+  {
+   "id": "billboard_b_02",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 109.12,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -348.25050445989535,
+     "cz": -201.0624991740652,
+     "hx": 19.635,
+     "hz": 3.9325000000000006,
+     "poly": [
+      [
+       -361.4736426110995,
+       -186.02433443616684
+      ],
+      [
+       -341.8386578743745,
+       -220.03316085503315
+      ],
+      [
+       -335.02736630869117,
+       -216.10066391196355
+      ],
+      [
+       -354.6623510454162,
+       -182.09183749309727
+      ]
+     ],
+     "top": 109.12000000000002
+    }
+   ],
+   "note": "34x88 blade (proxy)"
+  },
+  {
+   "id": "billboard_b_03",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 97.216,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 201.06250041296732,
+     "cz": -348.25050374461506,
+     "hx": 17.493000000000002,
+     "hz": 3.5035000000000003,
+     "poly": [
+      [
+       187.66487066815765,
+       -360.03112675322507
+      ],
+      [
+       217.9636315195003,
+       -342.5381199541311
+      ],
+      [
+       214.460130157777,
+       -336.46988073600505
+      ],
+      [
+       184.16136930643435,
+       -353.962887535099
+      ]
+     ],
+     "top": 97.216
+    }
+   ],
+   "note": "34x88 blade (proxy)"
+  },
+  {
+   "id": "billboard_c_00",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 71.2,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -79.28339545853925,
+     "cz": 449.63857228527826,
+     "hx": 60.0,
+     "hz": 4.125,
+     "poly": [
+      [
+       -20.911225077445337,
+       464.11977907202584
+      ],
+      [
+       -139.08816109864821,
+       443.2820298499884
+      ],
+      [
+       -137.65556583963314,
+       435.15736549853074
+      ],
+      [
+       -19.47862981843027,
+       455.9951147205681
+      ]
+     ],
+     "top": 71.2
+    }
+   ],
+   "note": "120x36 screen (proxy)"
+  },
+  {
+   "id": "billboard_c_01",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 75.472,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 79.28339599584649,
+     "cz": -449.63857219053654,
+     "hx": 63.6,
+     "hz": 4.3725000000000005,
+     "poly": [
+      [
+       17.40890070931478,
+       -464.98867281844656
+      ],
+      [
+       142.67644524026878,
+       -442.9006152491296
+      ],
+      [
+       141.15789128237822,
+       -434.2884715626265
+      ],
+      [
+       15.890346751424232,
+       -456.37652913194347
+      ]
+     ],
+     "top": 75.47200000000001
+    }
+   ],
+   "note": "120x36 screen (proxy)"
+  },
+  {
+   "id": "neon_arch_00",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 56.5,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 212.132,
+     "cz": 212.132,
+     "hx": 36.05,
+     "hz": 4.9504,
+     "poly": [
+      [
+       241.12365009166598,
+       190.14124773632327
+      ],
+      [
+       190.14127615930374,
+       241.1236716510489
+      ],
+      [
+       183.14034990833403,
+       234.12275226367674
+      ],
+      [
+       234.12272384069627,
+       183.1403283489511
+      ]
+     ],
+     "top": 56.5
+    }
+   ],
+   "note": "70x55 arch (proxy)"
+  },
+  {
+   "id": "neon_arch_01",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 61.02,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -212.132,
+     "cz": 212.132,
+     "hx": 38.934,
+     "hz": 5.346432,
+     "poly": [
+      [
+       -188.38201825204803,
+       243.4430053831328
+      ],
+      [
+       -243.44298209899927,
+       188.38198755522913
+      ],
+      [
+       -235.88198174795198,
+       180.8209946168672
+      ],
+      [
+       -180.82101790100074,
+       235.88201244477088
+      ]
+     ],
+     "top": 61.02
+    }
+   ],
+   "note": "70x55 arch (proxy)"
+  },
+  {
+   "id": "neon_arch_02",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 53.675,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -212.132,
+     "cz": -212.132,
+     "hx": 34.247499999999995,
+     "hz": 4.7028799999999995,
+     "poly": [
+      [
+       -239.67408124136148,
+       -191.24080335072583
+      ],
+      [
+       -191.24079435011535,
+       -239.67407441422355
+      ],
+      [
+       -184.58991875863853,
+       -233.02319664927418
+      ],
+      [
+       -233.02320564988466,
+       -184.58992558577646
+      ]
+     ],
+     "top": 53.675
+    }
+   ],
+   "note": "70x55 arch (proxy)"
+  },
+  {
+   "id": "neon_arch_03",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 59.325,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 212.132,
+     "cz": -212.132,
+     "hx": 37.8525,
+     "hz": 5.197920000000001,
+     "poly": [
+      [
+       189.04172007118012,
+       -242.57324014203655
+      ],
+      [
+       242.57324768782058,
+       -189.04173001922328
+      ],
+      [
+       235.2222799288199,
+       -181.69075985796346
+      ],
+      [
+       181.69075231217943,
+       -235.22226998077673
+      ]
+     ],
+     "top": 59.325
+    }
+   ],
+   "note": "70x55 arch (proxy)"
+  },
+  {
+   "id": "light_pylon_00",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 46.8,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 289.7777,
+     "cz": 77.6457,
+     "hx": 11.700000000000001,
+     "hz": 11.700000000000001,
+     "poly": [
+      [
+       304.10721735648707,
+       69.37255474984663
+      ],
+      [
+       298.0508452501534,
+       91.9752173564871
+      ],
+      [
+       275.4481826435129,
+       85.91884525015338
+      ],
+      [
+       281.5045547498466,
+       63.31618264351292
+      ]
+     ],
+     "top": 46.800000000000004
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_01",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 57.2,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 339.4113,
+     "cz": 339.4113,
+     "hx": 14.3,
+     "hz": 14.3,
+     "poly": [
+      [
+       359.63455394193284,
+       339.4112900867157
+      ],
+      [
+       339.41130991328424,
+       359.63455394193284
+      ],
+      [
+       319.18804605806713,
+       339.41130991328424
+      ],
+      [
+       339.4112900867157,
+       319.18804605806713
+      ]
+     ],
+     "top": 57.2
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_02",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 49.92,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 77.6457,
+     "cz": 289.7777,
+     "hx": 12.48,
+     "hz": 12.48,
+     "poly": [
+      [
+       92.93051834048724,
+       298.6023885666467
+      ],
+      [
+       68.82101143335329,
+       305.0625183404872
+      ],
+      [
+       62.36088165951278,
+       280.95301143335325
+      ],
+      [
+       86.47038856664672,
+       274.49288165951276
+      ]
+     ],
+     "top": 49.92
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_03",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 59.28,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -124.2331,
+     "cz": 463.6444,
+     "hx": 14.819999999999999,
+     "hz": 14.819999999999999,
+     "poly": [
+      [
+       -113.75378232710702,
+       481.7951217793286
+      ],
+      [
+       -142.38382177932857,
+       474.123717672893
+      ],
+      [
+       -134.71241767289297,
+       445.4936782206714
+      ],
+      [
+       -106.08237822067142,
+       453.16508232710703
+      ]
+     ],
+     "top": 59.279999999999994
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_04",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 53.04,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -339.4113,
+     "cz": 339.4113,
+     "hx": 13.26,
+     "hz": 13.26,
+     "poly": [
+      [
+       -339.41130919231813,
+       358.163771837065
+      ],
+      [
+       -358.163771837065,
+       339.41129080768184
+      ],
+      [
+       -339.41129080768184,
+       320.658828162935
+      ],
+      [
+       -320.658828162935,
+       339.41130919231813
+      ]
+     ],
+     "top": 53.04
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_05",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 47.84,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -463.6444,
+     "cz": 124.2331,
+     "hx": 11.96,
+     "hz": 11.96,
+     "poly": [
+      [
+       -472.10139292237903,
+       138.88105107552013
+      ],
+      [
+       -478.2923510755202,
+       115.77610707762099
+      ],
+      [
+       -455.187407077621,
+       109.58514892447985
+      ],
+      [
+       -448.99644892447986,
+       132.690092922379
+      ]
+     ],
+     "top": 47.84
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_06",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 58.24,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -289.7777,
+     "cz": -77.6457,
+     "hx": 14.560000000000002,
+     "hz": 14.560000000000002,
+     "poly": [
+      [
+       -307.60998469939375,
+       -67.35022417807865
+      ],
+      [
+       -300.0731758219213,
+       -95.47798469939377
+      ],
+      [
+       -271.9454153006062,
+       -87.94117582192136
+      ],
+      [
+       -279.48222417807864,
+       -59.813415300606245
+      ]
+     ],
+     "top": 58.24000000000001
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_07",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 50.96,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -339.4113,
+     "cz": -339.4113,
+     "hx": 12.74,
+     "hz": 12.74,
+     "poly": [
+      [
+       -357.42838078463296,
+       -339.41130294394503
+      ],
+      [
+       -339.41129705605493,
+       -357.42838078463296
+      ],
+      [
+       -321.394219215367,
+       -339.41129705605493
+      ],
+      [
+       -339.41130294394503,
+       -321.394219215367
+      ]
+     ],
+     "top": 50.96
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_08",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 55.12,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -77.6457,
+     "cz": -289.7777,
+     "hx": 13.780000000000001,
+     "hz": 13.780000000000001,
+     "poly": [
+      [
+       -94.52268054908652,
+       -299.52163798963005
+      ],
+      [
+       -67.90176201036995,
+       -306.6546805490865
+      ],
+      [
+       -60.7687194509135,
+       -280.0337620103699
+      ],
+      [
+       -87.38963798963006,
+       -272.90071945091347
+      ]
+     ],
+     "top": 55.120000000000005
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_09",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 46.8,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 124.2331,
+     "cz": -463.6444,
+     "hx": 11.700000000000001,
+     "hz": 11.700000000000001,
+     "poly": [
+      [
+       115.95994510314428,
+       -477.97391178696023
+      ],
+      [
+       138.56261178696025,
+       -471.91755489685573
+      ],
+      [
+       132.5062548968557,
+       -449.3148882130398
+      ],
+      [
+       109.90358821303975,
+       -455.3712451031443
+      ]
+     ],
+     "top": 46.800000000000004
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_10",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 59.8,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 339.4113,
+     "cz": -339.4113,
+     "hx": 14.95,
+     "hz": 14.95,
+     "poly": [
+      [
+       339.4112965453706,
+       -360.5537927574775
+      ],
+      [
+       360.5537927574775,
+       -339.4113034546294
+      ],
+      [
+       339.4113034546294,
+       -318.2688072425225
+      ],
+      [
+       318.2688072425225,
+       -339.4112965453706
+      ]
+     ],
+     "top": 59.8
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "light_pylon_11",
+   "asset": "mega_holo_ads",
+   "role": "prop",
+   "hero": false,
+   "counted": false,
+   "top_m": 52.0,
+   "source": "glb:mega_holo_ads.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 463.6444,
+     "cz": -124.2331,
+     "hx": 13.0,
+     "hz": 13.0,
+     "poly": [
+      [
+       472.83678912671553,
+       -140.15478276731585
+      ],
+      [
+       479.5660827673159,
+       -115.0407108732845
+      ],
+      [
+       454.4520108732845,
+       -108.31141723268414
+      ],
+      [
+       447.72271723268415,
+       -133.4254891267155
+      ]
+     ],
+     "top": 52.0
+    }
+   ],
+   "note": "52 m, rings dia 26/20/14/9 (proxy)"
+  },
+  {
+   "id": "airship_a_1",
+   "asset": "mega_airships",
+   "role": "airship",
+   "hero": false,
+   "counted": false,
+   "top_m": 288.75,
+   "source": "glb:mega_airships.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 120.0,
+     "cz": -420.0,
+     "hx": 38.75,
+     "hz": 86.0,
+     "poly": [
+      [
+       26.66350132590476,
+       -406.3669330207536
+      ],
+      [
+       47.954363982274415,
+       -480.88504603596357
+      ],
+      [
+       213.33649867409525,
+       -433.6330669792464
+      ],
+      [
+       192.0456360177256,
+       -359.11495396403643
+      ]
+     ],
+     "top": 38.75
+    }
+   ],
+   "note": "hull centre y; radius 23, top = y+25; length 172 along Z"
+  },
+  {
+   "id": "airship_a_2",
+   "asset": "mega_airships",
+   "role": "airship",
+   "hero": false,
+   "counted": false,
+   "top_m": 348.75,
+   "source": "glb:mega_airships.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -430.0,
+     "cz": 180.0,
+     "hx": 38.75,
+     "hz": 86.0,
+     "poly": [
+      [
+       -494.367047188479,
+       248.95248897781804
+      ],
+      [
+       -524.2927768980771,
+       177.46332405509654
+      ],
+      [
+       -365.632952811521,
+       111.04751102218196
+      ],
+      [
+       -335.70722310192286,
+       182.53667594490346
+      ]
+     ],
+     "top": 38.75
+    }
+   ],
+   "note": "hull centre y; radius 23, top = y+25; length 172 along Z"
+  },
+  {
+   "id": "airship_b_1",
+   "asset": "mega_airships",
+   "role": "airship",
+   "hero": false,
+   "counted": false,
+   "top_m": 208.2137,
+   "source": "glb:mega_airships.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 430.0,
+     "cz": 320.0,
+     "hx": 17.9,
+     "hz": 48.0,
+     "poly": [
+      [
+       440.89924565519306,
+       269.9438670675835
+      ],
+      [
+       471.01344436282784,
+       289.3029743868038
+      ],
+      [
+       419.10075434480694,
+       370.0561329324165
+      ],
+      [
+       388.98655563717216,
+       350.6970256131962
+      ]
+     ],
+     "top": 18.2137
+    }
+   ],
+   "note": "hull centre y; radius 11, top = y+13; length 96"
+  },
+  {
+   "id": "airship_b_2",
+   "asset": "mega_airships",
+   "role": "airship",
+   "hero": false,
+   "counted": false,
+   "top_m": 298.2137,
+   "source": "glb:mega_airships.glb (node-local)",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -150.0,
+     "cz": 520.0,
+     "hx": 17.9,
+     "hz": 48.0,
+     "poly": [
+      [
+       -201.08070648544214,
+       523.8950513408824
+      ],
+      [
+       -191.15836885304907,
+       489.49756282923676
+      ],
+      [
+       -98.91929351455786,
+       516.1049486591176
+      ],
+      [
+       -108.84163114695093,
+       550.5024371707633
+      ]
+     ],
+     "top": 18.2137
+    }
+   ],
+   "note": "hull centre y; radius 11, top = y+13; length 96"
+  },
+  {
+   "id": "sky_tower_00",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 419.5,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 762.7523,
+     "cz": -277.61915,
+     "r": 46.47159999999997,
+     "top": 419.5
+    }
+   ],
+   "note": "measured node bbox, r=46, az=340.0"
+  },
+  {
+   "id": "sky_tower_01",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 415.784,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 708.5348,
+     "cz": -409.07275,
+     "r": 41.32745,
+     "top": 415.784
+    }
+   ],
+   "note": "measured node bbox, r=41, az=330.0"
+  },
+  {
+   "id": "sky_tower_02",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 416.14,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 631.2371,
+     "cz": -529.67085,
+     "r": 40.51084999999998,
+     "top": 416.14
+    }
+   ],
+   "note": "measured node bbox, r=41, az=320.0"
+  },
+  {
+   "id": "sky_tower_03",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 418.0,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 536.24245,
+     "cz": -640.8823500000001,
+     "r": 17.46075000000002,
+     "top": 418.0
+    }
+   ],
+   "note": "measured node bbox, r=17, az=309.9"
+  },
+  {
+   "id": "sky_tower_04",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 334.2,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 287.55205,
+     "cz": -790.3977,
+     "r": 85.82119999999998,
+     "top": 334.2
+    }
+   ],
+   "note": "measured node bbox, r=86, az=290.0"
+  },
+  {
+   "id": "sky_tower_05",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 360.095,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 140.85205,
+     "cz": -798.8118,
+     "r": 40.45945,
+     "top": 360.095
+    }
+   ],
+   "note": "measured node bbox, r=40, az=280.0"
+  },
+  {
+   "id": "sky_tower_06",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 364.5,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 0.0,
+     "cz": -830.2677000000001,
+     "r": 41.164199999999994,
+     "top": 364.5
+    }
+   ],
+   "note": "measured node bbox, r=41, az=270.0"
+  },
+  {
+   "id": "sky_tower_07",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 377.0,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -139.18855,
+     "cz": -801.09045,
+     "r": 25.034549999999996,
+     "top": 377.0
+    }
+   ],
+   "note": "measured node bbox, r=25, az=260.1"
+  },
+  {
+   "id": "sky_tower_08",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 316.13,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -280.04345,
+     "cz": -769.4131,
+     "r": 38.18085000000002,
+     "top": 316.13
+    }
+   ],
+   "note": "measured node bbox, r=38, az=250.0"
+  },
+  {
+   "id": "sky_tower_09",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 366.22,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -538.6223,
+     "cz": -641.9051,
+     "r": 39.58770000000001,
+     "top": 366.22
+    }
+   ],
+   "note": "measured node bbox, r=40, az=230.0"
+  },
+  {
+   "id": "sky_tower_10",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 299.2,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -634.93205,
+     "cz": -534.1021000000001,
+     "r": 74.48535000000004,
+     "top": 299.2
+    }
+   ],
+   "note": "measured node bbox, r=74, az=220.1"
+  },
+  {
+   "id": "sky_tower_11",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 314.5,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -696.72405,
+     "cz": -402.25379999999996,
+     "r": 47.99475000000001,
+     "top": 314.5
+    }
+   ],
+   "note": "measured node bbox, r=48, az=210.0"
+  },
+  {
+   "id": "sky_tower_12",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 330.0,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -783.34125,
+     "cz": -287.0516,
+     "r": 23.749899999999997,
+     "top": 330.0
+    }
+   ],
+   "note": "measured node bbox, r=24, az=200.1"
+  },
+  {
+   "id": "sky_tower_13",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 277.05,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -794.75,
+     "cz": -140.13585,
+     "r": 44.328250000000004,
+     "top": 277.05
+    }
+   ],
+   "note": "measured node bbox, r=44, az=190.0"
+  },
+  {
+   "id": "sky_tower_14",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 316.3,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -791.95435,
+     "cz": 144.4716,
+     "r": 63.2168,
+     "top": 316.3
+    }
+   ],
+   "note": "measured node bbox, r=63, az=169.7"
+  },
+  {
+   "id": "sky_tower_15",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 259.2,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -753.608,
+     "cz": 278.8891,
+     "r": 82.9958,
+     "top": 259.2
+    }
+   ],
+   "note": "measured node bbox, r=83, az=159.7"
+  },
+  {
+   "id": "sky_tower_16",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 279.5,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -723.47955,
+     "cz": 417.7011,
+     "r": 45.79390000000001,
+     "top": 279.5
+    }
+   ],
+   "note": "measured node bbox, r=46, az=150.0"
+  },
+  {
+   "id": "sky_tower_17",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 233.085,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -628.9208,
+     "cz": 527.72725,
+     "r": 35.78665000000001,
+     "top": 233.085
+    }
+   ],
+   "note": "measured node bbox, r=36, az=140.0"
+  },
+  {
+   "id": "sky_tower_18",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 275.0,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -536.6773000000001,
+     "cz": 638.53835,
+     "r": 17.006550000000004,
+     "top": 275.0
+    }
+   ],
+   "note": "measured node bbox, r=17, az=130.0"
+  },
+  {
+   "id": "sky_tower_19",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 219.2,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -281.5163,
+     "cz": 782.7592,
+     "r": 73.13310000000001,
+     "top": 219.2
+    }
+   ],
+   "note": "measured node bbox, r=73, az=109.8"
+  },
+  {
+   "id": "sky_tower_20",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 269.5,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": -142.75955,
+     "cz": 809.62955,
+     "r": 45.655449999999995,
+     "top": 269.5
+    }
+   ],
+   "note": "measured node bbox, r=46, az=100.0"
+  },
+  {
+   "id": "sky_tower_21",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 194.005,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 0.0,
+     "cz": 816.18305,
+     "r": 39.6109,
+     "top": 194.005
+    }
+   ],
+   "note": "measured node bbox, r=40, az=90.0"
+  },
+  {
+   "id": "sky_tower_22",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 244.5,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 141.51155,
+     "cz": 802.5517500000001,
+     "r": 45.22075000000001,
+     "top": 244.5
+    }
+   ],
+   "note": "measured node bbox, r=45, az=80.0"
+  },
+  {
+   "id": "sky_tower_23",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 233.0,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 284.50905,
+     "cz": 782.67035,
+     "r": 20.44595000000004,
+     "top": 233.0
+    }
+   ],
+   "note": "measured node bbox, r=20, az=70.0"
+  },
+  {
+   "id": "sky_tower_24",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 184.2,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 522.90075,
+     "cz": 624.0889,
+     "r": 76.05279999999999,
+     "top": 184.2
+    }
+   ],
+   "note": "measured node bbox, r=76, az=50.0"
+  },
+  {
+   "id": "sky_tower_25",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 204.5,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 638.1006,
+     "cz": 535.4300000000001,
+     "r": 36.35489999999999,
+     "top": 204.5
+    }
+   ],
+   "note": "measured node bbox, r=36, az=40.0"
+  },
+  {
+   "id": "sky_tower_26",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 227.9,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 689.1469999999999,
+     "cz": 407.55815,
+     "r": 59.5265,
+     "top": 227.9
+    }
+   ],
+   "note": "measured node bbox, r=60, az=30.6"
+  },
+  {
+   "id": "sky_tower_27",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": false,
+   "counted": true,
+   "top_m": 139.2,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "circle",
+     "cx": 776.4819,
+     "cz": 277.73535,
+     "r": 66.87724999999999,
+     "top": 139.2
+    }
+   ],
+   "note": "measured node bbox, r=67, az=19.7"
+  },
+  {
+   "id": "sky_landmark_antenna",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 422.2,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -410.0,
+     "cz": 710.1408,
+     "hx": 53.78910000000002,
+     "hz": 52.0,
+     "top": 422.2
+    }
+   ],
+   "note": "measured landmark bbox 108x104, top 422"
+  },
+  {
+   "id": "sky_landmark_dome",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 167.4275,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": 820.0,
+     "cz": 0.0,
+     "hx": 177.5235,
+     "hz": 177.5235,
+     "top": 167.4275
+    }
+   ],
+   "note": "measured landmark bbox 355x355, top 167"
+  },
+  {
+   "id": "sky_landmark_monolith",
+   "asset": "mega_skyline",
+   "role": "mega",
+   "hero": true,
+   "counted": true,
+   "top_m": 428.2,
+   "source": "glb:mega_skyline.glb",
+   "parts": [
+    {
+     "type": "rect",
+     "cx": -410.0,
+     "cz": -710.1408,
+     "hx": 55.432799999999986,
+     "hz": 55.43280000000004,
+     "top": 428.2
+    }
+   ],
+   "note": "measured landmark bbox 111x111, top 428"
+  }
+ ],
+ "viewpoints": [
+  {
+   "name": "START",
+   "x": -22.0,
+   "z": -33.6,
+   "eye_y": 3.0,
+   "forward_xz": [
+    -1.0,
+    0.0
+   ],
+   "forward_deg": 180.0,
+   "forward_source": "src/vehicle/physics.js:40 fwd=(sin yaw, cos yaw); START.heading=-pi/2 (src/config.js) -> az 180 (west)",
+   "mode": "fixed"
+  },
+  {
+   "name": "hub",
+   "x": 0.0,
+   "z": 0.0,
+   "eye_y": 3.0,
+   "forward_xz": null,
+   "forward_deg": null,
+   "forward_source": "centre of a ring of megastructures; no heading -> best of 12 overlapping 120deg sectors (30deg step) reported; all 12 sectors also audited",
+   "mode": "best_sector"
+  },
+  {
+   "name": "SITE_N",
+   "x": 0.0,
+   "z": -175.0,
+   "eye_y": 3.0,
+   "forward_xz": [
+    0.0,
+    -1.0
+   ],
+   "forward_deg": -90.0,
+   "forward_source": "SITES[0] N (0,-175), facing outward (north, -Z)",
+   "mode": "fixed"
+  },
+  {
+   "name": "SITE_E",
+   "x": 175.0,
+   "z": 0.0,
+   "eye_y": 3.0,
+   "forward_xz": [
+    1.0,
+    0.0
+   ],
+   "forward_deg": 0.0,
+   "forward_source": "SITES[1] E (175,0), facing outward (east, +X)",
+   "mode": "fixed"
+  },
+  {
+   "name": "SITE_S",
+   "x": 0.0,
+   "z": 175.0,
+   "eye_y": 3.0,
+   "forward_xz": [
+    0.0,
+    1.0
+   ],
+   "forward_deg": 90.0,
+   "forward_source": "SITES[2] S (0,175), facing outward (south, +Z)",
+   "mode": "fixed"
+  },
+  {
+   "name": "SITE_W",
+   "x": -175.0,
+   "z": 0.0,
+   "eye_y": 3.0,
+   "forward_xz": [
+    -1.0,
+    0.0
+   ],
+   "forward_deg": 180.0,
+   "forward_source": "SITES[3] W (-175,0), facing outward (west, -X)",
+   "mode": "fixed"
+  }
+ ],
+ "audit": {
+  "method": "eye at (x, y=3, z); structures counted if silhouette centre azimuth is within +-60deg of forward; width = angular span of footprint boundary; top_deg = atan2(top_m - 3, horizontal distance to centre) (top_near_deg uses nearest footprint point); qualifies = in_cone AND (top_deg >= 10 OR width_deg >= 12); hero = spire / arcology_a x2 / arcology_b / gate / refinery / skyline landmarks / towers >= 300 m",
+  "views": {
+   "START": {
+    "viewpoint": {
+     "name": "START",
+     "x": -22.0,
+     "z": -33.6,
+     "eye_y": 3.0,
+     "forward_xz": [
+      -1.0,
+      0.0
+     ],
+     "forward_deg": 180.0,
+     "forward_source": "src/vehicle/physics.js:40 fwd=(sin yaw, cos yaw); START.heading=-pi/2 (src/config.js) -> az 180 (west)",
+     "mode": "fixed"
+    },
+    "forward_used_deg": 180.0,
+    "sector_mode": false,
+    "n_mega_in_cone": 11,
+    "n_qualifying": 11,
+    "n_hero_qualifying": 5,
+    "qualifying": [
+     {
+      "id": "arcology_b",
+      "asset": "mega_arcology_b",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 829.6976,
+      "dist_near_m": 632.7345,
+      "az_deg": 138.1452,
+      "rel_az_deg": -41.8548,
+      "width_deg": 15.9518,
+      "top_m": 520.0,
+      "top_deg": 31.9278,
+      "top_near_deg": 39.2519,
+      "in_cone": true,
+      "cone_overlap_deg": 15.9518,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_09",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 798.0813,
+      "dist_near_m": 758.6312,
+      "az_deg": -130.3406,
+      "rel_az_deg": 49.6594,
+      "width_deg": 5.6851,
+      "top_m": 366.22,
+      "top_deg": 24.4711,
+      "top_near_deg": 25.5843,
+      "in_cone": true,
+      "cone_overlap_deg": 5.6851,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_10",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 791.3204,
+      "dist_near_m": 717.1914,
+      "az_deg": -140.7659,
+      "rel_az_deg": 39.2341,
+      "width_deg": 10.7911,
+      "top_m": 299.2,
+      "top_deg": 20.5214,
+      "top_near_deg": 22.4406,
+      "in_cone": true,
+      "cone_overlap_deg": 10.7911,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_11",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 768.8681,
+      "dist_near_m": 721.0759,
+      "az_deg": -151.3488,
+      "rel_az_deg": 28.6512,
+      "width_deg": 7.1514,
+      "top_m": 314.5,
+      "top_deg": 22.0549,
+      "top_near_deg": 23.364,
+      "in_cone": true,
+      "cone_overlap_deg": 7.1514,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_12",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 802.4202,
+      "dist_near_m": 778.7326,
+      "az_deg": -161.5873,
+      "rel_az_deg": 18.4127,
+      "width_deg": 3.3899,
+      "top_m": 330.0,
+      "top_deg": 22.1717,
+      "top_near_deg": 22.7782,
+      "in_cone": true,
+      "cone_overlap_deg": 3.3899,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_13",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 780.0593,
+      "dist_near_m": 735.8137,
+      "az_deg": -172.1504,
+      "rel_az_deg": 7.8496,
+      "width_deg": 6.5048,
+      "top_m": 277.05,
+      "top_deg": 19.3574,
+      "top_near_deg": 20.4276,
+      "in_cone": true,
+      "cone_overlap_deg": 6.5048,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_14",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 790.2779,
+      "dist_near_m": 727.094,
+      "az_deg": 166.9778,
+      "rel_az_deg": -13.0222,
+      "width_deg": 9.171,
+      "top_m": 316.3,
+      "top_deg": 21.6255,
+      "top_near_deg": 23.3109,
+      "in_cone": true,
+      "cone_overlap_deg": 9.171,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_15",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 795.5499,
+      "dist_near_m": 712.5597,
+      "az_deg": 156.8714,
+      "rel_az_deg": -23.1286,
+      "width_deg": 11.9716,
+      "top_m": 259.2,
+      "top_deg": 17.8507,
+      "top_near_deg": 19.776,
+      "in_cone": true,
+      "cone_overlap_deg": 11.9716,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_16",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 834.114,
+      "dist_near_m": 788.3274,
+      "az_deg": 147.2446,
+      "rel_az_deg": -32.7554,
+      "width_deg": 6.2931,
+      "top_m": 279.5,
+      "top_deg": 18.3398,
+      "top_near_deg": 19.3279,
+      "in_cone": true,
+      "cone_overlap_deg": 6.2931,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_17",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 826.705,
+      "dist_near_m": 790.9468,
+      "az_deg": 137.235,
+      "rel_az_deg": -42.765,
+      "width_deg": 4.9591,
+      "top_m": 233.085,
+      "top_deg": 15.5527,
+      "top_near_deg": 16.2196,
+      "in_cone": true,
+      "cone_overlap_deg": 4.9591,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_18",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 846.5593,
+      "dist_near_m": 829.5888,
+      "az_deg": 127.4424,
+      "rel_az_deg": -52.5576,
+      "width_deg": 2.3017,
+      "top_m": 275.0,
+      "top_deg": 17.8122,
+      "top_near_deg": 18.1529,
+      "in_cone": true,
+      "cone_overlap_deg": 2.3017,
+      "qualifies": true
+     }
+    ],
+    "hero_qualifying": [
+     "arcology_b",
+     "sky_tower_09",
+     "sky_tower_11",
+     "sky_tower_12",
+     "sky_tower_14"
+    ],
+    "structures_in_cone": [
+     {
+      "id": "arcology_b",
+      "asset": "mega_arcology_b",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 829.6976,
+      "dist_near_m": 632.7345,
+      "az_deg": 138.1452,
+      "rel_az_deg": -41.8548,
+      "width_deg": 15.9518,
+      "top_m": 520.0,
+      "top_deg": 31.9278,
+      "top_near_deg": 39.2519,
+      "in_cone": true,
+      "cone_overlap_deg": 15.9518,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_09",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 798.0813,
+      "dist_near_m": 758.6312,
+      "az_deg": -130.3406,
+      "rel_az_deg": 49.6594,
+      "width_deg": 5.6851,
+      "top_m": 366.22,
+      "top_deg": 24.4711,
+      "top_near_deg": 25.5843,
+      "in_cone": true,
+      "cone_overlap_deg": 5.6851,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_10",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 791.3204,
+      "dist_near_m": 717.1914,
+      "az_deg": -140.7659,
+      "rel_az_deg": 39.2341,
+      "width_deg": 10.7911,
+      "top_m": 299.2,
+      "top_deg": 20.5214,
+      "top_near_deg": 22.4406,
+      "in_cone": true,
+      "cone_overlap_deg": 10.7911,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_11",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 768.8681,
+      "dist_near_m": 721.0759,
+      "az_deg": -151.3488,
+      "rel_az_deg": 28.6512,
+      "width_deg": 7.1514,
+      "top_m": 314.5,
+      "top_deg": 22.0549,
+      "top_near_deg": 23.364,
+      "in_cone": true,
+      "cone_overlap_deg": 7.1514,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_12",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 802.4202,
+      "dist_near_m": 778.7326,
+      "az_deg": -161.5873,
+      "rel_az_deg": 18.4127,
+      "width_deg": 3.3899,
+      "top_m": 330.0,
+      "top_deg": 22.1717,
+      "top_near_deg": 22.7782,
+      "in_cone": true,
+      "cone_overlap_deg": 3.3899,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_13",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 780.0593,
+      "dist_near_m": 735.8137,
+      "az_deg": -172.1504,
+      "rel_az_deg": 7.8496,
+      "width_deg": 6.5048,
+      "top_m": 277.05,
+      "top_deg": 19.3574,
+      "top_near_deg": 20.4276,
+      "in_cone": true,
+      "cone_overlap_deg": 6.5048,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_14",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 790.2779,
+      "dist_near_m": 727.094,
+      "az_deg": 166.9778,
+      "rel_az_deg": -13.0222,
+      "width_deg": 9.171,
+      "top_m": 316.3,
+      "top_deg": 21.6255,
+      "top_near_deg": 23.3109,
+      "in_cone": true,
+      "cone_overlap_deg": 9.171,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_15",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 795.5499,
+      "dist_near_m": 712.5597,
+      "az_deg": 156.8714,
+      "rel_az_deg": -23.1286,
+      "width_deg": 11.9716,
+      "top_m": 259.2,
+      "top_deg": 17.8507,
+      "top_near_deg": 19.776,
+      "in_cone": true,
+      "cone_overlap_deg": 11.9716,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_16",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 834.114,
+      "dist_near_m": 788.3274,
+      "az_deg": 147.2446,
+      "rel_az_deg": -32.7554,
+      "width_deg": 6.2931,
+      "top_m": 279.5,
+      "top_deg": 18.3398,
+      "top_near_deg": 19.3279,
+      "in_cone": true,
+      "cone_overlap_deg": 6.2931,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_17",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 826.705,
+      "dist_near_m": 790.9468,
+      "az_deg": 137.235,
+      "rel_az_deg": -42.765,
+      "width_deg": 4.9591,
+      "top_m": 233.085,
+      "top_deg": 15.5527,
+      "top_near_deg": 16.2196,
+      "in_cone": true,
+      "cone_overlap_deg": 4.9591,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_18",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 846.5593,
+      "dist_near_m": 829.5888,
+      "az_deg": 127.4424,
+      "rel_az_deg": -52.5576,
+      "width_deg": 2.3017,
+      "top_m": 275.0,
+      "top_deg": 17.8122,
+      "top_near_deg": 18.1529,
+      "in_cone": true,
+      "cone_overlap_deg": 2.3017,
+      "qualifies": true
+     }
+    ],
+    "props_in_cone": [
+     {
+      "id": "maglev_station_1",
+      "asset": "mega_maglev",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 305.8833,
+      "dist_near_m": 288.6274,
+      "az_deg": -153.392,
+      "rel_az_deg": 26.608,
+      "width_deg": 17.6566,
+      "top_m": 43.56,
+      "top_deg": 7.5533,
+      "top_near_deg": 7.9992,
+      "in_cone": true,
+      "cone_overlap_deg": 17.6566,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_a_03",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 295.6157,
+      "dist_near_m": 289.444,
+      "az_deg": 173.4736,
+      "rel_az_deg": -6.5264,
+      "width_deg": 17.5642,
+      "top_m": 72.8,
+      "top_deg": 13.2852,
+      "top_near_deg": 13.5581,
+      "in_cone": true,
+      "cone_overlap_deg": 17.5642,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_b_02",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 366.7193,
+      "dist_near_m": 362.34,
+      "az_deg": -152.8288,
+      "rel_az_deg": 27.1712,
+      "width_deg": 6.1882,
+      "top_m": 109.12,
+      "top_deg": 16.1392,
+      "top_near_deg": 16.3239,
+      "in_cone": true,
+      "cone_overlap_deg": 6.1882,
+      "qualifies": true
+     },
+     {
+      "id": "neon_arch_01",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 310.6998,
+      "dist_near_m": 302.8562,
+      "az_deg": 127.7305,
+      "rel_az_deg": -52.2695,
+      "width_deg": 14.4171,
+      "top_m": 61.02,
+      "top_deg": 10.5776,
+      "top_near_deg": 10.8451,
+      "in_cone": true,
+      "cone_overlap_deg": 14.4171,
+      "qualifies": true
+     },
+     {
+      "id": "neon_arch_02",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 260.8138,
+      "dist_near_m": 255.9819,
+      "az_deg": -136.8022,
+      "rel_az_deg": 43.1978,
+      "width_deg": 15.2254,
+      "top_m": 53.675,
+      "top_deg": 10.9953,
+      "top_near_deg": 11.1977,
+      "in_cone": true,
+      "cone_overlap_deg": 15.2254,
+      "qualifies": true
+     },
+     {
+      "id": "light_pylon_06",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 271.376,
+      "dist_near_m": 255.7844,
+      "az_deg": -170.6593,
+      "rel_az_deg": 9.3407,
+      "width_deg": 6.7322,
+      "top_m": 58.24,
+      "top_deg": 11.5057,
+      "top_near_deg": 12.1866,
+      "in_cone": true,
+      "cone_overlap_deg": 6.7322,
+      "qualifies": true
+     },
+     {
+      "id": "airship_a_2",
+      "asset": "mega_airships",
+      "role": "airship",
+      "hero": false,
+      "counted": false,
+      "dist_m": 460.5312,
+      "dist_near_m": 372.8358,
+      "az_deg": 152.3666,
+      "rel_az_deg": -27.6334,
+      "width_deg": 11.7738,
+      "top_m": 348.75,
+      "top_deg": 36.8979,
+      "top_near_deg": 42.8414,
+      "in_cone": true,
+      "cone_overlap_deg": 11.7738,
+      "qualifies": true
+     }
+    ],
+    "pass_": true
+   },
+   "hub": {
+    "viewpoint": {
+     "name": "hub",
+     "x": 0.0,
+     "z": 0.0,
+     "eye_y": 3.0,
+     "forward_xz": null,
+     "forward_deg": null,
+     "forward_source": "centre of a ring of megastructures; no heading -> best of 12 overlapping 120deg sectors (30deg step) reported; all 12 sectors also audited",
+     "mode": "best_sector"
+    },
+    "forward_used_deg": 300.0,
+    "sector_mode": true,
+    "sectors": [
+     {
+      "forward_deg": 0.0,
+      "n_mega_in_cone": 12,
+      "n_qualifying": 11,
+      "n_hero_qualifying": 8,
+      "qualifying": [
+       "arcology_a_1",
+       "arcology_a_2",
+       "refinery",
+       "sky_tower_00",
+       "sky_tower_01",
+       "sky_tower_02",
+       "sky_tower_03",
+       "sky_tower_24",
+       "sky_tower_25",
+       "sky_tower_26",
+       "sky_landmark_dome"
+      ],
+      "hero_qualifying": [
+       "arcology_a_1",
+       "arcology_a_2",
+       "refinery",
+       "sky_tower_00",
+       "sky_tower_01",
+       "sky_tower_02",
+       "sky_tower_03",
+       "sky_landmark_dome"
+      ]
+     },
+     {
+      "forward_deg": 30.0,
+      "n_mega_in_cone": 14,
+      "n_qualifying": 13,
+      "n_hero_qualifying": 7,
+      "qualifying": [
+       "arcology_a_1",
+       "arcology_a_2",
+       "gate",
+       "refinery",
+       "sky_tower_00",
+       "sky_tower_01",
+       "sky_tower_21",
+       "sky_tower_22",
+       "sky_tower_23",
+       "sky_tower_24",
+       "sky_tower_25",
+       "sky_tower_26",
+       "sky_landmark_dome"
+      ],
+      "hero_qualifying": [
+       "arcology_a_1",
+       "arcology_a_2",
+       "gate",
+       "refinery",
+       "sky_tower_00",
+       "sky_tower_01",
+       "sky_landmark_dome"
+      ]
+     },
+     {
+      "forward_deg": 60.0,
+      "n_mega_in_cone": 13,
+      "n_qualifying": 12,
+      "n_hero_qualifying": 4,
+      "qualifying": [
+       "arcology_a_2",
+       "gate",
+       "refinery",
+       "sky_tower_19",
+       "sky_tower_20",
+       "sky_tower_21",
+       "sky_tower_22",
+       "sky_tower_23",
+       "sky_tower_24",
+       "sky_tower_25",
+       "sky_tower_26",
+       "sky_landmark_dome"
+      ],
+      "hero_qualifying": [
+       "arcology_a_2",
+       "gate",
+       "refinery",
+       "sky_landmark_dome"
+      ]
+     },
+     {
+      "forward_deg": 90.0,
+      "n_mega_in_cone": 13,
+      "n_qualifying": 13,
+      "n_hero_qualifying": 3,
+      "qualifying": [
+       "arcology_b",
+       "gate",
+       "sky_tower_17",
+       "sky_tower_18",
+       "sky_tower_19",
+       "sky_tower_20",
+       "sky_tower_21",
+       "sky_tower_22",
+       "sky_tower_23",
+       "sky_tower_24",
+       "sky_tower_25",
+       "sky_tower_26",
+       "sky_landmark_antenna"
+      ],
+      "hero_qualifying": [
+       "arcology_b",
+       "gate",
+       "sky_landmark_antenna"
+      ]
+     },
+     {
+      "forward_deg": 120.0,
+      "n_mega_in_cone": 13,
+      "n_qualifying": 13,
+      "n_hero_qualifying": 4,
+      "qualifying": [
+       "arcology_b",
+       "gate",
+       "sky_tower_14",
+       "sky_tower_15",
+       "sky_tower_16",
+       "sky_tower_17",
+       "sky_tower_18",
+       "sky_tower_19",
+       "sky_tower_20",
+       "sky_tower_21",
+       "sky_tower_22",
+       "sky_tower_23",
+       "sky_landmark_antenna"
+      ],
+      "hero_qualifying": [
+       "arcology_b",
+       "gate",
+       "sky_tower_14",
+       "sky_landmark_antenna"
+      ]
+     },
+     {
+      "forward_deg": 150.0,
+      "n_mega_in_cone": 13,
+      "n_qualifying": 13,
+      "n_hero_qualifying": 5,
+      "qualifying": [
+       "arcology_b",
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_tower_13",
+       "sky_tower_14",
+       "sky_tower_15",
+       "sky_tower_16",
+       "sky_tower_17",
+       "sky_tower_18",
+       "sky_tower_19",
+       "sky_tower_20",
+       "sky_tower_21",
+       "sky_landmark_antenna"
+      ],
+      "hero_qualifying": [
+       "arcology_b",
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_tower_14",
+       "sky_landmark_antenna"
+      ]
+     },
+     {
+      "forward_deg": 180.0,
+      "n_mega_in_cone": 13,
+      "n_qualifying": 13,
+      "n_hero_qualifying": 7,
+      "qualifying": [
+       "arcology_b",
+       "sky_tower_09",
+       "sky_tower_10",
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_tower_13",
+       "sky_tower_14",
+       "sky_tower_15",
+       "sky_tower_16",
+       "sky_tower_17",
+       "sky_tower_18",
+       "sky_landmark_antenna",
+       "sky_landmark_monolith"
+      ],
+      "hero_qualifying": [
+       "arcology_b",
+       "sky_tower_09",
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_tower_14",
+       "sky_landmark_antenna",
+       "sky_landmark_monolith"
+      ]
+     },
+     {
+      "forward_deg": 210.0,
+      "n_mega_in_cone": 13,
+      "n_qualifying": 13,
+      "n_hero_qualifying": 9,
+      "qualifying": [
+       "spire",
+       "sky_tower_06",
+       "sky_tower_07",
+       "sky_tower_08",
+       "sky_tower_09",
+       "sky_tower_10",
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_tower_13",
+       "sky_tower_14",
+       "sky_tower_15",
+       "sky_tower_16",
+       "sky_landmark_monolith"
+      ],
+      "hero_qualifying": [
+       "spire",
+       "sky_tower_06",
+       "sky_tower_07",
+       "sky_tower_08",
+       "sky_tower_09",
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_tower_14",
+       "sky_landmark_monolith"
+      ]
+     },
+     {
+      "forward_deg": 240.0,
+      "n_mega_in_cone": 12,
+      "n_qualifying": 12,
+      "n_hero_qualifying": 10,
+      "qualifying": [
+       "spire",
+       "sky_tower_04",
+       "sky_tower_05",
+       "sky_tower_06",
+       "sky_tower_07",
+       "sky_tower_08",
+       "sky_tower_09",
+       "sky_tower_10",
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_tower_13",
+       "sky_landmark_monolith"
+      ],
+      "hero_qualifying": [
+       "spire",
+       "sky_tower_04",
+       "sky_tower_05",
+       "sky_tower_06",
+       "sky_tower_07",
+       "sky_tower_08",
+       "sky_tower_09",
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_landmark_monolith"
+      ]
+     },
+     {
+      "forward_deg": 270.0,
+      "n_mega_in_cone": 11,
+      "n_qualifying": 11,
+      "n_hero_qualifying": 10,
+      "qualifying": [
+       "spire",
+       "sky_tower_02",
+       "sky_tower_03",
+       "sky_tower_04",
+       "sky_tower_05",
+       "sky_tower_06",
+       "sky_tower_07",
+       "sky_tower_08",
+       "sky_tower_09",
+       "sky_tower_10",
+       "sky_landmark_monolith"
+      ],
+      "hero_qualifying": [
+       "spire",
+       "sky_tower_02",
+       "sky_tower_03",
+       "sky_tower_04",
+       "sky_tower_05",
+       "sky_tower_06",
+       "sky_tower_07",
+       "sky_tower_08",
+       "sky_tower_09",
+       "sky_landmark_monolith"
+      ]
+     },
+     {
+      "forward_deg": 300.0,
+      "n_mega_in_cone": 12,
+      "n_qualifying": 12,
+      "n_hero_qualifying": 12,
+      "qualifying": [
+       "spire",
+       "arcology_a_1",
+       "sky_tower_00",
+       "sky_tower_01",
+       "sky_tower_02",
+       "sky_tower_03",
+       "sky_tower_04",
+       "sky_tower_05",
+       "sky_tower_06",
+       "sky_tower_07",
+       "sky_tower_08",
+       "sky_landmark_dome"
+      ],
+      "hero_qualifying": [
+       "spire",
+       "arcology_a_1",
+       "sky_tower_00",
+       "sky_tower_01",
+       "sky_tower_02",
+       "sky_tower_03",
+       "sky_tower_04",
+       "sky_tower_05",
+       "sky_tower_06",
+       "sky_tower_07",
+       "sky_tower_08",
+       "sky_landmark_dome"
+      ]
+     },
+     {
+      "forward_deg": 330.0,
+      "n_mega_in_cone": 12,
+      "n_qualifying": 11,
+      "n_hero_qualifying": 11,
+      "qualifying": [
+       "arcology_a_1",
+       "arcology_a_2",
+       "refinery",
+       "sky_tower_00",
+       "sky_tower_01",
+       "sky_tower_02",
+       "sky_tower_03",
+       "sky_tower_04",
+       "sky_tower_05",
+       "sky_tower_06",
+       "sky_landmark_dome"
+      ],
+      "hero_qualifying": [
+       "arcology_a_1",
+       "arcology_a_2",
+       "refinery",
+       "sky_tower_00",
+       "sky_tower_01",
+       "sky_tower_02",
+       "sky_tower_03",
+       "sky_tower_04",
+       "sky_tower_05",
+       "sky_tower_06",
+       "sky_landmark_dome"
+      ]
+     }
+    ],
+    "min_over_sectors": {
+     "n_qualifying": 11,
+     "n_hero_qualifying": 3
+    },
+    "n_mega_in_cone": 12,
+    "n_qualifying": 12,
+    "n_hero_qualifying": 12,
+    "qualifying": [
+     {
+      "id": "spire",
+      "asset": "mega_spire",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 761.5773,
+      "dist_near_m": 666.5854,
+      "az_deg": -113.1986,
+      "rel_az_deg": -53.1986,
+      "width_deg": 14.3303,
+      "top_m": 2608.5,
+      "top_deg": 73.7066,
+      "top_near_deg": 75.6494,
+      "in_cone": true,
+      "cone_overlap_deg": 13.966,
+      "qualifies": true
+     },
+     {
+      "id": "arcology_a_1",
+      "asset": "mega_arcology_a",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 787.9086,
+      "dist_near_m": 620.5753,
+      "az_deg": -23.9625,
+      "rel_az_deg": 36.0375,
+      "width_deg": 33.5692,
+      "top_m": 521.4,
+      "top_deg": 33.3427,
+      "top_near_deg": 39.8738,
+      "in_cone": true,
+      "cone_overlap_deg": 33.5692,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_00",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 811.704,
+      "dist_near_m": 765.2794,
+      "az_deg": -20.0,
+      "rel_az_deg": 40.0,
+      "width_deg": 6.5624,
+      "top_m": 419.5,
+      "top_deg": 27.1632,
+      "top_near_deg": 28.5571,
+      "in_cone": true,
+      "cone_overlap_deg": 6.5624,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_01",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 818.1455,
+      "dist_near_m": 776.9112,
+      "az_deg": -30.0,
+      "rel_az_deg": 30.0,
+      "width_deg": 5.7835,
+      "top_m": 415.784,
+      "top_deg": 26.7726,
+      "top_near_deg": 27.9823,
+      "in_cone": true,
+      "cone_overlap_deg": 5.7835,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_02",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 824.0215,
+      "dist_near_m": 783.6728,
+      "az_deg": -40.0,
+      "rel_az_deg": 20.0,
+      "width_deg": 5.6338,
+      "top_m": 416.14,
+      "top_deg": 26.6278,
+      "top_near_deg": 27.7975,
+      "in_cone": true,
+      "cone_overlap_deg": 5.6338,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_03",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 835.6352,
+      "dist_near_m": 818.2445,
+      "az_deg": -50.0799,
+      "rel_az_deg": 9.9201,
+      "width_deg": 2.3919,
+      "top_m": 418.0,
+      "top_deg": 26.4103,
+      "top_near_deg": 26.8934,
+      "in_cone": true,
+      "cone_overlap_deg": 2.3919,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_04",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 841.0795,
+      "dist_near_m": 755.3498,
+      "az_deg": -70.0083,
+      "rel_az_deg": -10.0083,
+      "width_deg": 11.7023,
+      "top_m": 334.2,
+      "top_deg": 21.4935,
+      "top_near_deg": 23.6761,
+      "in_cone": true,
+      "cone_overlap_deg": 11.7023,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_05",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 811.1348,
+      "dist_near_m": 770.6854,
+      "az_deg": -80.0,
+      "rel_az_deg": -20.0,
+      "width_deg": 5.7161,
+      "top_m": 360.095,
+      "top_deg": 23.7611,
+      "top_near_deg": 24.8605,
+      "in_cone": true,
+      "cone_overlap_deg": 5.7161,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_06",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 830.2677,
+      "dist_near_m": 789.1035,
+      "az_deg": -90.0,
+      "rel_az_deg": -30.0,
+      "width_deg": 5.6767,
+      "top_m": 364.5,
+      "top_deg": 23.5284,
+      "top_near_deg": 24.6132,
+      "in_cone": true,
+      "cone_overlap_deg": 5.6767,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_07",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 813.0925,
+      "dist_near_m": 788.0656,
+      "az_deg": -99.8567,
+      "rel_az_deg": -39.8567,
+      "width_deg": 3.5256,
+      "top_m": 377.0,
+      "top_deg": 24.7011,
+      "top_near_deg": 25.3881,
+      "in_cone": true,
+      "cone_overlap_deg": 3.5256,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_08",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 818.7923,
+      "dist_near_m": 780.6496,
+      "az_deg": -110.0,
+      "rel_az_deg": -50.0,
+      "width_deg": 5.3432,
+      "top_m": 316.13,
+      "top_deg": 20.9283,
+      "top_near_deg": 21.8564,
+      "in_cone": true,
+      "cone_overlap_deg": 5.3432,
+      "qualifies": true
+     },
+     {
+      "id": "sky_landmark_dome",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 820.0,
+      "dist_near_m": 642.4765,
+      "az_deg": 0.0,
+      "rel_az_deg": 60.0,
+      "width_deg": 30.8922,
+      "top_m": 167.4275,
+      "top_deg": 11.3387,
+      "top_near_deg": 14.3554,
+      "in_cone": true,
+      "cone_overlap_deg": 15.4461,
+      "qualifies": true
+     }
+    ],
+    "hero_qualifying": [
+     "spire",
+     "arcology_a_1",
+     "sky_tower_00",
+     "sky_tower_01",
+     "sky_tower_02",
+     "sky_tower_03",
+     "sky_tower_04",
+     "sky_tower_05",
+     "sky_tower_06",
+     "sky_tower_07",
+     "sky_tower_08",
+     "sky_landmark_dome"
+    ],
+    "structures_in_cone": [
+     {
+      "id": "spire",
+      "asset": "mega_spire",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 761.5773,
+      "dist_near_m": 666.5854,
+      "az_deg": -113.1986,
+      "rel_az_deg": -53.1986,
+      "width_deg": 14.3303,
+      "top_m": 2608.5,
+      "top_deg": 73.7066,
+      "top_near_deg": 75.6494,
+      "in_cone": true,
+      "cone_overlap_deg": 13.966,
+      "qualifies": true
+     },
+     {
+      "id": "arcology_a_1",
+      "asset": "mega_arcology_a",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 787.9086,
+      "dist_near_m": 620.5753,
+      "az_deg": -23.9625,
+      "rel_az_deg": 36.0375,
+      "width_deg": 33.5692,
+      "top_m": 521.4,
+      "top_deg": 33.3427,
+      "top_near_deg": 39.8738,
+      "in_cone": true,
+      "cone_overlap_deg": 33.5692,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_00",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 811.704,
+      "dist_near_m": 765.2794,
+      "az_deg": -20.0,
+      "rel_az_deg": 40.0,
+      "width_deg": 6.5624,
+      "top_m": 419.5,
+      "top_deg": 27.1632,
+      "top_near_deg": 28.5571,
+      "in_cone": true,
+      "cone_overlap_deg": 6.5624,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_01",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 818.1455,
+      "dist_near_m": 776.9112,
+      "az_deg": -30.0,
+      "rel_az_deg": 30.0,
+      "width_deg": 5.7835,
+      "top_m": 415.784,
+      "top_deg": 26.7726,
+      "top_near_deg": 27.9823,
+      "in_cone": true,
+      "cone_overlap_deg": 5.7835,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_02",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 824.0215,
+      "dist_near_m": 783.6728,
+      "az_deg": -40.0,
+      "rel_az_deg": 20.0,
+      "width_deg": 5.6338,
+      "top_m": 416.14,
+      "top_deg": 26.6278,
+      "top_near_deg": 27.7975,
+      "in_cone": true,
+      "cone_overlap_deg": 5.6338,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_03",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 835.6352,
+      "dist_near_m": 818.2445,
+      "az_deg": -50.0799,
+      "rel_az_deg": 9.9201,
+      "width_deg": 2.3919,
+      "top_m": 418.0,
+      "top_deg": 26.4103,
+      "top_near_deg": 26.8934,
+      "in_cone": true,
+      "cone_overlap_deg": 2.3919,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_04",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 841.0795,
+      "dist_near_m": 755.3498,
+      "az_deg": -70.0083,
+      "rel_az_deg": -10.0083,
+      "width_deg": 11.7023,
+      "top_m": 334.2,
+      "top_deg": 21.4935,
+      "top_near_deg": 23.6761,
+      "in_cone": true,
+      "cone_overlap_deg": 11.7023,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_05",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 811.1348,
+      "dist_near_m": 770.6854,
+      "az_deg": -80.0,
+      "rel_az_deg": -20.0,
+      "width_deg": 5.7161,
+      "top_m": 360.095,
+      "top_deg": 23.7611,
+      "top_near_deg": 24.8605,
+      "in_cone": true,
+      "cone_overlap_deg": 5.7161,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_06",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 830.2677,
+      "dist_near_m": 789.1035,
+      "az_deg": -90.0,
+      "rel_az_deg": -30.0,
+      "width_deg": 5.6767,
+      "top_m": 364.5,
+      "top_deg": 23.5284,
+      "top_near_deg": 24.6132,
+      "in_cone": true,
+      "cone_overlap_deg": 5.6767,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_07",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 813.0925,
+      "dist_near_m": 788.0656,
+      "az_deg": -99.8567,
+      "rel_az_deg": -39.8567,
+      "width_deg": 3.5256,
+      "top_m": 377.0,
+      "top_deg": 24.7011,
+      "top_near_deg": 25.3881,
+      "in_cone": true,
+      "cone_overlap_deg": 3.5256,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_08",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 818.7923,
+      "dist_near_m": 780.6496,
+      "az_deg": -110.0,
+      "rel_az_deg": -50.0,
+      "width_deg": 5.3432,
+      "top_m": 316.13,
+      "top_deg": 20.9283,
+      "top_near_deg": 21.8564,
+      "in_cone": true,
+      "cone_overlap_deg": 5.3432,
+      "qualifies": true
+     },
+     {
+      "id": "sky_landmark_dome",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 820.0,
+      "dist_near_m": 642.4765,
+      "az_deg": 0.0,
+      "rel_az_deg": 60.0,
+      "width_deg": 30.8922,
+      "top_m": 167.4275,
+      "top_deg": 11.3387,
+      "top_near_deg": 14.3554,
+      "in_cone": true,
+      "cone_overlap_deg": 15.4461,
+      "qualifies": true
+     }
+    ],
+    "props_in_cone": [
+     {
+      "id": "billboard_a_00",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 315.7,
+      "dist_near_m": 311.9,
+      "az_deg": -0.0,
+      "rel_az_deg": 60.0,
+      "width_deg": 14.7788,
+      "top_m": 65.0,
+      "top_deg": 11.1109,
+      "top_near_deg": 11.2428,
+      "in_cone": true,
+      "cone_overlap_deg": 7.3894,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_a_05",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 315.7,
+      "dist_near_m": 312.014,
+      "az_deg": -60.0,
+      "rel_az_deg": 0.0,
+      "width_deg": 14.3349,
+      "top_m": 63.05,
+      "top_deg": 10.7697,
+      "top_near_deg": 10.8939,
+      "in_cone": true,
+      "cone_overlap_deg": 14.3349,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_b_03",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 402.125,
+      "dist_near_m": 398.6215,
+      "az_deg": -60.0,
+      "rel_az_deg": -0.0,
+      "width_deg": 5.0255,
+      "top_m": 97.216,
+      "top_deg": 13.1863,
+      "top_near_deg": 13.2981,
+      "in_cone": true,
+      "cone_overlap_deg": 5.0255,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_c_01",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 456.575,
+      "dist_near_m": 452.2025,
+      "az_deg": -80.0,
+      "rel_az_deg": -20.0,
+      "width_deg": 16.0117,
+      "top_m": 75.472,
+      "top_deg": 9.0193,
+      "top_near_deg": 9.1051,
+      "in_cone": true,
+      "cone_overlap_deg": 16.0117,
+      "qualifies": true
+     },
+     {
+      "id": "neon_arch_03",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 300.0,
+      "dist_near_m": 294.802,
+      "az_deg": -45.0,
+      "rel_az_deg": 15.0,
+      "width_deg": 14.6335,
+      "top_m": 59.325,
+      "top_deg": 10.6335,
+      "top_near_deg": 10.8166,
+      "in_cone": true,
+      "cone_overlap_deg": 14.6335,
+      "qualifies": true
+     },
+     {
+      "id": "airship_a_1",
+      "asset": "mega_airships",
+      "role": "airship",
+      "hero": false,
+      "counted": false,
+      "dist_m": 436.8066,
+      "dist_near_m": 398.0566,
+      "az_deg": -74.0546,
+      "rel_az_deg": -14.0546,
+      "width_deg": 24.3827,
+      "top_m": 288.75,
+      "top_deg": 33.1919,
+      "top_near_deg": 35.6732,
+      "in_cone": true,
+      "cone_overlap_deg": 24.3827,
+      "qualifies": true
+     }
+    ],
+    "pass_": true
+   },
+   "SITE_N": {
+    "viewpoint": {
+     "name": "SITE_N",
+     "x": 0.0,
+     "z": -175.0,
+     "eye_y": 3.0,
+     "forward_xz": [
+      0.0,
+      -1.0
+     ],
+     "forward_deg": -90.0,
+     "forward_source": "SITES[0] N (0,-175), facing outward (north, -Z)",
+     "mode": "fixed"
+    },
+    "forward_used_deg": -90.0,
+    "sector_mode": false,
+    "n_mega_in_cone": 9,
+    "n_qualifying": 9,
+    "n_hero_qualifying": 9,
+    "qualifying": [
+     {
+      "id": "spire",
+      "asset": "mega_spire",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 604.6693,
+      "dist_near_m": 509.9445,
+      "az_deg": -119.7449,
+      "rel_az_deg": -29.7449,
+      "width_deg": 18.0717,
+      "top_m": 2608.5,
+      "top_deg": 76.9344,
+      "top_near_deg": 78.9261,
+      "in_cone": true,
+      "cone_overlap_deg": 18.0717,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_03",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 710.3537,
+      "dist_near_m": 692.9369,
+      "az_deg": -40.9838,
+      "rel_az_deg": 49.0162,
+      "width_deg": 2.8146,
+      "top_m": 418.0,
+      "top_deg": 30.2942,
+      "top_near_deg": 30.9174,
+      "in_cone": true,
+      "cone_overlap_deg": 2.8146,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_04",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 679.2647,
+      "dist_near_m": 593.5404,
+      "az_deg": -64.9551,
+      "rel_az_deg": 25.0449,
+      "width_deg": 14.5022,
+      "top_m": 334.2,
+      "top_deg": 25.9932,
+      "top_near_deg": 29.1618,
+      "in_cone": true,
+      "cone_overlap_deg": 14.5022,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_05",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 639.5158,
+      "dist_near_m": 599.0706,
+      "az_deg": -77.2764,
+      "rel_az_deg": 12.7236,
+      "width_deg": 7.2521,
+      "top_m": 360.095,
+      "top_deg": 29.1783,
+      "top_near_deg": 30.7984,
+      "in_cone": true,
+      "cone_overlap_deg": 7.2521,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_06",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 655.2677,
+      "dist_near_m": 614.1035,
+      "az_deg": -90.0,
+      "rel_az_deg": 0.0,
+      "width_deg": 7.1892,
+      "top_m": 364.5,
+      "top_deg": 28.8848,
+      "top_near_deg": 30.4837,
+      "in_cone": true,
+      "cone_overlap_deg": 7.1892,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_07",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 641.3756,
+      "dist_near_m": 616.3476,
+      "az_deg": -102.5338,
+      "rel_az_deg": -12.5338,
+      "width_deg": 4.4713,
+      "top_m": 377.0,
+      "top_deg": 30.2474,
+      "top_near_deg": 31.2494,
+      "in_cone": true,
+      "cone_overlap_deg": 4.4713,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_08",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 657.0778,
+      "dist_near_m": 618.9429,
+      "az_deg": -115.2263,
+      "rel_az_deg": -25.2263,
+      "width_deg": 6.6611,
+      "top_m": 316.13,
+      "top_deg": 25.4801,
+      "top_near_deg": 26.8354,
+      "in_cone": true,
+      "cone_overlap_deg": 6.6611,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_09",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 712.8214,
+      "dist_near_m": 673.3399,
+      "az_deg": -139.0796,
+      "rel_az_deg": -49.0796,
+      "width_deg": 6.3669,
+      "top_m": 366.22,
+      "top_deg": 27.0012,
+      "top_near_deg": 28.3438,
+      "in_cone": true,
+      "cone_overlap_deg": 6.3669,
+      "qualifies": true
+     },
+     {
+      "id": "sky_landmark_monolith",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 674.1481,
+      "dist_near_m": 596.5213,
+      "az_deg": -127.4577,
+      "rel_az_deg": -37.4577,
+      "width_deg": 13.155,
+      "top_m": 428.2,
+      "top_deg": 32.2405,
+      "top_near_deg": 35.4812,
+      "in_cone": true,
+      "cone_overlap_deg": 13.155,
+      "qualifies": true
+     }
+    ],
+    "hero_qualifying": [
+     "spire",
+     "sky_tower_03",
+     "sky_tower_04",
+     "sky_tower_05",
+     "sky_tower_06",
+     "sky_tower_07",
+     "sky_tower_08",
+     "sky_tower_09",
+     "sky_landmark_monolith"
+    ],
+    "structures_in_cone": [
+     {
+      "id": "spire",
+      "asset": "mega_spire",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 604.6693,
+      "dist_near_m": 509.9445,
+      "az_deg": -119.7449,
+      "rel_az_deg": -29.7449,
+      "width_deg": 18.0717,
+      "top_m": 2608.5,
+      "top_deg": 76.9344,
+      "top_near_deg": 78.9261,
+      "in_cone": true,
+      "cone_overlap_deg": 18.0717,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_03",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 710.3537,
+      "dist_near_m": 692.9369,
+      "az_deg": -40.9838,
+      "rel_az_deg": 49.0162,
+      "width_deg": 2.8146,
+      "top_m": 418.0,
+      "top_deg": 30.2942,
+      "top_near_deg": 30.9174,
+      "in_cone": true,
+      "cone_overlap_deg": 2.8146,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_04",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 679.2647,
+      "dist_near_m": 593.5404,
+      "az_deg": -64.9551,
+      "rel_az_deg": 25.0449,
+      "width_deg": 14.5022,
+      "top_m": 334.2,
+      "top_deg": 25.9932,
+      "top_near_deg": 29.1618,
+      "in_cone": true,
+      "cone_overlap_deg": 14.5022,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_05",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 639.5158,
+      "dist_near_m": 599.0706,
+      "az_deg": -77.2764,
+      "rel_az_deg": 12.7236,
+      "width_deg": 7.2521,
+      "top_m": 360.095,
+      "top_deg": 29.1783,
+      "top_near_deg": 30.7984,
+      "in_cone": true,
+      "cone_overlap_deg": 7.2521,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_06",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 655.2677,
+      "dist_near_m": 614.1035,
+      "az_deg": -90.0,
+      "rel_az_deg": 0.0,
+      "width_deg": 7.1892,
+      "top_m": 364.5,
+      "top_deg": 28.8848,
+      "top_near_deg": 30.4837,
+      "in_cone": true,
+      "cone_overlap_deg": 7.1892,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_07",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 641.3756,
+      "dist_near_m": 616.3476,
+      "az_deg": -102.5338,
+      "rel_az_deg": -12.5338,
+      "width_deg": 4.4713,
+      "top_m": 377.0,
+      "top_deg": 30.2474,
+      "top_near_deg": 31.2494,
+      "in_cone": true,
+      "cone_overlap_deg": 4.4713,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_08",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 657.0778,
+      "dist_near_m": 618.9429,
+      "az_deg": -115.2263,
+      "rel_az_deg": -25.2263,
+      "width_deg": 6.6611,
+      "top_m": 316.13,
+      "top_deg": 25.4801,
+      "top_near_deg": 26.8354,
+      "in_cone": true,
+      "cone_overlap_deg": 6.6611,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_09",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 712.8214,
+      "dist_near_m": 673.3399,
+      "az_deg": -139.0796,
+      "rel_az_deg": -49.0796,
+      "width_deg": 6.3669,
+      "top_m": 366.22,
+      "top_deg": 27.0012,
+      "top_near_deg": 28.3438,
+      "in_cone": true,
+      "cone_overlap_deg": 6.3669,
+      "qualifies": true
+     },
+     {
+      "id": "sky_landmark_monolith",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 674.1481,
+      "dist_near_m": 596.5213,
+      "az_deg": -127.4577,
+      "rel_az_deg": -37.4577,
+      "width_deg": 13.155,
+      "top_m": 428.2,
+      "top_deg": 32.2405,
+      "top_near_deg": 35.4812,
+      "in_cone": true,
+      "cone_overlap_deg": 13.155,
+      "qualifies": true
+     }
+    ],
+    "props_in_cone": [
+     {
+      "id": "billboard_a_04",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 186.0108,
+      "dist_near_m": 166.5114,
+      "az_deg": -148.0604,
+      "rel_az_deg": -58.0604,
+      "width_deg": 23.8426,
+      "top_m": 67.6,
+      "top_deg": 19.1517,
+      "top_near_deg": 21.2043,
+      "in_cone": true,
+      "cone_overlap_deg": 14.8759,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_a_05",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 186.0108,
+      "dist_near_m": 167.5608,
+      "az_deg": -31.9396,
+      "rel_az_deg": 58.0604,
+      "width_deg": 22.2592,
+      "top_m": 63.05,
+      "top_deg": 17.8917,
+      "top_near_deg": 19.7165,
+      "in_cone": true,
+      "cone_overlap_deg": 13.9563,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_b_03",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 265.4089,
+      "dist_near_m": 256.7939,
+      "az_deg": -40.7506,
+      "rel_az_deg": 49.2494,
+      "width_deg": 7.6185,
+      "top_m": 97.216,
+      "top_deg": 19.5441,
+      "top_near_deg": 20.1478,
+      "in_cone": true,
+      "cone_overlap_deg": 7.6185,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_c_01",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 285.8535,
+      "dist_near_m": 279.8611,
+      "az_deg": -73.8975,
+      "rel_az_deg": 16.1025,
+      "width_deg": 25.3318,
+      "top_m": 75.472,
+      "top_deg": 14.2264,
+      "top_near_deg": 14.5182,
+      "in_cone": true,
+      "cone_overlap_deg": 25.3318,
+      "qualifies": true
+     },
+     {
+      "id": "light_pylon_08",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 138.5741,
+      "dist_near_m": 121.3463,
+      "az_deg": -124.0779,
+      "rel_az_deg": -34.0779,
+      "width_deg": 14.4705,
+      "top_m": 55.12,
+      "top_deg": 20.6121,
+      "top_near_deg": 23.2442,
+      "in_cone": true,
+      "cone_overlap_deg": 14.4705,
+      "qualifies": true
+     },
+     {
+      "id": "airship_a_1",
+      "asset": "mega_airships",
+      "role": "airship",
+      "hero": false,
+      "counted": false,
+      "dist_m": 272.8095,
+      "dist_near_m": 229.7899,
+      "az_deg": -63.9046,
+      "rel_az_deg": 26.0954,
+      "width_deg": 39.6338,
+      "top_m": 288.75,
+      "top_deg": 46.3272,
+      "top_near_deg": 51.195,
+      "in_cone": true,
+      "cone_overlap_deg": 39.6338,
+      "qualifies": true
+     }
+    ],
+    "pass_": true
+   },
+   "SITE_E": {
+    "viewpoint": {
+     "name": "SITE_E",
+     "x": 175.0,
+     "z": 0.0,
+     "eye_y": 3.0,
+     "forward_xz": [
+      1.0,
+      0.0
+     ],
+     "forward_deg": 0.0,
+     "forward_source": "SITES[1] E (175,0), facing outward (east, +X)",
+     "mode": "fixed"
+    },
+    "forward_used_deg": 0.0,
+    "sector_mode": false,
+    "n_mega_in_cone": 10,
+    "n_qualifying": 10,
+    "n_hero_qualifying": 7,
+    "qualifying": [
+     {
+      "id": "arcology_a_1",
+      "asset": "mega_arcology_a",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 632.0008,
+      "dist_near_m": 460.6583,
+      "az_deg": -30.4196,
+      "rel_az_deg": -30.4196,
+      "width_deg": 43.4224,
+      "top_m": 521.4,
+      "top_deg": 39.3604,
+      "top_near_deg": 48.3752,
+      "in_cone": true,
+      "cone_overlap_deg": 43.4224,
+      "qualifies": true
+     },
+     {
+      "id": "arcology_a_2",
+      "asset": "mega_arcology_a",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 840.0149,
+      "dist_near_m": 718.5028,
+      "az_deg": 16.6012,
+      "rel_az_deg": 16.6012,
+      "width_deg": 21.18,
+      "top_m": 375.408,
+      "top_deg": 23.9094,
+      "top_near_deg": 27.3982,
+      "in_cone": true,
+      "cone_overlap_deg": 21.18,
+      "qualifies": true
+     },
+     {
+      "id": "refinery",
+      "asset": "mega_refinery",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 380.2959,
+      "dist_near_m": 246.7975,
+      "az_deg": 24.8804,
+      "rel_az_deg": 24.8804,
+      "width_deg": 67.558,
+      "top_m": 267.8,
+      "top_deg": 34.8495,
+      "top_near_deg": 47.0153,
+      "in_cone": true,
+      "cone_overlap_deg": 67.558,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_00",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 650.0194,
+      "dist_near_m": 603.6068,
+      "az_deg": -25.2833,
+      "rel_az_deg": -25.2833,
+      "width_deg": 8.1981,
+      "top_m": 419.5,
+      "top_deg": 32.6497,
+      "top_near_deg": 34.6064,
+      "in_cone": true,
+      "cone_overlap_deg": 8.1981,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_01",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 672.3094,
+      "dist_near_m": 631.0751,
+      "az_deg": -37.4782,
+      "rel_az_deg": -37.4782,
+      "width_deg": 7.0352,
+      "top_m": 415.784,
+      "top_deg": 31.5491,
+      "top_near_deg": 33.1886,
+      "in_cone": true,
+      "cone_overlap_deg": 7.0352,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_02",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 699.0733,
+      "dist_near_m": 658.6812,
+      "az_deg": -49.2597,
+      "rel_az_deg": -49.2597,
+      "width_deg": 6.6438,
+      "top_m": 416.14,
+      "top_deg": 30.5823,
+      "top_near_deg": 32.0969,
+      "in_cone": true,
+      "cone_overlap_deg": 6.6438,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_25",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 707.9177,
+      "dist_near_m": 671.6629,
+      "az_deg": 49.143,
+      "rel_az_deg": 49.143,
+      "width_deg": 5.8867,
+      "top_m": 204.5,
+      "top_deg": 15.8883,
+      "top_near_deg": 16.6993,
+      "in_cone": true,
+      "cone_overlap_deg": 5.8867,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_26",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 656.0875,
+      "dist_near_m": 596.7767,
+      "az_deg": 38.4034,
+      "rel_az_deg": 38.4034,
+      "width_deg": 10.4014,
+      "top_m": 227.9,
+      "top_deg": 18.9212,
+      "top_near_deg": 20.6493,
+      "in_cone": true,
+      "cone_overlap_deg": 10.4014,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_27",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 662.5084,
+      "dist_near_m": 595.6903,
+      "az_deg": 24.7852,
+      "rel_az_deg": 24.7852,
+      "width_deg": 11.5761,
+      "top_m": 139.2,
+      "top_deg": 11.6171,
+      "top_near_deg": 12.8789,
+      "in_cone": true,
+      "cone_overlap_deg": 11.5761,
+      "qualifies": true
+     },
+     {
+      "id": "sky_landmark_dome",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 645.0,
+      "dist_near_m": 467.4765,
+      "az_deg": 0.0,
+      "rel_az_deg": 0.0,
+      "width_deg": 41.5884,
+      "top_m": 167.4275,
+      "top_deg": 14.3016,
+      "top_near_deg": 19.3785,
+      "in_cone": true,
+      "cone_overlap_deg": 41.5884,
+      "qualifies": true
+     }
+    ],
+    "hero_qualifying": [
+     "arcology_a_1",
+     "arcology_a_2",
+     "refinery",
+     "sky_tower_00",
+     "sky_tower_01",
+     "sky_tower_02",
+     "sky_landmark_dome"
+    ],
+    "structures_in_cone": [
+     {
+      "id": "arcology_a_1",
+      "asset": "mega_arcology_a",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 632.0008,
+      "dist_near_m": 460.6583,
+      "az_deg": -30.4196,
+      "rel_az_deg": -30.4196,
+      "width_deg": 43.4224,
+      "top_m": 521.4,
+      "top_deg": 39.3604,
+      "top_near_deg": 48.3752,
+      "in_cone": true,
+      "cone_overlap_deg": 43.4224,
+      "qualifies": true
+     },
+     {
+      "id": "arcology_a_2",
+      "asset": "mega_arcology_a",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 840.0149,
+      "dist_near_m": 718.5028,
+      "az_deg": 16.6012,
+      "rel_az_deg": 16.6012,
+      "width_deg": 21.18,
+      "top_m": 375.408,
+      "top_deg": 23.9094,
+      "top_near_deg": 27.3982,
+      "in_cone": true,
+      "cone_overlap_deg": 21.18,
+      "qualifies": true
+     },
+     {
+      "id": "refinery",
+      "asset": "mega_refinery",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 380.2959,
+      "dist_near_m": 246.7975,
+      "az_deg": 24.8804,
+      "rel_az_deg": 24.8804,
+      "width_deg": 67.558,
+      "top_m": 267.8,
+      "top_deg": 34.8495,
+      "top_near_deg": 47.0153,
+      "in_cone": true,
+      "cone_overlap_deg": 67.558,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_00",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 650.0194,
+      "dist_near_m": 603.6068,
+      "az_deg": -25.2833,
+      "rel_az_deg": -25.2833,
+      "width_deg": 8.1981,
+      "top_m": 419.5,
+      "top_deg": 32.6497,
+      "top_near_deg": 34.6064,
+      "in_cone": true,
+      "cone_overlap_deg": 8.1981,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_01",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 672.3094,
+      "dist_near_m": 631.0751,
+      "az_deg": -37.4782,
+      "rel_az_deg": -37.4782,
+      "width_deg": 7.0352,
+      "top_m": 415.784,
+      "top_deg": 31.5491,
+      "top_near_deg": 33.1886,
+      "in_cone": true,
+      "cone_overlap_deg": 7.0352,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_02",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 699.0733,
+      "dist_near_m": 658.6812,
+      "az_deg": -49.2597,
+      "rel_az_deg": -49.2597,
+      "width_deg": 6.6438,
+      "top_m": 416.14,
+      "top_deg": 30.5823,
+      "top_near_deg": 32.0969,
+      "in_cone": true,
+      "cone_overlap_deg": 6.6438,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_25",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 707.9177,
+      "dist_near_m": 671.6629,
+      "az_deg": 49.143,
+      "rel_az_deg": 49.143,
+      "width_deg": 5.8867,
+      "top_m": 204.5,
+      "top_deg": 15.8883,
+      "top_near_deg": 16.6993,
+      "in_cone": true,
+      "cone_overlap_deg": 5.8867,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_26",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 656.0875,
+      "dist_near_m": 596.7767,
+      "az_deg": 38.4034,
+      "rel_az_deg": 38.4034,
+      "width_deg": 10.4014,
+      "top_m": 227.9,
+      "top_deg": 18.9212,
+      "top_near_deg": 20.6493,
+      "in_cone": true,
+      "cone_overlap_deg": 10.4014,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_27",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 662.5084,
+      "dist_near_m": 595.6903,
+      "az_deg": 24.7852,
+      "rel_az_deg": 24.7852,
+      "width_deg": 11.5761,
+      "top_m": 139.2,
+      "top_deg": 11.6171,
+      "top_near_deg": 12.8789,
+      "in_cone": true,
+      "cone_overlap_deg": 11.5761,
+      "qualifies": true
+     },
+     {
+      "id": "sky_landmark_dome",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 645.0,
+      "dist_near_m": 467.4765,
+      "az_deg": 0.0,
+      "rel_az_deg": 0.0,
+      "width_deg": 41.5884,
+      "top_m": 167.4275,
+      "top_deg": 14.3016,
+      "top_near_deg": 19.3785,
+      "in_cone": true,
+      "cone_overlap_deg": 41.5884,
+      "qualifies": true
+     }
+    ],
+    "props_in_cone": [
+     {
+      "id": "maglev_station_0",
+      "asset": "mega_maglev",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 208.858,
+      "dist_near_m": 178.0716,
+      "az_deg": 54.768,
+      "rel_az_deg": 54.768,
+      "width_deg": 25.8232,
+      "top_m": 43.56,
+      "top_deg": 10.99,
+      "top_near_deg": 12.8316,
+      "in_cone": true,
+      "cone_overlap_deg": 18.3629,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_a_00",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 140.7,
+      "dist_near_m": 136.9,
+      "az_deg": -0.0,
+      "rel_az_deg": -0.0,
+      "width_deg": 32.9218,
+      "top_m": 65.0,
+      "top_deg": 23.7809,
+      "top_near_deg": 24.3651,
+      "in_cone": true,
+      "cone_overlap_deg": 32.9218,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_b_00",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 265.4089,
+      "dist_near_m": 256.215,
+      "az_deg": 49.2494,
+      "rel_az_deg": 49.2494,
+      "width_deg": 8.161,
+      "top_m": 104.16,
+      "top_deg": 20.8642,
+      "top_near_deg": 21.5453,
+      "in_cone": true,
+      "cone_overlap_deg": 8.161,
+      "qualifies": true
+     },
+     {
+      "id": "light_pylon_00",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 138.5741,
+      "dist_near_m": 123.9038,
+      "az_deg": 34.0779,
+      "rel_az_deg": 34.0779,
+      "width_deg": 12.2919,
+      "top_m": 46.8,
+      "top_deg": 17.5405,
+      "top_near_deg": 19.4685,
+      "in_cone": true,
+      "cone_overlap_deg": 12.2919,
+      "qualifies": true
+     },
+     {
+      "id": "airship_b_1",
+      "asset": "mega_airships",
+      "role": "airship",
+      "hero": false,
+      "counted": false,
+      "dist_m": 409.176,
+      "dist_near_m": 378.9091,
+      "az_deg": 51.4495,
+      "rel_az_deg": 51.4495,
+      "width_deg": 14.2664,
+      "top_m": 208.2137,
+      "top_deg": 26.6351,
+      "top_near_deg": 28.4396,
+      "in_cone": true,
+      "cone_overlap_deg": 14.2664,
+      "qualifies": true
+     }
+    ],
+    "pass_": true
+   },
+   "SITE_S": {
+    "viewpoint": {
+     "name": "SITE_S",
+     "x": 0.0,
+     "z": 175.0,
+     "eye_y": 3.0,
+     "forward_xz": [
+      0.0,
+      1.0
+     ],
+     "forward_deg": 90.0,
+     "forward_source": "SITES[2] S (0,175), facing outward (south, +Z)",
+     "mode": "fixed"
+    },
+    "forward_used_deg": 90.0,
+    "sector_mode": false,
+    "n_mega_in_cone": 9,
+    "n_qualifying": 9,
+    "n_hero_qualifying": 2,
+    "qualifying": [
+     {
+      "id": "gate",
+      "asset": "mega_gate",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 384.6102,
+      "dist_near_m": 345.7465,
+      "az_deg": 63.7681,
+      "rel_az_deg": -26.2319,
+      "width_deg": 30.2493,
+      "top_m": 254.475,
+      "top_deg": 33.1784,
+      "top_near_deg": 36.0299,
+      "in_cone": true,
+      "cone_overlap_deg": 30.2493,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_18",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 709.1476,
+      "dist_near_m": 692.1875,
+      "az_deg": 139.1822,
+      "rel_az_deg": 49.1822,
+      "width_deg": 2.7459,
+      "top_m": 275.0,
+      "top_deg": 20.9848,
+      "top_near_deg": 21.4527,
+      "in_cone": true,
+      "cone_overlap_deg": 2.7459,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_19",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 669.793,
+      "dist_near_m": 596.7292,
+      "az_deg": 114.8537,
+      "rel_az_deg": 24.8537,
+      "width_deg": 12.5234,
+      "top_m": 219.2,
+      "top_deg": 17.8894,
+      "top_near_deg": 19.9159,
+      "in_cone": true,
+      "cone_overlap_deg": 12.5234,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_20",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 650.4882,
+      "dist_near_m": 604.848,
+      "az_deg": 102.6776,
+      "rel_az_deg": 12.6776,
+      "width_deg": 8.0468,
+      "top_m": 269.5,
+      "top_deg": 22.2785,
+      "top_near_deg": 23.7786,
+      "in_cone": true,
+      "cone_overlap_deg": 8.0468,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_21",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 641.183,
+      "dist_near_m": 601.5721,
+      "az_deg": 90.0,
+      "rel_az_deg": 0.0,
+      "width_deg": 7.0702,
+      "top_m": 194.005,
+      "top_deg": 16.5885,
+      "top_near_deg": 17.6151,
+      "in_cone": true,
+      "cone_overlap_deg": 7.0702,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_22",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 643.3092,
+      "dist_near_m": 598.1042,
+      "az_deg": 77.2925,
+      "rel_az_deg": -12.7075,
+      "width_deg": 8.059,
+      "top_m": 244.5,
+      "top_deg": 20.5763,
+      "top_near_deg": 21.9877,
+      "in_cone": true,
+      "cone_overlap_deg": 8.059,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_23",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 670.9759,
+      "dist_near_m": 650.5515,
+      "az_deg": 64.9112,
+      "rel_az_deg": -25.0888,
+      "width_deg": 3.4895,
+      "top_m": 233.0,
+      "top_deg": 18.9209,
+      "top_near_deg": 19.4709,
+      "in_cone": true,
+      "cone_overlap_deg": 3.4895,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_24",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 689.2794,
+      "dist_near_m": 613.4719,
+      "az_deg": 40.6574,
+      "rel_az_deg": -49.3426,
+      "width_deg": 12.6559,
+      "top_m": 184.2,
+      "top_deg": 14.7288,
+      "top_near_deg": 16.4555,
+      "in_cone": true,
+      "cone_overlap_deg": 12.6559,
+      "qualifies": true
+     },
+     {
+      "id": "sky_landmark_antenna",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 674.1481,
+      "dist_near_m": 600.2593,
+      "az_deg": 127.4577,
+      "rel_az_deg": 37.4577,
+      "width_deg": 12.5846,
+      "top_m": 422.2,
+      "top_deg": 31.8743,
+      "top_near_deg": 34.9291,
+      "in_cone": true,
+      "cone_overlap_deg": 12.5846,
+      "qualifies": true
+     }
+    ],
+    "hero_qualifying": [
+     "gate",
+     "sky_landmark_antenna"
+    ],
+    "structures_in_cone": [
+     {
+      "id": "gate",
+      "asset": "mega_gate",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 384.6102,
+      "dist_near_m": 345.7465,
+      "az_deg": 63.7681,
+      "rel_az_deg": -26.2319,
+      "width_deg": 30.2493,
+      "top_m": 254.475,
+      "top_deg": 33.1784,
+      "top_near_deg": 36.0299,
+      "in_cone": true,
+      "cone_overlap_deg": 30.2493,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_18",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 709.1476,
+      "dist_near_m": 692.1875,
+      "az_deg": 139.1822,
+      "rel_az_deg": 49.1822,
+      "width_deg": 2.7459,
+      "top_m": 275.0,
+      "top_deg": 20.9848,
+      "top_near_deg": 21.4527,
+      "in_cone": true,
+      "cone_overlap_deg": 2.7459,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_19",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 669.793,
+      "dist_near_m": 596.7292,
+      "az_deg": 114.8537,
+      "rel_az_deg": 24.8537,
+      "width_deg": 12.5234,
+      "top_m": 219.2,
+      "top_deg": 17.8894,
+      "top_near_deg": 19.9159,
+      "in_cone": true,
+      "cone_overlap_deg": 12.5234,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_20",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 650.4882,
+      "dist_near_m": 604.848,
+      "az_deg": 102.6776,
+      "rel_az_deg": 12.6776,
+      "width_deg": 8.0468,
+      "top_m": 269.5,
+      "top_deg": 22.2785,
+      "top_near_deg": 23.7786,
+      "in_cone": true,
+      "cone_overlap_deg": 8.0468,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_21",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 641.183,
+      "dist_near_m": 601.5721,
+      "az_deg": 90.0,
+      "rel_az_deg": 0.0,
+      "width_deg": 7.0702,
+      "top_m": 194.005,
+      "top_deg": 16.5885,
+      "top_near_deg": 17.6151,
+      "in_cone": true,
+      "cone_overlap_deg": 7.0702,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_22",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 643.3092,
+      "dist_near_m": 598.1042,
+      "az_deg": 77.2925,
+      "rel_az_deg": -12.7075,
+      "width_deg": 8.059,
+      "top_m": 244.5,
+      "top_deg": 20.5763,
+      "top_near_deg": 21.9877,
+      "in_cone": true,
+      "cone_overlap_deg": 8.059,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_23",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 670.9759,
+      "dist_near_m": 650.5515,
+      "az_deg": 64.9112,
+      "rel_az_deg": -25.0888,
+      "width_deg": 3.4895,
+      "top_m": 233.0,
+      "top_deg": 18.9209,
+      "top_near_deg": 19.4709,
+      "in_cone": true,
+      "cone_overlap_deg": 3.4895,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_24",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 689.2794,
+      "dist_near_m": 613.4719,
+      "az_deg": 40.6574,
+      "rel_az_deg": -49.3426,
+      "width_deg": 12.6559,
+      "top_m": 184.2,
+      "top_deg": 14.7288,
+      "top_near_deg": 16.4555,
+      "in_cone": true,
+      "cone_overlap_deg": 12.6559,
+      "qualifies": true
+     },
+     {
+      "id": "sky_landmark_antenna",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 674.1481,
+      "dist_near_m": 600.2593,
+      "az_deg": 127.4577,
+      "rel_az_deg": 37.4577,
+      "width_deg": 12.5846,
+      "top_m": 422.2,
+      "top_deg": 31.8743,
+      "top_near_deg": 34.9291,
+      "in_cone": true,
+      "cone_overlap_deg": 12.5846,
+      "qualifies": true
+     }
+    ],
+    "props_in_cone": [
+     {
+      "id": "billboard_a_01",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 186.0108,
+      "dist_near_m": 165.9306,
+      "az_deg": 31.9396,
+      "rel_az_deg": -58.0604,
+      "width_deg": 24.7452,
+      "top_m": 70.2,
+      "top_deg": 19.8632,
+      "top_near_deg": 22.0474,
+      "in_cone": true,
+      "cone_overlap_deg": 15.4037,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_a_02",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 186.0108,
+      "dist_near_m": 168.0233,
+      "az_deg": 148.0604,
+      "rel_az_deg": 58.0604,
+      "width_deg": 21.5792,
+      "top_m": 61.1,
+      "top_deg": 17.3461,
+      "top_near_deg": 19.0746,
+      "in_cone": true,
+      "cone_overlap_deg": 13.5638,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_b_01",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 265.4089,
+      "dist_near_m": 257.2941,
+      "az_deg": 139.2494,
+      "rel_az_deg": 49.2494,
+      "width_deg": 7.1533,
+      "top_m": 91.264,
+      "top_deg": 18.395,
+      "top_near_deg": 18.9344,
+      "in_cone": true,
+      "cone_overlap_deg": 7.1533,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_c_00",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 285.8535,
+      "dist_near_m": 280.1086,
+      "az_deg": 106.1025,
+      "rel_az_deg": 16.1025,
+      "width_deg": 23.919,
+      "top_m": 71.2,
+      "top_deg": 13.419,
+      "top_near_deg": 13.684,
+      "in_cone": true,
+      "cone_overlap_deg": 23.919,
+      "qualifies": true
+     },
+     {
+      "id": "light_pylon_02",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 138.5741,
+      "dist_near_m": 122.9428,
+      "az_deg": 55.9221,
+      "rel_az_deg": -34.0779,
+      "width_deg": 13.1093,
+      "top_m": 49.92,
+      "top_deg": 18.7057,
+      "top_near_deg": 20.8889,
+      "in_cone": true,
+      "cone_overlap_deg": 13.1093,
+      "qualifies": true
+     },
+     {
+      "id": "light_pylon_03",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 314.2443,
+      "dist_near_m": 297.7067,
+      "az_deg": 113.2871,
+      "rel_az_deg": 23.2871,
+      "width_deg": 6.1306,
+      "top_m": 59.28,
+      "top_deg": 10.1538,
+      "top_near_deg": 10.7052,
+      "in_cone": true,
+      "cone_overlap_deg": 6.1306,
+      "qualifies": true
+     },
+     {
+      "id": "airship_b_2",
+      "asset": "mega_airships",
+      "role": "airship",
+      "hero": false,
+      "counted": false,
+      "dist_m": 376.1981,
+      "dist_near_m": 355.1586,
+      "az_deg": 113.4986,
+      "rel_az_deg": 23.4986,
+      "width_deg": 15.1276,
+      "top_m": 298.2137,
+      "top_deg": 38.1223,
+      "top_near_deg": 39.7339,
+      "in_cone": true,
+      "cone_overlap_deg": 15.1276,
+      "qualifies": true
+     }
+    ],
+    "pass_": true
+   },
+   "SITE_W": {
+    "viewpoint": {
+     "name": "SITE_W",
+     "x": -175.0,
+     "z": 0.0,
+     "eye_y": 3.0,
+     "forward_xz": [
+      -1.0,
+      0.0
+     ],
+     "forward_deg": 180.0,
+     "forward_source": "SITES[3] W (-175,0), facing outward (west, -X)",
+     "mode": "fixed"
+    },
+    "forward_used_deg": 180.0,
+    "sector_mode": false,
+    "n_mega_in_cone": 9,
+    "n_qualifying": 9,
+    "n_hero_qualifying": 4,
+    "qualifying": [
+     {
+      "id": "arcology_b",
+      "asset": "mega_arcology_b",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 697.5874,
+      "dist_near_m": 493.2636,
+      "az_deg": 131.8029,
+      "rel_az_deg": -48.1971,
+      "width_deg": 20.6424,
+      "top_m": 520.0,
+      "top_deg": 36.5431,
+      "top_near_deg": 46.3459,
+      "in_cone": true,
+      "cone_overlap_deg": 19.5236,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_10",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 704.8422,
+      "dist_near_m": 630.5877,
+      "az_deg": -130.7328,
+      "rel_az_deg": 49.2672,
+      "width_deg": 12.1219,
+      "top_m": 299.2,
+      "top_deg": 22.7939,
+      "top_near_deg": 25.1604,
+      "in_cone": true,
+      "cone_overlap_deg": 12.1219,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_11",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 658.7899,
+      "dist_near_m": 610.9139,
+      "az_deg": -142.3675,
+      "rel_az_deg": 37.6325,
+      "width_deg": 8.3416,
+      "top_m": 314.5,
+      "top_deg": 25.3065,
+      "top_near_deg": 27.0167,
+      "in_cone": true,
+      "cone_overlap_deg": 8.3416,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_12",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 672.6646,
+      "dist_near_m": 648.9433,
+      "az_deg": -154.7393,
+      "rel_az_deg": 25.2607,
+      "width_deg": 4.0443,
+      "top_m": 330.0,
+      "top_deg": 25.9256,
+      "top_near_deg": 26.7434,
+      "in_cone": true,
+      "cone_overlap_deg": 4.0443,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_13",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 635.396,
+      "dist_near_m": 591.0839,
+      "az_deg": -167.2587,
+      "rel_az_deg": 12.7413,
+      "width_deg": 7.9982,
+      "top_m": 277.05,
+      "top_deg": 23.3308,
+      "top_near_deg": 24.8743,
+      "in_cone": true,
+      "cone_overlap_deg": 7.9982,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_14",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 633.644,
+      "dist_near_m": 570.467,
+      "az_deg": 166.8206,
+      "rel_az_deg": -13.1794,
+      "width_deg": 11.4401,
+      "top_m": 316.3,
+      "top_deg": 26.3097,
+      "top_near_deg": 28.7756,
+      "in_cone": true,
+      "cone_overlap_deg": 11.4401,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_15",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 642.3133,
+      "dist_near_m": 559.4693,
+      "az_deg": 154.2659,
+      "rel_az_deg": -25.7341,
+      "width_deg": 14.8245,
+      "top_m": 259.2,
+      "top_deg": 21.7456,
+      "top_near_deg": 24.6047,
+      "in_cone": true,
+      "cone_overlap_deg": 14.8245,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_16",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 689.423,
+      "dist_near_m": 643.7227,
+      "az_deg": 142.7085,
+      "rel_az_deg": -37.2915,
+      "width_deg": 7.6026,
+      "top_m": 279.5,
+      "top_deg": 21.8537,
+      "top_near_deg": 23.2451,
+      "in_cone": true,
+      "cone_overlap_deg": 7.6026,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_17",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 696.0892,
+      "dist_near_m": 660.4087,
+      "az_deg": 130.7002,
+      "rel_az_deg": -49.2998,
+      "width_deg": 5.893,
+      "top_m": 233.085,
+      "top_deg": 18.2908,
+      "top_near_deg": 19.2082,
+      "in_cone": true,
+      "cone_overlap_deg": 5.893,
+      "qualifies": true
+     }
+    ],
+    "hero_qualifying": [
+     "arcology_b",
+     "sky_tower_11",
+     "sky_tower_12",
+     "sky_tower_14"
+    ],
+    "structures_in_cone": [
+     {
+      "id": "arcology_b",
+      "asset": "mega_arcology_b",
+      "role": "hero",
+      "hero": true,
+      "counted": true,
+      "dist_m": 697.5874,
+      "dist_near_m": 493.2636,
+      "az_deg": 131.8029,
+      "rel_az_deg": -48.1971,
+      "width_deg": 20.6424,
+      "top_m": 520.0,
+      "top_deg": 36.5431,
+      "top_near_deg": 46.3459,
+      "in_cone": true,
+      "cone_overlap_deg": 19.5236,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_10",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 704.8422,
+      "dist_near_m": 630.5877,
+      "az_deg": -130.7328,
+      "rel_az_deg": 49.2672,
+      "width_deg": 12.1219,
+      "top_m": 299.2,
+      "top_deg": 22.7939,
+      "top_near_deg": 25.1604,
+      "in_cone": true,
+      "cone_overlap_deg": 12.1219,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_11",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 658.7899,
+      "dist_near_m": 610.9139,
+      "az_deg": -142.3675,
+      "rel_az_deg": 37.6325,
+      "width_deg": 8.3416,
+      "top_m": 314.5,
+      "top_deg": 25.3065,
+      "top_near_deg": 27.0167,
+      "in_cone": true,
+      "cone_overlap_deg": 8.3416,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_12",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 672.6646,
+      "dist_near_m": 648.9433,
+      "az_deg": -154.7393,
+      "rel_az_deg": 25.2607,
+      "width_deg": 4.0443,
+      "top_m": 330.0,
+      "top_deg": 25.9256,
+      "top_near_deg": 26.7434,
+      "in_cone": true,
+      "cone_overlap_deg": 4.0443,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_13",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 635.396,
+      "dist_near_m": 591.0839,
+      "az_deg": -167.2587,
+      "rel_az_deg": 12.7413,
+      "width_deg": 7.9982,
+      "top_m": 277.05,
+      "top_deg": 23.3308,
+      "top_near_deg": 24.8743,
+      "in_cone": true,
+      "cone_overlap_deg": 7.9982,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_14",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": true,
+      "counted": true,
+      "dist_m": 633.644,
+      "dist_near_m": 570.467,
+      "az_deg": 166.8206,
+      "rel_az_deg": -13.1794,
+      "width_deg": 11.4401,
+      "top_m": 316.3,
+      "top_deg": 26.3097,
+      "top_near_deg": 28.7756,
+      "in_cone": true,
+      "cone_overlap_deg": 11.4401,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_15",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 642.3133,
+      "dist_near_m": 559.4693,
+      "az_deg": 154.2659,
+      "rel_az_deg": -25.7341,
+      "width_deg": 14.8245,
+      "top_m": 259.2,
+      "top_deg": 21.7456,
+      "top_near_deg": 24.6047,
+      "in_cone": true,
+      "cone_overlap_deg": 14.8245,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_16",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 689.423,
+      "dist_near_m": 643.7227,
+      "az_deg": 142.7085,
+      "rel_az_deg": -37.2915,
+      "width_deg": 7.6026,
+      "top_m": 279.5,
+      "top_deg": 21.8537,
+      "top_near_deg": 23.2451,
+      "in_cone": true,
+      "cone_overlap_deg": 7.6026,
+      "qualifies": true
+     },
+     {
+      "id": "sky_tower_17",
+      "asset": "mega_skyline",
+      "role": "mega",
+      "hero": false,
+      "counted": true,
+      "dist_m": 696.0892,
+      "dist_near_m": 660.4087,
+      "az_deg": 130.7002,
+      "rel_az_deg": -49.2998,
+      "width_deg": 5.893,
+      "top_m": 233.085,
+      "top_deg": 18.2908,
+      "top_near_deg": 19.2082,
+      "in_cone": true,
+      "cone_overlap_deg": 5.893,
+      "qualifies": true
+     }
+    ],
+    "props_in_cone": [
+     {
+      "id": "maglev_station_1",
+      "asset": "mega_maglev",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 208.858,
+      "dist_near_m": 178.0716,
+      "az_deg": -125.232,
+      "rel_az_deg": 54.768,
+      "width_deg": 25.8232,
+      "top_m": 43.56,
+      "top_deg": 10.99,
+      "top_near_deg": 12.8315,
+      "in_cone": true,
+      "cone_overlap_deg": 18.3629,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_a_03",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 140.7,
+      "dist_near_m": 136.444,
+      "az_deg": -180.0,
+      "rel_az_deg": 0.0,
+      "width_deg": 36.7358,
+      "top_m": 72.8,
+      "top_deg": 26.3856,
+      "top_near_deg": 27.0927,
+      "in_cone": true,
+      "cone_overlap_deg": 36.7358,
+      "qualifies": true
+     },
+     {
+      "id": "billboard_b_02",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 265.4089,
+      "dist_near_m": 255.8046,
+      "az_deg": -130.7506,
+      "rel_az_deg": 49.2494,
+      "width_deg": 8.5483,
+      "top_m": 109.12,
+      "top_deg": 21.7933,
+      "top_near_deg": 22.531,
+      "in_cone": true,
+      "cone_overlap_deg": 8.5483,
+      "qualifies": true
+     },
+     {
+      "id": "light_pylon_06",
+      "asset": "mega_holo_ads",
+      "role": "prop",
+      "hero": false,
+      "counted": false,
+      "dist_m": 138.5741,
+      "dist_near_m": 120.3918,
+      "az_deg": -145.9221,
+      "rel_az_deg": 34.0779,
+      "width_deg": 15.2866,
+      "top_m": 58.24,
+      "top_deg": 21.7338,
+      "top_near_deg": 24.6473,
+      "in_cone": true,
+      "cone_overlap_deg": 15.2866,
+      "qualifies": true
+     },
+     {
+      "id": "airship_a_2",
+      "asset": "mega_airships",
+      "role": "airship",
+      "hero": false,
+      "counted": false,
+      "dist_m": 312.1298,
+      "dist_near_m": 220.6184,
+      "az_deg": 144.7824,
+      "rel_az_deg": -35.2176,
+      "width_deg": 21.7055,
+      "top_m": 348.75,
+      "top_deg": 47.9255,
+      "top_near_deg": 57.4586,
+      "in_cone": true,
+      "cone_overlap_deg": 21.7055,
+      "qualifies": true
+     }
+    ],
+    "pass_": true
+   }
+  },
+  "summary": {
+   "all_pass": true,
+   "per_view": {
+    "START": {
+     "pass_": true,
+     "forward_used_deg": 180.0,
+     "n_mega_in_cone": 11,
+     "n_qualifying": 11,
+     "n_hero_qualifying": 5,
+     "hero_qualifying": [
+      "arcology_b",
+      "sky_tower_09",
+      "sky_tower_11",
+      "sky_tower_12",
+      "sky_tower_14"
+     ]
+    },
+    "hub": {
+     "pass_": true,
+     "forward_used_deg": 300.0,
+     "n_mega_in_cone": 12,
+     "n_qualifying": 12,
+     "n_hero_qualifying": 12,
+     "hero_qualifying": [
+      "spire",
+      "arcology_a_1",
+      "sky_tower_00",
+      "sky_tower_01",
+      "sky_tower_02",
+      "sky_tower_03",
+      "sky_tower_04",
+      "sky_tower_05",
+      "sky_tower_06",
+      "sky_tower_07",
+      "sky_tower_08",
+      "sky_landmark_dome"
+     ]
+    },
+    "SITE_N": {
+     "pass_": true,
+     "forward_used_deg": -90.0,
+     "n_mega_in_cone": 9,
+     "n_qualifying": 9,
+     "n_hero_qualifying": 9,
+     "hero_qualifying": [
+      "spire",
+      "sky_tower_03",
+      "sky_tower_04",
+      "sky_tower_05",
+      "sky_tower_06",
+      "sky_tower_07",
+      "sky_tower_08",
+      "sky_tower_09",
+      "sky_landmark_monolith"
+     ]
+    },
+    "SITE_E": {
+     "pass_": true,
+     "forward_used_deg": 0.0,
+     "n_mega_in_cone": 10,
+     "n_qualifying": 10,
+     "n_hero_qualifying": 7,
+     "hero_qualifying": [
+      "arcology_a_1",
+      "arcology_a_2",
+      "refinery",
+      "sky_tower_00",
+      "sky_tower_01",
+      "sky_tower_02",
+      "sky_landmark_dome"
+     ]
+    },
+    "SITE_S": {
+     "pass_": true,
+     "forward_used_deg": 90.0,
+     "n_mega_in_cone": 9,
+     "n_qualifying": 9,
+     "n_hero_qualifying": 2,
+     "hero_qualifying": [
+      "gate",
+      "sky_landmark_antenna"
+     ]
+    },
+    "SITE_W": {
+     "pass_": true,
+     "forward_used_deg": 180.0,
+     "n_mega_in_cone": 9,
+     "n_qualifying": 9,
+     "n_hero_qualifying": 4,
+     "hero_qualifying": [
+      "arcology_b",
+      "sky_tower_11",
+      "sky_tower_12",
+      "sky_tower_14"
+     ]
+    }
+   }
+  }
+ },
+ "layout_checks": {
+  "ring_closure": [
+   {
+    "ring": "r1",
+    "ring_index": 0,
+    "R": 340.0,
+    "y": 24.0,
+    "spans": 18,
+    "angle_step_deg": 20.0,
+    "az0_deg": 0.0,
+    "chord_tan_m": 119.9023,
+    "sx": 0.999186,
+    "chord_inscribed_m": 118.0808,
+    "sx_inscribed": 0.984006,
+    "seam_gap_if_inscribed_m": 1.822,
+    "pylons": 9,
+    "vertex_radius_m": 345.245,
+    "seam_gap_m": 0.0,
+    "polygon_perimeter_m": 2158.242,
+    "circle_circumference_m": 2136.283,
+    "by_36_spans_overlap_x": 2.022
+   },
+   {
+    "ring": "r2",
+    "ring_index": 1,
+    "R": 372.0,
+    "y": 32.0,
+    "spans": 20,
+    "angle_step_deg": 18.0,
+    "az0_deg": 8.0,
+    "chord_tan_m": 117.838,
+    "sx": 0.981984,
+    "chord_inscribed_m": 116.3872,
+    "sx_inscribed": 0.969894,
+    "seam_gap_if_inscribed_m": 1.451,
+    "pylons": 10,
+    "vertex_radius_m": 376.637,
+    "seam_gap_m": 0.0,
+    "polygon_perimeter_m": 2356.76,
+    "circle_circumference_m": 2337.345,
+    "by_36_spans_overlap_x": 1.848
+   }
+  ],
+  "min_instance_radius_m": 300.0,
+  "r_ge_300_violations": [],
+  "footprint_overlaps": [
+   {
+    "a": "spire",
+    "b": "sky_tower_08",
+    "kind": "footprint_overlap",
+    "overlap_m": 60.3223,
+    "a_asset": "mega_spire",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "spire",
+    "b": "sky_landmark_monolith",
+    "kind": "footprint_overlap",
+    "overlap_m": 40.4328,
+    "a_asset": "mega_spire",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "arcology_a_1",
+    "b": "sky_tower_00",
+    "kind": "footprint_overlap",
+    "overlap_m": 92.4957,
+    "a_asset": "mega_arcology_a",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "arcology_a_1",
+    "b": "sky_tower_01",
+    "kind": "footprint_overlap",
+    "overlap_m": 82.2569,
+    "a_asset": "mega_arcology_a",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "arcology_a_1",
+    "b": "sky_tower_02",
+    "kind": "footprint_overlap",
+    "overlap_m": 0.0287,
+    "a_asset": "mega_arcology_a",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "arcology_a_1",
+    "b": "sky_landmark_dome",
+    "kind": "footprint_overlap",
+    "overlap_m": 88.4693,
+    "a_asset": "mega_arcology_a",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "arcology_a_2",
+    "b": "sky_landmark_dome",
+    "kind": "footprint_overlap",
+    "overlap_m": 97.0837,
+    "a_asset": "mega_arcology_a",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "arcology_b",
+    "b": "sky_tower_16",
+    "kind": "footprint_overlap",
+    "overlap_m": 2.5577,
+    "a_asset": "mega_arcology_b",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "arcology_b",
+    "b": "sky_tower_17",
+    "kind": "footprint_overlap",
+    "overlap_m": 71.2287,
+    "a_asset": "mega_arcology_b",
+    "b_asset": "mega_skyline"
+   },
+   {
+    "a": "refinery",
+    "b": "sky_landmark_dome",
+    "kind": "footprint_overlap",
+    "overlap_m": 51.7693,
+    "a_asset": "mega_refinery",
+    "b_asset": "mega_skyline"
+   }
+  ],
+  "skyline_inner_edge_m": 720.5614,
+  "skyline_outer_edge_m": 926.9007,
+  "ring_windows": [
+   {
+    "feature": "spire",
+    "az_from": 234.5,
+    "az_to": 259.0,
+    "note": "ring r=820 footprint (tower r<=86 m)"
+   },
+   {
+    "feature": "arcology_a_1",
+    "az_from": 316.75,
+    "az_to": 355.25,
+    "note": "ring r=820 footprint (tower r<=86 m)"
+   },
+   {
+    "feature": "arcology_a_2",
+    "az_from": 3.0,
+    "az_to": 24.5,
+    "note": "ring r=820 footprint (tower r<=86 m)"
+   },
+   {
+    "feature": "arcology_b",
+    "az_from": 128.75,
+    "az_to": 153.0,
+    "note": "ring r=820 footprint (tower r<=86 m)"
+   }
+  ],
+  "ring_tower_slots_to_skip": [
+   "sky_tower_00",
+   "sky_tower_01",
+   "sky_tower_02",
+   "sky_tower_08",
+   "sky_tower_16",
+   "sky_tower_17"
+  ],
+  "ring_conflicting_towers": [
+   {
+    "tower": "sky_tower_00",
+    "az_deg": 340.0,
+    "collides_with": "arcology_a_1",
+    "overlap_m": 92.4957
+   },
+   {
+    "tower": "sky_tower_01",
+    "az_deg": 330.0,
+    "collides_with": "arcology_a_1",
+    "overlap_m": 82.2569
+   },
+   {
+    "tower": "sky_tower_02",
+    "az_deg": 320.0,
+    "collides_with": "arcology_a_1",
+    "overlap_m": 0.0287
+   },
+   {
+    "tower": "sky_tower_08",
+    "az_deg": 250.0,
+    "collides_with": "spire",
+    "overlap_m": 60.3223
+   },
+   {
+    "tower": "sky_tower_16",
+    "az_deg": 150.0,
+    "collides_with": "arcology_b",
+    "overlap_m": 2.5577
+   },
+   {
+    "tower": "sky_tower_17",
+    "az_deg": 140.0,
+    "collides_with": "arcology_b",
+    "overlap_m": 71.2287
+   }
+  ]
+ },
+ "fixes": [
+  {
+   "id": "FIX-1",
+   "topic": "maglev span count per ring (brief '~36 spans each' is impossible)",
+   "brief": "WP m15: maglev_span (120 m) rings at R=340 and R=372, 'each ~36 segments'",
+   "finding": "A 120 m straight span tangent at R covers 2*atan(60/R): 20.02deg at R=340, 18.32deg at R=372. 36 spans per ring (4320 m) is 2.02x / 1.85x the ring circumference (2136 m / 2337 m): every span would be doubled on itself.",
+   "fix": "n = ceil(2*pi*R/120) -> 18 spans on R340 (step 20deg, az0 0deg, sx=2R*tan(pi/18)/120=0.999186) and 20 spans on R372 (step 18deg, az0 8deg, sx=0.981984): 38 spans total, closed rings. Pylons every other span: 9 + 10 = 19. m15 megacity.js already uses n=18/20 (confirmed in its source); see FIX-5 for the remaining chord formula.",
+   "severity": "red"
+  },
+  {
+   "id": "FIX-2",
+   "topic": "light_pylon radius band vs r>=300 rule",
+   "brief": "WP m15: light_pylon x12 at r290-480; same WP: everything at r>=300 m",
+   "finding": "r290 sits inside the 300 m exclusion; radii in 325..387 m collide with the maglev decks (R340 deck z +-8 -> 332..348, R372 -> 364..380).",
+   "fix": "m15 DEFAULT_PLAN uses az 15+30k with alternating r=300 (even) / r=480 (odd): all >=300 and outside 325..387. Plan mirrors that. Earlier draft radii [304..460] were also compliant; m15's [300,480] is the canonical one.",
+   "severity": "amber"
+  },
+  {
+   "id": "FIX-3",
+   "topic": "airship headings / flight envelopes (ry not given in brief)",
+   "brief": "mega_airships: 2x airship_a + 2x airship_b placed by coordinates only",
+   "finding": "hull +Z is the nose; a static ry=0 would fly them sideways. update() keeps them under r<=1100 and the orbit radius is their placement radius (437 m for airship_a_1, 541 m for airship_b_2 -> stays inside the r=820 skyline ring); the pingpong segment (430,190,320)->(250,196,600) stays r<=660.",
+   "fix": "m15 DEFAULT_PLAN.airships: airship_a_1 orbit dir +1 4.5 m/s, airship_a_2 static (ry=faceCentre) bob 1.2 m, airship_b_1 pingpong to (250,196,600) 5 m/s, airship_b_2 orbit dir -1 3.5 m/s; all bob 1.2-1.6 m @0.1 Hz. Plan ry mirrors m15's airshipMatrix(s, t=0). None of the three paths reaches r=820 (towers) or r=1100.",
+   "severity": "amber"
+  },
+  {
+   "id": "FIX-4",
+   "topic": "skyline ring r=820 crosses three placed giants",
+   "brief": "m4 towers on a local r=820 ring (origin = hub) + m15 fixed landmark placements",
+   "finding": "spire skirt (r~95 at r=762), arcology_a 340x300 at r=788, arcology_b twin axis+podium at r=825 extend across r=820. See layout_checks.ring_windows.",
+   "fix": "m4/m15 should omit (or skip at placement) the sky_tower_* slots whose azimuth falls inside ring_windows; flagged RED for the coordinator. Windows: spire az [234.5, 259.0]; arcology_a_1 az [316.8, 355.2]; arcology_a_2 az [3.0, 24.5]; arcology_b az [128.8, 153.0]. m15 merges static geometry by material, so a colliding tower is a visual interpenetration only (no physics), but it would look like a tower growing out of the spire skirt.",
+   "severity": "red"
+  },
+  {
+   "id": "FIX-5",
+   "topic": "m15 maglev span x-scale uses sin instead of tan (1.8 m / 1.5 m seam gaps)",
+   "brief": "m15 megacity.js: chord = 2*R*Math.sin(Math.PI/n); sx = chord/spanLen; ry = th + PI/2, span centre on radius R",
+   "finding": "With the span centre ON the circle, the end-to-end half-angle is atan(sin(pi/n)) < pi/n: R340/n18 -> 9.851deg vs 10deg -> 1.82 m gap between consecutive span ends; R372/n20 -> 8.892deg vs 9deg -> 1.45 m gap. Odd spans have no pylon (pylonEvery=2) and would visually float 1.8 m short at both ends.",
+   "fix": "In megacity.js use const chord = 2 * R * Math.tan(Math.PI / n); (sx = 0.999186 / 0.981984) -> span ends meet exactly at the polygon vertices (seam gap 0). m15 already applied this at 04:02 (megacity.js:587) — verified in source.",
+   "severity": "red"
+  },
+  {
+   "id": "FIX-6",
+   "topic": "m15 maglev ry = th + pi/2 is RADIAL, not tangent (spans, pylons, stations)",
+   "brief": "m15 megacity.js: `const ry = th + Math.PI / 2;` for spans and pylons; stations `ry = st.angle + Math.PI / 2`; selftest asserts it as 'tangent heading'",
+   "finding": "three.js R_y(theta) maps local +X (1,0,0) to (cos theta, -sin theta) in (x,z). With theta = th + pi/2 that is (-sin th, -cos th): radial inward at th=45deg, radial outward at th=135deg (measured in three r169: dot with CCW tangent = -0.000 at 45/135, -1.0 at 0). Only at th = 0/90/180/270 does it happen to be tangent. The 120 m spans would stick out radially like a pinwheel instead of closing the ring.",
+   "fix": "Use ry = -th - Math.PI/2 for spans, pylons and stations (local +X -> (-sin th, +cos th) = CCW tangent, dot = +1.000 at every th; verified in three). Local +Z then points inward (-cos th, -sin th) so the 16 m pylon arm still straddles the deck. Update the selftest assertion to Math.abs(ry - (-th - Math.PI/2)). Plan JSON uses the corrected ry. Reported to m15.",
+   "severity": "red"
+  },
+  {
+   "id": "FIX-7",
+   "topic": "light_pylon_04 / _10 coincide with neon_arch_01 / _03",
+   "brief": "m15 DEFAULT_PLAN.ads: light_pylon az 15+30k alternating r=300 (even) / 480 (odd); neon_arch az 45/135/225/315 at r=300",
+   "finding": "k=4 -> az 135 r=300 lands on neon_arch_01 (r=300, az 135); k=10 -> az 315 r=300 lands on neon_arch_03: 10.7 m / 10.4 m footprint overlap (measured local bboxes).",
+   "fix": "Push light_pylon k=4 and k=10 to r=480 (radii [300,480,300,480,480,480,300,480,300,480,480,480]): 0 overlaps with every measured prop/giant footprint (SAT checked). Plan mirrors it.",
+   "severity": "amber"
+  }
+ ],
+ "red_flags": [
+  "SKYLINE_RING: 6 skyline towers collide with a placed giant/landmark: sky_tower_00(az 340.0, vs arcology_a_1) 92.5m, sky_tower_01(az 330.0, vs arcology_a_1) 82.3m, sky_tower_02(az 320.0, vs arcology_a_1) 0.0m, sky_tower_08(az 250.0, vs spire) 60.3m, sky_tower_16(az 150.0, vs arcology_b) 2.6m, sky_tower_17(az 140.0, vs arcology_b) 71.2m",
+  "FOOTPRINT_OVERLAP: 10 ground footprint overlaps: spire x sky_tower_08 (60.3 m); spire x sky_landmark_monolith (40.4 m); arcology_a_1 x sky_tower_00 (92.5 m); arcology_a_1 x sky_tower_01 (82.3 m); arcology_a_1 x sky_tower_02 (0.0 m); arcology_a_1 x sky_landmark_dome (88.5 m); arcology_a_2 x sky_landmark_dome (97.1 m); arcology_b x sky_tower_16 (2.6 m); arcology_b x sky_tower_17 (71.2 m); refinery x sky_landmark_dome (51.8 m)"
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2g33zh/m5/out/mega_maglev.glb",
+ "bytes": 435304,
+ "kb": 425.1,
+ "tris": 5964,
+ "verts": 11694,
+ "per_node": {
+  "maglev_pylon": {
+   "tris": 980,
+   "verts": 1784,
+   "prims": 8
+  },
+  "maglev_span": {
+   "tris": 1260,
+   "verts": 2470,
+   "prims": 7
+  },
+  "maglev_station": {
+   "tris": 3724,
+   "verts": 7440,
+   "prims": 8
+  }
+ },
+ "materials": [
+  "mega_dark",
+  "mega_steel",
+  "mega_hull",
+  "mega_trim",
+  "neon_cyan",
+  "neon_magenta",
+  "neon_amber",
+  "neon_red",
+  "mega_windows"
+ ],
+ "images": [
+  [
+   "mega_windows_512",
+   "image/png"
+  ]
+ ],
+ "ext": [
+  "KHR_materials_emissive_strength"
+ ],
+ "nodes": [
+  [
+   "maglev_pylon",
+   [
+    0,
+    0,
+    -30
+   ]
+  ],
+  [
+   "maglev_span",
+   null
+  ],
+  [
+   "maglev_station",
+   [
+    0,
+    0,
+    64
+   ]
+  ]
+ ],
+ "shells": [
+  {
+   "name": "maglev_span",
+   "tris": 1260,
+   "verts_ngon": 828,
+   "shells": 99,
+   "flipped": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "tris": 980,
+   "verts_ngon": 624,
+   "shells": 67,
+   "flipped": 0
+  },
+  {
+   "name": "maglev_station",
+   "tris": 3724,
+   "verts_ngon": 2480,
+   "shells": 309,
+   "flipped": 0
+  }
+ ]
+}

@@ -1,17 +1,39 @@
 import * as THREE from 'three';
 import { smoothstep } from '../utils/noise.js';
 
-// A copper sun and cool sky bounce give the pale alloy a distinct dark side.
+// Night City palette (linear RGB working space, as THREE.Color.setRGB expects). The daytime
+// martian look is left alone — the new colours only take over as the sun goes down, when the
+// neon city the megastructures belong to takes over the air, the fog and the fills.
 const COOL_FILL = new THREE.Color(0.20, 0.34, 0.49);
 const COOL_GROUND = new THREE.Color(0.24, 0.185, 0.16);
 const SUN_THROUGH_DUST = new THREE.Color(0.95, 0.40, 0.15);
-const MOONLIGHT = new THREE.Color(0.365, 0.585, 0.86);
-const NIGHT_SKY = new THREE.Color(0.165, 0.244, 0.33);
-const NIGHT_GROUND = new THREE.Color(0.105, 0.10, 0.110);
-const NIGHT_FOG = new THREE.Color(0.038, 0.072, 0.102);
+// Cold cyan-white moonlight (was a medium blue 0.365 / 0.585 / 0.86).
+const MOONLIGHT = new THREE.Color(0.56, 0.80, 1.0);
+// Night hemisphere: cyan-blue sky above, magenta-violet city glow bouncing from below.
+const NIGHT_SKY = new THREE.Color(0.085, 0.185, 0.38);
+const NIGHT_GROUND = new THREE.Color(0.16, 0.045, 0.155);
+// Night fog: deep indigo / blue-violet so the 500-900 m megastructures read as hazy silhouettes.
+const NIGHT_FOG = new THREE.Color(0.040, 0.036, 0.122);
+// Night ambient is pulled from the fog toward this cold blue-violet.
+const AMBIENT_COOL = new THREE.Color(0.075, 0.105, 0.235);
 const HIGH_SUN = new THREE.Color(1.0, 0.845, 0.68);
 const DAY_SKY = new THREE.Color(0.35, 0.56, 0.76);
-const DUSK_FOG = new THREE.Color(0.59, 0.226, 0.096);
+// Dusk: magenta-amber fog and a matching violet-magenta hemisphere, with a rose-magenta sun.
+const DUSK_FOG = new THREE.Color(0.56, 0.16, 0.23);
+const DUSK_SKY = new THREE.Color(0.50, 0.19, 0.40);
+const DUSK_GROUND = new THREE.Color(0.30, 0.11, 0.14);
+const DUSK_SUN = new THREE.Color(1.0, 0.30, 0.48);
+// Dust storms at night read smoky violet-magenta instead of cold ochre.
+const STORM_NIGHT = new THREE.Color(0.16, 0.065, 0.15);
+// Shadowless neon counter-fills: magenta from the afterglow side (opposite the key) and cyan
+// 40 degrees off the anti-key, both scaled by nightF. Never cast shadows.
+const FILL_MAGENTA = new THREE.Color(1.0, 0.10, 0.62);
+const FILL_CYAN = new THREE.Color(0.06, 0.82, 1.0);
+// FogExp2 transmittance is exp(-(d*rho)^2). Anchors (measured table in REPORT.md):
+//   night 0.00130 -> 34.5 % at 500 m, 67.9 % at 820 m
+//   dusk  0.00205 -> ~63 % at 500 m
+//   day   0.00300 -> 10.3 % at 110 m
+const FOG_NIGHT = 0.00130, FOG_DUSK = 0.00205, FOG_DAY = 0.00300;
 // Metres out along the sun's ground track where the air is probed for dust. The slab a storm drags
 // behind its leading edge is ~260 m deep, so the probes straddle it and one beyond.
 const SUN_PATH = [45, 110, 190, 285, 400];
@@ -62,7 +84,26 @@ export class Environment {
     this.fill.position.set(-100, 50, -100);
     scene.add(this.fill);
 
-    scene.fog = new THREE.FogExp2(0x9a5a32, 0.00042);
+    // Neon City counter-fills: shadowless magenta + cyan directionals from the dark side of the
+    // key so the faces the moon does not reach pick up the city's colour split. They share the
+    // sun's focus target and are added AFTER the sun, so dev-api's light search still finds the
+    // key light first in traversal order. Kept visible at all times (intensity 0 by day) so the
+    // directional-light count — and therefore the shader variants — never changes across dusk.
+    this.fillMagenta = new THREE.DirectionalLight(0xffffff, 0);
+    this.fillMagenta.name = 'fill_magenta';
+    this.fillMagenta.color.copy(FILL_MAGENTA);
+    this.fillMagenta.castShadow = false;
+    this.fillMagenta.target = this.sun.target;
+    this.fillCyan = new THREE.DirectionalLight(0xffffff, 0);
+    this.fillCyan.name = 'fill_cyan';
+    this.fillCyan.color.copy(FILL_CYAN);
+    this.fillCyan.castShadow = false;
+    this.fillCyan.target = this.sun.target;
+    scene.add(this.fillMagenta, this.fillCyan);
+
+    // Night City starts from the thin daytime density (~0.003: 10 % haze at 110 m), replacing the
+    // heavy 0.00475 baseline that used to swallow the whole horizon (63 % at 210 m).
+    scene.fog = new THREE.FogExp2(0x9a5a32, FOG_DAY);
     this.fog = scene.fog;
 
     // Reflections come from the sky dome. A live cube capture of the whole scene was the original
@@ -158,34 +199,57 @@ export class Environment {
     centre.addScaledVector(sx, snap(focus.dot(sx))).addScaledVector(sy, snap(focus.dot(sy)));
     this.sun.position.copy(keyDir).multiplyScalar(300).add(centre);
     this.sun.target.updateMatrixWorld();
+    // Neon counter-fills: magenta comes from directly opposite the key's azimuth (the afterglow
+    // side once the key swings round to the moon), cyan from 40 deg off that anti-key direction so
+    // both lights sit on the dark hemisphere and split it into magenta / cyan rims. Both aim at
+    // the same focus target and stay shadowless; intensity follows nightF (dusk gets half rims).
+    const rimF = Math.max(nightF, duskF * 0.5);
+    const rl = Math.hypot(keyDir.x, keyDir.z) || 1;
+    const rx = -keyDir.x / rl, rz = -keyDir.z / rl;
+    const ca = Math.cos(0.70), sa = Math.sin(0.70);       // 0.70 rad = 40 deg off the anti-key
+    this.fillMagenta.position.set(centre.x + rx * 240, centre.y + 110, centre.z + rz * 240);
+    this.fillCyan.position.set(centre.x + (rx * ca - rz * sa) * 240, centre.y + 85, centre.z + (rx * sa + rz * ca) * 240);
+    this.fillMagenta.intensity = 0.80 * rimF;   // 0.8 at full night (spec 0.5-0.9)
+    this.fillCyan.intensity = 0.60 * rimF;      // 0.6 at full night (spec 0.5-0.9)
     // max(), not a product: when the rover is buried the whole sky around it is dust, so the local
     // term and the sun-path term are measuring two halves of the same column and must not stack.
     this.sun.intensity = THREE.MathUtils.lerp(0.035, 4.45, dayF) * (1 - Math.max(stormMix * 0.60, this.sunShade * 0.65));
     this._c.sun.setRGB(1.0, 0.51, 0.26).lerp(HIGH_SUN, smoothstep(0.08, 0.74, el));
+    this._c.sun.lerp(DUSK_SUN, duskF * 0.42 * (1 - 0.35 * nightF));
     this.sun.color.copy(this._c.sun).lerp(MOONLIGHT, nightF * 0.95);
     this.sun.color.lerp(SUN_THROUGH_DUST, this.sunShade * 0.7);
     this.sun.intensity += nightF * 1.62; // moonlight key: strong enough to throw real shadows
 
     this.hemi.intensity = THREE.MathUtils.lerp(1.40, 1.53, dayF) * (1 + stormMix * 0.18) + nightF * 0.90;
     this._c.sky.setRGB(0.28, 0.33, 0.48).lerp(DAY_SKY, dayF);
+    this._c.sky.lerp(DUSK_SKY, duskF * 0.62);
     this._c.sky.lerp(NIGHT_SKY, nightF);
-    this.hemi.groundColor.copy(COOL_GROUND).lerp(NIGHT_GROUND, nightF);
+    this.hemi.groundColor.copy(COOL_GROUND).lerp(DUSK_GROUND, duskF * (1 - nightF * 0.5)).lerp(NIGHT_GROUND, nightF);
     this.amb.intensity = 0.16 + dayF * 0.08 + nightF * 0.45 + stormMix * 0.1;
     this.fill.intensity = 0.37 + 0.12 * dayF;
     this.hemi.intensity += this.sunShade * dayF * 0.18;
     this.amb.intensity += this.sunShade * dayF * 0.04;
 
-    // Thin dust separates the near equipment from the ochre rim at 110 m.
-    // In the storm, mix in optical depth from the player's line of sight.
+    // Fog colour and density. Night City: indigo-violet night haze, magenta-amber dusk, the old
+    // warm ochre kept for the daytime; the storm's own dust still lerps over the top at 0.89.
+    // The clear-air density schedule blends three anchors on dayF/duskF:
+    //   day 0.00300, dusk 0.00205, night 0.00130
+    // (FogExp2: T = exp(-(d*rho)^2) — at night 34.5 % at 500 m and 67.9 % at 820 m, so the
+    // 500-900 m megastructures stay readable; at day 10.3 % at 110 m; dusk ~63 % at 500 m.)
+    // duskW rounds the dusk shoulder so the whole sunset band (dayT 0.74-0.758) stays inside
+    // 0.0018-0.0022 instead of dropping out as soon as nightF starts to rise.
+    const duskW = duskF * (1.35 - 0.35 * duskF);
     const shift = 0.5 + 0.5 * Math.sin(elapsed * 0.07 + this.field.tick * 0.13);
     const fogC = this._c.fog.setRGB(0.54, 0.337, 0.242).lerp(DUSK_FOG, duskF).lerp(NIGHT_FOG, nightF);
     this._c.dust.setRGB(0.38 + shift * 0.06, 0.164 + shift * 0.04, 0.052 + shift * 0.018);
     this._c.dust.multiplyScalar(1 - 0.72 * nightF);
+    this._c.dust.lerp(STORM_NIGHT, nightF * 0.55);
     fogC.lerp(this._c.dust, stormMix * 0.89);
     this.fog.color.copy(fogC);
     this.hemi.color.copy(this._c.sky).lerp(fogC, stormMix * 0.58);
-    this.amb.color.copy(fogC).lerp(COOL_FILL, 0.85 * dayF);
-    this.fog.density = 0.00475 + 0.0019 * nightF + 0.00075 * duskF;
+    this.amb.color.copy(fogC).lerp(AMBIENT_COOL, nightF * 0.55).lerp(COOL_FILL, 0.85 * dayF);
+    this.fog.density = FOG_NIGHT + (FOG_DUSK - FOG_NIGHT) * duskW
+      + (FOG_DAY - FOG_NIGHT) * dayF * (1 - duskW);
     let column = stormMix;
     if (viewDir) {
       const lx = focus.x + viewDir.x, lz = focus.z + viewDir.z;
@@ -194,6 +258,8 @@ export class Environment {
       const far = this.field.local(lx + viewDir.x * 220, lz + viewDir.z * 220);
       column = stormMix * 0.35 + near * 0.25 + mid * 0.22 + far * 0.18;
     }
+    // Storm additive term kept exactly as shipped: +0.026 at full storm, never below 0.012 once
+    // the front is half over the player (column*0.015 + stormMix*0.011).
     this.fog.density += column * 0.015 + stormMix * 0.011;
     renderer.setClearColor(fogC, 1);
 

@@ -1,0 +1,247 @@
+{
+  "generatedBy": "scripts/integration_real_deps.mjs",
+  "scenarios": [
+    {
+      "name": "calm_night",
+      "dayT": 0.02,
+      "bad": 0,
+      "state": {
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "stormPhase": "calm",
+        "stormAmp": 0,
+        "sunShade": 0,
+        "clock": "00:28",
+        "sunDir": [
+          0.2243,
+          -0.9543,
+          0.1974
+        ]
+      },
+      "sky": {
+        "uDay": 0,
+        "uDayRaw": 0,
+        "uStorm": 0,
+        "uMoonF": 1,
+        "uMoonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "uSunDir": [
+          0.2243,
+          -0.9543,
+          0.1974
+        ]
+      },
+      "fog": {
+        "density": 0.0013,
+        "hex": "#383562"
+      },
+      "lights": {
+        "sun": 1.655,
+        "hemi": 2.3,
+        "amb": 0.61,
+        "fill": 0.37,
+        "magenta": 0.8,
+        "cyan": 0.6
+      }
+    },
+    {
+      "name": "calm_dusk",
+      "dayT": 0.75,
+      "bad": 0,
+      "state": {
+        "dayF": 0.01,
+        "nightF": 0.2086,
+        "duskF": 0.957,
+        "stormF": 0,
+        "stormPhase": "calm",
+        "stormAmp": 0,
+        "sunShade": 0,
+        "clock": "18:00",
+        "sunDir": [
+          -0.7507,
+          0,
+          -0.6606
+        ]
+      },
+      "sky": {
+        "uDay": 0.01,
+        "uDayRaw": 0.01,
+        "uStorm": 0,
+        "uMoonF": 0.2086,
+        "uMoonDir": [
+          0.6847,
+          0.4101,
+          0.6025
+        ],
+        "uSunDir": [
+          -0.7507,
+          0,
+          -0.6606
+        ]
+      },
+      "fog": {
+        "density": 0.00203,
+        "hex": "#B3697E"
+      },
+      "lights": {
+        "sun": 0.417,
+        "hemi": 1.589,
+        "amb": 0.255,
+        "fill": 0.371,
+        "magenta": 0.383,
+        "cyan": 0.287
+      }
+    },
+    {
+      "name": "calm_day",
+      "dayT": 0.313,
+      "bad": 0,
+      "state": {
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "stormPhase": "calm",
+        "stormAmp": 0,
+        "sunShade": 0,
+        "clock": "07:30",
+        "sunDir": [
+          0.6926,
+          0.3859,
+          0.6095
+        ]
+      },
+      "sky": {
+        "uDay": 1,
+        "uDayRaw": 1,
+        "uStorm": 0,
+        "uMoonF": 0,
+        "uMoonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "uSunDir": [
+          0.6926,
+          0.3859,
+          0.6095
+        ]
+      },
+      "fog": {
+        "density": 0.003,
+        "hex": "#C29D87"
+      },
+      "lights": {
+        "sun": 4.45,
+        "hemi": 1.53,
+        "amb": 0.24,
+        "fill": 0.49,
+        "magenta": 0,
+        "cyan": 0
+      }
+    },
+    {
+      "name": "peak_night",
+      "dayT": 0.02,
+      "bad": 0,
+      "state": {
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0.8674,
+        "stormPhase": "peak",
+        "stormAmp": 1,
+        "sunShade": 0,
+        "clock": "00:28",
+        "sunDir": [
+          0.2243,
+          -0.9543,
+          0.1974
+        ]
+      },
+      "sky": {
+        "uDay": 0,
+        "uDayRaw": 0,
+        "uStorm": 0.8674,
+        "uMoonF": 0.2193,
+        "uMoonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "uSunDir": [
+          0.2243,
+          -0.9543,
+          0.1974
+        ]
+      },
+      "fog": {
+        "density": 0.02485,
+        "hex": "#614258"
+      },
+      "lights": {
+        "sun": 1.637,
+        "hemi": 2.519,
+        "amb": 0.697,
+        "fill": 0.37,
+        "magenta": 0.8,
+        "cyan": 0.6
+      }
+    },
+    {
+      "name": "front_day",
+      "dayT": 0.313,
+      "bad": 0,
+      "state": {
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0.8542,
+        "stormPhase": "front",
+        "stormAmp": 1,
+        "sunShade": 0.0802,
+        "clock": "07:30",
+        "sunDir": [
+          0.6926,
+          0.3859,
+          0.6095
+        ]
+      },
+      "sky": {
+        "uDay": 0.3594,
+        "uDayRaw": 1,
+        "uStorm": 0.8542,
+        "uMoonF": 0,
+        "uMoonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "uSunDir": [
+          0.6926,
+          0.3859,
+          0.6095
+        ]
+      },
+      "fog": {
+        "density": 0.02628,
+        "hex": "#B4845D"
+      },
+      "lights": {
+        "sun": 2.169,
+        "hemi": 1.78,
+        "amb": 0.329,
+        "fill": 0.49,
+        "magenta": 0,
+        "cyan": 0
+      }
+    }
+  ],
+  "failures": [],
+  "pass": true
+}

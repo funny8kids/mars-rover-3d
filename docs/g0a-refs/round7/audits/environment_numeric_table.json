@@ -1,0 +1,5483 @@
+{
+  "module": "m11 environment.js",
+  "generatedBy": "scripts/numeric_table.mjs",
+  "publicSurface": {
+    "ownFieldsOrig": [
+      "scene",
+      "sky",
+      "q",
+      "field",
+      "streetLevel",
+      "streetLights",
+      "dayT",
+      "dayLength",
+      "cycleOn",
+      "dayHold",
+      "sun",
+      "hemi",
+      "amb",
+      "fill",
+      "fog",
+      "pmrem",
+      "envRT",
+      "envTimer",
+      "_c",
+      "_mh",
+      "_look",
+      "sunShade",
+      "moonDir",
+      "state"
+    ],
+    "ownFieldsNew": [
+      "scene",
+      "sky",
+      "q",
+      "field",
+      "streetLevel",
+      "streetLights",
+      "dayT",
+      "dayLength",
+      "cycleOn",
+      "dayHold",
+      "sun",
+      "hemi",
+      "amb",
+      "fill",
+      "fillMagenta",
+      "fillCyan",
+      "fog",
+      "pmrem",
+      "envRT",
+      "envTimer",
+      "_c",
+      "_mh",
+      "_look",
+      "sunShade",
+      "moonDir",
+      "state"
+    ],
+    "addedFields": [
+      "fillMagenta",
+      "fillCyan"
+    ],
+    "missingFields": [],
+    "stateKeys": [
+      "clock",
+      "dayF",
+      "duskF",
+      "nightF",
+      "stormAmp",
+      "stormEta",
+      "stormF",
+      "stormGust",
+      "stormLoad",
+      "stormPhase",
+      "stormSpeed",
+      "stormWindX",
+      "stormWindZ",
+      "sunDir",
+      "sunShade"
+    ],
+    "protoMembers": [
+      "constructor",
+      "forceNight",
+      "toggleWeather",
+      "update",
+      "weather"
+    ]
+  },
+  "sweep": [
+    {
+      "dayT": 0,
+      "before": {
+        "dayT": 0,
+        "clock": "00:00",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0,
+          -1,
+          0
+        ],
+        "moonDir": [
+          0.79,
+          0.6131,
+          0
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          215.0211,
+          186.9049,
+          -33.6328
+        ],
+        "sunTarget": [
+          -21.9766,
+          2.9698,
+          -33.6328
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          10.116667,
+          0.789992,
+          0.613117,
+          0,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0,
+        "clock": "00:00",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0,
+          -1,
+          0
+        ],
+        "moonDir": [
+          0.79,
+          0.6131,
+          0
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          215.0211,
+          186.9049,
+          -33.6328
+        ],
+        "sunTarget": [
+          -21.9766,
+          2.9698,
+          -33.6328
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          10.116667,
+          0.789992,
+          0.613117,
+          0,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          -261.9766,
+          112.9698,
+          -33.6328
+        ],
+        "fillCyanPos": [
+          -205.5387,
+          87.9698,
+          -188.2451
+        ]
+      }
+    },
+    {
+      "dayT": 0.02,
+      "before": {
+        "dayT": 0.02,
+        "clock": "00:28",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.2243,
+          -0.9543,
+          0.1974
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.224268,
+          -0.954334,
+          0.197356,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.02,
+        "clock": "00:28",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.2243,
+          -0.9543,
+          0.1974
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.224268,
+          -0.954334,
+          0.197356,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          158.1712,
+          113.0295,
+          124.9854
+        ],
+        "fillCyanPos": [
+          13.6614,
+          88.0295,
+          203.7705
+        ]
+      }
+    },
+    {
+      "dayT": 0.05,
+      "before": {
+        "dayT": 0.05,
+        "clock": "01:12",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.4587,
+          -0.7916,
+          0.4036
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.45868,
+          -0.791637,
+          0.403638,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.05,
+        "clock": "01:12",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.4587,
+          -0.7916,
+          0.4036
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.45868,
+          -0.791637,
+          0.403638,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          158.1712,
+          113.0295,
+          124.9854
+        ],
+        "fillCyanPos": [
+          13.6614,
+          88.0295,
+          203.7705
+        ]
+      }
+    },
+    {
+      "dayT": 0.1,
+      "before": {
+        "dayT": 0.1,
+        "clock": "02:24",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.6204,
+          -0.563,
+          0.546
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.620448,
+          -0.56297,
+          0.545994,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.1,
+        "clock": "02:24",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.6204,
+          -0.563,
+          0.546
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.620448,
+          -0.56297,
+          0.545994,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          158.1712,
+          113.0295,
+          124.9854
+        ],
+        "fillCyanPos": [
+          13.6614,
+          88.0295,
+          203.7705
+        ]
+      }
+    },
+    {
+      "dayT": 0.15,
+      "before": {
+        "dayT": 0.15,
+        "clock": "03:35",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.6728,
+          -0.4436,
+          0.5921
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.672826,
+          -0.443551,
+          0.592087,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.15,
+        "clock": "03:35",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.6728,
+          -0.4436,
+          0.5921
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.672826,
+          -0.443551,
+          0.592087,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          158.1712,
+          113.0295,
+          124.9854
+        ],
+        "fillCyanPos": [
+          13.6614,
+          88.0295,
+          203.7705
+        ]
+      }
+    },
+    {
+      "dayT": 0.2,
+      "before": {
+        "dayT": 0.2,
+        "clock": "04:48",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7139,
+          -0.3093,
+          0.6282
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.713906,
+          -0.309283,
+          0.628237,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.2,
+        "clock": "04:48",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7139,
+          -0.3093,
+          0.6282
+        ],
+        "moonDir": [
+          -0.5931,
+          0.6131,
+          -0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          -199.9174,
+          186.9646,
+          -190.1325
+        ],
+        "sunTarget": [
+          -22,
+          3.0295,
+          -33.5653
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          0.713906,
+          -0.309283,
+          0.628237,
+          0,
+          0,
+          10.116667,
+          -0.593058,
+          0.613117,
+          -0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          158.1712,
+          113.0295,
+          124.9854
+        ],
+        "fillCyanPos": [
+          13.6614,
+          88.0295,
+          203.7705
+        ]
+      }
+    },
+    {
+      "dayT": 0.25,
+      "before": {
+        "dayT": 0.25,
+        "clock": "06:00",
+        "dayF": 0.00997,
+        "nightF": 0.20863,
+        "duskF": 0.95703,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7507,
+          0,
+          0.6606
+        ],
+        "moonDir": [
+          -0.6847,
+          0.4101,
+          -0.6025
+        ],
+        "fogDensity": 0.005864,
+        "fogColor": "#B77B5A",
+        "fogLinear": [
+          0.4731,
+          0.1976,
+          0.1022
+        ],
+        "clearColor": "#B77B5A",
+        "sunIntensity": 0.417,
+        "sunColor": "#F0C0A6",
+        "sunLinear": [
+          0.8741,
+          0.5249,
+          0.3789
+        ],
+        "sunPos": [
+          -227.4144,
+          126.0515,
+          -214.3299
+        ],
+        "sunTarget": [
+          -22.0123,
+          3.0145,
+          -33.5761
+        ],
+        "hemiIntensity": 1.5891,
+        "hemiSky": "#8B98B3",
+        "hemiSkyLinear": [
+          0.2566,
+          0.3139,
+          0.4509
+        ],
+        "hemiGround": "#7F726C",
+        "hemiGroundLinear": [
+          0.2118,
+          0.1673,
+          0.1496
+        ],
+        "ambIntensity": 0.2547,
+        "ambColor": "#B77B5B",
+        "ambLinear": [
+          0.4708,
+          0.1989,
+          0.1055
+        ],
+        "fillIntensity": 0.3712,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5551,
+        "streetLight": 0.5551,
+        "skyCall": [
+          0.750714,
+          0,
+          0.660628,
+          0.009974,
+          0,
+          10.116667,
+          -0.684673,
+          0.410123,
+          -0.602513,
+          0.20863,
+          0.009974
+        ]
+      },
+      "after": {
+        "dayT": 0.25,
+        "clock": "06:00",
+        "dayF": 0.00997,
+        "nightF": 0.20863,
+        "duskF": 0.95703,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7507,
+          0,
+          0.6606
+        ],
+        "moonDir": [
+          -0.6847,
+          0.4101,
+          -0.6025
+        ],
+        "fogDensity": 0.002029,
+        "fogColor": "#B3697E",
+        "fogLinear": [
+          0.4508,
+          0.1401,
+          0.2079
+        ],
+        "clearColor": "#B3697E",
+        "sunIntensity": 0.417,
+        "sunColor": "#F5BCB7",
+        "sunLinear": [
+          0.9128,
+          0.5047,
+          0.4724
+        ],
+        "sunPos": [
+          -227.4144,
+          126.0515,
+          -214.3299
+        ],
+        "sunTarget": [
+          -22.0123,
+          3.0145,
+          -33.5761
+        ],
+        "hemiIntensity": 1.5891,
+        "hemiSky": "#9E85AE",
+        "hemiSkyLinear": [
+          0.3428,
+          0.2347,
+          0.4225
+        ],
+        "hemiGround": "#8C5B6A",
+        "hemiGroundLinear": [
+          0.264,
+          0.1049,
+          0.1454
+        ],
+        "ambIntensity": 0.2547,
+        "ambColor": "#AB687F",
+        "ambLinear": [
+          0.4059,
+          0.1378,
+          0.2134
+        ],
+        "fillIntensity": 0.3712,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5551,
+        "streetLight": 0.5551,
+        "skyCall": [
+          0.750714,
+          0,
+          0.660628,
+          0.009974,
+          0,
+          10.116667,
+          -0.684673,
+          0.410123,
+          -0.602513,
+          0.20863,
+          0.009974
+        ],
+        "fillMagentaIntensity": 0.3828,
+        "fillCyanIntensity": 0.2871,
+        "fillMagentaPos": [
+          158.1589,
+          113.0145,
+          124.9746
+        ],
+        "fillCyanPos": [
+          13.6491,
+          88.0145,
+          203.7597
+        ]
+      }
+    },
+    {
+      "dayT": 0.28,
+      "before": {
+        "dayT": 0.28,
+        "clock": "06:43",
+        "dayF": 0.66226,
+        "nightF": 0,
+        "duskF": 0.56742,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7374,
+          0.1876,
+          0.6489
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.005176,
+        "fogColor": "#C78F6F",
+        "fogLinear": [
+          0.5684,
+          0.274,
+          0.1592
+        ],
+        "clearColor": "#C78F6F",
+        "sunIntensity": 2.9589,
+        "sunColor": "#FFC193",
+        "sunLinear": [
+          1,
+          0.5337,
+          0.2897
+        ],
+        "sunPos": [
+          199.202,
+          59.254,
+          161.0925
+        ],
+        "sunTarget": [
+          -22.0155,
+          2.9881,
+          -33.5789
+        ],
+        "hemiIntensity": 1.4861,
+        "hemiSky": "#9BB9D5",
+        "hemiSkyLinear": [
+          0.3264,
+          0.4823,
+          0.6654
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.213,
+        "ambColor": "#A2979F",
+        "ambLinear": [
+          0.361,
+          0.3112,
+          0.3454
+        ],
+        "fillIntensity": 0.4495,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.3291,
+        "streetLight": 0.3291,
+        "skyCall": [
+          0.737392,
+          0.187553,
+          0.648905,
+          0.66226,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          0.66226
+        ]
+      },
+      "after": {
+        "dayT": 0.28,
+        "clock": "06:43",
+        "dayF": 0.66226,
+        "nightF": 0,
+        "duskF": 0.56742,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7374,
+          0.1876,
+          0.6489
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.00218,
+        "fogColor": "#C48685",
+        "fogLinear": [
+          0.5513,
+          0.2366,
+          0.2352
+        ],
+        "clearColor": "#C48685",
+        "sunIntensity": 2.9589,
+        "sunColor": "#FFB89D",
+        "sunLinear": [
+          1,
+          0.478,
+          0.3351
+        ],
+        "sunPos": [
+          199.202,
+          59.254,
+          161.0925
+        ],
+        "sunTarget": [
+          -22.0155,
+          2.9881,
+          -33.5789
+        ],
+        "hemiIntensity": 1.4861,
+        "hemiSky": "#A7A6C7",
+        "hemiSkyLinear": [
+          0.3874,
+          0.3795,
+          0.5721
+        ],
+        "hemiGround": "#8F696C",
+        "hemiGroundLinear": [
+          0.274,
+          0.1424,
+          0.1487
+        ],
+        "ambIntensity": 0.213,
+        "ambColor": "#A094A5",
+        "ambLinear": [
+          0.3536,
+          0.2948,
+          0.3786
+        ],
+        "fillIntensity": 0.4495,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.3291,
+        "streetLight": 0.3291,
+        "skyCall": [
+          0.737392,
+          0.187553,
+          0.648905,
+          0.66226,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          0.66226
+        ],
+        "fillMagentaIntensity": 0.227,
+        "fillCyanIntensity": 0.1702,
+        "fillMagentaPos": [
+          -202.1868,
+          112.9881,
+          -192.1296
+        ],
+        "fillCyanPos": [
+          -57.6769,
+          87.9881,
+          -270.9147
+        ]
+      }
+    },
+    {
+      "dayT": 0.295,
+      "before": {
+        "dayT": 0.295,
+        "clock": "07:04",
+        "dayF": 0.95987,
+        "nightF": 0,
+        "duskF": 0.12174,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7209,
+          0.2792,
+          0.6343
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.004841,
+        "fogColor": "#C39A82",
+        "fogLinear": [
+          0.5461,
+          0.3235,
+          0.2242
+        ],
+        "clearColor": "#C39A82",
+        "sunIntensity": 4.2728,
+        "sunColor": "#FFC9A0",
+        "sunLinear": [
+          1,
+          0.583,
+          0.3515
+        ],
+        "sunPos": [
+          194.2341,
+          86.7902,
+          156.7208
+        ],
+        "sunTarget": [
+          -22.0215,
+          3.0195,
+          -33.5841
+        ],
+        "hemiIntensity": 1.5248,
+        "hemiSky": "#9FC4E0",
+        "hemiSkyLinear": [
+          0.3472,
+          0.5508,
+          0.7488
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.2368,
+        "ambColor": "#8C9DB1",
+        "ambLinear": [
+          0.2637,
+          0.337,
+          0.4411
+        ],
+        "fillIntensity": 0.4852,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.0706,
+        "streetLight": 0.0706,
+        "skyCall": [
+          0.720852,
+          0.279236,
+          0.63435,
+          0.959866,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          0.959866
+        ]
+      },
+      "after": {
+        "dayT": 0.295,
+        "clock": "07:04",
+        "dayF": 0.95987,
+        "nightF": 0,
+        "duskF": 0.12174,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7209,
+          0.2792,
+          0.6343
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.002791,
+        "fogColor": "#C29887",
+        "fogLinear": [
+          0.5424,
+          0.3155,
+          0.2405
+        ],
+        "clearColor": "#C29887",
+        "sunIntensity": 4.2728,
+        "sunColor": "#FFC7A1",
+        "sunLinear": [
+          1,
+          0.5685,
+          0.3581
+        ],
+        "sunPos": [
+          194.2341,
+          86.7902,
+          156.7208
+        ],
+        "sunTarget": [
+          -22.0215,
+          3.0195,
+          -33.5841
+        ],
+        "hemiIntensity": 1.5248,
+        "hemiSky": "#A1BFDD",
+        "hemiSkyLinear": [
+          0.3587,
+          0.5235,
+          0.7224
+        ],
+        "hemiGround": "#88746F",
+        "hemiGroundLinear": [
+          0.2473,
+          0.1759,
+          0.1576
+        ],
+        "ambIntensity": 0.2368,
+        "ambColor": "#8C9DB2",
+        "ambLinear": [
+          0.263,
+          0.3355,
+          0.4441
+        ],
+        "fillIntensity": 0.4852,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.0706,
+        "streetLight": 0.0706,
+        "skyCall": [
+          0.720852,
+          0.279236,
+          0.63435,
+          0.959866,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          0.959866
+        ],
+        "fillMagentaIntensity": 0.0487,
+        "fillCyanIntensity": 0.0365,
+        "fillMagentaPos": [
+          -202.1927,
+          113.0195,
+          -192.1348
+        ],
+        "fillCyanPos": [
+          -57.6829,
+          88.0195,
+          -270.9199
+        ]
+      }
+    },
+    {
+      "dayT": 0.3,
+      "before": {
+        "dayT": 0.3,
+        "clock": "07:11",
+        "dayF": 0.99694,
+        "nightF": 0,
+        "duskF": 0.03402,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7139,
+          0.3093,
+          0.6282
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.004776,
+        "fogColor": "#C29C86",
+        "fogLinear": [
+          0.5417,
+          0.3332,
+          0.237
+        ],
+        "clearColor": "#C29C86",
+        "sunIntensity": 4.4365,
+        "sunColor": "#FFCCA5",
+        "sunLinear": [
+          1,
+          0.603,
+          0.3766
+        ],
+        "sunPos": [
+          192.1414,
+          95.8388,
+          154.8792
+        ],
+        "sunTarget": [
+          -22.0304,
+          3.0539,
+          -33.592
+        ],
+        "hemiIntensity": 1.5296,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.3498,
+          0.5593,
+          0.7591
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.2398,
+        "ambColor": "#899DB3",
+        "ambLinear": [
+          0.2521,
+          0.339,
+          0.4514
+        ],
+        "fillIntensity": 0.4896,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.0197,
+        "streetLight": 0.0197,
+        "skyCall": [
+          0.713906,
+          0.309283,
+          0.628237,
+          0.996937,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          0.996937
+        ]
+      },
+      "after": {
+        "dayT": 0.3,
+        "clock": "07:11",
+        "dayF": 0.99694,
+        "nightF": 0,
+        "duskF": 0.03402,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.7139,
+          0.3093,
+          0.6282
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.002952,
+        "fogColor": "#C29C87",
+        "fogLinear": [
+          0.5407,
+          0.331,
+          0.2416
+        ],
+        "clearColor": "#C29C87",
+        "sunIntensity": 4.4365,
+        "sunColor": "#FFCBA5",
+        "sunLinear": [
+          1,
+          0.5987,
+          0.3781
+        ],
+        "sunPos": [
+          192.1414,
+          95.8388,
+          154.8792
+        ],
+        "sunTarget": [
+          -22.0304,
+          3.0539,
+          -33.592
+        ],
+        "hemiIntensity": 1.5296,
+        "hemiSky": "#A0C4E1",
+        "hemiSkyLinear": [
+          0.353,
+          0.5515,
+          0.7516
+        ],
+        "hemiGround": "#87766F",
+        "hemiGroundLinear": [
+          0.242,
+          0.1824,
+          0.1593
+        ],
+        "ambIntensity": 0.2398,
+        "ambColor": "#899DB3",
+        "ambLinear": [
+          0.252,
+          0.3386,
+          0.4521
+        ],
+        "fillIntensity": 0.4896,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.0197,
+        "streetLight": 0.0197,
+        "skyCall": [
+          0.713906,
+          0.309283,
+          0.628237,
+          0.996937,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          0.996937
+        ],
+        "fillMagentaIntensity": 0.0136,
+        "fillCyanIntensity": 0.0102,
+        "fillMagentaPos": [
+          -202.2016,
+          113.0539,
+          -192.1427
+        ],
+        "fillCyanPos": [
+          -57.6918,
+          88.0539,
+          -270.9278
+        ]
+      }
+    },
+    {
+      "dayT": 0.313,
+      "before": {
+        "dayT": 0.313,
+        "clock": "07:30",
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.6926,
+          0.3859,
+          0.6095
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.00475,
+        "fogColor": "#C29D87",
+        "fogLinear": [
+          0.54,
+          0.337,
+          0.242
+        ],
+        "clearColor": "#C29D87",
+        "sunIntensity": 4.45,
+        "sunColor": "#FFD4B2",
+        "sunLinear": [
+          1,
+          0.6589,
+          0.4467
+        ],
+        "sunPos": [
+          185.7555,
+          118.7583,
+          149.2596
+        ],
+        "sunTarget": [
+          -22.0139,
+          2.9895,
+          -33.5775
+        ],
+        "hemiIntensity": 1.53,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.35,
+          0.56,
+          0.76
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.24,
+        "ambColor": "#899EB3",
+        "ambLinear": [
+          0.251,
+          0.3396,
+          0.4528
+        ],
+        "fillIntensity": 0.49,
+        "fillColor": "#8899BB",
+        "streetLevel": 0,
+        "streetLight": 0,
+        "skyCall": [
+          0.692565,
+          0.385896,
+          0.609457,
+          1,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "dayT": 0.313,
+        "clock": "07:30",
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.6926,
+          0.3859,
+          0.6095
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.003,
+        "fogColor": "#C29D87",
+        "fogLinear": [
+          0.54,
+          0.337,
+          0.242
+        ],
+        "clearColor": "#C29D87",
+        "sunIntensity": 4.45,
+        "sunColor": "#FFD4B2",
+        "sunLinear": [
+          1,
+          0.6589,
+          0.4467
+        ],
+        "sunPos": [
+          185.7555,
+          118.7583,
+          149.2596
+        ],
+        "sunTarget": [
+          -22.0139,
+          2.9895,
+          -33.5775
+        ],
+        "hemiIntensity": 1.53,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.35,
+          0.56,
+          0.76
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.24,
+        "ambColor": "#899EB3",
+        "ambLinear": [
+          0.251,
+          0.3396,
+          0.4528
+        ],
+        "fillIntensity": 0.49,
+        "fillColor": "#8899BB",
+        "streetLevel": 0,
+        "streetLight": 0,
+        "skyCall": [
+          0.692565,
+          0.385896,
+          0.609457,
+          1,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          1
+        ],
+        "fillMagentaIntensity": 0,
+        "fillCyanIntensity": 0,
+        "fillMagentaPos": [
+          -202.1852,
+          112.9895,
+          -192.1282
+        ],
+        "fillCyanPos": [
+          -57.6753,
+          87.9895,
+          -270.9133
+        ]
+      }
+    },
+    {
+      "dayT": 0.4,
+      "before": {
+        "dayT": 0.4,
+        "clock": "09:36",
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.441,
+          0.8093,
+          0.3881
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.00475,
+        "fogColor": "#C29D87",
+        "fogLinear": [
+          0.54,
+          0.337,
+          0.242
+        ],
+        "clearColor": "#C29D87",
+        "sunIntensity": 4.45,
+        "sunColor": "#FFEDD7",
+        "sunLinear": [
+          1,
+          0.845,
+          0.68
+        ],
+        "sunPos": [
+          110.3052,
+          245.7584,
+          82.8633
+        ],
+        "sunTarget": [
+          -21.9899,
+          2.9736,
+          -33.5564
+        ],
+        "hemiIntensity": 1.53,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.35,
+          0.56,
+          0.76
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.24,
+        "ambColor": "#899EB3",
+        "ambLinear": [
+          0.251,
+          0.3396,
+          0.4528
+        ],
+        "fillIntensity": 0.49,
+        "fillColor": "#8899BB",
+        "streetLevel": 0,
+        "streetLight": 0,
+        "skyCall": [
+          0.440984,
+          0.809283,
+          0.388066,
+          1,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "dayT": 0.4,
+        "clock": "09:36",
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0.441,
+          0.8093,
+          0.3881
+        ],
+        "moonDir": [
+          -0.7026,
+          0.3523,
+          -0.6183
+        ],
+        "fogDensity": 0.003,
+        "fogColor": "#C29D87",
+        "fogLinear": [
+          0.54,
+          0.337,
+          0.242
+        ],
+        "clearColor": "#C29D87",
+        "sunIntensity": 4.45,
+        "sunColor": "#FFEDD7",
+        "sunLinear": [
+          1,
+          0.845,
+          0.68
+        ],
+        "sunPos": [
+          110.3052,
+          245.7584,
+          82.8633
+        ],
+        "sunTarget": [
+          -21.9899,
+          2.9736,
+          -33.5564
+        ],
+        "hemiIntensity": 1.53,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.35,
+          0.56,
+          0.76
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.24,
+        "ambColor": "#899EB3",
+        "ambLinear": [
+          0.251,
+          0.3396,
+          0.4528
+        ],
+        "fillIntensity": 0.49,
+        "fillColor": "#8899BB",
+        "streetLevel": 0,
+        "streetLight": 0,
+        "skyCall": [
+          0.440984,
+          0.809283,
+          0.388066,
+          1,
+          0,
+          10.116667,
+          -0.70259,
+          0.352274,
+          -0.61828,
+          0,
+          1
+        ],
+        "fillMagentaIntensity": 0,
+        "fillCyanIntensity": 0,
+        "fillMagentaPos": [
+          -202.1612,
+          112.9736,
+          -192.1071
+        ],
+        "fillCyanPos": [
+          -57.6513,
+          87.9736,
+          -270.8921
+        ]
+      }
+    },
+    {
+      "dayT": 0.5,
+      "before": {
+        "dayT": 0.5,
+        "clock": "12:00",
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0,
+          1,
+          0
+        ],
+        "moonDir": [
+          0.9359,
+          0.3523,
+          0
+        ],
+        "fogDensity": 0.00475,
+        "fogColor": "#C29D87",
+        "fogLinear": [
+          0.54,
+          0.337,
+          0.242
+        ],
+        "clearColor": "#C29D87",
+        "sunIntensity": 4.45,
+        "sunColor": "#FFEDD7",
+        "sunLinear": [
+          1,
+          0.845,
+          0.68
+        ],
+        "sunPos": [
+          -21.9865,
+          303,
+          -33.5534
+        ],
+        "sunTarget": [
+          -21.9865,
+          3,
+          -33.5534
+        ],
+        "hemiIntensity": 1.53,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.35,
+          0.56,
+          0.76
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.24,
+        "ambColor": "#899EB3",
+        "ambLinear": [
+          0.251,
+          0.3396,
+          0.4528
+        ],
+        "fillIntensity": 0.49,
+        "fillColor": "#8899BB",
+        "streetLevel": 0,
+        "streetLight": 0,
+        "skyCall": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          10.116667,
+          0.935897,
+          0.352274,
+          0,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "dayT": 0.5,
+        "clock": "12:00",
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          0,
+          1,
+          0
+        ],
+        "moonDir": [
+          0.9359,
+          0.3523,
+          0
+        ],
+        "fogDensity": 0.003,
+        "fogColor": "#C29D87",
+        "fogLinear": [
+          0.54,
+          0.337,
+          0.242
+        ],
+        "clearColor": "#C29D87",
+        "sunIntensity": 4.45,
+        "sunColor": "#FFEDD7",
+        "sunLinear": [
+          1,
+          0.845,
+          0.68
+        ],
+        "sunPos": [
+          -21.9865,
+          303,
+          -33.5534
+        ],
+        "sunTarget": [
+          -21.9865,
+          3,
+          -33.5534
+        ],
+        "hemiIntensity": 1.53,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.35,
+          0.56,
+          0.76
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.24,
+        "ambColor": "#899EB3",
+        "ambLinear": [
+          0.251,
+          0.3396,
+          0.4528
+        ],
+        "fillIntensity": 0.49,
+        "fillColor": "#8899BB",
+        "streetLevel": 0,
+        "streetLight": 0,
+        "skyCall": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          10.116667,
+          0.935897,
+          0.352274,
+          0,
+          0,
+          1
+        ],
+        "fillMagentaIntensity": 0,
+        "fillCyanIntensity": 0,
+        "fillMagentaPos": [
+          -202.1578,
+          113,
+          -192.1041
+        ],
+        "fillCyanPos": [
+          -57.6479,
+          88,
+          -270.8891
+        ]
+      }
+    },
+    {
+      "dayT": 0.6,
+      "before": {
+        "dayT": 0.6,
+        "clock": "14:23",
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.441,
+          0.8093,
+          -0.3881
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.00475,
+        "fogColor": "#C29D87",
+        "fogLinear": [
+          0.54,
+          0.337,
+          0.242
+        ],
+        "clearColor": "#C29D87",
+        "sunIntensity": 4.45,
+        "sunColor": "#FFEDD7",
+        "sunLinear": [
+          1,
+          0.845,
+          0.68
+        ],
+        "sunPos": [
+          -154.2904,
+          245.806,
+          -149.9808
+        ],
+        "sunTarget": [
+          -21.9953,
+          3.0212,
+          -33.5611
+        ],
+        "hemiIntensity": 1.53,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.35,
+          0.56,
+          0.76
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.24,
+        "ambColor": "#899EB3",
+        "ambLinear": [
+          0.251,
+          0.3396,
+          0.4528
+        ],
+        "fillIntensity": 0.49,
+        "fillColor": "#8899BB",
+        "streetLevel": 0,
+        "streetLight": 0,
+        "skyCall": [
+          -0.440984,
+          0.809283,
+          -0.388066,
+          1,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          1
+        ]
+      },
+      "after": {
+        "dayT": 0.6,
+        "clock": "14:23",
+        "dayF": 1,
+        "nightF": 0,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.441,
+          0.8093,
+          -0.3881
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.003,
+        "fogColor": "#C29D87",
+        "fogLinear": [
+          0.54,
+          0.337,
+          0.242
+        ],
+        "clearColor": "#C29D87",
+        "sunIntensity": 4.45,
+        "sunColor": "#FFEDD7",
+        "sunLinear": [
+          1,
+          0.845,
+          0.68
+        ],
+        "sunPos": [
+          -154.2904,
+          245.806,
+          -149.9808
+        ],
+        "sunTarget": [
+          -21.9953,
+          3.0212,
+          -33.5611
+        ],
+        "hemiIntensity": 1.53,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.35,
+          0.56,
+          0.76
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.24,
+        "ambColor": "#899EB3",
+        "ambLinear": [
+          0.251,
+          0.3396,
+          0.4528
+        ],
+        "fillIntensity": 0.49,
+        "fillColor": "#8899BB",
+        "streetLevel": 0,
+        "streetLight": 0,
+        "skyCall": [
+          -0.440984,
+          0.809283,
+          -0.388066,
+          1,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          1
+        ],
+        "fillMagentaIntensity": 0,
+        "fillCyanIntensity": 0,
+        "fillMagentaPos": [
+          158.1759,
+          113.0212,
+          124.9896
+        ],
+        "fillCyanPos": [
+          13.6661,
+          88.0212,
+          203.7746
+        ]
+      }
+    },
+    {
+      "dayT": 0.7,
+      "before": {
+        "dayT": 0.7,
+        "clock": "16:47",
+        "dayF": 0.99694,
+        "nightF": 0,
+        "duskF": 0.03402,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7139,
+          0.3093,
+          -0.6282
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.004776,
+        "fogColor": "#C29C86",
+        "fogLinear": [
+          0.5417,
+          0.3332,
+          0.237
+        ],
+        "clearColor": "#C29C86",
+        "sunIntensity": 4.4365,
+        "sunColor": "#FFCCA5",
+        "sunLinear": [
+          1,
+          0.603,
+          0.3766
+        ],
+        "sunPos": [
+          -236.1938,
+          95.7655,
+          -222.0558
+        ],
+        "sunTarget": [
+          -22.022,
+          2.9807,
+          -33.5846
+        ],
+        "hemiIntensity": 1.5296,
+        "hemiSky": "#A0C5E2",
+        "hemiSkyLinear": [
+          0.3498,
+          0.5593,
+          0.7591
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.2398,
+        "ambColor": "#899DB3",
+        "ambLinear": [
+          0.2521,
+          0.339,
+          0.4514
+        ],
+        "fillIntensity": 0.4896,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.0197,
+        "streetLight": 0.0197,
+        "skyCall": [
+          -0.713906,
+          0.309283,
+          -0.628237,
+          0.996937,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          0.996937
+        ]
+      },
+      "after": {
+        "dayT": 0.7,
+        "clock": "16:47",
+        "dayF": 0.99694,
+        "nightF": 0,
+        "duskF": 0.03402,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7139,
+          0.3093,
+          -0.6282
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.002952,
+        "fogColor": "#C29C87",
+        "fogLinear": [
+          0.5407,
+          0.331,
+          0.2416
+        ],
+        "clearColor": "#C29C87",
+        "sunIntensity": 4.4365,
+        "sunColor": "#FFCBA5",
+        "sunLinear": [
+          1,
+          0.5987,
+          0.3781
+        ],
+        "sunPos": [
+          -236.1938,
+          95.7655,
+          -222.0558
+        ],
+        "sunTarget": [
+          -22.022,
+          2.9807,
+          -33.5846
+        ],
+        "hemiIntensity": 1.5296,
+        "hemiSky": "#A0C4E1",
+        "hemiSkyLinear": [
+          0.353,
+          0.5515,
+          0.7516
+        ],
+        "hemiGround": "#87766F",
+        "hemiGroundLinear": [
+          0.242,
+          0.1824,
+          0.1593
+        ],
+        "ambIntensity": 0.2398,
+        "ambColor": "#899DB3",
+        "ambLinear": [
+          0.252,
+          0.3386,
+          0.4521
+        ],
+        "fillIntensity": 0.4896,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.0197,
+        "streetLight": 0.0197,
+        "skyCall": [
+          -0.713906,
+          0.309283,
+          -0.628237,
+          0.996937,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          0.996937
+        ],
+        "fillMagentaIntensity": 0.0136,
+        "fillCyanIntensity": 0.0102,
+        "fillMagentaPos": [
+          158.1493,
+          112.9807,
+          124.9661
+        ],
+        "fillCyanPos": [
+          13.6394,
+          87.9807,
+          203.7512
+        ]
+      }
+    },
+    {
+      "dayT": 0.72,
+      "before": {
+        "dayT": 0.72,
+        "clock": "17:16",
+        "dayF": 0.66226,
+        "nightF": 0,
+        "duskF": 0.56742,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7374,
+          0.1876,
+          -0.6489
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.005176,
+        "fogColor": "#C78F6F",
+        "fogLinear": [
+          0.5684,
+          0.274,
+          0.1592
+        ],
+        "clearColor": "#C78F6F",
+        "sunIntensity": 2.9589,
+        "sunColor": "#FFC193",
+        "sunLinear": [
+          1,
+          0.5337,
+          0.2897
+        ],
+        "sunPos": [
+          -243.2378,
+          59.2444,
+          -228.2545
+        ],
+        "sunTarget": [
+          -22.0203,
+          2.9784,
+          -33.5831
+        ],
+        "hemiIntensity": 1.4861,
+        "hemiSky": "#9BB9D5",
+        "hemiSkyLinear": [
+          0.3264,
+          0.4823,
+          0.6654
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.213,
+        "ambColor": "#A2979F",
+        "ambLinear": [
+          0.361,
+          0.3112,
+          0.3454
+        ],
+        "fillIntensity": 0.4495,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.3291,
+        "streetLight": 0.3291,
+        "skyCall": [
+          -0.737392,
+          0.187553,
+          -0.648905,
+          0.66226,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          0.66226
+        ]
+      },
+      "after": {
+        "dayT": 0.72,
+        "clock": "17:16",
+        "dayF": 0.66226,
+        "nightF": 0,
+        "duskF": 0.56742,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7374,
+          0.1876,
+          -0.6489
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.00218,
+        "fogColor": "#C48685",
+        "fogLinear": [
+          0.5513,
+          0.2366,
+          0.2352
+        ],
+        "clearColor": "#C48685",
+        "sunIntensity": 2.9589,
+        "sunColor": "#FFB89D",
+        "sunLinear": [
+          1,
+          0.478,
+          0.3351
+        ],
+        "sunPos": [
+          -243.2378,
+          59.2444,
+          -228.2545
+        ],
+        "sunTarget": [
+          -22.0203,
+          2.9784,
+          -33.5831
+        ],
+        "hemiIntensity": 1.4861,
+        "hemiSky": "#A7A6C7",
+        "hemiSkyLinear": [
+          0.3874,
+          0.3795,
+          0.5721
+        ],
+        "hemiGround": "#8F696C",
+        "hemiGroundLinear": [
+          0.274,
+          0.1424,
+          0.1487
+        ],
+        "ambIntensity": 0.213,
+        "ambColor": "#A094A5",
+        "ambLinear": [
+          0.3536,
+          0.2948,
+          0.3786
+        ],
+        "fillIntensity": 0.4495,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.3291,
+        "streetLight": 0.3291,
+        "skyCall": [
+          -0.737392,
+          0.187553,
+          -0.648905,
+          0.66226,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          0.66226
+        ],
+        "fillMagentaIntensity": 0.227,
+        "fillCyanIntensity": 0.1702,
+        "fillMagentaPos": [
+          158.1509,
+          112.9784,
+          124.9676
+        ],
+        "fillCyanPos": [
+          13.6411,
+          87.9784,
+          203.7526
+        ]
+      }
+    },
+    {
+      "dayT": 0.735,
+      "before": {
+        "dayT": 0.735,
+        "clock": "17:38",
+        "dayF": 0.2623,
+        "nightF": 0,
+        "duskF": 0.9591,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7474,
+          0.0942,
+          -0.6577
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.005469,
+        "fogColor": "#CA845A",
+        "fogLinear": [
+          0.588,
+          0.2305,
+          0.102
+        ],
+        "clearColor": "#CA845A",
+        "sunIntensity": 1.1931,
+        "sunColor": "#FFBD8C",
+        "sunLinear": [
+          1,
+          0.5105,
+          0.2606
+        ],
+        "sunPos": [
+          -246.2329,
+          31.2162,
+          -230.8902
+        ],
+        "sunTarget": [
+          -22.0203,
+          2.957,
+          -33.5831
+        ],
+        "hemiIntensity": 1.4341,
+        "hemiSky": "#95A8C4",
+        "hemiSkyLinear": [
+          0.2984,
+          0.3903,
+          0.5534
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.181,
+        "ambColor": "#BC8A78",
+        "ambLinear": [
+          0.5015,
+          0.2549,
+          0.1885
+        ],
+        "fillIntensity": 0.4015,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5563,
+        "streetLight": 0.5563,
+        "skyCall": [
+          -0.747376,
+          0.094197,
+          -0.65769,
+          0.262304,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          0.262304
+        ]
+      },
+      "after": {
+        "dayT": 0.735,
+        "clock": "17:38",
+        "dayF": 0.2623,
+        "nightF": 0,
+        "duskF": 0.9591,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7474,
+          0.0942,
+          -0.6577
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.002042,
+        "fogColor": "#C57284",
+        "fogLinear": [
+          0.5592,
+          0.1672,
+          0.2305
+        ],
+        "clearColor": "#C57284",
+        "sunIntensity": 1.1931,
+        "sunColor": "#FFAE9F",
+        "sunLinear": [
+          1,
+          0.4257,
+          0.349
+        ],
+        "sunPos": [
+          -246.2329,
+          31.2162,
+          -230.8902
+        ],
+        "sunTarget": [
+          -22.0203,
+          2.957,
+          -33.5831
+        ],
+        "hemiIntensity": 1.4341,
+        "hemiSky": "#AD8EB5",
+        "hemiSkyLinear": [
+          0.4183,
+          0.2712,
+          0.4622
+        ],
+        "hemiGround": "#945E69",
+        "hemiGroundLinear": [
+          0.2975,
+          0.1131,
+          0.1408
+        ],
+        "ambIntensity": 0.181,
+        "ambColor": "#B87D92",
+        "ambLinear": [
+          0.4791,
+          0.2058,
+          0.2884
+        ],
+        "fillIntensity": 0.4015,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5563,
+        "streetLight": 0.5563,
+        "skyCall": [
+          -0.747376,
+          0.094197,
+          -0.65769,
+          0.262304,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          0.262304
+        ],
+        "fillMagentaIntensity": 0.3836,
+        "fillCyanIntensity": 0.2877,
+        "fillMagentaPos": [
+          158.151,
+          112.957,
+          124.9676
+        ],
+        "fillCyanPos": [
+          13.6411,
+          87.957,
+          203.7527
+        ]
+      }
+    },
+    {
+      "dayT": 0.74,
+      "before": {
+        "dayT": 0.74,
+        "clock": "17:45",
+        "dayF": 0.149,
+        "nightF": 0,
+        "duskF": 0.9997,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7492,
+          0.0629,
+          -0.6593
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.0055,
+        "fogColor": "#CA8357",
+        "fogLinear": [
+          0.59,
+          0.226,
+          0.096
+        ],
+        "clearColor": "#CA8357",
+        "sunIntensity": 0.6928,
+        "sunColor": "#FFBD8B",
+        "sunLinear": [
+          1,
+          0.51,
+          0.26
+        ],
+        "sunPos": [
+          -246.7849,
+          21.8799,
+          -231.3759
+        ],
+        "sunTarget": [
+          -22.0161,
+          3.0249,
+          -33.5794
+        ],
+        "hemiIntensity": 1.4194,
+        "hemiSky": "#93A3BF",
+        "hemiSkyLinear": [
+          0.2904,
+          0.3643,
+          0.5217
+        ],
+        "hemiGround": "#86776F",
+        "hemiGroundLinear": [
+          0.24,
+          0.185,
+          0.16
+        ],
+        "ambIntensity": 0.1719,
+        "ambColor": "#C2876B",
+        "ambLinear": [
+          0.5406,
+          0.2405,
+          0.1459
+        ],
+        "fillIntensity": 0.3879,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5798,
+        "streetLight": 0.5798,
+        "skyCall": [
+          -0.749229,
+          0.06285,
+          -0.659322,
+          0.149003,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          0.149003
+        ]
+      },
+      "after": {
+        "dayT": 0.74,
+        "clock": "17:45",
+        "dayF": 0.149,
+        "nightF": 0,
+        "duskF": 0.9997,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7492,
+          0.0629,
+          -0.6593
+        ],
+        "moonDir": [
+          0.7026,
+          0.3523,
+          0.6183
+        ],
+        "fogDensity": 0.00205,
+        "fogColor": "#C56F84",
+        "fogLinear": [
+          0.56,
+          0.1601,
+          0.23
+        ],
+        "clearColor": "#C56F84",
+        "sunIntensity": 0.6928,
+        "sunColor": "#FFAEA0",
+        "sunLinear": [
+          1,
+          0.4218,
+          0.3524
+        ],
+        "sunPos": [
+          -246.7849,
+          21.8799,
+          -231.3759
+        ],
+        "sunTarget": [
+          -22.0161,
+          3.0249,
+          -33.5794
+        ],
+        "hemiIntensity": 1.4194,
+        "hemiSky": "#AD8BB2",
+        "hemiSkyLinear": [
+          0.4203,
+          0.2563,
+          0.4463
+        ],
+        "hemiGround": "#955D69",
+        "hemiGroundLinear": [
+          0.3,
+          0.11,
+          0.14
+        ],
+        "ambIntensity": 0.1719,
+        "ambColor": "#BE778C",
+        "ambLinear": [
+          0.5144,
+          0.1828,
+          0.2629
+        ],
+        "fillIntensity": 0.3879,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5798,
+        "streetLight": 0.5798,
+        "skyCall": [
+          -0.749229,
+          0.06285,
+          -0.659322,
+          0.149003,
+          0,
+          10.116667,
+          0.70259,
+          0.352274,
+          0.61828,
+          0,
+          0.149003
+        ],
+        "fillMagentaIntensity": 0.3999,
+        "fillCyanIntensity": 0.2999,
+        "fillMagentaPos": [
+          158.1552,
+          113.0249,
+          124.9713
+        ],
+        "fillCyanPos": [
+          13.6453,
+          88.0249,
+          203.7564
+        ]
+      }
+    },
+    {
+      "dayT": 0.7468,
+      "before": {
+        "dayT": 0.7468,
+        "clock": "17:55",
+        "dayF": 0.03846,
+        "nightF": 0.0819,
+        "duskF": 1,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7506,
+          0.0201,
+          -0.6605
+        ],
+        "moonDir": [
+          0.6959,
+          0.3752,
+          0.6124
+        ],
+        "fogDensity": 0.005656,
+        "fogColor": "#C37F58",
+        "fogLinear": [
+          0.5448,
+          0.2134,
+          0.0965
+        ],
+        "clearColor": "#C37F58",
+        "sunIntensity": 0.3375,
+        "sunColor": "#F9BE96",
+        "sunLinear": [
+          0.9506,
+          0.5158,
+          0.3067
+        ],
+        "sunPos": [
+          186.7361,
+          115.5845,
+          150.1225
+        ],
+        "sunTarget": [
+          -22.0283,
+          3.0365,
+          -33.5902
+        ],
+        "hemiIntensity": 1.4787,
+        "hemiSky": "#8F9CB8",
+        "hemiSkyLinear": [
+          0.2731,
+          0.3311,
+          0.4776
+        ],
+        "hemiGround": "#84756E",
+        "hemiGroundLinear": [
+          0.2289,
+          0.178,
+          0.1559
+        ],
+        "ambIntensity": 0.1999,
+        "ambColor": "#C1805D",
+        "ambLinear": [
+          0.5335,
+          0.2175,
+          0.1094
+        ],
+        "fillIntensity": 0.3746,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.58,
+        "streetLight": 0.58,
+        "skyCall": [
+          -0.750561,
+          0.020124,
+          -0.660494,
+          0.038458,
+          0,
+          10.116667,
+          0.695882,
+          0.37516,
+          0.612376,
+          0.081897,
+          0.038458
+        ]
+      },
+      "after": {
+        "dayT": 0.7468,
+        "clock": "17:55",
+        "dayF": 0.03846,
+        "nightF": 0.0819,
+        "duskF": 1,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7506,
+          0.0201,
+          -0.6605
+        ],
+        "moonDir": [
+          0.6959,
+          0.3752,
+          0.6124
+        ],
+        "fogDensity": 0.00205,
+        "fogColor": "#BE6C81",
+        "fogLinear": [
+          0.5174,
+          0.1498,
+          0.2212
+        ],
+        "clearColor": "#BE6C81",
+        "sunIntensity": 0.3375,
+        "sunColor": "#FBB3AA",
+        "sunLinear": [
+          0.9658,
+          0.4536,
+          0.4003
+        ],
+        "sunPos": [
+          186.7361,
+          115.5845,
+          150.1225
+        ],
+        "sunTarget": [
+          -22.0283,
+          3.0365,
+          -33.5902
+        ],
+        "hemiIntensity": 1.4787,
+        "hemiSky": "#A887AF",
+        "hemiSkyLinear": [
+          0.3902,
+          0.2415,
+          0.43
+        ],
+        "hemiGround": "#925C69",
+        "hemiGroundLinear": [
+          0.2863,
+          0.1075,
+          0.142
+        ],
+        "ambIntensity": 0.1999,
+        "ambColor": "#B96D84",
+        "ambLinear": [
+          0.4878,
+          0.1541,
+          0.2305
+        ],
+        "fillIntensity": 0.3746,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.58,
+        "streetLight": 0.58,
+        "skyCall": [
+          -0.750561,
+          0.020124,
+          -0.660494,
+          0.038458,
+          0,
+          10.116667,
+          0.695882,
+          0.37516,
+          0.612376,
+          0.081897,
+          0.038458
+        ],
+        "fillMagentaIntensity": 0.4,
+        "fillCyanIntensity": 0.3,
+        "fillMagentaPos": [
+          -202.1996,
+          113.0365,
+          -192.1409
+        ],
+        "fillCyanPos": [
+          -57.6897,
+          88.0365,
+          -270.9259
+        ]
+      }
+    },
+    {
+      "dayT": 0.75,
+      "before": {
+        "dayT": 0.75,
+        "clock": "18:00",
+        "dayF": 0.00997,
+        "nightF": 0.20863,
+        "duskF": 0.95703,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7507,
+          0,
+          -0.6606
+        ],
+        "moonDir": [
+          0.6847,
+          0.4101,
+          0.6025
+        ],
+        "fogDensity": 0.005864,
+        "fogColor": "#B77B5A",
+        "fogLinear": [
+          0.4731,
+          0.1976,
+          0.1022
+        ],
+        "clearColor": "#B77B5A",
+        "sunIntensity": 0.417,
+        "sunColor": "#F0C0A6",
+        "sunLinear": [
+          0.8741,
+          0.5249,
+          0.3789
+        ],
+        "sunPos": [
+          183.3787,
+          126.0549,
+          147.168
+        ],
+        "sunTarget": [
+          -22.0233,
+          3.018,
+          -33.5857
+        ],
+        "hemiIntensity": 1.5891,
+        "hemiSky": "#8B98B3",
+        "hemiSkyLinear": [
+          0.2566,
+          0.3139,
+          0.4509
+        ],
+        "hemiGround": "#7F726C",
+        "hemiGroundLinear": [
+          0.2118,
+          0.1673,
+          0.1496
+        ],
+        "ambIntensity": 0.2547,
+        "ambColor": "#B77B5B",
+        "ambLinear": [
+          0.4708,
+          0.1989,
+          0.1055
+        ],
+        "fillIntensity": 0.3712,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5551,
+        "streetLight": 0.5551,
+        "skyCall": [
+          -0.750714,
+          0,
+          -0.660628,
+          0.009974,
+          0,
+          10.116667,
+          0.684673,
+          0.410123,
+          0.602513,
+          0.20863,
+          0.009974
+        ]
+      },
+      "after": {
+        "dayT": 0.75,
+        "clock": "18:00",
+        "dayF": 0.00997,
+        "nightF": 0.20863,
+        "duskF": 0.95703,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7507,
+          0,
+          -0.6606
+        ],
+        "moonDir": [
+          0.6847,
+          0.4101,
+          0.6025
+        ],
+        "fogDensity": 0.002029,
+        "fogColor": "#B3697E",
+        "fogLinear": [
+          0.4508,
+          0.1401,
+          0.2079
+        ],
+        "clearColor": "#B3697E",
+        "sunIntensity": 0.417,
+        "sunColor": "#F5BCB7",
+        "sunLinear": [
+          0.9128,
+          0.5047,
+          0.4724
+        ],
+        "sunPos": [
+          183.3787,
+          126.0549,
+          147.168
+        ],
+        "sunTarget": [
+          -22.0233,
+          3.018,
+          -33.5857
+        ],
+        "hemiIntensity": 1.5891,
+        "hemiSky": "#9E85AE",
+        "hemiSkyLinear": [
+          0.3428,
+          0.2347,
+          0.4225
+        ],
+        "hemiGround": "#8C5B6A",
+        "hemiGroundLinear": [
+          0.264,
+          0.1049,
+          0.1454
+        ],
+        "ambIntensity": 0.2547,
+        "ambColor": "#AB687F",
+        "ambLinear": [
+          0.4059,
+          0.1378,
+          0.2134
+        ],
+        "fillIntensity": 0.3712,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5551,
+        "streetLight": 0.5551,
+        "skyCall": [
+          -0.750714,
+          0,
+          -0.660628,
+          0.009974,
+          0,
+          10.116667,
+          0.684673,
+          0.410123,
+          0.602513,
+          0.20863,
+          0.009974
+        ],
+        "fillMagentaIntensity": 0.3828,
+        "fillCyanIntensity": 0.2871,
+        "fillMagentaPos": [
+          -202.1946,
+          113.018,
+          -192.1364
+        ],
+        "fillCyanPos": [
+          -57.6847,
+          88.018,
+          -270.9215
+        ]
+      }
+    },
+    {
+      "dayT": 0.7556,
+      "before": {
+        "dayT": 0.7556,
+        "clock": "18:08",
+        "dayF": 0,
+        "nightF": 0.50158,
+        "duskF": 0.72523,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7502,
+          -0.0352,
+          -0.6602
+        ],
+        "moonDir": [
+          0.655,
+          0.4886,
+          0.5764
+        ],
+        "fogDensity": 0.006247,
+        "fogColor": "#967161",
+        "fogLinear": [
+          0.3063,
+          0.164,
+          0.119
+        ],
+        "clearColor": "#967161",
+        "sunIntensity": 0.8476,
+        "sunColor": "#D9C3C3",
+        "sunLinear": [
+          0.6974,
+          0.5457,
+          0.5459
+        ],
+        "sunPos": [
+          174.474,
+          149.6033,
+          139.3319
+        ],
+        "sunTarget": [
+          -22.0283,
+          3.0264,
+          -33.5902
+        ],
+        "hemiIntensity": 1.8514,
+        "hemiSky": "#8292AB",
+        "hemiSkyLinear": [
+          0.2223,
+          0.2869,
+          0.4048
+        ],
+        "hemiGround": "#736967",
+        "hemiGroundLinear": [
+          0.1723,
+          0.1424,
+          0.1349
+        ],
+        "ambIntensity": 0.3857,
+        "ambColor": "#967161",
+        "ambLinear": [
+          0.3063,
+          0.164,
+          0.119
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5016,
+        "streetLight": 0.5016,
+        "skyCall": [
+          -0.750248,
+          -0.035212,
+          -0.660218,
+          0,
+          0,
+          10.116667,
+          0.655008,
+          0.48859,
+          0.576407,
+          0.501576,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.7556,
+        "clock": "18:08",
+        "dayF": 0,
+        "nightF": 0.50158,
+        "duskF": 0.72523,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7502,
+          -0.0352,
+          -0.6602
+        ],
+        "moonDir": [
+          0.655,
+          0.4886,
+          0.5764
+        ],
+        "fogDensity": 0.001896,
+        "fogColor": "#946275",
+        "fogLinear": [
+          0.2964,
+          0.122,
+          0.1775
+        ],
+        "clearColor": "#946275",
+        "sunIntensity": 0.8476,
+        "sunColor": "#E6CFD2",
+        "sunLinear": [
+          0.7903,
+          0.6206,
+          0.6415
+        ],
+        "sunPos": [
+          174.474,
+          149.6033,
+          139.3319
+        ],
+        "sunTarget": [
+          -22.0283,
+          3.0264,
+          -33.5902
+        ],
+        "hemiIntensity": 1.8514,
+        "hemiSky": "#8483AC",
+        "hemiSkyLinear": [
+          0.2315,
+          0.2259,
+          0.4119
+        ],
+        "hemiGround": "#80576D",
+        "hemiGroundLinear": [
+          0.2161,
+          0.0945,
+          0.1521
+        ],
+        "ambIntensity": 0.3857,
+        "ambColor": "#85607A",
+        "ambLinear": [
+          0.2354,
+          0.1173,
+          0.1933
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.5016,
+        "streetLight": 0.5016,
+        "skyCall": [
+          -0.750248,
+          -0.035212,
+          -0.660218,
+          0,
+          0,
+          10.116667,
+          0.655008,
+          0.48859,
+          0.576407,
+          0.501576,
+          0
+        ],
+        "fillMagentaIntensity": 0.4013,
+        "fillCyanIntensity": 0.3009,
+        "fillMagentaPos": [
+          -202.1996,
+          113.0264,
+          -192.1409
+        ],
+        "fillCyanPos": [
+          -57.6898,
+          88.0264,
+          -270.9259
+        ]
+      }
+    },
+    {
+      "dayT": 0.758,
+      "before": {
+        "dayT": 0.758,
+        "clock": "18:11",
+        "dayF": 0,
+        "nightF": 0.63307,
+        "duskF": 0.59101,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7498,
+          -0.0503,
+          -0.6598
+        ],
+        "moonDir": [
+          0.64,
+          0.5226,
+          0.5632
+        ],
+        "fogDensity": 0.006396,
+        "fogColor": "#856A62",
+        "fogLinear": [
+          0.233,
+          0.1452,
+          0.1217
+        ],
+        "clearColor": "#856A62",
+        "sunIntensity": 1.0606,
+        "sunColor": "#CEC4CF",
+        "sunLinear": [
+          0.6181,
+          0.5551,
+          0.6208
+        ],
+        "sunPos": [
+          170.0144,
+          159.7385,
+          135.4074
+        ],
+        "sunTarget": [
+          -21.9955,
+          2.9528,
+          -33.5613
+        ],
+        "hemiIntensity": 1.9698,
+        "hemiSky": "#7E8FA7",
+        "hemiSkyLinear": [
+          0.2072,
+          0.2756,
+          0.385
+        ],
+        "hemiGround": "#6E6564",
+        "hemiGroundLinear": [
+          0.1545,
+          0.1312,
+          0.1283
+        ],
+        "ambIntensity": 0.4449,
+        "ambColor": "#856A62",
+        "ambLinear": [
+          0.233,
+          0.1452,
+          0.1217
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.6331,
+        "streetLight": 0.6331,
+        "skyCall": [
+          -0.749764,
+          -0.050292,
+          -0.659792,
+          0,
+          0,
+          10.116667,
+          0.640033,
+          0.522619,
+          0.563229,
+          0.633067,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.758,
+        "clock": "18:11",
+        "dayF": 0,
+        "nightF": 0.63307,
+        "duskF": 0.59101,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7498,
+          -0.0503,
+          -0.6598
+        ],
+        "moonDir": [
+          0.64,
+          0.5226,
+          0.5632
+        ],
+        "fogDensity": 0.001807,
+        "fogColor": "#835C70",
+        "fogLinear": [
+          0.2278,
+          0.1081,
+          0.1634
+        ],
+        "clearColor": "#835C70",
+        "sunIntensity": 1.0606,
+        "sunColor": "#DFD5DD",
+        "sunLinear": [
+          0.7354,
+          0.6682,
+          0.722
+        ],
+        "sunPos": [
+          170.0144,
+          159.7385,
+          135.4074
+        ],
+        "sunTarget": [
+          -21.9955,
+          2.9528,
+          -33.5613
+        ],
+        "hemiIntensity": 1.9698,
+        "hemiSky": "#7781AB",
+        "hemiSkyLinear": [
+          0.1861,
+          0.2194,
+          0.4059
+        ],
+        "hemiGround": "#7B526D",
+        "hemiGroundLinear": [
+          0.1982,
+          0.0853,
+          0.1539
+        ],
+        "ambIntensity": 0.4449,
+        "ambColor": "#745C78",
+        "ambLinear": [
+          0.1746,
+          0.107,
+          0.1883
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.6331,
+        "streetLight": 0.6331,
+        "skyCall": [
+          -0.749764,
+          -0.050292,
+          -0.659792,
+          0,
+          0,
+          10.116667,
+          0.640033,
+          0.522619,
+          0.563229,
+          0.633067,
+          0
+        ],
+        "fillMagentaIntensity": 0.5065,
+        "fillCyanIntensity": 0.3798,
+        "fillMagentaPos": [
+          -202.1668,
+          112.9528,
+          -192.112
+        ],
+        "fillCyanPos": [
+          -57.6569,
+          87.9528,
+          -270.8971
+        ]
+      }
+    },
+    {
+      "dayT": 0.76,
+      "before": {
+        "dayT": 0.76,
+        "clock": "18:14",
+        "dayF": 0,
+        "nightF": 0.73647,
+        "duskF": 0.47385,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7492,
+          -0.0629,
+          -0.6593
+        ],
+        "moonDir": [
+          0.6276,
+          0.5488,
+          0.5522
+        ],
+        "fogDensity": 0.006505,
+        "fogColor": "#756461",
+        "fogLinear": [
+          0.1765,
+          0.128,
+          0.1207
+        ],
+        "clearColor": "#756461",
+        "sunIntensity": 1.2281,
+        "sunColor": "#C5C6D7",
+        "sunLinear": [
+          0.5557,
+          0.5625,
+          0.6798
+        ],
+        "sunPos": [
+          166.2351,
+          167.6729,
+          132.0816
+        ],
+        "sunTarget": [
+          -22.0317,
+          3.0294,
+          -33.5932
+        ],
+        "hemiIntensity": 2.0628,
+        "hemiSky": "#7A8DA4",
+        "hemiSkyLinear": [
+          0.1953,
+          0.2667,
+          0.3695
+        ],
+        "hemiGround": "#696262",
+        "hemiGroundLinear": [
+          0.1406,
+          0.1224,
+          0.1232
+        ],
+        "ambIntensity": 0.4914,
+        "ambColor": "#756461",
+        "ambLinear": [
+          0.1765,
+          0.128,
+          0.1207
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.7365,
+        "streetLight": 0.7365,
+        "skyCall": [
+          -0.749229,
+          -0.06285,
+          -0.659322,
+          0,
+          0,
+          10.116667,
+          0.627556,
+          0.548812,
+          0.552249,
+          0.736473,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.76,
+        "clock": "18:14",
+        "dayF": 0,
+        "nightF": 0.73647,
+        "duskF": 0.47385,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7492,
+          -0.0629,
+          -0.6593
+        ],
+        "moonDir": [
+          0.6276,
+          0.5488,
+          0.5522
+        ],
+        "fogDensity": 0.001721,
+        "fogColor": "#74566D",
+        "fogLinear": [
+          0.1743,
+          0.0932,
+          0.1521
+        ],
+        "clearColor": "#74566D",
+        "sunIntensity": 1.2281,
+        "sunColor": "#D9DAE6",
+        "sunLinear": [
+          0.6922,
+          0.7036,
+          0.7875
+        ],
+        "sunPos": [
+          166.2351,
+          167.6729,
+          132.0816
+        ],
+        "sunTarget": [
+          -22.0317,
+          3.0294,
+          -33.5932
+        ],
+        "hemiIntensity": 2.0628,
+        "hemiSky": "#6D7FAA",
+        "hemiSkyLinear": [
+          0.1534,
+          0.2124,
+          0.4002
+        ],
+        "hemiGround": "#774E6E",
+        "hemiGroundLinear": [
+          0.1858,
+          0.076,
+          0.1547
+        ],
+        "ambIntensity": 0.4914,
+        "ambColor": "#665877",
+        "ambLinear": [
+          0.1341,
+          0.098,
+          0.1857
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 0.7365,
+        "streetLight": 0.7365,
+        "skyCall": [
+          -0.749229,
+          -0.06285,
+          -0.659322,
+          0,
+          0,
+          10.116667,
+          0.627556,
+          0.548812,
+          0.552249,
+          0.736473,
+          0
+        ],
+        "fillMagentaIntensity": 0.5892,
+        "fillCyanIntensity": 0.4419,
+        "fillMagentaPos": [
+          -202.203,
+          113.0294,
+          -192.1439
+        ],
+        "fillCyanPos": [
+          -57.6931,
+          88.0294,
+          -270.9289
+        ]
+      }
+    },
+    {
+      "dayT": 0.77,
+      "before": {
+        "dayT": 0.77,
+        "clock": "18:28",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0.02367,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7448,
+          -0.1255,
+          -0.6554
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.006668,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.744783,
+          -0.125451,
+          -0.655409,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.77,
+        "clock": "18:28",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0.02367,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7448,
+          -0.1255,
+          -0.6554
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.001324,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7854,
+          0.9631
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.744783,
+          -0.125451,
+          -0.655409,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          -202.2011,
+          113.0216,
+          -192.1422
+        ],
+        "fillCyanPos": [
+          -57.6912,
+          88.0216,
+          -270.9273
+        ]
+      }
+    },
+    {
+      "dayT": 0.78,
+      "before": {
+        "dayT": 0.78,
+        "clock": "18:43",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7374,
+          -0.1876,
+          -0.6489
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.737392,
+          -0.187553,
+          -0.648905,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.78,
+        "clock": "18:43",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.7374,
+          -0.1876,
+          -0.6489
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.737392,
+          -0.187553,
+          -0.648905,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          -202.2011,
+          113.0216,
+          -192.1422
+        ],
+        "fillCyanPos": [
+          -57.6912,
+          88.0216,
+          -270.9273
+        ]
+      }
+    },
+    {
+      "dayT": 0.82,
+      "before": {
+        "dayT": 0.82,
+        "clock": "19:40",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.6865,
+          -0.4046,
+          -0.6041
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.686507,
+          -0.404649,
+          -0.604126,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.82,
+        "clock": "19:40",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.6865,
+          -0.4046,
+          -0.6041
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.686507,
+          -0.404649,
+          -0.604126,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          -202.2011,
+          113.0216,
+          -192.1422
+        ],
+        "fillCyanPos": [
+          -57.6912,
+          88.0216,
+          -270.9273
+        ]
+      }
+    },
+    {
+      "dayT": 0.88,
+      "before": {
+        "dayT": 0.88,
+        "clock": "21:07",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.648,
+          -0.5049,
+          -0.5703
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.648013,
+          -0.504869,
+          -0.570251,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.88,
+        "clock": "21:07",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.648,
+          -0.5049,
+          -0.5703
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.648013,
+          -0.504869,
+          -0.570251,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          -202.2011,
+          113.0216,
+          -192.1422
+        ],
+        "fillCyanPos": [
+          -57.6912,
+          88.0216,
+          -270.9273
+        ]
+      }
+    },
+    {
+      "dayT": 0.94,
+      "before": {
+        "dayT": 0.94,
+        "clock": "22:33",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.5081,
+          -0.7361,
+          -0.4471
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.508107,
+          -0.736138,
+          -0.447134,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.94,
+        "clock": "22:33",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.5081,
+          -0.7361,
+          -0.4471
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.508107,
+          -0.736138,
+          -0.447134,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          -202.2011,
+          113.0216,
+          -192.1422
+        ],
+        "fillCyanPos": [
+          -57.6912,
+          88.0216,
+          -270.9273
+        ]
+      }
+    },
+    {
+      "dayT": 0.999,
+      "before": {
+        "dayT": 0.999,
+        "clock": "23:58",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.0118,
+          -0.9999,
+          -0.0104
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.00665,
+        "fogColor": "#374C5A",
+        "fogLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "clearColor": "#374C5A",
+        "sunIntensity": 1.655,
+        "sunColor": "#A9C9EB",
+        "sunLinear": [
+          0.3968,
+          0.5812,
+          0.83
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#71879B",
+        "hemiSkyLinear": [
+          0.165,
+          0.244,
+          0.33
+        ],
+        "hemiGround": "#5B595D",
+        "hemiGroundLinear": [
+          0.105,
+          0.1,
+          0.11
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#374C5A",
+        "ambLinear": [
+          0.038,
+          0.072,
+          0.102
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.011779,
+          -0.999877,
+          -0.010366,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ]
+      },
+      "after": {
+        "dayT": 0.999,
+        "clock": "23:58",
+        "dayF": 0,
+        "nightF": 1,
+        "duskF": 0,
+        "stormF": 0,
+        "sunShade": 0,
+        "sunDir": [
+          -0.0118,
+          -0.9999,
+          -0.0104
+        ],
+        "moonDir": [
+          0.5931,
+          0.6131,
+          0.5219
+        ],
+        "fogDensity": 0.0013,
+        "fogColor": "#383562",
+        "fogLinear": [
+          0.04,
+          0.036,
+          0.122
+        ],
+        "clearColor": "#383562",
+        "sunIntensity": 1.655,
+        "sunColor": "#C9E5FB",
+        "sunLinear": [
+          0.582,
+          0.7855,
+          0.963
+        ],
+        "sunPos": [
+          155.8875,
+          186.9567,
+          122.9758
+        ],
+        "sunTarget": [
+          -22.0298,
+          3.0216,
+          -33.5915
+        ],
+        "hemiIntensity": 2.3,
+        "hemiSky": "#5277A6",
+        "hemiSkyLinear": [
+          0.085,
+          0.185,
+          0.38
+        ],
+        "hemiGround": "#6F3C6E",
+        "hemiGroundLinear": [
+          0.16,
+          0.045,
+          0.155
+        ],
+        "ambIntensity": 0.61,
+        "ambColor": "#454D77",
+        "ambLinear": [
+          0.0593,
+          0.0739,
+          0.1841
+        ],
+        "fillIntensity": 0.37,
+        "fillColor": "#8899BB",
+        "streetLevel": 1,
+        "streetLight": 1,
+        "skyCall": [
+          -0.011779,
+          -0.999877,
+          -0.010366,
+          0,
+          0,
+          10.116667,
+          0.593058,
+          0.613117,
+          0.521891,
+          1,
+          0
+        ],
+        "fillMagentaIntensity": 0.8,
+        "fillCyanIntensity": 0.6,
+        "fillMagentaPos": [
+          -202.2011,
+          113.0216,
+          -192.1422
+        ],
+        "fillCyanPos": [
+          -57.6912,
+          88.0216,
+          -270.9273
+        ]
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "label": "night",
+      "dayT": 0.02,
+      "dayF": 0,
+      "duskF": 0,
+      "nightF": 1,
+      "beforeRho": 0.00665,
+      "afterRho": 0.0013,
+      "fog110": 2,
+      "fog500": 34.5,
+      "fog820": 67.9,
+      "fog900": 74.6
+    },
+    {
+      "label": "night",
+      "dayT": 0.05,
+      "dayF": 0,
+      "duskF": 0,
+      "nightF": 1,
+      "beforeRho": 0.00665,
+      "afterRho": 0.0013,
+      "fog110": 2,
+      "fog500": 34.5,
+      "fog820": 67.9,
+      "fog900": 74.6
+    },
+    {
+      "label": "dusk",
+      "dayT": 0.74,
+      "dayF": 0.149,
+      "duskF": 0.9997,
+      "nightF": 0,
+      "beforeRho": 0.0055,
+      "afterRho": 0.00205,
+      "fog110": 5,
+      "fog500": 65,
+      "fog820": 94.1,
+      "fog900": 96.7
+    },
+    {
+      "label": "dusk",
+      "dayT": 0.7468,
+      "dayF": 0.03846,
+      "duskF": 1,
+      "nightF": 0.0819,
+      "beforeRho": 0.005656,
+      "afterRho": 0.00205,
+      "fog110": 5,
+      "fog500": 65,
+      "fog820": 94.1,
+      "fog900": 96.7
+    },
+    {
+      "label": "dusk",
+      "dayT": 0.75,
+      "dayF": 0.00997,
+      "duskF": 0.95703,
+      "nightF": 0.20863,
+      "beforeRho": 0.005864,
+      "afterRho": 0.002029,
+      "fog110": 4.9,
+      "fog500": 64.3,
+      "fog820": 93.7,
+      "fog900": 96.4
+    },
+    {
+      "label": "dusk",
+      "dayT": 0.7556,
+      "dayF": 0,
+      "duskF": 0.72523,
+      "nightF": 0.50158,
+      "beforeRho": 0.006247,
+      "afterRho": 0.001896,
+      "fog110": 4.3,
+      "fog500": 59.3,
+      "fog820": 91.1,
+      "fog900": 94.6
+    },
+    {
+      "label": "dusk",
+      "dayT": 0.758,
+      "dayF": 0,
+      "duskF": 0.59101,
+      "nightF": 0.63307,
+      "beforeRho": 0.006396,
+      "afterRho": 0.001807,
+      "fog110": 3.9,
+      "fog500": 55.8,
+      "fog820": 88.9,
+      "fog900": 92.9
+    },
+    {
+      "label": "day",
+      "dayT": 0.295,
+      "dayF": 0.95987,
+      "duskF": 0.12174,
+      "nightF": 0,
+      "beforeRho": 0.004841,
+      "afterRho": 0.002791,
+      "fog110": 9,
+      "fog500": 85.7,
+      "fog820": 99.5,
+      "fog900": 99.8
+    },
+    {
+      "label": "day",
+      "dayT": 0.313,
+      "dayF": 1,
+      "duskF": 0,
+      "nightF": 0,
+      "beforeRho": 0.00475,
+      "afterRho": 0.003,
+      "fog110": 10.3,
+      "fog500": 89.5,
+      "fog820": 99.8,
+      "fog900": 99.9
+    },
+    {
+      "label": "day",
+      "dayT": 0.4,
+      "dayF": 1,
+      "duskF": 0,
+      "nightF": 0,
+      "beforeRho": 0.00475,
+      "afterRho": 0.003,
+      "fog110": 10.3,
+      "fog500": 89.5,
+      "fog820": 99.8,
+      "fog900": 99.9
+    },
+    {
+      "label": "day",
+      "dayT": 0.5,
+      "dayF": 1,
+      "duskF": 0,
+      "nightF": 0,
+      "beforeRho": 0.00475,
+      "afterRho": 0.003,
+      "fog110": 10.3,
+      "fog500": 89.5,
+      "fog820": 99.8,
+      "fog900": 99.9
+    },
+    {
+      "label": "day",
+      "dayT": 0.6,
+      "dayF": 1,
+      "duskF": 0,
+      "nightF": 0,
+      "beforeRho": 0.00475,
+      "afterRho": 0.003,
+      "fog110": 10.3,
+      "fog500": 89.5,
+      "fog820": 99.8,
+      "fog900": 99.9
+    },
+    {
+      "label": "day",
+      "dayT": 0.7,
+      "dayF": 0.99694,
+      "duskF": 0.03402,
+      "nightF": 0,
+      "beforeRho": 0.004776,
+      "afterRho": 0.002952,
+      "fog110": 10,
+      "fog500": 88.7,
+      "fog820": 99.7,
+      "fog900": 99.9
+    }
+  ],
+  "stormCases": [
+    {
+      "label": "full+view",
+      "here": 1,
+      "stormF": 1,
+      "clearRho": 0.0013,
+      "stormRho": 0.0273,
+      "additive": 0.026,
+      "origStormRho": 0.03265,
+      "stormFogColor": "#654457",
+      "stormSunShade": 0
+    },
+    {
+      "label": "full-noview",
+      "here": 1,
+      "stormF": 1,
+      "clearRho": 0.0013,
+      "stormRho": 0.0273,
+      "additive": 0.026,
+      "origStormRho": 0.03265,
+      "stormFogColor": "#654457",
+      "stormSunShade": 0
+    },
+    {
+      "label": "half+view",
+      "here": 0.5,
+      "stormF": 0.5,
+      "clearRho": 0.0013,
+      "stormRho": 0.0143,
+      "additive": 0.013,
+      "origStormRho": 0.01965,
+      "stormFogColor": "#533D5C",
+      "stormSunShade": 0
+    }
+  ],
+  "fillChecks": {
+    "night": {
+      "magenta": 0.8,
+      "cyan": 0.6,
+      "magentaColor": "#FF59CE",
+      "cyanColor": "#45EAFF",
+      "magentaPos": [
+        158.1712,
+        113.0295,
+        124.9854
+      ],
+      "cyanPos": [
+        13.6614,
+        88.0295,
+        203.7705
+      ],
+      "dotOppositeKey": -1,
+      "dotOppositeKeyCyan": -0.7648,
+      "castShadowM": false,
+      "castShadowC": false
+    },
+    "dusk": {
+      "dayT": 0.75,
+      "magenta": 0.3828,
+      "cyan": 0.2871,
+      "nightF": 0.20863,
+      "duskF": 0.95703
+    },
+    "day": {
+      "dayT": 0.313,
+      "magenta": 0,
+      "cyan": 0
+    },
+    "noon": {
+      "dayT": 0.5,
+      "magenta": 0,
+      "cyan": 0
+    },
+    "monotoneInNightF": true
+  },
+  "dynamicSweep": {
+    "frames": 120,
+    "nonFinite": 0,
+    "rhoMin": 0.008226,
+    "rhoMax": 0.011581
+  },
+  "determinism": {
+    "repeatHash1": "00d28237767ac3e474de7f46ff99940e4f1c128b758ddb659b6c0005dc4a89d3",
+    "repeatHash2": "00d28237767ac3e474de7f46ff99940e4f1c128b758ddb659b6c0005dc4a89d3",
+    "equal": true
+  },
+  "failures": [],
+  "pass": true
+}

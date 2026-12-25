@@ -17,6 +17,8 @@ export function createDevApi(ctx) {
     field:()=>({outside: ctx.outside,fieldPin: ctx.fieldPin,atSite: ctx.atSite,siteTime: ctx.siteTime}),
     contracts:()=>({sol:ctx.contractState.sol,active:activeContract(ctx.contractState),offers:ctx.contractState.offers.map(o=>({id:o.id,type:o.type,reward:o.reward,progress:o.progress,complete:o.complete})),credits:ctx.contractState.credits,completed:ctx.contractState.completed}),
     geometry:()=>ctx.geometryReport,
+    megacity:()=>(ctx.megacity?{stats:ctx.megacity.stats,missing:ctx.megacity.missing}:null),
+    neon:()=>({life:ctx.neonLife?ctx.neonLife.counts:null,weather:ctx.neonWeather?ctx.neonWeather.counts:null}),
     vehicle:(truck=true)=>selectVehicle(truck),
     paint:i=>ctx.rover.setLivery(i),
     filmBase:()=>ctx.base,mailSites:()=>ctx.mail.sites,

@@ -31,6 +31,9 @@ import { StormField, createStormWall, placeStormWall } from './world/storm.js';
 import { createRimVeil } from './world/rim_veil.js';
 import { createShadowBudget } from './world/shadow_budget.js';
 import { createPost } from './fx/post.js';
+import { createNeonWeather } from './fx/neon_weather.js';
+import { createNeonLife } from './fx/neon_life.js';
+import { createMegacity } from './world/megacity.js';
 import { createSkidMarks } from './fx/skids.js';
 import { GameAudio } from './audio/audio.js';
 import { UI, fmtTime } from './ui.js';
@@ -64,6 +67,7 @@ const audio = new GameAudio();
 let quality, qKey, post, fx, env, sky, terrain, base, rover, phys, chase, skids;
 let drone;
 let stormField = null, stormWall = null, lastWind = null, rimVeil = null, shadowBudget = null;
+let megacity = null, neonLife = null, neonWeather = null;
 // The exact argument the last frame handed to the audio engine. Instrument surface only: `windLoad`
 // is built inline from a value that lives inside the frame closure, so a probe cannot re-derive it
 // from `env`/`storm` accessors, and without the input the output ramp is unattributable.
@@ -382,11 +386,20 @@ async function boot() {
       }
     });
   }
+  // Round 7 "Neon Afterglow": the megacity ring beyond the rim — nine authored GLBs placed at r ≥ 300 m
+  // with no colliders, merged by material signature and animated by megacity.update() in the
+  // loop. Loaded after the dark-albedo lift (its rsbNoMerge group is deliberately exempt) and
+  // never fatal: a missing GLB just leaves its slot dark.
+  setBar(88, '正在同步光照…'); await raf();
+  qKey = prefs.quality || autoDetect();
+  try {
+    megacity = await createMegacity(scene, qKey === 'std' ? { quality: 'std' } : {});
+    console.info('MEGACITY', megacity.stats.draws, megacity.stats.tris, megacity.missing.length ? megacity.missing : 'ok');
+  } catch (e) { console.warn('MEGACITY_FAIL', e); }
   buildTeleportUI();
   guidance=makeGuidance(scene,base,$('scope'));
   drone = new Drone(scene, camera);
   if(import.meta.env?.MODE!=='production') window.__drone=drone;
-  qKey=prefs.quality||autoDetect();
   setBar(92,'等待出发…');await raf();
   $('loader').classList.add('hidden');$('menu').classList.remove('hidden');
   $('start-btn').focus({preventScroll:true});
@@ -420,6 +433,14 @@ function applyQuality() {
   skids ??= createSkidMarks(scene);
   Object.values(fx).forEach(p => p.setPixelRatio(renderer.getPixelRatio()));
   post = createPost(renderer, scene, camera, quality, innerWidth, innerHeight);
+  // Round 7 neon layer: the rain / embers follow the camera; the traffic trails, crown beacons
+  // and searchlights stand on the megacity ring. Both are disposable, zero-allocation per frame.
+  neonWeather = createNeonWeather(scene, { density: qKey || 'hi', pixelRatio: renderer.getPixelRatio() });
+  neonLife = createNeonLife(scene, {
+    density: qKey === 'std' ? 0.55 : qKey === 'ultra' ? 1.0 : 0.8,
+    pixelRatio: renderer.getPixelRatio(),
+    billboards: megacity ? megacity.materials.filter(m => m && m.name === 'mega_ads') : [],
+  });
   // Reflections are owned by Environment.update(): it captures the cube, runs it through
   // PMREMGenerator and publishes the result as scene.environment. Assigning the raw cube render
   // target here was the bug — MeshStandardMaterial has no IBL path for a non-PMREM map and reflects
@@ -2329,6 +2350,9 @@ function update(dt) {
   teleHint._fab.classList.toggle('hidden',photo.on||drone.active);
   camera.getWorldDirection(_viewDir);
   env.update(dt, rover.group.position, elapsed, renderer, _viewDir);
+  megacity?.update(dt, elapsed, camera, st);
+  neonLife?.update(dt, elapsed, camera, st);
+  neonWeather?.update(dt, elapsed, camera, st);
   const stormF = st.stormF;
   placeStormWall(stormWall, stormField, camera.position, dt, st.sunDir, STORM_TINT, STORM_GLOW, camera.position, env.fog);
   // The boundary haze rides the same wind the storm does — same vector, same gust envelope — so the
@@ -2640,6 +2664,7 @@ function tick() {
         renderCap = 0.72;
         renderer.setPixelRatio(solvePixelRatio());
         Object.values(fx).forEach(p => p.setPixelRatio(renderer.getPixelRatio()));
+        neonWeather?.setPixelRatio(renderer.getPixelRatio());
         post.setSize(innerWidth, innerHeight);
         UI.toast('⚠ 检测到帧率偏低 — 已自动降采样');
       } else {
@@ -2660,6 +2685,8 @@ addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight);
   post?.setSize(innerWidth, innerHeight);
   Object.values(fx).forEach(p => p.setPixelRatio(renderer.getPixelRatio()));
+  neonWeather?.setPixelRatio(renderer.getPixelRatio()); neonWeather?.resize?.(innerWidth, innerHeight);
+  neonLife?.setPixelRatio(renderer.getPixelRatio()); neonLife?.resize?.(innerWidth, innerHeight);
 });
 
 function selectTier(k){
@@ -2673,6 +2700,7 @@ function selectTier(k){
   if(sh.mapSize.x!==quality.shadow){sh.mapSize.setScalar(quality.shadow);sh.map?.dispose();sh.map=null;}
   shadowBudget?.retune?.({big:quality.shadowBig,tall:quality.shadowTall,near:quality.shadowNear,far:quality.shadowNear+10});
   Object.values(fx).forEach(p=>p.setPixelRatio(renderer.getPixelRatio()));
+  neonWeather?.setQuality(k); neonWeather?.setPixelRatio(renderer.getPixelRatio());
 }
 function failBoot(e){
   console.error('BOOT_FAIL',e);
@@ -2829,6 +2857,9 @@ if(import.meta.env?.MODE!=='production') window.__RSB = createDevApi({
   get launchDeckOn() { return launchDeckOn; },
   get leakFixed() { return leakFixed; },
   get mail() { return mail; },
+  get megacity() { return megacity; },
+  get neonLife() { return neonLife; },
+  get neonWeather() { return neonWeather; },
   get outside() { return outside; },
   get paused() { return paused; },
   get phys() { return phys; },

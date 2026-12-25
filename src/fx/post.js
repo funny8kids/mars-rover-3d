@@ -8,18 +8,41 @@ import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 import { DepthAOpass } from './depth_ao.js';
 
-// RED STARBASE · Round 8 "天穹围城 / Skyline Siege" — cyberpunk night-city post chain, v2.
+// RED STARBASE · Round 9 "Rainy Neon Night" — cyberpunk night-city post chain, v3.
 //
-// v2 is the Round 7 "Neon Afterglow" chain (kept byte-for-byte in structure) with a night-driven
-// boost and one new lens effect. The public surface is still the one main.js / fx/director.js
+// v3 is the Round 8 chain (kept structurally intact) with the R8 night over-shoot pulled back and
+// one new night-weather lens effect. The public surface is still the one main.js / fx/director.js
 // already drive: createPost() returns { composer, bloom, ssao, final, fxaa, setSize }, and every
 // uniform those two files write every frame (uTime, uSunUV, uGodRay, uCA, uGrain, uVignette, uDirt,
 // uDirtTex, uFlash, uFlashCol, uHeat, uHotspot, uStorm, uGrade, uNight, uRes, uExposure) keeps its
 // name, type and old meaning. Bloom's three knobs are still owned by main.js and are never touched.
 //
 // Everything below is driven by the uNight / uTime / uStorm the existing callers already write, so
-// no integration edit in main.js is required. Day stays restrained: every R8 strength is 0 at
+// no integration edit in main.js is required. Day stays restrained: every strength is 0 at
 // uNight = 0 except the anamorphic bar, which keeps its 0.10 daylight trickle.
+//
+// R9 changes (real-device feedback: the R8 night frame read too bright/blue with thick, hot
+// anamorphic bars and a strong starburst):
+//  1. Anamorphic convergence. Night add weight 0.80 -> 0.48 (cyberAnamorphicStrength), extract
+//     threshold 0.55 -> 0.95 (cyberAnaThreshold), horizontal blur sigma 0.0501 -> 0.0280 of the
+//     frame width (ANA_BLUR_STEPS). New uniform uAnaW (default 1.0) multiplies the automatic weight;
+//     0 kills the bar, a pinned uCyberAna still wins.
+//  2. Cross starburst night weight 0.62 -> 0.42 (cyberStarburstAmount) behind new uniform uStarW
+//     (default 1.0, multiplies the automatic weight); uCyberStar pin semantics unchanged.
+//  3. Split-tone unchanged from R8; radial chromatic cap 0.0026 -> 0.0020 (cyberChromaticAmount);
+//     uCyberCA still pins by hand.
+//  4. Wet-glass rain lens in FINAL (procedural, no texture, no pass): 12 slow-sliding beads with
+//     wet trails (6x2 screen-space cells) + 16 static beads (8x2 cells) = 28 drops, hashed per cell
+//     and animated by uTime. Weight uRainLens (derived: 0 by day, 0.55 clear night, 1.0 storm
+//     night) x uRainLensW (default 1.0, 0 = off). Exactly one extra texture2D tap (the inverted
+//     refraction inside a bead), taken only where a bead or trail actually covers the pixel, plus a
+//     restrained cool-white glint. R8 had 6 tDiffuse taps; v3 has 7 (<= 3 new).
+//  5. No new pass, no new render target, no new draw call: still 7 passes with SSAO / 6 without,
+//     anamorphic still 4 blur passes at half resolution.
+//
+// main.js bloom (still owned by main.js, NOT written here): for R9 night frames keep the R8 gate
+// and trim the strength a little further — e.g. strength * (1 - nightF * 0.42) and threshold 0.45.
+// See REPORT.md for the measured recommendations.
 //
 // R7 chain (baseline):
 //  1. Anamorphic horizontal streaks. An AnamorphicPass after bloom (and before FINAL) thresholds the
@@ -30,7 +53,8 @@ import { DepthAOpass } from './depth_ao.js';
 //  3. Radial RGB split at night (uCyberCA, default 0, pins it by hand when non-zero).
 //  4. Holographic scanline + drifting holo noise, night only, amplitude <= 0.012 linear (cap 0.015).
 //
-// R8 additions (all night-driven, zero new passes, zero new render targets, zero new draw calls):
+// R8 additions (history; R9 supersedes items 1, 2 and 4 — all night-driven, zero new passes, zero
+// new render targets, zero new draw calls):
 //  1. Anamorphic goes to 0.80 at midnight (was 0.60) and its extract threshold drops to 0.55 (was 0.8),
 //     so more windows streak and the neon bars are wider/brighter.
 //  2. Cross starburst. FINAL takes exactly two extra full-frame taps (+/- uStarStep on UV-y) of the
@@ -68,19 +92,19 @@ function smooth01(a, b, x) {
   return t * t * (3 - 2 * t);
 }
 
-// Anamorphic add weight: 0.10 by day, 0.80 at midnight (R7: 0.60); 0.40–0.80 across the night band
-// (nightF 0.6–1.0). Storms scatter the light, so the bar is damped up to 30 % inside one.
+// Anamorphic add weight: 0.10 by day, 0.48 at midnight (R8: 0.80, R7: 0.60); 0.28–0.48 across the
+// night band (nightF 0.6–1.0). Storms scatter the light, so the bar is damped up to 30 % inside one.
 export function cyberAnamorphicStrength(night, storm) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
   const s = clamp01(Number.isFinite(storm) ? storm : 0);
-  return mixNum(0.10, 0.30 + 0.50 * n, n) * (1 - 0.30 * s);
+  return mixNum(0.10, 0.30 + 0.18 * n, n) * (1 - 0.30 * s);
 }
 
-// Radial chromatic split: exactly 0 by day, 0.0008–0.0026 across the night band (0.0026 at midnight,
-// R7 cap was 0.002), held down 35 % inside a storm.
+// Radial chromatic split: exactly 0 by day, 0.0008–0.0020 across the night band (0.0020 at midnight,
+// R8 cap was 0.0026), held down 35 % inside a storm.
 export function cyberChromaticAmount(night) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
-  return (0.0008 + 0.0018 * n) * smooth01(0.02, 0.5, n);
+  return (0.0008 + 0.0012 * n) * smooth01(0.02, 0.5, n);
 }
 
 // Cyan/magenta split-tone weight: 0.12 by day (so daylight keeps its old hue), 1.0 at night. R8
@@ -102,21 +126,22 @@ export function cyberScanAmount(night, storm) {
 }
 
 // Highlight-extraction threshold for the streak pass: 2.0 by day (only the sun / specular survives)
-// down to 0.55 at night (R7: 0.8 — lit windows now streak too), raised a little inside a storm.
+// down to 0.95 at night (R8: 0.55 — that gate let every lit window streak, R7: 0.8), raised a little
+// inside a storm.
 export function cyberAnaThreshold(night, storm) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
   const s = clamp01(Number.isFinite(storm) ? storm : 0);
-  return mixNum(2.0, 0.55, smooth01(0.0, 1.0, n)) * (1 + 0.25 * s);
+  return mixNum(2.0, 0.95, smooth01(0.0, 1.0, n)) * (1 + 0.25 * s);
 }
 
 // ── Round 8 cross starburst ─────────────────────────────────────────────────────────────────────
 // Add weight for the vertical light spikes: exactly 0 by day (so the daylight frame pays only the
-// branch test and the two extra taps are never fetched), rising to 0.62 from nightF ~0.9 up, and
-// damped 40 % inside a storm.
+// branch test and the two extra taps are never fetched), rising to 0.42 from nightF ~0.9 up (R8:
+// 0.62), and damped 40 % inside a storm. uStarW (default 1.0) scales this automatic weight.
 export function cyberStarburstAmount(night, storm) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
   const s = clamp01(Number.isFinite(storm) ? storm : 0);
-  return 0.62 * smooth01(0.15, 0.90, n) * (1 - 0.40 * s);
+  return 0.42 * smooth01(0.15, 0.90, n) * (1 - 0.40 * s);
 }
 
 // Luminance gate for the starburst: a sample has to exceed 2.2 linear in clear night air (the R8
@@ -132,9 +157,31 @@ export function cyberStarburstThreshold(night, storm) {
 // 1080p and ~5 px at 720p: short enough to stay a spike rather than a second bar.
 export const STARBURST_STEP = 0.0075;
 
-// Publish the seven derived floats onto the FINAL uniform block. Called from the AnamorphicPass and
+// ── Round 9 wet-glass rain lens ─────────────────────────────────────────────────────────────────
+// Weight of the lens-rain block: 0 by day (the wet-glass branch is skipped and the extra tap never
+// fires — daylight stays exactly as restrained as before), 0.55 on a clear night, 1.0 at midnight in
+// a storm. uRainLensW (default 1.0) scales it in the shader and 0 switches the block off.
+export function cyberRainLensAmount(night, storm) {
+  const n = clamp01(Number.isFinite(night) ? night : 0);
+  const s = clamp01(Number.isFinite(storm) ? storm : 0);
+  return smooth01(0.12, 0.85, n) * (0.55 + 0.45 * s);
+}
+
+// Drop inventory pinned by the selftest and the report: the FINAL shader tiles the frame with one
+// screen-space grid for the sliding layer (slideCols x slideRows = 12 beads with wet trails) and one
+// for the static layer (staticCols x staticRows = 16 beads) -> 28 procedural drops, inside the
+// 18–30 the work package asks for. No texture, no geometry: hashed per cell, animated by uTime.
+export const RAIN_LENS = Object.freeze({
+  slideCols: 6, slideRows: 2, staticCols: 8, staticRows: 2,
+  sliding: 12, still: 16, total: 28,
+});
+
+// Publish the nine derived floats onto the FINAL uniform block. Called from the AnamorphicPass and
 // from the wrapped FINAL render so the values are always current in the same frame main.js wrote
-// uNight. Zero allocation; non-finite caller writes fall back to the daylight values.
+// uNight. Zero allocation; non-finite caller writes fall back to the daylight values. The three R9
+// tuner weights (uAnaW / uStarW / uRainLensW) are caller-owned: only a non-finite or negative write
+// is healed here, so a tuned value survives every frame.
+const finiteWeight = (v) => (Number.isFinite(v) ? Math.max(0, v) : 1);
 function syncCyber(u) {
   const night = Number.isFinite(u.uNight.value) ? u.uNight.value : 0;
   const storm = Number.isFinite(u.uStorm.value) ? u.uStorm.value : 0;
@@ -145,6 +192,10 @@ function syncCyber(u) {
   u.uAnaThreshold.value = cyberAnaThreshold(night, storm);
   u.uStarAmt.value = cyberStarburstAmount(night, storm);
   u.uStarThr.value = cyberStarburstThreshold(night, storm);
+  u.uRainLens.value = cyberRainLensAmount(night, storm);
+  u.uAnaW.value = finiteWeight(u.uAnaW.value);
+  u.uStarW.value = finiteWeight(u.uStarW.value);
+  u.uRainLensW.value = finiteWeight(u.uRainLensW.value);
 }
 
 // ── Anamorphic streak pass ───────────────────────────────────────────────────────────────────────
@@ -200,10 +251,12 @@ void main() {
   gl_FragColor = vec4(acc / wsum, 1.0);
 }`;
 
-// Four horizontal passes with exponentially growing steps (1.4, 3.5, 9, 22 texels at a 960 px half-res
-// width). Variances add: sigma = 2 * sqrt(sum(step^2)) = 0.050 of the frame width, so the bar reaches
-// roughly +-15 % of the width either side of a neon core. 4 is inside the 4–8 pass budget.
-const ANA_BLUR_STEPS = [1.4 / 960, 3.5 / 960, 9 / 960, 22 / 960];
+// Four horizontal passes with compact steps (0.8, 2.0, 5.0, 12.3 texels at a 960 px half-res
+// width). Variances add: sigma = 2 * sqrt(sum(step^2)) = 0.0280 of the frame width (R8: 0.0501), so
+// the bar reaches roughly +-8 % of the width either side of a neon core instead of +-15 %. 4 is
+// inside the 4–8 pass budget.
+const ANA_BLUR_STEPS = [0.8 / 960, 2.0 / 960, 5.0 / 960, 12.3 / 960];
+export const ANA_BLUR_SIGMA = 2 * Math.sqrt(ANA_BLUR_STEPS.reduce((a, s) => a + s * s, 0));
 
 class AnamorphicPass extends Pass {
   constructor(w, h) {
@@ -307,17 +360,22 @@ const FINAL = {
     tStreak: { value: null }, // half-res anamorphic streak buffer from AnamorphicPass
     uCyberCA: { value: 0 }, // > 0 pins the radial RGB split by hand; 0 = automatic from uNight
     uCyberAna: { value: 0 }, // > 0 pins the anamorphic add by hand; 0 = automatic from uNight/uStorm
-    uCaAmount: { value: 0 }, // derived per frame: 0 by day, 0.0008–0.0026 at night (R8 cap)
-    uAnaStrength: { value: 0.1 }, // derived per frame: 0.10 by day, 0.40–0.80 at night (R8)
-    uCyberTone: { value: 0.12 }, // derived per frame: 0.12 by day, 1.0 at night
+    uCaAmount: { value: 0 }, // derived per frame: 0 by day, 0.0008–0.0020 at night (R9 cap; R8 0.0026)
+    uAnaStrength: { value: 0.1 }, // derived per frame: 0.10 by day, 0.28–0.48 across night (R9; R8 0.80)
+    uCyberTone: { value: 0.12 }, // derived per frame: 0.12 by day, 1.0 at night (same as R8)
     uScanAmt: { value: 0 }, // derived per frame: 0 by day, 0.014 at night
-    uAnaThreshold: { value: 2.0 }, // derived per frame: 2.0 by day, 0.55 at night (feeds AnamorphicPass)
+    uAnaThreshold: { value: 2.0 }, // derived per frame: 2.0 by day, 0.95 at night (R9; R8 0.55; feeds AnamorphicPass)
     uAnaGate: { value: 1 }, // 1 while the AnamorphicPass is enabled; 0 makes FINAL ignore the stored streak
     // ── Round 8 starburst additions ──
-    uStarAmt: { value: 0 }, // derived per frame: 0 by day, 0.62 at night (storm damped)
+    uStarAmt: { value: 0 }, // derived per frame: 0 by day, 0.42 at night (R9; R8 0.62; storm damped)
     uStarThr: { value: 3.6 }, // derived per frame: 3.6 by day, 2.2 linear at night (storm ×1.30)
     uStarStep: { value: STARBURST_STEP }, // vertical tap offset in UV-y (0.0075 ≈ 8 px @1080p), fixed
     uCyberStar: { value: 0 }, // 0 = automatic uStarAmt; > 1e-4 pins the spike weight; < -1e-4 disables
+    // ── Round 9 convergence + wet-glass additions ──
+    uAnaW: { value: 1.0 }, // tuner: multiplies the automatic anamorphic weight; 0 = no bar (pin still wins)
+    uStarW: { value: 1.0 }, // tuner: multiplies the automatic starburst weight; 0 = no spikes (pin still wins)
+    uRainLens: { value: 0 }, // derived per frame: 0 by day, 0.55 clear night, 1.0 storm night
+    uRainLensW: { value: 1.0 }, // tuner: scales uRainLens; 0 switches the wet-glass block off
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
   fragmentShader: `
@@ -331,7 +389,60 @@ uniform float uHeat;
 uniform vec2 uHotspot;
 uniform float uCyberCA, uCyberAna, uCaAmount, uAnaStrength, uCyberTone, uScanAmt, uAnaGate;
 uniform float uCyberStar, uStarAmt, uStarThr, uStarStep;
+uniform float uAnaW, uStarW, uRainLens, uRainLensW;
 float h12(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
+// R9-RAIN-LIB-BEGIN
+// One screen-space layer of water on the lens: a regular grid holding exactly one bead per cell.
+// uSlide > 0.5 = a bead creeping slowly down the glass (hashed column / speed / phase, fading in at
+// the top of its cell and out at the bottom) with a tapered wet trail above it; uSlide <= 0.5 = a
+// static bead. Every length is in frame-height units (p = vec2(uv.x * aspect, uv.y)), so the look
+// is resolution independent. Returns vec4(refractOffset.xy, lensMask, glint).
+vec4 rainLayer(vec2 p, vec2 cellDim, float seed, float uSlide, float px){
+  vec2 g = p / cellDim;
+  vec2 id = floor(g);
+  vec2 f = (g - id) * cellDim;
+  float h1 = h12(id + vec2(seed, seed * 1.37 + 3.1));
+  float h2 = h12(id * 1.7 + vec2(seed + 11.3, seed * 0.71 + 5.7));
+  float h3 = h12(id * 2.3 + vec2(seed * 0.53 + 17.9, seed + 23.1));
+  float sliding = step(0.5, uSlide);
+  float r = mix(0.0045, 0.0095, h3) * mix(0.72, 1.15, sliding);
+  float cx = (0.16 + 0.68 * h1) * cellDim.x;
+  float headY;
+  float trailLen = 0.0;
+  float fade = 1.0;
+  if(sliding > 0.5){
+    float speed = 0.016 + 0.030 * h2;
+    float fall = fract(uTime * speed + h1 * 7.13 + h2 * 3.7);
+    headY = mix(0.60, 0.08, fall) * cellDim.y;
+    trailLen = (0.10 + 0.14 * h3) * cellDim.y;
+    fade = smoothstep(0.0, 0.10, fall) * (1.0 - smoothstep(0.88, 1.0, fall));
+  } else {
+    headY = (0.18 + 0.64 * h2) * cellDim.y;
+  }
+  float dx = f.x - cx;
+  float dy = f.y - headY;
+  float q = length(vec2(dx, dy)) / r;
+  float aa = clamp(1.6 * px / r, 0.06, 0.5);
+  float body = (1.0 - smoothstep(1.0 - aa, 1.0, q)) * fade;
+  // Water bead: the sample is flipped in y and pulled outward, so the drop carries an inverted
+  // mini-image of the street, strongest at its rim and ~zero in the middle.
+  vec2 off = vec2(dx, -dy) * body * mix(0.85, 1.35, sliding);
+  float trail = 0.0;
+  if(sliding > 0.5){
+    float k = clamp(dy / max(trailLen, 0.0001), 0.0, 1.0);
+    float tw = r * mix(0.42, 0.16, k);
+    float tm = (1.0 - smoothstep(0.55, 1.0, abs(dx) / max(tw, 0.00001))) * (1.0 - smoothstep(0.80, 1.0, k));
+    trail = step(0.0, dy) * tm * fade * (1.0 - body);
+    off.x += dx * 0.9 * trail;
+  }
+  // Rim ring, lower caustic, one small top-left specular bead and a faint wet-trail glint.
+  float ring = body * smoothstep(0.42, 0.92, q);
+  float cau = body * (1.0 - smoothstep(-0.85, 0.15, dy / max(r, 0.00001)));
+  float sd = length(vec2(dx + 0.36 * r, dy - 0.40 * r)) / (r * 0.36);
+  float glint = ring * 0.50 + cau * 0.42 + body * (1.0 - smoothstep(0.35, 1.0, sd)) * 0.85 + trail * 0.16;
+  return vec4(off, max(body, trail * 0.65), glint);
+}
+// R9-RAIN-LIB-END
 void main(){
   vec2 uv = vUv;
   if(uHeat>0.001){
@@ -344,7 +455,7 @@ void main(){
   float r2 = dot(fromCenter, fromCenter);
   vec3 col = texture2D(tDiffuse, uv).rgb;
   // Radial chromatic split. uCA is the legacy knob (main.js keeps it at 0); the night-city lens split is
-  // uCaAmount, derived from uNight on the CPU (0 by day, 0.0008–0.0026 at night in R8), and uCyberCA
+  // uCaAmount, derived from uNight on the CPU (0 by day, 0.0008–0.0020 at night in R9), and uCyberCA
   // overrides it by hand when non-zero. uStorm eats a little of it because dust is not a lens.
   float caAmt = uCyberCA > 0.00001 ? uCyberCA : uCaAmount;
   float caTot = uCA * r2 * 0.002 + caAmt * (0.5 + r2 * 2.5) * (1.0 - 0.35 * uStorm);
@@ -352,6 +463,28 @@ void main(){
     vec2 shift = fromCenter * caTot;
     col.rb = vec2(texture2D(tDiffuse, uv + shift).r, texture2D(tDiffuse, uv - shift).b);
   }
+  // R9-RAIN-BEGIN  Wet lens (rain on the glass). Procedural only: 12 slow-sliding beads with wet
+  // trails (6x2 cells) + 16 static beads (8x2 cells) = 28 drops, hashed per cell and animated by
+  // uTime. Weight uRainLens is derived on the CPU (0 by day, 0.55 clear night, 1.0 storm night) and
+  // uRainLensW (default 1, 0 = off) scales it by hand. ONE extra texture2D tap (the inverted
+  // refraction inside a bead), taken only where a bead or trail actually covers the pixel: the
+  // daylight frame and the empty glass pay no sample at all. Glints are cool-white and restrained.
+  float rainAmt = uRainLens * clamp(uRainLensW, 0.0, 2.0);
+  if(rainAmt > 0.001){
+    float asp = uRes.x / max(uRes.y, 1.0);
+    vec2 rp = vec2(uv.x * asp, uv.y);
+    float rpx = 1.0 / max(uRes.y, 1.0);
+    vec4 rSlide = rainLayer(rp, vec2(asp / 6.0, 0.5), 3.7, 1.0, rpx);
+    vec4 rStill = rainLayer(rp, vec2(asp / 8.0, 0.5), 9.3, 0.0, rpx);
+    float rMask = max(rSlide.z, rStill.z);
+    if(rMask > 0.002){
+      vec2 rOff = rSlide.xy + rStill.xy;
+      vec3 rCol = texture2D(tDiffuse, clamp(uv + vec2(rOff.x / max(asp, 0.1), rOff.y), 0.002, 0.998)).rgb;
+      col = mix(col, rCol, clamp(rMask * rainAmt * 0.80, 0.0, 0.72));
+      col += vec3(0.60, 0.78, 1.00) * ((rSlide.w + rStill.w) * rainAmt * 0.085);
+    }
+  }
+  // R9-RAIN-END
   // god rays: radial march toward the sun's screen position.
   // The march step has to be bounded and the samples have to stop at the frame edge: with the sun
   // just off-screen the step was larger than the whole frame, so all ten taps clamped onto the same
@@ -404,17 +537,20 @@ void main(){
   }
   // Anamorphic horizontal streaks: blue-cyan additive bar bled sideways out of the bright neon.
   // uAnaGate is 0 whenever the AnamorphicPass is disabled (perf degrade), so the last rendered
-  // streak texture is never re-used frozen on screen.
-  float ana = (uCyberAna > 0.0001 ? uCyberAna : uAnaStrength) * uAnaGate;
+  // streak texture is never re-used frozen on screen. R9: uAnaW (default 1) scales the automatic
+  // weight only (a pinned uCyberAna still wins); 0 switches the bar off without touching the pass.
+  float anaAuto = uAnaStrength * uAnaW;
+  float ana = (uCyberAna > 0.0001 ? uCyberAna : anaAuto) * uAnaGate;
   if (ana > 0.001){
     col += texture2D(tStreak, uv).rgb * ana;
   }
   // R8-STAR-BEGIN  Cross starburst: short vertical spikes on very bright cores (> uStarThr = 2.2
   // linear in clear night air). Exactly TWO extra full-frame taps of the bloomed HDR frame at
   // +/- uStarStep on UV-y (the centre sample is the frame sample already in col): no new pass, no new render
-  // target, no new draw call. uStarAmt is 0 by day, so the branch is skipped and the daylight frame
-  // fetches nothing extra. uCyberStar: 0 = auto (uStarAmt), > 1e-4 pins the weight, < -1e-4 off.
-  float star = uCyberStar < -0.0001 ? 0.0 : (uCyberStar > 0.0001 ? uCyberStar : uStarAmt);
+  // target, no new draw call. uStarAmt is 0 by day (R9: max 0.42 at midnight), so the branch is
+  // skipped and the daylight frame fetches nothing extra. uStarW (R9, default 1) scales the
+  // automatic weight. uCyberStar: 0 = auto (uStarAmt * uStarW), > 1e-4 pins the weight, < -1e-4 off.
+  float star = uCyberStar < -0.0001 ? 0.0 : (uCyberStar > 0.0001 ? uCyberStar : uStarAmt * uStarW);
   if (star > 0.0001){
     vec2 sOff = vec2(0.0, uStarStep);
     vec3 sUp = texture2D(tDiffuse, clamp(uv + sOff, 0.001, 0.999)).rgb;

@@ -1,0 +1,885 @@
+{
+ "tool": "shot9.mjs",
+ "version": 1,
+ "ok": true,
+ "prefix": ".scratch/r9/final_hub",
+ "png": ".scratch/r9/final_hub.png",
+ "json": ".scratch/r9/final_hub.json",
+ "bytes": 962893,
+ "captures": [
+  {
+   "bytes": 962893,
+   "ms": 41082
+  }
+ ],
+ "width": 1280,
+ "height": 720,
+ "url": "http://127.0.0.1:5173/index.html",
+ "argv": [
+  ".scratch/r9/final_hub",
+  "--view=hub",
+  "--day=0.02",
+  "--photo",
+  "--wait=2500"
+ ],
+ "options": {
+  "view": "hub",
+  "day": 0.02,
+  "warp": "0,0,0,-100",
+  "photo": true,
+  "snap": 90,
+  "storm": false,
+  "wait": 2500,
+  "frames": 6,
+  "frameMs": 120,
+  "quality": null,
+  "query": null
+ },
+ "timing": {
+  "totalMs": 54517,
+  "chromeStartMs": 3189,
+  "bootMs": 2971,
+  "startMs": 2359,
+  "waitMs": 2500,
+  "framesMs": 5029,
+  "prepMs": 272,
+  "shotMs": 41082,
+  "captures": [
+   {
+    "bytes": 962893,
+    "ms": 41082
+   }
+  ]
+ },
+ "host": {
+  "node": "v24.24.0",
+  "platform": "linux",
+  "serverSpawned": false,
+  "port": 5173,
+  "devPort": 9530
+ },
+ "info": {
+  "fps": 44.93,
+  "calls": 1000,
+  "tris": 2596199,
+  "quality": "std",
+  "nightF": 1,
+  "duskF": 0,
+  "dayF": 0,
+  "stormF": 0,
+  "fogDensity": 0.001026,
+  "pixelRatio": 1,
+  "drawSize": [
+   1280,
+   720
+  ],
+  "frameStats": {
+   "calls": 1000,
+   "triangles": 2596199,
+   "points": 4561,
+   "lines": 0,
+   "frame": 1007,
+   "geometries": 631,
+   "textures": 205,
+   "programs": 89
+  },
+  "state": {
+   "started": true,
+   "paused": false,
+   "bootMs": 5074,
+   "pos": [
+    -4,
+    1.0600000238418579,
+    -4
+   ],
+   "speed": 0,
+   "yaw": 3.099950074491205,
+   "fps": 44.934640531628474,
+   "mission": 0,
+   "launch": "idle",
+   "launchY": 0,
+   "samples": 0,
+   "leak": false,
+   "quality": "std",
+   "battery": 0.9962213100000237,
+   "gridOnline": 0,
+   "gridDead": false,
+   "faults": 0,
+   "rescue": "",
+   "rescueEvents": 0
+  },
+  "envState": {
+   "sunDir": [
+    0.2243,
+    -0.9543,
+    0.1974
+   ],
+   "dayF": 0,
+   "nightF": 1,
+   "duskF": 0,
+   "stormF": 0,
+   "clock": "00:28",
+   "stormAmp": 0,
+   "stormPhase": "calm",
+   "stormSpeed": 1.748,
+   "stormGust": 0,
+   "stormLoad": 0,
+   "stormWindX": -0.1957,
+   "stormWindZ": 0.9807,
+   "stormEta": -1,
+   "sunShade": 0
+  },
+  "fogColor": {
+   "hex": "#2b2f54",
+   "linear": [
+    0.0238,
+    0.0289,
+    0.0892
+   ]
+  },
+  "lights": {
+   "hemi": 1.17,
+   "amb": 0.33,
+   "fill": 0.37,
+   "fillMagenta": 0.468,
+   "fillCyan": 0.357,
+   "sun": 0.91
+  },
+  "envTune": {
+   "nightHemi": 1,
+   "nightAmb": 1,
+   "fillScale": 1,
+   "fogScale": 0.977,
+   "fogColorMul": 0.85
+  },
+  "envFlash": 0,
+  "skyUniforms": {
+   "uDay": 0,
+   "uDayRaw": 0,
+   "uStorm": 0,
+   "uTime": 3.4158,
+   "uMoonF": 1,
+   "uGlowW": 0.85,
+   "uShow": 0,
+   "uFlash": 0,
+   "uSunDirY": -0.9543
+  },
+  "post": {
+   "bloom": {
+    "strength": 0.232,
+    "threshold": 0.45,
+    "radius": 0.62
+   },
+   "final": {
+    "uNight": 1,
+    "uStorm": 0,
+    "uCyberAna": 0,
+    "uCyberCA": 0,
+    "uCaAmount": 0.002,
+    "uAnaStrength": 0.48,
+    "uAnaThreshold": 0.95,
+    "uAnaGate": 1,
+    "uStarAmt": 0.42,
+    "uStarThr": 2.2,
+    "uStarStep": 0.0075,
+    "uCyberStar": 0,
+    "uFlash": 0,
+    "uExposure": 1,
+    "uGrade": 1,
+    "uVignette": 0.26,
+    "uGrain": 0.008,
+    "uAnaW": 1,
+    "uStarW": 1,
+    "uRainLensW": 1
+   }
+  },
+  "camera": {
+   "pos": [
+    -3.675,
+    3.346,
+    -11.8
+   ],
+   "fov": 55.05,
+   "near": 0.4,
+   "far": 9000
+  },
+  "rover": {
+   "pos": [
+    -4,
+    1.06,
+    -4
+   ],
+   "yaw": 3.1,
+   "speed": 0
+  },
+  "neon": {
+   "life": {
+    "lanes": 8,
+    "arcs": 20,
+    "cars": 264,
+    "beacons": 37,
+    "beams": 14,
+    "pillars": 1,
+    "draws": 4,
+    "tris": 2368,
+    "trafficTris": 528,
+    "beamTris": 560,
+    "pillarTris": 1280,
+    "candidates": 7,
+    "droppedLanes": [],
+    "fallbackLanes": [
+     "rim-halo-2"
+    ],
+    "laneInfo": [
+     {
+      "id": "rim-halo",
+      "R": 250,
+      "y": 62,
+      "speed": 42,
+      "hero": 0.6,
+      "cars": 43,
+      "arcs": 3,
+      "freeFrac": 0.908,
+      "full": false,
+      "fallback": false,
+      "arcData": [
+       {
+        "a0": 0.35779249665883756,
+        "span": 1.902408884673819,
+        "fade": 0.0946168835995855
+       },
+       {
+        "a0": 2.4521875990520328,
+        "span": 1.902408884673819,
+        "fade": 0.0946168835995855
+       },
+       {
+        "a0": 4.546582701445228,
+        "span": 1.902408884673819,
+        "fade": 0.0946168835995855
+       }
+      ]
+     },
+     {
+      "id": "ring-292",
+      "R": 292,
+      "y": 140,
+      "speed": 54,
+      "hero": 0.1,
+      "cars": 35,
+      "arcs": 1,
+      "freeFrac": 1,
+      "full": true,
+      "fallback": false,
+      "arcData": [
+       {
+        "a0": 0,
+        "span": 6.283185307179586,
+        "fade": 0
+       }
+      ]
+     },
+     {
+      "id": "ring-385",
+      "R": 385,
+      "y": 138,
+      "speed": 62,
+      "hero": 0.06,
+      "cars": 34,
+      "arcs": 1,
+      "freeFrac": 0.931,
+      "full": false,
+      "fallback": false,
+      "arcData": [
+       {
+        "a0": 0.47123889803846897,
+        "span": 5.846852994181004,
+        "fade": 0.02
+       }
+      ]
+     },
+     {
+      "id": "ring-495",
+      "R": 495,
+      "y": 215,
+      "speed": 72,
+      "hero": 0.04,
+      "cars": 32,
+      "arcs": 3,
+      "freeFrac": 0.779,
+      "full": false,
+      "fallback": false,
+      "arcData": [
+       {
+        "a0": 0.6632251157578453,
+        "span": 0.6719517620178168,
+        "fade": 0.13529109684316962
+       },
+       {
+        "a0": 1.457349925415265,
+        "span": 1.8936822384138474,
+        "fade": 0.048006518234673085
+       },
+       {
+        "a0": 3.979350694547071,
+        "span": 2.33001455141243,
+        "fade": 0.039016533546532055
+       }
+      ]
+     },
+     {
+      "id": "ring-560",
+      "R": 560,
+      "y": 330,
+      "speed": 82,
+      "hero": 0,
+      "cars": 31,
+      "arcs": 4,
+      "freeFrac": 0.574,
+      "full": false,
+      "fallback": false,
+      "arcData": [
+       {
+        "a0": 1.9984019935335071,
+        "span": 0.39269908169872414,
+        "fade": 0.16
+       },
+       {
+        "a0": 4.022983925846929,
+        "span": 0.20943951023931953,
+        "fade": 0.16
+       },
+       {
+        "a0": 4.6687557490848315,
+        "span": 1.265363707695889,
+        "fade": 0.0635051743371602
+       },
+       {
+        "a0": 6.03883921190038,
+        "span": 1.736602605734358,
+        "fade": 0.046272614466775025
+       }
+      ]
+     },
+     {
+      "id": "ring-690",
+      "R": 690,
+      "y": 470,
+      "speed": 92,
+      "hero": 0,
+      "cars": 29,
+      "arcs": 5,
+      "freeFrac": 0.726,
+      "full": false,
+      "fallback": false,
+      "arcData": [
+       {
+        "a0": 1.9634954084936207,
+        "span": 0.3839724354387525,
+        "fade": 0.16
+       },
+       {
+        "a0": 2.5656340004316642,
+        "span": 1.4486232791552935,
+        "fade": 0.045020256296293075
+       },
+       {
+        "a0": 4.4244096538056255,
+        "span": 0.3403392041388943,
+        "fade": 0.16
+       },
+       {
+        "a0": 4.886921905584122,
+        "span": 0.6719517620178168,
+        "fade": 0.0970566564309695
+       },
+       {
+        "a0": 6.09119908946021,
+        "span": 1.7191493132144147,
+        "fade": 0.037935850483170816
+       }
+      ]
+     },
+     {
+      "id": "ring-760",
+      "R": 760,
+      "y": 560,
+      "speed": 100,
+      "hero": 0,
+      "cars": 27,
+      "arcs": 2,
+      "freeFrac": 0.885,
+      "full": false,
+      "fallback": false,
+      "arcData": [
+       {
+        "a0": 1.9460421159736774,
+        "span": 2.199114857512855,
+        "fade": 0.026924708417801844
+       },
+       {
+        "a0": 4.468042885105484,
+        "span": 3.359758810089084,
+        "fade": 0.02
+       }
+      ]
+     },
+     {
+      "id": "rim-halo-2",
+      "R": 250,
+      "y": 118,
+      "speed": 46,
+      "hero": 0.22,
+      "cars": 33,
+      "arcs": 1,
+      "freeFrac": 1,
+      "full": true,
+      "fallback": true,
+      "arcData": [
+       {
+        "a0": 0,
+        "span": 6.283185307179586,
+        "fade": 0
+       }
+      ]
+     }
+    ],
+    "planSource": "plan",
+    "obstacles": 58,
+    "anchors": 34,
+    "dynamicBeacons": 3
+   },
+   "weather": {
+    "density": 0.5714285714285714,
+    "rainDrops": 1600,
+    "emberMotes": 297,
+    "mistPlanes": 3,
+    "mistActive": 2,
+    "maxRainDrops": 2800,
+    "maxEmberMotes": 520,
+    "splashes": 480,
+    "maxSplashes": 900,
+    "splashRadius": 40,
+    "splashTile": 44,
+    "splashCycle": 0.35,
+    "splashTris": 1800,
+    "tris": 4164,
+    "draws": 4,
+    "activeDraws": 4,
+    "maxTris": 7406,
+    "maxDraws": 4,
+    "rainRadius": 90,
+    "rainHeight": 110,
+    "emberRadius": 48,
+    "emberHeight": 26,
+    "rainBoundingTris": 5600,
+    "mistTris": 6,
+    "gust": 0.9158832288871465,
+    "groundOn": 1,
+    "heightRes": 49,
+    "heightSpan": 192
+   },
+   "holo": {
+    "holograms": 4,
+    "draws": 4,
+    "activeDraws": 4,
+    "tris": 1506,
+    "trisHalo": 192,
+    "trisSphere": 1216,
+    "trisBanner": 2,
+    "trisRune": 96,
+    "verts": 989,
+    "maxTris": 1506,
+    "maxDraws": 4,
+    "level": 1,
+    "show": 0,
+    "showPhase": 0,
+    "showClock": 3.415799999952314
+   },
+   "wet": {
+    "grid": 48,
+    "verts": 2401,
+    "tris": 4608,
+    "draws": 1,
+    "activeDraws": 1,
+    "maxDraws": 1,
+    "maxTris": 4608,
+    "radius": 110,
+    "lights": 8,
+    "ripples": 3,
+    "resamples": 4,
+    "pixelRatio": 1,
+    "level": 1,
+    "refl": 1.25,
+    "ripple": 0.3,
+    "wet": 0.4,
+    "visible": true
+   },
+   "thunder": {
+    "ribbons": 0,
+    "maxRibbons": 5,
+    "verts": 0,
+    "maxVerts": 330,
+    "boltTris": 0,
+    "maxBoltTris": 320,
+    "glowTris": 64,
+    "tris": 0,
+    "maxTris": 384,
+    "draws": 2,
+    "activeDraws": 0,
+    "maxDraws": 2,
+    "strikes": 0,
+    "flash": 0,
+    "nightF": 1,
+    "stormF": 0,
+    "schedule": 0,
+    "nextIn": 19.391372587966426,
+    "skyFlash": 1,
+    "glow": 0,
+    "lastRadius": 0,
+    "lastTopY": 0,
+    "lastBottomY": 0,
+    "lastAzimuth": 0
+   },
+   "show": {
+    "state": {
+     "active": false,
+     "phase": -1,
+     "level": 0,
+     "t": 0,
+     "cycle": 0
+    },
+    "counts": {
+     "enabled": 1,
+     "active": 0,
+     "phase": -1,
+     "level": 0,
+     "peakLevel": 0,
+     "peakGain": 0,
+     "shows": 0,
+     "scheduled": 0,
+     "triggered": 0,
+     "completed": 0,
+     "releases": 0,
+     "cues": 0,
+     "cuesStart": 0,
+     "cuesPeak": 0,
+     "cuesEnd": 0,
+     "updates": 108,
+     "materials": 9,
+     "cyan": 2,
+     "magenta": 2,
+     "amber": 2,
+     "white": 1,
+     "red": 2,
+     "period": 120,
+     "duration": 28,
+     "startAt": 8,
+     "nightMin": 0.3
+    }
+   },
+   "audio": {
+    "available": true,
+    "enabled": true,
+    "muted": false,
+    "running": false,
+    "frames": 108,
+    "updates": 108,
+    "nodes": 39,
+    "bufferBytes": 1058400,
+    "sampleRate": 44100,
+    "volume": 1,
+    "thunders": 0,
+    "autoThunders": 0,
+    "cues": 0,
+    "lastCue": 0,
+    "rainGain": 0.09158832288871466,
+    "rainLowGain": 0.05495299373322879,
+    "masterGain": 0.22,
+    "visibility": 1,
+    "gust": 0.9158832288871465,
+    "flash": 0,
+    "lastThunderStrength": 0,
+    "lastThunderDelay": 0,
+    "lastThunderDur": 0,
+    "lastThunderCutoff": 0,
+    "lastThunderCutoffLo": 0
+   }
+  },
+  "megacity": {
+   "missing": [],
+   "stats": {
+    "assets": {
+     "loaded": 18,
+     "missing": 0,
+     "total": 18
+    },
+    "instances": 123,
+    "draws": 82,
+    "tris": 510184,
+    "verts": 737275,
+    "drawsByGroup": {
+     "static": 36,
+     "maglev": 15,
+     "airships": 10,
+     "flagship": 21
+    },
+    "materials": 40,
+    "materialNames": [
+     "mega_dark",
+     "mega_steel",
+     "mega_trim",
+     "mega_hull",
+     "mega_windows",
+     "neon_cyan",
+     "neon_magenta",
+     "neon_amber",
+     "neon_red",
+     "mega_rust",
+     "mega_glass",
+     "mega_windows",
+     "mega_windows",
+     "mega_dark",
+     "mega_steel",
+     "mega_hull",
+     "mega_trim",
+     "mega_windows",
+     "neon_cyan",
+     "neon_magenta",
+     "neon_amber",
+     "neon_red",
+     "mega_windows",
+     "mega_windows",
+     "neon_white",
+     "mega_ads",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_glass",
+     "mega_windows",
+     "mega_windows",
+     "mega_ads",
+     "mega_windows",
+     "mega_windows",
+     "mega_ads",
+     "mega_windows",
+     "mega_ads"
+    ],
+    "airships": 2,
+    "flagship": 2,
+    "droppedSkyline": 13,
+    "nodeFallbacks": [],
+    "byAsset": {
+     "mega_spire": {
+      "ok": true,
+      "instances": 1,
+      "tris": 19104
+     },
+     "mega_arcology_a": {
+      "ok": true,
+      "instances": 2,
+      "tris": 28092
+     },
+     "mega_arcology_b": {
+      "ok": true,
+      "instances": 1,
+      "tris": 24724
+     },
+     "mega_skyline": {
+      "ok": true,
+      "instances": 1,
+      "tris": 9424
+     },
+     "mega_maglev": {
+      "ok": true,
+      "instances": 59,
+      "tris": 73948
+     },
+     "mega_holo_ads": {
+      "ok": true,
+      "instances": 26,
+      "tris": 67416
+     },
+     "mega_airships": {
+      "ok": true,
+      "instances": 2,
+      "tris": 20928
+     },
+     "mega_gate": {
+      "ok": true,
+      "instances": 1,
+      "tris": 17312
+     },
+     "mega_refinery": {
+      "ok": true,
+      "instances": 1,
+      "tris": 23448
+     },
+     "mega_rimwall": {
+      "ok": true,
+      "instances": 3,
+      "tris": 20220
+     },
+     "mega_skyring": {
+      "ok": true,
+      "instances": 15,
+      "tris": 32904
+     },
+     "mega_pyramid": {
+      "ok": true,
+      "instances": 1,
+      "tris": 21130
+     },
+     "mega_stadium": {
+      "ok": true,
+      "instances": 1,
+      "tris": 23336
+     },
+     "mega_megablocks": {
+      "ok": true,
+      "instances": 5,
+      "tris": 16592
+     },
+     "mega_holotower": {
+      "ok": true,
+      "instances": 1,
+      "tris": 17914
+     },
+     "mega_flagship": {
+      "ok": true,
+      "instances": 2,
+      "tris": 20416
+     },
+     "mega_arch": {
+      "ok": true,
+      "instances": 1,
+      "tris": 13628
+     },
+     "mega_show_arrays": {
+      "ok": true,
+      "instances": 21,
+      "tris": 59648
+     }
+    },
+    "anchors": 65,
+    "showArrays": {
+     "asset": "mega_show_arrays",
+     "ok": true,
+     "expected": 21,
+     "placed": 21,
+     "byNode": {
+      "beam_pod": 15,
+      "ring_emitter": 1,
+      "holo_lens": 2,
+      "laser_mast": 3
+     },
+     "specByNode": {
+      "beam_pod": 15,
+      "ring_emitter": 1,
+      "holo_lens": 2,
+      "laser_mast": 3
+     },
+     "missingNodes": [],
+     "tris": 59648
+    }
+   }
+  },
+  "showOn": null,
+  "loopStopped": true,
+  "modules": {
+   "neonWeather": true,
+   "neonLife": true,
+   "skyHolo": true,
+   "megacity": true,
+   "others": [
+    "wetGround",
+    "thunder",
+    "nightAudio",
+    "nightShow"
+   ]
+  },
+  "setup": [
+   {
+    "step": "day",
+    "arg": 0.02,
+    "ok": true,
+    "value": {
+     "dayT": 0.02,
+     "held": true
+    }
+   },
+   {
+    "step": "warp",
+    "arg": [
+     0,
+     0,
+     0,
+     -100
+    ],
+    "ok": true,
+    "value": null
+   },
+   {
+    "step": "photo",
+    "ok": true
+   },
+   {
+    "step": "photo-snap",
+    "n": 90,
+    "ok": true
+   }
+  ],
+  "evals": [],
+  "console": {
+   "exceptions": [],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+   ],
+   "warnings": [
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+    "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio"
+   ]
+  }
+ },
+ "consoleTail": " after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio\", source: http://127.0.0.1:5173/src/audio/night_audio.js (365)\n[1225/082755.646446:INFO:CONSOLE:365] \"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio\", source: http://127.0.0.1:5173/src/audio/night_audio.js (365)\n[1225/082755.646454:INFO:CONSOLE:425] \"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio\", source: http://127.0.0.1:5173/src/audio/night_audio.js (425)\n[1225/082757.595826:INFO:CONSOLE:500] \"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio\", source: http://127.0.0.1:5173/src/audio/audio.js (500)\n[1225/082757.595857:INFO:CONSOLE:500] \"The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio\", source: http://127.0.0.1:5173/src/audio/audio.js (500)\n"
+}

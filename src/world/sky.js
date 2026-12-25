@@ -7,9 +7,20 @@ void main(){
   vec4 wp = modelMatrix * vec4(position,1.0);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
 }`;
-// Round 8 — "Sky Vault Siege" sky. Same uniforms, same interface and the same Mars performance
-// (sun disc/glow, lunar maria, wind-sheared dust veils, tableland rim, storm dust and billows)
-// as Round 7, now with these night layers:
+// Round 9 — "Rainy Neon Night" sky v3. Same interface, same 7 original uniforms, same Mars
+// performance (sun disc/glow, lunar maria, wind-sheared dust veils, tableland rim, storm dust
+// and billows) and the same celestial bodies as Round 8 (13° ringed gas giant, 26°-tilted orbital
+// arc with 120 beads + 4 station zones, second moon, 3 aurora curtains, brighter Milky Way with
+// its two-scale dust lane, three nebulae, sparse meteors). Round 9 adds:
+//   * 10-azimuth city-glow dome re-weighted to 0.623× R8 (primary 17°/72°/141° kept as strong
+//     peaks at ×0.74; secondary lobes ×0.52–0.58) with a slightly lower vertical extent
+//     (band top 0.172, tail 0.345) so the horizon stops washing out;
+//   * uGlowW (default 1.0): total glow-dome weight multiplier, tunable at runtime;
+//   * uShow (default 0, 0..1 night-show level): orbital-ring bead pulse wave, station-zone
+//     pulse, aurora ×(1+0.75·show) + travelling brightness ripple, glow-dome azimuth wave;
+//   * uFlash (default 0, 0..1 lightning): night-gated cool-white lift on sky + horizon band +
+//     cloud/haze interior, bounded to 0.33 scalar add (<= 0.35 cap).
+// The R8 layers follow unchanged:
 //   1. the ringed gas giant enlarged 9° → 12.95° across at az −128.66°, el 23.62°: cloud belts,
 //      storm oval, polar hoods, terminator, cyan limb haze, and a 30.2°-wide tilted ring with a
 //      Cassini gap, a thin outer division and fine ringlets — night clear, day ghost, storm swallowed;
@@ -38,6 +49,9 @@ uniform float uDay;      // 0 night .. 1 noon, already dimmed by dust
 uniform float uDayRaw;   // the sun's true altitude, so the dust can still light the air
 uniform float uStorm;
 uniform float uTime;
+uniform float uGlowW;    // R9: total city-glow dome weight multiplier (default 1.0)
+uniform float uShow;     // R9: night-show level 0..1 (ring/aurora/glow pulses; 0 = baseline)
+uniform float uFlash;    // R9: lightning flash 0..1 (sky/cloud/horizon lift, max +0.33)
 
 float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float vn(vec2 p){
@@ -72,7 +86,10 @@ float auroraCurtain(float az, float y, float az0, float w, float h0, float hgt, 
   float body = smoothstep(0.0, 0.026, h) * exp(-max(h, 0.0) / hgt);
   // R8: the ray field drifts sideways with uTime so the curtain reads as flowing.
   float ray = 0.40 + 0.60 * vn(vec2(az * 11.5 + seed + uTime * 0.055, uTime * 0.040 + seed + y * 1.4));
-  return aw * body * ray;
+  // R9: uShow (0..1) adds a travelling brightness ripple along the curtain (x1.0..1.25); the
+  // R8 drift phase above is untouched, so changing uShow never steps the pattern.
+  float ash = clamp(uShow, 0.0, 1.0);
+  return aw * body * ray * (1.0 + 0.25 * ash * sin(az * 6.0 - uTime * 2.2 + seed));
 }
 
 // R8 orbital-ring station zone: 1 inside [a0-hw, a0+hw] along the ring arc, 0 outside, wrapped
@@ -151,6 +168,9 @@ void main(){
 
   float nightF = 1.0 - smoothstep(0.0, 0.22, sunHeight);
   float stormClear = 1.0 - smoothstep(0.0, 0.72, uStorm);
+  // R9 show / flash drivers. At uShow = 0 and uFlash = 0 every layer is at its R9 baseline.
+  float showL = clamp(uShow, 0.0, 1.0);
+  float flashL = clamp(uFlash, 0.0, 1.0);
 
   // ── 1. Ringed gas giant ────────────────────────────────────────────────────────────────────
   // R8: dir = normalize(−0.60, 0.42, −0.75) → az −128.66°, el 23.62°. Gnomonic radius R = 0.1135
@@ -343,8 +363,9 @@ void main(){
     vec3 ac2 = mix(vec3(0.28, 1.00, 0.50), vec3(0.74, 0.30, 0.96), smoothstep(0.28, 0.68, y));
     vec3 ac3 = mix(vec3(0.10, 0.95, 0.84), vec3(0.66, 0.36, 1.00), smoothstep(0.24, 0.62, y));
     float fadeTop = 1.0 - smoothstep(0.68, 0.97, y);
+    // R9 show: aurora brightens ×(1 + 0.75·show) (uShow = 0 -> exactly the R8 amplitude).
     sky += (ac1 * a1 * 0.62 + ac2 * a2 * 0.55 + ac3 * a3 * 0.52) * fadeTop * nightF
-         * (1.0 - smoothstep(0.05, 0.65, uStorm)) * (1.0 - occ);
+         * (1.0 - smoothstep(0.05, 0.65, uStorm)) * (1.0 - occ) * (1.0 + 0.75 * showL);
   }
 
   // the moon: the night key light has a visible source, so the dune shadows
@@ -430,7 +451,10 @@ void main(){
     float bead = 1.0 - smoothstep(0.08, 0.22, bDist);
     float bTw = 0.45 + 0.55 * (0.5 + 0.5 * sin(uTime * (1.2 + bH * 2.6) + bH * 47.0));
     vec3 bCol = mix(vec3(0.45, 0.90, 1.00), vec3(1.00, 0.68, 0.30), step(0.55, fract(bH * 3.7)));
-    oCol += bCol * bead * bTw * 1.05;
+    // R9 show: a pulse wave runs around the 120 beads (10 cycles per revolution, bCell*pi/6),
+    // x1.0..1.95 at uShow = 1 and exactly 1 at uShow = 0 (R9 baseline). bTw is R8's untouched.
+    float bShow = 1.0 + 0.95 * showL * (0.5 + 0.5 * sin(uTime * 3.4 - bCell * 0.5235988));
+    oCol += bCol * bead * bTw * 1.05 * bShow;
     // 4 station zones, all on the visible half-arc (s ∈ (−π, 0) is above the horizon) and
     // above the tableland ridge (el ≥ 14°):
     //   s −2.50 → az −124°, el 15.2° (just below the giant planet)
@@ -443,9 +467,11 @@ void main(){
     float ostaH = max(max(orbZone(oS, -2.50, 0.160), orbZone(oS, -1.75, 0.140)),
                       max(orbZone(oS, -0.95, 0.170), orbZone(oS, -0.60, 0.150)));
     float oSeg = 0.62 + 0.38 * sin(oS * 150.0);       // window columns inside a station
-    oCol += vec3(0.66, 0.90, 1.00) * osta * (0.34 + 0.34 * oSeg) * (0.75 + 0.25 * abs(ou));
-    oCol += vec3(1.00, 0.66, 0.26) * osta * smoothstep(0.30, 0.62, abs(ou)) * 0.42;
-    oCol += vec3(0.35, 0.62, 0.95) * ostaH * 0.20 * (0.40 + 0.60 * oa);
+    // R9 show: the four station zones breathe in sequence and their halo lifts with uShow.
+    float oShow = 1.0 + 0.85 * showL * (0.55 + 0.45 * sin(uTime * 2.6 + oS * 6.0));
+    oCol += vec3(0.66, 0.90, 1.00) * osta * (0.34 + 0.34 * oSeg) * (0.75 + 0.25 * abs(ou)) * oShow;
+    oCol += vec3(1.00, 0.66, 0.26) * osta * smoothstep(0.30, 0.62, abs(ou)) * 0.42 * oShow;
+    oCol += vec3(0.35, 0.62, 0.95) * ostaH * 0.20 * (0.40 + 0.60 * oa) * (1.0 + 0.70 * showL);
     // soft halo around the whole band, faded to zero before the branch gate so there is no seam
     float og = oD / 0.020;
     float oGlow = exp(-og * og) * (1.0 - smoothstep(0.026, 0.034, abs(oD)));
@@ -457,6 +483,7 @@ void main(){
   // colour field: wind-sheared cirrus gives the sky structure, and drifting bands give it time.
   // Projected onto a plane at unit height so the pattern stays the same size overhead instead of
   // converging at the zenith.
+  float cloudFlash = 0.0;          // R9: cirrus/haze mask reused by the uFlash lift below
   if (y > 0.012){
     vec2 cp = d.xz / max(y, 0.05);
     float veil = fbm3(vec2(cp.x * 0.40, cp.y * 1.30) + vec2(uTime * 0.0035, uTime * 0.0012));
@@ -478,6 +505,7 @@ void main(){
     veilCol = mix(veilCol, vec3(0.85, 0.52, 0.27), uStorm * 0.8);
     float veilW = (0.032 + 0.72 * dayF + 0.39 * duskF) * (1.0 + uStorm * 1.6);
     sky = mix(sky, veilCol, min(cover * fade * veilW, 0.92));
+    cloudFlash = cover * fade;     // R9 flash: the same veil field is lit from inside (max +0.15)
   }
 
   // Tableland lit along the rim, then a closer escarpment. The extra
@@ -502,30 +530,39 @@ void main(){
   }
 
   // ── 3. Horizon city-glow domes ────────────────────────────────────────────────────────────
-  // R8: ten neon light domes ringing the horizon. The R7 eight are 1.3× brighter (weights ×1.3)
-  // and ×1.3 taller: main band y ∈ [−0.03, 0.1885] (was 0.145), scatter tail to y 0.39 (was 0.30).
-  // New lobes at az 105° (amber) and az 285° (cyan) answer the R8 mid-ring megastructures.
+  // R8: ten neon light domes ringing the horizon, weights ×1.3 and ×1.3 taller (band top 0.1885,
+  // tail to 0.39). R9 re-weights them for the deep-rain-night look:
+  //   * overall amplitude 0.623× R8 (weight sum 3.539 vs 5.677): the three primary clusters —
+  //     17° refinery/arco_a2 (0.715→0.529), 72° gate (0.676→0.500), 141° twin arcology
+  //     (0.728→0.539) — stay strong peaks at ×0.74, the seven secondary lobes drop to ×0.52–0.58
+  //     (105° 0.229, 110° 0.267, 216° 0.332, 264° 0.291, 285° 0.229, 305° 0.332, 345° 0.291);
+  //   * vertical extent slightly pulled in: main band y ∈ [−0.03, 0.172] (was 0.1885), scatter
+  //     tail to 0.345 (was 0.39), branch gate y < 0.345 (was 0.39) — band profile integral ×0.912,
+  //     so integrated dome energy ≈0.57× R8;
+  //   * uGlowW (default 1.0) multiplies the whole dome; uShow adds a 4-cycle azimuth wave
+  //     ×(1 + 0.55·show·sin(4·az − 2.4·t)) so lobes light up in sequence (show = 0 -> 1.0).
   // Painted after the mesa ridge: light pollution lives in the air in front of the far range, so
   // the ridge keeps its silhouette and the glow reads in its gaps and over its foot. Night + dusk
   // only, and the dust pass below swallows it in a storm.
-  if (y < 0.39) {
+  if (y < 0.345) {
     float azg = atan(d.z + 0.00000001, d.x + 0.00000001);
-    float gy = smoothstep(-0.03, 0.005, y) * (1.0 - smoothstep(0.0585, 0.1885, y));
-    float gt = (1.0 - smoothstep(0.156, 0.39, y)) * smoothstep(0.117, 0.1625, y);
+    float gy = smoothstep(-0.03, 0.005, y) * (1.0 - smoothstep(0.054, 0.172, y));
+    float gt = (1.0 - smoothstep(0.143, 0.345, y)) * smoothstep(0.107, 0.148, y);
     float gsh = 0.55 + 0.45 * vn(vec2(azg * 21.0, 1.7 + y * 9.0));   // vertical light shafts
     vec3 gcol = vec3(0.0);
-    gcol += vec3(1.00, 0.42, 0.10) * glowLobe(azg, 0.30, 0.36) * 0.715; // amber   · refinery  az  17°
-    gcol += vec3(0.05, 0.82, 1.00) * glowLobe(azg, 1.26, 0.30) * 0.676; // cyan    · gate      az  72°
-    gcol += vec3(1.00, 0.56, 0.16) * glowLobe(azg, 1.83, 0.24) * 0.44;  // amber   · NEW       az 105°
-    gcol += vec3(0.45, 0.35, 1.00) * glowLobe(azg, 1.92, 0.26) * 0.494; // violet  ·           az 110°
-    gcol += vec3(1.00, 0.10, 0.62) * glowLobe(azg, 2.46, 0.38) * 0.728; // magenta · twin      az 141°
-    gcol += vec3(0.55, 0.25, 1.00) * glowLobe(azg, 3.77, 0.34) * 0.572; // violet  ·           az 216°
-    gcol += vec3(0.20, 0.55, 1.00) * glowLobe(azg, 4.61, 0.30) * 0.520; // blue    ·           az 264°
-    gcol += vec3(0.22, 0.86, 1.00) * glowLobe(azg, 4.97, 0.25) * 0.44;  // cyan    · NEW       az 285°
-    gcol += vec3(1.00, 0.26, 0.42) * glowLobe(azg, 5.32, 0.34) * 0.572; // rose    ·           az 305°
-    gcol += vec3(1.00, 0.50, 0.14) * glowLobe(azg, 6.02, 0.28) * 0.520; // amber   ·           az 345°
+    gcol += vec3(1.00, 0.42, 0.10) * glowLobe(azg, 0.30, 0.36) * 0.529; // amber   · refinery  az  17° · primary ×0.74
+    gcol += vec3(0.05, 0.82, 1.00) * glowLobe(azg, 1.26, 0.30) * 0.500; // cyan    · gate      az  72° · primary ×0.74
+    gcol += vec3(1.00, 0.56, 0.16) * glowLobe(azg, 1.83, 0.24) * 0.229; // amber   ·           az 105° · secondary ×0.52
+    gcol += vec3(0.45, 0.35, 1.00) * glowLobe(azg, 1.92, 0.26) * 0.267; // violet  ·           az 110° · secondary ×0.54
+    gcol += vec3(1.00, 0.10, 0.62) * glowLobe(azg, 2.46, 0.38) * 0.539; // magenta · twin      az 141° · primary ×0.74
+    gcol += vec3(0.55, 0.25, 1.00) * glowLobe(azg, 3.77, 0.34) * 0.332; // violet  ·           az 216° · secondary ×0.58
+    gcol += vec3(0.20, 0.55, 1.00) * glowLobe(azg, 4.61, 0.30) * 0.291; // blue    ·           az 264° · secondary ×0.56
+    gcol += vec3(0.22, 0.86, 1.00) * glowLobe(azg, 4.97, 0.25) * 0.229; // cyan    ·           az 285° · secondary ×0.52
+    gcol += vec3(1.00, 0.26, 0.42) * glowLobe(azg, 5.32, 0.34) * 0.332; // rose    ·           az 305° · secondary ×0.58
+    gcol += vec3(1.00, 0.50, 0.14) * glowLobe(azg, 6.02, 0.28) * 0.291; // amber   ·           az 345° · secondary ×0.56
     float gAct = clamp(nightF * 0.90 + duskF * 0.50, 0.0, 1.15) * (1.0 - smoothstep(0.05, 0.65, uStorm));
-    sky += gcol * (gy + gt * 0.30) * gsh * gAct;
+    float gShow = 1.0 + 0.55 * showL * sin(azg * 4.0 - uTime * 2.4);  // R9 show: azimuth wave
+    sky += gcol * (gy + gt * 0.30) * gsh * gAct * max(uGlowW, 0.0) * gShow;
   }
 
   // Dust load by altitude. The column of air you look through is many times longer at the horizon
@@ -544,6 +581,16 @@ void main(){
     float band2 = fbm3(bp) * 0.6 + fbm3(bp * 2.7 + 3.1) * 0.4;
     float billow = smoothstep(0.44, 0.88, band2) * (1.0-smoothstep(0.01, 0.34, y));
     sky = mix(sky, dustLow * (0.5 + uDayRaw * 0.8), billow * uStorm * 0.55);
+  }
+
+  // ── 9. Lightning flash (R9 uFlash) ─────────────────────────────────────────────────────────
+  // uFlash is driven by thunder_lightning.js (0..1 double-flash envelope). The cool-white lift is
+  // gated by nightF (no daytime overexposure is possible) and bounded by construction:
+  //   0.07 sky-wide + 0.11 horizon band (fHor) + 0.15 cloud/haze interior (cloudFlash, above)
+  //   = 0.33 max scalar add, times max channel 1.00 -> <= 0.35 cap. uFlash = 0 adds nothing.
+  if (flashL > 0.001) {
+    float fHor = exp(-max(y, 0.0) * 3.6);
+    sky += vec3(0.62, 0.76, 1.00) * (flashL * nightF * (0.07 + 0.11 * fHor + 0.15 * cloudFlash));
   }
   gl_FragColor = vec4(sky, 1.0);
   #include <colorspace_fragment>
@@ -568,6 +615,7 @@ export function createSky(scene) {
       uMoonDir: { value: new THREE.Vector3(0, 1, 0) },
       uMoonF: { value: 0 },
       uDay: { value: 0.8 }, uDayRaw: { value: 0.8 }, uStorm: { value: 0 }, uTime: { value: 0 },
+      uGlowW: { value: 1.0 }, uShow: { value: 0 }, uFlash: { value: 0 },
     },
     side: THREE.BackSide, depthWrite: false, fog: false,
   });

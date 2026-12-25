@@ -1,0 +1,246 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2mscs2/m12/out/mega_show_arrays.glb",
+ "bytes": 693248,
+ "kb": 677.0,
+ "extensionsUsed": [
+  "KHR_materials_emissive_strength"
+ ],
+ "materials": [
+  {
+   "name": "mega_dark",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_steel",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_hull",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_trim",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_glass",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "neon_cyan",
+   "emissiveStrength": 5,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_amber",
+   "emissiveStrength": 4.5,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_white",
+   "emissiveStrength": 4,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_red",
+   "emissiveStrength": 6,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_magenta",
+   "emissiveStrength": 5,
+   "has_emissive": true
+  }
+ ],
+ "nodes": {
+  "beam_pod": {
+   "tris": 2464,
+   "verts_gltf": 3335,
+   "primitives": 9,
+   "materials": {
+    "mega_dark": 306,
+    "mega_steel": 668,
+    "mega_hull": 32,
+    "mega_trim": 818,
+    "mega_glass": 12,
+    "neon_cyan": 216,
+    "neon_amber": 24,
+    "neon_white": 380,
+    "neon_red": 8
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -6.95,
+     -4.0,
+     -6.503
+    ],
+    "max": [
+     6.95,
+     22.242,
+     8.008
+    ]
+   },
+   "size_xyz": [
+    13.9,
+    26.242,
+    14.511
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    6.949999809265137,
+    0,
+    0
+   ]
+  },
+  "holo_lens": {
+   "tris": 3444,
+   "verts_gltf": 3836,
+   "primitives": 8,
+   "materials": {
+    "mega_dark": 540,
+    "mega_steel": 484,
+    "mega_hull": 464,
+    "mega_trim": 944,
+    "neon_cyan": 536,
+    "neon_amber": 12,
+    "neon_white": 448,
+    "neon_red": 16
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -6.83,
+     -2.0,
+     -4.3
+    ],
+    "max": [
+     6.83,
+     26.474,
+     5.122
+    ]
+   },
+   "size_xyz": [
+    13.66,
+    28.474,
+    9.422
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    81.43000030517578,
+    0,
+    0
+   ]
+  },
+  "laser_mast": {
+   "tris": 4008,
+   "verts_gltf": 6093,
+   "primitives": 8,
+   "materials": {
+    "mega_dark": 1062,
+    "mega_steel": 1010,
+    "mega_hull": 80,
+    "mega_trim": 1672,
+    "neon_cyan": 56,
+    "neon_magenta": 60,
+    "neon_white": 28,
+    "neon_red": 40
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -3.0,
+     -10.0,
+     -3.0
+    ],
+    "max": [
+     3.0,
+     60.276,
+     3.0
+    ]
+   },
+   "size_xyz": [
+    6.0,
+    70.276,
+    6.0
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    95.26000213623047,
+    0,
+    0
+   ]
+  },
+  "ring_emitter": {
+   "tris": 3776,
+   "verts_gltf": 4956,
+   "primitives": 9,
+   "materials": {
+    "mega_dark": 320,
+    "mega_steel": 272,
+    "mega_hull": 1344,
+    "mega_trim": 608,
+    "neon_cyan": 664,
+    "neon_magenta": 264,
+    "neon_amber": 96,
+    "neon_white": 176,
+    "neon_red": 32
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -26.35,
+     -2.0,
+     -26.35
+    ],
+    "max": [
+     26.35,
+     11.16,
+     26.35
+    ]
+   },
+   "size_xyz": [
+    52.7,
+    13.16,
+    52.7
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    44.25,
+    0,
+    0
+   ]
+  }
+ },
+ "checks": {
+  "palette_ok": true,
+  "mats_le_10": true,
+  "neon_strength_ok": true,
+  "bad_materials": [],
+  "bad_neon": [],
+  "required_nodes": true,
+  "all_closed": true,
+  "tris_le_25000": true,
+  "verts_le_30000": true,
+  "kb_le_3072": true,
+  "per_node_caps": {
+   "beam_pod": true,
+   "ring_emitter": true,
+   "holo_lens": true,
+   "laser_mast": true
+  }
+ },
+ "total_tris": 13692,
+ "total_verts_gltf": 18220,
+ "node_names": [
+  "beam_pod",
+  "holo_lens",
+  "laser_mast",
+  "ring_emitter"
+ ]
+}

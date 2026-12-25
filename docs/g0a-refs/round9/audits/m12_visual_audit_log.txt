@@ -1,0 +1,11 @@
+07:26:37 | INFO: Data are loaded, start creating Blender stuff
+07:26:37 | INFO: Blender create Mesh node beam_pod
+07:26:37 | INFO: Blender create Mesh node holo_lens
+07:26:37 | INFO: Blender create Mesh node laser_mast
+07:26:37 | INFO: Blender create Mesh node ring_emitter
+07:26:37 | INFO: glTF import finished in 0.06s
+AUDIT_DONE mega_show_arrays     obj=4 tris=13692 bnd=0 nm=0 deg=0 right=6116 sharp=7787 axis=0.35 comps=340 float=0 gap=269 inter=0 copl=0 z=[-10.000,60.276]
+AUDIT_BATCH_DONE 1
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

@@ -1,0 +1,97 @@
+def main():
+    views = {v['id']: v for v in STATE['views']}
+    stats = []
+    rendered = {}
+    wanted = ['halo_night', 'sphere_night', 'banner_night', 'rune_night',
+              'halo_show', 'sphere_show', 'banner_show', 'rune_show',
+              'halo_mid', 'rune_mid', 'sphere_day']
+    titles = {
+        'halo_night': ('SKY HOLO 1/4  TONGTIAN HALO  Ø560 m @ (-300, 1080, -700)', 'v2 baseline uShow=0  level 1.00  —  CPU shader simulation, not a WebGL capture'),
+        'sphere_night': ('SKY HOLO 2/4  SPHERE SCREEN  r=130 m @ (80, 560, -330)', 'v2 baseline uShow=0  level 1.00  —  CPU shader simulation, not a WebGL capture'),
+        'banner_night': ('SKY HOLO 3/4  VERTICAL BANNER  150×380 m @ (-520, 520, 330)', 'v2 baseline uShow=0  level 1.00  —  CPU shader simulation, not a WebGL capture'),
+        'rune_night': ('SKY HOLO 4/4  GATE RUNE CIRCLE  Ø200 m @ (170, 380, 520)', 'v2 baseline uShow=0  level 1.00  —  CPU shader simulation, not a WebGL capture'),
+        'halo_show': ('HALO @ SHOW  setShow(1.0, phase 0.35)', 'brightness x1.6  spin/scan x2.8  glyph re-batch + wave ring  —  CPU simulation'),
+        'sphere_show': ('SPHERE @ SHOW  setShow(1.0, phase 0.55)', 'brightness x1.6  orbit/dash x2.8  +2 show data arcs (cyan/white)  —  CPU simulation'),
+        'banner_show': ('BANNER @ SHOW  setShow(1.0, phase 0.70)', 'brightness x1.6  scroll x2.8  header re-batch + scan band  —  CPU simulation'),
+        'rune_show': ('RUNE @ SHOW  setShow(1.0, phase 0.85)', 'brightness x1.6  spin/pulse x2.8  rune ignition wave + 2nd pulse ring  —  CPU simulation'),
+        'halo_mid': ('HALO @ SHOW 0.5  setShow(0.5, phase 0.20)', 'brightness x1.3  spin/scan x1.9  —  CPU simulation'),
+        'rune_mid': ('RUNE @ SHOW 0.5  setShow(0.5, phase 0.20)', 'brightness x1.3  spin/pulse x1.9  runes partly ignited  —  CPU simulation'),
+        'sphere_day': ('SPHERE @ DAY  level 0.00  (hidden, 0 draws)', 'nightF=duskF=0  —  CPU simulation'),
+    }
+    for vid in wanted:
+        v = views[vid]
+        im, st = render_view(v)
+        pil = Image.fromarray(im)
+        if vid in titles:
+            label(pil, *titles[vid])
+        path = os.path.join(OUT, f'holo_{vid}.png')
+        pil.save(path)
+        rendered[vid] = pil
+        stats.append(st)
+        print(f"{vid:14s} pixels={st['pixels']:6d} max={st['maxLinear']:.2f} p99={st['p99']:.2f} mean={st['mean']:.3f} >thr={st['overThreshold']}")
+
+    # 2 x 2 night baseline contact sheet (R8 layout)
+    sheet = Image.new('RGB', (W, H), (0, 0, 0))
+    for k, vid in enumerate(['halo_night', 'sphere_night', 'banner_night', 'rune_night']):
+        thumb = rendered[vid].resize((W // 2, H // 2), Image.LANCZOS)
+        sheet.paste(thumb, ((k % 2) * (W // 2), (k // 2) * (H // 2)))
+    sheet.save(os.path.join(OUT, 'sky_holo_sheet.png'))
+
+    # 2 x 2 show-level-1 contact sheet
+    sheet2 = Image.new('RGB', (W, H), (0, 0, 0))
+    for k, vid in enumerate(['halo_show', 'sphere_show', 'banner_show', 'rune_show']):
+        thumb = rendered[vid].resize((W // 2, H // 2), Image.LANCZOS)
+        sheet2.paste(thumb, ((k % 2) * (W // 2), (k // 2) * (H // 2)))
+    sheet2.save(os.path.join(OUT, 'sky_holo_v2_show_sheet.png'))
+
+    # baseline (top) vs show 1.0 (bottom) comparison strip: 4 columns x 2 rows
+    tw_, th_ = W // 4, (W // 4) * H // W
+    fs = None
+    try:
+        fs = ImageFont.truetype(FONT_PATH, 13)
+    except Exception:
+        pass
+    cmp_img = Image.new('RGB', (W, th_ * 2), (0, 0, 0))
+    rows = [('baseline uShow=0', ['halo_night', 'sphere_night', 'banner_night', 'rune_night']),
+            ('show 1.0 (phase .35/.55/.70/.85)', ['halo_show', 'sphere_show', 'banner_show', 'rune_show'])]
+    for r, (rowcap, vids) in enumerate(rows):
+        for k, vid in enumerate(vids):
+            thumb = rendered[vid].resize((tw_, th_), Image.LANCZOS)
+            dd = ImageDraw.Draw(thumb)
+            if fs and k == 0:
+                cw = dd.textlength(rowcap, font=fs)
+                dd.rectangle([4, 4, 4 + cw + 10, 22], fill=(4, 6, 12))
+                dd.text((9, 6), rowcap, font=fs, fill=(210, 235, 255))
+            cmp_img.paste(thumb, (k * tw_, r * th_))
+    cmp_img.save(os.path.join(OUT, 'sky_holo_v2_compare.png'))
+
+    # level strip: baseline / show 0.5 / show 1.0 / day hidden
+    strip = Image.new('RGB', (W, th_), (0, 0, 0))
+    strip_caps = [('HALO baseline  uShow 0', 'halo_night'), ('HALO show 0.5  x1.3 / x1.9', 'halo_mid'),
+                  ('HALO show 1.0  x1.6 / x2.8', 'halo_show'), ('SPHERE day  level 0.00 (hidden)', 'sphere_day')]
+    for k, (cap, vid) in enumerate(strip_caps):
+        thumb = rendered[vid].resize((tw_, th_), Image.LANCZOS)
+        dd = ImageDraw.Draw(thumb)
+        if fs:
+            cw = dd.textlength(cap, font=fs)
+            dd.rectangle([4, 4, 4 + cw + 10, 22], fill=(4, 6, 12))
+            dd.text((9, 6), cap, font=fs, fill=(210, 235, 255))
+        strip.paste(thumb, (k * tw_, 0))
+    strip.save(os.path.join(OUT, 'sky_holo_v2_levels.png'))
+
+    # deterministic digests
+    def digest(vids):
+        h = hashlib.sha256()
+        for vid in vids:
+            h.update(open(os.path.join(OUT, f'holo_{vid}.png'), 'rb').read())
+        return h.hexdigest()
+    d_base = digest(['halo_night', 'sphere_night', 'banner_night', 'rune_night'])
+    d_show = digest(['halo_show', 'sphere_show', 'banner_show', 'rune_show'])
+    json.dump({'sim_preview': 'sky_holo_v2',
+               'note': 'CPU evaluation of GLSL v2 in float64; ACES+bloom approximated, not a WebGL capture',
+               'digest_baseline_night': d_base, 'digest_show_night': d_show,
+               'views': stats},
+              open(os.path.join(ROOT, 'audits', 'sim_preview.json'), 'w'), indent=2)
+    print('digest_baseline', d_base[:16], 'digest_show', d_show[:16], '->', os.path.join(OUT, 'sky_holo_v2_show_sheet.png'))
+
+

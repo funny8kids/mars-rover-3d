@@ -35,8 +35,12 @@ import { createNeonWeather } from './fx/neon_weather.js';
 import { createNeonLife } from './fx/neon_life.js';
 import { createSkyHolo } from './fx/sky_holo.js';
 import { createMegacity } from './world/megacity.js';
+import { createWetGround } from './fx/wet_ground.js';
+import { createThunder } from './fx/thunder_lightning.js';
+import { createNightShow } from './fx/night_show.js';
 import { createSkidMarks } from './fx/skids.js';
 import { GameAudio } from './audio/audio.js';
+import { createNightAudio } from './audio/night_audio.js';
 import { UI, fmtTime } from './ui.js';
 import { createMapChart } from './ui/chart.js';
 import { makeGuidance,dist } from './ui/guidance.js';
@@ -69,6 +73,7 @@ let quality, qKey, post, fx, env, sky, terrain, base, rover, phys, chase, skids;
 let drone;
 let stormField = null, stormWall = null, lastWind = null, rimVeil = null, shadowBudget = null;
 let megacity = null, neonLife = null, neonWeather = null, skyHolo = null;
+let wetGround = null, thunder = null, nightShow = null, nightAudio = null;
 // The exact argument the last frame handed to the audio engine. Instrument surface only: `windLoad`
 // is built inline from a value that lives inside the frame closure, so a probe cannot re-derive it
 // from `env`/`storm` accessors, and without the input the output ramp is unattributable.
@@ -429,6 +434,13 @@ function applyQuality() {
   // lofted from the terrain once, so a mode switch must not rebuild it mid-frame.
   rimVeil ||= createRimVeil(scene, { groundAt: surfaceAt });
   env = new Environment(scene, sky, quality, stormField);
+  // Round 9 real-device tuning (docs/GDD/ROUND9.md): the fog density constant stays at m7's
+  // 0.00105 (contract range), and tune.fogScale 0.977 brings the 1100 m opacity to 72.0 %; the
+  // fog colour is deepened another 15 % and the sky-glow weight sits at 0.85 of m6's re-weight
+  // (which is already 0.62x R8).
+  env.tune.fogScale = 0.977;
+  env.tune.fogColorMul = 0.85;
+  sky.mat.uniforms.uGlowW.value = 0.85;
   if (quality.shadow) env.sun.shadow.mapSize.set(quality.shadow, quality.shadow);
   fx = createFX(scene, quality);
   skids ??= createSkidMarks(scene);
@@ -437,7 +449,25 @@ function applyQuality() {
   // Round 7/8 neon layer: the rain / embers follow the camera; the traffic trails, crown beacons
   // and searchlights stand on the megacity ring; the sky holograms hang over the spire, the ring
   // and the gate. All three are disposable, zero-allocation per frame.
-  neonWeather = createNeonWeather(scene, { density: qKey || 'hi', pixelRatio: renderer.getPixelRatio() });
+  // Round 9 rainy-night layer: wet-asphalt reflections + puddle ripples follow the camera, the
+  // lightning rig writes sky.uFlash / env.flash, the timed sky show orchestrates megacity emissives
+  // / sky / holo / neon life, and a procedural WebAudio bed carries rain, thunder and show cues.
+  // The tier is rebuilt here (once at start; selectTier retunes in place), so dispose the previous
+  // handles first rather than stacking a second set of groups in the scene.
+  nightShow?.dispose?.();
+  wetGround?.dispose?.();
+  thunder?.dispose?.();
+  neonWeather?.dispose?.();
+  neonLife?.dispose?.();
+  skyHolo?.dispose?.();
+  neonWeather = createNeonWeather(scene, { density: qKey || 'hi', pixelRatio: renderer.getPixelRatio(), groundAt: surfaceAt });
+  // Round 9 real-device tuning: at the authored 1.4 m / bright end the geometric splash rings read
+  // as soap bubbles across the whole road; they are kept as the near-field hit layer but smaller
+  // and quieter (m2 wet_ground owns the world-cell rain ripples on the puddles).
+  {
+    const sp = neonWeather.uniforms && neonWeather.uniforms.splash;
+    if (sp) { sp.uColCold.value.setRGB(0.11, 0.145, 0.17); sp.uR0.value = 0.085; sp.uR1.value = 0.32; sp.uCycle.value = 0.29; }
+  }
   neonLife = createNeonLife(scene, {
     density: qKey === 'std' ? 0.55 : qKey === 'ultra' ? 1.0 : 0.8,
     pixelRatio: renderer.getPixelRatio(),
@@ -445,6 +475,17 @@ function applyQuality() {
     instances: megacity ? megacity.instances : [],
   });
   skyHolo = createSkyHolo(scene, { pixelRatio: renderer.getPixelRatio() });
+  // Wet-asphalt layer trims chosen on the real night frame: wetness 0.40 keeps the sky film from
+  // lifting the road blue, refl 1.25 lets the neon reflection columns read, ripple 0.30 keeps the
+  // shader ripples behind the near splash rings instead of doubling them.
+  wetGround = createWetGround(scene, { groundAt: surfaceAt, pixelRatio: renderer.getPixelRatio(), tune: { wetness: 0.40, refl: 1.25, ripple: 0.30 } });
+  thunder = createThunder(scene, { pixelRatio: renderer.getPixelRatio(), sky, env });
+  nightAudio ??= createNightAudio({
+    getFlash: () => env?.flash || 0,
+    isMuted: () => audio.muted,
+    getContext: () => audio.ctx || null,
+  });
+  nightShow = createNightShow({ megacity, sky, skyHolo, neonLife, audio: nightAudio, env });
   // Reflections are owned by Environment.update(): it captures the cube, runs it through
   // PMREMGenerator and publishes the result as scene.environment. Assigning the raw cube render
   // target here was the bug — MeshStandardMaterial has no IBL path for a non-PMREM map and reflects
@@ -2353,11 +2394,29 @@ function update(dt) {
   teleHint.classList.add('hidden');
   teleHint._fab.classList.toggle('hidden',photo.on||drone.active);
   camera.getWorldDirection(_viewDir);
+  // Thunder first: it writes sky.uFlash / env.flash for this frame, so Environment.update() below
+  // reads the same strike (its nightF/stormF come from the previous frame — they drift slowly).
+  thunder?.update(dt, elapsed, camera, st);
   env.update(dt, rover.group.position, elapsed, renderer, _viewDir);
+  // Round 9 night look: the colourimetric pass on the real frame asks for a deeper night — the
+  // moon key, hemisphere, ambient and fill terms come down only as nightF rises (day and dusk keep
+  // their exact R8 values), and the exposure term below lands the night frame in the 25–50 median
+  // band. The tune.fogScale / fogColorMul / uGlowW weights are set in applyQuality().
+  {
+    const n = st.nightF;
+    env.sun.intensity *= 1 - n * 0.45;
+    env.hemi.intensity *= 1 - n * 0.40;
+    env.amb.intensity *= 1 - n * 0.25;
+    env.fillMagenta.intensity *= 1 - n * 0.15;
+    env.fillCyan.intensity *= 1 - n * 0.15;
+  }
   megacity?.update(dt, elapsed, camera, st);
+  nightShow?.update(dt, elapsed, st);
   neonLife?.update(dt, elapsed, camera, st);
   neonWeather?.update(dt, elapsed, camera, st);
   skyHolo?.update(dt, elapsed, camera, st);
+  wetGround?.update(dt, elapsed, camera, st);
+  nightAudio?.update(dt, elapsed, st);
   const stormF = st.stormF;
   placeStormWall(stormWall, stormField, camera.position, dt, st.sunDir, STORM_TINT, STORM_GLOW, camera.position, env.fog);
   // The boundary haze rides the same wind the storm does — same vector, same gust envelope — so the
@@ -2564,7 +2623,7 @@ function update(dt) {
   fu.uFlash.value = launch.flash;
   // at night a full-strength bloom turns every lamp into a disc that lifts the whole
   // sky and erases the stars, so the night frames get a tighter bloom budget
-  post.bloom.strength = (degradeLevel>=2?.7:1)*(quality.bloomStrength + (launch.audioLevel || 0) * 0.5) * (1 - st.nightF * 0.40);
+  post.bloom.strength = (degradeLevel>=2?.7:1)*(quality.bloomStrength + (launch.audioLevel || 0) * 0.5) * (1 - st.nightF * 0.42);
   // Bloom threshold is read against raw linear radiance, so the gate has to sit above the brightest
   // thing the sun lights — and that thing measured 3.39 (the `sun=` column of the map-wide clip
   // sweep, tools/logs/clip-sweep-2026-09-27*.log), not the ~3.0 the previous comment assumed. With the
@@ -2598,7 +2657,9 @@ function update(dt) {
   // fixed, the sunlit band still sat over the tone curve's white point — measured clip 2.4 % at the
   // motor pad and 0.7 % on the open dunes, of which the ground half was 0.51 % and 0.00 %. At 0.88
   // those become 1.7 % and 0.3 %, and the 192-223 band under the blow point halves (9.8 % -> 7.7 %).
-  renderer.toneMappingExposure = 1.03 + st.nightF * .08 - st.dayF * .04;
+  // Round 9 night tuning: the night exposure is pulled to 0.50x (night 1.11 -> 0.555); day and the
+  // sunlit dusk end keep the R8 expression exactly (nightF = 0 there).
+  renderer.toneMappingExposure = (1.03 + st.nightF * .08 - st.dayF * .04) * (1 - st.nightF * .50);
 
   // HUD
   UI.setSpeed(phys.speed * 3.6);
@@ -2671,6 +2732,8 @@ function tick() {
         Object.values(fx).forEach(p => p.setPixelRatio(renderer.getPixelRatio()));
         neonWeather?.setPixelRatio(renderer.getPixelRatio());
         skyHolo?.setPixelRatio(renderer.getPixelRatio());
+        wetGround?.setPixelRatio?.(renderer.getPixelRatio());
+        thunder?.setPixelRatio?.(renderer.getPixelRatio());
         post.setSize(innerWidth, innerHeight);
         UI.toast('⚠ 检测到帧率偏低 — 已自动降采样');
       } else {
@@ -2694,6 +2757,8 @@ addEventListener('resize', () => {
   neonWeather?.setPixelRatio(renderer.getPixelRatio()); neonWeather?.resize?.(innerWidth, innerHeight);
   neonLife?.setPixelRatio(renderer.getPixelRatio()); neonLife?.resize?.(innerWidth, innerHeight);
   skyHolo?.setPixelRatio(renderer.getPixelRatio()); skyHolo?.resize?.(innerWidth, innerHeight);
+  wetGround?.setPixelRatio?.(renderer.getPixelRatio()); wetGround?.resize?.(innerWidth, innerHeight);
+  thunder?.setPixelRatio?.(renderer.getPixelRatio()); thunder?.resize?.(innerWidth, innerHeight);
 });
 
 function selectTier(k){
@@ -2709,6 +2774,8 @@ function selectTier(k){
   Object.values(fx).forEach(p=>p.setPixelRatio(renderer.getPixelRatio()));
   neonWeather?.setQuality(k); neonWeather?.setPixelRatio(renderer.getPixelRatio());
   skyHolo?.setQuality?.(k); skyHolo?.setPixelRatio(renderer.getPixelRatio());
+  wetGround?.setPixelRatio?.(renderer.getPixelRatio());
+  thunder?.setPixelRatio?.(renderer.getPixelRatio());
 }
 function failBoot(e){
   console.error('BOOT_FAIL',e);
@@ -2868,7 +2935,11 @@ if(import.meta.env?.MODE!=='production') window.__RSB = createDevApi({
   get megacity() { return megacity; },
   get neonLife() { return neonLife; },
   get neonWeather() { return neonWeather; },
+  get nightAudio() { return nightAudio; },
+  get nightShow() { return nightShow; },
   get skyHolo() { return skyHolo; },
+  get thunder() { return thunder; },
+  get wetGround() { return wetGround; },
   get outside() { return outside; },
   get paused() { return paused; },
   get phys() { return phys; },

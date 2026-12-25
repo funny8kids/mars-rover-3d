@@ -1,0 +1,1818 @@
+{
+ "generator": "m13/scripts/base_audit.py",
+ "version": 1,
+ "baseline": "RED STARBASE R8 working tree (HEAD 51c1cee), src/public/assets unmodified",
+ "tool_chain": {
+  "shot": "scripts/shot9.mjs",
+  "stats": "scripts/stats.py",
+  "runner": "scripts/shoot_base.sh",
+  "assemble": "scripts/base_audit.py"
+ },
+ "chrome": "chrome-headless-shell 159 (SwiftShader WebGL2), 1280x720, --day=0.02 --photo --wait=2500",
+ "view_table": "m16/smy2ic203 assemble_preview.py DEFAULT_VIEWS (start/hub/site_n/site_s/site_e/site_w); warp face = pos - forward*100",
+ "counts": {
+  "shots": 9,
+  "night": 6,
+  "dusk": 1,
+  "storm": 1,
+  "day": 1
+ },
+ "total_png_bytes": 8456090,
+ "targets_reference": {
+  "night_median_luma": {
+   "range": [
+    25,
+    50
+   ],
+   "unit": "0..255"
+  },
+  "night_clip_any_pct": {
+   "max": 1.5,
+   "unit": "% pixels any channel >= 250"
+  },
+  "night_top_over_bottom": {
+   "range": [
+    0.5,
+    1.0
+   ],
+   "unit": "band mean ratio"
+  }
+ },
+ "shots": [
+  {
+   "view": "start",
+   "kind": "night",
+   "viewpoint": "start",
+   "image": "previews/base_start.png",
+   "png_sha256": "5996a26b337fed8a25b28e5ea7c6d3e5f69cc9fc8b9f0a7a3a9e7fb77a37fd80",
+   "png_bytes": 1003652,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_start.json",
+   "shot_json_sha256": "c4daad197553f66255db8e944e889e5f34999bbe55a85ace5a11c281ad04f0fc",
+   "args": [
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--warp=-22,-33.6,78,-33.6"
+   ],
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face": [
+     78.0,
+     -33.6
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.00095,
+    "fogColor": {
+     "hex": "#353a66",
+     "linear": [
+      0.035,
+      0.043,
+      0.132
+     ]
+    },
+    "lights": {
+     "hemi": 2.36,
+     "amb": 0.66,
+     "fill": 0.37,
+     "fillMagenta": 0.95,
+     "fillCyan": 0.72,
+     "sun": 1.655
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 751,
+     "triangles": 2095995,
+     "points": 4579,
+     "lines": 0,
+     "frame": 721,
+     "geometries": 587,
+     "textures": 187,
+     "programs": 83
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.24,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.0026,
+      "uAnaStrength": 0.8,
+      "uAnaThreshold": 0.55,
+      "uAnaGate": 1,
+      "uStarAmt": 0.62,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.4108,
+     "uMoonF": 1,
+     "uSunDirY": -0.9543
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 26
+   },
+   "timing": {
+    "totalMs": 118181,
+    "chromeStartMs": 5688,
+    "bootMs": 5413,
+    "startMs": 4651,
+    "waitMs": 2500,
+    "framesMs": 830,
+    "prepMs": 10511,
+    "shotMs": 93169,
+    "captures": [
+     {
+      "bytes": 1003652,
+      "ms": 93169
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  },
+  {
+   "view": "hub",
+   "kind": "night",
+   "viewpoint": "hub",
+   "image": "previews/base_hub.png",
+   "png_sha256": "926cf8aec93b9a9f5077099947cbc48b2a2deeefdadb758dfa1bd73710427e75",
+   "png_bytes": 1150628,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_hub.json",
+   "shot_json_sha256": "d3292c27c6bc0dd8b0e778ac382f1df56f3bbac75a989bc10bc51961887dd3aa",
+   "args": [
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--warp=0,0,0,-100"
+   ],
+   "request": {
+    "x": 0.0,
+    "z": 0.0,
+    "forward": [
+     0.0,
+     1.0
+    ],
+    "face": [
+     0.0,
+     -100.0
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     -4,
+     1.06,
+     -4
+    ],
+    "rover_yaw_rad": 3.1,
+    "camera_pos": [
+     -3.675,
+     3.346,
+     -11.8
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -0.325,
+     7.8
+    ],
+    "heading_error_deg": 2.39
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.00095,
+    "fogColor": {
+     "hex": "#353a66",
+     "linear": [
+      0.035,
+      0.043,
+      0.132
+     ]
+    },
+    "lights": {
+     "hemi": 2.36,
+     "amb": 0.66,
+     "fill": 0.37,
+     "fillMagenta": 0.95,
+     "fillCyan": 0.72,
+     "sun": 1.655
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 995,
+     "triangles": 2520681,
+     "points": 4584,
+     "lines": 0,
+     "frame": 851,
+     "geometries": 715,
+     "textures": 276,
+     "programs": 88
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.24,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.0026,
+      "uAnaStrength": 0.8,
+      "uAnaThreshold": 0.55,
+      "uAnaGate": 1,
+      "uStarAmt": 0.62,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.449,
+     "uMoonF": 1,
+     "uSunDirY": -0.9543
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 26
+   },
+   "timing": {
+    "totalMs": 77599,
+    "chromeStartMs": 3210,
+    "bootMs": 2995,
+    "startMs": 2654,
+    "waitMs": 2500,
+    "framesMs": 6954,
+    "prepMs": 20,
+    "shotMs": 61919,
+    "captures": [
+     {
+      "bytes": 1150628,
+      "ms": 61919
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  },
+  {
+   "view": "site_n",
+   "kind": "night",
+   "viewpoint": "site_n",
+   "image": "previews/base_site_n.png",
+   "png_sha256": "e09664205ccfb0c05077c1bf568182b1bd07b6191e78c0096365cfe67e640b54",
+   "png_bytes": 906806,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_site_n.json",
+   "shot_json_sha256": "603d664b5f7f68b77654825f8df7dd929914bb7770107d7fc3905afaa6118d9a",
+   "args": [
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--warp=0,-175,0,-75"
+   ],
+   "request": {
+    "x": 0.0,
+    "z": -175.0,
+    "forward": [
+     0.0,
+     -1.0
+    ],
+    "face": [
+     0.0,
+     -75.0
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     -4,
+     1.01,
+     -179
+    ],
+    "rover_yaw_rad": 0.0384,
+    "camera_pos": [
+     -3.7,
+     3.296,
+     -171.199
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -0.3,
+     -7.801
+    ],
+    "heading_error_deg": 2.2
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.00095,
+    "fogColor": {
+     "hex": "#353a66",
+     "linear": [
+      0.035,
+      0.043,
+      0.132
+     ]
+    },
+    "lights": {
+     "hemi": 2.36,
+     "amb": 0.66,
+     "fill": 0.37,
+     "fillMagenta": 0.95,
+     "fillCyan": 0.72,
+     "sun": 1.655
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 249,
+     "triangles": 1391351,
+     "points": 4477,
+     "lines": 0,
+     "frame": 877,
+     "geometries": 473,
+     "textures": 137,
+     "programs": 78
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.24,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.0026,
+      "uAnaStrength": 0.8,
+      "uAnaThreshold": 0.55,
+      "uAnaGate": 1,
+      "uStarAmt": 0.62,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.439,
+     "uMoonF": 1,
+     "uSunDirY": -0.9543
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 34
+   },
+   "timing": {
+    "totalMs": 46745,
+    "chromeStartMs": 3203,
+    "bootMs": 2988,
+    "startMs": 2572,
+    "waitMs": 2500,
+    "framesMs": 773,
+    "prepMs": 7,
+    "shotMs": 37621,
+    "captures": [
+     {
+      "bytes": 906806,
+      "ms": 37621
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  },
+  {
+   "view": "site_s",
+   "kind": "night",
+   "viewpoint": "site_s",
+   "image": "previews/base_site_s.png",
+   "png_sha256": "c7ff9f6caa819cd703f12742a849c508752d6190b17bd41b2133417f4ed643b6",
+   "png_bytes": 949634,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_site_s.json",
+   "shot_json_sha256": "c317433057fdba2e1871e800d6e0533a2c3a23a0dc2278a78a741e1e72326854",
+   "args": [
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--warp=0,175,0,75"
+   ],
+   "request": {
+    "x": 0.0,
+    "z": 175.0,
+    "forward": [
+     0.0,
+     1.0
+    ],
+    "face": [
+     0.0,
+     75.0
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     -4,
+     1.01,
+     171
+    ],
+    "rover_yaw_rad": 3.1,
+    "camera_pos": [
+     -3.675,
+     3.296,
+     163.2
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -0.325,
+     7.8
+    ],
+    "heading_error_deg": 2.39
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.00095,
+    "fogColor": {
+     "hex": "#353a66",
+     "linear": [
+      0.035,
+      0.043,
+      0.132
+     ]
+    },
+    "lights": {
+     "hemi": 2.36,
+     "amb": 0.66,
+     "fill": 0.37,
+     "fillMagenta": 0.95,
+     "fillCyan": 0.72,
+     "sun": 1.655
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 250,
+     "triangles": 1390421,
+     "points": 4491,
+     "lines": 0,
+     "frame": 799,
+     "geometries": 605,
+     "textures": 207,
+     "programs": 87
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.24,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.0026,
+      "uAnaStrength": 0.8,
+      "uAnaThreshold": 0.55,
+      "uAnaGate": 1,
+      "uStarAmt": 0.62,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.4332,
+     "uMoonF": 1,
+     "uSunDirY": -0.9543
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 34
+   },
+   "timing": {
+    "totalMs": 70193,
+    "chromeStartMs": 3922,
+    "bootMs": 3703,
+    "startMs": 3501,
+    "waitMs": 2500,
+    "framesMs": 1121,
+    "prepMs": 13,
+    "shotMs": 58125,
+    "captures": [
+     {
+      "bytes": 949634,
+      "ms": 58125
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  },
+  {
+   "view": "site_e",
+   "kind": "night",
+   "viewpoint": "site_e",
+   "image": "previews/base_site_e.png",
+   "png_sha256": "881334fb5381e7112febbb15d93f4b9968ed0218078b1d83c10a2fa1ff4f580f",
+   "png_bytes": 893641,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_site_e.json",
+   "shot_json_sha256": "1ee514f27f1729056108c9a02d5bdf9eb2c66172dad9533e377ea7ee7871239a",
+   "args": [
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--warp=175,0,75,0"
+   ],
+   "request": {
+    "x": 175.0,
+    "z": 0.0,
+    "forward": [
+     1.0,
+     0.0
+    ],
+    "face": [
+     75.0,
+     0.0
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     171,
+     1.01,
+     -4
+    ],
+    "rover_yaw_rad": -1.5292,
+    "camera_pos": [
+     163.2,
+     3.296,
+     -3.675
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     7.8,
+     -0.325
+    ],
+    "heading_error_deg": 2.39
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.00095,
+    "fogColor": {
+     "hex": "#353a66",
+     "linear": [
+      0.035,
+      0.043,
+      0.132
+     ]
+    },
+    "lights": {
+     "hemi": 2.36,
+     "amb": 0.66,
+     "fill": 0.37,
+     "fillMagenta": 0.95,
+     "fillCyan": 0.72,
+     "sun": 1.655
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 257,
+     "triangles": 1407627,
+     "points": 4532,
+     "lines": 0,
+     "frame": 903,
+     "geometries": 475,
+     "textures": 139,
+     "programs": 78
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.24,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.0026,
+      "uAnaStrength": 0.8,
+      "uAnaThreshold": 0.55,
+      "uAnaGate": 1,
+      "uStarAmt": 0.62,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.4482,
+     "uMoonF": 1,
+     "uSunDirY": -0.9543
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 34
+   },
+   "timing": {
+    "totalMs": 56596,
+    "chromeStartMs": 3393,
+    "bootMs": 3170,
+    "startMs": 2656,
+    "waitMs": 2500,
+    "framesMs": 772,
+    "prepMs": 11,
+    "shotMs": 47157,
+    "captures": [
+     {
+      "bytes": 893641,
+      "ms": 47157
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  },
+  {
+   "view": "site_w",
+   "kind": "night",
+   "viewpoint": "site_w",
+   "image": "previews/base_site_w.png",
+   "png_sha256": "1d8bc701c23f04cf9c00e4748093852161942b2976a6807fe06b4fe727a3def7",
+   "png_bytes": 867655,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_site_w.json",
+   "shot_json_sha256": "937bad367791d6825c510f778c845edf98f3a72d1c4c00f6bb2ab679a25012f3",
+   "args": [
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--warp=-175,0,-75,0"
+   ],
+   "request": {
+    "x": -175.0,
+    "z": 0.0,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face": [
+     -75.0,
+     0.0
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     -179,
+     1.01,
+     -4
+    ],
+    "rover_yaw_rad": 1.5324,
+    "camera_pos": [
+     -171.199,
+     3.296,
+     -3.7
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.801,
+     -0.3
+    ],
+    "heading_error_deg": 2.2
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.00095,
+    "fogColor": {
+     "hex": "#353a66",
+     "linear": [
+      0.035,
+      0.043,
+      0.132
+     ]
+    },
+    "lights": {
+     "hemi": 2.36,
+     "amb": 0.66,
+     "fill": 0.37,
+     "fillMagenta": 0.95,
+     "fillCyan": 0.72,
+     "sun": 1.655
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 314,
+     "triangles": 1443193,
+     "points": 4572,
+     "lines": 0,
+     "frame": 773,
+     "geometries": 450,
+     "textures": 135,
+     "programs": 78
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.24,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.0026,
+      "uAnaStrength": 0.8,
+      "uAnaThreshold": 0.55,
+      "uAnaGate": 1,
+      "uStarAmt": 0.62,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.4588,
+     "uMoonF": 1,
+     "uSunDirY": -0.9543
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 34
+   },
+   "timing": {
+    "totalMs": 76891,
+    "chromeStartMs": 5005,
+    "bootMs": 4768,
+    "startMs": 3312,
+    "waitMs": 2500,
+    "framesMs": 825,
+    "prepMs": 11,
+    "shotMs": 64953,
+    "captures": [
+     {
+      "bytes": 867655,
+      "ms": 64952
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  },
+  {
+   "view": "dusk_start",
+   "kind": "dusk",
+   "viewpoint": "start",
+   "image": "previews/base_dusk_start.png",
+   "png_sha256": "c6d7d7e12cd31b47761697887bc3273ab72fc58d56234c5537b53138a8470aa9",
+   "png_bytes": 937189,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_dusk_start.json",
+   "shot_json_sha256": "8409c10863a99e699c9cca46e1f12426575d760dfbfc62741525fa319995776c",
+   "args": [
+    "--day=0.74",
+    "--photo",
+    "--wait=2500",
+    "--warp=-22,-33.6,78,-33.6"
+   ],
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face": [
+     78.0,
+     -33.6
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 0,
+    "duskF": 0.9997,
+    "dayF": 0.149,
+    "stormF": 0,
+    "clock": "17:45",
+    "fogDensity": 0.00175,
+    "fogColor": {
+     "hex": "#c56f84",
+     "linear": [
+      0.56,
+      0.1601,
+      0.23
+     ]
+    },
+    "lights": {
+     "hemi": 1.419,
+     "amb": 0.172,
+     "fill": 0.388,
+     "fillMagenta": 0.475,
+     "fillCyan": 0.36,
+     "sun": 0.693
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 762,
+     "triangles": 2220065,
+     "points": 4544,
+     "lines": 0,
+     "frame": 929,
+     "geometries": 449,
+     "textures": 134,
+     "programs": 78
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.4,
+      "threshold": 6,
+      "radius": 0.28
+     },
+     "final": {
+      "uNight": 0,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0,
+      "uAnaStrength": 0.1,
+      "uAnaThreshold": 2,
+      "uAnaGate": 1,
+      "uStarAmt": 0,
+      "uStarThr": 3.6,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0.149,
+     "uDayRaw": 0.149,
+     "uStorm": 0,
+     "uTime": 3.3939,
+     "uMoonF": 0,
+     "uSunDirY": 0.0629
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 0.5498372043139724,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 26
+   },
+   "timing": {
+    "totalMs": 57992,
+    "chromeStartMs": 3693,
+    "bootMs": 3476,
+    "startMs": 3627,
+    "waitMs": 2500,
+    "framesMs": 1002,
+    "prepMs": 3928,
+    "shotMs": 43160,
+    "captures": [
+     {
+      "bytes": 937189,
+      "ms": 43160
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  },
+  {
+   "view": "storm_start",
+   "kind": "storm",
+   "viewpoint": "start",
+   "image": "previews/base_storm_start.png",
+   "png_sha256": "b1c1ade4fb8b36d7e60bf3bdfe82328b1d0a357f6e39180f70b80b9d145589bd",
+   "png_bytes": 784306,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_storm_start.json",
+   "shot_json_sha256": "de24f4c024cb80e5c8358596798d5d9c4af9536a5b69e7e9e511103ff4f80561",
+   "args": [
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--warp=-22,-33.6,78,-33.6",
+    "--storm",
+    "--eval=window.__RSB.pinStorm(\"front\", -80)"
+   ],
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face": [
+     78.0,
+     -33.6
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0.9273,
+    "clock": "00:28",
+    "fogDensity": 0.022601,
+    "fogColor": {
+     "hex": "#624458",
+     "linear": [
+      0.1234,
+      0.0575,
+      0.0981
+     ]
+    },
+    "lights": {
+     "hemi": 2.594,
+     "amb": 0.753,
+     "fill": 0.37,
+     "fillMagenta": 0.95,
+     "fillCyan": 0.72,
+     "sun": 1.636
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 760,
+     "triangles": 2116637,
+     "points": 4711,
+     "lines": 0,
+     "frame": 903,
+     "geometries": 477,
+     "textures": 134,
+     "programs": 80
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.24,
+      "threshold": 0.2622,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0.92734,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.0026,
+      "uAnaStrength": 0.57744,
+      "uAnaThreshold": 0.67751,
+      "uAnaGate": 1,
+      "uStarAmt": 0.39002,
+      "uStarThr": 2.81205,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.46402,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0.9273,
+     "uTime": 3.4437,
+     "uMoonF": 0.1654,
+     "uSunDirY": -0.9543
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 0.35085850703036014,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 26
+   },
+   "timing": {
+    "totalMs": 90596,
+    "chromeStartMs": 3578,
+    "bootMs": 3358,
+    "startMs": 3501,
+    "waitMs": 2500,
+    "framesMs": 2856,
+    "prepMs": 13,
+    "shotMs": 74833,
+    "captures": [
+     {
+      "bytes": 784306,
+      "ms": 74833
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  },
+  {
+   "view": "day_start",
+   "kind": "day",
+   "viewpoint": "start",
+   "image": "previews/base_day_start.png",
+   "png_sha256": "e870505cf5354e6df72d9c24e24ef2f02bee158e0f8f8c3f3611f5b1aa804d0d",
+   "png_bytes": 962579,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base_day_start.json",
+   "shot_json_sha256": "6422951da7c037f940bb495154d6a78860e0850cf9c3259fbe0937c3638e3cf4",
+   "args": [
+    "--day=0.5",
+    "--photo",
+    "--wait=2500",
+    "--warp=-22,-33.6,78,-33.6"
+   ],
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face": [
+     78.0,
+     -33.6
+    ]
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 0,
+    "duskF": 0,
+    "dayF": 1,
+    "stormF": 0,
+    "clock": "12:00",
+    "fogDensity": 0.0028,
+    "fogColor": {
+     "hex": "#c29d87",
+     "linear": [
+      0.54,
+      0.337,
+      0.242
+     ]
+    },
+    "lights": {
+     "hemi": 1.53,
+     "amb": 0.24,
+     "fill": 0.49,
+     "fillMagenta": 0,
+     "fillCyan": 0,
+     "sun": 4.45
+    }
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 721,
+     "triangles": 2042167,
+     "points": 4525,
+     "lines": 0,
+     "frame": 903,
+     "geometries": 470,
+     "textures": 134,
+     "programs": 73
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.4,
+      "threshold": 6,
+      "radius": 0.28
+     },
+     "final": {
+      "uNight": 0,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0,
+      "uAnaStrength": 0.1,
+      "uAnaThreshold": 2,
+      "uAnaGate": 1,
+      "uStarAmt": 0,
+      "uStarThr": 3.6,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008
+     }
+    },
+    "skyUniforms": {
+     "uDay": 1,
+     "uDayRaw": 1,
+     "uStorm": 0,
+     "uTime": 3.4365,
+     "uMoonF": 0,
+     "uSunDirY": 1
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2368
+     },
+     "weather": {
+      "draws": 3,
+      "tris": 2644,
+      "rainDrops": 1320,
+      "mistPlanes": 3,
+      "mistActive": 2,
+      "maxDraws": 3,
+      "maxTris": 4806
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "holograms": 4,
+      "level": 0,
+      "maxDraws": 4,
+      "maxTris": 1506
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 450536,
+     "materials": 40,
+     "assets": {
+      "loaded": 17,
+      "missing": 0,
+      "total": 17
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13
+    }
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 1,
+    "warnings": 26
+   },
+   "timing": {
+    "totalMs": 43874,
+    "chromeStartMs": 3763,
+    "bootMs": 3544,
+    "startMs": 2820,
+    "waitMs": 2500,
+    "framesMs": 809,
+    "prepMs": 685,
+    "shotMs": 33219,
+    "captures": [
+     {
+      "bytes": 962579,
+      "ms": 33219
+     }
+    ]
+   },
+   "tool": {
+    "shot9": "shot9.mjs",
+    "version": 1
+   }
+  }
+ ]
+}

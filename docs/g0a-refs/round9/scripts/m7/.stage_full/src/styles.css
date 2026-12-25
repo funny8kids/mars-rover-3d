@@ -1,0 +1,441 @@
+/* ===== FONTS:START ===== 由 tools/build_fonts.py 生成，不要手改这一段 ===== */
+/* 清单 = 仓库里真的出现的字符；unicode-range 只声明子集真有的码位，缺字按 CSS 规则退回系统字体
+   （缺的符号 83 个，见 tools/build_fonts.py 的 coverage 行）。字体许可见 src/fonts/LICENSES.md。 */
+@font-face{
+  font-family:'JetBrains Mono';
+  font-style:normal;
+  font-weight:400 700;
+  src:url(fonts/jetbrains-mono-400-700.woff2) format("woff2");
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family:'IBM Plex Sans';
+  font-style:normal;
+  font-weight:400 700;
+  src:url(fonts/ibm-plex-sans-400-700.woff2) format("woff2");
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family:'Big Shoulders Display';
+  font-style:normal;
+  font-weight:600 800;
+  src:url(fonts/big-shoulders-600-800.woff2) format("woff2");
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{
+  font-family:'Noto Sans SC';
+  font-style:normal;
+  font-weight:400 700;
+  src:url(fonts/noto-sans-sc-400-700.woff2) format("woff2");
+  unicode-range:U+3000-3002, U+300C-300D, U+3010-3011, U+4E00, U+4E09-4E0B, U+4E0D-4E0E, U+4E14, U+4E16, U+4E18, U+4E1A, U+4E1C, U+4E24-4E25, U+4E2A, U+4E2D, U+4E34, U+4E3A-4E3B, U+4E48, U+4E4B, U+4E50, U+4E54, U+4E58, U+4E5F, U+4E66, U+4E86, U+4E8B-4E8C, U+4E8E, U+4E92, U+4E95, U+4E9B, U+4EA4, U+4EA7, U+4EAB, U+4EAE, U+4EBA, U+4EBF-4EC0, U+4EC5, U+4ECA-4ECB, U+4ECE, U+4ED6, U+4ED8, U+4EE3-4EE5, U+4EEA, U+4EEC, U+4EF6-4EF7, U+4EFB, U+4EFD, U+4F18, U+4F1A, U+4F20, U+4F24, U+4F46, U+4F4D-4F4F, U+4F53, U+4F55, U+4F59, U+4F5C, U+4F60, U+4F73, U+4F7F, U+4F8B, U+4F9B, U+4F9D, U+4FB5, U+4FDD, U+4FE1, U+4FEE, U+500D, U+5012, U+5019, U+503C, U+503E, U+504F, U+505A, U+505C, U+5065, U+50A8, U+50CF, U+5144-5145, U+5148-5149, U+514D, U+5165, U+5168, U+516C-516D, U+5173, U+5176-5177, U+5185, U+518C-518D, U+5199, U+519C, U+51B0, U+51B2-51B3, U+51B7, U+51C0, U+51C6, U+51CF, U+51E0, U+51FA-51FB, U+5206-5207, U+5217, U+5219, U+521D, U+5220, U+5224, U+522B, U+522E, U+5230, U+5236-5237, U+5239-523B, U+5242, U+524D, U+5256, U+5269-526A, U+529B, U+52A0-52A1, U+52A8-52A9, U+52B1, U+52C9, U+5305, U+5316, U+533A, U+5341, U+5347-5348, U+534A, U+5355, U+5360-5361, U+5370-5371, U+5373-5374, U+5378, U+5382, U+5386, U+538B, U+539F, U+53BB, U+53C2, U+53C8, U+53CC-53CD, U+53D1, U+53D6-53D8, U+53E3, U+53E6, U+53EA-53EB, U+53EF-53F0, U+53F2-53F3, U+53F6-53F7, U+5404, U+5408, U+540A, U+540C-540E, U+5411, U+5426, U+542B-542C, U+542F, U+5439, U+544A, U+5458, U+547C, U+548C, U+54CD, U+54E8, U+54EA, U+552F, U+55B7, U+5668, U+566A, U+56DB, U+56DE, U+56E0, U+56F0, U+56F4, U+56FE, U+5706, U+5708, U+571F, U+5728, U+5730, U+573A, U+574F-5751, U+5757, U+575E, U+5760, U+5782, U+578B, U+57A3, U+57CB, U+57CE, U+57DF, U+57F9-57FA, U+5835, U+5854, U+5883, U+5899, U+589E, U+58C1, U+58F0, U+58F3, U+5904, U+5907, U+590D, U+5916, U+591A, U+591C, U+591F, U+5927, U+5929-592A, U+592E, U+5931, U+5934, U+5939-593A, U+5947, U+5956-5957, U+597D, U+5982, U+59CB, U+59D4, U+5B50, U+5B57-5B58, U+5B64, U+5B66, U+5B83, U+5B89, U+5B8C, U+5B9A, U+5B9E, U+5BA2, U+5BA4, U+5BB6, U+5BC6, U+5BD3, U+5BF9, U+5BFB-5BFC, U+5C01, U+5C04, U+5C06, U+5C0F, U+5C11, U+5C14, U+5C18, U+5C1A, U+5C31, U+5C3A, U+5C3D-5C3E, U+5C42, U+5C4F, U+5C55, U+5C71, U+5C94, U+5C9B, U+5CA9, U+5CE1, U+5DE1, U+5DE5-5DE6, U+5DE8, U+5DEE, U+5DF1-5DF2, U+5DF4, U+5E03, U+5E08, U+5E26-5E27, U+5E38, U+5E45, U+5E72-5E74, U+5E76, U+5E7F, U+5E8F, U+5E93-5E94, U+5EA6-5EA7, U+5EB7, U+5ECA, U+5EF6, U+5EFA, U+5F00, U+5F03, U+5F0F, U+5F1F, U+5F2F, U+5F39-5F3A, U+5F53, U+5F55, U+5F62, U+5F69, U+5F71, U+5F80-5F81, U+5F84-5F85, U+5F97, U+5FAA, U+5FC3, U+5FC5, U+5FD7, U+5FEB, U+6001, U+6025, U+6027, U+603B, U+6062, U+6070, U+60EF, U+60F3, U+610F, U+611F, U+613F, U+620F-6211, U+6216, U+6218, U+622A, U+6240, U+624B, U+624D, U+6253, U+6258, U+626B, U+6279, U+627E, U+6280, U+6284, U+628A, U+6293, U+6295, U+6298, U+629B, U+62A4-62A5, U+62AC, U+62B5, U+62C9, U+62CD, U+62D6, U+62DF, U+62E9, U+62FF, U+6301, U+6307, U+6309, U+6311, U+632A, U+6355, U+635F, U+6362, U+636E, U+6389, U+6392, U+63A2, U+63A5, U+63A7-63A8, U+63CF-63D0, U+63F4, U+641C, U+6458, U+6478, U+649E, U+652F, U+6536, U+6539, U+653E, U+6548, U+6551, U+6559, U+6563, U+6570, U+6574, U+6587, U+6599, U+65AD, U+65B0, U+65B9, U+65C1, U+65CB, U+65CF, U+65E0, U+65E5-65E7, U+65E9, U+65F6, U+660E, U+6613, U+661F, U+662F, U+663C, U+663E, U+6652, U+6655-6656, U+665A, U+666E, U+6674, U+6676, U+6682, U+6696-6697, U+66AE, U+66B4, U+66F4, U+66FF-6700, U+6708-6709, U+670D, U+6717, U+671D, U+672A-672C, U+672F, U+673A, U+6746, U+675F, U+6761, U+6765, U+677E-677F, U+6781, U+6784, U+6797, U+679A, U+67B6, U+67D3, U+67E5, U+67F1, U+6807, U+6821, U+6837-6839, U+683C, U+6845, U+6848, U+684C, U+6863, U+6869, U+68B0, U+68C0, U+6905, U+690D, U+6984, U+699C, U+6A21, U+6A2A, U+6A31, U+6A44, U+6A59, U+6B21-6B22, U+6B63-6B66, U+6B7B, U+6B8B, U+6BB5, U+6BC1, U+6BCF, U+6BD4, U+6BEB, U+6C14, U+6C34, U+6C38, U+6C47, U+6C60-6C61, U+6C89, U+6C99, U+6CA1, U+6CB3, U+6CBF, U+6CC4, U+6CD5, U+6CE2, U+6CE8, U+6CF5, U+6D01, U+6D3B-6D3C, U+6D41, U+6D4B, U+6D4F, U+6D6E, U+6D82, U+6D88, U+6DA1, U+6DA8, U+6DF1, U+6E05, U+6E29, U+6E2F, U+6E32, U+6E38, U+6E90, U+6ED1, U+6EDA, U+6EE1, U+6F02, U+6F0F, U+6F2B, U+6FC0, U+6FD2, U+704C, U+706B, U+706F-7070, U+7075, U+70B9, U+70BC, U+70C8, U+70ED, U+70F7, U+710A, U+7126, U+7136, U+7167, U+71C3, U+71E5, U+722C, U+7247-7248, U+724C, U+7269, U+7279, U+72B6, U+72EC, U+731C, U+7387, U+73AF-73B0, U+73BB, U+73ED, U+7403, U+7406, U+7455, U+7483, U+74E6, U+751F, U+7528-7529, U+7531-7532, U+7535, U+753B, U+7545, U+754C, U+7559, U+756A, U+75A4, U+75BE, U+7626, U+767D, U+7684, U+76AE, U+76CA, U+76D0-76D1, U+76D6, U+76D8, U+76EE, U+76F4, U+76F8, U+7701, U+770B, U+771F, U+7740, U+77AC, U+77E9, U+77ED-77EE, U+77F3, U+77FF, U+7814, U+7840, U+7845, U+786E, U+788E, U+789F, U+78B0, U+78C1, U+793A, U+793C, U+7968, U+7981, U+79BB, U+79C0, U+79D1-79D2, U+79EF, U+79FB, U+7A0B, U+7A33, U+7A79-7A7A, U+7A7F, U+7A97, U+7ACB, U+7AD9, U+7AE0, U+7AEF, U+7B14, U+7B2C, U+7B3C, U+7B49, U+7B51-7B52, U+7B77, U+7B97, U+7BA1, U+7BAD, U+7BB1, U+7C38, U+7C73, U+7C92, U+7CBE, U+7CFB, U+7D20, U+7D22, U+7D27, U+7D2F, U+7EA2, U+7EA6-7EA7, U+7EAA, U+7EAF, U+7EBF, U+7EC4, U+7EC6, U+7EC8, U+7ECF, U+7ED3, U+7ED5, U+7ED8-7ED9, U+7EDC-7EDD, U+7EDF, U+7EE7, U+7EEA, U+7EED, U+7EEF, U+7EFF, U+7F16, U+7F18, U+7F1D, U+7F3A, U+7F50-7F51, U+7F69, U+7F6E, U+7F8E, U+7FA4, U+7FFB, U+8001, U+8005, U+800C, U+8010, U+8017, U+8054, U+80D6, U+80DA, U+80DC, U+80FD, U+8109, U+810F, U+8131, U+8179, U+81C2, U+81EA, U+81F3-81F4, U+820D, U+822A, U+8230-8231, U+8237, U+8239, U+8272, U+827A, U+8282, U+82AF, U+82BD, U+8304, U+8350, U+8352, U+8377, U+83AB, U+83B7, U+83DC, U+8428, U+843D, U+8482, U+8499, U+84C4, U+84DD, U+85CF, U+8680, U+86CB, U+87BA, U+884C, U+8857, U+8865, U+8868, U+88AB, U+88AD, U+88C5, U+897F, U+8981, U+8986, U+89C1-89C2, U+89C4, U+89C6, U+89C8, U+89D2, U+89E3, U+89E6, U+8A00, U+8B66, U+8BA1, U+8BA4, U+8BA9, U+8BAF-8BB0, U+8BBE-8BBF, U+8BC1, U+8BD5, U+8BDD, U+8BE5, U+8BED, U+8BF4, U+8BF7, U+8BFB, U+8C01, U+8C03, U+8C61, U+8D25-8D28, U+8D2F, U+8D34, U+8D44, U+8D4F, U+8D5A-8D5B, U+8D64, U+8D6B, U+8D70, U+8D77, U+8D85, U+8D8A, U+8DB3, U+8DC3, U+8DD1, U+8DDD, U+8DDF, U+8DE8, U+8DEF, U+8DF3, U+8EAB, U+8F66, U+8F68, U+8F6C, U+8F6E, U+8F74, U+8F7B, U+8F7D, U+8F86, U+8F93, U+8FB9, U+8FBE, U+8FC1, U+8FC7, U+8FCE, U+8FD0-8FD1, U+8FD4, U+8FD8-8FD9, U+8FDB-8FDE, U+8FEB, U+9000-9002, U+9009, U+900F-9010, U+901A, U+901F, U+903C, U+9047, U+904D, U+9053, U+906E, U+907F, U+90A3, U+90E8, U+90FD, U+914D, U+916C, U+9178, U+91C7, U+91CC-91CF, U+91D1, U+9488-9489, U+949F, U+94A2, U+94B1, U+94C3, U+94C6, U+94DC, U+94F6, U+94FA, U+94FE, U+9501, U+9508, U+9519-951A, U+9525, U+952E, U+955C, U+957F, U+95E8, U+95EA, U+95ED-95EE, U+95F4, U+95F8, U+9600, U+9608, U+961F, U+9633-9636, U+9640, U+9646, U+964D, U+9650, U+9664, U+9668-9669, U+968F-9690, U+96C6, U+96E8, U+96F6, U+96FE, U+9700, U+9707, U+9732, U+9752, U+9759, U+9760, U+9762, U+97F3, U+9875-9876, U+9879-987B, U+9884, U+9886, U+9897-9898, U+989D, U+98A0, U+98CE, U+98DE, U+9910, U+9970, U+9996, U+9A6C, U+9A71, U+9A76, U+9A7B, U+9A7E, U+9A8C, U+9AB8, U+9AD8, U+9ECE, U+9ED1, U+9F13, U+9F20, U+9F50, U+FF08-FF09, U+FF0B-FF0C, U+FF0F, U+FF1A-FF1B, U+FF1F;
+}
+/* ===== FONTS:END ===== */
+:root{
+  --amber:#ffb347; --amber2:#ff7a1a; --cyan:#7fd4ff; --red:#ff4436;
+  --panel:rgba(8,10,16,.62); --line:rgba(255,150,60,.28);
+  /* Three shipped faces, one per role: JetBrains Mono is the instrument readout, IBM Plex Sans +
+     Noto Sans SC are the voice, Big Shoulders Display is the pad signage. The OS names stay at the
+     tail of each stack only as a fallback if a file fails to load — before this, those names were
+     the *head* of the stack, and on a Linux box every one of them resolved to DejaVu / system Noto,
+     so the interface had no typeface of its own (docs/FRONTEND_BRUNO_SIMON_GAP.md §1).
+     CJK order matters: the SC subset's unicode-range lists only the hanzi it actually contains, so a
+     character outside the subset skips Noto and lands on PingFang/YaHei instead of turning into tofu. */
+  --mono:"JetBrains Mono","Consolas",ui-monospace,monospace;
+  --sans:"IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --display:"Big Shoulders Display","IBM Plex Sans","Noto Sans SC",sans-serif;
+  /* ---------- motion ----------
+     Four curves, and all four put a control point outside [0,1] — that is what "overshoot" means,
+     and no keyword can produce it (`ease` tops out at the target and comes back down; it never
+     passes through). They are named for the moment each one owns, because a curve is not a taste
+     choice: it is a claim about the physics of the thing moving.
+     Judged by tools/ref-site-font-probe.mjs (`customBeziers`, `overshootingBeziers`,
+     `beziersApplied`, `bareTransitions`), which expands these var() references before it counts,
+     so declaring a curve nobody consumes reads as 0 applied rather than as motion design.
+     Continuous readouts (battery %, film bars, telemetry widths) stay on `linear` on purpose: a
+     number that overshoots its value reads as a broken instrument, not as a lively one. */
+  --ease-pop:cubic-bezier(.34,1.56,.64,1);        /* arrives, leans past the line, settles back */
+  --ease-glide:cubic-bezier(.22,1.28,.36,1);      /* a row or panel sliding into place */
+  --ease-lean:cubic-bezier(.62,-.34,.34,1.24);    /* hover/press: coils first, then springs past */
+  --ease-exit:cubic-bezier(.6,-.28,.86,.5);       /* leaves: contracts before it goes */
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#05040a;font-family:var(--sans);color:#e8e2d6}
+#scene{position:fixed;inset:0;display:block}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;
+  background:radial-gradient(ellipse at 50% 120%,rgba(120,40,10,.5),rgba(5,4,10,.94) 65%)}
+.hidden{display:none!important}
+button{font-family:var(--sans);cursor:pointer}
+
+/* ---------- type scale ----------
+   Two hard rules, both judged by tools/hud-audit-probe.js (hud pass: `type.min`, `type.under11`,
+   `type.tracked15`) and by tools/ref-site-font-probe.mjs, so they are not taste:
+   1. Nothing is authored under 12 px. The old 8.5/9/9.5/10 px tier was a 4×4 px glyph on a 1080p
+      screen — unreadable at driving distance, and the dim colours made it worse rather than better.
+      Hierarchy now comes from weight (600/700/800) and from the colour ramp, never from shrinking.
+   2. Wide tracking belongs to the display layer. ≤14 px text stays at ≤.06em; the .15–.5em band is
+      only for ≥18 px titles and buttons, where the extra advance is what makes the word legible
+      as a sign. A 10 px label at .25em is the worst of both: small ink, and so spaced out that the
+      eye reads it as separate letters. */
+
+/* ---------- loader ---------- */
+/* ---------- glow ----------
+   §5: `text-shadow` is down to two, and both are objects the world actually lights — the T-minus
+   number over the pad at ignition, and the launch panel hanging under the plume. Everything else
+   states its rank with size, weight and the colour ramp (see the type scale above); readability that
+   used to come from a dark ink shadow now comes from the plate the element is already sitting on. */
+.loader-inner{text-align:center;animation:fadeUp 1.2s ease both}
+.logo-glyph{font-size:64px;color:var(--amber);animation:spinSlow 9s linear infinite}
+@keyframes spinSlow{to{transform:rotateZ(360deg)}}
+.title{font-family:var(--display);font-size:clamp(34px,6vw,64px);letter-spacing:.42em;margin:14px 0 4px;font-weight:800;
+  background:linear-gradient(180deg,#fff3e0,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{letter-spacing:.35em;font-size:18px;color:#c98d5a;margin-bottom:38px}
+.load-track{width:min(420px,72vw);height:2px;background:rgba(255,255,255,.12);margin:0 auto}
+.load-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--amber2),var(--amber));
+  box-shadow:0 0 16px rgba(255,150,50,.9);transition:width .35s ease}
+.load-text{margin-top:16px;font-family:var(--mono);font-size:12px;color:#8a8478;letter-spacing:.06em}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- menu ---------- */
+.menu-inner{text-align:center;padding:24px}
+.menu-title{font-family:var(--display);font-size:20px;letter-spacing:.5em;color:var(--amber);margin-bottom:26px;font-weight:600}
+.quality-grid{display:grid;grid-template-columns:repeat(3,minmax(130px,180px));gap:14px;justify-content:center}
+@media(max-width:760px){.quality-grid{grid-template-columns:1fr}}
+.q-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 10px;color:#dcd4c4;
+  display:flex;flex-direction:column;gap:6px;
+  transition:transform .3s var(--ease-lean),border-color .2s var(--ease-glide),background-color .2s var(--ease-glide),box-shadow .3s var(--ease-glide)}
+.q-card b{font-size:22px;letter-spacing:.2em;color:var(--amber)}
+.q-card span{font-size:12px}.q-card i{font-style:normal;font-size:12px;color:#8a8478;font-family:var(--mono)}
+.q-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+.q-card.sel{border-color:var(--amber);background:rgba(255,120,26,.14);box-shadow:0 0 24px rgba(255,120,26,.25)}
+.q-card.rec::after{content:var(--rec-label,"推荐");position:absolute;margin:-32px 0 0 88px;font-size:12px;background:var(--cyan);color:#04222e;
+  border-radius:4px;padding:1px 6px;font-weight:700}
+/* the language switch sits in the corner of both the menu and the HUD, so it is positioned
+   against the viewport rather than inside either overlay.
+   z-index has to clear `.overlay` (50), not just the HUD (30): the click driver
+   (tools/cdp-type-click.mjs) hit-tests with document.elementFromPoint and got `#menu` back at the
+   pill's own centre, i.e. the control was un-clickable on the very first screen — the only screen
+   where a visitor who does not read Chinese can pick Latin letters. Every earlier locale check
+   passed because it called .click() on the node, which does not care what is on top of it. */
+#lang-btn{position:fixed;top:10px;right:12px;z-index:55;font-family:var(--mono);font-size:12px;
+  letter-spacing:.06em;padding:6px 11px;border-radius:999px;cursor:pointer;
+  background:rgba(24,20,17,.62);border:1px solid var(--line);color:#d9d0be}
+/* nothing to translate while the asset bar is still moving, and the pill would sit on the loader */
+#loader:not(.hidden)~#lang-btn{display:none}
+#lang-btn:hover{border-color:var(--amber);color:var(--amber)}
+.auto-tip{margin-top:14px;font-size:12px;color:#8a8478;font-family:var(--mono)}
+.start-btn{margin-top:26px;font-size:18px;letter-spacing:.4em;padding:14px 46px;border-radius:999px;
+  border:1px solid var(--amber);background:linear-gradient(180deg,rgba(255,120,26,.22),rgba(255,60,10,.12));color:#ffe1b8;
+  transition:transform .32s var(--ease-lean),box-shadow .32s var(--ease-glide),opacity .2s var(--ease-glide)}
+.start-btn:hover:not(:disabled){box-shadow:0 0 34px rgba(255,120,26,.5);transform:scale(1.04)}
+.start-btn:disabled{opacity:.35;cursor:not-allowed}
+/* The row is sized by its own line box (12 px × 1.5 = 18 px) while a `kbd` chip inside it is 19–20 px
+   tall once its 1 px border and 2 px bottom border are added, so every chip hung 2 px below the row.
+   That is `fit.hiddenScreen.onScreen.v` at the menu phase (10 hits, one per hint) and it appeared when
+   `kbd` moved from 11 px to the 12 px floor — raising the type without raising the row is the same
+   mistake §2c already caught once at #speed-val. Line-height carries the row to the chip's extent. */
+.controls-hint{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;
+  font-size:12px;line-height:1.75;color:#9a9184}
+kbd{font-family:var(--mono);border:1px solid #57504a;border-bottom-width:2px;border-radius:4px;padding:0 6px;font-size:12px;color:#e6d9c8}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:30;font-size:13px}
+#hud>div{pointer-events:auto}
+/* 10 px, not 12: keeping `.mp-title` in the resting panel (the counter's anchor, see below) put this
+   fully-carded box at 3.05 % of the frame, over §7's 3 % ceiling for a bg+border+blur box. The padding
+   is where the room comes from, not the type — the heading and the row rhythm are what gets read. */
+#mission-panel{position:absolute;top:18px;left:18px;background:var(--panel);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:230px}
+.mp-title{font-size:13px;letter-spacing:.06em;color:var(--amber);margin-bottom:8px;font-weight:600}
+/* The active row leans 3 px out of the list (§4's overshoot), so the list itself reserves the room.
+   This has to be the list's own padding: on a shrink-to-fit panel, padding on the *outside* grows the
+   border box but leaves the inner content width alone, so the first attempt here (padding on
+   #mission-panel) measured exactly the same `#mission-list 326>323` as before it. */
+/* §7: the mission log is one line while you drive. Five sentences at 13 px measured 3.5 % of the
+   frame on their own and the panel around them 6.05 % — together with the toast that was 8.5 % of
+   the picture that is not a HUD, it is a form. The active objective stays; the rest of the chain
+   appears on hover, on keyboard focus, on click, and for six seconds whenever the chain changes
+   (src/ui.js), and the counter under the line says so — content that collapses must leave a way back.
+   What collapses is *only* `#mission-rest`, and it sits below the counter, because a control must not
+   move out from under the pointer that is about to press it (see paintMissionList): the panel is
+   top-anchored and grows downward, so anything above `#mp-more` whose height changes slides it. The
+   first version here also hid `.mp-title` in the collapsed state, and the walk measured the button
+   moving y 58 → 85 — the same defect, now caused by the heading instead of by the rows. So the
+   heading is part of the resting HUD, and the density comes from the three sentences, not from the
+   label; the invariant that caught it lives in tools/cdp-type-click.mjs (`hud:mission-state`). */
+#mission-panel:not(.open) #mission-rest{display:none}
+#mp-more{display:block;margin-top:2px;padding:0;background:none;border:0;color:#8a8478;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-align:left;cursor:pointer}
+#mp-more:hover,#mp-more:focus-visible{color:var(--amber)}
+#mission-list,#mission-rest{list-style:none;padding-right:4px}
+#mission-panel li{padding:3px 0;color:#9a9184;font-size:13px;
+  transition:color .28s var(--ease-glide),transform .34s var(--ease-pop)}
+#mission-panel li::before{content:"○ ";color:#5a5348}
+/* the active row leans out of the list, and says so with weight + the top of the colour ramp —
+   §5: no glow, because a lit label is a light source and this is a checklist */
+#mission-panel li.active{color:#fff3df;font-weight:600;transform:translateX(3px)}
+#mission-panel li.active::before{content:"▶ ";color:var(--amber)}
+#mission-panel li.done{color:#6f8f6a;text-decoration:line-through}
+#mission-panel li.done::before{content:"● ";color:#79b36f}
+#info-card{position:absolute;left:18px;bottom:20px;max-width:340px;background:var(--panel);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:8px;padding:14px 18px;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .24s var(--ease-exit),transform .24s var(--ease-exit)}
+/* the card that appears next to a thing you just drove up to should arrive, not fade in */
+#info-card.show{opacity:1;transform:none;transition:opacity .34s var(--ease-pop),transform .34s var(--ease-pop)}
+#info-card.hidden{display:block;pointer-events:none}
+#info-tag{font-family:var(--mono);font-size:18px;letter-spacing:.25em;color:#79a9c4;margin-bottom:4px}
+#info-name{font-size:22px;font-weight:700;color:#ffdfb0;margin-bottom:6px;letter-spacing:.02em}
+#info-params{font-family:var(--mono);font-size:12px;color:#98a8b8;line-height:1.7}
+#info-fact{font-size:13px;color:#b6ab99;margin-top:8px;line-height:1.6}
+#info-action{margin-top:10px;font-size:13px;color:var(--amber);letter-spacing:.06em}
+#speedo{position:absolute;right:22px;bottom:18px;text-align:right}
+/* JetBrains Mono 700 的固有行盒是 1.327 em（tools/lh-sweep-probe.js 实测：52 px 字号下
+   scrollHeight 从 1 的 60 px 一路涨到 69 px 就饱和，box 要到 line-height 1.3 才追上它）。
+   所以 `line-height:1` 不是紧凑而是溢出：多出的墨量压到下面的 #speed-unit（§2c census 抓到
+   31.2×8.0 px 重叠）。取 1.35 = 固有行盒之上留余量，别再往回调。 */
+#speed-val{font-family:var(--mono);font-size:52px;font-weight:700;color:#fff;line-height:1.35}
+#speed-unit{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#a08b6e}
+/* rover battery + base grid restoration */
+#power-hud{position:absolute;right:22px;bottom:104px;width:240px;text-align:right}
+#battery-row{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-family:var(--mono);font-size:12px;color:#a08b6e;letter-spacing:.04em}
+#battery-bar{position:relative;flex:0 0 auto;width:112px;height:11px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:rgba(8,6,4,.6)}
+#battery-bar::after{content:'';position:absolute;right:-4px;top:3px;width:3px;height:5px;background:var(--line)}
+#battery-fill{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3fd6c8,#8ff0b0);box-shadow:0 0 12px rgba(80,230,190,.6);transition:width .25s linear}
+#battery-row.low #battery-fill{background:linear-gradient(90deg,#e0662a,#ffb050);box-shadow:0 0 14px rgba(255,140,40,.75)}
+#battery-row.crit #battery-fill{background:linear-gradient(90deg,#c9302a,#ff6a4a);animation:pulse-batt 1s ease-in-out infinite}
+@keyframes pulse-batt{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Expedition board. Cards use the same field-report language as the pause sheet and stay readable
+   when the list grows. The board is data-driven, so a longer contract never turns into a pile of
+   anonymous buttons. */
+.contract-intro{max-width:620px;color:#b6ab99;line-height:1.65;margin:0 0 16px}
+.contract-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.contract-card{display:flex;flex-direction:column;min-height:210px;padding:14px 15px;border:1px solid rgba(255,190,120,.20);border-radius:8px;background:rgba(10,12,16,.64)}
+.contract-card.active{border-color:rgba(95,212,232,.68);background:rgba(34,72,80,.30)}
+.contract-code{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#79a9c4}
+.contract-card h3{font-size:20px;color:#ffdfb0;margin:10px 0 7px}
+.contract-card p{font-size:12px;line-height:1.55;color:#b6ab99;margin:0 0 10px}
+.contract-route{display:flex;flex-direction:column;gap:4px;margin:auto 0 12px;padding-top:5px;border-top:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:10px;color:#8f9eaa}
+.contract-route span.done{color:#8ee06a;text-decoration:line-through}
+.contract-card button{align-self:flex-start;border:1px solid rgba(255,190,120,.38);background:rgba(255,130,42,.10);color:#ffcf9a;border-radius:4px;padding:7px 11px;font-family:var(--mono);font-size:11px;cursor:pointer}
+.contract-card button:hover,.contract-card button:focus-visible{border-color:#ffbe5c;background:rgba(255,130,42,.22);outline:none}
+.contract-card button:disabled{opacity:.35;cursor:not-allowed}
+.contract-active{margin:0 0 16px}
+.contract-active .contract-card{max-width:720px;min-height:0}
+.contract-foot{font-family:var(--mono);font-size:11px;color:#8d7a63;margin-top:14px}
+@media(max-width:780px){.contract-list{grid-template-columns:1fr}.contract-card{min-height:0}}
+#grid-row{display:flex;gap:5px;justify-content:flex-end;margin-top:8px}
+.grid-pip{width:30px;height:4px;border-radius:2px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.08);
+  transition:background-color .35s var(--ease-glide),border-color .35s var(--ease-glide),box-shadow .35s var(--ease-glide)}
+.grid-pip.on{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px rgba(60,210,230,.8)}
+.grid-pip.link{background:var(--amber);border-color:var(--amber);box-shadow:0 0 12px rgba(255,150,50,.9);animation:pulse-batt .55s ease-in-out infinite}
+/* A storm's bill, kept beside the thing it costs: dust settled on the solar arrays and on the
+   rover's own panels. Ochre for the dirt, cyan for the moment the lance is blowing it off. */
+#film-row{margin-top:7px;display:flex;flex-direction:column;gap:4px;font-family:var(--mono)}
+#film-lance{display:none;font-size:12px;letter-spacing:.06em;color:var(--cyan);text-align:right}
+#film-row.lancing #film-lance{display:block;animation:pulse-batt .5s ease-in-out infinite}
+.film-line{display:flex;align-items:center;gap:7px;justify-content:flex-end;font-size:12px;color:#8d7a63;letter-spacing:.04em}
+.film-bar{position:relative;flex:0 0 92px;height:5px;border:1px solid rgba(255,255,255,.09);border-radius:3px;overflow:hidden;background:rgba(8,6,4,.6)}
+.film-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7d5530,#d8a268);box-shadow:0 0 9px rgba(216,162,104,.5);transition:width .3s linear}
+#film-row.warn #film-array-fill{background:linear-gradient(90deg,#c9702a,#ffc17a);box-shadow:0 0 12px rgba(255,170,80,.8)}
+#film-row.lancing .film-bar i{background:linear-gradient(90deg,#2f9fb5,#8ff0ff);box-shadow:0 0 12px rgba(110,230,255,.7)}
+/* The pill is fixed to the viewport corner (it has to show in the menu as well as the HUD), so the
+   status row can't just share a flex line with it — it has to stop where the pill starts. 74 px =
+   the pill's 12 px inset + its widest locale rendering ("中文" ≈ 49 px) + a 13 px gap. The constant
+   is not trusted: tools/hud-audit-probe.js §2c tests every pair of on-screen strings for a real
+   overlap, and this row was its first catch — before the offset the pill sat on "FPS" of
+   「画质 标准 · 已降档 · 26 FPS」 and ate it. */
+#topbar{position:absolute;top:14px;right:74px;display:flex;gap:14px;font-family:var(--mono);font-size:12px;color:#8a8478}
+#toast{position:absolute;top:64px;left:50%;transform:translateX(-50%) translateY(10px);background:rgba(10,8,6,.8);border:1px solid var(--line);
+  color:#ffd9a0;padding:10px 26px;border-radius:999px;letter-spacing:.06em;font-size:15px;opacity:0;pointer-events:none!important;
+  transition:opacity .3s var(--ease-exit),transform .3s var(--ease-exit);
+  /* a nowrap pill for a long mission line grows wide enough to sit on top of the task log */
+  max-width:min(560px,52vw);white-space:normal;text-align:center;line-height:1.5}
+/* the pill has to carry its own centring through the motion, so the entry offset rides on the
+   Y axis next to translateX(-50%) rather than replacing it */
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);
+  transition:opacity .42s var(--ease-pop),transform .42s var(--ease-pop)}
+#countdown{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:clamp(60px,12vw,150px);
+  font-weight:700;color:#fff;text-shadow:0 0 60px rgba(255,120,20,.9);opacity:0;pointer-events:none!important}
+#countdown.show{opacity:1}
+#objective-arrow{position:absolute;top:50%;left:50%;margin:-14px 0 0 -14px;width:28px;height:28px;opacity:.9;transition:transform .1s linear}
+#objective-arrow svg{width:100%;height:100%;fill:var(--amber);filter:drop-shadow(0 0 8px rgba(255,140,40,.9))}
+#objective-arrow.back svg{fill:var(--cyan)}
+/* A sliding optical fix should *look* untrustworthy: the bearing already drifts from the sin waves in
+   UI.arrowAngle; the blur is the same signal in the other channel, and only ever runs while lock is low. */
+#objective-arrow.unstable{transition:transform .05s linear;animation:nav-drift 2.4s ease-in-out infinite}
+@keyframes nav-drift{0%,100%{filter:none}46%{filter:blur(1.1px)}70%{filter:blur(.35px)}}
+#nav-chip{position:absolute;top:50%;left:50%;transform:translate(-50%,26px);display:none;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#e8b06a;white-space:nowrap;pointer-events:none!important;
+  background:rgba(10,8,6,.86);border:1px solid rgba(232,176,106,.34);border-radius:999px;padding:4px 11px}
+#nav-chip.show{display:flex}
+#nav-chip-val{color:#ffd9a0}
+#nav-chip.blind{color:#ff9d6d;border-color:rgba(255,110,70,.5);background:rgba(22,8,5,.78)}
+#nav-chip.blind #nav-chip-val{color:#ffb58c}
+#race-hud{position:absolute;top:50px;right:18px;text-align:right;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+#race-timer{font-family:var(--mono);font-size:22px;color:var(--amber)}
+#race-check{font-size:12px;color:#9a9184}
+#race-board-btn{margin-top:6px;font-size:12px;background:none;border:1px solid #57504a;border-radius:4px;color:#c9beac;padding:2px 8px}
+#board-pop{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(8,10,16,.92);border:1px solid var(--line);
+  border-radius:12px;padding:22px 30px;min-width:280px}
+#board-pop h3{color:var(--amber);font-size:18px;letter-spacing:.2em;margin-bottom:12px;font-weight:700}
+#board-list{font-family:var(--mono);font-size:13px;color:#d8ccb6;margin-bottom:12px;letter-spacing:.04em}
+#board-close{width:100%;background:none;border:1px solid var(--line);color:#c9beac;border-radius:6px;padding:6px}
+
+/* ─── the launch instrument panel ───
+   Built by src/ui/telemetry.js, so its DOM is not in index.html. The bar owns the bottom edge while a
+   vehicle is flying, which is why `body.launching` dims the rover's own instruments below it: a speed
+   and a battery reading have nothing to say about a ship leaving the pad beside them, and two HUDs in
+   the same corner is how a finale starts to look like clutter. */
+body.launching #speedo,body.launching #power-hud,body.launching #info-card{opacity:0;transition:opacity .6s var(--ease-exit)}
+/* the arrow's opacity is written inline every frame, so only !important can outvote it */
+body.launching #objective-arrow{opacity:0!important}
+/* The trace log used to stay readable by putting a dark ink shadow under every line — that is the
+   same "paint the text, not the layer" habit §5 is about. The lines now sit on the plate they were
+   always floating above, which is also what makes the dim ones dim instead of muddy. */
+#tel-log{display:flex;flex-direction:column;align-items:center;gap:1px;
+  background:rgba(9,11,17,.55);border-radius:9px;padding:3px 14px}
+#tel-wrap{position:absolute;left:0;right:0;bottom:18px;display:flex;flex-direction:column;align-items:center;
+  gap:7px;opacity:0;transform:translateY(10px);pointer-events:none!important;
+  transition:opacity .25s var(--ease-exit),transform .25s var(--ease-exit)}
+/* the whole launch panel is one entrance: it rises off the bottom edge and leans past the line */
+#tel-wrap.show{opacity:1;transform:none;transition:opacity .55s var(--ease-pop),transform .55s var(--ease-pop)}
+.tel-ev{display:flex;gap:9px;align-items:baseline;font-family:var(--mono);font-size:12px;letter-spacing:.05em;
+  color:#c3a67d;opacity:.62}
+.tel-ev b{color:var(--amber);font-weight:600;font-variant-numeric:tabular-nums}
+.tel-ev:last-child{opacity:1;color:#ffe4bd}
+.tel-bar{display:flex;align-items:stretch;background:rgba(9,11,17,.72);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:11px;padding:9px 0;box-shadow:0 10px 38px rgba(0,0,0,.55)}
+.tel-cell{display:flex;flex-direction:column;justify-content:center;padding:0 15px;
+  border-right:1px solid rgba(255,150,60,.15)}
+.tel-cell:last-child{border-right:0}
+.tel-cap{display:flex;justify-content:space-between;align-items:baseline;gap:9px;white-space:nowrap;
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:#8a7a63;margin-bottom:6px}
+#tel-met{font-family:var(--mono);font-size:25px;font-weight:700;line-height:1.35;color:#fff;
+  font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(255,150,50,.55)}
+#tel-phase{font-size:13px;letter-spacing:.06em;color:var(--amber);margin-top:5px;white-space:nowrap;font-weight:600}
+.tel-ramp{height:2px;width:100%;margin-top:8px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.09)}
+.tel-ramp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a1a,#ffd08a);
+  box-shadow:0 0 9px rgba(255,140,40,.85);transition:width .12s linear}
+.tel-sub{display:flex;gap:6px;align-items:baseline;margin-top:7px;white-space:nowrap;
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#8a7a63}
+.tel-sub b{color:#e6d6b6;font-weight:600;font-variant-numeric:tabular-nums}
+.tel-sub .p-sep{color:#565049}
+#tel-trace{display:block}
+.eng-row{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}
+.eng-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  transition:background-color .2s var(--ease-glide),border-color .2s var(--ease-glide),box-shadow .2s var(--ease-glide)}
+.eng-dot.on{background:var(--amber);border-color:var(--amber);box-shadow:0 0 8px rgba(255,170,60,.95)}
+.eng-tally{color:#7f7159;letter-spacing:.04em}
+.tel-gauge{width:146px}
+/* max-content/1fr/auto: the label column is sized by the widest label rather than by a constant.
+   It used to be a hand-measured 42 px ("TO PAD" is 39 px at the old 9.5 px caps) — that number died
+   with the 12 px type floor, and a column that tracks its own content cannot clip again the next
+   time a size changes. */
+.tel-rows{display:grid;grid-template-columns:max-content 1fr auto;gap:3px 6px;align-items:baseline}
+.tel-rows b.r-wide{grid-column:2/-1;font-size:13px;letter-spacing:.04em;text-align:right}
+.r-lab{font-size:12px;letter-spacing:.04em;color:#8a7a63;white-space:nowrap}
+.tel-rows b{font-family:var(--mono);font-size:13px;font-weight:700;text-align:right;color:#ffe4bd;
+  font-variant-numeric:tabular-nums}
+.tel-rows i{font-style:normal;font-family:var(--mono);font-size:12px;color:#8d7a63;letter-spacing:.02em}
+/* The bar is 692 px wide with the profile in it, so the profile only earns its place above ~880 px:
+   at the breakpoint's own width the bar would reach edge to edge, and a panel that cannot be read
+   without clipping is a worse instrument than one that drops a cell. Below it the plot goes, the cell
+   padding tightens, and what is left is still a full bar of live numbers. */
+@media(max-width:880px){
+  .tel-plot{display:none}
+  .tel-cell{padding:0 10px}
+  .tel-gauge{width:140px}
+}
+body.touch #tel-wrap{bottom:124px}
+
+/* photo */
+#photo-ui{position:fixed;inset:0;z-index:40;pointer-events:none}
+.photo-tip{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:8px 22px;
+  border-radius:999px;font-size:13px;letter-spacing:.06em;color:#e8dcc8}
+#photo-share{position:absolute;bottom:24px;right:24px;pointer-events:auto;background:var(--panel);border:1px solid var(--amber);
+  font-size:18px;color:var(--amber);border-radius:999px;padding:10px 26px;letter-spacing:.2em}
+#photo-ui::before,#photo-ui::after{content:"";position:absolute;background:rgba(0,0,0,.85)}
+
+/* touch */
+#touch-ui{position:fixed;inset:0;z-index:35;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;padding:18px}
+#touch-ui>*{pointer-events:auto}
+.t-pad{width:110px;height:110px;border-radius:50%;border:1px solid var(--line);background:rgba(10,10,14,.4)}
+.t-btns{display:flex;flex-direction:column;gap:10px}
+.t-btns button{width:84px;height:52px;border-radius:12px;border:1px solid var(--line);background:rgba(10,10,14,.5);color:#ffd9a0;font-size:18px;letter-spacing:.2em}
+.t-btns button:active{background:rgba(255,120,26,.3)}
+/* four buttons stacked would eat the whole height of a landscape phone, so the pad goes 2×2 there */
+@media (max-height:560px){.t-btns{display:grid;grid-template-columns:repeat(2,84px);gap:8px}.t-btns button{height:44px}}
+/* the touch pad stack owns the bottom-right corner, so the speedo moves out of its way */
+body.touch #speedo{top:38px;bottom:auto;right:12px;transform:scale(.78);transform-origin:top right}
+body.touch #power-hud{top:74px;bottom:auto;right:12px;transform:scale(.82);transform-origin:top right}
+body.no-ui #hud,body.no-ui #photo-ui .photo-tip{opacity:0}
+
+/* ─── teleport network ─── */
+#tele-fab{position:fixed;left:18px;bottom:18px;z-index:36;background:var(--panel);border:1px solid var(--cyan);
+  color:var(--cyan);border-radius:999px;padding:9px 18px;letter-spacing:.06em;font-size:15px;backdrop-filter:blur(6px)}
+#tele-fab:hover{background:rgba(60,200,225,.14)}
+/* Both corner pills arrive by losing `display:none`, which no transition can interpolate *from* — so
+   their entrance is an animation (flipping display back on restarts it), and the overshoot is what
+   makes the control read as placed by hand. No fill mode: `both` would keep the animation's final
+   transform in charge and outvote `:hover` forever after. */
+#tele-fab,#mute-fab{animation:fab-in .42s var(--ease-pop);
+  transition:transform .28s var(--ease-lean),background-color .2s var(--ease-glide),border-color .2s var(--ease-glide),color .2s var(--ease-glide)}
+#tele-fab:hover,#mute-fab:hover{transform:translateY(-2px) scale(1.03)}
+@keyframes fab-in{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+#teleport-ui{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:45;width:min(760px,94vw);
+  background:rgba(10,8,14,.92);border:1px solid var(--line);border-radius:14px;padding:0 0 14px;backdrop-filter:blur(10px)
+  ;max-height:94vh;overflow:auto}
+.tp-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.tp-title{color:var(--cyan);font-size:18px;letter-spacing:.28em;font-weight:700}
+.tp-close{background:none;border:1px solid var(--line);color:#c9beac;border-radius:6px;width:26px;height:26px}
+.tp-body{display:flex;gap:18px;padding:16px 20px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+/* The chart is a drawn plate, so it is square, framed and metric — not a porthole. */
+.tp-plate{flex:none;display:flex;justify-content:center}
+.tp-map{max-width:100%;height:auto;border-radius:6px;border:1px solid rgba(236,214,180,.26);
+  background:#0a0807;box-shadow:0 12px 34px rgba(0,0,0,.55);cursor:crosshair;display:block}
+.tp-list{display:flex;flex-direction:column;gap:8px;min-width:230px;flex:1}
+.tp-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+  border-radius:8px;padding:9px 12px;color:#e8dcc8;font-size:13px;letter-spacing:.06em;text-align:left}
+.tp-item:hover:not(:disabled){border-color:var(--cyan);background:rgba(60,200,225,.1)}
+.tp-item:disabled{opacity:.45;cursor:default}
+.tp-item kbd{flex:none}
+.tp-name{flex:1}
+.tp-dist{font-family:var(--mono);font-size:12px;color:#9a9184}
+.tp-tip{padding:0 20px;font-size:12px;color:#8a8478;letter-spacing:.06em}
+#tele-hint{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:37;background:rgba(8,14,20,.8);
+  border:1px solid var(--cyan);border-radius:999px;padding:9px 22px;color:#bff2fb;font-size:13px;letter-spacing:.06em;
+  box-shadow:0 0 24px rgba(60,200,225,.25)}
+.tp-flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:linear-gradient(95deg,transparent 10%,#041221ec 44%,#103344 53%,#94e7d2 53.2%,transparent 61%);background-size:300% 100%;animation:tpflash .53s ease-out forwards}
+@keyframes tpflash{from{background-position:100% 0}to{background-position:0% 0}}
+body.still .tp-flash{display:none}
+#mute-fab{position:fixed;left:18px;bottom:60px;z-index:36;background:var(--panel);border:1px solid var(--line);
+  color:#c9beac;border-radius:999px;padding:7px 16px;letter-spacing:.06em;font-size:12px}
+#mute-fab:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ─── drone HUD and controls ─── */
+#drone-hud{position:fixed;top:80px;right:20px;background:rgba(10,8,6,.88);
+  border:1px solid var(--cyan,#7fd4ff);border-radius:10px;padding:14px 18px;
+  display:none;flex-direction:column;gap:8px;z-index:85;
+  backdrop-filter:blur(8px);min-width:140px}
+.drone-stat{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stat-label{font-size:11px;color:#8a8478;letter-spacing:.06em;font-family:var(--mono,monospace)}
+.stat-value{font-size:13px;color:var(--cyan,#7fd4ff);font-weight:600;font-family:var(--mono,monospace)}
+#drone-controls{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+  background:rgba(10,8,6,.88);border:1px solid var(--amber,#ffb347);border-radius:10px;
+  padding:12px 20px;display:none;z-index:85;backdrop-filter:blur(8px);
+  font-size:13px;color:#e8dcc8;letter-spacing:.05em;text-align:center}
+#drone-controls kbd{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:4px;padding:2px 8px;font-family:var(--mono,monospace);font-size:12px;color:#fff;margin:0 2px}
+
+/* ─── reduced motion ───
+   An easing curve is a claim about physics, so when the platform asks not to be shown physics the
+   curves flatten and the loops stop — the states still change, and nothing travels. Flattening the
+   four tokens is enough because every entrance reads them rather than a literal curve. */
+@media (prefers-reduced-motion:reduce){
+  :root{--ease-pop:linear;--ease-glide:linear;--ease-lean:linear;--ease-exit:linear}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.12s!important}
+  .logo-glyph{animation:none}
+}

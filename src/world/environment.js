@@ -10,14 +10,16 @@ const SUN_THROUGH_DUST = new THREE.Color(0.95, 0.40, 0.15);
 // Cold cyan-white moonlight (was a medium blue 0.365 / 0.585 / 0.86).
 const MOONLIGHT = new THREE.Color(0.56, 0.80, 1.0);
 // Night hemisphere: cyan-blue sky above, magenta-violet city glow bouncing from below.
-// R8: horizon colour lifted ~11 % (0.085,0.185,0.38 -> 0.095,0.205,0.415) so the sky glow still
-// reads above the thinner night fog; hue stays cyan-blue.
-const NIGHT_SKY = new THREE.Color(0.095, 0.205, 0.415);
+// R8 lifted the horizon colour ~11 % (0.085,0.185,0.38 -> 0.095,0.205,0.415); the R9 real-display
+// screenshots still read too bright and too blue, so the whole colour is pulled back to 0.75x R8:
+// (0.095,0.205,0.415) * 0.75 = (0.07125,0.15375,0.31125). Hue stays cyan-blue, luma 0.1968 ->
+// 0.1476 (-25 %).
+const NIGHT_SKY = new THREE.Color(0.07125, 0.15375, 0.31125);
 const NIGHT_GROUND = new THREE.Color(0.16, 0.045, 0.155);
 // Night fog: deep indigo / blue-violet so the 500-900 m megastructures read as hazy silhouettes.
-// R8: still indigo-violet, nudged toward deep blue (G>R so it no longer leans magenta, B +8 %):
-// linear (0.040,0.036,0.122) -> (0.035,0.043,0.132), sRGB #383562 -> #353A66.
-const NIGHT_FOG = new THREE.Color(0.035, 0.043, 0.132);
+// R8 was (0.035,0.043,0.132) (#353A66); R9 deepens the night haze ~20 % in luminance to
+// (0.028,0.034,0.105) (#2F345B) so the fog itself stops lifting the night toward blue-grey.
+const NIGHT_FOG = new THREE.Color(0.028, 0.034, 0.105);
 // Night ambient is pulled from the fog toward this cold blue-violet (R8: slightly deeper blue).
 const AMBIENT_COOL = new THREE.Color(0.070, 0.110, 0.250);
 const HIGH_SUN = new THREE.Color(1.0, 0.845, 0.68);
@@ -33,17 +35,31 @@ const STORM_NIGHT = new THREE.Color(0.16, 0.065, 0.15);
 // 40 degrees off the anti-key, both scaled by nightF. Never cast shadows.
 const FILL_MAGENTA = new THREE.Color(1.0, 0.10, 0.62);
 const FILL_CYAN = new THREE.Color(0.06, 0.82, 1.0);
-// FogExp2 transmittance is exp(-(d*rho)^2). Anchors (measured table in REPORT.md), R8:
-//   night 0.00095 -> 20.2 % at 500 m, 45.5 % at 820 m, 66.4 % at 1100 m
-//   dusk  0.00175 -> 53.5 % at 500 m
-//   day   0.00280 -> 9.1 % at 110 m
-// (R7 was night 0.00130 / dusk 0.00205 / day 0.00300.)
-const FOG_NIGHT = 0.00095, FOG_DUSK = 0.00175, FOG_DAY = 0.00280;
+// R9 lightning flash: the fog colour is pulled toward this cool white by 0.5*flash (half way at
+// flash = 1), applied after tune.fogColorMul. Linear RGB working space.
+const FLASH_COOL = new THREE.Color(0.78, 0.84, 1.0);
+// R9 runtime tuning defaults (see `this.tune` in the constructor). Frozen fallback used when a
+// caller replaces `env.tune` wholesale or a key is missing / not a finite number.
+const DEFAULT_TUNE = Object.freeze({ nightHemi: 1, nightAmb: 1, fillScale: 1, fogScale: 1, fogColorMul: 1 });
+const tuneOr = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 1);
+// FogExp2 transmittance is exp(-(d*rho)^2). Anchors (measured table in REPORT.md), R9:
+//   night 0.00105 -> 1.3 % at 110 m, 24.1 % at 500 m, 52.4 % at 820 m, 73.7 % at 1100 m
+//   dusk  0.00175 -> 53.5 % at 500 m   (unchanged from R8)
+//   day   0.00280 -> 9.1 % at 110 m    (unchanged from R8)
+// (R8 was night 0.00095 -> 20.2 / 45.5 / 66.4 %.) R9 thickens the night haze inside the WP range
+// 0.00105-0.00125 by taking its low end: under the squared FogExp2 law 72 % at 1100 m is exactly
+// rho 0.001026, so the low end stays 1.7 pp from that cap while 0.00125 would be 84.9 %;
+// tune.fogScale = 0.976 reaches the 72 % cap without editing code.
+const FOG_NIGHT = 0.00105, FOG_DUSK = 0.00175, FOG_DAY = 0.00280;
 // Metres out along the sun's ground track where the air is probed for dust. The slab a storm drags
 // behind its leading edge is ~260 m deep, so the probes straddle it and one beyond.
 const SUN_PATH = [45, 110, 190, 285, 400];
 
 // Sun path, ambient/fog moods, the travelling storm field, real-time env cube camera.
+// R9: night-light convergence (hemi/amb/fills/NIGHT_SKY pulled down), thicker + deeper night fog
+// (FOG_NIGHT 0.00095 -> 0.00105, NIGHT_FOG (0.028,0.034,0.105)), runtime `tune` multipliers and
+// an external `flash` input for lightning. Public surface and the 15 state keys are unchanged;
+// state / sun / moonDir / sky.setSun(...) stay bit-identical to R8 at the default knobs.
 export class Environment {
   constructor(scene, sky, quality, field) {
     this.scene = scene; this.sky = sky; this.q = quality;
@@ -126,6 +142,19 @@ export class Environment {
     // HUD, because all three care about the light that actually arrives, not about the weather map.
     this.sunShade = 0;
     this.moonDir = new THREE.Vector3(0, 1, 0);
+    // R9 runtime tune knobs, read every frame (mutate in place; zero allocation):
+    //   nightHemi  scales the night hemisphere term  (nightF * 0.55 * nightHemi)
+    //   nightAmb   scales the night ambient term     (nightF * 0.28 * nightAmb)
+    //   fillScale  scales both neon counter-fills    (0.55 / 0.42 * rimF * fillScale)
+    //   fogScale   scales the final fog density      (clear schedule + storm additive)
+    //   fogColorMul scales the fog colour            (also clear colour + storm-tinted light colours)
+    // All default to 1 = the shipped R9 night; the knobs are applied fresh each frame (never
+    // accumulated), so resetting them restores the baseline bit for bit.
+    this.tune = { nightHemi: 1, nightAmb: 1, fillScale: 1, fogScale: 1, fogColorMul: 1 };
+    // R9 lightning input: external systems (m3 thunder_lightning) write `env.flash = 0..1` each
+    // frame; update() reads it and never writes it back. hemi/amb/fills are multiplied by
+    // (1 + 0.8*flash) and the fog colour is lerped 0.5*flash toward cool white. 0 = no flash.
+    this.flash = 0;
     this.state = {
       sunDir: new THREE.Vector3(), dayF: 1, nightF: 0, duskF: 0, stormF: 0, clock: '06:00',
       stormAmp: 0, stormPhase: 'calm', stormSpeed: 0, stormGust: 0, stormLoad: 0,
@@ -143,6 +172,14 @@ export class Environment {
   }
   update(dt, focus, elapsed, renderer, viewDir) {
     if (this.cycleOn && !this.dayHold) this.dayT = (this.dayT + dt / this.dayLength) % 1;
+    // R9 tune/flash inputs: plain number reads, no allocation, nothing added to `state`.
+    // tuneOr() falls back to 1 for a missing / non-finite key; flash is clamped to [0, 1].
+    const tune = this.tune || DEFAULT_TUNE;
+    const tnHemi = tuneOr(tune.nightHemi), tnAmb = tuneOr(tune.nightAmb);
+    const tnFill = tuneOr(tune.fillScale), tnFog = tuneOr(tune.fogScale);
+    const tnFogCol = tuneOr(tune.fogColorMul);
+    const fRaw = this.flash;
+    const flash = typeof fRaw === 'number' && Number.isFinite(fRaw) ? (fRaw <= 0 ? 0 : fRaw >= 1 ? 1 : fRaw) : 0;
     // One call, one truth: the field owns its own timing and reports how much dust is at the rover.
     const here = this.field.advance(dt, focus);
     const ang = (this.dayT - 0.25) * Math.PI * 2;
@@ -214,8 +251,11 @@ export class Environment {
     const ca = Math.cos(0.70), sa = Math.sin(0.70);       // 0.70 rad = 40 deg off the anti-key
     this.fillMagenta.position.set(centre.x + rx * 240, centre.y + 110, centre.z + rz * 240);
     this.fillCyan.position.set(centre.x + (rx * ca - rz * sa) * 240, centre.y + 85, centre.z + (rx * sa + rz * ca) * 240);
-    this.fillMagenta.intensity = 0.95 * rimF;   // 0.95 at full night (R8: was 0.80; spec 0.8-1.0)
-    this.fillCyan.intensity = 0.72 * rimF;      // 0.72 at full night (R8: was 0.60; spec 0.65-0.85)
+    // R9 night-light convergence: real-display night frames read too bright / too blue, so the
+    // two rim fills come down to 0.55 / 0.42 at full night (R8: 0.95 / 0.72); tune.fillScale
+    // scales both together.
+    this.fillMagenta.intensity = 0.55 * rimF * tnFill;   // 0.55 at full night
+    this.fillCyan.intensity = 0.42 * rimF * tnFill;      // 0.42 at full night
     // max(), not a product: when the rover is buried the whole sky around it is dust, so the local
     // term and the sun-path term are measuring two halves of the same column and must not stack.
     this.sun.intensity = THREE.MathUtils.lerp(0.035, 4.45, dayF) * (1 - Math.max(stormMix * 0.60, this.sunShade * 0.65));
@@ -225,26 +265,39 @@ export class Environment {
     this.sun.color.lerp(SUN_THROUGH_DUST, this.sunShade * 0.7);
     this.sun.intensity += nightF * 1.62; // moonlight key: strong enough to throw real shadows
 
-    // R8: night hemi +0.06 (0.90 -> 0.96, 2.30 -> 2.36 at full night) to keep the near-ground
-    // readable with the thinner air; day/dusk/storm formulas untouched.
-    this.hemi.intensity = THREE.MathUtils.lerp(1.40, 1.53, dayF) * (1 + stormMix * 0.18) + nightF * 0.96;
+    // R9: night hemi term 0.96 -> 0.55 (2.36 -> 1.95 at full night, x0.83): with the thinner R8
+    // night air the real-display ground was lifted by the blue sky fill; day/dusk/storm formulas
+    // untouched; tune.nightHemi scales the night term only.
+    this.hemi.intensity = THREE.MathUtils.lerp(1.40, 1.53, dayF) * (1 + stormMix * 0.18) + nightF * 0.55 * tnHemi;
     this._c.sky.setRGB(0.28, 0.33, 0.48).lerp(DAY_SKY, dayF);
     this._c.sky.lerp(DUSK_SKY, duskF * 0.62);
     this._c.sky.lerp(NIGHT_SKY, nightF);
     this.hemi.groundColor.copy(COOL_GROUND).lerp(DUSK_GROUND, duskF * (1 - nightF * 0.5)).lerp(NIGHT_GROUND, nightF);
-    // R8: night ambient +0.05 (0.45 -> 0.50, 0.61 -> 0.66 at full night); day/dusk/storm unchanged.
-    this.amb.intensity = 0.16 + dayF * 0.08 + nightF * 0.50 + stormMix * 0.1;
+    // R9: night ambient term 0.50 -> 0.28 (0.66 -> 0.44 at full night, x0.67); day/dusk/storm
+    // unchanged; tune.nightAmb scales the night term only.
+    this.amb.intensity = 0.16 + dayF * 0.08 + nightF * 0.28 * tnAmb + stormMix * 0.1;
     this.fill.intensity = 0.37 + 0.12 * dayF;
     this.hemi.intensity += this.sunShade * dayF * 0.18;
     this.amb.intensity += this.sunShade * dayF * 0.04;
+    // R9 lightning flash: external `this.flash` in 0..1 lifts hemi, ambient and the fills (the
+    // plain fill + both neon rims) by (1 + 0.8*flash); the sun key, `state` and the sky.setSun
+    // args stay untouched. The branch is skipped at flash = 0 so the rig stays bit-identical.
+    if (flash > 0) {
+      const fl = 1 + 0.8 * flash;
+      this.hemi.intensity *= fl;
+      this.amb.intensity *= fl;
+      this.fill.intensity *= fl;
+      this.fillMagenta.intensity *= fl;
+      this.fillCyan.intensity *= fl;
+    }
 
     // Fog colour and density. Night City: indigo-violet night haze, magenta-amber dusk, the old
     // warm ochre kept for the daytime; the storm's own dust still lerps over the top at 0.89.
-    // The clear-air density schedule blends three anchors on dayF/duskF (R8):
-    //   day 0.00280, dusk 0.00175, night 0.00095
-    // (FogExp2: T = exp(-(d*rho)^2) — at night 20.2 % at 500 m, 45.5 % at 820 m and 66.4 % at
-    // 1100 m, so the 500-900 m megastructures stay readable; at day 9.1 % at 110 m;
-    // dusk 53.5 % at 500 m.)
+    // The clear-air density schedule blends three anchors on dayF/duskF (R9):
+    //   day 0.00280, dusk 0.00175, night 0.00105
+    // (FogExp2: T = exp(-(d*rho)^2) — at night 1.3 % at 110 m, 24.1 % at 500 m, 52.4 % at 820 m
+    // and 73.7 % at 1100 m, so the 500-900 m megastructures stay readable; at day 9.1 % at
+    // 110 m; dusk 53.5 % at 500 m. Dusk/day anchors are unchanged from R8.)
     // duskW rounds the dusk shoulder so the whole sunset band (dayT 0.74-0.758) stays inside
     // ~0.0015-0.0018 instead of dropping out as soon as nightF starts to rise.
     const duskW = duskF * (1.35 - 0.35 * duskF);
@@ -254,6 +307,11 @@ export class Environment {
     this._c.dust.multiplyScalar(1 - 0.72 * nightF);
     this._c.dust.lerp(STORM_NIGHT, nightF * 0.55);
     fogC.lerp(this._c.dust, stormMix * 0.89);
+    // R9 tune.fogColorMul scales the fog colour (and with it the clear colour and the storm-tinted
+    // hemi/ambient colours below); flash then pulls the fog 0.5*flash toward cool white. At the
+    // defaults (fogColorMul 1, flash 0) both branches are skipped -> colour bit-identical to R8.
+    if (tnFogCol !== 1) fogC.multiplyScalar(tnFogCol);
+    if (flash > 0) fogC.lerp(FLASH_COOL, 0.5 * flash);
     this.fog.color.copy(fogC);
     this.hemi.color.copy(this._c.sky).lerp(fogC, stormMix * 0.58);
     this.amb.color.copy(fogC).lerp(AMBIENT_COOL, nightF * 0.55).lerp(COOL_FILL, 0.85 * dayF);
@@ -270,6 +328,10 @@ export class Environment {
     // Storm additive term kept exactly as shipped: +0.026 at full storm, never below 0.012 once
     // the front is half over the player (column*0.015 + stormMix*0.011).
     this.fog.density += column * 0.015 + stormMix * 0.011;
+    // R9 tune.fogScale multiplies the final density (clear schedule + storm additive); at the
+    // default 1 the branch is skipped and the dusk / day / storm densities stay bit-identical
+    // to R8 (the night storm total shifts only by the night anchor delta, +0.0001).
+    if (tnFog !== 1) this.fog.density *= tnFog;
     renderer.setClearColor(fogC, 1);
 
     // The dome is 20 km out: it reads the slab's whole saturation, not the pocket of dust the rover

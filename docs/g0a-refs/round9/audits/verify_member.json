@@ -1,0 +1,2284 @@
+{
+ "schema": "rsb.round9_verify/v1",
+ "mode": "member out dirs (.ultramath/smy2mscs2/m*/out)",
+ "repo": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo",
+ "integrated": false,
+ "baseline": {
+  "file": ".ultramath/smy2mscs2/m15/out/baseline_r8_contract.json",
+  "loaded": true,
+  "sha256": "90cf091b87111dae058c9809f376b952892a5c17c4143c30fa26d2d2cd293966"
+ },
+ "glb": {
+  "asset": "mega_show_arrays",
+  "member": "m12",
+  "pass_": true,
+  "found": true,
+  "path": ".ultramath/smy2mscs2/m12/out/mega_show_arrays.glb",
+  "info": {
+   "tris": 13692,
+   "verts": 18220,
+   "kb": 677.0,
+   "imgMB": 0.0,
+   "maxRes": 0,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "mega_glass",
+    "neon_cyan",
+    "neon_amber",
+    "neon_white",
+    "neon_red",
+    "neon_magenta"
+   ],
+   "emissiveStrength": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    5,
+    4.5,
+    4,
+    6,
+    5
+   ],
+   "prims": 34,
+   "meshes": 4,
+   "extensionsUsed": [
+    "KHR_materials_emissive_strength"
+   ],
+   "mats": 10,
+   "images": 0,
+   "nodeCount": 4,
+   "nodeTris": {
+    "beam_pod": 2464,
+    "holo_lens": 3444,
+    "laser_mast": 4008,
+    "ring_emitter": 3776
+   },
+   "sha256": "4087d00670671c861f338900eb3a2fc7ab464835f305ca514a0e4529dcef618f",
+   "bytes": 693248,
+   "budget_line": "mega_show_arrays      prop_kit        13692   25000    677    0.0     0   10  PASS",
+   "brief": {
+    "beam_pod:bbox": {
+     "ok": true,
+     "detail": "X 13.9 Z 14.5 (base 12x12, head 10x11x12) top 22.2 (~22) baseY -4.0 (~-4) ctr(0.0,0.8)"
+    },
+    "beam_pod:tris<=6000": {
+     "ok": true,
+     "detail": "2464 tris"
+    },
+    "ring_emitter:bbox": {
+     "ok": true,
+     "detail": "X 52.7 Z 52.7 (core D42 + outer pods ~D52) Y 13.2 (~6 ring; pods/lugs) baseY -2.0 ctr(0.0,0.0)"
+    },
+    "ring_emitter:tris<=5500": {
+     "ok": true,
+     "detail": "3776 tris"
+    },
+    "holo_lens:bbox": {
+     "ok": true,
+     "detail": "X 13.7 Z 9.4 (base 8x8, lens D14) top 26.5 (~26) baseY -2.0 ctr(0.0,0.4)"
+    },
+    "holo_lens:tris<=4500": {
+     "ok": true,
+     "detail": "3444 tris"
+    },
+    "laser_mast:bbox": {
+     "ok": true,
+     "detail": "X 6.0 Z 6.0 (base 6x6) top 60.3 (~60) baseY -10.0 (~-10) ctr(0.0,0.0)"
+    },
+    "laser_mast:tris<=5000": {
+     "ok": true,
+     "detail": "4008 tris"
+    },
+    "kit:tris<=25000": {
+     "ok": true,
+     "detail": "13692 tris"
+    },
+    "kit:nodes4": {
+     "ok": true,
+     "detail": "mesh nodes present: beam_pod, ring_emitter, holo_lens, laser_mast"
+    }
+   },
+   "bbox": {
+    "beam_pod": [
+     -6.95,
+     -4.0,
+     -6.5,
+     6.95,
+     22.24,
+     8.01
+    ],
+    "holo_lens": [
+     -6.83,
+     -2.0,
+     -4.3,
+     6.83,
+     26.47,
+     5.12
+    ],
+    "laser_mast": [
+     -3.0,
+     -10.0,
+     -3.0,
+     3.0,
+     60.28,
+     3.0
+    ],
+    "ring_emitter": [
+     -26.35,
+     -2.0,
+     -26.35,
+     26.35,
+     11.16,
+     26.35
+    ]
+   },
+   "three_bbox": {
+    "min": [
+     0,
+     -10,
+     -26.350000381469727
+    ],
+    "max": [
+     98.26000213623047,
+     60.27643966674805,
+     26.350000381469727
+    ]
+   },
+   "three_tris": 13692,
+   "nodes_closed": 4,
+   "nodes_total": 4,
+   "sheet_forecast": [
+    "mega_dark",
+    "mega_hull",
+    "mega_steel",
+    "mega_trim"
+   ],
+   "sheet_tris": {
+    "mega_dark": 2228,
+    "mega_hull": 576,
+    "mega_steel": 2434,
+    "mega_trim": 4042
+   },
+   "boundary_edges_total": 0,
+   "sheet_not_whitelisted": [],
+   "audit": {
+    "file": ".ultramath/smy2mscs2/m12/audits/audit_mega_show_arrays.json",
+    "inverted": 0,
+    "deg": 0,
+    "nm": 0,
+    "bnd": 0,
+    "floating": 0,
+    "loose_gap": 269,
+    "inter": 0,
+    "copl": 0,
+    "ground_below": 10.0
+   }
+  },
+  "checks": {
+   "exists": {
+    "pass_": true,
+    "detail": ".ultramath/smy2mscs2/m12/out/mega_show_arrays.glb"
+   },
+   "budget": {
+    "pass_": true,
+    "detail": "prop_kit        13692   25000    677    0.0     0   10  PASS"
+   },
+   "palette": {
+    "pass_": true,
+    "detail": "10 mats all palette; neon=neon_cyan,neon_amber,neon_white,neon_red,neon_magenta"
+   },
+   "nodes": {
+    "pass_": true,
+    "detail": "all 4 required nodes present: beam_pod,ring_emitter,holo_lens,laser_mast"
+   },
+   "brief": {
+    "pass_": true,
+    "detail": "10/10 brief checks pass: beam_pod:bbox [X 13.9 Z 14.5 (base 12x12, head 10x11x12) top 22.2 (~22) baseY -4.0 (~-4) ctr(0.0,0.8)]; beam_pod:tris<=6000 [2464 tris]; ring_emitter:bbox [X 52.7 Z 52.7 (core D42 + outer pods ~D52) Y 13.2 (~6 ring; pods/lugs) baseY -2.0 ctr(0.0,0.0)]; ring_emitter:tris<=5500 [3776 tris]; holo_lens:bbox [X 13.7 Z 9.4 (base 8x8, lens D14) top 26.5 (~26) baseY -2.0 ctr(0.0,0.4)]; holo_lens:tris<=4500 [3444 tris]; laser_mast:bbox [X 6.0 Z 6.0 (base 6x6) top 60.3 (~60) baseY -10.0 (~-10) ctr(0.0,0.0)]; laser_mast:tris<=5000 [4008 tris]; kit:tris<=25000 [13692 tris]; kit:nodes4 [mesh nodes present: beam_pod, ring_emitter, holo_lens, laser_mast]"
+   },
+   "three_load_check": {
+    "pass_": true,
+    "detail": "meshes=34 tris=13692 nodes=4"
+   },
+   "closed_shells": {
+    "pass_": true,
+    "detail": "4/4 mesh nodes closed (welded 0.1 mm, 0 non-sheet boundary edges)"
+   },
+   "audit": {
+    "pass_": true,
+    "detail": "inverted=0 deg=0 | warn: nm=0 bnd=0 floating=0 gap=269 inter=0 copl=0 (.ultramath/smy2mscs2/m12/audits/audit_mega_show_arrays.json)"
+   }
+  },
+  "warnings": [
+   "audit loose_gap=269"
+  ]
+ },
+ "js": [
+  {
+   "member": "m1",
+   "file": "neon_weather.js",
+   "path": ".ultramath/smy2mscs2/m1/out/neon_weather.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m1/out/neon_weather.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m1/out/selftest.mjs) m1 neon_weather.js v3 selftest: 154 passed, 0 failed"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: createNeonWeather,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (17 required, 29 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "10 contract markers present"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: createNeonWeather,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "9 returned keys (R8 baseline 8 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "std:1600; hi:2200; ultra:2800; splashes(hi)=690; maxDraws=4 maxTris=7406"
+    }
+   },
+   "info": {
+    "sha256": "5d22e6edfe592e1d6cc9e3127d2bf27e24e5cf8b07ad8d256c109d470ce27b39",
+    "bytes": 38914,
+    "lines": 1005,
+    "selftest": ".ultramath/smy2mscs2/m1/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "m1 neon_weather.js v3 selftest: 154 passed, 0 failed",
+    "exports": [
+     "createNeonWeather",
+     "default"
+    ],
+    "uniforms": [
+     "uCamPos",
+     "uColA",
+     "uColB",
+     "uColCold",
+     "uColHead",
+     "uColStorm",
+     "uColTail",
+     "uColWarm",
+     "uCycle",
+     "uDay",
+     "uDusk",
+     "uFocal",
+     "uGroundOn",
+     "uGust",
+     "uHeight",
+     "uHeightOrigin",
+     "uHeightRes",
+     "uHeightSpan",
+     "uHeightTex",
+     "uLevel",
+     "uNight",
+     "uPR",
+     "uR0",
+     "uR1",
+     "uRadius",
+     "uStorm",
+     "uTile",
+     "uTime",
+     "uWind"
+    ],
+    "markers_total": 10,
+    "markers_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "drops_std": "1600",
+     "drops_hi": "2200",
+     "drops_ultra": "2800"
+    },
+    "runtime": {
+     "keys": [
+      "createNeonWeather",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "group",
+      "materials",
+      "resize",
+      "setPixelRatio",
+      "setQuality",
+      "uniforms",
+      "update"
+     ],
+     "byQuality": {
+      "std": {
+       "density": 0.5714,
+       "rainDrops": 1600,
+       "splashes": 480,
+       "draws": 4,
+       "activeDraws": 0,
+       "tris": 4164,
+       "maxDraws": 4,
+       "maxTris": 7406
+      },
+      "hi": {
+       "density": 0.7857,
+       "rainDrops": 2200,
+       "splashes": 690,
+       "draws": 4,
+       "activeDraws": 0,
+       "tris": 5786,
+       "maxDraws": 4,
+       "maxTris": 7406
+      },
+      "ultra": {
+       "density": 1,
+       "rainDrops": 2800,
+       "splashes": 900,
+       "draws": 4,
+       "activeDraws": 0,
+       "tris": 7406,
+       "maxDraws": 4,
+       "maxTris": 7406
+      }
+     },
+     "countsKeys": [
+      "activeDraws",
+      "density",
+      "draws",
+      "emberHeight",
+      "emberMotes",
+      "emberRadius",
+      "groundOn",
+      "gust",
+      "heightRes",
+      "heightSpan",
+      "maxDraws",
+      "maxEmberMotes",
+      "maxRainDrops",
+      "maxSplashes",
+      "maxTris",
+      "mistActive",
+      "mistPlanes",
+      "mistTris",
+      "rainBoundingTris",
+      "rainDrops",
+      "rainHeight",
+      "rainRadius",
+      "splashCycle",
+      "splashRadius",
+      "splashTile",
+      "splashTris",
+      "splashes",
+      "tris"
+     ]
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m2",
+   "file": "wet_ground.js",
+   "path": ".ultramath/smy2mscs2/m2/out/wet_ground.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m2/out/wet_ground.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m2/out/selftest.mjs) 70 passed, 0 failed, 70 checks"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: WET_GROUND_BUDGET,WET_GROUND_LIGHTS,createWetGround,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (0 required, 16 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "16 contract markers present"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: three"
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: WET_GROUND_BUDGET,WET_GROUND_LIGHTS,createWetGround,default"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "tune={\"refl\": 1, \"ripple\": 1, \"wetness\": 1}; counts={\"activeDraws\": 1, \"draws\": 1, \"grid\": 48, \"level\": 1, \"lights\": 8, \"maxDraws\": 1, \"maxTris\": 4608, \"pixelRatio\": 1, \"radius\": 110, \"refl\": 1, \"resamples\": 1, \""
+    }
+   },
+   "info": {
+    "sha256": "63cb13c47d86cd4543fbcbe50f1a879cfa3b936556d5126a60412bb9f776cec3",
+    "bytes": 25701,
+    "lines": 610,
+    "selftest": ".ultramath/smy2mscs2/m2/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "70 passed, 0 failed, 70 checks",
+    "exports": [
+     "WET_GROUND_BUDGET",
+     "WET_GROUND_LIGHTS",
+     "createWetGround",
+     "default"
+    ],
+    "uniforms": [
+     "uCamPos",
+     "uDay",
+     "uDusk",
+     "uDuskCol",
+     "uGain",
+     "uLevel",
+     "uLightA",
+     "uLightC",
+     "uNight",
+     "uRefl",
+     "uRipple",
+     "uSeed",
+     "uSkyCol",
+     "uStorm",
+     "uTime",
+     "uWetness"
+    ],
+    "markers_total": 16,
+    "markers_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "grid": "48",
+     "tris_cap": "5000"
+    },
+    "runtime": {
+     "keys": [
+      "WET_GROUND_BUDGET",
+      "WET_GROUND_LIGHTS",
+      "createWetGround",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "group",
+      "lights",
+      "materials",
+      "mesh",
+      "resize",
+      "setPixelRatio",
+      "tune",
+      "uniforms",
+      "update"
+     ],
+     "tune": {
+      "wetness": 1,
+      "refl": 1,
+      "ripple": 1
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 1,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1,
+      "ripple": 1,
+      "wet": 1,
+      "visible": true
+     }
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m3",
+   "file": "thunder_lightning.js",
+   "path": ".ultramath/smy2mscs2/m3/out/thunder_lightning.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m3/out/thunder_lightning.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m3/out/selftest.mjs) {\"selftest\":\"thunder_lightning\",\"checks\":110,\"failures\":0,\"verdict\":\"PASS\"}"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: createThunder,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (0 required, 3 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "12 contract markers present"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: three"
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: createThunder,default"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "flash0=0 flash5=0 counts={\"activeDraws\": 0, \"boltTris\": 0, \"draws\": 2, \"flash\": 0, \"glow\": 1, \"glowTris\": 64, \"lastAzimuth\": 0, \"lastBottomY\": 0, \"lastRadius\": 0, \"l"
+    }
+   },
+   "info": {
+    "sha256": "525f3d1d3100a1226a842704e229bb9f16cf3c620d11c31c7951d156627e18ff",
+    "bytes": 27588,
+    "lines": 766,
+    "selftest": ".ultramath/smy2mscs2/m3/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"selftest\":\"thunder_lightning\",\"checks\":110,\"failures\":0,\"verdict\":\"PASS\"}",
+    "selftest_json": {
+     "selftest": "thunder_lightning",
+     "checks": 110,
+     "failures": 0,
+     "verdict": "PASS"
+    },
+    "exports": [
+     "createThunder",
+     "default"
+    ],
+    "uniforms": [
+     "uAz",
+     "uFlash",
+     "uTime"
+    ],
+    "markers_total": 12,
+    "markers_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "calm_min": "12",
+     "calm_max": null,
+     "storm_min": "4",
+     "storm_max": null,
+     "double_main": "0.12",
+     "double_second": "0.18"
+    },
+    "runtime": {
+     "keys": [
+      "createThunder",
+      "default"
+     ],
+     "returnKeys": [
+      "config",
+      "counts",
+      "dispose",
+      "flash",
+      "group",
+      "materials",
+      "resize",
+      "setPixelRatio",
+      "trigger",
+      "uniforms",
+      "update"
+     ],
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 0,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 0,
+      "skyFlash": 0,
+      "glow": 1,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     },
+     "flash0": 0,
+     "flash5": 0
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m4",
+   "file": "night_audio.js",
+   "path": ".ultramath/smy2mscs2/m4/out/night_audio.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m4/out/night_audio.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m4/out/selftest.mjs) {\"ok\":true,\"checks\":130,\"passed\":130,\"failed\":0,\"moduleBytes\":27932,\"persistentNodes\":39,\"buffers\":{\"rainSeconds\":2,\"thunderSeconds\":4,\"bytes\":1152000"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: createNightAudio,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (0 required, 0 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "16 contract markers present"
+    },
+    "forbidden": {
+     "pass_": true,
+     "detail": "no forbidden patterns"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: "
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: createNightAudio,default"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "noopOk=True AudioContext=False counts={\"autoThunders\": 0, \"available\": false, \"bufferBytes\": 0, \"cues\": 0, \"enabled\": true, \"flash\": 0, \"frames\": 0, \"gust\": 0"
+    }
+   },
+   "info": {
+    "sha256": "906f81d876a16d8e74e8e0be8ebb1d59b6d7ef97913703bcc8ae0e89d2cd43bd",
+    "bytes": 28044,
+    "lines": 708,
+    "selftest": ".ultramath/smy2mscs2/m4/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"ok\":true,\"checks\":130,\"passed\":130,\"failed\":0,\"moduleBytes\":27932,\"persistentNodes\":39,\"buffers\":{\"rainSeconds\":2,\"thunderSeconds\":4,\"bytes\":1152000},\"rain\":{\"hiss\":\"0.10*max(nightF,0.7*duskF)*(1-0.5*stormF)*gust\",\"curtain\":\"0.06*...\",\"gust\":\"0.55..1.0 @0.15Hz\"},\"thunder\":{\"delay\":\"0.3..1.5 s\",\"dur\":\"1.4..3.2 s\",\"lowpass\":\"90..160 Hz\",\"voices\":3},\"cues\":{\"start\":[5,2],\"peak\":[6,3],\"end\":[4,2]},\"",
+    "selftest_json": {
+     "ok": true,
+     "checks": 130,
+     "passed": 130,
+     "failed": 0,
+     "moduleBytes": 27932,
+     "persistentNodes": 39,
+     "buffers": {
+      "rainSeconds": 2,
+      "thunderSeconds": 4,
+      "bytes": 1152000
+     },
+     "rain": {
+      "hiss": "0.10*max(nightF,0.7*duskF)*(1-0.5*stormF)*gust",
+      "curtain": "0.06*...",
+      "gust": "0.55..1.0 @0.15Hz"
+     },
+     "thunder": {
+      "delay": "0.3..1.5 s",
+      "dur": "1.4..3.2 s",
+      "lowpass": "90..160 Hz",
+      "voices": 3
+     },
+     "cues": {
+      "start": [
+       5,
+       2
+      ],
+      "peak": [
+       6,
+       3
+      ],
+      "end": [
+       4,
+       2
+      ]
+     },
+     "master": 0.22
+    },
+    "exports": [
+     "createNightAudio",
+     "default"
+    ],
+    "uniforms": [],
+    "markers_total": 16,
+    "markers_missing": [],
+    "imports": [],
+    "math_random": 0,
+    "evidence": {
+     "master": "0.22",
+     "band": "2200",
+     "bed": "0.10"
+    },
+    "runtime": {
+     "keys": [
+      "createNightAudio",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "setEnabled",
+      "setVolume",
+      "showCue",
+      "thunder",
+      "update"
+     ],
+     "counts": {
+      "available": false,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 0,
+      "updates": 0,
+      "nodes": 0,
+      "bufferBytes": 0,
+      "sampleRate": 0,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0,
+      "rainLowGain": 0,
+      "masterGain": 0,
+      "visibility": 0,
+      "gust": 0,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     },
+     "noopOk": true,
+     "hasAudioContext": false
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m5",
+   "file": "night_show.js",
+   "path": ".ultramath/smy2mscs2/m5/out/night_show.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m5/out/night_show.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m5/out/selftest.mjs) SELFTEST night_show: 93 pass / 0 fail / 93 checks"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: NIGHT_SHOW_GAINS,NIGHT_SHOW_PHASES,NIGHT_SHOW_TIMING,createNightShow,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (0 required, 2 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "21 contract markers present"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: "
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: NIGHT_SHOW_GAINS,NIGHT_SHOW_PHASES,NIGHT_SHOW_TIMING,createNightShow,default"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "state0={\"active\": false, \"cycle\": 0, \"level\": 0, \"phase\": -1, \"t\": 0} afterTrigger.active=True counts={\"active\": 0, \"amber\": 0, \"completed\": 0, \"cues\": 0, \"cuesEnd\": 0, \"cuesPeak\": 0, \"cuesStart\": 0, \"c"
+    }
+   },
+   "info": {
+    "sha256": "f9f336376787a189e545894ccca8b01567230a2b2a86078d27679895e051edc7",
+    "bytes": 23005,
+    "lines": 539,
+    "selftest": ".ultramath/smy2mscs2/m5/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "SELFTEST night_show: 93 pass / 0 fail / 93 checks",
+    "exports": [
+     "NIGHT_SHOW_GAINS",
+     "NIGHT_SHOW_PHASES",
+     "NIGHT_SHOW_TIMING",
+     "createNightShow",
+     "default"
+    ],
+    "uniforms": [
+     "uLevel",
+     "uShow"
+    ],
+    "markers_total": 21,
+    "markers_missing": [],
+    "imports": [],
+    "math_random": 0,
+    "evidence": {
+     "period": "120",
+     "duration": "28",
+     "startAt": "8"
+    },
+    "runtime": {
+     "keys": [
+      "NIGHT_SHOW_GAINS",
+      "NIGHT_SHOW_PHASES",
+      "NIGHT_SHOW_TIMING",
+      "createNightShow",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "groups",
+      "setEnabled",
+      "state",
+      "timing",
+      "trigger",
+      "update"
+     ],
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 0,
+      "materials": 0,
+      "cyan": 0,
+      "magenta": 0,
+      "amber": 0,
+      "white": 0,
+      "red": 0,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     },
+     "state0": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "stateAfterTrigger": {
+      "active": true,
+      "phase": 0,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "stateAfter5": {
+      "active": true,
+      "phase": 0,
+      "level": 0.01737164979364151,
+      "t": 0.1,
+      "cycle": 0
+     },
+     "runOk": true
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m6",
+   "file": "sky.js",
+   "path": ".ultramath/smy2mscs2/m6/out/sky.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m6/out/sky.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m6/out/selftest.mjs) {\"ok\":true,\"checks\":342,\"passed\":342,\"failed\":0,\"fbmSites\":{\"old\":16,\"new\":16,\"delta\":0},\"glow\":{\"weightSumOld\":5.677,\"weightSumNew\":3.539,\"amplitudeR"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: createSky"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (10 required, 10 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "2 contract markers present"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: createSky"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "uniforms=10 uGlowW=1 uShow=0 uFlash=0"
+    }
+   },
+   "info": {
+    "sha256": "f7da51f6454e76c9f1a2a25b3939c419288e68767b0ab9b932e8b750eeaf1a66",
+    "bytes": 42422,
+    "lines": 646,
+    "selftest": ".ultramath/smy2mscs2/m6/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"ok\":true,\"checks\":342,\"passed\":342,\"failed\":0,\"fbmSites\":{\"old\":16,\"new\":16,\"delta\":0},\"glow\":{\"weightSumOld\":5.677,\"weightSumNew\":3.539,\"amplitudeRatio\":0.6234,\"profileIntegralRatio\":0.9118,\"combinedRatio\":0.5684,\"primaryRatio\":0.74,\"secondaryRatio\":0.554},\"flashBound\":{\"scalarMax\":0.33,\"maxChannel\":1,\"cap\":0.35},\"uniforms\":[\"uDay\",\"uDayRaw\",\"uFlash\",\"uGlowW\",\"uMoonDir\",\"uMoonF\",\"uShow\",\"uStorm",
+    "selftest_json": {
+     "ok": true,
+     "checks": 342,
+     "passed": 342,
+     "failed": 0,
+     "fbmSites": {
+      "old": 16,
+      "new": 16,
+      "delta": 0
+     },
+     "glow": {
+      "weightSumOld": 5.677,
+      "weightSumNew": 3.539,
+      "amplitudeRatio": 0.6234,
+      "profileIntegralRatio": 0.9118,
+      "combinedRatio": 0.5684,
+      "primaryRatio": 0.74,
+      "secondaryRatio": 0.554
+     },
+     "flashBound": {
+      "scalarMax": 0.33,
+      "maxChannel": 1,
+      "cap": 0.35
+     },
+     "uniforms": [
+      "uDay",
+      "uDayRaw",
+      "uFlash",
+      "uGlowW",
+      "uMoonDir",
+      "uMoonF",
+      "uShow",
+      "uStorm",
+      "uSunDir",
+      "uTime"
+     ],
+     "bytes": 41218,
+     "mesh": {
+      "radius": 7000,
+      "widthSegments": 48,
+      "heightSegments": 32,
+      "vertices": 1617
+     }
+    },
+    "exports": [
+     "createSky"
+    ],
+    "uniforms": [
+     "uDay",
+     "uDayRaw",
+     "uFlash",
+     "uGlowW",
+     "uMoonDir",
+     "uMoonF",
+     "uShow",
+     "uStorm",
+     "uSunDir",
+     "uTime"
+    ],
+    "markers_total": 2,
+    "markers_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "gloww": "1.0",
+     "show": "0",
+     "flash": "0"
+    },
+    "runtime": {
+     "keys": [
+      "createSky"
+     ],
+     "uniforms": {
+      "uGlowW": 1,
+      "uShow": 0,
+      "uFlash": 0
+     },
+     "uniformKeys": [
+      "uDay",
+      "uDayRaw",
+      "uFlash",
+      "uGlowW",
+      "uMoonDir",
+      "uMoonF",
+      "uShow",
+      "uStorm",
+      "uSunDir",
+      "uTime"
+     ]
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m7",
+   "file": "environment.js",
+   "path": ".ultramath/smy2mscs2/m7/out/environment.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m7/out/environment.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m7/out/selftest.mjs) {\"ok\":true,\"module\":\"environment.js R9 v3\",\"checks\":210,\"failures\":[],\"baselineCompared\":true,\"determinismSha256\":\"cf7e0f5a64f581abc276d8168f348096df7"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: Environment"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (1 required, 1 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "23 contract markers present"
+    },
+    "fog_night": {
+     "pass_": true,
+     "detail": "FOG_NIGHT=0.00105 (range 0.00105-0.00125); 1100 m opacity 73.7% (T 26.3%)"
+    },
+    "fog_dusk_unchanged": {
+     "pass_": true,
+     "detail": "FOG_DUSK=0.00175 (R8 0.00175)"
+    },
+    "fog_day_unchanged": {
+     "pass_": true,
+     "detail": "FOG_DAY=0.00280 (R8 0.00280)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: Environment"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "tune={\"fillScale\": 1, \"fogColorMul\": 1, \"fogScale\": 1, \"nightAmb\": 1, \"nightHemi\": 1} flash=0 stateKeys=15"
+    }
+   },
+   "info": {
+    "sha256": "d7772c5f442aeb1a19142bac9b4a53329f900eb2e52921b02a49e97599800ca7",
+    "bytes": 24143,
+    "lines": 378,
+    "selftest": ".ultramath/smy2mscs2/m7/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"ok\":true,\"module\":\"environment.js R9 v3\",\"checks\":210,\"failures\":[],\"baselineCompared\":true,\"determinismSha256\":\"cf7e0f5a64f581abc276d8168f348096df75887ef570665b40896cfe1fa1eafc\",\"targets\":{\"FOG_NIGHT\":0.00105,\"FOG_DUSK\":0.00175,\"FOG_DAY\":0.0028,\"NIGHT_FOG\":[0.028,0.034,0.105],\"NIGHT_FOG_HEX\":\"2F345B\",\"NIGHT_SKY\":[0.07125,0.15375,0.31125],\"FILL_MAGENTA\":0.55,\"FILL_CYAN\":0.42,\"NIGHT_HEMI\":1.95,\"N",
+    "selftest_json": {
+     "ok": true,
+     "module": "environment.js R9 v3",
+     "checks": 210,
+     "failures": [],
+     "baselineCompared": true,
+     "determinismSha256": "cf7e0f5a64f581abc276d8168f348096df75887ef570665b40896cfe1fa1eafc",
+     "targets": {
+      "FOG_NIGHT": 0.00105,
+      "FOG_DUSK": 0.00175,
+      "FOG_DAY": 0.0028,
+      "NIGHT_FOG": [
+       0.028,
+       0.034,
+       0.105
+      ],
+      "NIGHT_FOG_HEX": "2F345B",
+      "NIGHT_SKY": [
+       0.07125,
+       0.15375,
+       0.31125
+      ],
+      "FILL_MAGENTA": 0.55,
+      "FILL_CYAN": 0.42,
+      "NIGHT_HEMI": 1.95,
+      "NIGHT_AMB": 0.44,
+      "FLASH_COOL": [
+       0.78,
+       0.84,
+       1
+      ]
+     },
+     "fogNightFracPct": {
+      "d110": 1.33,
+      "d500": 24.09,
+      "d820": 52.35,
+      "d1100": 73.66
+     },
+     "comparison": [
+      {
+       "dayT": 0.02,
+       "before": {
+        "fogRho": 0.00095,
+        "fogHex": "353A66",
+        "fogLuma": 0.04772,
+        "hemiI": 2.36,
+        "ambI": 0.66,
+        "fillM": 0.95,
+        "fillC": 0.72,
+        "skyHex": "577DAC",
+        "skyLuma": 0.19678
+       },
+       "after": {
+        "fogRho": 0.00105,
+        "fogHex": "2F345B",
+        "fogLuma": 0.03785,
+        "hemiI": 1.95,
+        "ambI": 0.44,
+        "fillM": 0.55,
+        "fillC": 0.42,
+        "skyHex": "4B6D97",
+        "skyLuma": 0.14758
+       }
+      },
+      {
+       "dayT": 0.74,
+       "before": {
+        "fogRho": 0.00175,
+        "fogHex": "C56F84",
+        "fogLuma": 0.25013,
+        "hemiI": 1.4194,
+        "ambI": 0.1719,
+        "fillM": 0.4749,
+        "fillC": 0.3599,
+        "skyHex": "AD8BB2",
+        "skyLuma": 0.30486
+       },
+       "after": {
+        "fogRho": 0.00175,
+        "fogHex": "C56F84",
+        "fogLuma": 0.25013,
+        "hemiI": 1.4194,
+        "ambI": 0.1719,
+        "fillM": 0.2749,
+        "fillC": 0.2099,
+        "skyHex": "AD8BB2",
+        "skyLuma": 0.30486
+       }
+      },
+      {
+       "dayT": 0.75,
+       "before": {
+        "fogRho": 0.001728,
+        "fogHex": "B3697E",
+        "fogLuma": 0.21206,
+        "hemiI": 1.6016,
+        "ambI": 0.2651,
+        "fillM": 0.4546,
+        "fillC": 0.3445,
+        "skyHex": "9F86AF",
+        "skyLuma": 0.27524
+       },
+       "after": {
+        "fogRho": 0.00173,
+        "fogHex": "B3687D",
+        "fogLuma": 0.21,
+        "hemiI": 1.516,
+        "ambI": 0.2192,
+        "fillM": 0.2632,
+        "fillC": 0.201,
+        "skyHex": "9E83AB",
+        "skyLuma": 0.26497
+       }
+      },
+      {
+       "dayT": 0.313,
+       "before": {
+        "fogRho": 0.0028,
+        "fogHex": "C29D87",
+        "fogLuma": 0.3733,
+        "hemiI": 1.53,
+        "ambI": 0.24,
+        "fillM": 0,
+        "fillC": 0,
+        "skyHex": "A0C5E2",
+        "skyLuma": 0.52979
+       },
+       "after": {
+        "fogRho": 0.0028,
+        "fogHex": "C29D87",
+        "fogLuma": 0.3733,
+        "hemiI": 1.53,
+        "ambI": 0.24,
+        "fillM": 0,
+        "fillC": 0,
+        "skyHex": "A0C5E2",
+        "skyLuma": 0.52979
+       }
+      },
+      {
+       "dayT": 0.5,
+       "before": {
+        "fogRho": 0.0028,
+        "fogHex": "C29D87",
+        "fogLuma": 0.3733,
+        "hemiI": 1.53,
+        "ambI": 0.24,
+        "fillM": 0,
+        "fillC": 0,
+        "skyHex": "A0C5E2",
+        "skyLuma": 0.52979
+       },
+       "after": {
+        "fogRho": 0.0028,
+        "fogHex": "C29D87",
+        "fogLuma": 0.3733,
+        "hemiI": 1.53,
+        "ambI": 0.24,
+        "fillM": 0,
+        "fillC": 0,
+        "skyHex": "A0C5E2",
+        "skyLuma": 0.52979
+       }
+      }
+     ]
+    },
+    "exports": [
+     "Environment"
+    ],
+    "uniforms": [
+     "uLight"
+    ],
+    "markers_total": 23,
+    "markers_missing": [],
+    "imports": [
+     "three",
+     "../utils/noise.js"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "fog_night": "0.00105",
+     "fog_dusk": "0.00175",
+     "fog_day": "0.00280"
+    },
+    "runtime": {
+     "keys": [
+      "Environment"
+     ],
+     "tune": {
+      "nightHemi": 1,
+      "nightAmb": 1,
+      "fillScale": 1,
+      "fogScale": 1,
+      "fogColorMul": 1
+     },
+     "stateKeys": [
+      "clock",
+      "dayF",
+      "duskF",
+      "nightF",
+      "stormAmp",
+      "stormEta",
+      "stormF",
+      "stormGust",
+      "stormLoad",
+      "stormPhase",
+      "stormSpeed",
+      "stormWindX",
+      "stormWindZ",
+      "sunDir",
+      "sunShade"
+     ],
+     "staged": true,
+     "flash": 0
+    }
+   },
+   "warnings": [
+    "FOG_NIGHT 0.00105 gives 1100 m opacity 73.7% > 72% (brief parenthetical; the 0.00105-0.00125 range reaches 72% only up to rho=0.001026)"
+   ]
+  },
+  {
+   "member": "m8",
+   "file": "post.js",
+   "path": ".ultramath/smy2mscs2/m8/out/post.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m8/out/post.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m8/out/selftest.mjs) {\"selftest\":\"m8 post.js v3\",\"baseline\":146,\"pass\":182,\"fail\":0,\"verdict\":\"PASS\"}"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: ANA_BLUR_SIGMA,RAIN_LENS,STARBURST_STEP,createPost,cyberAnaThreshold,cyberAnamorphicStrength,cyberChromaticAmount,cyberRainLensAmount,cyberScanAmount,cyberStarburstAmount,cyberStarburstThreshold,cyberToneWeight"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (38 required, 37 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "5 contract markers present"
+    },
+    "blur_sigma": {
+     "pass_": true,
+     "detail": "ANA_BLUR_STEPS sigma=0.0280 frame width (4 taps; target ~0.028)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: ANA_BLUR_SIGMA,RAIN_LENS,STARBURST_STEP,createPost,cyberAnaThreshold,cyberAnamorphicStrength,cyberChromaticAmount,cyberRainLensAmount,cyberScanAmount,cyberStarburstAmount,cyberStarburstThreshold,cyberToneWeight"
+    },
+    "runtime_converged": {
+     "pass_": true,
+     "detail": "cyberAnamorphicStrength=0.4800; cyberAnaThreshold=0.9500; cyberStarburstAmount=0.4200; cyberChromaticAmount=0.0020"
+    }
+   },
+   "info": {
+    "sha256": "2b9e28127e0fa5e8a1bedbd0c7329bc92561e90a20b070dbe9ba57c5d4ca2af1",
+    "bytes": 40884,
+    "lines": 715,
+    "selftest": ".ultramath/smy2mscs2/m8/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"selftest\":\"m8 post.js v3\",\"baseline\":146,\"pass\":182,\"fail\":0,\"verdict\":\"PASS\"}",
+    "selftest_json": {
+     "selftest": "m8 post.js v3",
+     "baseline": 146,
+     "pass": 182,
+     "fail": 0,
+     "verdict": "PASS"
+    },
+    "exports": [
+     "ANA_BLUR_SIGMA",
+     "RAIN_LENS",
+     "STARBURST_STEP",
+     "createPost",
+     "cyberAnaThreshold",
+     "cyberAnamorphicStrength",
+     "cyberChromaticAmount",
+     "cyberRainLensAmount",
+     "cyberScanAmount",
+     "cyberStarburstAmount",
+     "cyberStarburstThreshold",
+     "cyberToneWeight"
+    ],
+    "uniforms": [
+     "uAnaGate",
+     "uAnaStrength",
+     "uAnaThreshold",
+     "uAnaW",
+     "uCA",
+     "uCaAmount",
+     "uCyberAna",
+     "uCyberCA",
+     "uCyberStar",
+     "uCyberTone",
+     "uDirt",
+     "uDirtTex",
+     "uExposure",
+     "uFlash",
+     "uFlashCol",
+     "uGodRay",
+     "uGrade",
+     "uGrain",
+     "uHeat",
+     "uHotspot",
+     "uNight",
+     "uRainLens",
+     "uRainLensW",
+     "uRes",
+     "uScanAmt",
+     "uSlide",
+     "uStarAmt",
+     "uStarStep",
+     "uStarThr",
+     "uStarW",
+     "uStep",
+     "uStorm",
+     "uSunUV",
+     "uTexel",
+     "uThreshold",
+     "uTime",
+     "uVignette"
+    ],
+    "markers_total": 5,
+    "markers_missing": [],
+    "imports": [
+     "three",
+     "three/addons/postprocessing/EffectComposer.js",
+     "three/addons/postprocessing/RenderPass.js",
+     "three/addons/postprocessing/ShaderPass.js",
+     "three/addons/postprocessing/UnrealBloomPass.js",
+     "three/addons/postprocessing/OutputPass.js",
+     "three/addons/postprocessing/Pass.js",
+     "three/addons/shaders/FXAAShader.js",
+     "./depth_ao.js"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "ana_night": null,
+     "ana_thr": "0.95",
+     "blur_sigma": null,
+     "star_night": "0.42",
+     "ca_cap": "0.0020",
+     "rainlens": "uRainLensW"
+    },
+    "runtime": {
+     "keys": [
+      "ANA_BLUR_SIGMA",
+      "RAIN_LENS",
+      "STARBURST_STEP",
+      "createPost",
+      "cyberAnaThreshold",
+      "cyberAnamorphicStrength",
+      "cyberChromaticAmount",
+      "cyberRainLensAmount",
+      "cyberScanAmount",
+      "cyberStarburstAmount",
+      "cyberStarburstThreshold",
+      "cyberToneWeight"
+     ],
+     "curves": {
+      "cyberAnamorphicStrength": 0.48,
+      "cyberAnaThreshold": 0.95,
+      "cyberStarburstAmount": 0.42,
+      "cyberChromaticAmount": 0.002,
+      "cyberToneWeight": 1,
+      "cyberScanAmount": 0.014
+     },
+     "staged": true
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m9",
+   "file": "neon_life.js",
+   "path": ".ultramath/smy2mscs2/m9/out/neon_life.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m9/out/neon_life.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m9/out/selftest.mjs) {\"selftest\":\"neon_life_v3\",\"ok\":true,\"fails\":0,\"checks\":1994}"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: SHADERS,createNeonLife,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (5 required, 7 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "10 contract markers present"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: SHADERS,createNeonLife,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "17 returned keys (R8 baseline 14 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "tune={\"beacon\": 1, \"beam\": 1, \"pillar\": 1, \"traffic\": 1} counts={\"anchors\": 51, \"arcs\": 26, \"beacons\": 54, \"beamTris\": 720, \"beams\": 18, \"candidates\": 7, \"cars\": 384, \"draws\": 4, \"drop"
+    }
+   },
+   "info": {
+    "sha256": "6029df87e19a75d04ad744d025344613bc19ec7badd9e2da0216447b553cb75b",
+    "bytes": 68000,
+    "lines": 1384,
+    "selftest": ".ultramath/smy2mscs2/m9/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"selftest\":\"neon_life_v3\",\"ok\":true,\"fails\":0,\"checks\":1994}",
+    "selftest_json": {
+     "selftest": "neon_life_v3",
+     "ok": true,
+     "fails": 0,
+     "checks": 1994
+    },
+    "exports": [
+     "SHADERS",
+     "createNeonLife",
+     "default"
+    ],
+    "uniforms": [
+     "uCam",
+     "uFocal",
+     "uLevel",
+     "uPR",
+     "uShow",
+     "uShowPhase",
+     "uTime"
+    ],
+    "markers_total": 10,
+    "markers_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "beam_gain": null,
+     "pillar_gain": null,
+     "traffic_gain": null
+    },
+    "runtime": {
+     "keys": [
+      "SHADERS",
+      "createNeonLife",
+      "default"
+     ],
+     "returnKeys": [
+      "anchors",
+      "counts",
+      "dispose",
+      "group",
+      "holo",
+      "lanes",
+      "layout",
+      "materials",
+      "obstacles",
+      "planSource",
+      "resize",
+      "setPixelRatio",
+      "setQuality",
+      "setShow",
+      "show",
+      "tune",
+      "update"
+     ],
+     "tune": {
+      "beam": 1,
+      "pillar": 1,
+      "traffic": 1,
+      "beacon": 1
+     },
+     "counts": {
+      "lanes": 8,
+      "arcs": 26,
+      "cars": 384,
+      "beacons": 54,
+      "beams": 18,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2768,
+      "trafficTris": 768,
+      "beamTris": 720,
+      "pillarTris": 1280,
+      "candidates": 7,
+      "droppedLanes": [],
+      "fallbackLanes": [
+       "rim-halo-2"
+      ],
+      "laneInfo": [
+       {
+        "id": "rim-halo",
+        "R": 250,
+        "y": 62,
+        "speed": 42,
+        "hero": 0.6,
+        "cars": 65,
+        "arcs": 6,
+        "freeFrac": 0.817,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.35779249665883756,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.4049900478554354,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 2.4521875990520328,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 3.4993851502486306,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.546582701445228,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 5.593780252641825,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         }
+        ]
+       },
+       {
+        "id": "ring-292",
+        "R": 292,
+        "y": 140,
+        "speed": 54,
+        "hero": 0.1,
+        "cars": 50,
+        "arcs": 1,
+        "freeFrac": 1,
+        "full": true,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0,
+          "span": 6.283185307179586,
+          "fade": 0
+         }
+        ]
+       },
+       {
+        "id": "ring-385",
+        "R": 385,
+        "y": 138,
+        "speed": 62,
+        "hero": 0.06,
+        "cars": 50,
+        "arcs": 1,
+        "freeFrac": 0.931,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.47123889803846897,
+          "span": 5.846852994181004,
+          "fade": 0.02
+         }
+        ]
+       },
+       {
+        "id": "ring-495",
+        "R": 495,
+        "y": 215,
+        "speed": 72,
+        "hero": 0.04,
+        "cars": 47,
+        "arcs": 3,
+        "freeFrac": 0.779,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.6632251157578453,
+          "span": 0.6719517620178168,
+          "fade": 0.13529109684316962
+         },
+         {
+          "a0": 1.457349925415265,
+          "span": 1.8936822384138474,
+          "fade": 0.048006518234673085
+         },
+         {
+          "a0": 3.979350694547071,
+          "span": 2.33001455141243,
+          "fade": 0.039016533546532055
+         }
+        ]
+       },
+       {
+        "id": "ring-560",
+        "R": 560,
+        "y": 330,
+        "speed": 82,
+        "hero": 0,
+        "cars": 44,
+        "arcs": 6,
+        "freeFrac": 0.479,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.0471975511965976,
+          "span": 0.445058959258554,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.9984019935335071,
+          "span": 0.39269908169872414,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.022983925846929,
+          "span": 0.1832595714594046,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.66002910282486,
+          "span": 0.23561944901923448,
+          "fade": 0.16
+         },
+         {
+          "a0": 5.19235452468313,
+          "span": 0.74176493209759,
+          "fade": 0.10833235622221449
+         },
+         {
+          "a0": 6.03883921190038,
+          "span": 1.0122909661567112,
+          "fade": 0.07938146792145025
+         }
+        ]
+       },
+       {
+        "id": "ring-690",
+        "R": 690,
+        "y": 470,
+        "speed": 92,
+        "hero": 0,
+        "cars": 41,
+        "arcs": 6,
+        "freeFrac": 0.683,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.1431906600562858,
+          "span": 0.3839724354387525,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.9634954084936207,
+          "span": 0.3839724354387525,
+          "fade": 0.16
+         },
+         {
+          "a0": 2.5656340004316642,
+          "span": 1.4224433403753785,
+          "fade": 0.04584884997045798
+         },
+         {
+          "a0": 4.4244096538056255,
+          "span": 0.3141592653589793,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.878195259324151,
+          "span": 0.6806784082777886,
+          "fade": 0.09581234032288012
+         },
+         {
+          "a0": 6.09119908946021,
+          "span": 1.1082840750163994,
+          "fade": 0.05884537437153267
+         }
+        ]
+       },
+       {
+        "id": "ring-760",
+        "R": 760,
+        "y": 560,
+        "speed": 100,
+        "hero": 0,
+        "cars": 39,
+        "arcs": 2,
+        "freeFrac": 0.885,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.9460421159736774,
+          "span": 2.199114857512855,
+          "fade": 0.026924708417801844
+         },
+         {
+          "a0": 4.468042885105484,
+          "span": 3.359758810089084,
+          "fade": 0.02
+         }
+        ]
+       },
+       {
+        "id": "rim-halo-2",
+        "R": 250,
+        "y": 118,
+        "speed": 46,
+        "hero": 0.22,
+        "cars": 48,
+        "arcs": 1,
+        "freeFrac": 1,
+        "full": true,
+        "fallback": true,
+        "arcData": [
+         {
+          "a0": 0,
+          "span": 6.283185307179586,
+          "fade": 0
+         }
+        ]
+       }
+      ],
+      "planSource": "default",
+      "obstacles": 70,
+      "anchors": 51,
+      "dynamicBeacons": 3
+     },
+     "hasSetShow": true
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m10",
+   "file": "megacity.js",
+   "path": ".ultramath/smy2mscs2/m10/out/megacity.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m10/out/megacity.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m10/out/selftest.mjs) SELFTEST OK — 201 passed, 0 failed"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: AD_ANCHOR_TOPS,DEFAULT_PLAN,HOST_ANCHORS,MEGACITY_ASSETS,R7_OCCUPANCY,R8_NOMINAL,SHOW_ANCHORS,SHOW_ASSET,SHOW_MOUNT_TABLE,SHOW_NODE_NAMES,computeRound8Layout,computeShowMounts,createMegacity,faceCentre,r8Occupancy"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (0 required, 0 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "9 contract markers present"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: AD_ANCHOR_TOPS,DEFAULT_PLAN,HOST_ANCHORS,MEGACITY_ASSETS,R7_OCCUPANCY,R8_NOMINAL,SHOW_ANCHORS,SHOW_ASSET,SHOW_MOUNT_TABLE,SHOW_NODE_NAMES,computeRound8Layout,computeShowMounts,createMegacity,faceCentre,r8Occupancy"
+    },
+    "runtime_layout": {
+     "pass_": true,
+     "detail": "layoutHash identical to R8; MEGACITY_ASSETS includes mega_show_arrays"
+    }
+   },
+   "info": {
+    "sha256": "9bdf9767571538ef1d58d859442d89a798ced6bf3210d078df6b23f8bf672ca7",
+    "bytes": 95367,
+    "lines": 1747,
+    "selftest": ".ultramath/smy2mscs2/m10/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "SELFTEST OK — 201 passed, 0 failed",
+    "exports": [
+     "AD_ANCHOR_TOPS",
+     "DEFAULT_PLAN",
+     "HOST_ANCHORS",
+     "MEGACITY_ASSETS",
+     "R7_OCCUPANCY",
+     "R8_NOMINAL",
+     "SHOW_ANCHORS",
+     "SHOW_ASSET",
+     "SHOW_MOUNT_TABLE",
+     "SHOW_NODE_NAMES",
+     "computeRound8Layout",
+     "computeShowMounts",
+     "createMegacity",
+     "faceCentre",
+     "r8Occupancy"
+    ],
+    "uniforms": [],
+    "markers_total": 9,
+    "markers_missing": [],
+    "imports": [
+     "three",
+     "./assets.js"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "show_mounts": "showMounts",
+     "anchors": "anchors"
+    },
+    "runtime": {
+     "keys": [
+      "AD_ANCHOR_TOPS",
+      "DEFAULT_PLAN",
+      "HOST_ANCHORS",
+      "MEGACITY_ASSETS",
+      "R7_OCCUPANCY",
+      "R8_NOMINAL",
+      "SHOW_ANCHORS",
+      "SHOW_ASSET",
+      "SHOW_MOUNT_TABLE",
+      "SHOW_NODE_NAMES",
+      "computeRound8Layout",
+      "computeShowMounts",
+      "createMegacity",
+      "faceCentre",
+      "r8Occupancy"
+     ],
+     "hasShowArraysAsset": true,
+     "layoutHash": "f886802a11e176c86b1bdb72dfdf746822d662594e0bda3d5e7feccd13523c82",
+     "layoutLens": {
+      "rimwall": 6,
+      "rimwallDropped": 6,
+      "skyring": 18,
+      "megablocks": 10,
+      "megablocksSkipped": 2,
+      "flagship": 4,
+      "droppedSkyline": 5,
+      "occupancy": 59,
+      "monuments": 4
+     },
+     "layoutExtraKeys": [],
+     "assets": [
+      "mega_spire",
+      "mega_arcology_a",
+      "mega_arcology_b",
+      "mega_skyline",
+      "mega_maglev",
+      "mega_holo_ads",
+      "mega_airships",
+      "mega_gate",
+      "mega_refinery",
+      "mega_rimwall",
+      "mega_skyring",
+      "mega_pyramid",
+      "mega_stadium",
+      "mega_megablocks",
+      "mega_holotower",
+      "mega_flagship",
+      "mega_arch",
+      "mega_show_arrays"
+     ],
+     "staged": true,
+     "showMountCount": 27,
+     "showMountByNode": {
+      "beam_pod": 18,
+      "ring_emitter": 1,
+      "holo_lens": 2,
+      "laser_mast": 6
+     },
+     "showMountHosts": [
+      "arch",
+      "holotower",
+      "pyramid",
+      "rimwall_03",
+      "rimwall_04",
+      "rimwall_05",
+      "rimwall_08",
+      "rimwall_09",
+      "rimwall_10",
+      "skyring_pier_00",
+      "skyring_pier_02",
+      "skyring_pier_04",
+      "skyring_pier_06",
+      "skyring_pier_08",
+      "skyring_pier_10",
+      "stadium"
+     ],
+     "showMountScales": [
+      0.85,
+      1.05
+     ],
+     "showMountTableRows": 18,
+     "hostAnchorHosts": [
+      "pyramid",
+      "stadium",
+      "holotower",
+      "arch",
+      "rimwall_a",
+      "rimwall_b"
+     ],
+     "showAnchorNodes": [
+      "beam_pod",
+      "ring_emitter",
+      "holo_lens",
+      "laser_mast"
+     ],
+     "showNodeNames": [
+      "beam_pod",
+      "ring_emitter",
+      "holo_lens",
+      "laser_mast"
+     ]
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m11",
+   "file": "sky_holo.js",
+   "path": ".ultramath/smy2mscs2/m11/out/sky_holo.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy2mscs2/m11/out/sky_holo.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy2mscs2/m11/out/selftest.mjs) {\"selftest\":\"sky_holo_v2\",\"ok\":true,\"passed\":374,\"total\":374,\"fails\":0,\"tris\":1506,\"verts\":989,\"digest\":\"68fad2d8d5d53b7e\",\"baselineDigest\":\"e5cea2712"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: SKY_HOLO_BUDGET,SKY_HOLO_POSES,createSkyHolo,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "uniform names present (10 required, 13 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "7 contract markers present"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: SKY_HOLO_BUDGET,SKY_HOLO_POSES,createSkyHolo,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "12 returned keys (R8 baseline 10 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "tune={\"intensity\": 1} counts={\"activeDraws\": 0, \"draws\": 4, \"holograms\": 4, \"level\": 0, \"maxDraws\": 4, \"maxTris\": 1506, \"show\": 0, \"showClock\": 0, \"s"
+    }
+   },
+   "info": {
+    "sha256": "acde7ab05a213f6d38a0aa8ebef51811af185a1330271d69805392cc777bb56f",
+    "bytes": 40223,
+    "lines": 811,
+    "selftest": ".ultramath/smy2mscs2/m11/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"selftest\":\"sky_holo_v2\",\"ok\":true,\"passed\":374,\"total\":374,\"fails\":0,\"tris\":1506,\"verts\":989,\"digest\":\"68fad2d8d5d53b7e\",\"baselineDigest\":\"e5cea27126f206b7\"}",
+    "selftest_json": {
+     "selftest": "sky_holo_v2",
+     "ok": true,
+     "passed": 374,
+     "total": 374,
+     "fails": 0,
+     "tris": 1506,
+     "verts": 989,
+     "digest": "68fad2d8d5d53b7e",
+     "baselineDigest": "e5cea27126f206b7"
+    },
+    "exports": [
+     "SKY_HOLO_BUDGET",
+     "SKY_HOLO_POSES",
+     "createSkyHolo",
+     "default"
+    ],
+    "uniforms": [
+     "uDetail",
+     "uDusk",
+     "uFocal",
+     "uLat",
+     "uLevel",
+     "uLon",
+     "uNight",
+     "uPR",
+     "uShow",
+     "uShowPh",
+     "uShowT",
+     "uStorm",
+     "uTime"
+    ],
+    "markers_total": 7,
+    "markers_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "evidence": {
+     "gain": null,
+     "speed": null
+    },
+    "runtime": {
+     "keys": [
+      "SKY_HOLO_BUDGET",
+      "SKY_HOLO_POSES",
+      "createSkyHolo",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "group",
+      "materials",
+      "poses",
+      "resize",
+      "setPixelRatio",
+      "setQuality",
+      "setShow",
+      "tune",
+      "uniforms",
+      "update"
+     ],
+     "tune": {
+      "intensity": 1
+     },
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 0,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 0,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 0
+     },
+     "hasSetShow": true
+    }
+   },
+   "warnings": []
+  }
+ ],
+ "gates": [
+  {
+   "check": "m12 previews (>=2 png)",
+   "pass_": true,
+   "detail": "16 preview PNG(s) in .ultramath/smy2mscs2/m12/previews: kit_beam_pod_front.png, kit_beam_pod_night.png, kit_beam_pod_threeq.png, kit_holo_lens_front.png, kit_holo_lens_night.png, kit_holo_lens_threeq.png, kit_laser_mast_front.png, kit_laser_mast_night.png"
+  }
+ ],
+ "summary": {
+  "glb_pass": 1,
+  "glb_total": 1,
+  "js_pass": 11,
+  "js_total": 11,
+  "gates_pass": 1,
+  "gates_total": 1,
+  "pass_": 13,
+  "fail": 0,
+  "ok": true
+ }
+}

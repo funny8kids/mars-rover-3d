@@ -1,0 +1,6933 @@
+{
+  "schema": "rsb-qa9/1",
+  "generated_at": "2026-12-25T08:08:42.641Z",
+  "mode": "all",
+  "tag": null,
+  "url": "http://127.0.0.1:5173",
+  "viewport": [
+    1280,
+    720
+  ],
+  "frames": 6,
+  "dt": 0.05,
+  "waitMs": 600,
+  "pinTime": 2,
+  "stormStandoff": -80,
+  "eval": null,
+  "bootEval": null,
+  "chrome": {
+    "version": "HeadlessChrome/159.0.8154.112",
+    "path": ".scratch/chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+    "stderr_tail": "GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\", source: http://127.0.0.1:5173/index.html (0)\n[1225/080759.143834:ERROR:gpu/command_buffer/service/gl_utils.cc:488] [.WebGL-0x341400d5c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\n[1225/080759.146837:INFO:CONSOLE:0] \"[.WebGL-0x341400d5c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)\", source: http://127.0.0.1:5173/index.html (0)\n"
+  },
+  "tree": {
+    "src/main.js": "64cb7fcf8ed10c24",
+    "src/core/dev-api.js": "29b3a2c760148cb3",
+    "src/fx/neon_weather.js": "b4e7e1a1dc28d98b",
+    "src/world/environment.js": "050c20a1a0da1f73",
+    "src/world/sky.js": "0be862ef4ee084c5",
+    "src/fx/post.js": "f825faa5dc8ee7a0",
+    "src/fx/neon_life.js": "5fae15b25fa910f8",
+    "src/fx/sky_holo.js": "fa6341c39beb6c82",
+    "src/world/megacity.js": "063f03c86757305e"
+  },
+  "boot": {
+    "bootWallMs": 3141,
+    "startWallMs": 2498,
+    "totalMs": 5639,
+    "pageBootMs": 5436,
+    "quality": "std",
+    "fpsAfterStart": 52.164840916698594,
+    "rafFreeze": {
+      "ok": true,
+      "frame": 519
+    }
+  },
+  "errors": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "knownConsoleErrors": [
+      {
+        "source": "network",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "url": "http://127.0.0.1:5173/afterglow.png",
+        "ts": 1798186040825
+      }
+    ],
+    "consoleWarnings": [
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043947
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043948
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043949
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043949
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043949
+      },
+      {
+        "source": "other",
+        "text": "The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio",
+        "ts": 1798186043949
+      }
+    ],
+    "netFailures": [
+      {
+        "url": "http://127.0.0.1:5173/afterglow.png",
+        "status": 404,
+        "ts": 1798186040824
+      }
+    ],
+    "knownNetFailures": [
+      {
+        "url": "http://127.0.0.1:5173/afterglow.png",
+        "status": 404,
+        "ts": 1798186040824
+      }
+    ],
+    "crashed": false,
+    "consoleLog": [
+      {
+        "type": "info",
+        "text": "GEOMETRY_PRIMITIVE_REVIEW 304",
+        "ts": 1798186043725
+      },
+      {
+        "type": "info",
+        "text": "MEGACITY 82 450536 ok",
+        "ts": 1798186043894
+      },
+      {
+        "type": "log",
+        "text": "Drone model loaded: 4 rotors, 8 LEDs",
+        "ts": 1798186043911
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "raf-freeze",
+      "status": "pass",
+      "detail": "setAnimationLoop(null) at renderer frame 519"
+    },
+    {
+      "id": "pin-time",
+      "status": "pass",
+      "detail": "sky.setSun time pinned to 2s (sky uTime fixed; <0 disables)"
+    },
+    {
+      "id": "no-uncaught-errors",
+      "status": "pass",
+      "detail": "pageErrors=0 crashed=false"
+    },
+    {
+      "id": "no-js-console-errors",
+      "status": "pass",
+      "detail": "console.error=0 log.error(js)=0 (warnings=28)"
+    },
+    {
+      "id": "network-clean",
+      "status": "warn",
+      "detail": "known R8 404: http://127.0.0.1:5173/afterglow.png (missing decorative splash asset; pre-existing src/afterglow.css)"
+    },
+    {
+      "id": "boot<=60s",
+      "status": "pass",
+      "detail": "menu 3141ms + start 2498ms = 5639ms; state.bootMs=5436; limit 60s"
+    },
+    {
+      "id": "start-ok",
+      "status": "pass",
+      "detail": "started=true final={\"started\":true,\"paused\":false,\"faults\":0,\"fps\":55.45286506062199,\"quality\":\"std\",\"pos\":[-26,1.010000011920929,-33.6]}"
+    },
+    {
+      "id": "update-faults=0",
+      "status": "pass",
+      "detail": "state.faults=0"
+    },
+    {
+      "id": "alive-at-end",
+      "status": "pass",
+      "detail": "{\"started\":true,\"paused\":false,\"faults\":0,\"fps\":55.45286506062199,\"quality\":\"std\",\"pos\":[-26,1.010000011920929,-33.6]}"
+    },
+    {
+      "id": "state-finite@night_start",
+      "status": "pass",
+      "detail": "keys=19"
+    },
+    {
+      "id": "neon-counts@night_start",
+      "status": "pass",
+      "detail": "life/weather/holo finite"
+    },
+    {
+      "id": "renderer-live@night_start",
+      "status": "pass",
+      "detail": "calls/frame=759 tris/frame=2107040 frame=726 pr=1 size=[1280,720] mem={\"geometries\":476,\"textures\":134}"
+    },
+    {
+      "id": "photo-pose@night_start",
+      "status": "pass",
+      "detail": "camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)"
+    },
+    {
+      "id": "night-rain-active@night_start",
+      "status": "pass",
+      "detail": "rain uLevel: on=true uLevel=1 vis=true drops=1320 splashes=null activeDraws=3"
+    },
+    {
+      "id": "nightF@night_start",
+      "status": "pass",
+      "detail": "nightF=1 duskF=0 dayF=0"
+    },
+    {
+      "id": "state-finite@day_start",
+      "status": "pass",
+      "detail": "keys=19"
+    },
+    {
+      "id": "neon-counts@day_start",
+      "status": "pass",
+      "detail": "life/weather/holo finite"
+    },
+    {
+      "id": "renderer-live@day_start",
+      "status": "pass",
+      "detail": "calls/frame=723 tris/frame=2044566 frame=933 pr=1 size=[1280,720] mem={\"geometries\":476,\"textures\":134}"
+    },
+    {
+      "id": "photo-pose@day_start",
+      "status": "pass",
+      "detail": "camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)"
+    },
+    {
+      "id": "day-state",
+      "status": "pass",
+      "detail": "dayF=1 nightF=0 duskF=0"
+    },
+    {
+      "id": "day-rain-off",
+      "status": "pass",
+      "detail": "rain uLevel: on=false uLevel=0 vis=false drops=1320"
+    },
+    {
+      "id": "day-no-thunder",
+      "status": "skip",
+      "detail": "R8 tree: no sky.uFlash / env.flash yet"
+    },
+    {
+      "id": "day-no-show",
+      "status": "skip",
+      "detail": "R8 tree: no sky.uShow / nightShow yet"
+    },
+    {
+      "id": "state-finite@dusk_start",
+      "status": "pass",
+      "detail": "keys=19"
+    },
+    {
+      "id": "neon-counts@dusk_start",
+      "status": "pass",
+      "detail": "life/weather/holo finite"
+    },
+    {
+      "id": "renderer-live@dusk_start",
+      "status": "pass",
+      "detail": "calls/frame=766 tris/frame=2222648 frame=1140 pr=1 size=[1280,720] mem={\"geometries\":476,\"textures\":134}"
+    },
+    {
+      "id": "photo-pose@dusk_start",
+      "status": "pass",
+      "detail": "camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)"
+    },
+    {
+      "id": "dusk-state",
+      "status": "pass",
+      "detail": "duskF=0.9997040078435862 nightF=0 dayF=0.14900311310052125"
+    },
+    {
+      "id": "dusk-rain-active",
+      "status": "pass",
+      "detail": "rain uLevel: on=true uLevel=0.799763206274869 vis=true drops=1320"
+    },
+    {
+      "id": "state-finite@night_hub",
+      "status": "pass",
+      "detail": "keys=19"
+    },
+    {
+      "id": "neon-counts@night_hub",
+      "status": "pass",
+      "detail": "life/weather/holo finite"
+    },
+    {
+      "id": "renderer-live@night_hub",
+      "status": "pass",
+      "detail": "calls/frame=995 tris/frame=2517427 frame=1347 pr=1 size=[1280,720] mem={\"geometries\":627,\"textures\":204}"
+    },
+    {
+      "id": "photo-pose@night_hub",
+      "status": "pass",
+      "detail": "camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)"
+    },
+    {
+      "id": "night-rain-active@night_hub",
+      "status": "pass",
+      "detail": "rain uLevel: on=true uLevel=1 vis=true drops=1320 splashes=null activeDraws=3"
+    },
+    {
+      "id": "nightF@night_hub",
+      "status": "pass",
+      "detail": "nightF=1 duskF=0 dayF=0"
+    },
+    {
+      "id": "state-finite@storm_start",
+      "status": "pass",
+      "detail": "keys=19"
+    },
+    {
+      "id": "neon-counts@storm_start",
+      "status": "pass",
+      "detail": "life/weather/holo finite"
+    },
+    {
+      "id": "renderer-live@storm_start",
+      "status": "pass",
+      "detail": "calls/frame=750 tris/frame=2099316 frame=1554 pr=1 size=[1280,720] mem={\"geometries\":628,\"textures\":204}"
+    },
+    {
+      "id": "photo-pose@storm_start",
+      "status": "pass",
+      "detail": "camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)"
+    },
+    {
+      "id": "night-rain-active@storm_start",
+      "status": "pass",
+      "detail": "rain uLevel: on=true uLevel=0.43388605453814844 vis=true drops=1320 splashes=null activeDraws=3"
+    },
+    {
+      "id": "nightF@storm_start",
+      "status": "pass",
+      "detail": "nightF=1 duskF=0 dayF=0"
+    },
+    {
+      "id": "storm-state",
+      "status": "pass",
+      "detail": "stormF=0.9435232424364193 phase=front"
+    },
+    {
+      "id": "storm-rain-active",
+      "status": "pass",
+      "detail": "rain uLevel: on=true uLevel=0.43388605453814844 vis=true drops=1320"
+    }
+  ],
+  "counts": {
+    "pass": 40,
+    "fail": 0,
+    "skip": 2,
+    "warn": 1
+  },
+  "ok": true,
+  "r9": false,
+  "shots": [
+    {
+      "id": "night_start",
+      "desc": "night · start view (−22,−33.6)→−X (m13 standard)",
+      "day": 0.02,
+      "file": "previews/night_start.png",
+      "bytes": 969213,
+      "sha256_16": "21e8f38132286028",
+      "ms": 33072,
+      "framesMs": 2984,
+      "framesDone": 7,
+      "camDist": 8.3,
+      "capMs": 29285,
+      "capBands": [
+        {
+          "y0": 0,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 120,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 240,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 360,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 480,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 600,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        }
+      ],
+      "msPerFrame": 426,
+      "steps": [
+        {
+          "setDay": 0.02,
+          "ok": true
+        },
+        {
+          "warp": [
+            -22,
+            -33.6,
+            78,
+            -33.6,
+            4
+          ],
+          "ok": true
+        },
+        {
+          "photo": true,
+          "ok": true
+        },
+        {
+          "photoPose": [
+            -18.19,
+            3.64,
+            -33.6
+          ],
+          "ok": true
+        },
+        {
+          "envProbe": 0,
+          "ok": true
+        }
+      ],
+      "evalErrors": [],
+      "probe": {
+        "t": 9516,
+        "href": "http://127.0.0.1:5173/index.html",
+        "state": {
+          "started": true,
+          "paused": false,
+          "bootMs": 5436,
+          "pos": [
+            -26,
+            1.010000011920929,
+            -33.6
+          ],
+          "speed": 0,
+          "yaw": 1.5707963267948966,
+          "fps": 55.45286506062199,
+          "mission": 0,
+          "launch": "idle",
+          "launchY": 0,
+          "samples": 0,
+          "leak": false,
+          "quality": "std",
+          "battery": 0.9994484199999867,
+          "gridOnline": 0,
+          "gridDead": false,
+          "faults": 0,
+          "rescue": "",
+          "rescueEvents": 0
+        },
+        "stateBad": [],
+        "env": {
+          "state": {
+            "dayF": 0,
+            "nightF": 1,
+            "duskF": 0,
+            "stormF": 0,
+            "clock": "00:28",
+            "stormPhase": "calm",
+            "stormAmp": 0,
+            "stormGust": 0,
+            "stormLoad": 0,
+            "sunShade": 0
+          },
+          "stateKeys": 15,
+          "fog": {
+            "density": 0.00095,
+            "color": [
+              0.03500000000000003,
+              0.04299999999999998,
+              0.132
+            ]
+          },
+          "tune": null,
+          "flash": null,
+          "hasUpdate": true
+        },
+        "neon": {
+          "keys": [
+            "life",
+            "weather",
+            "holo"
+          ],
+          "nulls": [],
+          "bad": [],
+          "counts": {
+            "life": {
+              "lanes": 8,
+              "arcs": 20,
+              "cars": 264,
+              "beacons": 37,
+              "beams": 14,
+              "pillars": 1,
+              "draws": 4,
+              "tris": 2368,
+              "trafficTris": 528,
+              "beamTris": 560,
+              "pillarTris": 1280,
+              "candidates": 7,
+              "droppedLanes": [],
+              "fallbackLanes": [
+                "rim-halo-2"
+              ],
+              "laneInfo": [
+                {
+                  "id": "rim-halo",
+                  "R": 250,
+                  "y": 62,
+                  "speed": 42,
+                  "hero": 0.6,
+                  "cars": 43,
+                  "arcs": 3,
+                  "freeFrac": 0.908,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.35779249665883756,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 2.4521875990520328,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 4.546582701445228,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-292",
+                  "R": 292,
+                  "y": 140,
+                  "speed": 54,
+                  "hero": 0.1,
+                  "cars": 35,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-385",
+                  "R": 385,
+                  "y": 138,
+                  "speed": 62,
+                  "hero": 0.06,
+                  "cars": 34,
+                  "arcs": 1,
+                  "freeFrac": 0.931,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.47123889803846897,
+                      "span": 5.846852994181004,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-495",
+                  "R": 495,
+                  "y": 215,
+                  "speed": 72,
+                  "hero": 0.04,
+                  "cars": 32,
+                  "arcs": 3,
+                  "freeFrac": 0.779,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.6632251157578453,
+                      "span": 0.6719517620178168,
+                      "fade": 0.13529109684316962
+                    },
+                    {
+                      "a0": 1.457349925415265,
+                      "span": 1.8936822384138474,
+                      "fade": 0.048006518234673085
+                    },
+                    {
+                      "a0": 3.979350694547071,
+                      "span": 2.33001455141243,
+                      "fade": 0.039016533546532055
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-560",
+                  "R": 560,
+                  "y": 330,
+                  "speed": 82,
+                  "hero": 0,
+                  "cars": 31,
+                  "arcs": 4,
+                  "freeFrac": 0.574,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9984019935335071,
+                      "span": 0.39269908169872414,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.022983925846929,
+                      "span": 0.20943951023931953,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.6687557490848315,
+                      "span": 1.265363707695889,
+                      "fade": 0.0635051743371602
+                    },
+                    {
+                      "a0": 6.03883921190038,
+                      "span": 1.736602605734358,
+                      "fade": 0.046272614466775025
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-690",
+                  "R": 690,
+                  "y": 470,
+                  "speed": 92,
+                  "hero": 0,
+                  "cars": 29,
+                  "arcs": 5,
+                  "freeFrac": 0.726,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9634954084936207,
+                      "span": 0.3839724354387525,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 2.5656340004316642,
+                      "span": 1.4486232791552935,
+                      "fade": 0.045020256296293075
+                    },
+                    {
+                      "a0": 4.4244096538056255,
+                      "span": 0.3403392041388943,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.886921905584122,
+                      "span": 0.6719517620178168,
+                      "fade": 0.0970566564309695
+                    },
+                    {
+                      "a0": 6.09119908946021,
+                      "span": 1.7191493132144147,
+                      "fade": 0.037935850483170816
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-760",
+                  "R": 760,
+                  "y": 560,
+                  "speed": 100,
+                  "hero": 0,
+                  "cars": 27,
+                  "arcs": 2,
+                  "freeFrac": 0.885,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9460421159736774,
+                      "span": 2.199114857512855,
+                      "fade": 0.026924708417801844
+                    },
+                    {
+                      "a0": 4.468042885105484,
+                      "span": 3.359758810089084,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "rim-halo-2",
+                  "R": 250,
+                  "y": 118,
+                  "speed": 46,
+                  "hero": 0.22,
+                  "cars": 33,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": true,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                }
+              ],
+              "planSource": "plan",
+              "obstacles": 58,
+              "anchors": 34,
+              "dynamicBeacons": 3
+            },
+            "weather": {
+              "density": 0.55,
+              "rainDrops": 1320,
+              "emberMotes": 286,
+              "mistPlanes": 3,
+              "mistActive": 2,
+              "maxRainDrops": 2400,
+              "maxEmberMotes": 520,
+              "tris": 2644,
+              "draws": 3,
+              "activeDraws": 3,
+              "maxTris": 4806,
+              "maxDraws": 3,
+              "rainRadius": 90,
+              "rainHeight": 110,
+              "emberRadius": 48,
+              "emberHeight": 26,
+              "rainBoundingTris": 4800,
+              "mistTris": 6
+            },
+            "holo": {
+              "holograms": 4,
+              "draws": 4,
+              "activeDraws": 4,
+              "tris": 1506,
+              "trisHalo": 192,
+              "trisSphere": 1216,
+              "trisBanner": 2,
+              "trisRune": 96,
+              "verts": 989,
+              "maxTris": 1506,
+              "maxDraws": 4,
+              "level": 1
+            }
+          }
+        },
+        "sky": {
+          "hasMat": true,
+          "uniforms": {
+            "uSunDir": true,
+            "uDay": true,
+            "uDayRaw": true,
+            "uStorm": true,
+            "uTime": true,
+            "uMoonDir": true,
+            "uMoonF": true,
+            "uGlowW": false,
+            "uShow": false,
+            "uFlash": false
+          },
+          "values": {
+            "uGlowW": null,
+            "uShow": null,
+            "uFlash": null,
+            "uDay": 0,
+            "uDayRaw": 0,
+            "uStorm": 0,
+            "uTime": 2,
+            "uMoonF": 1
+          }
+        },
+        "post": {
+          "hasFinal": true,
+          "uniforms": {
+            "uCyberAna": 0,
+            "uAnaStrength": 0.8,
+            "uStarAmt": 0.62,
+            "uStarW": null,
+            "uAnaW": null,
+            "uRainLensW": null,
+            "uNight": 1,
+            "uStorm": 0,
+            "uFlash": 0,
+            "uTime": 0.675600000023842,
+            "uCA": 0,
+            "uRes": {
+              "x": 1280,
+              "y": 720
+            }
+          },
+          "bloom": {
+            "strength": 0.24,
+            "threshold": 0.45
+          },
+          "hasComposer": true
+        },
+        "renderer": {
+          "calls": 759,
+          "triangles": 2107040,
+          "points": 4398,
+          "lines": 0,
+          "censusFrames": 7,
+          "frame": 726,
+          "pixelRatio": 1,
+          "size": [
+            1280,
+            720
+          ],
+          "memory": {
+            "geometries": 476,
+            "textures": 134
+          },
+          "via": "post.composer.renderer"
+        },
+        "life": null,
+        "holo": null,
+        "megacity": {
+          "keys": [
+            "stats",
+            "missing"
+          ],
+          "instances": 123,
+          "draws": 82,
+          "tris": 450536,
+          "missing": [],
+          "statsShowArrays": null,
+          "hasShowMounts": false,
+          "showMounts": null,
+          "hasAnchors": false,
+          "anchors": null,
+          "materialGroups": null
+        },
+        "handles": {},
+        "apiKeys": [
+          "filmAudio",
+          "startNight",
+          "show",
+          "audio",
+          "audioIn",
+          "audioCtx"
+        ],
+        "sceneNames": [],
+        "sceneMeshTotal": 2074,
+        "shaderCensus": {
+          "total": 42,
+          "hits": [
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.062,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "Work light spill",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "rim-veil",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uNight",
+                "uDusk",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "RD-06 • tread impressions",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-rain",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-embers",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-mist",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-traffic",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonTraffic",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-beacons",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonBeacons",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-searchlights",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSearchlights",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-sky-pillar",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSkyPillar",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-ascension-halo",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloHalo",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-sphere",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloSphere",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-banner",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloBanner",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-rune",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloRune",
+              "matType": "ShaderMaterial"
+            }
+          ]
+        },
+        "rain": {
+          "name": "neon-rain",
+          "type": "Mesh",
+          "visible": true,
+          "parentVisible": true,
+          "keys": [
+            "uWind",
+            "uLevel",
+            "uNight",
+            "uDusk",
+            "uDay",
+            "uStorm",
+            "uTime"
+          ],
+          "uLevel": 1,
+          "uNight": 1,
+          "uStorm": 0,
+          "uShow": null,
+          "matName": "",
+          "matType": "ShaderMaterial"
+        },
+        "wetShaders": [],
+        "splashShaders": [],
+        "showShaders": [],
+        "markers": {
+          "envTune": false,
+          "envFlash": false,
+          "skyGlowW": false,
+          "skyShow": false,
+          "skyFlash": false,
+          "postAnaW": false,
+          "postStarW": false,
+          "postRainLensW": false,
+          "weatherSplashes": false,
+          "lifeSetShow": false,
+          "holoSetShow": false,
+          "mcShowMounts": false,
+          "mcAnchors": false,
+          "mcMaterialGroups": false
+        },
+        "r9core": false,
+        "r9": false
+      },
+      "stats": {
+        "file": "night_start.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 969213,
+        "sha256_16": "21e8f38132286028",
+        "lum_mean": 110.63,
+        "lum_median": 100.32,
+        "lum_p5": 62.84,
+        "lum_p95": 187.25,
+        "lum_p99": 234.86,
+        "clip_pct": 1.637,
+        "clip255_pct": 0.612,
+        "dark_pct": 0,
+        "band_top": 128.96,
+        "band_mid": 113.38,
+        "band_bottom": 89.53,
+        "sat_mean": 0.464,
+        "cyan_pct": 1.181,
+        "magenta_pct": 6.474,
+        "amber_pct": 0.075,
+        "bright_pct": 6.373,
+        "bar_pct": 3.257,
+        "bar_rows": 73
+      },
+      "shotError": null
+    },
+    {
+      "id": "day_start",
+      "desc": "day noon (dayT 0.5) · start view",
+      "day": 0.5,
+      "file": "previews/day_start.png",
+      "bytes": 946240,
+      "sha256_16": "901a5b8eb5c54ee7",
+      "ms": 9778,
+      "framesMs": 68,
+      "framesDone": 7,
+      "camDist": 8.3,
+      "capMs": 8920,
+      "capBands": [
+        {
+          "y0": 0,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 120,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 240,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 360,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 480,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 600,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        }
+      ],
+      "msPerFrame": 10,
+      "steps": [
+        {
+          "setDay": 0.5,
+          "ok": true
+        },
+        {
+          "warp": [
+            -22,
+            -33.6,
+            78,
+            -33.6,
+            4
+          ],
+          "ok": true
+        },
+        {
+          "photo": true,
+          "ok": true
+        },
+        {
+          "photoPose": [
+            -18.19,
+            3.64,
+            -33.6
+          ],
+          "ok": true
+        },
+        {
+          "envProbe": 0,
+          "ok": true
+        }
+      ],
+      "evalErrors": [],
+      "probe": {
+        "t": 39661,
+        "href": "http://127.0.0.1:5173/index.html",
+        "state": {
+          "started": true,
+          "paused": false,
+          "bootMs": 5436,
+          "pos": [
+            -26,
+            1.010000011920929,
+            -33.6
+          ],
+          "speed": 0,
+          "yaw": 1.5707963267948966,
+          "fps": 55.45286506062199,
+          "mission": 0,
+          "launch": "idle",
+          "launchY": 0,
+          "samples": 0,
+          "leak": false,
+          "quality": "std",
+          "battery": 0.9992259199999869,
+          "gridOnline": 0,
+          "gridDead": false,
+          "faults": 0,
+          "rescue": "",
+          "rescueEvents": 0
+        },
+        "stateBad": [],
+        "env": {
+          "state": {
+            "dayF": 1,
+            "nightF": 0,
+            "duskF": 0,
+            "stormF": 0,
+            "clock": "12:00",
+            "stormPhase": "calm",
+            "stormAmp": 0,
+            "stormGust": 0,
+            "stormLoad": 0,
+            "sunShade": 0
+          },
+          "stateKeys": 15,
+          "fog": {
+            "density": 0.0028,
+            "color": [
+              0.54,
+              0.337,
+              0.242
+            ]
+          },
+          "tune": null,
+          "flash": null,
+          "hasUpdate": true
+        },
+        "neon": {
+          "keys": [
+            "life",
+            "weather",
+            "holo"
+          ],
+          "nulls": [],
+          "bad": [],
+          "counts": {
+            "life": {
+              "lanes": 8,
+              "arcs": 20,
+              "cars": 264,
+              "beacons": 37,
+              "beams": 14,
+              "pillars": 1,
+              "draws": 4,
+              "tris": 2368,
+              "trafficTris": 528,
+              "beamTris": 560,
+              "pillarTris": 1280,
+              "candidates": 7,
+              "droppedLanes": [],
+              "fallbackLanes": [
+                "rim-halo-2"
+              ],
+              "laneInfo": [
+                {
+                  "id": "rim-halo",
+                  "R": 250,
+                  "y": 62,
+                  "speed": 42,
+                  "hero": 0.6,
+                  "cars": 43,
+                  "arcs": 3,
+                  "freeFrac": 0.908,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.35779249665883756,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 2.4521875990520328,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 4.546582701445228,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-292",
+                  "R": 292,
+                  "y": 140,
+                  "speed": 54,
+                  "hero": 0.1,
+                  "cars": 35,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-385",
+                  "R": 385,
+                  "y": 138,
+                  "speed": 62,
+                  "hero": 0.06,
+                  "cars": 34,
+                  "arcs": 1,
+                  "freeFrac": 0.931,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.47123889803846897,
+                      "span": 5.846852994181004,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-495",
+                  "R": 495,
+                  "y": 215,
+                  "speed": 72,
+                  "hero": 0.04,
+                  "cars": 32,
+                  "arcs": 3,
+                  "freeFrac": 0.779,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.6632251157578453,
+                      "span": 0.6719517620178168,
+                      "fade": 0.13529109684316962
+                    },
+                    {
+                      "a0": 1.457349925415265,
+                      "span": 1.8936822384138474,
+                      "fade": 0.048006518234673085
+                    },
+                    {
+                      "a0": 3.979350694547071,
+                      "span": 2.33001455141243,
+                      "fade": 0.039016533546532055
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-560",
+                  "R": 560,
+                  "y": 330,
+                  "speed": 82,
+                  "hero": 0,
+                  "cars": 31,
+                  "arcs": 4,
+                  "freeFrac": 0.574,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9984019935335071,
+                      "span": 0.39269908169872414,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.022983925846929,
+                      "span": 0.20943951023931953,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.6687557490848315,
+                      "span": 1.265363707695889,
+                      "fade": 0.0635051743371602
+                    },
+                    {
+                      "a0": 6.03883921190038,
+                      "span": 1.736602605734358,
+                      "fade": 0.046272614466775025
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-690",
+                  "R": 690,
+                  "y": 470,
+                  "speed": 92,
+                  "hero": 0,
+                  "cars": 29,
+                  "arcs": 5,
+                  "freeFrac": 0.726,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9634954084936207,
+                      "span": 0.3839724354387525,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 2.5656340004316642,
+                      "span": 1.4486232791552935,
+                      "fade": 0.045020256296293075
+                    },
+                    {
+                      "a0": 4.4244096538056255,
+                      "span": 0.3403392041388943,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.886921905584122,
+                      "span": 0.6719517620178168,
+                      "fade": 0.0970566564309695
+                    },
+                    {
+                      "a0": 6.09119908946021,
+                      "span": 1.7191493132144147,
+                      "fade": 0.037935850483170816
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-760",
+                  "R": 760,
+                  "y": 560,
+                  "speed": 100,
+                  "hero": 0,
+                  "cars": 27,
+                  "arcs": 2,
+                  "freeFrac": 0.885,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9460421159736774,
+                      "span": 2.199114857512855,
+                      "fade": 0.026924708417801844
+                    },
+                    {
+                      "a0": 4.468042885105484,
+                      "span": 3.359758810089084,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "rim-halo-2",
+                  "R": 250,
+                  "y": 118,
+                  "speed": 46,
+                  "hero": 0.22,
+                  "cars": 33,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": true,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                }
+              ],
+              "planSource": "plan",
+              "obstacles": 58,
+              "anchors": 34,
+              "dynamicBeacons": 3
+            },
+            "weather": {
+              "density": 0.55,
+              "rainDrops": 1320,
+              "emberMotes": 286,
+              "mistPlanes": 3,
+              "mistActive": 2,
+              "maxRainDrops": 2400,
+              "maxEmberMotes": 520,
+              "tris": 2644,
+              "draws": 3,
+              "activeDraws": 1,
+              "maxTris": 4806,
+              "maxDraws": 3,
+              "rainRadius": 90,
+              "rainHeight": 110,
+              "emberRadius": 48,
+              "emberHeight": 26,
+              "rainBoundingTris": 4800,
+              "mistTris": 6
+            },
+            "holo": {
+              "holograms": 4,
+              "draws": 4,
+              "activeDraws": 0,
+              "tris": 1506,
+              "trisHalo": 192,
+              "trisSphere": 1216,
+              "trisBanner": 2,
+              "trisRune": 96,
+              "verts": 989,
+              "maxTris": 1506,
+              "maxDraws": 4,
+              "level": 0
+            }
+          }
+        },
+        "sky": {
+          "hasMat": true,
+          "uniforms": {
+            "uSunDir": true,
+            "uDay": true,
+            "uDayRaw": true,
+            "uStorm": true,
+            "uTime": true,
+            "uMoonDir": true,
+            "uMoonF": true,
+            "uGlowW": false,
+            "uShow": false,
+            "uFlash": false
+          },
+          "values": {
+            "uGlowW": null,
+            "uShow": null,
+            "uFlash": null,
+            "uDay": 1,
+            "uDayRaw": 1,
+            "uStorm": 0,
+            "uTime": 2,
+            "uMoonF": 0
+          }
+        },
+        "post": {
+          "hasFinal": true,
+          "uniforms": {
+            "uCyberAna": 0,
+            "uAnaStrength": 0.1,
+            "uStarAmt": 0,
+            "uStarW": null,
+            "uAnaW": null,
+            "uRainLensW": null,
+            "uNight": 0,
+            "uStorm": 0,
+            "uFlash": 0,
+            "uTime": 1.0256000000238423,
+            "uCA": 0,
+            "uRes": {
+              "x": 1280,
+              "y": 720
+            }
+          },
+          "bloom": {
+            "strength": 0.4,
+            "threshold": 6
+          },
+          "hasComposer": true
+        },
+        "renderer": {
+          "calls": 723,
+          "triangles": 2044566,
+          "points": 4391,
+          "lines": 0,
+          "censusFrames": 7,
+          "frame": 933,
+          "pixelRatio": 1,
+          "size": [
+            1280,
+            720
+          ],
+          "memory": {
+            "geometries": 476,
+            "textures": 134
+          },
+          "via": "post.composer.renderer"
+        },
+        "life": null,
+        "holo": null,
+        "megacity": {
+          "keys": [
+            "stats",
+            "missing"
+          ],
+          "instances": 123,
+          "draws": 82,
+          "tris": 450536,
+          "missing": [],
+          "statsShowArrays": null,
+          "hasShowMounts": false,
+          "showMounts": null,
+          "hasAnchors": false,
+          "anchors": null,
+          "materialGroups": null
+        },
+        "handles": {},
+        "apiKeys": [
+          "filmAudio",
+          "startNight",
+          "show",
+          "audio",
+          "audioIn",
+          "audioCtx"
+        ],
+        "sceneNames": [],
+        "sceneMeshTotal": 2074,
+        "shaderCensus": {
+          "total": 42,
+          "hits": [
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.012,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "Work light spill",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "rim-veil",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uNight",
+                "uDusk",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "RD-06 • tread impressions",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-rain",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-embers",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.035,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-mist",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-traffic",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.07,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonTraffic",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-beacons",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.12,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonBeacons",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-searchlights",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSearchlights",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-sky-pillar",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.06,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSkyPillar",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-ascension-halo",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloHalo",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-sphere",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloSphere",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-banner",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloBanner",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-rune",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloRune",
+              "matType": "ShaderMaterial"
+            }
+          ]
+        },
+        "rain": {
+          "name": "neon-rain",
+          "type": "Mesh",
+          "visible": false,
+          "parentVisible": true,
+          "keys": [
+            "uWind",
+            "uLevel",
+            "uNight",
+            "uDusk",
+            "uDay",
+            "uStorm",
+            "uTime"
+          ],
+          "uLevel": 0,
+          "uNight": 0,
+          "uStorm": 0,
+          "uShow": null,
+          "matName": "",
+          "matType": "ShaderMaterial"
+        },
+        "wetShaders": [],
+        "splashShaders": [],
+        "showShaders": [],
+        "markers": {
+          "envTune": false,
+          "envFlash": false,
+          "skyGlowW": false,
+          "skyShow": false,
+          "skyFlash": false,
+          "postAnaW": false,
+          "postStarW": false,
+          "postRainLensW": false,
+          "weatherSplashes": false,
+          "lifeSetShow": false,
+          "holoSetShow": false,
+          "mcShowMounts": false,
+          "mcAnchors": false,
+          "mcMaterialGroups": false
+        },
+        "r9core": false,
+        "r9": false
+      },
+      "stats": {
+        "file": "day_start.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 946240,
+        "sha256_16": "901a5b8eb5c54ee7",
+        "lum_mean": 128.43,
+        "lum_median": 133.04,
+        "lum_p5": 50.73,
+        "lum_p95": 188.41,
+        "lum_p99": 216.76,
+        "clip_pct": 0.44,
+        "clip255_pct": 0.339,
+        "dark_pct": 0.235,
+        "band_top": 128.41,
+        "band_mid": 127.98,
+        "band_bottom": 128.9,
+        "sat_mean": 0.329,
+        "cyan_pct": 0.021,
+        "magenta_pct": 0.439,
+        "amber_pct": 24.623,
+        "bright_pct": 7.245,
+        "bar_pct": 4.657,
+        "bar_rows": 117
+      },
+      "shotError": null
+    },
+    {
+      "id": "dusk_start",
+      "desc": "dusk (dayT 0.74) · start view",
+      "day": 0.74,
+      "file": "previews/dusk_start.png",
+      "bytes": 918909,
+      "sha256_16": "33e00480425a4bd9",
+      "ms": 9724,
+      "framesMs": 63,
+      "framesDone": 7,
+      "camDist": 8.3,
+      "capMs": 8882,
+      "capBands": [
+        {
+          "y0": 0,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 120,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 240,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 360,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 480,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 600,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        }
+      ],
+      "msPerFrame": 9,
+      "steps": [
+        {
+          "setDay": 0.74,
+          "ok": true
+        },
+        {
+          "warp": [
+            -22,
+            -33.6,
+            78,
+            -33.6,
+            4
+          ],
+          "ok": true
+        },
+        {
+          "photo": true,
+          "ok": true
+        },
+        {
+          "photoPose": [
+            -18.19,
+            3.64,
+            -33.6
+          ],
+          "ok": true
+        },
+        {
+          "envProbe": 0,
+          "ok": true
+        }
+      ],
+      "evalErrors": [],
+      "probe": {
+        "t": 49424,
+        "href": "http://127.0.0.1:5173/index.html",
+        "state": {
+          "started": true,
+          "paused": false,
+          "bootMs": 5436,
+          "pos": [
+            -26,
+            1.010000011920929,
+            -33.6
+          ],
+          "speed": 0,
+          "yaw": 1.5707963267948966,
+          "fps": 55.45286506062199,
+          "mission": 0,
+          "launch": "idle",
+          "launchY": 0,
+          "samples": 0,
+          "leak": false,
+          "quality": "std",
+          "battery": 0.9990334199999872,
+          "gridOnline": 0,
+          "gridDead": false,
+          "faults": 0,
+          "rescue": "",
+          "rescueEvents": 0
+        },
+        "stateBad": [],
+        "env": {
+          "state": {
+            "dayF": 0.14900311310052125,
+            "nightF": 0,
+            "duskF": 0.9997040078435862,
+            "stormF": 0,
+            "clock": "17:45",
+            "stormPhase": "calm",
+            "stormAmp": 0,
+            "stormGust": 0,
+            "stormLoad": 0,
+            "sunShade": 0
+          },
+          "stateKeys": 15,
+          "fog": {
+            "density": 0.0017498991027628792,
+            "color": [
+              0.5599940801568718,
+              0.16005239061168525,
+              0.23000355190587699
+            ]
+          },
+          "tune": null,
+          "flash": null,
+          "hasUpdate": true
+        },
+        "neon": {
+          "keys": [
+            "life",
+            "weather",
+            "holo"
+          ],
+          "nulls": [],
+          "bad": [],
+          "counts": {
+            "life": {
+              "lanes": 8,
+              "arcs": 20,
+              "cars": 264,
+              "beacons": 37,
+              "beams": 14,
+              "pillars": 1,
+              "draws": 4,
+              "tris": 2368,
+              "trafficTris": 528,
+              "beamTris": 560,
+              "pillarTris": 1280,
+              "candidates": 7,
+              "droppedLanes": [],
+              "fallbackLanes": [
+                "rim-halo-2"
+              ],
+              "laneInfo": [
+                {
+                  "id": "rim-halo",
+                  "R": 250,
+                  "y": 62,
+                  "speed": 42,
+                  "hero": 0.6,
+                  "cars": 43,
+                  "arcs": 3,
+                  "freeFrac": 0.908,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.35779249665883756,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 2.4521875990520328,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 4.546582701445228,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-292",
+                  "R": 292,
+                  "y": 140,
+                  "speed": 54,
+                  "hero": 0.1,
+                  "cars": 35,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-385",
+                  "R": 385,
+                  "y": 138,
+                  "speed": 62,
+                  "hero": 0.06,
+                  "cars": 34,
+                  "arcs": 1,
+                  "freeFrac": 0.931,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.47123889803846897,
+                      "span": 5.846852994181004,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-495",
+                  "R": 495,
+                  "y": 215,
+                  "speed": 72,
+                  "hero": 0.04,
+                  "cars": 32,
+                  "arcs": 3,
+                  "freeFrac": 0.779,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.6632251157578453,
+                      "span": 0.6719517620178168,
+                      "fade": 0.13529109684316962
+                    },
+                    {
+                      "a0": 1.457349925415265,
+                      "span": 1.8936822384138474,
+                      "fade": 0.048006518234673085
+                    },
+                    {
+                      "a0": 3.979350694547071,
+                      "span": 2.33001455141243,
+                      "fade": 0.039016533546532055
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-560",
+                  "R": 560,
+                  "y": 330,
+                  "speed": 82,
+                  "hero": 0,
+                  "cars": 31,
+                  "arcs": 4,
+                  "freeFrac": 0.574,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9984019935335071,
+                      "span": 0.39269908169872414,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.022983925846929,
+                      "span": 0.20943951023931953,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.6687557490848315,
+                      "span": 1.265363707695889,
+                      "fade": 0.0635051743371602
+                    },
+                    {
+                      "a0": 6.03883921190038,
+                      "span": 1.736602605734358,
+                      "fade": 0.046272614466775025
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-690",
+                  "R": 690,
+                  "y": 470,
+                  "speed": 92,
+                  "hero": 0,
+                  "cars": 29,
+                  "arcs": 5,
+                  "freeFrac": 0.726,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9634954084936207,
+                      "span": 0.3839724354387525,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 2.5656340004316642,
+                      "span": 1.4486232791552935,
+                      "fade": 0.045020256296293075
+                    },
+                    {
+                      "a0": 4.4244096538056255,
+                      "span": 0.3403392041388943,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.886921905584122,
+                      "span": 0.6719517620178168,
+                      "fade": 0.0970566564309695
+                    },
+                    {
+                      "a0": 6.09119908946021,
+                      "span": 1.7191493132144147,
+                      "fade": 0.037935850483170816
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-760",
+                  "R": 760,
+                  "y": 560,
+                  "speed": 100,
+                  "hero": 0,
+                  "cars": 27,
+                  "arcs": 2,
+                  "freeFrac": 0.885,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9460421159736774,
+                      "span": 2.199114857512855,
+                      "fade": 0.026924708417801844
+                    },
+                    {
+                      "a0": 4.468042885105484,
+                      "span": 3.359758810089084,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "rim-halo-2",
+                  "R": 250,
+                  "y": 118,
+                  "speed": 46,
+                  "hero": 0.22,
+                  "cars": 33,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": true,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                }
+              ],
+              "planSource": "plan",
+              "obstacles": 58,
+              "anchors": 34,
+              "dynamicBeacons": 3
+            },
+            "weather": {
+              "density": 0.55,
+              "rainDrops": 1320,
+              "emberMotes": 286,
+              "mistPlanes": 3,
+              "mistActive": 2,
+              "maxRainDrops": 2400,
+              "maxEmberMotes": 520,
+              "tris": 2644,
+              "draws": 3,
+              "activeDraws": 3,
+              "maxTris": 4806,
+              "maxDraws": 3,
+              "rainRadius": 90,
+              "rainHeight": 110,
+              "emberRadius": 48,
+              "emberHeight": 26,
+              "rainBoundingTris": 4800,
+              "mistTris": 6
+            },
+            "holo": {
+              "holograms": 4,
+              "draws": 4,
+              "activeDraws": 4,
+              "tris": 1506,
+              "trisHalo": 192,
+              "trisSphere": 1216,
+              "trisBanner": 2,
+              "trisRune": 96,
+              "verts": 989,
+              "maxTris": 1506,
+              "maxDraws": 4,
+              "level": 0.5498372043139724
+            }
+          }
+        },
+        "sky": {
+          "hasMat": true,
+          "uniforms": {
+            "uSunDir": true,
+            "uDay": true,
+            "uDayRaw": true,
+            "uStorm": true,
+            "uTime": true,
+            "uMoonDir": true,
+            "uMoonF": true,
+            "uGlowW": false,
+            "uShow": false,
+            "uFlash": false
+          },
+          "values": {
+            "uGlowW": null,
+            "uShow": null,
+            "uFlash": null,
+            "uDay": 0.14900311310052125,
+            "uDayRaw": 0.14900311310052125,
+            "uStorm": 0,
+            "uTime": 2,
+            "uMoonF": 0
+          }
+        },
+        "post": {
+          "hasFinal": true,
+          "uniforms": {
+            "uCyberAna": 0,
+            "uAnaStrength": 0.1,
+            "uStarAmt": 0,
+            "uStarW": null,
+            "uAnaW": null,
+            "uRainLensW": null,
+            "uNight": 0,
+            "uStorm": 0,
+            "uFlash": 0,
+            "uTime": 1.3756000000238426,
+            "uCA": 0,
+            "uRes": {
+              "x": 1280,
+              "y": 720
+            }
+          },
+          "bloom": {
+            "strength": 0.4,
+            "threshold": 6
+          },
+          "hasComposer": true
+        },
+        "renderer": {
+          "calls": 766,
+          "triangles": 2222648,
+          "points": 4470,
+          "lines": 0,
+          "censusFrames": 7,
+          "frame": 1140,
+          "pixelRatio": 1,
+          "size": [
+            1280,
+            720
+          ],
+          "memory": {
+            "geometries": 476,
+            "textures": 134
+          },
+          "via": "post.composer.renderer"
+        },
+        "life": null,
+        "holo": null,
+        "megacity": {
+          "keys": [
+            "stats",
+            "missing"
+          ],
+          "instances": 123,
+          "draws": 82,
+          "tris": 450536,
+          "missing": [],
+          "statsShowArrays": null,
+          "hasShowMounts": false,
+          "showMounts": null,
+          "hasAnchors": false,
+          "anchors": null,
+          "materialGroups": null
+        },
+        "handles": {},
+        "apiKeys": [
+          "filmAudio",
+          "startNight",
+          "show",
+          "audio",
+          "audioIn",
+          "audioCtx"
+        ],
+        "sceneNames": [],
+        "sceneMeshTotal": 2074,
+        "shaderCensus": {
+          "total": 42,
+          "hits": [
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.012,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "Work light spill",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "rim-veil",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uNight",
+                "uDusk",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "RD-06 • tread impressions",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-rain",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.799763206274869,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-embers",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.4250907922528244,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-mist",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.5498372043139724,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-traffic",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.5813486000119943,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonTraffic",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-beacons",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.6038567397962957,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonBeacons",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-searchlights",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.5498372043139724,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSearchlights",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-sky-pillar",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.5768469720551341,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSkyPillar",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-ascension-halo",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.5498372043139724,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloHalo",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-sphere",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.5498372043139724,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloSphere",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-banner",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.5498372043139724,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloBanner",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-rune",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.5498372043139724,
+              "uNight": 0,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloRune",
+              "matType": "ShaderMaterial"
+            }
+          ]
+        },
+        "rain": {
+          "name": "neon-rain",
+          "type": "Mesh",
+          "visible": true,
+          "parentVisible": true,
+          "keys": [
+            "uWind",
+            "uLevel",
+            "uNight",
+            "uDusk",
+            "uDay",
+            "uStorm",
+            "uTime"
+          ],
+          "uLevel": 0.799763206274869,
+          "uNight": 0,
+          "uStorm": 0,
+          "uShow": null,
+          "matName": "",
+          "matType": "ShaderMaterial"
+        },
+        "wetShaders": [],
+        "splashShaders": [],
+        "showShaders": [],
+        "markers": {
+          "envTune": false,
+          "envFlash": false,
+          "skyGlowW": false,
+          "skyShow": false,
+          "skyFlash": false,
+          "postAnaW": false,
+          "postStarW": false,
+          "postRainLensW": false,
+          "weatherSplashes": false,
+          "lifeSetShow": false,
+          "holoSetShow": false,
+          "mcShowMounts": false,
+          "mcAnchors": false,
+          "mcMaterialGroups": false
+        },
+        "r9core": false,
+        "r9": false
+      },
+      "stats": {
+        "file": "dusk_start.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 918909,
+        "sha256_16": "33e00480425a4bd9",
+        "lum_mean": 78.58,
+        "lum_median": 63.22,
+        "lum_p5": 44.08,
+        "lum_p95": 180.03,
+        "lum_p99": 211.94,
+        "clip_pct": 0.472,
+        "clip255_pct": 0.362,
+        "dark_pct": 0.085,
+        "band_top": 100.66,
+        "band_mid": 80.78,
+        "band_bottom": 54.29,
+        "sat_mean": 0.356,
+        "cyan_pct": 0.086,
+        "magenta_pct": 19.68,
+        "amber_pct": 1.594,
+        "bright_pct": 5.008,
+        "bar_pct": 2.875,
+        "bar_rows": 81
+      },
+      "shotError": null
+    },
+    {
+      "id": "night_hub",
+      "desc": "night · hub view (0,0)→+Z (m13 standard)",
+      "day": 0.02,
+      "file": "previews/night_hub.png",
+      "bytes": 1104303,
+      "sha256_16": "bf2f412dccc54bb2",
+      "ms": 13536,
+      "framesMs": 501,
+      "framesDone": 7,
+      "camDist": 8.3,
+      "capMs": 12248,
+      "capBands": [
+        {
+          "y0": 0,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 120,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 240,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 360,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 480,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 600,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        }
+      ],
+      "msPerFrame": 72,
+      "steps": [
+        {
+          "setDay": 0.02,
+          "ok": true
+        },
+        {
+          "warp": [
+            0,
+            0,
+            0,
+            -100,
+            4
+          ],
+          "ok": true
+        },
+        {
+          "photo": true,
+          "ok": true
+        },
+        {
+          "photoPose": [
+            -3.67,
+            3.69,
+            -11.8
+          ],
+          "ok": true
+        },
+        {
+          "envProbe": 0,
+          "ok": true
+        }
+      ],
+      "evalErrors": [],
+      "probe": {
+        "t": 59586,
+        "href": "http://127.0.0.1:5173/index.html",
+        "state": {
+          "started": true,
+          "paused": false,
+          "bootMs": 5436,
+          "pos": [
+            -4,
+            1.0600000238418579,
+            -4
+          ],
+          "speed": 0,
+          "yaw": 3.099950074491205,
+          "fps": 55.45286506062199,
+          "mission": 0,
+          "launch": "idle",
+          "launchY": 0,
+          "samples": 0,
+          "leak": false,
+          "quality": "std",
+          "battery": 0.998660919999987,
+          "gridOnline": 0,
+          "gridDead": false,
+          "faults": 0,
+          "rescue": "",
+          "rescueEvents": 0
+        },
+        "stateBad": [],
+        "env": {
+          "state": {
+            "dayF": 0,
+            "nightF": 1,
+            "duskF": 0,
+            "stormF": 0,
+            "clock": "00:28",
+            "stormPhase": "calm",
+            "stormAmp": 0,
+            "stormGust": 0,
+            "stormLoad": 0,
+            "sunShade": 0
+          },
+          "stateKeys": 15,
+          "fog": {
+            "density": 0.00095,
+            "color": [
+              0.03500000000000003,
+              0.04299999999999998,
+              0.132
+            ]
+          },
+          "tune": null,
+          "flash": null,
+          "hasUpdate": true
+        },
+        "neon": {
+          "keys": [
+            "life",
+            "weather",
+            "holo"
+          ],
+          "nulls": [],
+          "bad": [],
+          "counts": {
+            "life": {
+              "lanes": 8,
+              "arcs": 20,
+              "cars": 264,
+              "beacons": 37,
+              "beams": 14,
+              "pillars": 1,
+              "draws": 4,
+              "tris": 2368,
+              "trafficTris": 528,
+              "beamTris": 560,
+              "pillarTris": 1280,
+              "candidates": 7,
+              "droppedLanes": [],
+              "fallbackLanes": [
+                "rim-halo-2"
+              ],
+              "laneInfo": [
+                {
+                  "id": "rim-halo",
+                  "R": 250,
+                  "y": 62,
+                  "speed": 42,
+                  "hero": 0.6,
+                  "cars": 43,
+                  "arcs": 3,
+                  "freeFrac": 0.908,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.35779249665883756,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 2.4521875990520328,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 4.546582701445228,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-292",
+                  "R": 292,
+                  "y": 140,
+                  "speed": 54,
+                  "hero": 0.1,
+                  "cars": 35,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-385",
+                  "R": 385,
+                  "y": 138,
+                  "speed": 62,
+                  "hero": 0.06,
+                  "cars": 34,
+                  "arcs": 1,
+                  "freeFrac": 0.931,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.47123889803846897,
+                      "span": 5.846852994181004,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-495",
+                  "R": 495,
+                  "y": 215,
+                  "speed": 72,
+                  "hero": 0.04,
+                  "cars": 32,
+                  "arcs": 3,
+                  "freeFrac": 0.779,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.6632251157578453,
+                      "span": 0.6719517620178168,
+                      "fade": 0.13529109684316962
+                    },
+                    {
+                      "a0": 1.457349925415265,
+                      "span": 1.8936822384138474,
+                      "fade": 0.048006518234673085
+                    },
+                    {
+                      "a0": 3.979350694547071,
+                      "span": 2.33001455141243,
+                      "fade": 0.039016533546532055
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-560",
+                  "R": 560,
+                  "y": 330,
+                  "speed": 82,
+                  "hero": 0,
+                  "cars": 31,
+                  "arcs": 4,
+                  "freeFrac": 0.574,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9984019935335071,
+                      "span": 0.39269908169872414,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.022983925846929,
+                      "span": 0.20943951023931953,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.6687557490848315,
+                      "span": 1.265363707695889,
+                      "fade": 0.0635051743371602
+                    },
+                    {
+                      "a0": 6.03883921190038,
+                      "span": 1.736602605734358,
+                      "fade": 0.046272614466775025
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-690",
+                  "R": 690,
+                  "y": 470,
+                  "speed": 92,
+                  "hero": 0,
+                  "cars": 29,
+                  "arcs": 5,
+                  "freeFrac": 0.726,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9634954084936207,
+                      "span": 0.3839724354387525,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 2.5656340004316642,
+                      "span": 1.4486232791552935,
+                      "fade": 0.045020256296293075
+                    },
+                    {
+                      "a0": 4.4244096538056255,
+                      "span": 0.3403392041388943,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.886921905584122,
+                      "span": 0.6719517620178168,
+                      "fade": 0.0970566564309695
+                    },
+                    {
+                      "a0": 6.09119908946021,
+                      "span": 1.7191493132144147,
+                      "fade": 0.037935850483170816
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-760",
+                  "R": 760,
+                  "y": 560,
+                  "speed": 100,
+                  "hero": 0,
+                  "cars": 27,
+                  "arcs": 2,
+                  "freeFrac": 0.885,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9460421159736774,
+                      "span": 2.199114857512855,
+                      "fade": 0.026924708417801844
+                    },
+                    {
+                      "a0": 4.468042885105484,
+                      "span": 3.359758810089084,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "rim-halo-2",
+                  "R": 250,
+                  "y": 118,
+                  "speed": 46,
+                  "hero": 0.22,
+                  "cars": 33,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": true,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                }
+              ],
+              "planSource": "plan",
+              "obstacles": 58,
+              "anchors": 34,
+              "dynamicBeacons": 3
+            },
+            "weather": {
+              "density": 0.55,
+              "rainDrops": 1320,
+              "emberMotes": 286,
+              "mistPlanes": 3,
+              "mistActive": 2,
+              "maxRainDrops": 2400,
+              "maxEmberMotes": 520,
+              "tris": 2644,
+              "draws": 3,
+              "activeDraws": 3,
+              "maxTris": 4806,
+              "maxDraws": 3,
+              "rainRadius": 90,
+              "rainHeight": 110,
+              "emberRadius": 48,
+              "emberHeight": 26,
+              "rainBoundingTris": 4800,
+              "mistTris": 6
+            },
+            "holo": {
+              "holograms": 4,
+              "draws": 4,
+              "activeDraws": 4,
+              "tris": 1506,
+              "trisHalo": 192,
+              "trisSphere": 1216,
+              "trisBanner": 2,
+              "trisRune": 96,
+              "verts": 989,
+              "maxTris": 1506,
+              "maxDraws": 4,
+              "level": 1
+            }
+          }
+        },
+        "sky": {
+          "hasMat": true,
+          "uniforms": {
+            "uSunDir": true,
+            "uDay": true,
+            "uDayRaw": true,
+            "uStorm": true,
+            "uTime": true,
+            "uMoonDir": true,
+            "uMoonF": true,
+            "uGlowW": false,
+            "uShow": false,
+            "uFlash": false
+          },
+          "values": {
+            "uGlowW": null,
+            "uShow": null,
+            "uFlash": null,
+            "uDay": 0,
+            "uDayRaw": 0,
+            "uStorm": 0,
+            "uTime": 2,
+            "uMoonF": 1
+          }
+        },
+        "post": {
+          "hasFinal": true,
+          "uniforms": {
+            "uCyberAna": 0,
+            "uAnaStrength": 0.8,
+            "uStarAmt": 0.62,
+            "uStarW": null,
+            "uAnaW": null,
+            "uRainLensW": null,
+            "uNight": 1,
+            "uStorm": 0,
+            "uFlash": 0,
+            "uTime": 1.725600000023843,
+            "uCA": 0,
+            "uRes": {
+              "x": 1280,
+              "y": 720
+            }
+          },
+          "bloom": {
+            "strength": 0.24,
+            "threshold": 0.45
+          },
+          "hasComposer": true
+        },
+        "renderer": {
+          "calls": 995,
+          "triangles": 2517427,
+          "points": 4517,
+          "lines": 0,
+          "censusFrames": 7,
+          "frame": 1347,
+          "pixelRatio": 1,
+          "size": [
+            1280,
+            720
+          ],
+          "memory": {
+            "geometries": 627,
+            "textures": 204
+          },
+          "via": "post.composer.renderer"
+        },
+        "life": null,
+        "holo": null,
+        "megacity": {
+          "keys": [
+            "stats",
+            "missing"
+          ],
+          "instances": 123,
+          "draws": 82,
+          "tris": 450536,
+          "missing": [],
+          "statsShowArrays": null,
+          "hasShowMounts": false,
+          "showMounts": null,
+          "hasAnchors": false,
+          "anchors": null,
+          "materialGroups": null
+        },
+        "handles": {},
+        "apiKeys": [
+          "filmAudio",
+          "startNight",
+          "show",
+          "audio",
+          "audioIn",
+          "audioCtx"
+        ],
+        "sceneNames": [],
+        "sceneMeshTotal": 2074,
+        "shaderCensus": {
+          "total": 42,
+          "hits": [
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.062,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "Work light spill",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.165,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "rim-veil",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uNight",
+                "uDusk",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "RD-06 • tread impressions",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-rain",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-embers",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-mist",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-traffic",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonTraffic",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-beacons",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonBeacons",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-searchlights",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSearchlights",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-sky-pillar",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSkyPillar",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-ascension-halo",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloHalo",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-sphere",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloSphere",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-banner",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloBanner",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-rune",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0,
+              "uShow": null,
+              "matName": "SkyHoloRune",
+              "matType": "ShaderMaterial"
+            }
+          ]
+        },
+        "rain": {
+          "name": "neon-rain",
+          "type": "Mesh",
+          "visible": true,
+          "parentVisible": true,
+          "keys": [
+            "uWind",
+            "uLevel",
+            "uNight",
+            "uDusk",
+            "uDay",
+            "uStorm",
+            "uTime"
+          ],
+          "uLevel": 1,
+          "uNight": 1,
+          "uStorm": 0,
+          "uShow": null,
+          "matName": "",
+          "matType": "ShaderMaterial"
+        },
+        "wetShaders": [],
+        "splashShaders": [],
+        "showShaders": [],
+        "markers": {
+          "envTune": false,
+          "envFlash": false,
+          "skyGlowW": false,
+          "skyShow": false,
+          "skyFlash": false,
+          "postAnaW": false,
+          "postStarW": false,
+          "postRainLensW": false,
+          "weatherSplashes": false,
+          "lifeSetShow": false,
+          "holoSetShow": false,
+          "mcShowMounts": false,
+          "mcAnchors": false,
+          "mcMaterialGroups": false
+        },
+        "r9core": false,
+        "r9": false
+      },
+      "stats": {
+        "file": "night_hub.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 1104303,
+        "sha256_16": "bf2f412dccc54bb2",
+        "lum_mean": 89.17,
+        "lum_median": 78.63,
+        "lum_p5": 35.66,
+        "lum_p95": 163.47,
+        "lum_p99": 220.09,
+        "clip_pct": 0.635,
+        "clip255_pct": 0.168,
+        "dark_pct": 0.018,
+        "band_top": 104.51,
+        "band_mid": 92.28,
+        "band_bottom": 70.73,
+        "sat_mean": 0.519,
+        "cyan_pct": 2.476,
+        "magenta_pct": 1.921,
+        "amber_pct": 0.657,
+        "bright_pct": 2.633,
+        "bar_pct": 0.267,
+        "bar_rows": 9
+      },
+      "shotError": null
+    },
+    {
+      "id": "storm_start",
+      "desc": "night storm (pinStorm front at standoff −80 → stormF≈0.93) · start view",
+      "day": 0.02,
+      "file": "previews/storm_start.png",
+      "bytes": 758516,
+      "sha256_16": "0e5d62b27a7e5c26",
+      "ms": 9853,
+      "framesMs": 77,
+      "framesDone": 7,
+      "camDist": 8.3,
+      "capMs": 8999,
+      "capBands": [
+        {
+          "y0": 0,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 120,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 240,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 360,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 480,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        },
+        {
+          "y0": 600,
+          "attempt": 0,
+          "nzRatio": 1,
+          "nzc": 1280,
+          "minc": 0,
+          "maxc": 1279,
+          "len": 819200
+        }
+      ],
+      "msPerFrame": 11,
+      "steps": [
+        {
+          "setDay": 0.02,
+          "ok": true
+        },
+        {
+          "warp": [
+            -22,
+            -33.6,
+            78,
+            -33.6,
+            4
+          ],
+          "ok": true
+        },
+        {
+          "photo": true,
+          "ok": true
+        },
+        {
+          "photoPose": [
+            -18.19,
+            3.64,
+            -33.6
+          ],
+          "ok": true
+        },
+        {
+          "startStorm": true,
+          "ok": true
+        },
+        {
+          "pinStorm": "front@61.807179594644836",
+          "ok": true
+        },
+        {
+          "envProbe": 0,
+          "ok": true
+        }
+      ],
+      "evalErrors": [],
+      "probe": {
+        "t": 72699,
+        "href": "http://127.0.0.1:5173/index.html",
+        "state": {
+          "started": true,
+          "paused": false,
+          "bootMs": 5436,
+          "pos": [
+            -26,
+            1.010000011920929,
+            -33.6
+          ],
+          "speed": 0,
+          "yaw": 1.5707963267948966,
+          "fps": 55.45286506062199,
+          "mission": 0,
+          "launch": "idle",
+          "launchY": 0,
+          "samples": 0,
+          "leak": false,
+          "quality": "std",
+          "battery": 0.9982584199999867,
+          "gridOnline": 0,
+          "gridDead": false,
+          "faults": 0,
+          "rescue": "",
+          "rescueEvents": 0
+        },
+        "stateBad": [],
+        "env": {
+          "state": {
+            "dayF": 0,
+            "nightF": 1,
+            "duskF": 0,
+            "stormF": 0.9435232424364193,
+            "clock": "00:28",
+            "stormPhase": "front",
+            "stormAmp": 1,
+            "stormGust": 0.13101278193902627,
+            "stormLoad": 0.003306055449048963,
+            "sunShade": 0
+          },
+          "stateKeys": 15,
+          "fog": {
+            "density": 0.022802393283690752,
+            "color": [
+              0.12416689127164343,
+              0.05723378468311476,
+              0.09727133835501597
+            ]
+          },
+          "tune": null,
+          "flash": null,
+          "hasUpdate": true
+        },
+        "neon": {
+          "keys": [
+            "life",
+            "weather",
+            "holo"
+          ],
+          "nulls": [],
+          "bad": [],
+          "counts": {
+            "life": {
+              "lanes": 8,
+              "arcs": 20,
+              "cars": 264,
+              "beacons": 37,
+              "beams": 14,
+              "pillars": 1,
+              "draws": 4,
+              "tris": 2368,
+              "trafficTris": 528,
+              "beamTris": 560,
+              "pillarTris": 1280,
+              "candidates": 7,
+              "droppedLanes": [],
+              "fallbackLanes": [
+                "rim-halo-2"
+              ],
+              "laneInfo": [
+                {
+                  "id": "rim-halo",
+                  "R": 250,
+                  "y": 62,
+                  "speed": 42,
+                  "hero": 0.6,
+                  "cars": 43,
+                  "arcs": 3,
+                  "freeFrac": 0.908,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.35779249665883756,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 2.4521875990520328,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    },
+                    {
+                      "a0": 4.546582701445228,
+                      "span": 1.902408884673819,
+                      "fade": 0.0946168835995855
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-292",
+                  "R": 292,
+                  "y": 140,
+                  "speed": 54,
+                  "hero": 0.1,
+                  "cars": 35,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-385",
+                  "R": 385,
+                  "y": 138,
+                  "speed": 62,
+                  "hero": 0.06,
+                  "cars": 34,
+                  "arcs": 1,
+                  "freeFrac": 0.931,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.47123889803846897,
+                      "span": 5.846852994181004,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-495",
+                  "R": 495,
+                  "y": 215,
+                  "speed": 72,
+                  "hero": 0.04,
+                  "cars": 32,
+                  "arcs": 3,
+                  "freeFrac": 0.779,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 0.6632251157578453,
+                      "span": 0.6719517620178168,
+                      "fade": 0.13529109684316962
+                    },
+                    {
+                      "a0": 1.457349925415265,
+                      "span": 1.8936822384138474,
+                      "fade": 0.048006518234673085
+                    },
+                    {
+                      "a0": 3.979350694547071,
+                      "span": 2.33001455141243,
+                      "fade": 0.039016533546532055
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-560",
+                  "R": 560,
+                  "y": 330,
+                  "speed": 82,
+                  "hero": 0,
+                  "cars": 31,
+                  "arcs": 4,
+                  "freeFrac": 0.574,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9984019935335071,
+                      "span": 0.39269908169872414,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.022983925846929,
+                      "span": 0.20943951023931953,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.6687557490848315,
+                      "span": 1.265363707695889,
+                      "fade": 0.0635051743371602
+                    },
+                    {
+                      "a0": 6.03883921190038,
+                      "span": 1.736602605734358,
+                      "fade": 0.046272614466775025
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-690",
+                  "R": 690,
+                  "y": 470,
+                  "speed": 92,
+                  "hero": 0,
+                  "cars": 29,
+                  "arcs": 5,
+                  "freeFrac": 0.726,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9634954084936207,
+                      "span": 0.3839724354387525,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 2.5656340004316642,
+                      "span": 1.4486232791552935,
+                      "fade": 0.045020256296293075
+                    },
+                    {
+                      "a0": 4.4244096538056255,
+                      "span": 0.3403392041388943,
+                      "fade": 0.16
+                    },
+                    {
+                      "a0": 4.886921905584122,
+                      "span": 0.6719517620178168,
+                      "fade": 0.0970566564309695
+                    },
+                    {
+                      "a0": 6.09119908946021,
+                      "span": 1.7191493132144147,
+                      "fade": 0.037935850483170816
+                    }
+                  ]
+                },
+                {
+                  "id": "ring-760",
+                  "R": 760,
+                  "y": 560,
+                  "speed": 100,
+                  "hero": 0,
+                  "cars": 27,
+                  "arcs": 2,
+                  "freeFrac": 0.885,
+                  "full": false,
+                  "fallback": false,
+                  "arcData": [
+                    {
+                      "a0": 1.9460421159736774,
+                      "span": 2.199114857512855,
+                      "fade": 0.026924708417801844
+                    },
+                    {
+                      "a0": 4.468042885105484,
+                      "span": 3.359758810089084,
+                      "fade": 0.02
+                    }
+                  ]
+                },
+                {
+                  "id": "rim-halo-2",
+                  "R": 250,
+                  "y": 118,
+                  "speed": 46,
+                  "hero": 0.22,
+                  "cars": 33,
+                  "arcs": 1,
+                  "freeFrac": 1,
+                  "full": true,
+                  "fallback": true,
+                  "arcData": [
+                    {
+                      "a0": 0,
+                      "span": 6.283185307179586,
+                      "fade": 0
+                    }
+                  ]
+                }
+              ],
+              "planSource": "plan",
+              "obstacles": 58,
+              "anchors": 34,
+              "dynamicBeacons": 3
+            },
+            "weather": {
+              "density": 0.55,
+              "rainDrops": 1320,
+              "emberMotes": 286,
+              "mistPlanes": 3,
+              "mistActive": 2,
+              "maxRainDrops": 2400,
+              "maxEmberMotes": 520,
+              "tris": 2644,
+              "draws": 3,
+              "activeDraws": 3,
+              "maxTris": 4806,
+              "maxDraws": 3,
+              "rainRadius": 90,
+              "rainHeight": 110,
+              "emberRadius": 48,
+              "emberHeight": 26,
+              "rainBoundingTris": 4800,
+              "mistTris": 6
+            },
+            "holo": {
+              "holograms": 4,
+              "draws": 4,
+              "activeDraws": 4,
+              "tris": 1506,
+              "trisHalo": 192,
+              "trisSphere": 1216,
+              "trisBanner": 2,
+              "trisRune": 96,
+              "verts": 989,
+              "maxTris": 1506,
+              "maxDraws": 4,
+              "level": 0.3395337302945065
+            }
+          }
+        },
+        "sky": {
+          "hasMat": true,
+          "uniforms": {
+            "uSunDir": true,
+            "uDay": true,
+            "uDayRaw": true,
+            "uStorm": true,
+            "uTime": true,
+            "uMoonDir": true,
+            "uMoonF": true,
+            "uGlowW": false,
+            "uShow": false,
+            "uFlash": false
+          },
+          "values": {
+            "uGlowW": null,
+            "uShow": null,
+            "uFlash": null,
+            "uDay": 0,
+            "uDayRaw": 0,
+            "uStorm": 0.9435232424364193,
+            "uTime": 2,
+            "uMoonF": 0.15082908180722265
+          }
+        },
+        "post": {
+          "hasFinal": true,
+          "uniforms": {
+            "uCyberAna": 0,
+            "uAnaStrength": 0.5735544218152594,
+            "uStarAmt": 0.38600623587576804,
+            "uStarW": null,
+            "uAnaW": null,
+            "uRainLensW": null,
+            "uNight": 1,
+            "uStorm": 0.9435232424364193,
+            "uFlash": 0,
+            "uTime": 2.075600000023843,
+            "uCA": 0,
+            "uRes": {
+              "x": 1280,
+              "y": 720
+            }
+          },
+          "bloom": {
+            "strength": 0.24,
+            "threshold": 0.2589365434066251
+          },
+          "hasComposer": true
+        },
+        "renderer": {
+          "calls": 750,
+          "triangles": 2099316,
+          "points": 4640,
+          "lines": 0,
+          "censusFrames": 7,
+          "frame": 1554,
+          "pixelRatio": 1,
+          "size": [
+            1280,
+            720
+          ],
+          "memory": {
+            "geometries": 628,
+            "textures": 204
+          },
+          "via": "post.composer.renderer"
+        },
+        "life": null,
+        "holo": null,
+        "megacity": {
+          "keys": [
+            "stats",
+            "missing"
+          ],
+          "instances": 123,
+          "draws": 82,
+          "tris": 450536,
+          "missing": [],
+          "statsShowArrays": null,
+          "hasShowMounts": false,
+          "showMounts": null,
+          "hasAnchors": false,
+          "anchors": null,
+          "materialGroups": null
+        },
+        "handles": {},
+        "apiKeys": [
+          "filmAudio",
+          "startNight",
+          "show",
+          "audio",
+          "audioIn",
+          "audioCtx"
+        ],
+        "sceneNames": [],
+        "sceneMeshTotal": 2074,
+        "shaderCensus": {
+          "total": 42,
+          "hits": [
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": 0.9435232424364193,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.026798933924749326,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "Work light spill",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.25935232424364196,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.25935232424364196,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.25935232424364196,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.25935232424364196,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.25935232424364196,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.25935232424364196,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "rim-veil",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uNight",
+                "uDusk",
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 0,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uNight"
+              ],
+              "uLevel": null,
+              "uNight": 1,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "RD-06 • tread impressions",
+              "type": "Mesh",
+              "visible": false,
+              "parentVisible": true,
+              "keys": [
+                "uTime"
+              ],
+              "uLevel": null,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-rain",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uWind",
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.43388605453814844,
+              "uNight": 1,
+              "uStorm": 0.9435232424364193,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-embers",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0.9435232424364193,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-mist",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uDay",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": 1,
+              "uStorm": 0.9435232424364193,
+              "uShow": null,
+              "matName": "",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-traffic",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 1,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonTraffic",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-beacons",
+              "type": "Points",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.8112953515127161,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonBeacons",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-searchlights",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.6697668651472533,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSearchlights",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "neon-sky-pillar",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uTime"
+              ],
+              "uLevel": 0.6697668651472533,
+              "uNight": null,
+              "uStorm": null,
+              "uShow": null,
+              "matName": "NeonSkyPillar",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-ascension-halo",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.3395337302945065,
+              "uNight": 1,
+              "uStorm": 0.9435232424364193,
+              "uShow": null,
+              "matName": "SkyHoloHalo",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-sphere",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.3395337302945065,
+              "uNight": 1,
+              "uStorm": 0.9435232424364193,
+              "uShow": null,
+              "matName": "SkyHoloSphere",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-banner",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.3395337302945065,
+              "uNight": 1,
+              "uStorm": 0.9435232424364193,
+              "uShow": null,
+              "matName": "SkyHoloBanner",
+              "matType": "ShaderMaterial"
+            },
+            {
+              "name": "holo-rune",
+              "type": "Mesh",
+              "visible": true,
+              "parentVisible": true,
+              "keys": [
+                "uLevel",
+                "uNight",
+                "uDusk",
+                "uStorm",
+                "uTime"
+              ],
+              "uLevel": 0.3395337302945065,
+              "uNight": 1,
+              "uStorm": 0.9435232424364193,
+              "uShow": null,
+              "matName": "SkyHoloRune",
+              "matType": "ShaderMaterial"
+            }
+          ]
+        },
+        "rain": {
+          "name": "neon-rain",
+          "type": "Mesh",
+          "visible": true,
+          "parentVisible": true,
+          "keys": [
+            "uWind",
+            "uLevel",
+            "uNight",
+            "uDusk",
+            "uDay",
+            "uStorm",
+            "uTime"
+          ],
+          "uLevel": 0.43388605453814844,
+          "uNight": 1,
+          "uStorm": 0.9435232424364193,
+          "uShow": null,
+          "matName": "",
+          "matType": "ShaderMaterial"
+        },
+        "wetShaders": [],
+        "splashShaders": [],
+        "showShaders": [],
+        "markers": {
+          "envTune": false,
+          "envFlash": false,
+          "skyGlowW": false,
+          "skyShow": false,
+          "skyFlash": false,
+          "postAnaW": false,
+          "postStarW": false,
+          "postRainLensW": false,
+          "weatherSplashes": false,
+          "lifeSetShow": false,
+          "holoSetShow": false,
+          "mcShowMounts": false,
+          "mcAnchors": false,
+          "mcMaterialGroups": false
+        },
+        "r9core": false,
+        "r9": false
+      },
+      "stats": {
+        "file": "storm_start.png",
+        "size": [
+          1280,
+          720
+        ],
+        "bytes": 758516,
+        "sha256_16": "0e5d62b27a7e5c26",
+        "lum_mean": 73.38,
+        "lum_median": 65.29,
+        "lum_p5": 42.64,
+        "lum_p95": 119.49,
+        "lum_p99": 162.64,
+        "clip_pct": 0,
+        "clip255_pct": 0,
+        "dark_pct": 0,
+        "band_top": 62.03,
+        "band_mid": 89.97,
+        "band_bottom": 68.13,
+        "sat_mean": 0.283,
+        "cyan_pct": 0.033,
+        "magenta_pct": 25.819,
+        "amber_pct": 4.798,
+        "bright_pct": 0.372,
+        "bar_pct": 0,
+        "bar_rows": 0
+      },
+      "shotError": null
+    }
+  ],
+  "elapsedMs": 82116
+}

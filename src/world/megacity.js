@@ -1,6 +1,7 @@
-// Megacity assembly — round 8 "Sky Dome Siege" (WP m12).
+// Megacity assembly — round 9 "Rain-night Neon · Sky Dome Show" (WP m10) — megacity.js v3.
 //
-// createMegacity(scene, opts) loads the seventeen authored mega-structure GLBs through the existing
+// createMegacity(scene, opts) loads the eighteen authored mega-structure GLBs (the 17 R7/R8
+// pieces + the R9 show-hardware kit mega_show_arrays) through the existing
 // asset registry (assets.js `loadModel`), places them in the standard ring plan around the playable
 // crater rim (everything ground-based at r >= 300 m, no colliders, no shadow casters, fog on), and
 // returns a driver whose update(dt, elapsed, camera, state) flies the airship fleet and the flagship
@@ -39,19 +40,41 @@
 //   * all R8 static geometry is baked + merged into the same static batch (material signature);
 //     only the flagship squad is InstancedMesh (dynamic matrices rewritten each frame).
 //
+// Round 9 additions (this WP — megacity.js v3; the R8 140-instance layout, droppedSkyline and
+// auto-avoidance log are unchanged byte for byte):
+//   * new asset `mega_show_arrays` (4-node kit: beam_pod / ring_emitter / holo_lens /
+//     laser_mast) loaded in its own try/catch and recorded in `missing` like every other GLB.
+//     27 show-hardware mounts are resolved by `computeShowMounts(plan, layout)` from a host-local
+//     table measured on the R8 GLBs (ray cast): 4 beam_pod on the pyramid crown, 4 beam_pod on
+//     the stadium tower tops + the halo ring_emitter, 2 beam_pod + holo_lens on the holotower
+//     crown, 2 beam_pod + holo_lens on the arch, 1 laser_mast on each of the 6 kept rimwall
+//     chords, 1 beam_pod on each of the 6 skyring piers.  A mount whose host GLB did not load or
+//     whose kit node is missing is skipped (never floating).  Mounts are baked into the same
+//     static batch; they live in `showMounts` — the `instances` table (140 R8 records) is NOT
+//     touched.
+//   * exported `materialGroups` — canonical material objects grouped by palette name:
+//     { cyan, magenta, amber, white, red, windows, ads } (arrays: one canonical material per
+//     signature, e.g. several mega_windows atlases).
+//   * exported `anchors` — >= 30 { name, x, y, z, color, kind, host } show anchors: host tower
+//     tops / hub / spire crown, billboard / neon-arch / light-pylon tops, and every installed
+//     hardware muzzle (beam_pod lens), ring / emitter pod, holo_lens dish and laser_mast head.
+//   * `stats.showArrays` — { ok, expected, placed, byNode, specByNode, missingNodes, tris };
+//     `stats.anchors` = anchors.length.
+//
 // Determinism: no randomness, no Date/performance clocks; every angle/scale comes from the plan
 // tables below, so the instance table and `layout` are reproducible byte for byte.
 //
 // Plan override: `opts.plan` may carry any top-level key of DEFAULT_PLAN (`landmarks`, `maglev`,
-// `ads`, `skyline`, `airships`, and the R8 keys `rimwall`, `skyring`, `pyramid`, `stadium`, `arch`,
-// `holotower`, `megablocks`, `flagship`); arrays replace, objects shallow-merge.  A bare array is
-// treated as `landmarks`; `{ instances: [...] }` accepts the R7 megacity_plan.json row shape.
+// `ads`, `skyline`, `airships`, the R8 keys `rimwall`, `skyring`, `pyramid`, `stadium`, `arch`,
+// `holotower`, `megablocks`, `flagship`, and the R9 key `showArrays` = { enabled, skip[] });
+// arrays replace, objects shallow-merge.  A bare array is treated as `landmarks`;
+// `{ instances: [...] }` accepts the R7 megacity_plan.json row shape.
 //
 // Quality tier: `opts.quality === 'std'` applies QUALITY_STD before opts.plan (R7 trims +
 // rimwall/pier/megablock/flagship trims) to keep the resident triangle total under the R8 budget.
 //
 // Returned: { group, assets, instances, missing, droppedSkyline, update, stats, materials, plan,
-//             layout, dispose }.
+//             layout, dispose, materialGroups, anchors, showMounts }.
 //   assets          — keyed by GLB name: { ok, error, instances, tris, nodes, materials }
 //   instances       — one record per placed piece: { name, asset, node?, kind, x, y, z, ry, scale,
 //                     sx, sy, sz, ... }
@@ -60,7 +83,10 @@
 //   layout          — the pure R8 collision resolution (monuments, rimwall, skyring, megablocks,
 //                     droppedSkyline detail, skipped slots, occupancy)
 //   stats           — { assets, instances, draws, tris, verts, drawsByGroup, byAsset, materials,
-//                       airships, flagship }
+//                       airships, flagship, droppedSkyline, nodeFallbacks, anchors, showArrays }
+//   materialGroups  — { cyan, magenta, amber, white, red, windows, ads }: canonical material arrays
+//   anchors         — [{ name, x, y, z, color, kind, host }] show anchor points (>= 30)
+//   showMounts      — world-space records of the installed mega_show_arrays hardware
 
 import * as THREE from 'three';
 import { loadModel } from './assets.js';
@@ -85,6 +111,8 @@ export const MEGACITY_ASSETS = [
   // Round 8
   'mega_rimwall', 'mega_skyring', 'mega_pyramid', 'mega_stadium', 'mega_megablocks',
   'mega_holotower', 'mega_flagship', 'mega_arch',
+  // Round 9
+  'mega_show_arrays',
 ];
 
 // Heading for a model whose +Z face should look at the pit centre from (x, z) — the same
@@ -261,6 +289,11 @@ export const DEFAULT_PLAN = {
       { name: 'escort_a_2', node: 'escort_a', mode: 'static', x: 90, y: 462, z: 170, bob: 2, bobHz: 0.1, phase: 1.7, headingOffset: 0 },
     ],
   },
+
+  // Round 9 show hardware (mega_show_arrays): mounts are resolved from the host placements by
+  // computeShowMounts(). `enabled: false` disables the kit; `skip` drops mounts by mount name,
+  // host name or node name (e.g. 'beam_pod') — a ready-made quality trim hook.
+  showArrays: { enabled: true, skip: [] },
 };
 
 // ───────────────────────── plan plumbing ─────────────────────────
@@ -298,6 +331,7 @@ function clonePlan(src) {
     holotower: copySection(src.holotower),
     megablocks: copySection(src.megablocks),
     flagship: { ...src.flagship, ships: src.flagship.ships.map((o) => ({ ...o })), escorts: src.flagship.escorts.map((o) => ({ ...o })) },
+    showArrays: { ...(src.showArrays || { enabled: true, skip: [] }), ...(Array.isArray(src.showArrays && src.showArrays.skip) ? { skip: src.showArrays.skip.slice() } : {}) },
   };
 }
 
@@ -336,6 +370,7 @@ function applyInstanceList(plan, list) {
 }
 
 const R8_OBJECT_KEYS = ['rimwall', 'skyring', 'pyramid', 'stadium', 'arch', 'holotower', 'megablocks', 'flagship'];
+const R9_OBJECT_KEYS = ['showArrays'];
 
 function applyPlanOverride(plan, override) {
   if (!override || typeof override !== 'object') return plan;
@@ -365,7 +400,7 @@ function applyPlanOverride(plan, override) {
     if (Array.isArray(plan.skyline.dropNodes)) plan.skyline.dropNodes = plan.skyline.dropNodes.slice();
   }
   if (Array.isArray(override.airships)) plan.airships = override.airships.map((o) => ({ ...o }));
-  for (const key of R8_OBJECT_KEYS) {
+  for (const key of [...R8_OBJECT_KEYS, ...R9_OBJECT_KEYS]) {
     const v = override[key];
     if (!v || typeof v !== 'object') continue;
     if (key === 'flagship') {
@@ -893,6 +928,196 @@ export function computeRound8Layout(plan) {
   };
 }
 
+// ───────────────────────── Round 9 show hardware (mega_show_arrays) ─────────────────────────
+
+// The R9 `mega_show_arrays` kit carries four show-hardware nodes, every one authored origin
+// bottom-centre, +Y up, +Z front (m12):
+//   beam_pod      ~14×22×14  plinth 12×12×3 sunk to y=-4 + slew base + Y yoke + 10×11×12 head
+//                            (Ø7.5 lens on +Z tilted up 30°, red beacon on top)
+//   ring_emitter  Ø40×6      torus main radius 18, tube 3 + armour blocks + 4 emitter pods
+//   holo_lens     Ø16×26     8×8×6 base + truss mast to 22 m + Ø14 dish tilted up 20°
+//   laser_mast    60 m       6×6×2 plinth sunk to y=-10 + octagonal lattice mast to 56 m + head
+//
+// The mounts below are expressed in their HOST's local frame (the host GLB's own coordinates, as
+// measured on public/assets/mega_*.glb with downward ray casts — numbers in the comments) and
+// resolved to world space through the host instance record from computeRound8Layout(), so a plan
+// override that moves or rotates a landmark carries its show hardware along.  beam_pod and
+// laser_mast reach 4 m / 10 m below their node origin (the authored plinth "埋深"), so a mount
+// placed at the measured support level is buried 3.4–4.6 m (beam_pod, scale 0.85–0.90) or 9.5–10.5 m
+// (laser_mast, scale 0.95–1.05) — always >= 1 m, never floating.  ring_emitter and holo_lens are
+// bottom-origin bodies: they are placed 1.5 m under their pad.  Scales stay in the WP 0.85–1.15
+// band.  The stadium halo ring is the one deliberate exception: the WP puts 灯环 at y≈325, which
+// is the height of the stadium roof hub apex (323.3) — the 18 m ring radius sits 35–40 m above
+// the dome (284 at r=18), so it reads as the stadium crown halo, not a pad-mounted unit.
+export const SHOW_ASSET = 'mega_show_arrays';
+export const SHOW_NODE_NAMES = ['beam_pod', 'ring_emitter', 'holo_lens', 'laser_mast'];
+
+function showSpec(host, node, lx, ly, lz, lryDeg, scale, tag, color, extra) {
+  return { host, node, lx, ly, lz, lry: lryDeg * DEG, scale, tag, color, repeat: false, ...(extra || {}) };
+}
+function showRepeatSpec(host, node, lx, ly, lz, lryDeg, scale, tag, color) {
+  return { host, node, lx, ly, lz, lry: lryDeg * DEG, scale, tag, color, repeat: true };
+}
+
+// Landmark beacon anchors that are not show hardware: host-local points measured on the R8 GLBs
+// (ray cast tops): pyramid apex 840.0; stadium hub apex 323.3 and towers 401.2 / 366.2 / 326.2 /
+// 281.2 at the measured axes; holotower crown 430.0; arch crown 627.6 and twin tower tips 510.3
+// at x=±240; rimwall_a second tower top 179.2 at (+76, 16) and rimwall_b 178.9 at (-80, 16).
+export const HOST_ANCHORS = {
+  pyramid: [{ tag: 'apex', lx: 0, ly: 840.0, lz: 0, color: 'white', kind: 'tower' }],
+  stadium: [
+    { tag: 'hub', lx: 0, ly: 323.3, lz: 0, color: 'amber', kind: 'hub' },
+    { tag: 'tower_0', lx: 118.4, ly: 401.2, lz: -124.9, color: 'white', kind: 'tower' },
+    { tag: 'tower_1', lx: -118.4, ly: 366.2, lz: 124.9, color: 'white', kind: 'tower' },
+    { tag: 'tower_2', lx: -124.9, ly: 326.2, lz: -118.4, color: 'white', kind: 'tower' },
+    { tag: 'tower_3', lx: 124.9, ly: 281.2, lz: 118.4, color: 'white', kind: 'tower' },
+  ],
+  holotower: [{ tag: 'crown', lx: 0, ly: 430.0, lz: 0, color: 'cyan', kind: 'tower' }],
+  arch: [
+    { tag: 'crown', lx: 0, ly: 627.6, lz: 0, color: 'white', kind: 'tower' },
+    { tag: 'tower_e', lx: 240.0, ly: 510.3, lz: 0, color: 'magenta', kind: 'tower' },
+    { tag: 'tower_w', lx: -240.0, ly: 510.3, lz: 0, color: 'magenta', kind: 'tower' },
+  ],
+  rimwall_a: [{ tag: 'tower_b', lx: 76.0, ly: 179.2, lz: 16.0, color: 'red', kind: 'tower' }],
+  rimwall_b: [{ tag: 'tower_b', lx: -80.0, ly: 178.9, lz: 16.0, color: 'red', kind: 'tower' }],
+};
+
+// Anchors on the installed show hardware, in mount-local coordinates (scaled by the mount),
+// measured on the delivered mega_show_arrays.glb (m12): beam_pod lens (neon_white disc) centre
+// (0, 17.4, 5.8) on the +Z face tilted up 30°; ring_emitter body y -2..11.2 (centre 4.6), four
+// outer emitter pods at az 0/90/180/270 on radius ~24.5, y≈7; holo_lens dish centre ~(0, 19.5,
+// 1.2) above its y=-2..6 base; laser_mast head lens (0, 58.3, 2.3) on the 60 m mast.
+export const SHOW_ANCHORS = {
+  beam_pod: { color: 'cyan', kind: 'muzzle', offset: [0, 17.4, 5.8] },
+  ring_emitter: { color: 'magenta', kind: 'ring', offset: [0, 4.6, 0], ring: { radius: 24.5, y: 7.0, count: 4, phaseDeg: 0 } },
+  holo_lens: { color: 'white', kind: 'lens', offset: [0, 19.5, 1.2] },
+  laser_mast: { color: 'magenta', kind: 'muzzle', offset: [0, 58.3, 2.3] },
+};
+
+// Node-local top height of each mega_holo_ads node (measured from mega_holo_ads.glb): used for
+// billboard / neon-arch / light-pylon crown anchors.
+export const AD_ANCHOR_TOPS = {
+  billboard_a: { top: 65.0, color: 'cyan', kind: 'billboard' },
+  billboard_b: { top: 99.2, color: 'magenta', kind: 'billboard' },
+  billboard_c: { top: 71.2, color: 'amber', kind: 'billboard' },
+  neon_arch: { top: 56.5, color: 'magenta', kind: 'arch' },
+  light_pylon: { top: 52.0, color: 'amber', kind: 'pylon' },
+};
+
+export const SHOW_MOUNT_TABLE = (() => {
+  const rows = [];
+  // ── pyramid: 4 × beam_pod around the summit battlement ring.  The crown is a stepped ziggurat
+  //    (ray cast): apex 840, ledge 817.7 (r 12–13.5), ledge 800.5 (r 15–18), merlon ring 811.7 at
+  //    r≈19.5, terrace 791 (r 21–25.5), outer merlon ring 808.8–809.4 (r 27–28.5), roof 780.
+  //    r=23.5 spans both merlon rings with the 10.2 m plinth (scale 0.85): origin 810.0 ⇒ plinth
+  //    806.6..809.2, i.e. 2.2–5.1 m inside the 808.8–811.7 merlon tops.
+  for (let i = 0; i < 4; i++) {
+    const az = 45 + i * 90;
+    const scale = [0.85, 0.88, 0.85, 0.90][i];
+    rows.push(showSpec('pyramid', 'beam_pod', 23.5 * Math.cos(az * DEG), 810.0, 23.5 * Math.sin(az * DEG),
+      90 - az, scale, `beam_${i}`, 'cyan'));
+  }
+  // ── stadium: one beam_pod on each of the 4 tower tops + the halo ring_emitter on the hub.
+  //    Tower axes and ray-cast tips: (118.4,-124.9) 401.2; (-118.4,124.9) 366.2;
+  //    (-124.9,-118.4) 326.2; (124.9,118.4) 281.2.  Each tower carries a shoulder platform 21 m
+  //    below its tip (ray: 380 / 345 / 305 / 260 over r 2–4 m) that the plinth sinks into.
+  const stadiumTowers = [
+    [118.4, -124.9, 380.2, 0.85], [-118.4, 124.9, 345.2, 0.88],
+    [-124.9, -118.4, 305.2, 0.85], [124.9, 118.4, 260.2, 0.90],
+  ];
+  stadiumTowers.forEach(([lx, lz, ly, scale], i) => {
+    rows.push(showSpec('stadium', 'beam_pod', lx, ly, lz, 90 - Math.atan2(lz, lx) / DEG, scale, `beam_${i}`, 'cyan'));
+  });
+  //    Halo light ring around the roof hub: hub apex 323.3; the ring_emitter body spans y -2..11.2
+  //    locally (centre 4.6), so node origin 320.4 puts the ring centre at 325.0 — the WP's
+  //    灯环 y≈325 — as a crown halo around the hub (see REPORT: the dome at the ring radius is
+  //    only 281–287, so this is the one intentionally non-seated mount).
+  rows.push(showSpec('stadium', 'ring_emitter', 0, 320.4, 0, 0, 1.0, 'ring', 'magenta'));
+  // ── holotower: 2 × beam_pod on the ±Z crown arms + holo_lens on the central cap.
+  //    Ray cast: ±Z arms 401–403 over |x|≤10, z 6..21; central cap 423.5–425.5 (r≤6, spike 430).
+  //    Arms: origin 401.4 ⇒ plinth 398.0..400.6 (1.8 m under the 399.8 min footprint surface).
+  rows.push(showSpec('holotower', 'beam_pod', 0, 401.4, 15.0, 0, 0.85, 'beam_0', 'cyan'));
+  rows.push(showSpec('holotower', 'beam_pod', 0, 401.4, -15.0, 180, 0.85, 'beam_1', 'cyan'));
+  //    holo_lens base spans local y -2..6: origin 422.0 puts the base bottom at 420.2, 3.3 m
+  //    under the 423.5 min cap surface, and the dish (26.5 * 0.9) at ~446 above the 430 crown.
+  rows.push(showSpec('holotower', 'holo_lens', 0, 422.0, 0, 0, 0.9, 'lens', 'white'));
+  // ── arch: 2 × beam_pod on the twin tower tops + holo_lens on the crown pad.
+  //    Ray cast: tower pads 5.2×5.2 flat at y=480.6 at x=±240 (spire continues to 510.3);
+  //    crown pad at 539.0 (spire continues to 627.6); holo_lens base bottom at 537.5 - 2*0.9 =
+  //    535.7, 3.3 m under the pad.
+  rows.push(showSpec('arch', 'beam_pod', 240, 480.6, 0, 90, 0.9, 'beam_e', 'cyan'));
+  rows.push(showSpec('arch', 'beam_pod', -240, 480.6, 0, -90, 0.9, 'beam_w', 'cyan'));
+  rows.push(showSpec('arch', 'holo_lens', 0, 537.5, 0, 0, 0.9, 'lens', 'white'));
+  // ── rimwall: one laser_mast on the tallest tower of each kept chord — local x=-76 on
+  //    rimwall_a (ray top 186.2) and local x=+80 on rimwall_b (top 178.9), z=16.  The 6×6 plinth
+  //    reaches 10 m below the origin, so origin = crown − 2 m buries the whole plinth inside the
+  //    tower and the mast rises 58 m above the crown.
+  rows.push(showRepeatSpec('rimwall_a', 'laser_mast', -76.0, 184.0, 16.0, 0, 1.0, 'mast', 'magenta'));
+  rows.push(showRepeatSpec('rimwall_b', 'laser_mast', 80.0, 176.9, 16.0, 0, 1.0, 'mast', 'magenta'));
+  // ── skyring: one beam_pod on each pier top (cap 96.0 over r≤4.5, 88 at r=4, 58 at r=5).
+  //    Origin 94.0 ⇒ plinth 90.6..93.2: 5.4 m under the 96 cap top, 1.1 m into the r=4 ring.
+  //    yaw 180 = pod +Z faces local −Z = radially outward (the ring viaduct's local +Z is inward).
+  rows.push(showRepeatSpec('skyring_pier', 'beam_pod', 0, 94.0, 0, 180, 0.9, 'beam', 'cyan'));
+  return rows;
+})();
+
+// Repeat-host scale variation: keeps repeated mounts inside 0.85–1.15 without any randomness.
+const SHOW_REPEAT_MULT = [0.95, 1.0, 1.05];
+
+// Resolve SHOW_MOUNT_TABLE against the R8 layout → world-space mount records.  Pure and
+// deterministic (depends on plan + layout only); hosts that are absent from the layout (a
+// skipped monument, a dropped rimwall chord, fewer piers) simply produce no mount.
+//   returns [{ name, asset, node, kind:'show', host, hostNode, x, y, z, ry, scale, sx, sy, sz,
+//              lx, ly, lz, lry, color }]
+export function computeShowMounts(plan, layout) {
+  const L = layout || computeRound8Layout(plan || DEFAULT_PLAN);
+  const cfg = (plan && plan.showArrays) || {};
+  if (cfg.enabled === false) return [];
+  const skip = new Set(Array.isArray(cfg.skip) ? cfg.skip.map(String) : []);
+  const singles = new Map();
+  for (const key of ['pyramid', 'stadium', 'arch', 'holotower']) {
+    if (L.monuments[key]) singles.set(key, L.monuments[key]);
+  }
+  const repeats = new Map();                 // node name -> [rec] in layout order
+  for (const rec of L.rimwall) {
+    if (!repeats.has(rec.node)) repeats.set(rec.node, []);
+    repeats.get(rec.node).push(rec);
+  }
+  for (const rec of L.skyring) {
+    if (rec.part !== 'pier') continue;
+    if (!repeats.has(rec.node)) repeats.set(rec.node, []);
+    repeats.get(rec.node).push(rec);
+  }
+  const out = [];
+  for (const spec of SHOW_MOUNT_TABLE) {
+    const picks = [];
+    if (spec.repeat) {
+      const list = repeats.get(spec.host) || [];
+      list.forEach((rec, idx) => picks.push({ rec, name: `show_${rec.name}_${spec.tag}`, mult: SHOW_REPEAT_MULT[idx % SHOW_REPEAT_MULT.length] }));
+    } else {
+      const rec = singles.get(spec.host);
+      if (rec) picks.push({ rec, name: `show_${spec.host}_${spec.tag}`, mult: 1 });
+    }
+    for (const p of picks) {
+      if (skip.has(p.name) || skip.has(spec.host) || skip.has(spec.node)) continue;
+      const h = p.rec;
+      const hsx = h.sx ?? h.scale ?? 1, hsy = h.sy ?? h.scale ?? 1, hsz = h.sz ?? h.scale ?? 1;
+      const hry = h.ry || 0, hc = Math.cos(hry), hs = Math.sin(hry);
+      const scale = Math.round(spec.scale * p.mult * 1e4) / 1e4;
+      const x = (h.x || 0) + hsx * spec.lx * hc + hsz * spec.lz * hs;
+      const y = (h.y || 0) + hsy * spec.ly;
+      const z = (h.z || 0) - hsx * spec.lx * hs + hsz * spec.lz * hc;
+      out.push({
+        name: p.name, asset: SHOW_ASSET, node: spec.node, kind: 'show',
+        host: h.name, hostNode: h.node || null,
+        x, y, z, ry: hry + spec.lry, scale, sx: hsx * scale, sy: hsy * scale, sz: hsz * scale,
+        lx: spec.lx, ly: spec.ly, lz: spec.lz, lry: spec.lry, color: spec.color,
+      });
+    }
+  }
+  return out;
+}
+
 // ───────────────────────── main ─────────────────────────
 
 export async function createMegacity(scene, opts = {}) {
@@ -1214,18 +1439,96 @@ export async function createMegacity(scene, opts = {}) {
   }
 
   // ── 3b. Round 8 static pieces (baked into the same static batch, merged by signature) ─────
+  // `presentHosts` = pieces that really made it into the scene; R9 show mounts and anchors only
+  // attach to hosts in this set, so a missing host GLB never leaves hardware floating.
+  const presentHosts = new Set();
   // rimwall (chord modules whose ends sit on the r=440 ring; conflicts dropped by the layout)
-  for (const rec of layout.rimwall) { if (addKitPiece('mega_rimwall', rec.node, rec)) instances.push(rec); }
+  for (const rec of layout.rimwall) { if (addKitPiece('mega_rimwall', rec.node, rec)) { instances.push(rec); presentHosts.add(rec.name); } }
   // skyring (12 spans at y=96 + 6 piers at the span centres)
-  for (const rec of layout.skyring) { if (addKitPiece('mega_skyring', rec.node, rec)) instances.push(rec); }
+  for (const rec of layout.skyring) { if (addKitPiece('mega_skyring', rec.node, rec)) { instances.push(rec); presentHosts.add(rec.name); } }
   // mid-ring colossi (whole-GLB single assemblies, node origin = layout centre)
   for (const key of ['pyramid', 'stadium', 'arch', 'holotower']) {
     const rec = layout.monuments[key];
     if (!rec) continue;
-    if (addAssembly(rec.asset, rec.node, rec)) instances.push(rec);
+    if (addAssembly(rec.asset, rec.node, rec)) { instances.push(rec); presentHosts.add(rec.name); }
   }
   // cyber megablocks (6-node kit, design picked per slot by clearance)
   for (const rec of layout.megablocks) { if (addKitPiece('mega_megablocks', rec.node, rec)) instances.push(rec); }
+
+  // ── 3c. Round 9 show hardware (mega_show_arrays, baked into the same static batch) ───────
+  // Deterministic mount list from the plan + R8 layout (never touches `instances`); each mount
+  // is emitted only when its host is present and the kit node exists.
+  const showModel = models[SHOW_ASSET] || null;
+  const showSpecs = computeShowMounts(plan, layout);
+  const showMounts = [];
+  const showNodeMissing = new Set();
+  if (showModel) {
+    for (const rec of showSpecs) {
+      if (!presentHosts.has(rec.host)) continue;
+      const node = findNode(showModel, rec.node);
+      if (!node) {
+        if (!showNodeMissing.has(rec.node)) { showNodeMissing.add(rec.node); missing.push(`${SHOW_ASSET}#${rec.node}`); }
+        continue;
+      }
+      addNodeStatic(node, placementMatrix(rec), SHOW_ASSET);
+      showMounts.push(rec);
+    }
+  }
+
+  // ── 3d. show anchors: { name, x, y, z, color } for night_show / neon_life ─────────────────
+  const anchors = [];
+  const anchorSeen = new Set();
+  const pushAnchor = (name, x, y, z, color, kind, host) => {
+    if (anchorSeen.has(name)) return;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return;
+    anchorSeen.add(name);
+    anchors.push({ name, x, y, z, color: color || 'white', kind: kind || 'point', host: host || null });
+  };
+  const localToWorld = (rec, lx, ly, lz) => {
+    const sx = rec.sx ?? rec.scale ?? 1, sy = rec.sy ?? rec.scale ?? 1, sz = rec.sz ?? rec.scale ?? 1;
+    const ry = rec.ry || 0, c = Math.cos(ry), s = Math.sin(ry);
+    return [(rec.x || 0) + sx * lx * c + sz * lz * s, (rec.y || 0) + sy * ly, (rec.z || 0) - sx * lx * s + sz * lz * c];
+  };
+  for (const key of ['pyramid', 'stadium', 'arch', 'holotower']) {
+    if (!presentHosts.has(key)) continue;
+    const host = layout.monuments[key];
+    for (const a of HOST_ANCHORS[key]) {
+      const p = localToWorld(host, a.lx, a.ly, a.lz);
+      pushAnchor(`anchor_${key}_${a.tag}`, p[0], p[1], p[2], a.color, a.kind, key);
+    }
+  }
+  for (const rec of layout.rimwall) {
+    if (!presentHosts.has(rec.name)) continue;
+    for (const a of (HOST_ANCHORS[rec.node] || [])) {
+      const p = localToWorld(rec, a.lx, a.ly, a.lz);
+      pushAnchor(`anchor_${rec.name}_${a.tag}`, p[0], p[1], p[2], a.color, a.kind, rec.name);
+    }
+  }
+  for (const rec of instances) {
+    if (rec.kind === 'landmark' && rec.asset === 'mega_spire') {
+      const p = localToWorld(rec, 0, 900.0, 0);
+      pushAnchor('anchor_spire_crown', p[0], p[1], p[2], 'white', 'tower', rec.name);
+    } else if (rec.kind === 'ad') {
+      const ad = AD_ANCHOR_TOPS[rec.node];
+      if (!ad) continue;
+      const p = localToWorld(rec, 0, ad.top, 0);
+      pushAnchor(`anchor_${rec.name}_top`, p[0], p[1], p[2], ad.color, ad.kind, rec.name);
+    }
+  }
+  for (const m of showMounts) {
+    const sp = SHOW_ANCHORS[m.node];
+    if (!sp) continue;
+    const p = localToWorld(m, sp.offset[0], sp.offset[1], sp.offset[2]);
+    pushAnchor(`${m.name}_${sp.kind}`, p[0], p[1], p[2], sp.color, sp.kind, m.host);
+    if (sp.ring) {
+      const R = sp.ring;
+      for (let k = 0; k < R.count; k++) {
+        const a = (R.phaseDeg + k * 360 / R.count) * DEG;
+        const q = localToWorld(m, R.radius * Math.cos(a), R.y, R.radius * Math.sin(a));
+        pushAnchor(`${m.name}_pod_${k}`, q[0], q[1], q[2], sp.color, 'emitter', m.host);
+      }
+    }
+  }
 
   // ── 4. airships + flagship squad (InstancedMesh per type; update() rewrites the matrices) ──
   const airGroup = new THREE.Group();
@@ -1368,12 +1671,24 @@ export async function createMegacity(scene, opts = {}) {
     else drawsByGroup.static++;
   });
   const materials = [...materialSet.values()];
+  // canonical materials grouped by palette name (m5 night_show / m9 neon_life drive them by group)
+  const materialGroups = { cyan: [], magenta: [], amber: [], white: [], red: [], windows: [], ads: [] };
+  const MATERIAL_GROUP_OF = {
+    neon_cyan: 'cyan', neon_magenta: 'magenta', neon_amber: 'amber', neon_white: 'white', neon_red: 'red',
+    mega_windows: 'windows', mega_ads: 'ads',
+  };
+  for (const m of materials) {
+    const g = m && m.name !== undefined ? MATERIAL_GROUP_OF[m.name] : undefined;
+    if (g) materialGroups[g].push(m);
+  }
   for (const name of MEGACITY_ASSETS) {
     const a = assets[name];
     a.instances = instances.reduce((n, r) => n + (r.asset === name ? 1 : 0), 0);
     a.tris = Math.round(trisByAsset[name] || 0);
     a.materials = matsByAsset[name] ? matsByAsset[name].size : 0;
   }
+  // show hardware is not part of the 140-record `instances` table: count its mounts on the asset.
+  assets[SHOW_ASSET].instances = showMounts.length;
   // kit nodes that actually made it in
   const nodeReport = {
     mega_maglev: ['maglev_span', 'maglev_pylon', 'maglev_station'],
@@ -1387,6 +1702,7 @@ export async function createMegacity(scene, opts = {}) {
     mega_holotower: ['holotower_assembly'],
     mega_flagship: ['mothership_a', 'escort_a'],
     mega_arch: ['arch_assembly'],
+    mega_show_arrays: SHOW_NODE_NAMES,
   };
   for (const [assetName, nodes] of Object.entries(nodeReport)) {
     if (!assets[assetName].ok) continue;
@@ -1408,6 +1724,17 @@ export async function createMegacity(scene, opts = {}) {
     droppedSkyline: droppedSkyline.length,
     nodeFallbacks: nodeFallbacks.slice(),
     byAsset: Object.fromEntries(MEGACITY_ASSETS.map((n) => [n, { ok: assets[n].ok, instances: assets[n].instances, tris: assets[n].tris }])),
+    anchors: anchors.length,
+    showArrays: {
+      asset: SHOW_ASSET,
+      ok: !!showModel,
+      expected: showSpecs.length,
+      placed: showMounts.length,
+      byNode: Object.fromEntries(SHOW_NODE_NAMES.map((n) => [n, showMounts.reduce((c, m) => c + (m.node === n ? 1 : 0), 0)])),
+      specByNode: Object.fromEntries(SHOW_NODE_NAMES.map((n) => [n, showSpecs.reduce((c, m) => c + (m.node === n ? 1 : 0), 0)])),
+      missingNodes: [...showNodeMissing],
+      tris: Math.round(trisByAsset[SHOW_ASSET] || 0),
+    },
   };
 
   function dispose() {
@@ -1415,5 +1742,5 @@ export async function createMegacity(scene, opts = {}) {
     if (group.parent) group.parent.remove(group);
   }
 
-  return { group, assets, instances, missing, droppedSkyline, update, stats, materials, plan, layout, dispose };
+  return { group, assets, instances, missing, droppedSkyline, update, stats, materials, plan, layout, dispose, materialGroups, anchors, showMounts };
 }

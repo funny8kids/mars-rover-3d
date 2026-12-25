@@ -1,0 +1,93 @@
+[qa9] mode=all shots=night_start,day_start,dusk_start,night_hub,storm_start url=http://127.0.0.1:5173 viewport=1280x720 frames=6 dt=0.05 wait=600ms tag=r9_
+[qa9] menu ready in 3128ms (loader=splash hidden)
+[qa9] start ok in 2613ms (total 5742ms, state.bootMs=5530, quality=std)
+[qa9] rAF freeze: ok frame=623
+[qa9] pin-time: sky.setSun uTime=2s
+[qa9] shot night_start: 918795B 39119ms (7 frames, 402ms/frame, camDist=8.3, cap 35509ms) | nightF=1 duskF=0 stormF=0 | rain uLevel=1 vis=true drops=1600 splashes=480 | calls=762 tris=2172840 frame=830 | q=std | lum mean=59.58 med=48.78 clip=0.481%
+[qa9] shot day_start: 954624B 9614ms (7 frames, 10ms/frame, camDist=8.3, cap 8749ms) | nightF=0 duskF=0 stormF=0 | rain uLevel=0 vis=false drops=1600 splashes=480 | calls=724 tris=2104238 frame=1037 | q=std | lum mean=124.69 med=131.1 clip=0.417%
+[qa9] shot dusk_start: 961773B 10309ms (7 frames, 7ms/frame, camDist=8.3, cap 9471ms) | nightF=0 duskF=0.9997040078435862 stormF=0 | rain uLevel=0.799763206274869 vis=true drops=1600 splashes=480 | calls=769 tris=2288448 frame=1244 | q=std | lum mean=76.85 med=62.44 clip=0.457%
+[qa9] shot night_hub: 925004B 14014ms (7 frames, 71ms/frame, camDist=8.3, cap 12732ms) | nightF=1 duskF=0 stormF=0 | rain uLevel=1 vis=true drops=1600 splashes=480 | calls=998 tris=2583227 frame=1451 | q=std | lum mean=41.35 med=32.04 clip=0.122%
+[qa9] shot storm_start: 648266B 10989ms (7 frames, 11ms/frame, camDist=8.3, cap 10127ms) | nightF=1 duskF=0 stormF=0.943007400557822 | rain uLevel=0.528496299721089 vis=true drops=1600 splashes=480 | calls=753 tris=2165116 frame=1658 | q=std | lum mean=36.84 med=30.58 clip=0%
+
+[qa9] assertions:
+  PASS raf-freeze                     setAnimationLoop(null) at renderer frame 623
+  PASS pin-time                       sky.setSun time pinned to 2s (sky uTime fixed; <0 disables)
+  PASS no-uncaught-errors             pageErrors=0 crashed=false
+  PASS no-js-console-errors           console.error=0 log.error(js)=0 (warnings=44)
+  WARN network-clean                  known R8 404: http://127.0.0.1:5173/afterglow.png (missing decorative splash asset; pre-existing src/afterglow.css)
+  PASS boot<=60s                      menu 3128ms + start 2613ms = 5742ms; state.bootMs=5530; limit 60s
+  PASS start-ok                       started=true final={"started":true,"paused":false,"faults":0,"fps":52.6315789473684,"quality":"std","pos":[-26,1.010000011920929,-33.6]}
+  PASS update-faults=0                state.faults=0
+  PASS alive-at-end                   {"started":true,"paused":false,"faults":0,"fps":52.6315789473684,"quality":"std","pos":[-26,1.010000011920929,-33.6]}
+  PASS state-finite@night_start       keys=19
+  PASS neon-counts@night_start        life/weather/holo finite
+  PASS renderer-live@night_start      calls/frame=762 tris/frame=2172840 frame=830 pr=1 size=[1280,720] mem={"geometries":479,"textures":135}
+  PASS photo-pose@night_start         camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)
+  PASS night-rain-active@night_start  rain uLevel: on=true uLevel=1 vis=true drops=1600 splashes=480 activeDraws=4
+  PASS nightF@night_start             nightF=1 duskF=0 dayF=0
+  PASS flash-range@night_start        env.flash=0
+  PASS uShow-range@night_start        uShow=0
+  PASS uFlash-range@night_start       uFlash=0
+  PASS state-finite@day_start         keys=19
+  PASS neon-counts@day_start          life/weather/holo finite
+  PASS renderer-live@day_start        calls/frame=724 tris/frame=2104238 frame=1037 pr=1 size=[1280,720] mem={"geometries":479,"textures":135}
+  PASS photo-pose@day_start           camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)
+  PASS day-state                      dayF=1 nightF=0 duskF=0
+  PASS day-rain-off                   rain uLevel: on=false uLevel=0 vis=false drops=1600
+  PASS day-no-thunder                 env.flash=0 sky.uFlash=0
+  PASS day-no-show                    sky.uShow=0 nightShow.active=false
+  PASS flash-range@day_start          env.flash=0
+  PASS uShow-range@day_start          uShow=0
+  PASS uFlash-range@day_start         uFlash=0
+  PASS state-finite@dusk_start        keys=19
+  PASS neon-counts@dusk_start         life/weather/holo finite
+  PASS renderer-live@dusk_start       calls/frame=769 tris/frame=2288448 frame=1244 pr=1 size=[1280,720] mem={"geometries":479,"textures":135}
+  PASS photo-pose@dusk_start          camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)
+  PASS dusk-state                     duskF=0.9997040078435862 nightF=0 dayF=0.14900311310052125
+  PASS dusk-rain-active               rain uLevel: on=true uLevel=0.799763206274869 vis=true drops=1600
+  PASS flash-range@dusk_start         env.flash=0
+  PASS uShow-range@dusk_start         uShow=0
+  PASS uFlash-range@dusk_start        uFlash=0
+  PASS state-finite@night_hub         keys=19
+  PASS neon-counts@night_hub          life/weather/holo finite
+  PASS renderer-live@night_hub        calls/frame=998 tris/frame=2583227 frame=1451 pr=1 size=[1280,720] mem={"geometries":630,"textures":205}
+  PASS photo-pose@night_hub           camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)
+  PASS night-rain-active@night_hub    rain uLevel: on=true uLevel=1 vis=true drops=1600 splashes=480 activeDraws=4
+  PASS nightF@night_hub               nightF=1 duskF=0 dayF=0
+  PASS flash-range@night_hub          env.flash=0
+  PASS uShow-range@night_hub          uShow=0
+  PASS uFlash-range@night_hub         uFlash=0
+  PASS state-finite@storm_start       keys=19
+  PASS neon-counts@storm_start        life/weather/holo finite
+  PASS renderer-live@storm_start      calls/frame=753 tris/frame=2165116 frame=1658 pr=1 size=[1280,720] mem={"geometries":631,"textures":205}
+  PASS photo-pose@storm_start         camera→rover dist=8.3 (photo orbit target ≈7.9 m, fov 55)
+  PASS night-rain-active@storm_start  rain uLevel: on=true uLevel=0.528496299721089 vis=true drops=1600 splashes=480 activeDraws=4
+  PASS nightF@storm_start             nightF=1 duskF=0 dayF=0
+  PASS storm-state                    stormF=0.943007400557822 phase=front
+  PASS storm-rain-active              rain uLevel: on=true uLevel=0.528496299721089 vis=true drops=1600
+  PASS flash-range@storm_start        env.flash=0
+  PASS uShow-range@storm_start        uShow=0
+  PASS uFlash-range@storm_start       uFlash=0
+  PASS r9-core-markers                all 9 core R9 markers present
+  PASS r9-handle-markers              all handle markers present
+  PASS r9-env-tune                    {"nightHemi":1,"nightAmb":1,"fillScale":1,"fogScale":0.977,"fogColorMul":0.85}
+  PASS r9-env-flash                   env.flash=0
+  PASS r9-env-state-15                env.state keys=15
+  PASS r9-sky-uniforms                present=10/10; values={"uGlowW":0.85,"uShow":0,"uFlash":0,"uDay":0,"uDayRaw":0,"uStorm":0.943007400557822,"uTime":2,"uMoonF":0.1512933394979602}
+  PASS r9-post-uniforms               uniforms={uCyberAna:0, uAnaStrength:0.34420693431967364, uStarAmt:0.2615747567062859, uAnaW:1, uStarW:1, uRainLensW:1} bloom={"strength":0.23200000000000004,"threshold":0.25904100138704106}
+  PASS r9-life-show                   setShow=true tune={"beam":1,"pillar":1,"traffic":1,"beacon":1}
+  PASS r9-holo-show                   setShow=true tune={"intensity":1}
+  PASS r9-megacity-show               showMounts=21 anchors=65 groups={"cyan":2,"magenta":2,"amber":2,"white":1,"red":2,"windows":16,"ads":4} stats.showArrays={"asset":"mega_show_arrays","ok":true,"expected":21,"placed":21,"byNode":{"beam_pod":15,"ring_emitter":1,"holo_lens":2,"…
+  PASS r9-show-asset                  missing=[]
+  PASS r9-weather-splashes            counts.splashes=480
+  PASS r9-weather-budget              draws=4 tris=4164
+  PASS r9-wet-ground-budget           counts={"grid":48,"verts":2401,"tris":4608,"draws":1,"activeDraws":1,"maxDraws":1,"maxTris":4608,"radius":110,"lights":8,"ripples":3,"resamples":4,"pixelRatio":1,"leve…
+
+[qa9] PASS — pass=71 fail=0 skip=0 warn=1 | r9=true | 90301ms
+[qa9] json: .scratch/qa9run/m16/audits/qa_all_r9.json
+[qa9] png: previews/r9_night_start.png 918795B sha ea2780cad39ddb0b | lum mean=59.58 median=48.78 p95=123.47 clip=0.481% dark=0.074% sat=0.659 bands=72.05/61.09/45.58 cyan=2.881% mag=1.874% amb=0.363% bar=0.114%(4r)
+[qa9] png: previews/r9_day_start.png 954624B sha 37a88f5a453a9853 | lum mean=124.69 median=131.1 p95=187.41 clip=0.417% dark=0.221% sat=0.328 bands=119.92/125.42/128.72 cyan=0.042% mag=0.563% amb=24.107% bar=4.272%(111r)
+[qa9] png: previews/r9_dusk_start.png 961773B sha 91713e6f8e697dd2 | lum mean=76.85 median=62.44 p95=176.47 clip=0.457% dark=0.032% sat=0.353 bands=93.28/80.44/56.82 cyan=0.142% mag=29.993% amb=2.023% bar=1.986%(57r)
+[qa9] png: previews/r9_night_hub.png 925004B sha 149bff4e105cb590 | lum mean=41.35 median=32.04 p95=92.02 clip=0.122% dark=7.782% sat=0.669 bands=52.05/42.95/29.05 cyan=1.842% mag=0.72% amb=0.976% bar=0%(0r)
+[qa9] png: previews/r9_storm_start.png 648266B sha 7dcc9cde0c191d87 | lum mean=36.84 median=30.58 p95=66 clip=0% dark=3.464% sat=0.34 bands=29.48/47.46/33.57 cyan=0.052% mag=1.089% amb=2.431% bar=0%(0r)
+[qa9] exit 0

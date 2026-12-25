@@ -1,0 +1,236 @@
+{
+ "beam_pod": {
+  "bbox_gltf": {
+   "min": [
+    -6.95,
+    -4.0,
+    -6.503
+   ],
+   "max": [
+    6.95,
+    22.242,
+    8.008
+   ]
+  },
+  "size": [
+   13.9,
+   26.242,
+   14.511
+  ],
+  "footprint": "12x12 slab, top y=-1, bottom y=-4 (embed >=1 m below ground plane y=0)",
+  "lens_mouth": [
+   0.0,
+   17.585,
+   6.209
+  ],
+  "beam_dir": [
+   0.0,
+   0.5,
+   0.866
+  ],
+  "beam_pitch_deg": 30.0,
+  "lens_radius": 3.75,
+  "trunnion_pivot": [
+   0.0,
+   14.0,
+   0.0
+  ],
+  "top_beacon": [
+   0.0,
+   21.642,
+   -1.064
+  ]
+ },
+ "ring_emitter": {
+  "bbox_gltf": {
+   "min": [
+    -26.35,
+    -2.0,
+    -26.35
+   ],
+   "max": [
+    26.35,
+    11.16,
+    26.35
+   ]
+  },
+  "size": [
+   52.7,
+   13.16,
+   52.7
+  ],
+  "ring_center": [
+   0.0,
+   6.0,
+   0.0
+  ],
+  "ring_major_radius": 18.0,
+  "tube_radius": 3.0,
+  "ring_outer_radius": 21.0,
+  "footprint": "4 foot pads bottom y=-2 (embed >=1 m); ring tube spans y 3..9 (thickness 6)",
+  "pod_muzzles": [
+   [
+    26.35,
+    7.0,
+    0.0
+   ],
+   [
+    0.0,
+    7.0,
+    -26.35
+   ],
+   [
+    -26.35,
+    7.0,
+    0.0
+   ],
+   [
+    0.0,
+    7.0,
+    26.35
+   ]
+  ],
+  "pod_dirs": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -1
+   ],
+   [
+    -1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ]
+  ],
+  "beacons": [
+   [
+    21.8,
+    10.62,
+    0.0
+   ],
+   [
+    0.0,
+    10.62,
+    -21.8
+   ],
+   [
+    -21.8,
+    10.62,
+    0.0
+   ],
+   [
+    0.0,
+    10.62,
+    21.8
+   ]
+  ]
+ },
+ "holo_lens": {
+  "bbox_gltf": {
+   "min": [
+    -6.83,
+    -2.0,
+    -4.3
+   ],
+   "max": [
+    6.83,
+    26.474,
+    5.122
+   ]
+  },
+  "size": [
+   13.66,
+   28.474,
+   9.422
+  ],
+  "footprint": "8x8 base, y -2..4 (embed 2 m); mast top plate y 21.7..22.5; whip to 24.8",
+  "dish_center": [
+   0.0,
+   19.44,
+   2.7
+  ],
+  "dish_dir": [
+   0.0,
+   0.342,
+   0.9397
+  ],
+  "dish_pitch_deg": 20.0,
+  "dish_outer_radius": 6.83,
+  "lens_center": [
+   0.0,
+   18.818,
+   0.99
+  ],
+  "top_beacon": [
+   0.0,
+   26.037,
+   0.299
+  ]
+ },
+ "laser_mast": {
+  "bbox_gltf": {
+   "min": [
+    -3.0,
+    -10.0,
+    -3.0
+   ],
+   "max": [
+    3.0,
+    60.276,
+    3.0
+   ]
+  },
+  "size": [
+   6.0,
+   70.276,
+   6.0
+  ],
+  "footprint": "6x6x2 footing y -10..-8 (embed 10 m); mast y -8..56; head top 60.28",
+  "head_pivot": [
+   0.0,
+   57.8,
+   0.0
+  ],
+  "lens_center": [
+   0.0,
+   58.357,
+   2.621
+  ],
+  "beam_dir": [
+   0.0,
+   0.2079,
+   0.9781
+  ],
+  "beam_pitch_deg": 12.0,
+  "lens_radius": 0.82,
+  "platforms_y": [
+   15.2,
+   36.4,
+   52.3
+  ],
+  "bands_y": [
+   25.8,
+   47.0
+  ],
+  "top_beacon": [
+   0.0,
+   59.916,
+   -0.961
+  ],
+  "beacons_top_platform": [
+   0.0,
+   59.916,
+   -0.961
+  ]
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "three": "169",
+ "buildMs": 479,
+ "assets": {
+  "loaded": 18,
+  "missing": 0,
+  "total": 18
+ },
+ "missing": [],
+ "instances": 140,
+ "draws": 92,
+ "tris": 611792,
+ "verts": 876453,
+ "materials": 40,
+ "drawsByGroup": {
+  "static": 36,
+  "maglev": 15,
+  "airships": 20,
+  "flagship": 21
+ },
+ "byAsset": {
+  "mega_spire": {
+   "ok": true,
+   "instances": 1,
+   "tris": 19104
+  },
+  "mega_arcology_a": {
+   "ok": true,
+   "instances": 2,
+   "tris": 28092
+  },
+  "mega_arcology_b": {
+   "ok": true,
+   "instances": 1,
+   "tris": 24724
+  },
+  "mega_skyline": {
+   "ok": true,
+   "instances": 1,
+   "tris": 14676
+  },
+  "mega_maglev": {
+   "ok": true,
+   "instances": 59,
+   "tris": 73948
+  },
+  "mega_holo_ads": {
+   "ok": true,
+   "instances": 28,
+   "tris": 69896
+  },
+  "mega_airships": {
+   "ok": true,
+   "instances": 4,
+   "tris": 33400
+  },
+  "mega_gate": {
+   "ok": true,
+   "instances": 1,
+   "tris": 17312
+  },
+  "mega_refinery": {
+   "ok": true,
+   "instances": 1,
+   "tris": 23448
+  },
+  "mega_rimwall": {
+   "ok": true,
+   "instances": 6,
+   "tris": 41352
+  },
+  "mega_skyring": {
+   "ok": true,
+   "instances": 18,
+   "tris": 38304
+  },
+  "mega_pyramid": {
+   "ok": true,
+   "instances": 1,
+   "tris": 21130
+  },
+  "mega_stadium": {
+   "ok": true,
+   "instances": 1,
+   "tris": 23336
+  },
+  "mega_megablocks": {
+   "ok": true,
+   "instances": 10,
+   "tris": 33040
+  },
+  "mega_holotower": {
+   "ok": true,
+   "instances": 1,
+   "tris": 17914
+  },
+  "mega_flagship": {
+   "ok": true,
+   "instances": 4,
+   "tris": 40832
+  },
+  "mega_arch": {
+   "ok": true,
+   "instances": 1,
+   "tris": 13628
+  },
+  "mega_show_arrays": {
+   "ok": true,
+   "instances": 27,
+   "tris": 77656
+  }
+ },
+ "showArrays": {
+  "asset": "mega_show_arrays",
+  "ok": true,
+  "expected": 27,
+  "placed": 27,
+  "byNode": {
+   "beam_pod": 18,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 6
+  },
+  "specByNode": {
+   "beam_pod": 18,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 6
+  },
+  "missingNodes": [],
+  "tris": 77656
+ },
+ "showMounts": 27,
+ "anchors": 76,
+ "anchorKinds": {
+  "tower": 16,
+  "hub": 1,
+  "billboard": 12,
+  "arch": 4,
+  "pylon": 12,
+  "muzzle": 24,
+  "ring": 1,
+  "emitter": 4,
+  "lens": 2
+ },
+ "anchorColors": {
+  "white": 9,
+  "amber": 15,
+  "magenta": 21,
+  "cyan": 25,
+  "red": 6
+ },
+ "materialGroups": {
+  "cyan": [
+   "neon_cyan",
+   "neon_cyan"
+  ],
+  "magenta": [
+   "neon_magenta",
+   "neon_magenta"
+  ],
+  "amber": [
+   "neon_amber",
+   "neon_amber"
+  ],
+  "white": [
+   "neon_white"
+  ],
+  "red": [
+   "neon_red",
+   "neon_red"
+  ],
+  "windows": [
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows"
+  ],
+  "ads": [
+   "mega_ads",
+   "mega_ads",
+   "mega_ads",
+   "mega_ads"
+  ]
+ },
+ "materialNames": [
+  "mega_ads",
+  "mega_ads",
+  "mega_ads",
+  "mega_ads",
+  "mega_dark",
+  "mega_dark",
+  "mega_glass",
+  "mega_glass",
+  "mega_hull",
+  "mega_hull",
+  "mega_rust",
+  "mega_steel",
+  "mega_steel",
+  "mega_trim",
+  "mega_trim",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "neon_amber",
+  "neon_amber",
+  "neon_cyan",
+  "neon_cyan",
+  "neon_magenta",
+  "neon_magenta",
+  "neon_red",
+  "neon_red",
+  "neon_white"
+ ],
+ "droppedSkyline": 13,
+ "showArrayGlbPresent": false,
+ "std": {
+  "instances": 123,
+  "draws": 82,
+  "tris": 508776,
+  "verts": 736057,
+  "materials": 40,
+  "showArrays": {
+   "asset": "mega_show_arrays",
+   "ok": true,
+   "expected": 21,
+   "placed": 21,
+   "byNode": {
+    "beam_pod": 15,
+    "ring_emitter": 1,
+    "holo_lens": 2,
+    "laser_mast": 3
+   },
+   "specByNode": {
+    "beam_pod": 15,
+    "ring_emitter": 1,
+    "holo_lens": 2,
+    "laser_mast": 3
+   },
+   "missingNodes": [],
+   "tris": 58240
+  },
+  "anchors": 65
+ },
+ "showOff": {
+  "draws": 92,
+  "tris": 534136,
+  "verts": 768455,
+  "showTris": 77656
+ },
+ "showDelta": {
+  "draws": 0,
+  "tris": 77656,
+  "verts": 107998
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "environment": {
+  "stateKeys": [
+   "clock",
+   "dayF",
+   "duskF",
+   "nightF",
+   "stormAmp",
+   "stormEta",
+   "stormF",
+   "stormGust",
+   "stormLoad",
+   "stormPhase",
+   "stormSpeed",
+   "stormWindX",
+   "stormWindZ",
+   "sunDir",
+   "sunShade"
+  ]
+ },
+ "files": {
+  "src/fx/neon_life.js": {
+   "bytes": 63374,
+   "exports": [
+    "SHADERS",
+    "createNeonLife",
+    "default"
+   ],
+   "lines": 1311,
+   "math_random": 0,
+   "returnKeys": [
+    "anchors",
+    "counts",
+    "dispose",
+    "group",
+    "holo",
+    "lanes",
+    "layout",
+    "materials",
+    "obstacles",
+    "planSource",
+    "resize",
+    "setPixelRatio",
+    "setQuality",
+    "update"
+   ],
+   "runtime_keys": [
+    "SHADERS",
+    "createNeonLife",
+    "default"
+   ],
+   "sha256": "5fae15b25fa910f84f7de8f1275c23602ad3efb6370775f802e7c5015c157836",
+   "uniforms": [
+    "uCam",
+    "uFocal",
+    "uLevel",
+    "uPR",
+    "uTime"
+   ]
+  },
+  "src/fx/neon_weather.js": {
+   "bytes": 25066,
+   "exports": [
+    "createNeonWeather",
+    "default"
+   ],
+   "lines": 666,
+   "math_random": 0,
+   "returnKeys": [
+    "counts",
+    "dispose",
+    "group",
+    "materials",
+    "setPixelRatio",
+    "setQuality",
+    "uniforms",
+    "update"
+   ],
+   "runtime_keys": [
+    "createNeonWeather",
+    "default"
+   ],
+   "sha256": "b4e7e1a1dc28d98bbcb381d96e01430c9b463d8d33edb427325df5caa4a6a643",
+   "uniforms": [
+    "uCamPos",
+    "uColA",
+    "uColB",
+    "uColHead",
+    "uColTail",
+    "uColWarm",
+    "uDay",
+    "uDusk",
+    "uFocal",
+    "uHeight",
+    "uLevel",
+    "uNight",
+    "uPR",
+    "uRadius",
+    "uStorm",
+    "uTime",
+    "uWind"
+   ]
+  },
+  "src/fx/post.js": {
+   "bytes": 32261,
+   "exports": [
+    "STARBURST_STEP",
+    "createPost",
+    "cyberAnaThreshold",
+    "cyberAnamorphicStrength",
+    "cyberChromaticAmount",
+    "cyberScanAmount",
+    "cyberStarburstAmount",
+    "cyberStarburstThreshold",
+    "cyberToneWeight"
+   ],
+   "lines": 579,
+   "math_random": 1,
+   "runtime_keys": [
+    "STARBURST_STEP",
+    "createPost",
+    "cyberAnaThreshold",
+    "cyberAnamorphicStrength",
+    "cyberChromaticAmount",
+    "cyberScanAmount",
+    "cyberStarburstAmount",
+    "cyberStarburstThreshold",
+    "cyberToneWeight"
+   ],
+   "sha256": "f825faa5dc8ee7a0ea11a06f472cdb2f5b979d466ac6eca35bc020cbbf549d12",
+   "uniforms": [
+    "tDiffuse",
+    "tInput",
+    "tStreak",
+    "uAnaGate",
+    "uAnaStrength",
+    "uAnaThreshold",
+    "uCA",
+    "uCaAmount",
+    "uCyberAna",
+    "uCyberCA",
+    "uCyberStar",
+    "uCyberTone",
+    "uDirt",
+    "uDirtTex",
+    "uExposure",
+    "uFlash",
+    "uFlashCol",
+    "uGodRay",
+    "uGrade",
+    "uGrain",
+    "uHeat",
+    "uHotspot",
+    "uNight",
+    "uRes",
+    "uScanAmt",
+    "uStarAmt",
+    "uStarStep",
+    "uStarThr",
+    "uStep",
+    "uStorm",
+    "uSunUV",
+    "uTexel",
+    "uThreshold",
+    "uTime",
+    "uVignette"
+   ]
+  },
+  "src/fx/sky_holo.js": {
+   "bytes": 32822,
+   "exports": [
+    "SKY_HOLO_BUDGET",
+    "SKY_HOLO_POSES",
+    "createSkyHolo",
+    "default"
+   ],
+   "lines": 687,
+   "math_random": 1,
+   "returnKeys": [
+    "counts",
+    "dispose",
+    "group",
+    "materials",
+    "poses",
+    "resize",
+    "setPixelRatio",
+    "setQuality",
+    "uniforms",
+    "update"
+   ],
+   "runtime_keys": [
+    "SKY_HOLO_BUDGET",
+    "SKY_HOLO_POSES",
+    "createSkyHolo",
+    "default"
+   ],
+   "sha256": "fa6341c39beb6c829b2971e82443aef517e31b2c20f08844766a359852d5258c",
+   "uniforms": [
+    "uDetail",
+    "uDusk",
+    "uFocal",
+    "uLat",
+    "uLevel",
+    "uLon",
+    "uNight",
+    "uPR",
+    "uStorm",
+    "uTime"
+   ]
+  },
+  "src/world/environment.js": {
+   "bytes": 19354,
+   "exports": [
+    "Environment"
+   ],
+   "lines": 316,
+   "math_random": 0,
+   "runtime_keys": [
+    "Environment"
+   ],
+   "sha256": "050c20a1a0da1f7358260999fd1d37c814e2697b7ea636b27780858dce71d1de",
+   "uniforms": [
+    "uLight"
+   ]
+  },
+  "src/world/megacity.js": {
+   "bytes": 75314,
+   "exports": [
+    "DEFAULT_PLAN",
+    "MEGACITY_ASSETS",
+    "R7_OCCUPANCY",
+    "R8_NOMINAL",
+    "computeRound8Layout",
+    "createMegacity",
+    "faceCentre",
+    "r8Occupancy"
+   ],
+   "lines": 1420,
+   "math_random": 0,
+   "runtime_keys": [
+    "DEFAULT_PLAN",
+    "MEGACITY_ASSETS",
+    "R7_OCCUPANCY",
+    "R8_NOMINAL",
+    "computeRound8Layout",
+    "createMegacity",
+    "faceCentre",
+    "r8Occupancy"
+   ],
+   "sha256": "063f03c86757305e7ea2d80dd0a8270797cf7a89a8aa4674b8acd6298bfe9b6a",
+   "uniforms": []
+  },
+  "src/world/sky.js": {
+   "bytes": 38077,
+   "exports": [
+    "createSky"
+   ],
+   "lines": 598,
+   "math_random": 0,
+   "runtime_keys": [
+    "createSky"
+   ],
+   "sha256": "0be862ef4ee084c5bd75d6ad1344a69809ded4dcafc3ea7e7fb2bd1e133aac17",
+   "uniforms": [
+    "uDay",
+    "uDayRaw",
+    "uMoonDir",
+    "uMoonF",
+    "uStorm",
+    "uSunDir",
+    "uTime"
+   ]
+  }
+ },
+ "megacity": {
+  "assets": [
+   "mega_spire",
+   "mega_arcology_a",
+   "mega_arcology_b",
+   "mega_skyline",
+   "mega_maglev",
+   "mega_holo_ads",
+   "mega_airships",
+   "mega_gate",
+   "mega_refinery",
+   "mega_rimwall",
+   "mega_skyring",
+   "mega_pyramid",
+   "mega_stadium",
+   "mega_megablocks",
+   "mega_holotower",
+   "mega_flagship",
+   "mega_arch"
+  ],
+  "layoutHash": "f886802a11e176c86b1bdb72dfdf746822d662594e0bda3d5e7feccd13523c82",
+  "layoutLens": {
+   "droppedSkyline": 5,
+   "flagship": 4,
+   "megablocks": 10,
+   "megablocksSkipped": 2,
+   "monuments": 4,
+   "occupancy": 59,
+   "rimwall": 6,
+   "rimwallDropped": 6,
+   "skyring": 18
+  },
+  "planHash": "9fa1418cfb5d1d4d9864eaeefc9e9aad72ff9cd6a3e12b2c8886e381319d20d9"
+ },
+ "post": {
+  "curves": {
+   "cyberAnaThreshold": 0.55,
+   "cyberAnamorphicStrength": 0.8,
+   "cyberChromaticAmount": 0.0026,
+   "cyberScanAmount": 0.014,
+   "cyberStarburstAmount": 0.62,
+   "cyberToneWeight": 1
+  },
+  "starStep": 0.0075
+ },
+ "schema": "rsb.round9_baseline_r8/v1",
+ "sky": {
+  "uniformKeys": [
+   "uDay",
+   "uDayRaw",
+   "uMoonDir",
+   "uMoonF",
+   "uStorm",
+   "uSunDir",
+   "uTime"
+  ]
+ }
+}

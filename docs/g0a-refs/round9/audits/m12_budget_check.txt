@@ -1,0 +1,4 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+mega_show_arrays      prop_kit        13692   25000    677    0.0     0   10  PASS
+
+SUMMARY assets=1 pass=1 fail=0  (exit 0)

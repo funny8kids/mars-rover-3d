@@ -13,7 +13,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def translate_path(self, path):
         rel = path.split('?', 1)[0].split('#', 1)[0].lstrip('/')
-        if rel.startswith('assets/') and not os.path.exists(os.path.join(ROOT, rel)):
+        # Mirror vite: repo root at /, and public/ mounted at / as the fallback for anything the
+        # root does not have (public/afterglow.png is the menu/loader cover — CSS asks for
+        # /afterglow.png, which only resolved under `npm run dev` until this fallback existed).
+        if not os.path.exists(os.path.join(ROOT, rel)) and os.path.exists(os.path.join(ROOT, 'public', rel)):
             return http.server.SimpleHTTPRequestHandler.translate_path(self, '/public/' + rel)
         return super().translate_path(path)
 

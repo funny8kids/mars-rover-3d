@@ -115,7 +115,7 @@ FX hi：neon_life 4 / 2,768 + sky_holo 4 / 1,506 + neon_weather 4 / 5,786 + wet_
 | `docs/GDD/check-consistency.py` | **overall=PASS** |
 | `tools/sol/orders.mjs` + fun-* 6 套 | 全 PASS（78/78、23 组、399、183、267 条 i18n、223 等） |
 | `push_manifest_scan.py` | 0 秘密命中（2110 文本文件 / 37.1 MB） |
-| **真机 QA `qa9.mjs --all --with-hub`** | **71 pass / 0 fail / 0 skip / 1 warn**（warn = 既有 `afterglow.png` 404；pageErrors=0 consoleErrors=0；boot 5.7 s；冷启动 5 视点夜/昼/暮/暴风） |
+| **真机 QA `qa9.mjs --all --with-hub`** | **71 pass / 0 fail / 0 skip / 1 warn**（warn = `/afterglow.png` 404——根因是本机 `tools/serve.py` 只把 `public/assets/` 挂到 `/assets/`，没有按 vite 规则把 `public/` 其余文件挂到 `/`；菜单/装载封面 `public/afterglow.png`（2.4 MB）与 `public/audio/flight-*.ogg` 因此取不到。已修 `tools/serve.py`（根文件缺失时回退到 `public/`），修后隧道上 `/afterglow.png` 与 `/audio/flight-effects.ogg` 均 200；pageErrors=0 consoleErrors=0；boot 5.7 s；冷启动 5 视点夜/昼/暮/暴风） |
 | 已知旧账（非本轮新增） | `verify_wrapup_claims.py` 155/157（E47 风暴串、E93 时间戳）；`verify_w1_kit --only first-night` 缺 `src/slice/firstNightData.js`；`field.mjs:43` 截图假设旧；W0 审计其余 P0 |
 
 QA 细节（`audits/qa_all_r9.json`）：R9 断言 30 项全过——`env.tune` 5 键、`sky` 10 uniform、`post` 6 uniform + bloom、

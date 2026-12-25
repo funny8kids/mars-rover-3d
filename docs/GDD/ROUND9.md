@@ -58,6 +58,9 @@
 `r9_dusk.png`/`r9_day.png` 证明暮/昼不变；`r9_storm.png` 为暴风夜；`r9_bolt.png` 为晴夜闪电峰值帧
 （flash 0.7788，`sky.uFlash = env.flash = 0.7788`，5 条缎带 1 draw）；`r9_show_hub.png` 为演出高潮
 （t=23.2 s，level 0.948，`sky.uShow=0.948`，holo/neon_life 同步，`shows=1`）。
+> 原图 PNG 体积大，被 `.gitignore` 排除（只在本地保留）；同目录另有 960×540 JPEG 精简版
+> `base_*.jpg` / `r9_*.jpg` / `compare_{start,hub}.jpg`（R8|R9 并排）/ `kit_lineup_{day,night}.jpg`
+> 随仓库入库（合计 ≈1.5 MB），GitHub 上可直接查看。
 
 ## 3. 真机调参记录（协调者，基于 m13 基线 + m14 TUNING + 实拍回测）
 

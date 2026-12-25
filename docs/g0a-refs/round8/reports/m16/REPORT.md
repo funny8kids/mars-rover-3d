@@ -2,7 +2,7 @@
 
 > 结论：`scripts/assemble_preview.py` 按 m12 `round8_plan.json` 把 R7 9 件 + R8 8 件 GLB 合成实景，
 > Cycles CPU 640×360 / 16 spp 产出 6 视点 `previews/view_<vp>_r8.png` + R7 两基线 `view_start_r7.png` / `view_site_s_r7.png`。
-> 多轮渲染：① R7 回退版（R8 GLB 未出现时）→ ② m12 plan 138 实例版 → ③④⑤ 随 m12 plan / m7 旗舰 GLB 更新重复重跑，
+> 多轮渲染（≥2 次重跑）：① R7 回退版（R8 GLB 未出现时）→ ② m12 plan 138 实例版 → ③④ 随 m12 plan / m7 旗舰 GLB 更新重复重跑，
 > 当前为最新一轮（manifest 的 plan/GLB sha256 为准）。**无后处理合成**。
 
 ## 1. 产物
@@ -59,7 +59,7 @@ PYTHONHASHSEED=0 python3 .ultramath/smy2ic203/m16/scripts/make_report.py
 
 ### 5.1 场景与计划
 - plan：`.ultramath/smy2ic203/m12/out/round8_plan.json` sha256 `c03f9751c274aa6cd746a8d65169a8ce9e16e775823273713d0c0778986dbc6e`（140 实例 / 8 件 R8 GLB 全在 / missing=[]）
-- 结果：**140/140 实例，180 对象，534,136 tris（唯一 mesh 87 个 / 291,174 tris）**；droppedSkyline 跳过 13 个节点；warnings 0；scene_key `f4f7e17211e10389`；建景 1.18 s
+- 结果：**140/140 实例，180 对象，534,136 tris（唯一 mesh 87 个 / 291,174 tris）**；droppedSkyline 跳过 13 个节点；warnings 0；scene_key `f4f7e17211e10389`；建景 1.14 s
 - 对照 R7：98 实例，151 对象，313,220 tris（唯一 mesh 71 / 156,706）；scene_key `0374fa26f6817533`
 
 ### 5.2 每件 GLB（实际读取路径、sha256 前 12、实例数、对象数、场景 tris）
@@ -112,7 +112,7 @@ PYTHONHASHSEED=0 python3 .ultramath/smy2ic203/m16/scripts/make_report.py
 | 4 | 06:03 | m12 plan 06:02:46 版（sha `c03f9751…`）+ m7 05:55 重写 + 06:00 协调者把 8 件 R8 GLB 复制进 `public/assets/` | 140 实例 / 180 对象 / 534,136 tris | 当前版；R8 六视点重渲 61 s，全部 17 件读自 `public/assets/`；R7 基线 scene_key 未变沿用 |
 
 - 每轮 plan / GLB sha256 都记在 `audits/preview_manifest.json`。若后续 m12 plan 或任一 GLB 再变，执行 `bash scripts/run_preview.sh` 即只重渲 scene_key 变化的视角（R7 基线通常保持不变）。
-- 确定性：同一场景两次独立进程渲染 `view_hub_r8.png` → sha256 完全相同（`550bf9ca16d4cc84…`，8.1 s vs 9.0 s）；R7 场景也验证过两次 `f8515c71…` 一致。
+- 确定性：对同一 scene_key 用两个独立进程重渲 `view_hub` → sha256 逐字节相同（第 3 轮场景 `550bf9ca16d4cc84…`，8.1 s vs 9.0 s；R7 场景验证过 `f8515c71…` 两次一致）；PNG 已剥离时间元数据。
 
 ## 7. 集成注意点 / 局限
 
@@ -121,7 +121,7 @@ PYTHONHASHSEED=0 python3 .ultramath/smy2ic203/m16/scripts/make_report.py
 3. **相机**：眼高 3 m、垂直 FOV 60°、16:9 按规格；额外加了 6° 上仰（多容纳 840 m 金字塔/520 m 拱/2608 m 尖塔顶部），`--pitch 0` 可还原纯水平。
 4. 地面按规格 ±700 m；另加 ±1200 m 暗色外圈裙板（顶面 −0.5 m）让 r760–930 天际线环不悬空——可删 `setup_ground` 第二行去除。
 5. 运行时 `megacity.js` 有动态/朝向差异（飞艇 bob、母舰 orbit 的 t=0 相位等）以 m12 plan 的静态数值为准；本合景按 plan 摆静态帧。
-6. 若协调者把 R8 GLB 复制进 `public/assets/`，脚本会优先读 `public/assets/`（manifest 记录新路径与 sha）；重跑 `run_preview.sh` 即可。
+6. 协调者已于 06:00 把 8 件 R8 GLB 复制进 `public/assets/`（与成员 out sha 一致）；脚本优先读 `public/assets/` 并在 manifest 记录路径与 sha，之后若再更新重跑 `run_preview.sh` 即可。
 
 ## 8. 遗留 / 未验证
 

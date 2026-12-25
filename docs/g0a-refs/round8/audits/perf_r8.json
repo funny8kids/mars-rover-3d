@@ -1,0 +1,1109 @@
+{
+ "schema": "rsb.perf_r8/v1",
+ "glbs": {
+  "mega_rimwall": {
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m1/out/mega_rimwall.glb",
+   "kb": 1017.5,
+   "tris": 13784,
+   "verts": 25728,
+   "mats": 10,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_rust",
+    "mega_trim",
+    "mega_windows",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_red"
+   ],
+   "tex_mats": [
+    "mega_windows"
+   ],
+   "images": 1,
+   "maxRes": 1024,
+   "texMB": 4.19,
+   "prims": 20,
+   "nodeTris": {
+    "rimwall_a": 6740,
+    "rimwall_b": 7044
+   },
+   "bbox": {
+    "min": [
+     -118.93,
+     -50.0,
+     -24.0
+    ],
+    "max": [
+     358.93,
+     188.0,
+     23.75
+    ]
+   },
+   "budget_ok": true,
+   "budget_fail": []
+  },
+  "mega_skyring": {
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m2/out/mega_skyring.glb",
+   "kb": 271.6,
+   "tris": 4092,
+   "verts": 7244,
+   "mats": 9,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "mega_windows",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_red"
+   ],
+   "tex_mats": [
+    "mega_windows"
+   ],
+   "images": 1,
+   "maxRes": 512,
+   "texMB": 1.05,
+   "prims": 17,
+   "nodeTris": {
+    "skyring_pier": 1800,
+    "skyring_span": 2292
+   },
+   "bbox": {
+    "min": [
+     -68.0,
+     -45.0,
+     -70.22
+    ],
+    "max": [
+     68.0,
+     96.0,
+     8.0
+    ]
+   },
+   "budget_ok": true,
+   "budget_fail": []
+  },
+  "mega_pyramid": {
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m3/out/mega_pyramid.glb",
+   "kb": 1074.4,
+   "tris": 21130,
+   "verts": 29900,
+   "mats": 10,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_glass",
+    "mega_trim",
+    "mega_windows",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_red"
+   ],
+   "tex_mats": [
+    "mega_windows"
+   ],
+   "images": 1,
+   "maxRes": 1024,
+   "texMB": 4.19,
+   "prims": 10,
+   "nodeTris": {
+    "pyramid_assembly": 21130
+   },
+   "bbox": {
+    "min": [
+     -130.68,
+     -55.0,
+     -131.67
+    ],
+    "max": [
+     130.68,
+     840.0,
+     143.64
+    ]
+   },
+   "budget_ok": true,
+   "budget_fail": []
+  },
+  "mega_stadium": {
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m4/out/mega_stadium.glb",
+   "kb": 968.0,
+   "tris": 23336,
+   "verts": 25618,
+   "mats": 9,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "mega_windows",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_red"
+   ],
+   "tex_mats": [
+    "mega_windows"
+   ],
+   "images": 1,
+   "maxRes": 1024,
+   "texMB": 4.19,
+   "prims": 9,
+   "nodeTris": {
+    "stadium_assembly": 23336
+   },
+   "bbox": {
+    "min": [
+     -197.5,
+     -45.0,
+     -197.5
+    ],
+    "max": [
+     197.5,
+     401.2,
+     197.5
+    ]
+   },
+   "budget_ok": true,
+   "budget_fail": []
+  },
+  "mega_megablocks": {
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m5/out/mega_megablocks.glb",
+   "kb": 1146.7,
+   "tris": 20168,
+   "verts": 26398,
+   "mats": 10,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_glass",
+    "mega_trim",
+    "mega_windows",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_red"
+   ],
+   "tex_mats": [
+    "mega_windows"
+   ],
+   "images": 1,
+   "maxRes": 1024,
+   "texMB": 4.19,
+   "prims": 60,
+   "nodeTris": {
+    "megablock_a": 1976,
+    "megablock_b": 3628,
+    "megablock_c": 3372,
+    "megablock_d": 3896,
+    "megablock_e": 3720,
+    "megablock_f": 3576
+   },
+   "bbox": {
+    "min": [
+     -192.35,
+     0.0,
+     -98.55
+    ],
+    "max": [
+     195.35,
+     640.0,
+     98.7
+    ]
+   },
+   "budget_ok": true,
+   "budget_fail": []
+  },
+  "mega_holotower": {
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m6/out/mega_holotower.glb",
+   "kb": 1318.9,
+   "tris": 17914,
+   "verts": 27082,
+   "mats": 12,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_rust",
+    "mega_trim",
+    "mega_windows",
+    "mega_ads",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_white",
+    "neon_red"
+   ],
+   "tex_mats": [
+    "mega_ads",
+    "mega_windows"
+   ],
+   "images": 2,
+   "maxRes": 1024,
+   "texMB": 5.83,
+   "prims": 12,
+   "nodeTris": {
+    "holotower_assembly": 17914
+   },
+   "bbox": {
+    "min": [
+     -66.0,
+     -45.0,
+     -69.4
+    ],
+    "max": [
+     66.0,
+     430.0,
+     69.4
+    ]
+   },
+   "budget_ok": true,
+   "budget_fail": []
+  },
+  "mega_flagship": {
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m7/out/mega_flagship.glb",
+   "kb": 1159.7,
+   "tris": 20416,
+   "verts": 20048,
+   "mats": 11,
+   "matNames": [
+    "mega_hull",
+    "mega_steel",
+    "mega_trim",
+    "mega_glass",
+    "mega_windows",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_red",
+    "neon_white",
+    "mega_ads"
+   ],
+   "tex_mats": [
+    "mega_ads",
+    "mega_windows"
+   ],
+   "images": 2,
+   "maxRes": 1024,
+   "texMB": 5.24,
+   "prims": 21,
+   "nodeTris": {
+    "escort_a": 2492,
+    "mothership_a": 17924
+   },
+   "bbox": {
+    "min": [
+     -77.6,
+     -77.6,
+     -210.0
+    ],
+    "max": [
+     105.89,
+     77.6,
+     210.0
+    ]
+   },
+   "budget_ok": true,
+   "budget_fail": []
+  },
+  "mega_arch": {
+   "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m8/out/mega_arch.glb",
+   "kb": 856.8,
+   "tris": 13628,
+   "verts": 24320,
+   "mats": 11,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "mega_glass",
+    "mega_windows",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_white",
+    "neon_red"
+   ],
+   "tex_mats": [
+    "mega_windows"
+   ],
+   "images": 1,
+   "maxRes": 512,
+   "texMB": 1.05,
+   "prims": 11,
+   "nodeTris": {
+    "arch_assembly": 13628
+   },
+   "bbox": {
+    "min": [
+     -273.0,
+     -50.0,
+     -49.4
+    ],
+    "max": [
+     273.0,
+     627.6,
+     49.4
+    ]
+   },
+   "budget_ok": true,
+   "budget_fail": []
+  }
+ },
+ "plan": ".ultramath/smy2ic203/m12/out/round8_plan.json",
+ "provisional": false,
+ "measurement_paths": {
+  "mega_arch": ".ultramath/smy2ic203/m8/out/mega_arch.glb",
+  "mega_flagship": ".ultramath/smy2ic203/m7/out/mega_flagship.glb",
+  "mega_holotower": ".ultramath/smy2ic203/m6/out/mega_holotower.glb",
+  "mega_megablocks": ".ultramath/smy2ic203/m5/out/mega_megablocks.glb",
+  "mega_pyramid": ".ultramath/smy2ic203/m3/out/mega_pyramid.glb",
+  "mega_rimwall": ".ultramath/smy2ic203/m1/out/mega_rimwall.glb",
+  "mega_skyring": ".ultramath/smy2ic203/m2/out/mega_skyring.glb",
+  "mega_stadium": ".ultramath/smy2ic203/m4/out/mega_stadium.glb"
+ },
+ "assembly": {
+  "new_tris": 229536,
+  "base_tris": 304600,
+  "total": 534136,
+  "skyline_saved": 8620,
+  "per": [
+   {
+    "asset": "mega_airships",
+    "node": "airship_a",
+    "n": 2,
+    "tris_node": 10464,
+    "tris_scene": 20928
+   },
+   {
+    "asset": "mega_airships",
+    "node": "airship_b",
+    "n": 2,
+    "tris_node": 6236,
+    "tris_scene": 12472
+   },
+   {
+    "asset": "mega_arch",
+    "node": "arch_assembly",
+    "n": 1,
+    "tris_node": 13628,
+    "tris_scene": 13628
+   },
+   {
+    "asset": "mega_arcology_a",
+    "node": null,
+    "n": 2,
+    "tris_node": 14046,
+    "tris_scene": 28092
+   },
+   {
+    "asset": "mega_arcology_b",
+    "node": null,
+    "n": 1,
+    "tris_node": 24724,
+    "tris_scene": 24724
+   },
+   {
+    "asset": "mega_flagship",
+    "node": "escort_a",
+    "n": 2,
+    "tris_node": 2492,
+    "tris_scene": 4984
+   },
+   {
+    "asset": "mega_flagship",
+    "node": "mothership_a",
+    "n": 2,
+    "tris_node": 17924,
+    "tris_scene": 35848
+   },
+   {
+    "asset": "mega_gate",
+    "node": null,
+    "n": 1,
+    "tris_node": 17312,
+    "tris_scene": 17312
+   },
+   {
+    "asset": "mega_holo_ads",
+    "node": "billboard_a",
+    "n": 6,
+    "tris_node": 2080,
+    "tris_scene": 12480
+   },
+   {
+    "asset": "mega_holo_ads",
+    "node": "billboard_b",
+    "n": 4,
+    "tris_node": 1240,
+    "tris_scene": 4960
+   },
+   {
+    "asset": "mega_holo_ads",
+    "node": "billboard_c",
+    "n": 2,
+    "tris_node": 1668,
+    "tris_scene": 3336
+   },
+   {
+    "asset": "mega_holo_ads",
+    "node": "light_pylon",
+    "n": 12,
+    "tris_node": 3384,
+    "tris_scene": 40608
+   },
+   {
+    "asset": "mega_holo_ads",
+    "node": "neon_arch",
+    "n": 4,
+    "tris_node": 2128,
+    "tris_scene": 8512
+   },
+   {
+    "asset": "mega_holotower",
+    "node": "holotower_assembly",
+    "n": 1,
+    "tris_node": 17914,
+    "tris_scene": 17914
+   },
+   {
+    "asset": "mega_maglev",
+    "node": "maglev_pylon",
+    "n": 19,
+    "tris_node": 980,
+    "tris_scene": 18620
+   },
+   {
+    "asset": "mega_maglev",
+    "node": "maglev_span",
+    "n": 38,
+    "tris_node": 1260,
+    "tris_scene": 47880
+   },
+   {
+    "asset": "mega_maglev",
+    "node": "maglev_station",
+    "n": 2,
+    "tris_node": 3724,
+    "tris_scene": 7448
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_a",
+    "n": 2,
+    "tris_node": 1976,
+    "tris_scene": 3952
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_b",
+    "n": 2,
+    "tris_node": 3628,
+    "tris_scene": 7256
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_c",
+    "n": 2,
+    "tris_node": 3372,
+    "tris_scene": 6744
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_d",
+    "n": 2,
+    "tris_node": 3896,
+    "tris_scene": 7792
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_e",
+    "n": 1,
+    "tris_node": 3720,
+    "tris_scene": 3720
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_f",
+    "n": 1,
+    "tris_node": 3576,
+    "tris_scene": 3576
+   },
+   {
+    "asset": "mega_pyramid",
+    "node": "pyramid_assembly",
+    "n": 1,
+    "tris_node": 21130,
+    "tris_scene": 21130
+   },
+   {
+    "asset": "mega_refinery",
+    "node": null,
+    "n": 1,
+    "tris_node": 23448,
+    "tris_scene": 23448
+   },
+   {
+    "asset": "mega_rimwall",
+    "node": "rimwall_a",
+    "n": 3,
+    "tris_node": 6740,
+    "tris_scene": 20220
+   },
+   {
+    "asset": "mega_rimwall",
+    "node": "rimwall_b",
+    "n": 3,
+    "tris_node": 7044,
+    "tris_scene": 21132
+   },
+   {
+    "asset": "mega_skyline",
+    "node": null,
+    "n": 1,
+    "tris_node": 23296,
+    "tris_scene": 23296
+   },
+   {
+    "asset": "mega_skyring",
+    "node": "skyring_pier",
+    "n": 6,
+    "tris_node": 1800,
+    "tris_scene": 10800
+   },
+   {
+    "asset": "mega_skyring",
+    "node": "skyring_span",
+    "n": 12,
+    "tris_node": 2292,
+    "tris_scene": 27504
+   },
+   {
+    "asset": "mega_spire",
+    "node": null,
+    "n": 1,
+    "tris_node": 19104,
+    "tris_scene": 19104
+   },
+   {
+    "asset": "mega_stadium",
+    "node": "stadium_assembly",
+    "n": 1,
+    "tris_node": 23336,
+    "tris_scene": 23336
+   }
+  ],
+  "unknown": [],
+  "base_source": "m12 plan R7 instances"
+ },
+ "draw_model": {
+  "r7_static_sigs": 19,
+  "r7_static_list": [
+   "mega_ads@mega_holo_ads",
+   "mega_dark",
+   "mega_glass",
+   "mega_hull",
+   "mega_rust",
+   "mega_steel",
+   "mega_trim",
+   "mega_windows@mega_arcology_a",
+   "mega_windows@mega_arcology_b",
+   "mega_windows@mega_gate",
+   "mega_windows@mega_maglev",
+   "mega_windows@mega_refinery",
+   "mega_windows@mega_skyline",
+   "mega_windows@mega_spire",
+   "neon_amber",
+   "neon_cyan",
+   "neon_magenta",
+   "neon_red",
+   "neon_white"
+  ],
+  "new_static_sigs": [
+   "mega_ads@mega_flagship",
+   "mega_ads@mega_holotower",
+   "mega_dark",
+   "mega_glass",
+   "mega_hull",
+   "mega_rust",
+   "mega_steel",
+   "mega_trim",
+   "mega_windows@mega_arch",
+   "mega_windows@mega_flagship",
+   "mega_windows@mega_holotower",
+   "mega_windows@mega_megablocks",
+   "mega_windows@mega_pyramid",
+   "mega_windows@mega_rimwall",
+   "mega_windows@mega_skyring",
+   "mega_windows@mega_stadium",
+   "neon_amber",
+   "neon_cyan",
+   "neon_magenta",
+   "neon_red",
+   "neon_white"
+  ],
+  "added_sigs": [
+   "mega_ads@mega_flagship",
+   "mega_ads@mega_holotower",
+   "mega_windows@mega_arch",
+   "mega_windows@mega_flagship",
+   "mega_windows@mega_holotower",
+   "mega_windows@mega_megablocks",
+   "mega_windows@mega_pyramid",
+   "mega_windows@mega_rimwall",
+   "mega_windows@mega_skyring",
+   "mega_windows@mega_stadium"
+  ],
+  "already_present_sigs": [
+   "mega_dark",
+   "mega_glass",
+   "mega_hull",
+   "mega_rust",
+   "mega_steel",
+   "mega_trim",
+   "neon_amber",
+   "neon_cyan",
+   "neon_magenta",
+   "neon_red",
+   "neon_white"
+  ],
+  "r7_kit_draws": 35,
+  "draws_static_all": 29,
+  "total_static_all": 64,
+  "new_draws_static_all": 10,
+  "kit_node_materials": {
+   "mega_arch#arch_assembly": 11,
+   "mega_flagship#escort_a": 11,
+   "mega_flagship#mothership_a": 11,
+   "mega_holotower#holotower_assembly": 12,
+   "mega_megablocks#megablock_a": 10,
+   "mega_megablocks#megablock_b": 10,
+   "mega_megablocks#megablock_c": 10,
+   "mega_megablocks#megablock_d": 10,
+   "mega_megablocks#megablock_e": 10,
+   "mega_megablocks#megablock_f": 10,
+   "mega_pyramid#pyramid_assembly": 10,
+   "mega_rimwall#rimwall_a": 10,
+   "mega_rimwall#rimwall_b": 10,
+   "mega_skyring#skyring_pier": 9,
+   "mega_skyring#skyring_span": 9,
+   "mega_stadium#stadium_assembly": 9
+  }
+ },
+ "std_levers": [
+  [
+   "megablocks 10 -> 6 (one per a..f)",
+   12872,
+   "drops the 4 extra smallest slots"
+  ],
+  [
+   "escort_a 2 -> 0",
+   4984,
+   "mothership keeps its own escorts visually in hi"
+  ],
+  [
+   "skyring_pier 6 -> 3",
+   5400,
+   "alternate piers removed, spans stay"
+  ],
+  [
+   "skyline towerStride 2 (non-hero, 14 towers)",
+   9124,
+   "R7 QUALITY_STD lever"
+  ]
+ ],
+ "kit_caps": [
+  {
+   "asset": "mega_rimwall",
+   "check": "rimwall_a tris",
+   "value": 6740,
+   "limit": 7500,
+   "ok": true
+  },
+  {
+   "asset": "mega_rimwall",
+   "check": "rimwall_b tris",
+   "value": 7044,
+   "limit": 7500,
+   "ok": true
+  },
+  {
+   "asset": "mega_rimwall",
+   "check": "kit total tris",
+   "value": 13784,
+   "limit": 14000,
+   "ok": true
+  },
+  {
+   "asset": "mega_skyring",
+   "check": "kit total tris",
+   "value": 4092,
+   "limit": 5000,
+   "ok": true
+  },
+  {
+   "asset": "mega_megablocks",
+   "check": "megablock_a tris",
+   "value": 1976,
+   "limit": 4000,
+   "ok": true
+  },
+  {
+   "asset": "mega_megablocks",
+   "check": "megablock_b tris",
+   "value": 3628,
+   "limit": 4000,
+   "ok": true
+  },
+  {
+   "asset": "mega_megablocks",
+   "check": "megablock_c tris",
+   "value": 3372,
+   "limit": 4000,
+   "ok": true
+  },
+  {
+   "asset": "mega_megablocks",
+   "check": "megablock_d tris",
+   "value": 3896,
+   "limit": 4000,
+   "ok": true
+  },
+  {
+   "asset": "mega_megablocks",
+   "check": "megablock_e tris",
+   "value": 3720,
+   "limit": 4000,
+   "ok": true
+  },
+  {
+   "asset": "mega_megablocks",
+   "check": "megablock_f tris",
+   "value": 3576,
+   "limit": 4000,
+   "ok": true
+  },
+  {
+   "asset": "mega_megablocks",
+   "check": "kit total tris",
+   "value": 20168,
+   "limit": 23000,
+   "ok": true
+  },
+  {
+   "asset": "mega_flagship",
+   "check": "mothership_a tris",
+   "value": 17924,
+   "limit": 22000,
+   "ok": true
+  },
+  {
+   "asset": "mega_flagship",
+   "check": "kit total tris",
+   "value": 20416,
+   "limit": 25000,
+   "ok": true
+  },
+  {
+   "asset": "mega_pyramid",
+   "check": "kit total tris",
+   "value": 21130,
+   "limit": 25000,
+   "ok": true
+  },
+  {
+   "asset": "mega_stadium",
+   "check": "kit total tris",
+   "value": 23336,
+   "limit": 25000,
+   "ok": true
+  },
+  {
+   "asset": "mega_holotower",
+   "check": "kit total tris",
+   "value": 17914,
+   "limit": 25000,
+   "ok": true
+  },
+  {
+   "asset": "mega_arch",
+   "check": "kit total tris",
+   "value": 13628,
+   "limit": 25000,
+   "ok": true
+  }
+ ],
+ "vram": {
+  "glb_mb": 7.63,
+  "tex_mb": 39.91,
+  "r7_glb_mb": 8.26,
+  "r7_tex_mb": 39.12
+ },
+ "ceiling": {
+  "rows": [
+   {
+    "asset": "mega_rimwall",
+    "node": "rimwall_a",
+    "unit": 6740,
+    "brief_count": 6,
+    "brief_total": 40440
+   },
+   {
+    "asset": "mega_rimwall",
+    "node": "rimwall_b",
+    "unit": 7044,
+    "brief_count": 6,
+    "brief_total": 42264
+   },
+   {
+    "asset": "mega_skyring",
+    "node": "skyring_span",
+    "unit": 2292,
+    "brief_count": 12,
+    "brief_total": 27504
+   },
+   {
+    "asset": "mega_skyring",
+    "node": "skyring_pier",
+    "unit": 1800,
+    "brief_count": 6,
+    "brief_total": 10800
+   },
+   {
+    "asset": "mega_pyramid",
+    "node": "pyramid_assembly",
+    "unit": 21130,
+    "brief_count": 1,
+    "brief_total": 21130
+   },
+   {
+    "asset": "mega_stadium",
+    "node": "stadium_assembly",
+    "unit": 23336,
+    "brief_count": 1,
+    "brief_total": 23336
+   },
+   {
+    "asset": "mega_holotower",
+    "node": "holotower_assembly",
+    "unit": 17914,
+    "brief_count": 1,
+    "brief_total": 17914
+   },
+   {
+    "asset": "mega_arch",
+    "node": "arch_assembly",
+    "unit": 13628,
+    "brief_count": 1,
+    "brief_total": 13628
+   },
+   {
+    "asset": "mega_flagship",
+    "node": "mothership_a",
+    "unit": 17924,
+    "brief_count": 2,
+    "brief_total": 35848
+   },
+   {
+    "asset": "mega_flagship",
+    "node": "escort_a",
+    "unit": 2492,
+    "brief_count": 2,
+    "brief_total": 4984
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_a",
+    "unit": 1976,
+    "brief_count": 2,
+    "brief_total": 3952
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_b",
+    "unit": 3628,
+    "brief_count": 2,
+    "brief_total": 7256
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_c",
+    "unit": 3372,
+    "brief_count": 2,
+    "brief_total": 6744
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_d",
+    "unit": 3896,
+    "brief_count": 2,
+    "brief_total": 7792
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_e",
+    "unit": 3720,
+    "brief_count": 1,
+    "brief_total": 3720
+   },
+   {
+    "asset": "mega_megablocks",
+    "node": "megablock_f",
+    "unit": 3576,
+    "brief_count": 1,
+    "brief_total": 3576
+   }
+  ],
+  "total": 270888,
+  "missing": [],
+  "rim_avg_seg_tris": 6892,
+  "mb_second_copies_tris": 12872,
+  "scenarios": [
+   {
+    "name": "S0 brief max (12 rimwall, 12 span, 6 pier, 2 mothership, 2 escort, 10 megablocks)",
+    "cut": 0,
+    "total": 270888
+   },
+   {
+    "name": "S1 m12 avoidance: 4 conflict rimwall segments dropped (8 instead of 12)",
+    "cut": 27568,
+    "total": 243320
+   },
+   {
+    "name": "S2 hi-fit A: S1 + 1 mothership (static dropped) + 0 escorts + 3 piers + 6 megablocks",
+    "cut": 68748,
+    "total": 202140
+   },
+   {
+    "name": "S3 hi-fit B: S1 + 1 mothership (static dropped) + 2 escorts + 3 piers + 6 megablocks",
+    "cut": 63764,
+    "total": 207124
+   }
+  ]
+ },
+ "fit": {
+  "levers": [
+   {
+    "key": "mothership",
+    "name": "drop 1 mothership (static ship, keep orbiting)",
+    "save": 17924
+   },
+   {
+    "key": "escorts",
+    "name": "drop escorts ×2",
+    "save": 4984
+   },
+   {
+    "key": "megablocks",
+    "name": "megablocks 10 -> 6 (one per node)",
+    "save": 12872
+   },
+   {
+    "key": "piers",
+    "name": "skyring_pier 6 -> 3",
+    "save": 5400
+   },
+   {
+    "key": "one_chord",
+    "name": "drop 1 rimwall chord (rimwall_a)",
+    "save": 6740
+   },
+   {
+    "key": "one_mb",
+    "name": "drop 1 megablock node (megablock_a)",
+    "save": 1976
+   }
+  ],
+  "scenarios": [
+   {
+    "name": "current plan",
+    "keys": [],
+    "cut": 0,
+    "new": 229536,
+    "total": 534136,
+    "pass_new": false,
+    "pass_total": false
+   },
+   {
+    "name": "F1: drop static mothership + escorts + megablocks→6 + piers→3",
+    "keys": [
+     "escorts",
+     "megablocks",
+     "mothership",
+     "piers"
+    ],
+    "cut": 41180,
+    "new": 188356,
+    "total": 492956,
+    "pass_new": false,
+    "pass_total": true
+   },
+   {
+    "name": "F2: F1 + 1 extra megablock node",
+    "keys": [
+     "escorts",
+     "megablocks",
+     "mothership",
+     "one_mb",
+     "piers"
+    ],
+    "cut": 43156,
+    "new": 186380,
+    "total": 490980,
+    "pass_new": false,
+    "pass_total": true
+   },
+   {
+    "name": "F3: F1 + 1 rimwall chord",
+    "keys": [
+     "escorts",
+     "megablocks",
+     "mothership",
+     "one_chord",
+     "piers"
+    ],
+    "cut": 47920,
+    "new": 181616,
+    "total": 486216,
+    "pass_new": false,
+    "pass_total": true
+   },
+   {
+    "name": "F4: F1 + 1 rimwall chord + 1 megablock node",
+    "keys": [
+     "escorts",
+     "megablocks",
+     "mothership",
+     "one_chord",
+     "one_mb",
+     "piers"
+    ],
+    "cut": 49896,
+    "new": 179640,
+    "total": 484240,
+    "pass_new": true,
+    "pass_total": true
+   }
+  ],
+  "current_new": 229536,
+  "base": 304600,
+  "glb_cut_needed": 49536,
+  "glb_cut_pct": 21.6
+ },
+ "summary": {
+  "glb_present": 8,
+  "glb_budget_fail": 0,
+  "new_tris": 229536,
+  "total": 534136,
+  "new_draws_static_all": 10,
+  "total_draws_static_all": 64
+ }
+}

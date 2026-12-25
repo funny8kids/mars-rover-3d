@@ -8,27 +8,39 @@ import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 import { DepthAOpass } from './depth_ao.js';
 
-// RED STARBASE · Round 7 "Neon Afterglow" — cyberpunk night-city post chain.
+// RED STARBASE · Round 8 "天穹围城 / Skyline Siege" — cyberpunk night-city post chain, v2.
 //
-// The public surface is the one main.js / fx/director.js already drive: createPost() still returns
-// { composer, bloom, ssao, final, fxaa, setSize }, and every uniform those two files write every frame
-// (uTime, uSunUV, uGodRay, uCA, uGrain, uVignette, uDirt, uDirtTex, uFlash, uFlashCol, uHeat, uHotspot,
-// uStorm, uGrade, uNight, uRes, uExposure) keeps its name, type and old meaning. Bloom's three knobs are
-// still owned by main.js and are never touched here.
+// v2 is the Round 7 "Neon Afterglow" chain (kept byte-for-byte in structure) with a night-driven
+// boost and one new lens effect. The public surface is still the one main.js / fx/director.js
+// already drive: createPost() returns { composer, bloom, ssao, final, fxaa, setSize }, and every
+// uniform those two files write every frame (uTime, uSunUV, uGodRay, uCA, uGrain, uVignette, uDirt,
+// uDirtTex, uFlash, uFlashCol, uHeat, uHotspot, uStorm, uGrade, uNight, uRes, uExposure) keeps its
+// name, type and old meaning. Bloom's three knobs are still owned by main.js and are never touched.
 //
-// On top of that chain the night city gets four additions, all driven by the uNight / uTime / uStorm the
-// existing callers already write, so no integration edit in main.js is required:
+// Everything below is driven by the uNight / uTime / uStorm the existing callers already write, so
+// no integration edit in main.js is required. Day stays restrained: every R8 strength is 0 at
+// uNight = 0 except the anamorphic bar, which keeps its 0.10 daylight trickle.
 //
+// R7 chain (baseline):
 //  1. Anamorphic horizontal streaks. An AnamorphicPass after bloom (and before FINAL) thresholds the
 //     HDR frame at half resolution, runs four horizontal 9-tap Gaussian passes with growing UV steps,
-//     and hands the resulting blue-cyan bar to FINAL as tStreak. FINAL adds it with a weight that runs
-//     0.10 by day to 0.35–0.60 at night, damped by storms. Half resolution and 4 passes = 5 fullscreen
-//     quads, see REPORT.md for the measured cost estimate.
-//  2. Cyan/magenta split-tone. Shadows go indigo/cyan, highlights go magenta, warm highlights go amber;
-//     the weight is ~0.12 by day and 1.0 at night so the daylight Martian grade is left alone.
-//  3. Radial RGB split at night. uNight drives the split from 0 (day) to 0.002 (midnight), the range
-//     asked for is 0.0008–0.002 for night; uCyberCA (default 0) pins it by hand when non-zero.
+//     and hands the resulting blue-cyan bar to FINAL as tStreak. Half resolution + 4 passes = 5
+//     fullscreen quads.
+//  2. Cyan/magenta split-tone: indigo/cyan shadows, magenta highlights, amber for warm highlights.
+//  3. Radial RGB split at night (uCyberCA, default 0, pins it by hand when non-zero).
 //  4. Holographic scanline + drifting holo noise, night only, amplitude <= 0.012 linear (cap 0.015).
+//
+// R8 additions (all night-driven, zero new passes, zero new render targets, zero new draw calls):
+//  1. Anamorphic goes to 0.80 at midnight (was 0.60) and its extract threshold drops to 0.55 (was 0.8),
+//     so more windows streak and the neon bars are wider/brighter.
+//  2. Cross starburst. FINAL takes exactly two extra full-frame taps (+/- uStarStep on UV-y) of the
+//     bloomed HDR frame; samples brighter than 2.2 linear (uStarThr) are added back as a short
+//     vertical cool-white spike. Together with the horizontal tStreak bar a hot core reads as a
+//     cross. Weight uStarAmt is 0 by day (the branch is skipped) and 0.62 from nightF 0.9 up.
+//  3. Cyan/magenta split-tone strengthened at night (deeper cyan-blue shadows, harder magenta/amber
+//     highlights, deeper indigo toe floor); the day weight stays 0.12 so daylight is untouched.
+//  4. Radial chromatic split cap 0.002 -> 0.0026 at midnight (uNight-driven, uCyberCA still pins).
+//  5. Scanline + holo noise unchanged at 0.014 * 0.86 = 0.0120 linear worst case, under the 0.015 cap.
 //
 // Everything is a pure function of uNight/uStorm/uTime, so two runs on the same clock give the same
 // pixels; nothing here allocates in render() or in the per-frame sync.
@@ -56,45 +68,73 @@ function smooth01(a, b, x) {
   return t * t * (3 - 2 * t);
 }
 
-// Anamorphic add weight: 0.10 by day, 0.60 at midnight, 0.35–0.60 across most of the night band.
-// Storms scatter the light, so the bar is damped up to 30 % inside one.
+// Anamorphic add weight: 0.10 by day, 0.80 at midnight (R7: 0.60); 0.40–0.80 across the night band
+// (nightF 0.6–1.0). Storms scatter the light, so the bar is damped up to 30 % inside one.
 export function cyberAnamorphicStrength(night, storm) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
   const s = clamp01(Number.isFinite(storm) ? storm : 0);
-  return mixNum(0.10, 0.35 + 0.25 * n, n) * (1 - 0.30 * s);
+  return mixNum(0.10, 0.30 + 0.50 * n, n) * (1 - 0.30 * s);
 }
 
-// Radial chromatic split: exactly 0 by day, 0.0008–0.002 across the night band (0.002 at midnight).
+// Radial chromatic split: exactly 0 by day, 0.0008–0.0026 across the night band (0.0026 at midnight,
+// R7 cap was 0.002), held down 35 % inside a storm.
 export function cyberChromaticAmount(night) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
-  return (0.0008 + 0.0012 * n) * smooth01(0.02, 0.5, n);
+  return (0.0008 + 0.0018 * n) * smooth01(0.02, 0.5, n);
 }
 
-// Cyan/magenta split-tone weight: 0.12 by day (so daylight keeps its old hue), 1.0 at night.
+// Cyan/magenta split-tone weight: 0.12 by day (so daylight keeps its old hue), 1.0 at night. R8
+// strengthens the split inside the FINAL shader (deeper cyan-blue shadows, harder magenta/amber
+// highlights, deeper indigo toe floor) while keeping this weight range identical to R7.
 export function cyberToneWeight(night, storm) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
   const s = clamp01(Number.isFinite(storm) ? storm : 0);
   return mixNum(0.12, 1.0, smooth01(0.02, 0.85, n)) * (1 - 0.30 * s);
 }
 
-// Scanline + holo noise amplitude: 0 by day, 0.014 at night, and the shader spends at most 0.86 of it
-// (0.72 darkening + 0.28 * 0.5 signed noise), i.e. <= 0.012 linear, safely under the 0.015 cap.
+// Scanline + holo noise amplitude: unchanged from R7 — 0 by day, 0.014 at night, and the shader
+// spends at most 0.86 of it (0.72 darkening + 0.28 * 0.5 signed noise), i.e. <= 0.012 linear,
+// safely under the 0.015 cap.
 export function cyberScanAmount(night, storm) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
   const s = clamp01(Number.isFinite(storm) ? storm : 0);
   return 0.014 * smooth01(0.10, 0.85, n) * (1 - 0.35 * s);
 }
 
-// Highlight-extraction threshold for the streak pass: 2.0 by day (only the sun / specular survives) down
-// to 0.8 at night (neon cores, lit windows, beacon lamps), raised a little inside a storm.
+// Highlight-extraction threshold for the streak pass: 2.0 by day (only the sun / specular survives)
+// down to 0.55 at night (R7: 0.8 — lit windows now streak too), raised a little inside a storm.
 export function cyberAnaThreshold(night, storm) {
   const n = clamp01(Number.isFinite(night) ? night : 0);
   const s = clamp01(Number.isFinite(storm) ? storm : 0);
-  return mixNum(2.0, 0.8, smooth01(0.0, 1.0, n)) * (1 + 0.25 * s);
+  return mixNum(2.0, 0.55, smooth01(0.0, 1.0, n)) * (1 + 0.25 * s);
 }
 
-// Publish the five derived floats onto the FINAL uniform block. Called from the AnamorphicPass and from
-// the wrapped FINAL render so the values are always current in the same frame main.js wrote uNight.
+// ── Round 8 cross starburst ─────────────────────────────────────────────────────────────────────
+// Add weight for the vertical light spikes: exactly 0 by day (so the daylight frame pays only the
+// branch test and the two extra taps are never fetched), rising to 0.62 from nightF ~0.9 up, and
+// damped 40 % inside a storm.
+export function cyberStarburstAmount(night, storm) {
+  const n = clamp01(Number.isFinite(night) ? night : 0);
+  const s = clamp01(Number.isFinite(storm) ? storm : 0);
+  return 0.62 * smooth01(0.15, 0.90, n) * (1 - 0.40 * s);
+}
+
+// Luminance gate for the starburst: a sample has to exceed 2.2 linear in clear night air (the R8
+// spec) to throw a spike; by day the gate sits at 3.6 (moot, weight is 0) and a storm raises it
+// +30 % so dust does not turn every lit window into a star.
+export function cyberStarburstThreshold(night, storm) {
+  const n = clamp01(Number.isFinite(night) ? night : 0);
+  const s = clamp01(Number.isFinite(storm) ? storm : 0);
+  return mixNum(3.6, 2.2, smooth01(0.0, 0.6, n)) * (1 + 0.30 * s);
+}
+
+// Vertical tap offset of the starburst, in UV-y units (1.0 = frame height). 0.0075 is ~8 px at
+// 1080p and ~5 px at 720p: short enough to stay a spike rather than a second bar.
+export const STARBURST_STEP = 0.0075;
+
+// Publish the seven derived floats onto the FINAL uniform block. Called from the AnamorphicPass and
+// from the wrapped FINAL render so the values are always current in the same frame main.js wrote
+// uNight. Zero allocation; non-finite caller writes fall back to the daylight values.
 function syncCyber(u) {
   const night = Number.isFinite(u.uNight.value) ? u.uNight.value : 0;
   const storm = Number.isFinite(u.uStorm.value) ? u.uStorm.value : 0;
@@ -103,6 +143,8 @@ function syncCyber(u) {
   u.uCyberTone.value = cyberToneWeight(night, storm);
   u.uScanAmt.value = cyberScanAmount(night, storm);
   u.uAnaThreshold.value = cyberAnaThreshold(night, storm);
+  u.uStarAmt.value = cyberStarburstAmount(night, storm);
+  u.uStarThr.value = cyberStarburstThreshold(night, storm);
 }
 
 // ── Anamorphic streak pass ───────────────────────────────────────────────────────────────────────
@@ -265,12 +307,17 @@ const FINAL = {
     tStreak: { value: null }, // half-res anamorphic streak buffer from AnamorphicPass
     uCyberCA: { value: 0 }, // > 0 pins the radial RGB split by hand; 0 = automatic from uNight
     uCyberAna: { value: 0 }, // > 0 pins the anamorphic add by hand; 0 = automatic from uNight/uStorm
-    uCaAmount: { value: 0 }, // derived per frame: 0 by day, 0.0008–0.002 at night
-    uAnaStrength: { value: 0.1 }, // derived per frame: 0.10 by day, 0.35–0.60 at night
+    uCaAmount: { value: 0 }, // derived per frame: 0 by day, 0.0008–0.0026 at night (R8 cap)
+    uAnaStrength: { value: 0.1 }, // derived per frame: 0.10 by day, 0.40–0.80 at night (R8)
     uCyberTone: { value: 0.12 }, // derived per frame: 0.12 by day, 1.0 at night
     uScanAmt: { value: 0 }, // derived per frame: 0 by day, 0.014 at night
-    uAnaThreshold: { value: 2.0 }, // derived per frame: 2.0 by day, 0.8 at night (feeds AnamorphicPass)
+    uAnaThreshold: { value: 2.0 }, // derived per frame: 2.0 by day, 0.55 at night (feeds AnamorphicPass)
     uAnaGate: { value: 1 }, // 1 while the AnamorphicPass is enabled; 0 makes FINAL ignore the stored streak
+    // ── Round 8 starburst additions ──
+    uStarAmt: { value: 0 }, // derived per frame: 0 by day, 0.62 at night (storm damped)
+    uStarThr: { value: 3.6 }, // derived per frame: 3.6 by day, 2.2 linear at night (storm ×1.30)
+    uStarStep: { value: STARBURST_STEP }, // vertical tap offset in UV-y (0.0075 ≈ 8 px @1080p), fixed
+    uCyberStar: { value: 0 }, // 0 = automatic uStarAmt; > 1e-4 pins the spike weight; < -1e-4 disables
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
   fragmentShader: `
@@ -283,6 +330,7 @@ uniform vec3 uFlashCol;
 uniform float uHeat;
 uniform vec2 uHotspot;
 uniform float uCyberCA, uCyberAna, uCaAmount, uAnaStrength, uCyberTone, uScanAmt, uAnaGate;
+uniform float uCyberStar, uStarAmt, uStarThr, uStarStep;
 float h12(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 void main(){
   vec2 uv = vUv;
@@ -296,8 +344,8 @@ void main(){
   float r2 = dot(fromCenter, fromCenter);
   vec3 col = texture2D(tDiffuse, uv).rgb;
   // Radial chromatic split. uCA is the legacy knob (main.js keeps it at 0); the night-city lens split is
-  // uCaAmount, derived from uNight on the CPU (0 by day, 0.0008–0.002 at night), and uCyberCA overrides
-  // it by hand when non-zero. uStorm eats a little of it because dust is not a lens.
+  // uCaAmount, derived from uNight on the CPU (0 by day, 0.0008–0.0026 at night in R8), and uCyberCA
+  // overrides it by hand when non-zero. uStorm eats a little of it because dust is not a lens.
   float caAmt = uCyberCA > 0.00001 ? uCyberCA : uCaAmount;
   float caTot = uCA * r2 * 0.002 + caAmt * (0.5 + r2 * 2.5) * (1.0 - 0.35 * uStorm);
   if(caTot > 0.000001){
@@ -331,21 +379,28 @@ void main(){
   vec3 split = max(mix(vec3(lum2),col,1.065),0.0) * mix(warm,cold,toe);
   split += vec3(0.0018,0.0042,0.0075) * toe;
   col = mix(col,split,uGrade);
-  // Night-city split-tone: indigo/cyan shadows, magenta highlights, amber for highlights that were
-  // already warm (lamps, sodium, fire). uCyberTone is ~0.12 by day and 1.0 at night, so daylight keeps
-  // the Martian grade above untouched and nothing in the day frame is pushed toward clipping.
+  // Night-city split-tone (R8: harder cyan-magenta split and deeper cyan-blue shadows).
+  // Indigo/cyan shadows, magenta highlights, amber for highlights that were already warm (lamps,
+  // sodium, fire). uCyberTone is ~0.12 by day and 1.0 at night, so daylight keeps the Martian grade
+  // above untouched and nothing in the day frame is pushed toward clipping.
   if (uCyberTone > 0.001){
     float cLum = dot(col, vec3(0.2126, 0.7152, 0.0722));
-    float shW = 1.0 - smoothstep(0.015, 0.30, cLum);
-    float hiW = smoothstep(0.32, 1.05, cLum);
+    float shW = 1.0 - smoothstep(0.015, 0.34, cLum);
+    float toeW = 1.0 - smoothstep(0.0, 0.10, cLum);
+    float hiW = smoothstep(0.30, 1.00, cLum);
     float warmPix = clamp((col.r - col.b) / (abs(col.r) + abs(col.b) + 0.06) + 0.5, 0.0, 1.0);
-    vec3 cool = vec3(0.82, 1.01, 1.20);
-    vec3 hot = mix(vec3(1.14, 0.88, 1.14), vec3(1.16, 1.00, 0.78), smoothstep(0.52, 0.92, warmPix));
-    vec3 ctint = mix(vec3(1.0), cool, 0.90 * shW * uCyberTone);
-    ctint *= mix(vec3(1.0), hot, 0.85 * hiW * uCyberTone);
+    // R7 was cool (0.82, 1.01, 1.20) / hot (1.14, 0.88, 1.14)-(1.16, 1.00, 0.78); R8 pushes the
+    // shadow side deeper cyan-blue and the highlight split harder magenta / amber.
+    vec3 cool = vec3(0.73, 1.015, 1.33);
+    vec3 hot = mix(vec3(1.19, 0.82, 1.24), vec3(1.18, 0.98, 0.70), smoothstep(0.52, 0.92, warmPix));
+    vec3 ctint = mix(vec3(1.0), cool, 0.98 * shW * uCyberTone);
+    ctint *= mix(vec3(1.0), hot, 0.92 * hiW * uCyberTone);
     col *= ctint;
-    // Indigo floor in the crushed toe: night shadows keep a hue instead of going neutral black.
-    col += vec3(0.0009, 0.0028, 0.0080) * (shW * uCyberTone);
+    // Indigo-blue floor in the crushed toe: night shadows keep a hue instead of going neutral black.
+    // R8: bluer and with less red than R7 (0.0009, 0.0028, 0.0080), plus a second, even bluer lift
+    // for the deepest pixels so the toe reads cyan-blue rather than grey.
+    col += vec3(0.0006, 0.0028, 0.0110) * (shW * uCyberTone);
+    col += vec3(0.0000, 0.0006, 0.0030) * (toeW * uCyberTone);
   }
   // Anamorphic horizontal streaks: blue-cyan additive bar bled sideways out of the bright neon.
   // uAnaGate is 0 whenever the AnamorphicPass is disabled (perf degrade), so the last rendered
@@ -354,6 +409,26 @@ void main(){
   if (ana > 0.001){
     col += texture2D(tStreak, uv).rgb * ana;
   }
+  // R8-STAR-BEGIN  Cross starburst: short vertical spikes on very bright cores (> uStarThr = 2.2
+  // linear in clear night air). Exactly TWO extra full-frame taps of the bloomed HDR frame at
+  // +/- uStarStep on UV-y (the centre sample is the frame sample already in col): no new pass, no new render
+  // target, no new draw call. uStarAmt is 0 by day, so the branch is skipped and the daylight frame
+  // fetches nothing extra. uCyberStar: 0 = auto (uStarAmt), > 1e-4 pins the weight, < -1e-4 off.
+  float star = uCyberStar < -0.0001 ? 0.0 : (uCyberStar > 0.0001 ? uCyberStar : uStarAmt);
+  if (star > 0.0001){
+    vec2 sOff = vec2(0.0, uStarStep);
+    vec3 sUp = texture2D(tDiffuse, clamp(uv + sOff, 0.001, 0.999)).rgb;
+    vec3 sDn = texture2D(tDiffuse, clamp(uv - sOff, 0.001, 0.999)).rgb;
+    float lUp = dot(sUp, vec3(0.2126, 0.7152, 0.0722));
+    float lDn = dot(sDn, vec3(0.2126, 0.7152, 0.0722));
+    float kUp = smoothstep(uStarThr, uStarThr * 1.55 + 0.10, lUp);
+    float kDn = smoothstep(uStarThr, uStarThr * 1.55 + 0.10, lDn);
+    float sSum = lUp * kUp + lDn * kDn;
+    vec3 sHi = sUp * kUp + sDn * kDn;
+    // 58 % emitter hue (magenta / amber stars keep their colour) + 42 % cool-white lens tint.
+    col += (sHi * 0.22 + vec3(0.72, 0.88, 1.00) * (sSum * 0.16)) * star;
+  }
+  // R8-STAR-END
   // Dust stratification. The column of air between you and a pixel near the bottom of the frame is
   // far longer than the one to a pixel near the zenith, so the cast has to fall the same way. One
   // tint multiplied over the whole image is what made the old storm read as a sepia filter rather

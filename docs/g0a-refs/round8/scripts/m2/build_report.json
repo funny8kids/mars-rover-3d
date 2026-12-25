@@ -1,0 +1,106 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m2/out/mega_skyring.glb",
+ "bytes": 278132,
+ "kb": 271.6,
+ "tris": 4092,
+ "verts": 7244,
+ "per_node": {
+  "skyring_pier": {
+   "tris": 1800,
+   "verts": 2696,
+   "prims": 9
+  },
+  "skyring_span": {
+   "tris": 2292,
+   "verts": 4548,
+   "prims": 8
+  }
+ },
+ "mat_tris": {
+  "mega_dark": 784,
+  "mega_steel": 1824,
+  "mega_hull": 488,
+  "mega_trim": 324,
+  "mega_windows": 12,
+  "neon_cyan": 132,
+  "neon_magenta": 96,
+  "neon_amber": 324,
+  "neon_red": 108
+ },
+ "materials": [
+  "mega_dark",
+  "mega_steel",
+  "mega_hull",
+  "mega_trim",
+  "mega_windows",
+  "neon_cyan",
+  "neon_magenta",
+  "neon_amber",
+  "neon_red"
+ ],
+ "images": [
+  [
+   "mega_windows_512",
+   "image/png"
+  ]
+ ],
+ "ext": [
+  "KHR_materials_emissive_strength"
+ ],
+ "nodes": [
+  [
+   "skyring_pier",
+   [
+    0,
+    0,
+    -60
+   ]
+  ],
+  [
+   "skyring_span",
+   null
+  ]
+ ],
+ "shells": [
+  {
+   "name": "skyring_span",
+   "tris": 2292,
+   "verts": 1516,
+   "shells": 185,
+   "flipped": 0,
+   "ledger": {
+    "girder": 20,
+    "deckslab": 12,
+    "tracks": 648,
+    "walkways": 144,
+    "barrier": 648,
+    "fascia_neon": 48,
+    "spine": 60,
+    "belly_rings": 144,
+    "soffit_pipes": 88,
+    "catenary": 384,
+    "masts": 96
+   }
+  },
+  {
+   "name": "skyring_pier",
+   "tris": 1800,
+   "verts": 1040,
+   "shells": 70,
+   "flipped": 0,
+   "ledger": {
+    "footing": 60,
+    "base_amber": 48,
+    "cabin": 48,
+    "shaft": 248,
+    "hoops": 372,
+    "gallery": 296,
+    "neon_slots": 96,
+    "buttresses": 96,
+    "pipes": 88,
+    "ladder": 120,
+    "saddle": 328
+   }
+  }
+ ]
+}

@@ -10,12 +10,16 @@ const SUN_THROUGH_DUST = new THREE.Color(0.95, 0.40, 0.15);
 // Cold cyan-white moonlight (was a medium blue 0.365 / 0.585 / 0.86).
 const MOONLIGHT = new THREE.Color(0.56, 0.80, 1.0);
 // Night hemisphere: cyan-blue sky above, magenta-violet city glow bouncing from below.
-const NIGHT_SKY = new THREE.Color(0.085, 0.185, 0.38);
+// R8: horizon colour lifted ~11 % (0.085,0.185,0.38 -> 0.095,0.205,0.415) so the sky glow still
+// reads above the thinner night fog; hue stays cyan-blue.
+const NIGHT_SKY = new THREE.Color(0.095, 0.205, 0.415);
 const NIGHT_GROUND = new THREE.Color(0.16, 0.045, 0.155);
 // Night fog: deep indigo / blue-violet so the 500-900 m megastructures read as hazy silhouettes.
-const NIGHT_FOG = new THREE.Color(0.040, 0.036, 0.122);
-// Night ambient is pulled from the fog toward this cold blue-violet.
-const AMBIENT_COOL = new THREE.Color(0.075, 0.105, 0.235);
+// R8: still indigo-violet, nudged toward deep blue (G>R so it no longer leans magenta, B +8 %):
+// linear (0.040,0.036,0.122) -> (0.035,0.043,0.132), sRGB #383562 -> #353A66.
+const NIGHT_FOG = new THREE.Color(0.035, 0.043, 0.132);
+// Night ambient is pulled from the fog toward this cold blue-violet (R8: slightly deeper blue).
+const AMBIENT_COOL = new THREE.Color(0.070, 0.110, 0.250);
 const HIGH_SUN = new THREE.Color(1.0, 0.845, 0.68);
 const DAY_SKY = new THREE.Color(0.35, 0.56, 0.76);
 // Dusk: magenta-amber fog and a matching violet-magenta hemisphere, with a rose-magenta sun.
@@ -29,11 +33,12 @@ const STORM_NIGHT = new THREE.Color(0.16, 0.065, 0.15);
 // 40 degrees off the anti-key, both scaled by nightF. Never cast shadows.
 const FILL_MAGENTA = new THREE.Color(1.0, 0.10, 0.62);
 const FILL_CYAN = new THREE.Color(0.06, 0.82, 1.0);
-// FogExp2 transmittance is exp(-(d*rho)^2). Anchors (measured table in REPORT.md):
-//   night 0.00130 -> 34.5 % at 500 m, 67.9 % at 820 m
-//   dusk  0.00205 -> ~63 % at 500 m
-//   day   0.00300 -> 10.3 % at 110 m
-const FOG_NIGHT = 0.00130, FOG_DUSK = 0.00205, FOG_DAY = 0.00300;
+// FogExp2 transmittance is exp(-(d*rho)^2). Anchors (measured table in REPORT.md), R8:
+//   night 0.00095 -> 20.2 % at 500 m, 45.5 % at 820 m, 66.4 % at 1100 m
+//   dusk  0.00175 -> 53.5 % at 500 m
+//   day   0.00280 -> 9.1 % at 110 m
+// (R7 was night 0.00130 / dusk 0.00205 / day 0.00300.)
+const FOG_NIGHT = 0.00095, FOG_DUSK = 0.00175, FOG_DAY = 0.00280;
 // Metres out along the sun's ground track where the air is probed for dust. The slab a storm drags
 // behind its leading edge is ~260 m deep, so the probes straddle it and one beyond.
 const SUN_PATH = [45, 110, 190, 285, 400];
@@ -209,8 +214,8 @@ export class Environment {
     const ca = Math.cos(0.70), sa = Math.sin(0.70);       // 0.70 rad = 40 deg off the anti-key
     this.fillMagenta.position.set(centre.x + rx * 240, centre.y + 110, centre.z + rz * 240);
     this.fillCyan.position.set(centre.x + (rx * ca - rz * sa) * 240, centre.y + 85, centre.z + (rx * sa + rz * ca) * 240);
-    this.fillMagenta.intensity = 0.80 * rimF;   // 0.8 at full night (spec 0.5-0.9)
-    this.fillCyan.intensity = 0.60 * rimF;      // 0.6 at full night (spec 0.5-0.9)
+    this.fillMagenta.intensity = 0.95 * rimF;   // 0.95 at full night (R8: was 0.80; spec 0.8-1.0)
+    this.fillCyan.intensity = 0.72 * rimF;      // 0.72 at full night (R8: was 0.60; spec 0.65-0.85)
     // max(), not a product: when the rover is buried the whole sky around it is dust, so the local
     // term and the sun-path term are measuring two halves of the same column and must not stack.
     this.sun.intensity = THREE.MathUtils.lerp(0.035, 4.45, dayF) * (1 - Math.max(stormMix * 0.60, this.sunShade * 0.65));
@@ -220,24 +225,28 @@ export class Environment {
     this.sun.color.lerp(SUN_THROUGH_DUST, this.sunShade * 0.7);
     this.sun.intensity += nightF * 1.62; // moonlight key: strong enough to throw real shadows
 
-    this.hemi.intensity = THREE.MathUtils.lerp(1.40, 1.53, dayF) * (1 + stormMix * 0.18) + nightF * 0.90;
+    // R8: night hemi +0.06 (0.90 -> 0.96, 2.30 -> 2.36 at full night) to keep the near-ground
+    // readable with the thinner air; day/dusk/storm formulas untouched.
+    this.hemi.intensity = THREE.MathUtils.lerp(1.40, 1.53, dayF) * (1 + stormMix * 0.18) + nightF * 0.96;
     this._c.sky.setRGB(0.28, 0.33, 0.48).lerp(DAY_SKY, dayF);
     this._c.sky.lerp(DUSK_SKY, duskF * 0.62);
     this._c.sky.lerp(NIGHT_SKY, nightF);
     this.hemi.groundColor.copy(COOL_GROUND).lerp(DUSK_GROUND, duskF * (1 - nightF * 0.5)).lerp(NIGHT_GROUND, nightF);
-    this.amb.intensity = 0.16 + dayF * 0.08 + nightF * 0.45 + stormMix * 0.1;
+    // R8: night ambient +0.05 (0.45 -> 0.50, 0.61 -> 0.66 at full night); day/dusk/storm unchanged.
+    this.amb.intensity = 0.16 + dayF * 0.08 + nightF * 0.50 + stormMix * 0.1;
     this.fill.intensity = 0.37 + 0.12 * dayF;
     this.hemi.intensity += this.sunShade * dayF * 0.18;
     this.amb.intensity += this.sunShade * dayF * 0.04;
 
     // Fog colour and density. Night City: indigo-violet night haze, magenta-amber dusk, the old
     // warm ochre kept for the daytime; the storm's own dust still lerps over the top at 0.89.
-    // The clear-air density schedule blends three anchors on dayF/duskF:
-    //   day 0.00300, dusk 0.00205, night 0.00130
-    // (FogExp2: T = exp(-(d*rho)^2) — at night 34.5 % at 500 m and 67.9 % at 820 m, so the
-    // 500-900 m megastructures stay readable; at day 10.3 % at 110 m; dusk ~63 % at 500 m.)
+    // The clear-air density schedule blends three anchors on dayF/duskF (R8):
+    //   day 0.00280, dusk 0.00175, night 0.00095
+    // (FogExp2: T = exp(-(d*rho)^2) — at night 20.2 % at 500 m, 45.5 % at 820 m and 66.4 % at
+    // 1100 m, so the 500-900 m megastructures stay readable; at day 9.1 % at 110 m;
+    // dusk 53.5 % at 500 m.)
     // duskW rounds the dusk shoulder so the whole sunset band (dayT 0.74-0.758) stays inside
-    // 0.0018-0.0022 instead of dropping out as soon as nightF starts to rise.
+    // ~0.0015-0.0018 instead of dropping out as soon as nightF starts to rise.
     const duskW = duskF * (1.35 - 0.35 * duskF);
     const shift = 0.5 + 0.5 * Math.sin(elapsed * 0.07 + this.field.tick * 0.13);
     const fogC = this._c.fog.setRGB(0.54, 0.337, 0.242).lerp(DUSK_FOG, duskF).lerp(NIGHT_FOG, nightF);

@@ -33,6 +33,7 @@ import { createShadowBudget } from './world/shadow_budget.js';
 import { createPost } from './fx/post.js';
 import { createNeonWeather } from './fx/neon_weather.js';
 import { createNeonLife } from './fx/neon_life.js';
+import { createSkyHolo } from './fx/sky_holo.js';
 import { createMegacity } from './world/megacity.js';
 import { createSkidMarks } from './fx/skids.js';
 import { GameAudio } from './audio/audio.js';
@@ -67,7 +68,7 @@ const audio = new GameAudio();
 let quality, qKey, post, fx, env, sky, terrain, base, rover, phys, chase, skids;
 let drone;
 let stormField = null, stormWall = null, lastWind = null, rimVeil = null, shadowBudget = null;
-let megacity = null, neonLife = null, neonWeather = null;
+let megacity = null, neonLife = null, neonWeather = null, skyHolo = null;
 // The exact argument the last frame handed to the audio engine. Instrument surface only: `windLoad`
 // is built inline from a value that lives inside the frame closure, so a probe cannot re-derive it
 // from `env`/`storm` accessors, and without the input the output ramp is unattributable.
@@ -433,14 +434,17 @@ function applyQuality() {
   skids ??= createSkidMarks(scene);
   Object.values(fx).forEach(p => p.setPixelRatio(renderer.getPixelRatio()));
   post = createPost(renderer, scene, camera, quality, innerWidth, innerHeight);
-  // Round 7 neon layer: the rain / embers follow the camera; the traffic trails, crown beacons
-  // and searchlights stand on the megacity ring. Both are disposable, zero-allocation per frame.
+  // Round 7/8 neon layer: the rain / embers follow the camera; the traffic trails, crown beacons
+  // and searchlights stand on the megacity ring; the sky holograms hang over the spire, the ring
+  // and the gate. All three are disposable, zero-allocation per frame.
   neonWeather = createNeonWeather(scene, { density: qKey || 'hi', pixelRatio: renderer.getPixelRatio() });
   neonLife = createNeonLife(scene, {
     density: qKey === 'std' ? 0.55 : qKey === 'ultra' ? 1.0 : 0.8,
     pixelRatio: renderer.getPixelRatio(),
     billboards: megacity ? megacity.materials.filter(m => m && m.name === 'mega_ads') : [],
+    instances: megacity ? megacity.instances : [],
   });
+  skyHolo = createSkyHolo(scene, { pixelRatio: renderer.getPixelRatio() });
   // Reflections are owned by Environment.update(): it captures the cube, runs it through
   // PMREMGenerator and publishes the result as scene.environment. Assigning the raw cube render
   // target here was the bug — MeshStandardMaterial has no IBL path for a non-PMREM map and reflects
@@ -2353,6 +2357,7 @@ function update(dt) {
   megacity?.update(dt, elapsed, camera, st);
   neonLife?.update(dt, elapsed, camera, st);
   neonWeather?.update(dt, elapsed, camera, st);
+  skyHolo?.update(dt, elapsed, camera, st);
   const stormF = st.stormF;
   placeStormWall(stormWall, stormField, camera.position, dt, st.sunDir, STORM_TINT, STORM_GLOW, camera.position, env.fog);
   // The boundary haze rides the same wind the storm does — same vector, same gust envelope — so the
@@ -2559,7 +2564,7 @@ function update(dt) {
   fu.uFlash.value = launch.flash;
   // at night a full-strength bloom turns every lamp into a disc that lifts the whole
   // sky and erases the stars, so the night frames get a tighter bloom budget
-  post.bloom.strength = (degradeLevel>=2?.7:1)*(quality.bloomStrength + (launch.audioLevel || 0) * 0.5) * (1 - st.nightF * 0.35);
+  post.bloom.strength = (degradeLevel>=2?.7:1)*(quality.bloomStrength + (launch.audioLevel || 0) * 0.5) * (1 - st.nightF * 0.40);
   // Bloom threshold is read against raw linear radiance, so the gate has to sit above the brightest
   // thing the sun lights — and that thing measured 3.39 (the `sun=` column of the map-wide clip
   // sweep, tools/logs/clip-sweep-2026-09-27*.log), not the ~3.0 the previous comment assumed. With the
@@ -2568,7 +2573,7 @@ function update(dt) {
   // same pose scored 2.4 % / 9.8 %. The veil, not the hole, is what the eye called "washed out", so
   // the day gate now clears the whole sunlit band and leaves bloom to what genuinely exceeds it:
   // the plume, the lamp cores, the sun itself.
-  post.bloom.threshold = THREE.MathUtils.lerp(6.0, 0.42, st.nightF) * (1 - stormF * 0.45);
+  post.bloom.threshold = THREE.MathUtils.lerp(6.0, 0.45, st.nightF) * (1 - stormF * 0.45);
   // The spread has to follow the same clock. At 0.62 a mip pyramid wide enough to soften a night lamp
   // smears a day specular across a third of the frame, and the two knobs are not interchangeable:
   // measured at one pinned pose, threshold alone took 5.9 % -> 5.5 %, threshold + radius 0.30 took it
@@ -2665,6 +2670,7 @@ function tick() {
         renderer.setPixelRatio(solvePixelRatio());
         Object.values(fx).forEach(p => p.setPixelRatio(renderer.getPixelRatio()));
         neonWeather?.setPixelRatio(renderer.getPixelRatio());
+        skyHolo?.setPixelRatio(renderer.getPixelRatio());
         post.setSize(innerWidth, innerHeight);
         UI.toast('⚠ 检测到帧率偏低 — 已自动降采样');
       } else {
@@ -2687,6 +2693,7 @@ addEventListener('resize', () => {
   Object.values(fx).forEach(p => p.setPixelRatio(renderer.getPixelRatio()));
   neonWeather?.setPixelRatio(renderer.getPixelRatio()); neonWeather?.resize?.(innerWidth, innerHeight);
   neonLife?.setPixelRatio(renderer.getPixelRatio()); neonLife?.resize?.(innerWidth, innerHeight);
+  skyHolo?.setPixelRatio(renderer.getPixelRatio()); skyHolo?.resize?.(innerWidth, innerHeight);
 });
 
 function selectTier(k){
@@ -2701,6 +2708,7 @@ function selectTier(k){
   shadowBudget?.retune?.({big:quality.shadowBig,tall:quality.shadowTall,near:quality.shadowNear,far:quality.shadowNear+10});
   Object.values(fx).forEach(p=>p.setPixelRatio(renderer.getPixelRatio()));
   neonWeather?.setQuality(k); neonWeather?.setPixelRatio(renderer.getPixelRatio());
+  skyHolo?.setQuality?.(k); skyHolo?.setPixelRatio(renderer.getPixelRatio());
 }
 function failBoot(e){
   console.error('BOOT_FAIL',e);
@@ -2860,6 +2868,7 @@ if(import.meta.env?.MODE!=='production') window.__RSB = createDevApi({
   get megacity() { return megacity; },
   get neonLife() { return neonLife; },
   get neonWeather() { return neonWeather; },
+  get skyHolo() { return skyHolo; },
   get outside() { return outside; },
   get paused() { return paused; },
   get phys() { return phys; },

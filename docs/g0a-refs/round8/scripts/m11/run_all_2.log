@@ -1,0 +1,44 @@
+== node --check ==
+node --check out/post.js: PASS (exit 0)
+== selftest (scripts + out copy) ==
+
+{"selftest":"m11 post.js v2","pass":146,"fail":0,"verdict":"PASS"}
+{"selftest":"m11 post.js v2","pass":146,"fail":0,"verdict":"PASS"}
+== GLSL validate (glslangValidator, ES 1.00 prelude) ==
+
+{"glsl_validate": "m11 post.js v2", "shaders": 5, "verdict": "PASS"}
+== curves table ==
+== static check-js (sandbox copy: post.js + depth_ao.js) ==
+check-js ok: True | files 2 | syntax {'checked': 2, 'passed': 2, 'failed': 0} | imports {'total': 11, 'static': 11, 'dynamic': 0, 'reexport': 0, 'require': 0, 'relative': 1, 'relativeResolved': 1, 'missing': 0, 'bare': 10, 'bareOk': 10, 'bareUnknown': 0, 'absolute': 0} | cycles 0
+== numpy R7 vs R8 simulation + previews ==
+cyber_sim verdict: PASS | checks: 19 / 19
+night mean_srgb R7 46.046 -> R8 48.715 | clip 0.04216 -> 0.04298
+night shadow B/R  R7 7.794 -> R8 17.634
+night star max add linear 2.4823 | pixels touched 0.03624
+day   mean delta (R8-R7) /255 -0.017 | clip delta 2e-05
+== sha256 ==
+f825faa5dc8ee7a0ea11a06f472cdb2f5b979d466ac6eca35bc020cbbf549d12  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/out/post.js
+acca73330f1af4d58b5117dcacc1af8c2711da9adfbbffd7a425a4c4c20adae7  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/out/selftest.mjs
+acca73330f1af4d58b5117dcacc1af8c2711da9adfbbffd7a425a4c4c20adae7  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/scripts/selftest.mjs
+104e07e94448c92bcfbd6ac6f1181d64eb250328ab5406ebfa36048b48ac6d9f  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/scripts/glsl_validate.py
+e3f85431b2fab9941c43935ddb1391bc555bc92e91a4f00962fed6135f461901  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/scripts/cyber_sim.py
+4bcf8cadca3ed55e6f514f9dd688794e62d47dfa064a648d0c173e5371fec339  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/scripts/curves_table.mjs
+8a2c75c046b33a5ab56f32a67652a40e67e9d4cfe65fd9f093ba1332c2420db0  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/scripts/run_all.sh
+cb5b342fa6aeb98b402abb7e2d0b0e26d387af590c459fd75488f30c1e8c76c2  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/check_js_post.json
+930dae1ae41abc1886e9cc778e31b2d1dbc2e5f423efa2875ae1dfb8317f6d0b  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/curves_table.md
+d9f8b981cb2b513de93b0ea2d066980f08f2e9e8988fb9bfd0fb411839ab666b  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/cyber_sim.json
+d9f8b981cb2b513de93b0ea2d066980f08f2e9e8988fb9bfd0fb411839ab666b  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/cyber_sim_stdout.txt
+48b4d4963f86f620916fa17f307220a31542765ef091c271ab2db1e06b7501b9  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/glsl_validate.json
+911bed2f07e1b37368fb5fa965ba396548531db391bdd4dddfff0da4fb52a7f2  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/glsl_validate.txt
+94f8081cae9e502c73694f959013ae363296f675bdfad72db054b884f81a6e66  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/node_check.txt
+2a2b52896520236f534c00e5cca3fadf1f4e7f529955747c1c9d066181821f07  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/selftest.txt
+2a2b52896520236f534c00e5cca3fadf1f4e7f529955747c1c9d066181821f07  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/audits/selftest_out_copy.txt
+a14f489864da5e2b9567c49df06f2740f8ba3b6743cafa85089dc22250e7d97b  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_cross_zoom.png
+54c7d1ffbea3b0fa269abf4ff394d87b07b045ce06b9598c977a6c0713dc03f5  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_day_compare.png
+addc9e28a26392b81d457b5039e59ba3620f4efe7b666cee64402d57c678f83f  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_day_r7.png
+9723713ccd8bd4d20abcb5c98bdc5b913b5af873c4b2c58a047fd1adc614f3ed  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_day_v2.png
+390f07ad6ecf5db6af0b46382aa5ef3dbdc7a08f597dbe74f15a244a48900355  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_night_compare.png
+5b07ef851014e4af806e44148ab76fada04b200eef6dfb12e326df8069df43da  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_night_r7.png
+4b12b3ac775f94a59283e9d683bd00a9e5d20159aa735a5bf852f09c7ff0d94e  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_night_v2.png
+0e80986aa9b619c790ad44facb201979c93e69b583bf3ca51601a83bc5b159b4  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_star_night.png
+3f347756ceed95167cac0d973c4e2dae5e406415ef4c7fe59776a7172ca784a8  /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m11/previews/r8_streak_night.png

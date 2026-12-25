@@ -1,0 +1,4219 @@
+{
+ "schema": "rsb.round8-plan/v1",
+ "round": "RED STARBASE Round 8 — Sky Dome Siege megacity",
+ "generated_by": ".ultramath/smy2ic203/m12/scripts/make_plan.mjs",
+ "source": "out/megacity.js createMegacity() with stub loader (placements identical to the real run)",
+ "coordinate_system": {
+  "up": "+Y",
+  "east": "+X",
+  "south": "+Z",
+  "units": "m",
+  "yaw": "three.js rotation.y: local +X -> (cos ry, -sin ry) [x,z], local +Z -> (sin ry, cos ry); ring pieces ry = -az - pi/2 (local +X = CCW tangent, local +Z = inward)",
+  "az_deg": "atan2(dz, dx): 0=+X(east), 90=+Z(south)"
+ },
+ "counts": {
+  "instances": 140,
+  "byKind": {
+   "landmark": 7,
+   "ad": 28,
+   "maglev": 59,
+   "rimwall": 6,
+   "skyring": 18,
+   "monument": 4,
+   "megablock": 10,
+   "airship": 4,
+   "flagship": 4
+  },
+  "droppedSkyline": 13,
+  "skylineKept": 15,
+  "r8": {
+   "rimwall": 6,
+   "rimwallDropped": 6,
+   "skyring": 18,
+   "megablocks": 10,
+   "megablocksSkipped": 2,
+   "monuments": 4,
+   "flagship": 4
+  }
+ },
+ "missing": [],
+ "statsStub": {
+  "note": "stub loader: 1 box mesh per node, not representative of real GLB tris/draws",
+  "draws": 15,
+  "tris": 1944,
+  "verts": 3888,
+  "materials": 9,
+  "drawsByGroup": {
+   "static": 9,
+   "maglev": 2,
+   "airships": 2,
+   "flagship": 2
+  }
+ },
+ "droppedSkyline": [
+  "sky_tower_00",
+  "sky_tower_01",
+  "sky_tower_02",
+  "sky_tower_04",
+  "sky_tower_05",
+  "sky_tower_08",
+  "sky_tower_10",
+  "sky_tower_11",
+  "sky_tower_16",
+  "sky_tower_17",
+  "sky_tower_19",
+  "sky_tower_20",
+  "sky_tower_21"
+ ],
+ "skyline": {
+  "baseDrop": [
+   "sky_tower_00",
+   "sky_tower_01",
+   "sky_tower_02",
+   "sky_tower_04",
+   "sky_tower_05",
+   "sky_tower_08",
+   "sky_tower_16",
+   "sky_tower_17"
+  ],
+  "collisionDrop": [
+   {
+    "name": "sky_tower_10",
+    "x": -633,
+    "z": -531,
+    "azDeg": 220,
+    "r": 74.5,
+    "by": "stadium"
+   },
+   {
+    "name": "sky_tower_11",
+    "x": -697,
+    "z": -402,
+    "azDeg": 210,
+    "r": 48,
+    "by": "stadium"
+   },
+   {
+    "name": "sky_tower_19",
+    "x": -284,
+    "z": 780,
+    "azDeg": 110,
+    "r": 73.1,
+    "by": "pyramid"
+   },
+   {
+    "name": "sky_tower_20",
+    "x": -143,
+    "z": 810,
+    "azDeg": 100,
+    "r": 50,
+    "by": "pyramid"
+   },
+   {
+    "name": "sky_tower_21",
+    "x": 0,
+    "z": 816,
+    "azDeg": 90,
+    "r": 45,
+    "by": "pyramid"
+   }
+  ],
+  "kept": [
+   "sky_tower_03",
+   "sky_tower_06",
+   "sky_tower_07",
+   "sky_tower_09",
+   "sky_tower_12",
+   "sky_tower_13",
+   "sky_tower_14",
+   "sky_tower_15",
+   "sky_tower_18",
+   "sky_tower_22",
+   "sky_tower_23",
+   "sky_tower_24",
+   "sky_tower_25",
+   "sky_tower_26",
+   "sky_tower_27"
+  ],
+  "moved": {
+   "sky_landmark_dome": 288,
+   "sky_landmark_monolith": 304
+  },
+  "note": "mega_skyline.glb carries the 28 towers + 3 landmarks internally; skip nodes listed in droppedSkyline and re-seat dome/monolith at 288/304 deg (R7 fix, unchanged)"
+ },
+ "round8": {
+  "rimwall": {
+   "radius": 440,
+   "segments": 12,
+   "startAngleDeg": 15,
+   "stepDeg": 30,
+   "placedRadius": 425.0074,
+   "sx": 0.9989507003956941,
+   "length": 228,
+   "halfDepth": 24,
+   "kept": [
+    {
+     "index": 3,
+     "azDeg": 105,
+     "node": "rimwall_b"
+    },
+    {
+     "index": 4,
+     "azDeg": 135,
+     "node": "rimwall_a"
+    },
+    {
+     "index": 5,
+     "azDeg": 165,
+     "node": "rimwall_b"
+    },
+    {
+     "index": 8,
+     "azDeg": 255,
+     "node": "rimwall_a"
+    },
+    {
+     "index": 9,
+     "azDeg": 285,
+     "node": "rimwall_b"
+    },
+    {
+     "index": 10,
+     "azDeg": 315,
+     "node": "rimwall_a"
+    }
+   ],
+   "dropped": [
+    {
+     "index": 0,
+     "azDeg": 15,
+     "by": "refinery"
+    },
+    {
+     "index": 1,
+     "azDeg": 45,
+     "by": "refinery"
+    },
+    {
+     "index": 2,
+     "azDeg": 75,
+     "by": "gate"
+    },
+    {
+     "index": 6,
+     "azDeg": 195,
+     "by": "stadium"
+    },
+    {
+     "index": 7,
+     "azDeg": 225,
+     "by": "stadium"
+    },
+    {
+     "index": 11,
+     "azDeg": 345,
+     "by": "refinery"
+    }
+   ],
+   "note": "chord modules: ends lie on r=440 (centre at 440*cos(15 deg)); radial band r 401..463 at the module centre, outer corners 463.2"
+  },
+  "skyring": {
+   "radius": 264,
+   "y": 96,
+   "segments": 12,
+   "startAngleDeg": 15,
+   "stepDeg": 30,
+   "placedRadius": 255.0044,
+   "sx": 1.0048268809862568,
+   "spanLength": 136,
+   "piers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "note": "span ends lie on r=264 (centre 255.004), y=96..105; piers at the span centres y=0..96"
+  },
+  "monuments": [
+   {
+    "key": "pyramid",
+    "asset": "mega_pyramid",
+    "node": "pyramid_assembly",
+    "x": -111.1348,
+    "y": 0,
+    "z": 630.277,
+    "ry": 2.96706,
+    "ring": 640,
+    "azDeg": 100,
+    "radius": 180,
+    "height": 840,
+    "nudgedFrom": null,
+    "nudgeDeg": 0
+   },
+   {
+    "key": "stadium",
+    "asset": "mega_stadium",
+    "node": "stadium_assembly",
+    "x": -536.9358,
+    "y": 0,
+    "z": -310,
+    "ry": 1.047198,
+    "ring": 620,
+    "azDeg": 210,
+    "radius": 185,
+    "height": 400,
+    "nudgedFrom": null,
+    "nudgeDeg": 0
+   },
+   {
+    "key": "arch",
+    "asset": "mega_arch",
+    "node": "arch_assembly",
+    "x": -155.2914,
+    "y": 0,
+    "z": -579.5555,
+    "ry": 0.261799,
+    "ring": 600,
+    "azDeg": 255,
+    "radius": 260,
+    "height": 520,
+    "nudgedFrom": null,
+    "nudgeDeg": 0
+   },
+   {
+    "key": "holotower",
+    "asset": "mega_holotower",
+    "node": "holotower_assembly",
+    "x": -526.2279,
+    "y": 0,
+    "z": 191.5313,
+    "ry": 1.919862,
+    "ring": 560,
+    "azDeg": 160,
+    "radius": 80,
+    "height": 430,
+    "nudgedFrom": null,
+    "nudgeDeg": 0
+   }
+  ],
+  "megablocks": [
+   {
+    "name": "megablock_00_a",
+    "node": "megablock_a",
+    "slot": 0,
+    "slotAzDeg": 340,
+    "azDeg": 315,
+    "shiftDeg": -25,
+    "ringR": 580,
+    "x": 410.1219,
+    "z": -410.1219,
+    "designRadius": 67,
+    "minGap": 4.62
+   },
+   {
+    "name": "megablock_01_b",
+    "node": "megablock_b",
+    "slot": 1,
+    "slotAzDeg": 15,
+    "azDeg": 43,
+    "shiftDeg": 28,
+    "ringR": 640,
+    "x": 468.0664,
+    "z": 436.479,
+    "designRadius": 63,
+    "minGap": 3.31
+   },
+   {
+    "name": "megablock_02_c",
+    "node": "megablock_c",
+    "slot": 2,
+    "slotAzDeg": 110,
+    "azDeg": 122,
+    "shiftDeg": 12,
+    "ringR": 650,
+    "x": -344.4475,
+    "z": 551.2313,
+    "designRadius": 63,
+    "minGap": 3.34
+   },
+   {
+    "name": "megablock_03_d",
+    "node": "megablock_d",
+    "slot": 3,
+    "slotAzDeg": 150,
+    "azDeg": 145,
+    "shiftDeg": -5,
+    "ringR": 540,
+    "x": -442.3421,
+    "z": 309.7313,
+    "designRadius": 55,
+    "minGap": 3.59
+   },
+   {
+    "name": "megablock_04_e",
+    "node": "megablock_e",
+    "slot": 4,
+    "slotAzDeg": 185,
+    "azDeg": 185,
+    "shiftDeg": 0,
+    "ringR": 560,
+    "x": -557.869,
+    "z": -48.8072,
+    "designRadius": 69,
+    "minGap": 8.03
+   },
+   {
+    "name": "megablock_05_f",
+    "node": "megablock_f",
+    "slot": 5,
+    "slotAzDeg": 235,
+    "azDeg": 289,
+    "shiftDeg": 54,
+    "ringR": 570,
+    "x": 185.5738,
+    "z": -538.9456,
+    "designRadius": 70,
+    "minGap": 3.31
+   },
+   {
+    "name": "megablock_06_a",
+    "node": "megablock_a",
+    "slot": 6,
+    "slotAzDeg": 285,
+    "azDeg": 301,
+    "shiftDeg": 16,
+    "ringR": 640,
+    "x": 329.6244,
+    "z": -548.5871,
+    "designRadius": 67,
+    "minGap": 4.77
+   },
+   {
+    "name": "megablock_07_b",
+    "node": "megablock_b",
+    "slot": 7,
+    "slotAzDeg": 30,
+    "azDeg": 52,
+    "shiftDeg": 22,
+    "ringR": 540,
+    "x": 332.4572,
+    "z": 425.5258,
+    "designRadius": 63,
+    "minGap": 3.15
+   },
+   {
+    "name": "megablock_08_c",
+    "node": "megablock_c",
+    "slot": 8,
+    "slotAzDeg": 205,
+    "azDeg": 175,
+    "shiftDeg": -30,
+    "ringR": 650,
+    "x": -647.5266,
+    "z": 56.6512,
+    "designRadius": 63,
+    "minGap": 6.42
+   },
+   {
+    "name": "megablock_10_d",
+    "node": "megablock_d",
+    "slot": 10,
+    "slotAzDeg": 75,
+    "azDeg": 59,
+    "shiftDeg": -16,
+    "ringR": 650,
+    "x": 334.7747,
+    "z": 557.1587,
+    "designRadius": 55,
+    "minGap": 8.91
+   }
+  ],
+  "megablocksSkipped": [
+   {
+    "slot": 9,
+    "azDeg": 265,
+    "reason": "no free position",
+    "nearest": null
+   },
+   {
+    "slot": 11,
+    "azDeg": 120,
+    "reason": "no free position",
+    "nearest": null
+   }
+  ],
+  "flagship": [
+   {
+    "name": "mothership_a_1",
+    "asset": "mega_flagship",
+    "node": "mothership_a",
+    "kind": "flagship",
+    "x": 150,
+    "y": 380,
+    "z": -300,
+    "ry": -0.4636476090008061,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "mode": "orbit",
+    "speed": 3.5
+   },
+   {
+    "name": "mothership_a_2",
+    "asset": "mega_flagship",
+    "node": "mothership_a",
+    "kind": "flagship",
+    "x": -160,
+    "y": 470,
+    "z": 60,
+    "ry": 1.929566997065469,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "mode": "static",
+    "speed": 0
+   },
+   {
+    "name": "escort_a_1",
+    "asset": "mega_flagship",
+    "node": "escort_a",
+    "kind": "flagship",
+    "x": -111.6032,
+    "y": 372,
+    "z": -316.2985,
+    "ry": 0.339203871741876,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "mode": "orbit",
+    "speed": 3.5
+   },
+   {
+    "name": "escort_a_2",
+    "asset": "mega_flagship",
+    "node": "escort_a",
+    "kind": "flagship",
+    "x": 90,
+    "y": 462,
+    "z": 170,
+    "ry": -2.654693421778524,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "mode": "static",
+    "speed": 0
+   }
+  ]
+ },
+ "occupancy": [
+  {
+   "kind": "r7_giant",
+   "name": "spire",
+   "shape": {
+    "kind": "circle",
+    "x": -300,
+    "z": -700,
+    "r": 100
+   }
+  },
+  {
+   "kind": "r7_giant",
+   "name": "arco_a1",
+   "shape": {
+    "kind": "circle",
+    "x": 720,
+    "z": -320,
+    "r": 251.1
+   }
+  },
+  {
+   "kind": "r7_giant",
+   "name": "arco_a2",
+   "shape": {
+    "kind": "circle",
+    "x": 980,
+    "z": 240,
+    "r": 180.8
+   }
+  },
+  {
+   "kind": "r7_giant",
+   "name": "arco_b",
+   "shape": {
+    "kind": "circle",
+    "x": -640,
+    "z": 520,
+    "r": 230
+   }
+  },
+  {
+   "kind": "r7_giant",
+   "name": "gate",
+   "shape": {
+    "kind": "circle",
+    "x": 170,
+    "z": 520,
+    "r": 105
+   }
+  },
+  {
+   "kind": "r7_giant",
+   "name": "refinery",
+   "shape": {
+    "kind": "circle",
+    "x": 520,
+    "z": 160,
+    "r": 215
+   }
+  },
+  {
+   "kind": "r7_giant",
+   "name": "dome",
+   "shape": {
+    "kind": "circle",
+    "x": 253,
+    "z": -780,
+    "r": 172
+   }
+  },
+  {
+   "kind": "r7_giant",
+   "name": "monolith",
+   "shape": {
+    "kind": "circle",
+    "x": 459,
+    "z": -680,
+    "r": 55.4
+   }
+  },
+  {
+   "kind": "r7_giant",
+   "name": "antenna",
+   "shape": {
+    "kind": "circle",
+    "x": -410,
+    "z": 710,
+    "r": 55
+   }
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_03",
+   "shape": {
+    "kind": "circle",
+    "x": 537,
+    "z": -640,
+    "r": 55
+   },
+   "azDeg": 310
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_06",
+   "shape": {
+    "kind": "circle",
+    "x": 0,
+    "z": -830,
+    "r": 45
+   },
+   "azDeg": 270
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_07",
+   "shape": {
+    "kind": "circle",
+    "x": -141,
+    "z": -801,
+    "r": 40
+   },
+   "azDeg": 260
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_09",
+   "shape": {
+    "kind": "circle",
+    "x": -539,
+    "z": -642,
+    "r": 55
+   },
+   "azDeg": 230
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_10",
+   "shape": {
+    "kind": "circle",
+    "x": -633,
+    "z": -531,
+    "r": 74.5
+   },
+   "azDeg": 220
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_11",
+   "shape": {
+    "kind": "circle",
+    "x": -697,
+    "z": -402,
+    "r": 48
+   },
+   "azDeg": 210
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_12",
+   "shape": {
+    "kind": "circle",
+    "x": -783,
+    "z": -285,
+    "r": 45
+   },
+   "azDeg": 200
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_13",
+   "shape": {
+    "kind": "circle",
+    "x": -795,
+    "z": -140,
+    "r": 45
+   },
+   "azDeg": 190
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_14",
+   "shape": {
+    "kind": "circle",
+    "x": -819,
+    "z": 144,
+    "r": 63.2
+   },
+   "azDeg": 170
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_15",
+   "shape": {
+    "kind": "circle",
+    "x": -754,
+    "z": 275,
+    "r": 83
+   },
+   "azDeg": 160
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_18",
+   "shape": {
+    "kind": "circle",
+    "x": -537,
+    "z": 640,
+    "r": 45
+   },
+   "azDeg": 130
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_19",
+   "shape": {
+    "kind": "circle",
+    "x": -284,
+    "z": 780,
+    "r": 73.1
+   },
+   "azDeg": 110
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_20",
+   "shape": {
+    "kind": "circle",
+    "x": -143,
+    "z": 810,
+    "r": 50
+   },
+   "azDeg": 100
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_21",
+   "shape": {
+    "kind": "circle",
+    "x": 0,
+    "z": 816,
+    "r": 45
+   },
+   "azDeg": 90
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_22",
+   "shape": {
+    "kind": "circle",
+    "x": 142,
+    "z": 803,
+    "r": 45.2
+   },
+   "azDeg": 80
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_23",
+   "shape": {
+    "kind": "circle",
+    "x": 285,
+    "z": 782,
+    "r": 45
+   },
+   "azDeg": 70
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_24",
+   "shape": {
+    "kind": "circle",
+    "x": 523,
+    "z": 623,
+    "r": 76.1
+   },
+   "azDeg": 50
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_25",
+   "shape": {
+    "kind": "circle",
+    "x": 638,
+    "z": 535,
+    "r": 45
+   },
+   "azDeg": 40
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_26",
+   "shape": {
+    "kind": "circle",
+    "x": 706,
+    "z": 408,
+    "r": 59.5
+   },
+   "azDeg": 30
+  },
+  {
+   "kind": "r7_skyline",
+   "name": "sky_tower_27",
+   "shape": {
+    "kind": "circle",
+    "x": 776,
+    "z": 282,
+    "r": 66.9
+   },
+   "azDeg": 20
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_a_00",
+   "shape": {
+    "kind": "rect",
+    "x": 315,
+    "z": 0,
+    "az": 0,
+    "hw": 40.5,
+    "hd": 4.5
+   },
+   "azDeg": 0,
+   "scale": 1
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_a_01",
+   "shape": {
+    "kind": "rect",
+    "x": 157.50000000000003,
+    "z": 272.7980021920982,
+    "az": 1.0471975511965976,
+    "hw": 40.5,
+    "hd": 4.5
+   },
+   "azDeg": 60,
+   "scale": 1.08
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_a_02",
+   "shape": {
+    "kind": "rect",
+    "x": -157.49999999999994,
+    "z": 272.7980021920982,
+    "az": 2.0943951023931953,
+    "hw": 40.5,
+    "hd": 4.5
+   },
+   "azDeg": 120,
+   "scale": 0.94
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_a_03",
+   "shape": {
+    "kind": "rect",
+    "x": -315,
+    "z": 3.857637417314163e-14,
+    "az": 3.141592653589793,
+    "hw": 40.5,
+    "hd": 4.5
+   },
+   "azDeg": 180,
+   "scale": 1.12
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_a_04",
+   "shape": {
+    "kind": "rect",
+    "x": -157.50000000000014,
+    "z": -272.7980021920981,
+    "az": 4.1887902047863905,
+    "hw": 40.5,
+    "hd": 4.5
+   },
+   "azDeg": 240,
+   "scale": 1.04
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_a_05",
+   "shape": {
+    "kind": "rect",
+    "x": 157.4999999999998,
+    "z": -272.7980021920983,
+    "az": 5.235987755982988,
+    "hw": 40.5,
+    "hd": 4.5
+   },
+   "azDeg": 300,
+   "scale": 0.97
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_b_00",
+   "shape": {
+    "kind": "rect",
+    "x": 346.4101615137755,
+    "z": 199.99999999999997,
+    "az": 0.5235987755982988,
+    "hw": 18,
+    "hd": 6
+   },
+   "azDeg": 30,
+   "scale": 1.05
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_b_01",
+   "shape": {
+    "kind": "rect",
+    "x": -199.99999999999991,
+    "z": 346.4101615137755,
+    "az": 2.0943951023931953,
+    "hw": 18,
+    "hd": 6
+   },
+   "azDeg": 120,
+   "scale": 0.92
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_b_02",
+   "shape": {
+    "kind": "rect",
+    "x": -346.4101615137755,
+    "z": -199.9999999999999,
+    "az": 3.665191429188092,
+    "hw": 18,
+    "hd": 6
+   },
+   "azDeg": 210,
+   "scale": 1.1
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_b_03",
+   "shape": {
+    "kind": "rect",
+    "x": 200.00000000000006,
+    "z": -346.41016151377545,
+    "az": 5.235987755982989,
+    "hw": 18,
+    "hd": 6
+   },
+   "azDeg": 300,
+   "scale": 0.98
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_c_00",
+   "shape": {
+    "kind": "rect",
+    "x": -68.07008564543668,
+    "z": 386.04463918078557,
+    "az": 1.7453292519943295,
+    "hw": 60,
+    "hd": 6
+   },
+   "azDeg": 100,
+   "scale": 1
+  },
+  {
+   "kind": "r7_ad",
+   "name": "billboard_c_01",
+   "shape": {
+    "kind": "rect",
+    "x": 68.07008564543655,
+    "z": -386.04463918078557,
+    "az": 4.886921905584122,
+    "hw": 60,
+    "hd": 6
+   },
+   "azDeg": 280,
+   "scale": 1.06
+  },
+  {
+   "kind": "r7_ad",
+   "name": "neon_arch_00",
+   "shape": {
+    "kind": "rect",
+    "x": 212.13203435596427,
+    "z": 212.13203435596424,
+    "az": 0.7853981633974483,
+    "hw": 36,
+    "hd": 5
+   },
+   "azDeg": 45,
+   "scale": 1
+  },
+  {
+   "kind": "r7_ad",
+   "name": "neon_arch_01",
+   "shape": {
+    "kind": "rect",
+    "x": -212.13203435596424,
+    "z": 212.13203435596427,
+    "az": 2.356194490192345,
+    "hw": 36,
+    "hd": 5
+   },
+   "azDeg": 135,
+   "scale": 1.08
+  },
+  {
+   "kind": "r7_ad",
+   "name": "neon_arch_02",
+   "shape": {
+    "kind": "rect",
+    "x": -212.1320343559643,
+    "z": -212.13203435596424,
+    "az": 3.9269908169872414,
+    "hw": 36,
+    "hd": 5
+   },
+   "azDeg": 225,
+   "scale": 0.95
+  },
+  {
+   "kind": "r7_ad",
+   "name": "neon_arch_03",
+   "shape": {
+    "kind": "rect",
+    "x": 212.1320343559642,
+    "z": -212.1320343559643,
+    "az": 5.497787143782138,
+    "hw": 36,
+    "hd": 5
+   },
+   "azDeg": 315,
+   "scale": 1.05
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_00",
+   "shape": {
+    "kind": "circle",
+    "x": 289.7777478867205,
+    "z": 77.64571353075623,
+    "r": 13
+   },
+   "azDeg": 15,
+   "scale": 0.9
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_01",
+   "shape": {
+    "kind": "circle",
+    "x": 347.8965363437814,
+    "z": 347.89653634378135,
+    "r": 13
+   },
+   "azDeg": 45,
+   "scale": 1.1
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_02",
+   "shape": {
+    "kind": "circle",
+    "x": 77.64571353075623,
+    "z": 289.7777478867205,
+    "r": 13
+   },
+   "azDeg": 75,
+   "scale": 0.96
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_03",
+   "shape": {
+    "kind": "circle",
+    "x": -77.64571353075625,
+    "z": 289.7777478867205,
+    "r": 13
+   },
+   "azDeg": 105,
+   "scale": 1.14
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_04",
+   "shape": {
+    "kind": "circle",
+    "x": -347.89653634378135,
+    "z": 347.8965363437814,
+    "r": 13
+   },
+   "azDeg": 135,
+   "scale": 1.02
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_05",
+   "shape": {
+    "kind": "circle",
+    "x": -289.7777478867205,
+    "z": 77.64571353075631,
+    "r": 13
+   },
+   "azDeg": 165,
+   "scale": 0.92
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_06",
+   "shape": {
+    "kind": "circle",
+    "x": -289.7777478867205,
+    "z": -77.64571353075624,
+    "r": 13
+   },
+   "azDeg": 195,
+   "scale": 1.12
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_07",
+   "shape": {
+    "kind": "circle",
+    "x": -168.27391051622894,
+    "z": -462.32876942666695,
+    "r": 13
+   },
+   "azDeg": 250,
+   "scale": 0.98
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_08",
+   "shape": {
+    "kind": "circle",
+    "x": -77.64571353075618,
+    "z": -289.7777478867205,
+    "r": 13
+   },
+   "azDeg": 255,
+   "scale": 1.06
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_09",
+   "shape": {
+    "kind": "circle",
+    "x": 127.33897019043998,
+    "z": -475.23550653422166,
+    "r": 13
+   },
+   "azDeg": 285,
+   "scale": 0.9
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_10",
+   "shape": {
+    "kind": "circle",
+    "x": 347.8965363437813,
+    "z": -347.89653634378146,
+    "r": 13
+   },
+   "azDeg": 315,
+   "scale": 1.15
+  },
+  {
+   "kind": "r7_ad",
+   "name": "light_pylon_11",
+   "shape": {
+    "kind": "circle",
+    "x": 475.2355065342216,
+    "z": -127.33897019044018,
+    "r": 13
+   },
+   "azDeg": 345,
+   "scale": 1
+  },
+  {
+   "kind": "r7_maglev",
+   "name": "maglev_r340",
+   "shape": {
+    "kind": "ring",
+    "r": 340,
+    "halfWidth": 8
+   },
+   "y": 24,
+   "segments": 18
+  },
+  {
+   "kind": "r7_maglev",
+   "name": "maglev_r372",
+   "shape": {
+    "kind": "ring",
+    "r": 372,
+    "halfWidth": 8
+   },
+   "y": 32,
+   "segments": 20
+  },
+  {
+   "kind": "r8_rimwall",
+   "name": "rimwall_03",
+   "shape": {
+    "kind": "rect",
+    "x": -110,
+    "z": 410.5256,
+    "az": 1.832596,
+    "hw": 113.8804,
+    "hd": 24
+   },
+   "azDeg": 105,
+   "ring": 440,
+   "placedRadius": 425.0074
+  },
+  {
+   "kind": "r8_rimwall",
+   "name": "rimwall_04",
+   "shape": {
+    "kind": "rect",
+    "x": -300.5256,
+    "z": 300.5256,
+    "az": 2.356194,
+    "hw": 113.8804,
+    "hd": 24
+   },
+   "azDeg": 135,
+   "ring": 440,
+   "placedRadius": 425.0074
+  },
+  {
+   "kind": "r8_rimwall",
+   "name": "rimwall_05",
+   "shape": {
+    "kind": "rect",
+    "x": -410.5256,
+    "z": 110,
+    "az": 2.879793,
+    "hw": 113.8804,
+    "hd": 24
+   },
+   "azDeg": 165,
+   "ring": 440,
+   "placedRadius": 425.0074
+  },
+  {
+   "kind": "r8_rimwall",
+   "name": "rimwall_08",
+   "shape": {
+    "kind": "rect",
+    "x": -110,
+    "z": -410.5256,
+    "az": 4.45059,
+    "hw": 113.8804,
+    "hd": 24
+   },
+   "azDeg": 255,
+   "ring": 440,
+   "placedRadius": 425.0074
+  },
+  {
+   "kind": "r8_rimwall",
+   "name": "rimwall_09",
+   "shape": {
+    "kind": "rect",
+    "x": 110,
+    "z": -410.5256,
+    "az": 4.974188,
+    "hw": 113.8804,
+    "hd": 24
+   },
+   "azDeg": 285,
+   "ring": 440,
+   "placedRadius": 425.0074
+  },
+  {
+   "kind": "r8_rimwall",
+   "name": "rimwall_10",
+   "shape": {
+    "kind": "rect",
+    "x": 300.5256,
+    "z": -300.5256,
+    "az": 5.497787,
+    "hw": 113.8804,
+    "hd": 24
+   },
+   "azDeg": 315,
+   "ring": 440,
+   "placedRadius": 425.0074
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_00",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": 246.3154,
+    "z": 66,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 15
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_pier_00",
+   "part": "pier",
+   "shape": {
+    "kind": "circle",
+    "x": 246.3154,
+    "z": 66,
+    "r": 14.5
+   },
+   "y": 0,
+   "azDeg": 15
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_01",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": 180.3154,
+    "z": 180.3154,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 45
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_02",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": 66,
+    "z": 246.3154,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 75
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_pier_02",
+   "part": "pier",
+   "shape": {
+    "kind": "circle",
+    "x": 66,
+    "z": 246.3154,
+    "r": 14.5
+   },
+   "y": 0,
+   "azDeg": 75
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_03",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": -66,
+    "z": 246.3154,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 105
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_04",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": -180.3154,
+    "z": 180.3154,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 135
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_pier_04",
+   "part": "pier",
+   "shape": {
+    "kind": "circle",
+    "x": -180.3154,
+    "z": 180.3154,
+    "r": 14.5
+   },
+   "y": 0,
+   "azDeg": 135
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_05",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": -246.3154,
+    "z": 66,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 165
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_06",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": -246.3154,
+    "z": -66,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 195
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_pier_06",
+   "part": "pier",
+   "shape": {
+    "kind": "circle",
+    "x": -246.3154,
+    "z": -66,
+    "r": 14.5
+   },
+   "y": 0,
+   "azDeg": 195
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_07",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": -180.3154,
+    "z": -180.3154,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 225
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_08",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": -66,
+    "z": -246.3154,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 255
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_pier_08",
+   "part": "pier",
+   "shape": {
+    "kind": "circle",
+    "x": -66,
+    "z": -246.3154,
+    "r": 14.5
+   },
+   "y": 0,
+   "azDeg": 255
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_09",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": 66,
+    "z": -246.3154,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 285
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_10",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": 180.3154,
+    "z": -180.3154,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 315
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_pier_10",
+   "part": "pier",
+   "shape": {
+    "kind": "circle",
+    "x": 180.3154,
+    "z": -180.3154,
+    "r": 14.5
+   },
+   "y": 0,
+   "azDeg": 315
+  },
+  {
+   "kind": "r8_skyring",
+   "name": "skyring_span_11",
+   "part": "span",
+   "shape": {
+    "kind": "circle",
+    "x": 246.3154,
+    "z": -66,
+    "r": 68.4
+   },
+   "y": 96,
+   "azDeg": 345
+  },
+  {
+   "kind": "r8_monument",
+   "name": "pyramid",
+   "shape": {
+    "kind": "circle",
+    "x": -111.1348,
+    "z": 630.277,
+    "r": 180
+   },
+   "azDeg": 100,
+   "ring": 640,
+   "height": 840
+  },
+  {
+   "kind": "r8_monument",
+   "name": "stadium",
+   "shape": {
+    "kind": "circle",
+    "x": -536.9358,
+    "z": -310,
+    "r": 185
+   },
+   "azDeg": 210,
+   "ring": 620,
+   "height": 400
+  },
+  {
+   "kind": "r8_monument",
+   "name": "arch",
+   "shape": {
+    "kind": "rect",
+    "x": -155.2914,
+    "z": -579.5555,
+    "az": 4.45059,
+    "hw": 270,
+    "hd": 45
+   },
+   "azDeg": 255,
+   "ring": 600,
+   "height": 520
+  },
+  {
+   "kind": "r8_monument",
+   "name": "holotower",
+   "shape": {
+    "kind": "circle",
+    "x": -526.2279,
+    "z": 191.5313,
+    "r": 80
+   },
+   "azDeg": 160,
+   "ring": 560,
+   "height": 430
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_00_a",
+   "shape": {
+    "kind": "circle",
+    "x": 410.1219,
+    "z": -410.1219,
+    "r": 67
+   },
+   "azDeg": 315,
+   "ring": 580
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_01_b",
+   "shape": {
+    "kind": "circle",
+    "x": 468.0664,
+    "z": 436.479,
+    "r": 63
+   },
+   "azDeg": 43,
+   "ring": 640
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_02_c",
+   "shape": {
+    "kind": "circle",
+    "x": -344.4475,
+    "z": 551.2313,
+    "r": 63
+   },
+   "azDeg": 122,
+   "ring": 650
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_03_d",
+   "shape": {
+    "kind": "circle",
+    "x": -442.3421,
+    "z": 309.7313,
+    "r": 55
+   },
+   "azDeg": 145,
+   "ring": 540
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_04_e",
+   "shape": {
+    "kind": "circle",
+    "x": -557.869,
+    "z": -48.8072,
+    "r": 69
+   },
+   "azDeg": 185,
+   "ring": 560
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_05_f",
+   "shape": {
+    "kind": "circle",
+    "x": 185.5738,
+    "z": -538.9456,
+    "r": 70
+   },
+   "azDeg": 289,
+   "ring": 570
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_06_a",
+   "shape": {
+    "kind": "circle",
+    "x": 329.6244,
+    "z": -548.5871,
+    "r": 67
+   },
+   "azDeg": 301,
+   "ring": 640
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_07_b",
+   "shape": {
+    "kind": "circle",
+    "x": 332.4572,
+    "z": 425.5258,
+    "r": 63
+   },
+   "azDeg": 52,
+   "ring": 540
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_08_c",
+   "shape": {
+    "kind": "circle",
+    "x": -647.5266,
+    "z": 56.6512,
+    "r": 63
+   },
+   "azDeg": 175,
+   "ring": 650
+  },
+  {
+   "kind": "r8_megablock",
+   "name": "megablock_10_d",
+   "shape": {
+    "kind": "circle",
+    "x": 334.7747,
+    "z": 557.1587,
+    "r": 55
+   },
+   "azDeg": 59,
+   "ring": 650
+  }
+ ],
+ "nominalRadii": {
+  "pyramid": {
+   "ring": 640,
+   "r": 180
+  },
+  "stadium": {
+   "ring": 620,
+   "r": 185
+  },
+  "arch": {
+   "ring": 600,
+   "halfSpan": 270,
+   "halfDepth": 45,
+   "r": 260
+  },
+  "holotower": {
+   "ring": 560,
+   "r": 80
+  },
+  "megablock": {
+   "r": 67,
+   "designRadii": [
+    67,
+    63,
+    63,
+    55,
+    69,
+    70
+   ],
+   "band": [
+    540,
+    650
+   ]
+  },
+  "lightPylon": 13
+ },
+ "occupancyNote": "shape frame for every rect: centre (x,z), az = position azimuth in radians; local +X = CCW tangent (-sin az, cos az), local +Z = inward (-cos az, -sin az); hw = half-extent along +X, hd = half-extent along +Z. r7_ad = measured mega_holo_ads.glb local extents (billboard_a 81x9, billboard_b 36x12, billboard_c 120x12, neon_arch 72x10, light_pylon r=13). r8_rimwall chords 227.8x48, r8_skyring span r=68.4 / pier r=14.5, monuments = the WP agreed radii: pyramid r=180, stadium r=185, arch rect 540x90 (R=260), holotower r=80; megablocks = measured half-diagonal per design (55..70 m).",
+ "autoAvoidanceLog": {
+  "rimwall": [
+   {
+    "index": 0,
+    "azDeg": 15,
+    "dropped": true,
+    "by": "refinery"
+   },
+   {
+    "index": 1,
+    "azDeg": 45,
+    "dropped": true,
+    "by": "refinery"
+   },
+   {
+    "index": 2,
+    "azDeg": 75,
+    "dropped": true,
+    "by": "gate"
+   },
+   {
+    "index": 3,
+    "azDeg": 105,
+    "dropped": false,
+    "gap": 8.56,
+    "skylineHits": []
+   },
+   {
+    "index": 4,
+    "azDeg": 135,
+    "dropped": false,
+    "gap": 56.02,
+    "skylineHits": []
+   },
+   {
+    "index": 5,
+    "azDeg": 165,
+    "dropped": false,
+    "gap": 28.86,
+    "skylineHits": []
+   },
+   {
+    "index": 6,
+    "azDeg": 195,
+    "dropped": true,
+    "by": "stadium"
+   },
+   {
+    "index": 7,
+    "azDeg": 225,
+    "dropped": true,
+    "by": "stadium"
+   },
+   {
+    "index": 8,
+    "azDeg": 255,
+    "dropped": false,
+    "gap": 105.99,
+    "skylineHits": []
+   },
+   {
+    "index": 9,
+    "azDeg": 285,
+    "dropped": false,
+    "gap": 109.21,
+    "skylineHits": []
+   },
+   {
+    "index": 10,
+    "azDeg": 315,
+    "dropped": false,
+    "gap": 81.41,
+    "skylineHits": []
+   },
+   {
+    "index": 11,
+    "azDeg": 345,
+    "dropped": true,
+    "by": "refinery"
+   }
+  ],
+  "monuments": [
+   {
+    "key": "pyramid",
+    "chosen": 100,
+    "nudgedFrom": null,
+    "nudgeDeg": 0,
+    "candidates": [
+     {
+      "azDeg": 100,
+      "gap": 16.99,
+      "hit": null,
+      "r7Gap": 16.99,
+      "r7Hit": null,
+      "skylineHits": [
+       "sky_tower_19",
+       "sky_tower_20",
+       "sky_tower_21"
+      ]
+     },
+     {
+      "azDeg": 200,
+      "gap": 287.72,
+      "hit": null,
+      "r7Gap": 287.72,
+      "r7Hit": null,
+      "skylineHits": [
+       "sky_tower_11",
+       "sky_tower_12",
+       "sky_tower_13"
+      ]
+     },
+     {
+      "azDeg": 290,
+      "gap": -170.18,
+      "hit": "dome",
+      "r7Gap": -170.18,
+      "r7Hit": "dome",
+      "skylineHits": []
+     }
+    ]
+   },
+   {
+    "key": "stadium",
+    "chosen": 210,
+    "nudgedFrom": null,
+    "nudgeDeg": 0,
+    "candidates": [
+     {
+      "azDeg": 210,
+      "gap": 171.33,
+      "hit": null,
+      "r7Gap": 171.33,
+      "r7Hit": null,
+      "skylineHits": [
+       "sky_tower_10",
+       "sky_tower_11"
+      ]
+     },
+     {
+      "azDeg": 290,
+      "gap": -155.41,
+      "hit": "dome",
+      "r7Gap": -155.41,
+      "r7Hit": "dome",
+      "skylineHits": []
+     },
+     {
+      "azDeg": 150,
+      "gap": -181.07,
+      "hit": "arco_b",
+      "r7Gap": -181.07,
+      "r7Hit": "arco_b",
+      "skylineHits": [
+       "sky_tower_15"
+      ]
+     },
+     {
+      "azDeg": 60,
+      "gap": -148.98,
+      "hit": "gate",
+      "r7Gap": -148.98,
+      "r7Hit": "gate",
+      "skylineHits": [
+       "sky_tower_24"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "arch",
+    "chosen": 255,
+    "nudgedFrom": null,
+    "nudgeDeg": 0,
+    "candidates": [
+     {
+      "azDeg": 160,
+      "gap": -95.75,
+      "hit": "arco_b",
+      "r7Gap": -95.75,
+      "r7Hit": "arco_b",
+      "skylineHits": []
+     },
+     {
+      "azDeg": 250,
+      "gap": -33.58,
+      "hit": "stadium",
+      "r7Gap": 15.39,
+      "r7Hit": null,
+      "skylineHits": []
+     },
+     {
+      "azDeg": 255,
+      "gap": 8.79,
+      "hit": null,
+      "r7Gap": 8.79,
+      "r7Hit": null,
+      "skylineHits": []
+     },
+     {
+      "azDeg": 100,
+      "gap": -180,
+      "hit": "pyramid",
+      "r7Gap": -32.58,
+      "r7Hit": "gate",
+      "skylineHits": []
+     },
+     {
+      "azDeg": 320,
+      "gap": -138.86,
+      "hit": "arco_a1",
+      "r7Gap": -138.86,
+      "r7Hit": "arco_a1",
+      "skylineHits": []
+     }
+    ]
+   },
+   {
+    "key": "holotower",
+    "chosen": 160,
+    "nudgedFrom": null,
+    "nudgeDeg": 0,
+    "candidates": [
+     {
+      "azDeg": 55,
+      "gap": -21.85,
+      "hit": "gate",
+      "r7Gap": -21.85,
+      "r7Hit": "gate",
+      "skylineHits": []
+     },
+     {
+      "azDeg": 230,
+      "gap": -51.75,
+      "hit": "stadium",
+      "r7Gap": 97.57,
+      "r7Hit": null,
+      "skylineHits": []
+     },
+     {
+      "azDeg": 160,
+      "gap": 37.61,
+      "hit": null,
+      "r7Gap": 37.61,
+      "r7Hit": null,
+      "skylineHits": []
+     },
+     {
+      "azDeg": 10,
+      "gap": -224.78,
+      "hit": "refinery",
+      "r7Gap": -224.78,
+      "r7Hit": "refinery",
+      "skylineHits": []
+     },
+     {
+      "azDeg": 345,
+      "gap": -80.67,
+      "hit": "arco_a1",
+      "r7Gap": -80.67,
+      "r7Hit": "arco_a1",
+      "skylineHits": []
+     }
+    ]
+   }
+  ],
+  "megablocks": {
+   "placed": 10,
+   "skipped": [
+    {
+     "slot": 9,
+     "azDeg": 265,
+     "reason": "no free position",
+     "nearest": null
+    },
+    {
+     "slot": 11,
+     "azDeg": 120,
+     "reason": "no free position",
+     "nearest": null
+    }
+   ],
+   "designRadii": [
+    67,
+    63,
+    63,
+    55,
+    69,
+    70
+   ]
+  },
+  "skipped": []
+ },
+ "instances": [
+  {
+   "name": "spire",
+   "asset": "mega_spire",
+   "node": null,
+   "kind": "landmark",
+   "x": -300,
+   "y": 0,
+   "z": -700,
+   "ry": 0,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "arcology_a_1",
+   "asset": "mega_arcology_a",
+   "node": null,
+   "kind": "landmark",
+   "x": 720,
+   "y": 0,
+   "z": -320,
+   "ry": -1.152572,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "arcology_a_2",
+   "asset": "mega_arcology_a",
+   "node": null,
+   "kind": "landmark",
+   "x": 980,
+   "y": 0,
+   "z": 240,
+   "ry": -1.152572,
+   "scale": 0.72,
+   "sx": 0.72,
+   "sy": 0.72,
+   "sz": 0.72
+  },
+  {
+   "name": "arcology_b",
+   "asset": "mega_arcology_b",
+   "node": null,
+   "kind": "landmark",
+   "x": -640,
+   "y": 0,
+   "z": 520,
+   "ry": 3.823909,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "gate",
+   "asset": "mega_gate",
+   "node": null,
+   "kind": "landmark",
+   "x": 170,
+   "y": 0,
+   "z": 520,
+   "ry": -2.825622,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "refinery",
+   "asset": "mega_refinery",
+   "node": null,
+   "kind": "landmark",
+   "x": 520,
+   "y": 0,
+   "z": 160,
+   "ry": -1.869295,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "skyline",
+   "asset": "mega_skyline",
+   "node": null,
+   "kind": "landmark",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "ry": 0,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "billboard_a_00",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "kind": "ad",
+   "x": 315,
+   "y": 0,
+   "z": 0,
+   "ry": -1.570796,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "billboard_a_01",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "kind": "ad",
+   "x": 157.5,
+   "y": 0,
+   "z": 272.798,
+   "ry": -2.617994,
+   "scale": 1.08,
+   "sx": 1.08,
+   "sy": 1.08,
+   "sz": 1.08
+  },
+  {
+   "name": "billboard_a_02",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "kind": "ad",
+   "x": -157.5,
+   "y": 0,
+   "z": 272.798,
+   "ry": 2.617994,
+   "scale": 0.94,
+   "sx": 0.94,
+   "sy": 0.94,
+   "sz": 0.94
+  },
+  {
+   "name": "billboard_a_03",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "kind": "ad",
+   "x": -315,
+   "y": 0,
+   "z": 0,
+   "ry": 1.570796,
+   "scale": 1.12,
+   "sx": 1.12,
+   "sy": 1.12,
+   "sz": 1.12
+  },
+  {
+   "name": "billboard_a_04",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "kind": "ad",
+   "x": -157.5,
+   "y": 0,
+   "z": -272.798,
+   "ry": 0.523599,
+   "scale": 1.04,
+   "sx": 1.04,
+   "sy": 1.04,
+   "sz": 1.04
+  },
+  {
+   "name": "billboard_a_05",
+   "asset": "mega_holo_ads",
+   "node": "billboard_a",
+   "kind": "ad",
+   "x": 157.5,
+   "y": 0,
+   "z": -272.798,
+   "ry": -0.523599,
+   "scale": 0.97,
+   "sx": 0.97,
+   "sy": 0.97,
+   "sz": 0.97
+  },
+  {
+   "name": "billboard_b_00",
+   "asset": "mega_holo_ads",
+   "node": "billboard_b",
+   "kind": "ad",
+   "x": 346.4102,
+   "y": 0,
+   "z": 200,
+   "ry": -2.094395,
+   "scale": 1.05,
+   "sx": 1.05,
+   "sy": 1.05,
+   "sz": 1.05
+  },
+  {
+   "name": "billboard_b_01",
+   "asset": "mega_holo_ads",
+   "node": "billboard_b",
+   "kind": "ad",
+   "x": -200,
+   "y": 0,
+   "z": 346.4102,
+   "ry": 2.617994,
+   "scale": 0.92,
+   "sx": 0.92,
+   "sy": 0.92,
+   "sz": 0.92
+  },
+  {
+   "name": "billboard_b_02",
+   "asset": "mega_holo_ads",
+   "node": "billboard_b",
+   "kind": "ad",
+   "x": -346.4102,
+   "y": 0,
+   "z": -200,
+   "ry": 1.047198,
+   "scale": 1.1,
+   "sx": 1.1,
+   "sy": 1.1,
+   "sz": 1.1
+  },
+  {
+   "name": "billboard_b_03",
+   "asset": "mega_holo_ads",
+   "node": "billboard_b",
+   "kind": "ad",
+   "x": 200,
+   "y": 0,
+   "z": -346.4102,
+   "ry": -0.523599,
+   "scale": 0.98,
+   "sx": 0.98,
+   "sy": 0.98,
+   "sz": 0.98
+  },
+  {
+   "name": "billboard_c_00",
+   "asset": "mega_holo_ads",
+   "node": "billboard_c",
+   "kind": "ad",
+   "x": -68.0701,
+   "y": 0,
+   "z": 386.0446,
+   "ry": 2.96706,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "billboard_c_01",
+   "asset": "mega_holo_ads",
+   "node": "billboard_c",
+   "kind": "ad",
+   "x": 68.0701,
+   "y": 0,
+   "z": -386.0446,
+   "ry": -0.174533,
+   "scale": 1.06,
+   "sx": 1.06,
+   "sy": 1.06,
+   "sz": 1.06
+  },
+  {
+   "name": "neon_arch_00",
+   "asset": "mega_holo_ads",
+   "node": "neon_arch",
+   "kind": "ad",
+   "x": 212.132,
+   "y": 0,
+   "z": 212.132,
+   "ry": -2.356194,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "neon_arch_01",
+   "asset": "mega_holo_ads",
+   "node": "neon_arch",
+   "kind": "ad",
+   "x": -212.132,
+   "y": 0,
+   "z": 212.132,
+   "ry": 2.356194,
+   "scale": 1.08,
+   "sx": 1.08,
+   "sy": 1.08,
+   "sz": 1.08
+  },
+  {
+   "name": "neon_arch_02",
+   "asset": "mega_holo_ads",
+   "node": "neon_arch",
+   "kind": "ad",
+   "x": -212.132,
+   "y": 0,
+   "z": -212.132,
+   "ry": 0.785398,
+   "scale": 0.95,
+   "sx": 0.95,
+   "sy": 0.95,
+   "sz": 0.95
+  },
+  {
+   "name": "neon_arch_03",
+   "asset": "mega_holo_ads",
+   "node": "neon_arch",
+   "kind": "ad",
+   "x": 212.132,
+   "y": 0,
+   "z": -212.132,
+   "ry": -0.785398,
+   "scale": 1.05,
+   "sx": 1.05,
+   "sy": 1.05,
+   "sz": 1.05
+  },
+  {
+   "name": "light_pylon_00",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": 289.7777,
+   "y": 0,
+   "z": 77.6457,
+   "ry": -1.832596,
+   "scale": 0.9,
+   "sx": 0.9,
+   "sy": 0.9,
+   "sz": 0.9
+  },
+  {
+   "name": "light_pylon_01",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": 347.8965,
+   "y": 0,
+   "z": 347.8965,
+   "ry": -2.356194,
+   "scale": 1.1,
+   "sx": 1.1,
+   "sy": 1.1,
+   "sz": 1.1
+  },
+  {
+   "name": "light_pylon_02",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": 77.6457,
+   "y": 0,
+   "z": 289.7777,
+   "ry": -2.879793,
+   "scale": 0.96,
+   "sx": 0.96,
+   "sy": 0.96,
+   "sz": 0.96
+  },
+  {
+   "name": "light_pylon_03",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": -77.6457,
+   "y": 0,
+   "z": 289.7777,
+   "ry": 2.879793,
+   "scale": 1.14,
+   "sx": 1.14,
+   "sy": 1.14,
+   "sz": 1.14
+  },
+  {
+   "name": "light_pylon_04",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": -347.8965,
+   "y": 0,
+   "z": 347.8965,
+   "ry": 2.356194,
+   "scale": 1.02,
+   "sx": 1.02,
+   "sy": 1.02,
+   "sz": 1.02
+  },
+  {
+   "name": "light_pylon_05",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": -289.7777,
+   "y": 0,
+   "z": 77.6457,
+   "ry": 1.832596,
+   "scale": 0.92,
+   "sx": 0.92,
+   "sy": 0.92,
+   "sz": 0.92
+  },
+  {
+   "name": "light_pylon_06",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": -289.7777,
+   "y": 0,
+   "z": -77.6457,
+   "ry": 1.308997,
+   "scale": 1.12,
+   "sx": 1.12,
+   "sy": 1.12,
+   "sz": 1.12
+  },
+  {
+   "name": "light_pylon_07",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": -168.2739,
+   "y": 0,
+   "z": -462.3288,
+   "ry": 0.349066,
+   "scale": 0.98,
+   "sx": 0.98,
+   "sy": 0.98,
+   "sz": 0.98
+  },
+  {
+   "name": "light_pylon_08",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": -77.6457,
+   "y": 0,
+   "z": -289.7777,
+   "ry": 0.261799,
+   "scale": 1.06,
+   "sx": 1.06,
+   "sy": 1.06,
+   "sz": 1.06
+  },
+  {
+   "name": "light_pylon_09",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": 127.339,
+   "y": 0,
+   "z": -475.2355,
+   "ry": -0.261799,
+   "scale": 0.9,
+   "sx": 0.9,
+   "sy": 0.9,
+   "sz": 0.9
+  },
+  {
+   "name": "light_pylon_10",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": 347.8965,
+   "y": 0,
+   "z": -347.8965,
+   "ry": -0.785398,
+   "scale": 1.15,
+   "sx": 1.15,
+   "sy": 1.15,
+   "sz": 1.15
+  },
+  {
+   "name": "light_pylon_11",
+   "asset": "mega_holo_ads",
+   "node": "light_pylon",
+   "kind": "ad",
+   "x": 475.2355,
+   "y": 0,
+   "z": -127.339,
+   "ry": -1.308997,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 340,
+   "y": 24,
+   "z": 0,
+   "ry": -1.570796,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 319.4955,
+   "y": 24,
+   "z": 116.2868,
+   "ry": -1.919862,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 260.4551,
+   "y": 24,
+   "z": 218.5478,
+   "ry": -2.268928,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 170,
+   "y": 24,
+   "z": 294.4486,
+   "ry": -2.617994,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 59.0404,
+   "y": 24,
+   "z": 334.8346,
+   "ry": -2.96706,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -59.0404,
+   "y": 24,
+   "z": 334.8346,
+   "ry": -3.316126,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -170,
+   "y": 24,
+   "z": 294.4486,
+   "ry": -3.665191,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -260.4551,
+   "y": 24,
+   "z": 218.5478,
+   "ry": -4.014257,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -319.4955,
+   "y": 24,
+   "z": 116.2868,
+   "ry": -4.363323,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -340,
+   "y": 24,
+   "z": 0,
+   "ry": -4.712389,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -319.4955,
+   "y": 24,
+   "z": -116.2868,
+   "ry": -5.061455,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -260.4551,
+   "y": 24,
+   "z": -218.5478,
+   "ry": -5.410521,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -170,
+   "y": 24,
+   "z": -294.4486,
+   "ry": -5.759587,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -59.0404,
+   "y": 24,
+   "z": -334.8346,
+   "ry": -6.108652,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 59.0404,
+   "y": 24,
+   "z": -334.8346,
+   "ry": -6.457718,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 170,
+   "y": 24,
+   "z": -294.4486,
+   "ry": -6.806784,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 260.4551,
+   "y": 24,
+   "z": -218.5478,
+   "ry": -7.15585,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 319.4955,
+   "y": 24,
+   "z": -116.2868,
+   "ry": -7.504916,
+   "scale": 1,
+   "sx": 0.99919,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 368.3797,
+   "y": 32,
+   "z": 51.7724,
+   "ry": -1.710423,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 334.3514,
+   "y": 32,
+   "z": 163.0741,
+   "ry": -2.024582,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 267.5944,
+   "y": 32,
+   "z": 258.4129,
+   "ry": -2.338741,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 174.6434,
+   "y": 32,
+   "z": 328.4565,
+   "ry": -2.6529,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 64.5971,
+   "y": 32,
+   "z": 366.3485,
+   "ry": -2.96706,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -51.7724,
+   "y": 32,
+   "z": 368.3797,
+   "ry": -3.281219,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -163.0741,
+   "y": 32,
+   "z": 334.3514,
+   "ry": -3.595378,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -258.4129,
+   "y": 32,
+   "z": 267.5944,
+   "ry": -3.909538,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -328.4565,
+   "y": 32,
+   "z": 174.6434,
+   "ry": -4.223697,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -366.3485,
+   "y": 32,
+   "z": 64.5971,
+   "ry": -4.537856,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -368.3797,
+   "y": 32,
+   "z": -51.7724,
+   "ry": -4.852015,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -334.3514,
+   "y": 32,
+   "z": -163.0741,
+   "ry": -5.166175,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -267.5944,
+   "y": 32,
+   "z": -258.4129,
+   "ry": -5.480334,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -174.6434,
+   "y": 32,
+   "z": -328.4565,
+   "ry": -5.794493,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": -64.5971,
+   "y": 32,
+   "z": -366.3485,
+   "ry": -6.108652,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 51.7724,
+   "y": 32,
+   "z": -368.3797,
+   "ry": -6.422812,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 163.0741,
+   "y": 32,
+   "z": -334.3514,
+   "ry": -6.736971,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 258.4129,
+   "y": 32,
+   "z": -267.5944,
+   "ry": -7.05113,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 328.4565,
+   "y": 32,
+   "z": -174.6434,
+   "ry": -7.365289,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_span",
+   "asset": "mega_maglev",
+   "node": "maglev_span",
+   "kind": "maglev",
+   "x": 366.3485,
+   "y": 32,
+   "z": -64.5971,
+   "ry": -7.679449,
+   "scale": 1,
+   "sx": 0.98198,
+   "sy": 1,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 340,
+   "y": 0,
+   "z": 0,
+   "ry": -1.570796,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 260.4551,
+   "y": 0,
+   "z": 218.5478,
+   "ry": -2.268928,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 59.0404,
+   "y": 0,
+   "z": 334.8346,
+   "ry": -2.96706,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -170,
+   "y": 0,
+   "z": 294.4486,
+   "ry": -3.665191,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -319.4955,
+   "y": 0,
+   "z": 116.2868,
+   "ry": -4.363323,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -319.4955,
+   "y": 0,
+   "z": -116.2868,
+   "ry": -5.061455,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -170,
+   "y": 0,
+   "z": -294.4486,
+   "ry": -5.759587,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 59.0404,
+   "y": 0,
+   "z": -334.8346,
+   "ry": -6.457718,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 260.4551,
+   "y": 0,
+   "z": -218.5478,
+   "ry": -7.15585,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "ring": 0
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 368.3797,
+   "y": 0,
+   "z": 51.7724,
+   "ry": -1.710423,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 267.5944,
+   "y": 0,
+   "z": 258.4129,
+   "ry": -2.338741,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 64.5971,
+   "y": 0,
+   "z": 366.3485,
+   "ry": -2.96706,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -163.0741,
+   "y": 0,
+   "z": 334.3514,
+   "ry": -3.595378,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -328.4565,
+   "y": 0,
+   "z": 174.6434,
+   "ry": -4.223697,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -368.3797,
+   "y": 0,
+   "z": -51.7724,
+   "ry": -4.852015,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -267.5944,
+   "y": 0,
+   "z": -258.4129,
+   "ry": -5.480334,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": -64.5971,
+   "y": 0,
+   "z": -366.3485,
+   "ry": -6.108652,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 163.0741,
+   "y": 0,
+   "z": -334.3514,
+   "ry": -6.736971,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_pylon",
+   "asset": "mega_maglev",
+   "node": "maglev_pylon",
+   "kind": "maglev",
+   "x": 328.4565,
+   "y": 0,
+   "z": -174.6434,
+   "ry": -7.365289,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1.33333,
+   "sz": 1,
+   "ring": 1
+  },
+  {
+   "name": "maglev_station",
+   "asset": "mega_maglev",
+   "node": "maglev_station",
+   "kind": "maglev",
+   "x": 294.4486,
+   "y": 24,
+   "z": 170,
+   "ry": -2.094395,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "maglev_station",
+   "asset": "mega_maglev",
+   "node": "maglev_station",
+   "kind": "maglev",
+   "x": -294.4486,
+   "y": 24,
+   "z": -170,
+   "ry": -5.235988,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "name": "rimwall_03",
+   "asset": "mega_rimwall",
+   "node": "rimwall_b",
+   "kind": "rimwall",
+   "x": -110,
+   "y": 0,
+   "z": 410.5256,
+   "ry": -3.403392,
+   "scale": 1,
+   "sx": 0.99895,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 105,
+   "index": 3
+  },
+  {
+   "name": "rimwall_04",
+   "asset": "mega_rimwall",
+   "node": "rimwall_a",
+   "kind": "rimwall",
+   "x": -300.5256,
+   "y": 0,
+   "z": 300.5256,
+   "ry": -3.926991,
+   "scale": 1,
+   "sx": 0.99895,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 135,
+   "index": 4
+  },
+  {
+   "name": "rimwall_05",
+   "asset": "mega_rimwall",
+   "node": "rimwall_b",
+   "kind": "rimwall",
+   "x": -410.5256,
+   "y": 0,
+   "z": 110,
+   "ry": -4.45059,
+   "scale": 1,
+   "sx": 0.99895,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 165,
+   "index": 5
+  },
+  {
+   "name": "rimwall_08",
+   "asset": "mega_rimwall",
+   "node": "rimwall_a",
+   "kind": "rimwall",
+   "x": -110,
+   "y": 0,
+   "z": -410.5256,
+   "ry": -6.021386,
+   "scale": 1,
+   "sx": 0.99895,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 255,
+   "index": 8
+  },
+  {
+   "name": "rimwall_09",
+   "asset": "mega_rimwall",
+   "node": "rimwall_b",
+   "kind": "rimwall",
+   "x": 110,
+   "y": 0,
+   "z": -410.5256,
+   "ry": -6.544985,
+   "scale": 1,
+   "sx": 0.99895,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 285,
+   "index": 9
+  },
+  {
+   "name": "rimwall_10",
+   "asset": "mega_rimwall",
+   "node": "rimwall_a",
+   "kind": "rimwall",
+   "x": 300.5256,
+   "y": 0,
+   "z": -300.5256,
+   "ry": -7.068583,
+   "scale": 1,
+   "sx": 0.99895,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 315,
+   "index": 10
+  },
+  {
+   "name": "skyring_span_00",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": 246.3154,
+   "y": 96,
+   "z": 66,
+   "ry": -1.832596,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 15,
+   "index": 0,
+   "part": "span"
+  },
+  {
+   "name": "skyring_pier_00",
+   "asset": "mega_skyring",
+   "node": "skyring_pier",
+   "kind": "skyring",
+   "x": 246.3154,
+   "y": 0,
+   "z": 66,
+   "ry": -1.832596,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 15,
+   "index": 0,
+   "part": "pier"
+  },
+  {
+   "name": "skyring_span_01",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": 180.3154,
+   "y": 96,
+   "z": 180.3154,
+   "ry": -2.356194,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 45,
+   "index": 1,
+   "part": "span"
+  },
+  {
+   "name": "skyring_span_02",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": 66,
+   "y": 96,
+   "z": 246.3154,
+   "ry": -2.879793,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 75,
+   "index": 2,
+   "part": "span"
+  },
+  {
+   "name": "skyring_pier_02",
+   "asset": "mega_skyring",
+   "node": "skyring_pier",
+   "kind": "skyring",
+   "x": 66,
+   "y": 0,
+   "z": 246.3154,
+   "ry": -2.879793,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 75,
+   "index": 2,
+   "part": "pier"
+  },
+  {
+   "name": "skyring_span_03",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": -66,
+   "y": 96,
+   "z": 246.3154,
+   "ry": -3.403392,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 105,
+   "index": 3,
+   "part": "span"
+  },
+  {
+   "name": "skyring_span_04",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": -180.3154,
+   "y": 96,
+   "z": 180.3154,
+   "ry": -3.926991,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 135,
+   "index": 4,
+   "part": "span"
+  },
+  {
+   "name": "skyring_pier_04",
+   "asset": "mega_skyring",
+   "node": "skyring_pier",
+   "kind": "skyring",
+   "x": -180.3154,
+   "y": 0,
+   "z": 180.3154,
+   "ry": -3.926991,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 135,
+   "index": 4,
+   "part": "pier"
+  },
+  {
+   "name": "skyring_span_05",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": -246.3154,
+   "y": 96,
+   "z": 66,
+   "ry": -4.45059,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 165,
+   "index": 5,
+   "part": "span"
+  },
+  {
+   "name": "skyring_span_06",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": -246.3154,
+   "y": 96,
+   "z": -66,
+   "ry": -4.974188,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 195,
+   "index": 6,
+   "part": "span"
+  },
+  {
+   "name": "skyring_pier_06",
+   "asset": "mega_skyring",
+   "node": "skyring_pier",
+   "kind": "skyring",
+   "x": -246.3154,
+   "y": 0,
+   "z": -66,
+   "ry": -4.974188,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 195,
+   "index": 6,
+   "part": "pier"
+  },
+  {
+   "name": "skyring_span_07",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": -180.3154,
+   "y": 96,
+   "z": -180.3154,
+   "ry": -5.497787,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 225,
+   "index": 7,
+   "part": "span"
+  },
+  {
+   "name": "skyring_span_08",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": -66,
+   "y": 96,
+   "z": -246.3154,
+   "ry": -6.021386,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 255,
+   "index": 8,
+   "part": "span"
+  },
+  {
+   "name": "skyring_pier_08",
+   "asset": "mega_skyring",
+   "node": "skyring_pier",
+   "kind": "skyring",
+   "x": -66,
+   "y": 0,
+   "z": -246.3154,
+   "ry": -6.021386,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 255,
+   "index": 8,
+   "part": "pier"
+  },
+  {
+   "name": "skyring_span_09",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": 66,
+   "y": 96,
+   "z": -246.3154,
+   "ry": -6.544985,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 285,
+   "index": 9,
+   "part": "span"
+  },
+  {
+   "name": "skyring_span_10",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": 180.3154,
+   "y": 96,
+   "z": -180.3154,
+   "ry": -7.068583,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 315,
+   "index": 10,
+   "part": "span"
+  },
+  {
+   "name": "skyring_pier_10",
+   "asset": "mega_skyring",
+   "node": "skyring_pier",
+   "kind": "skyring",
+   "x": 180.3154,
+   "y": 0,
+   "z": -180.3154,
+   "ry": -7.068583,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 315,
+   "index": 10,
+   "part": "pier"
+  },
+  {
+   "name": "skyring_span_11",
+   "asset": "mega_skyring",
+   "node": "skyring_span",
+   "kind": "skyring",
+   "x": 246.3154,
+   "y": 96,
+   "z": -66,
+   "ry": -7.592182,
+   "scale": 1,
+   "sx": 1.00483,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 345,
+   "index": 11,
+   "part": "span"
+  },
+  {
+   "name": "pyramid",
+   "asset": "mega_pyramid",
+   "node": "pyramid_assembly",
+   "kind": "monument",
+   "x": -111.1348,
+   "y": 0,
+   "z": 630.277,
+   "ry": 2.96706,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 100,
+   "radius": 180,
+   "height": 840
+  },
+  {
+   "name": "stadium",
+   "asset": "mega_stadium",
+   "node": "stadium_assembly",
+   "kind": "monument",
+   "x": -536.9358,
+   "y": 0,
+   "z": -310,
+   "ry": 1.047198,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 210,
+   "radius": 185,
+   "height": 400
+  },
+  {
+   "name": "arch",
+   "asset": "mega_arch",
+   "node": "arch_assembly",
+   "kind": "monument",
+   "x": -155.2914,
+   "y": 0,
+   "z": -579.5555,
+   "ry": 0.261799,
+   "scale": 0.98,
+   "sx": 0.98,
+   "sy": 0.98,
+   "sz": 0.98,
+   "azDeg": 255,
+   "radius": 260,
+   "height": 520
+  },
+  {
+   "name": "holotower",
+   "asset": "mega_holotower",
+   "node": "holotower_assembly",
+   "kind": "monument",
+   "x": -526.2279,
+   "y": 0,
+   "z": 191.5313,
+   "ry": 1.919862,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 160,
+   "radius": 80,
+   "height": 430
+  },
+  {
+   "name": "megablock_00_a",
+   "asset": "mega_megablocks",
+   "node": "megablock_a",
+   "kind": "megablock",
+   "x": 410.1219,
+   "y": 0,
+   "z": -410.1219,
+   "ry": -0.785398,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 315,
+   "slot": 0,
+   "slotAzDeg": 340,
+   "shiftDeg": -25,
+   "ringR": 580,
+   "designRadius": 67,
+   "minGap": 4.62
+  },
+  {
+   "name": "megablock_01_b",
+   "asset": "mega_megablocks",
+   "node": "megablock_b",
+   "kind": "megablock",
+   "x": 468.0664,
+   "y": 0,
+   "z": 436.479,
+   "ry": -2.321288,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 43,
+   "slot": 1,
+   "slotAzDeg": 15,
+   "shiftDeg": 28,
+   "ringR": 640,
+   "designRadius": 63,
+   "minGap": 3.31
+  },
+  {
+   "name": "megablock_02_c",
+   "asset": "mega_megablocks",
+   "node": "megablock_c",
+   "kind": "megablock",
+   "x": -344.4475,
+   "y": 0,
+   "z": 551.2313,
+   "ry": 2.583087,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 122,
+   "slot": 2,
+   "slotAzDeg": 110,
+   "shiftDeg": 12,
+   "ringR": 650,
+   "designRadius": 63,
+   "minGap": 3.34
+  },
+  {
+   "name": "megablock_03_d",
+   "asset": "mega_megablocks",
+   "node": "megablock_d",
+   "kind": "megablock",
+   "x": -442.3421,
+   "y": 0,
+   "z": 309.7313,
+   "ry": 2.181662,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 145,
+   "slot": 3,
+   "slotAzDeg": 150,
+   "shiftDeg": -5,
+   "ringR": 540,
+   "designRadius": 55,
+   "minGap": 3.59
+  },
+  {
+   "name": "megablock_04_e",
+   "asset": "mega_megablocks",
+   "node": "megablock_e",
+   "kind": "megablock",
+   "x": -557.869,
+   "y": 0,
+   "z": -48.8072,
+   "ry": 1.48353,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 185,
+   "slot": 4,
+   "slotAzDeg": 185,
+   "shiftDeg": 0,
+   "ringR": 560,
+   "designRadius": 69,
+   "minGap": 8.03
+  },
+  {
+   "name": "megablock_05_f",
+   "asset": "mega_megablocks",
+   "node": "megablock_f",
+   "kind": "megablock",
+   "x": 185.5738,
+   "y": 0,
+   "z": -538.9456,
+   "ry": -0.331613,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 289,
+   "slot": 5,
+   "slotAzDeg": 235,
+   "shiftDeg": 54,
+   "ringR": 570,
+   "designRadius": 70,
+   "minGap": 3.31
+  },
+  {
+   "name": "megablock_06_a",
+   "asset": "mega_megablocks",
+   "node": "megablock_a",
+   "kind": "megablock",
+   "x": 329.6244,
+   "y": 0,
+   "z": -548.5871,
+   "ry": -0.541052,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 301,
+   "slot": 6,
+   "slotAzDeg": 285,
+   "shiftDeg": 16,
+   "ringR": 640,
+   "designRadius": 67,
+   "minGap": 4.77
+  },
+  {
+   "name": "megablock_07_b",
+   "asset": "mega_megablocks",
+   "node": "megablock_b",
+   "kind": "megablock",
+   "x": 332.4572,
+   "y": 0,
+   "z": 425.5258,
+   "ry": -2.478368,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 52,
+   "slot": 7,
+   "slotAzDeg": 30,
+   "shiftDeg": 22,
+   "ringR": 540,
+   "designRadius": 63,
+   "minGap": 3.15
+  },
+  {
+   "name": "megablock_08_c",
+   "asset": "mega_megablocks",
+   "node": "megablock_c",
+   "kind": "megablock",
+   "x": -647.5266,
+   "y": 0,
+   "z": 56.6512,
+   "ry": 1.658063,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 175,
+   "slot": 8,
+   "slotAzDeg": 205,
+   "shiftDeg": -30,
+   "ringR": 650,
+   "designRadius": 63,
+   "minGap": 6.42
+  },
+  {
+   "name": "megablock_10_d",
+   "asset": "mega_megablocks",
+   "node": "megablock_d",
+   "kind": "megablock",
+   "x": 334.7747,
+   "y": 0,
+   "z": 557.1587,
+   "ry": -2.600541,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "azDeg": 59,
+   "slot": 10,
+   "slotAzDeg": 75,
+   "shiftDeg": -16,
+   "ringR": 650,
+   "designRadius": 55,
+   "minGap": 8.91
+  },
+  {
+   "name": "airship_a_1",
+   "asset": "mega_airships",
+   "node": "airship_a",
+   "kind": "airship",
+   "x": 120,
+   "y": 250,
+   "z": -420,
+   "ry": 1.292497,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "mode": "orbit"
+  },
+  {
+   "name": "airship_a_2",
+   "asset": "mega_airships",
+   "node": "airship_a",
+   "kind": "airship",
+   "x": -430,
+   "y": 310,
+   "z": 180,
+   "ry": 1.967238,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "mode": "static"
+  },
+  {
+   "name": "airship_b_1",
+   "asset": "mega_airships",
+   "node": "airship_b",
+   "kind": "airship",
+   "x": 430,
+   "y": 190,
+   "z": 320,
+   "ry": -0.571337,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "mode": "pingpong"
+  },
+  {
+   "name": "airship_b_2",
+   "asset": "mega_airships",
+   "node": "airship_b",
+   "kind": "airship",
+   "x": -150,
+   "y": 280,
+   "z": 520,
+   "ry": 1.289959,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "mode": "orbit"
+  },
+  {
+   "name": "mothership_a_1",
+   "asset": "mega_flagship",
+   "node": "mothership_a",
+   "kind": "flagship",
+   "x": 150,
+   "y": 380,
+   "z": -300,
+   "ry": 1.107149,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "mode": "orbit"
+  },
+  {
+   "name": "mothership_a_2",
+   "asset": "mega_flagship",
+   "node": "mothership_a",
+   "kind": "flagship",
+   "x": -160,
+   "y": 470,
+   "z": 60,
+   "ry": 1.929567,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "mode": "static"
+  },
+  {
+   "name": "escort_a_1",
+   "asset": "mega_flagship",
+   "node": "escort_a",
+   "kind": "flagship",
+   "x": -111.6032,
+   "y": 372,
+   "z": -316.2985,
+   "ry": 1.91,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "mode": "orbit"
+  },
+  {
+   "name": "escort_a_2",
+   "asset": "mega_flagship",
+   "node": "escort_a",
+   "kind": "flagship",
+   "x": 90,
+   "y": 462,
+   "z": 170,
+   "ry": -2.654693,
+   "scale": 1,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1,
+   "mode": "static"
+  }
+ ]
+}

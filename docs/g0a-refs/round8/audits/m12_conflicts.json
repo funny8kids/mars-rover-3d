@@ -1,0 +1,481 @@
+{
+ "schema": "rsb.m12_conflicts/v1",
+ "plan": ".ultramath/smy2ic203/m12/out/round8_plan.json",
+ "provisional": false,
+ "preanalysis": {
+  "rows": [
+   {
+    "ring": "rimwall",
+    "seg": 0,
+    "az": 15,
+    "other": "refinery",
+    "kind": "giant",
+    "overlap_m": 135.3
+   },
+   {
+    "ring": "rimwall",
+    "seg": 1,
+    "az": 45,
+    "other": "refinery",
+    "kind": "giant",
+    "overlap_m": 73.4
+   },
+   {
+    "ring": "rimwall",
+    "seg": 2,
+    "az": 75,
+    "other": "gate",
+    "kind": "giant",
+    "overlap_m": 22.7
+   },
+   {
+    "ring": "rimwall",
+    "seg": 11,
+    "az": 345,
+    "other": "refinery",
+    "kind": "giant",
+    "overlap_m": 39.9
+   }
+  ],
+  "rimwall_conflict_segments": [
+   0,
+   1,
+   2,
+   11
+  ],
+  "rimwall_clear_segments": [
+   105,
+   135,
+   165,
+   195,
+   225,
+   255,
+   285,
+   315
+  ],
+  "n_conflicts": 4
+ },
+ "validation": {
+  "n_instances": 140,
+  "dropped_skyline": [
+   "sky_tower_00",
+   "sky_tower_01",
+   "sky_tower_02",
+   "sky_tower_04",
+   "sky_tower_05",
+   "sky_tower_08",
+   "sky_tower_10",
+   "sky_tower_11",
+   "sky_tower_16",
+   "sky_tower_17",
+   "sky_tower_19",
+   "sky_tower_20",
+   "sky_tower_21"
+  ],
+  "checks": [
+   {
+    "check": "mega_rimwall#* radius 425.0/440.0",
+    "ok": true,
+    "detail": "r in [425.0, 425.0] over 6 instances"
+   },
+   {
+    "check": "mega_rimwall#* y=0",
+    "ok": true,
+    "detail": "y in [0.0, 0.0]"
+   },
+   {
+    "check": "mega_rimwall axis ry=-theta-pi/2",
+    "ok": true,
+    "detail": "max |d ry| = 0.0000 rad over 6"
+   },
+   {
+    "check": "mega_skyring#skyring_span radius 255.0/264.0",
+    "ok": true,
+    "detail": "r in [255.0, 255.0] over 12 instances"
+   },
+   {
+    "check": "mega_skyring#skyring_span y=96",
+    "ok": true,
+    "detail": "y in [96.0, 96.0]"
+   },
+   {
+    "check": "mega_skyring axis ry=-theta-pi/2",
+    "ok": true,
+    "detail": "max |d ry| = 0.0000 rad over 12"
+   },
+   {
+    "check": "mega_skyring#skyring_pier radius 255.0/264.0",
+    "ok": true,
+    "detail": "r in [255.0, 255.0] over 6 instances"
+   },
+   {
+    "check": "mega_skyring#skyring_pier y=0",
+    "ok": true,
+    "detail": "y in [0.0, 0.0]"
+   },
+   {
+    "check": "mega_skyring axis ry=-theta-pi/2",
+    "ok": true,
+    "detail": "max |d ry| = 0.0000 rad over 6"
+   },
+   {
+    "check": "residual 3D overlaps",
+    "ok": false,
+    "detail": "3 height-overlapping bbox overlaps (>0.05 m; >0.5 m for props); 18 ground-projection only (vertically clear)"
+   }
+  ],
+  "ring_instances": {
+   "mega_rimwall#*": 6,
+   "mega_skyring#skyring_span": 12,
+   "mega_skyring#skyring_pier": 6
+  },
+  "residual_overlaps": [
+   {
+    "a": "stadium[mega_stadium]",
+    "b": "light_pylon_07[prop]",
+    "kind": "r8-r7prop",
+    "overlap_m": 22.3,
+    "y": [
+     [
+      -45,
+      401
+     ],
+     [
+      0,
+      51
+     ]
+    ]
+   },
+   {
+    "a": "holotower[mega_holotower]",
+    "b": "light_pylon_05[prop]",
+    "kind": "r8-r7prop",
+    "overlap_m": 12.5,
+    "y": [
+     [
+      -45,
+      430
+     ],
+     [
+      0,
+      48
+     ]
+    ]
+   },
+   {
+    "a": "pyramid[mega_pyramid]",
+    "b": "light_pylon_03[prop]",
+    "kind": "r8-r7prop",
+    "overlap_m": 9.8,
+    "y": [
+     [
+      -55,
+      840
+     ],
+     [
+      0,
+      59
+     ]
+    ]
+   }
+  ],
+  "rimwall_azimuths": [
+   105.0,
+   135.0,
+   165.0,
+   255.0,
+   285.0,
+   315.0
+  ],
+  "projection_only_overlaps": [
+   {
+    "a": "rimwall_10[mega_rimwall]",
+    "b": "mothership_a_1[mega_flagship]",
+    "kind": "r8-r8",
+    "overlap_m": 47.8,
+    "y": [
+     [
+      -50,
+      188
+     ],
+     [
+      302,
+      458
+     ]
+    ]
+   },
+   {
+    "a": "rimwall_09[mega_rimwall]",
+    "b": "mothership_a_1[mega_flagship]",
+    "kind": "r8-r8",
+    "overlap_m": 43.7,
+    "y": [
+     [
+      -50,
+      184
+     ],
+     [
+      302,
+      458
+     ]
+    ]
+   },
+   {
+    "a": "rimwall_08[mega_rimwall]",
+    "b": "mothership_a_1[mega_flagship]",
+    "kind": "r8-r8",
+    "overlap_m": 32.7,
+    "y": [
+     [
+      -50,
+      188
+     ],
+     [
+      302,
+      458
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_04[mega_skyring]",
+    "b": "mothership_a_2[mega_flagship]",
+    "kind": "r8-r8",
+    "overlap_m": 16.0,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      392,
+      548
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_05[mega_skyring]",
+    "b": "mothership_a_2[mega_flagship]",
+    "kind": "r8-r8",
+    "overlap_m": 16.0,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      392,
+      548
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_09[mega_skyring]",
+    "b": "mothership_a_1[mega_flagship]",
+    "kind": "r8-r8",
+    "overlap_m": 13.6,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      302,
+      458
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_10[mega_skyring]",
+    "b": "mothership_a_1[mega_flagship]",
+    "kind": "r8-r8",
+    "overlap_m": 13.3,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      302,
+      458
+     ]
+    ]
+   },
+   {
+    "a": "mothership_a_1[mega_flagship]",
+    "b": "neon_arch_03[prop]",
+    "kind": "r8-r7prop",
+    "overlap_m": 10.4,
+    "y": [
+     [
+      302,
+      458
+     ],
+     [
+      0,
+      59
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_00[mega_skyring]",
+    "b": "skyring_pier_00[mega_skyring]",
+    "kind": "r8-r8",
+    "overlap_m": 10.2,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      -45,
+      96
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_02[mega_skyring]",
+    "b": "skyring_pier_02[mega_skyring]",
+    "kind": "r8-r8",
+    "overlap_m": 10.2,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      -45,
+      96
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_04[mega_skyring]",
+    "b": "skyring_pier_04[mega_skyring]",
+    "kind": "r8-r8",
+    "overlap_m": 10.2,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      -45,
+      96
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_06[mega_skyring]",
+    "b": "skyring_pier_06[mega_skyring]",
+    "kind": "r8-r8",
+    "overlap_m": 10.2,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      -45,
+      96
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_08[mega_skyring]",
+    "b": "skyring_pier_08[mega_skyring]",
+    "kind": "r8-r8",
+    "overlap_m": 10.2,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      -45,
+      96
+     ]
+    ]
+   },
+   {
+    "a": "skyring_span_10[mega_skyring]",
+    "b": "skyring_pier_10[mega_skyring]",
+    "kind": "r8-r8",
+    "overlap_m": 10.2,
+    "y": [
+     [
+      96,
+      105
+     ],
+     [
+      -45,
+      96
+     ]
+    ]
+   },
+   {
+    "a": "mothership_a_1[mega_flagship]",
+    "b": "billboard_c_01[prop]",
+    "kind": "r8-r7prop",
+    "overlap_m": 8.7,
+    "y": [
+     [
+      302,
+      458
+     ],
+     [
+      0,
+      75
+     ]
+    ]
+   },
+   {
+    "a": "mothership_a_2[mega_flagship]",
+    "b": "billboard_a_03[prop]",
+    "kind": "r8-r7prop",
+    "overlap_m": 8.5,
+    "y": [
+     [
+      392,
+      548
+     ],
+     [
+      0,
+      73
+     ]
+    ]
+   },
+   {
+    "a": "mothership_a_1[mega_flagship]",
+    "b": "billboard_a_05[prop]",
+    "kind": "r8-r7prop",
+    "overlap_m": 7.4,
+    "y": [
+     [
+      302,
+      458
+     ],
+     [
+      0,
+      63
+     ]
+    ]
+   },
+   {
+    "a": "mothership_a_1[mega_flagship]",
+    "b": "billboard_b_03[prop]",
+    "kind": "r8-r7prop",
+    "overlap_m": 7.0,
+    "y": [
+     [
+      302,
+      458
+     ],
+     [
+      0,
+      97
+     ]
+    ]
+   }
+  ]
+ }
+}

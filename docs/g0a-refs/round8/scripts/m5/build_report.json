@@ -1,0 +1,275 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy2ic203/m5/out/mega_megablocks.glb",
+ "bytes": 1174264,
+ "kb": 1146.7,
+ "tris": 20168,
+ "verts": 26398,
+ "per_node": {
+  "megablock_a": {
+   "tris": 1976,
+   "verts": 2842,
+   "prims": 10,
+   "bbox_min": [
+    -57.35,
+    0,
+    -39.55
+   ],
+   "bbox_max": [
+    57.35,
+    300,
+    40.7
+   ]
+  },
+  "megablock_b": {
+   "tris": 3628,
+   "verts": 4912,
+   "prims": 10,
+   "bbox_min": [
+    -56.35,
+    0,
+    -32.55
+   ],
+   "bbox_max": [
+    56.35,
+    360,
+    33.7
+   ]
+  },
+  "megablock_c": {
+   "tris": 3372,
+   "verts": 4248,
+   "prims": 10,
+   "bbox_min": [
+    -53.35,
+    0,
+    -37.55
+   ],
+   "bbox_max": [
+    53.35,
+    420,
+    38.7
+   ]
+  },
+  "megablock_d": {
+   "tris": 3896,
+   "verts": 4458,
+   "prims": 10,
+   "bbox_min": [
+    -53.35,
+    0,
+    -39.55
+   ],
+   "bbox_max": [
+    53.35,
+    480,
+    40.7
+   ]
+  },
+  "megablock_e": {
+   "tris": 3720,
+   "verts": 5044,
+   "prims": 10,
+   "bbox_min": [
+    -59.35,
+    0,
+    -39.55
+   ],
+   "bbox_max": [
+    59.35,
+    560,
+    40.7
+   ]
+  },
+  "megablock_f": {
+   "tris": 3576,
+   "verts": 4894,
+   "prims": 10,
+   "bbox_min": [
+    -60.35,
+    0,
+    -40.55
+   ],
+   "bbox_max": [
+    60.35,
+    640,
+    41.7
+   ]
+  }
+ },
+ "facade": {
+  "megablock_a": {
+   "win_frac": 0.6115,
+   "win_area": 55952.3,
+   "vert_area": 91502.9,
+   "mat_area": {
+    "mega_dark": 27088.0,
+    "mega_steel": 9203.1,
+    "mega_hull": 3377.7,
+    "mega_glass": 2591.2,
+    "mega_trim": 17271.3,
+    "mega_windows": 55952.3,
+    "neon_cyan": 4363.3,
+    "neon_magenta": 2668.1,
+    "neon_amber": 1899.6,
+    "neon_red": 26.2
+   }
+  },
+  "megablock_b": {
+   "win_frac": 0.6042,
+   "win_area": 96611.8,
+   "vert_area": 159890.8,
+   "mat_area": {
+    "mega_dark": 35580.9,
+    "mega_steel": 24463.1,
+    "mega_hull": 4895.1,
+    "mega_glass": 5219.2,
+    "mega_trim": 31463.0,
+    "mega_windows": 99514.8,
+    "neon_cyan": 8220.8,
+    "neon_magenta": 7260.1,
+    "neon_amber": 5643.7,
+    "neon_red": 85.1
+   }
+  },
+  "megablock_c": {
+   "win_frac": 0.6344,
+   "win_area": 72477.2,
+   "vert_area": 114241.3,
+   "mat_area": {
+    "mega_dark": 62870.6,
+    "mega_steel": 8363.4,
+    "mega_hull": 3735.0,
+    "mega_glass": 1895.2,
+    "mega_trim": 53045.4,
+    "mega_windows": 72477.2,
+    "neon_cyan": 4314.1,
+    "neon_magenta": 2761.8,
+    "neon_amber": 4758.9,
+    "neon_red": 29.9
+   }
+  },
+  "megablock_d": {
+   "win_frac": 0.7072,
+   "win_area": 78060.7,
+   "vert_area": 110374.3,
+   "mat_area": {
+    "mega_dark": 22701.1,
+    "mega_steel": 9421.1,
+    "mega_hull": 3520.6,
+    "mega_glass": 1929.7,
+    "mega_trim": 12764.9,
+    "mega_windows": 78060.7,
+    "neon_cyan": 3905.4,
+    "neon_magenta": 2339.3,
+    "neon_amber": 1080.1,
+    "neon_red": 44.4
+   }
+  },
+  "megablock_e": {
+   "win_frac": 0.6259,
+   "win_area": 136872.8,
+   "vert_area": 218691.7,
+   "mat_area": {
+    "mega_dark": 59633.0,
+    "mega_steel": 30338.9,
+    "mega_hull": 8028.3,
+    "mega_glass": 2214.4,
+    "mega_trim": 36753.1,
+    "mega_windows": 141829.0,
+    "neon_cyan": 9030.0,
+    "neon_magenta": 4542.9,
+    "neon_amber": 7506.6,
+    "neon_red": 50.8
+   }
+  },
+  "megablock_f": {
+   "win_frac": 0.6133,
+   "win_area": 114616.3,
+   "vert_area": 186884.3,
+   "mat_area": {
+    "mega_dark": 43508.0,
+    "mega_steel": 20913.7,
+    "mega_hull": 9323.0,
+    "mega_glass": 1919.2,
+    "mega_trim": 24418.4,
+    "mega_windows": 114616.3,
+    "neon_cyan": 4824.7,
+    "neon_magenta": 5899.9,
+    "neon_amber": 3583.4,
+    "neon_red": 49.6
+   }
+  }
+ },
+ "materials": [
+  "mega_dark",
+  "mega_steel",
+  "mega_hull",
+  "mega_glass",
+  "mega_trim",
+  "mega_windows",
+  "neon_cyan",
+  "neon_magenta",
+  "neon_amber",
+  "neon_red"
+ ],
+ "images": [
+  [
+   "mega_windows_1024",
+   "image/png"
+  ]
+ ],
+ "ext": [
+  "KHR_materials_emissive_strength"
+ ],
+ "nodes": [
+  [
+   "megablock_a",
+   [
+    -135,
+    0,
+    58
+   ]
+  ],
+  [
+   "megablock_b",
+   [
+    0,
+    0,
+    58
+   ]
+  ],
+  [
+   "megablock_c",
+   [
+    135,
+    0,
+    58
+   ]
+  ],
+  [
+   "megablock_d",
+   [
+    -135,
+    0,
+    -58
+   ]
+  ],
+  [
+   "megablock_e",
+   [
+    0,
+    0,
+    -58
+   ]
+  ],
+  [
+   "megablock_f",
+   [
+    135,
+    0,
+    -58
+   ]
+  ]
+ ],
+ "secs": 4.0
+}

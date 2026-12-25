@@ -1,0 +1,432 @@
+{
+ "three": "169",
+ "assets": {
+  "loaded": 19,
+  "missing": 0,
+  "total": 19
+ },
+ "missing": [],
+ "instances": 140,
+ "draws": 65,
+ "tris": 536969,
+ "verts": 550417,
+ "materials": 31,
+ "drawsByGroup": {
+  "static": 27,
+  "maglev": 0,
+  "airships": 19,
+  "flagship": 19
+ },
+ "byAsset": {
+  "mega_spire": {
+   "r9": 19104,
+   "r10": 14566,
+   "r10std": 14566,
+   "instances": 1
+  },
+  "mega_arcology_a": {
+   "r9": 28092,
+   "r10": 21036,
+   "r10std": 21036,
+   "instances": 2
+  },
+  "mega_arcology_b": {
+   "r9": 24724,
+   "r10": 20329,
+   "r10std": 20329,
+   "instances": 1
+  },
+  "mega_skyline": {
+   "r9": 14676,
+   "r10": 13648,
+   "r10std": 8813,
+   "instances": 1
+  },
+  "mega_maglev": {
+   "r9": 73948,
+   "r10": 59269,
+   "r10std": 59269,
+   "instances": 59
+  },
+  "mega_holo_ads": {
+   "r9": 69896,
+   "r10": 57069,
+   "r10std": 54945,
+   "instances": 28
+  },
+  "mega_airships": {
+   "r9": 33400,
+   "r10": 30848,
+   "r10std": 20188,
+   "instances": 4
+  },
+  "mega_gate": {
+   "r9": 17312,
+   "r10": 15800,
+   "r10std": 15800,
+   "instances": 1
+  },
+  "mega_refinery": {
+   "r9": 23448,
+   "r10": 17847,
+   "r10std": 17847,
+   "instances": 1
+  },
+  "mega_rimwall": {
+   "r9": 41352,
+   "r10": 40380,
+   "r10std": 19666,
+   "instances": 6
+  },
+  "mega_skyring": {
+   "r9": 38304,
+   "r10": 38196,
+   "r10std": 32850,
+   "instances": 18
+  },
+  "mega_pyramid": {
+   "r9": 21130,
+   "r10": 18127,
+   "r10std": 18127,
+   "instances": 1
+  },
+  "mega_stadium": {
+   "r9": 23336,
+   "r10": 22702,
+   "r10std": 22702,
+   "instances": 1
+  },
+  "mega_megablocks": {
+   "r9": 33040,
+   "r10": 30572,
+   "r10std": 15581,
+   "instances": 10
+  },
+  "mega_holotower": {
+   "r9": 17914,
+   "r10": 16182,
+   "r10std": 16182,
+   "instances": 1
+  },
+  "mega_flagship": {
+   "r9": 40832,
+   "r10": 39134,
+   "r10std": 19567,
+   "instances": 4
+  },
+  "mega_arch": {
+   "r9": 13628,
+   "r10": 12515,
+   "r10std": 12515,
+   "instances": 1
+  },
+  "mega_show_arrays": {
+   "r9": 79064,
+   "r10": 38067,
+   "r10std": 25560,
+   "instances": 27
+  },
+  "mega_sky_crown": {
+   "r9": null,
+   "r10": 30682,
+   "r10std": 24128,
+   "instances": 14
+  }
+ },
+ "cull": {
+  "processed": 564575,
+  "kept": 536969,
+  "dropped": 27606,
+  "droppedGround": 4450,
+  "droppedSubpixel": 23156,
+  "lodProcessed": 594528,
+  "lodKept": 490343
+ },
+ "crown": {
+  "asset": "mega_sky_crown",
+  "ok": true,
+  "expected": 14,
+  "placed": 14,
+  "byNode": {
+   "sky_fan": 6,
+   "cloud_lens": 2,
+   "holo_ribbon": 6
+  },
+  "specByNode": {
+   "sky_fan": 6,
+   "cloud_lens": 2,
+   "holo_ribbon": 6
+  },
+  "missingNodes": [],
+  "tris": 30682
+ },
+ "showArrays": {
+  "asset": "mega_show_arrays",
+  "ok": true,
+  "expected": 27,
+  "placed": 27,
+  "byNode": {
+   "beam_pod": 18,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 6
+  },
+  "specByNode": {
+   "beam_pod": 18,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 6
+  },
+  "missingNodes": [],
+  "tris": 38067
+ },
+ "showMounts": 41,
+ "crownMounts": 14,
+ "anchors": 90,
+ "anchorKinds": {
+  "tower": 16,
+  "hub": 1,
+  "billboard": 12,
+  "arch": 4,
+  "pylon": 12,
+  "muzzle": 24,
+  "ring": 1,
+  "emitter": 4,
+  "lens": 4,
+  "fan": 6,
+  "ribbon": 6
+ },
+ "anchorColors": {
+  "white": 11,
+  "amber": 15,
+  "magenta": 27,
+  "cyan": 31,
+  "red": 6
+ },
+ "materialGroups": {
+  "cyan": [
+   "neon_cyan"
+  ],
+  "magenta": [
+   "neon_magenta"
+  ],
+  "amber": [
+   "neon_amber"
+  ],
+  "white": [
+   "neon_white"
+  ],
+  "red": [
+   "neon_red"
+  ],
+  "windows": [
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows",
+   "mega_windows"
+  ],
+  "ads": [
+   "mega_ads",
+   "mega_ads",
+   "mega_ads",
+   "mega_ads"
+  ]
+ },
+ "materialNames": [
+  "mega_ads",
+  "mega_ads",
+  "mega_ads",
+  "mega_ads",
+  "mega_dark",
+  "mega_glass",
+  "mega_hull",
+  "mega_rust",
+  "mega_steel",
+  "mega_trim",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "mega_windows",
+  "neon_amber",
+  "neon_cyan",
+  "neon_magenta",
+  "neon_red",
+  "neon_white"
+ ],
+ "droppedSkyline": 13,
+ "buildMs": 234,
+ "std": {
+  "instances": 123,
+  "draws": 56,
+  "tris": 439671,
+  "verts": 440653,
+  "materials": 31,
+  "drawsByGroup": {
+   "static": 27,
+   "maglev": 0,
+   "airships": 10,
+   "flagship": 19
+  },
+  "crown": {
+   "asset": "mega_sky_crown",
+   "ok": true,
+   "expected": 11,
+   "placed": 11,
+   "byNode": {
+    "sky_fan": 6,
+    "cloud_lens": 2,
+    "holo_ribbon": 3
+   },
+   "specByNode": {
+    "sky_fan": 6,
+    "cloud_lens": 2,
+    "holo_ribbon": 3
+   },
+   "missingNodes": [],
+   "tris": 24128
+  },
+  "showArrays": {
+   "asset": "mega_show_arrays",
+   "ok": true,
+   "expected": 21,
+   "placed": 21,
+   "byNode": {
+    "beam_pod": 15,
+    "ring_emitter": 1,
+    "holo_lens": 2,
+    "laser_mast": 3
+   },
+   "specByNode": {
+    "beam_pod": 15,
+    "ring_emitter": 1,
+    "holo_lens": 2,
+    "laser_mast": 3
+   },
+   "missingNodes": [],
+   "tris": 25560
+  },
+  "anchors": 76,
+  "showMounts": 32,
+  "cull": {
+   "processed": 462713,
+   "kept": 439671,
+   "dropped": 23042,
+   "droppedGround": 4127,
+   "droppedSubpixel": 18915,
+   "lodProcessed": 514272,
+   "lodKept": 421369
+  },
+  "buildMs": 162
+ },
+ "showArraysOff": {
+  "draws": 65,
+  "tris": 498902,
+  "showMounts": 14,
+  "crown": {
+   "asset": "mega_sky_crown",
+   "ok": true,
+   "expected": 14,
+   "placed": 14,
+   "byNode": {
+    "sky_fan": 6,
+    "cloud_lens": 2,
+    "holo_ribbon": 6
+   },
+   "specByNode": {
+    "sky_fan": 6,
+    "cloud_lens": 2,
+    "holo_ribbon": 6
+   },
+   "missingNodes": [],
+   "tris": 30682
+  }
+ },
+ "skyCrownOff": {
+  "draws": 65,
+  "tris": 506287,
+  "showMounts": 27,
+  "crown": {
+   "asset": "mega_sky_crown",
+   "ok": true,
+   "expected": 0,
+   "placed": 0,
+   "byNode": {
+    "sky_fan": 0,
+    "cloud_lens": 0,
+    "holo_ribbon": 0
+   },
+   "specByNode": {
+    "sky_fan": 0,
+    "cloud_lens": 0,
+    "holo_ribbon": 0
+   },
+   "missingNodes": [],
+   "tris": 0
+  }
+ },
+ "baselineR9": {
+  "assets": {
+   "loaded": 18,
+   "missing": 0,
+   "total": 18
+  },
+  "instances": 140,
+  "draws": 92,
+  "tris": 613200,
+  "verts": 877671,
+  "materials": 40,
+  "drawsByGroup": {
+   "static": 36,
+   "maglev": 15,
+   "airships": 20,
+   "flagship": 21
+  },
+  "showMounts": 27,
+  "anchors": 76,
+  "std": {
+   "instances": 123,
+   "draws": 82,
+   "tris": 510184,
+   "verts": 737275,
+   "materials": 40,
+   "drawsByGroup": {
+    "static": 36,
+    "maglev": 15,
+    "airships": 10,
+    "flagship": 21
+   }
+  }
+ },
+ "delta": {
+  "draws": -27,
+  "tris": -76231,
+  "verts": -327254,
+  "stdDraws": -26,
+  "stdTris": -70513,
+  "coreTris": -106913
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "note": "megacity.js v5 before/after (real 19 GLB build, assets.js loadModel + unstub; raw-loader m15 probe numbers in megacity_probe_*.json)",
+ "global": [
+  {
+   "metric": "hi draws",
+   "r9": 92,
+   "r10": 65,
+   "delta": -27,
+   "target": "<=80",
+   "pass": true
+  },
+  {
+   "metric": "hi tris (megacity incl crown)",
+   "r9": 613200,
+   "r10": 536969,
+   "delta": -76231,
+   "target": "core<=540k / total frame<=590k"
+  },
+  {
+   "metric": "hi tris core (R9 assets, no crown)",
+   "r9": 613200,
+   "r10": 506287,
+   "delta": -106913,
+   "target": "<=540000",
+   "pass": true
+  },
+  {
+   "metric": "hi total frame tris (megacity + FX R10 est)",
+   "r9": 628252,
+   "r10": 556381,
+   "target": "<=590000",
+   "pass": true
+  },
+  {
+   "metric": "hi verts",
+   "r9": 877671,
+   "r10": 550417,
+   "delta": -327254
+  },
+  {
+   "metric": "hi materials",
+   "r9": 40,
+   "r10": 31
+  },
+  {
+   "metric": "std draws (megacity)",
+   "r9": 82,
+   "r10": 56,
+   "delta": -26,
+   "target": "<=95",
+   "pass": true
+  },
+  {
+   "metric": "std tris (megacity)",
+   "r9": 510184,
+   "r10": 439671,
+   "delta": -70513,
+   "target": "<=470000 (body)",
+   "pass": true
+  },
+  {
+   "metric": "std total frame tris (megacity + FX R10 est)",
+   "r9": 523614,
+   "r10": 457221,
+   "target": "<=470000 (frame)",
+   "pass": true
+  }
+ ],
+ "drawsByGroup": {
+  "r9": {
+   "static": 36,
+   "maglev": 15,
+   "airships": 20,
+   "flagship": 21
+  },
+  "r10": {
+   "static": 27,
+   "maglev": 0,
+   "airships": 19,
+   "flagship": 19
+  }
+ },
+ "cull": {
+  "hi": {
+   "processed": 564575,
+   "kept": 536969,
+   "dropped": 27606,
+   "droppedGround": 4450,
+   "droppedSubpixel": 23156,
+   "lodProcessed": 594528,
+   "lodKept": 490343
+  },
+  "std": {
+   "processed": 462713,
+   "kept": 439671,
+   "dropped": 23042,
+   "droppedGround": 4127,
+   "droppedSubpixel": 18915,
+   "lodProcessed": 514272,
+   "lodKept": 421369
+  }
+ },
+ "byAsset": {
+  "mega_spire": {
+   "r9": 19104,
+   "r10": 14566,
+   "r10std": 14566,
+   "instances": 1
+  },
+  "mega_arcology_a": {
+   "r9": 28092,
+   "r10": 21036,
+   "r10std": 21036,
+   "instances": 2
+  },
+  "mega_arcology_b": {
+   "r9": 24724,
+   "r10": 20329,
+   "r10std": 20329,
+   "instances": 1
+  },
+  "mega_skyline": {
+   "r9": 14676,
+   "r10": 13648,
+   "r10std": 8813,
+   "instances": 1
+  },
+  "mega_maglev": {
+   "r9": 73948,
+   "r10": 59269,
+   "r10std": 59269,
+   "instances": 59
+  },
+  "mega_holo_ads": {
+   "r9": 69896,
+   "r10": 57069,
+   "r10std": 54945,
+   "instances": 28
+  },
+  "mega_airships": {
+   "r9": 33400,
+   "r10": 30848,
+   "r10std": 20188,
+   "instances": 4
+  },
+  "mega_gate": {
+   "r9": 17312,
+   "r10": 15800,
+   "r10std": 15800,
+   "instances": 1
+  },
+  "mega_refinery": {
+   "r9": 23448,
+   "r10": 17847,
+   "r10std": 17847,
+   "instances": 1
+  },
+  "mega_rimwall": {
+   "r9": 41352,
+   "r10": 40380,
+   "r10std": 19666,
+   "instances": 6
+  },
+  "mega_skyring": {
+   "r9": 38304,
+   "r10": 38196,
+   "r10std": 32850,
+   "instances": 18
+  },
+  "mega_pyramid": {
+   "r9": 21130,
+   "r10": 18127,
+   "r10std": 18127,
+   "instances": 1
+  },
+  "mega_stadium": {
+   "r9": 23336,
+   "r10": 22702,
+   "r10std": 22702,
+   "instances": 1
+  },
+  "mega_megablocks": {
+   "r9": 33040,
+   "r10": 30572,
+   "r10std": 15581,
+   "instances": 10
+  },
+  "mega_holotower": {
+   "r9": 17914,
+   "r10": 16182,
+   "r10std": 16182,
+   "instances": 1
+  },
+  "mega_flagship": {
+   "r9": 40832,
+   "r10": 39134,
+   "r10std": 19567,
+   "instances": 4
+  },
+  "mega_arch": {
+   "r9": 13628,
+   "r10": 12515,
+   "r10std": 12515,
+   "instances": 1
+  },
+  "mega_show_arrays": {
+   "r9": 79064,
+   "r10": 38067,
+   "r10std": 25560,
+   "instances": 27
+  },
+  "mega_sky_crown": {
+   "r9": null,
+   "r10": 30682,
+   "r10std": 24128,
+   "instances": 14
+  }
+ },
+ "rawProbe": {
+  "see": "audits/megacity_probe_r9.json / megacity_probe_r10.json"
+ }
+}

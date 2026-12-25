@@ -1,0 +1,3419 @@
+{
+ "schema": "rsb.round10_verify/v1",
+ "mode": "member out dirs (.ultramath/smy30sq63/m*/out)",
+ "repo": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo",
+ "integrated": false,
+ "baseline": {
+  "file": ".ultramath/smy30sq63/m15/out/baseline_r9_contract.json",
+  "loaded": true,
+  "sha256": "6865071982052d6648d1c072ea7697c22abab54ba5b2341ae466602d9b8e86d6"
+ },
+ "glb": {
+  "asset": "mega_sky_crown",
+  "member": "m12",
+  "pass_": true,
+  "found": true,
+  "path": ".ultramath/smy30sq63/m12/out/mega_sky_crown.glb",
+  "info": {
+   "tris": 12724,
+   "verts": 17686,
+   "kb": 650.3046875,
+   "imgMB": 0.0,
+   "maxRes": 0,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "mega_glass",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_white",
+    "neon_red"
+   ],
+   "emissiveStrength": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    5,
+    5,
+    4.5,
+    4,
+    6
+   ],
+   "prims": 28,
+   "meshes": 3,
+   "extensionsUsed": [
+    "KHR_materials_emissive_strength"
+   ],
+   "mats": 10,
+   "images": 0,
+   "nodeCount": 3,
+   "nodeTris": {
+    "cloud_lens": 5196,
+    "holo_ribbon": 3376,
+    "sky_fan": 4152
+   },
+   "sha256": "e7d0560296b30fed4e69722f4552bcf03e7264cfeb29f3dfa4c0c4a07cc5d186",
+   "bytes": 665912,
+   "budget_line": "mega_sky_crown        prop_kit        12724   25000    650    0.0     0   10  PASS",
+   "brief": {
+    "sky_fan:bbox": {
+     "ok": true,
+     "detail": "Ø 67.6 x 67.0 (48-64) height 19.0 baseY -1.6 ctr(-0.1,0.0)"
+    },
+    "sky_fan:tris<=4200": {
+     "ok": true,
+     "detail": "4152 tris"
+    },
+    "cloud_lens:bbox": {
+     "ok": true,
+     "detail": "H 143.5 (120-150 tower) dish Ø 27.3 x 22.6 (24-32) baseY -2.0 ctr(0.0,1.9)"
+    },
+    "cloud_lens:tris<=5800": {
+     "ok": true,
+     "detail": "5196 tris"
+    },
+    "holo_ribbon:bbox": {
+     "ok": true,
+     "detail": "L 108.1 (90-120) W 6.1 H 35.7 baseY -1.8 ctr(0.0,0.0)"
+    },
+    "holo_ribbon:tris<=3800": {
+     "ok": true,
+     "detail": "3376 tris"
+    },
+    "kit:tris<=14000": {
+     "ok": true,
+     "detail": "12724 tris"
+    },
+    "kit:nodes3": {
+     "ok": true,
+     "detail": "mesh nodes present: sky_fan, cloud_lens, holo_ribbon"
+    }
+   },
+   "bbox": {
+    "cloud_lens": [
+     -13.66,
+     -2.0,
+     -9.34,
+     13.66,
+     141.53,
+     13.23
+    ],
+    "holo_ribbon": [
+     -54.05,
+     -1.8,
+     -3.05,
+     54.05,
+     33.85,
+     3.05
+    ],
+    "sky_fan": [
+     -33.88,
+     -1.6,
+     -33.48,
+     33.73,
+     17.45,
+     33.56
+    ]
+   },
+   "three_bbox": {
+    "min": [
+     0,
+     -2,
+     -33.47829818725586
+    ],
+    "max": [
+     211.02213668823242,
+     141.5301971435547,
+     33.56401062011719
+    ]
+   },
+   "three_tris": 12724,
+   "nodes_closed": 3,
+   "nodes_total": 3,
+   "sheet_forecast": [
+    "mega_dark",
+    "mega_hull",
+    "mega_steel",
+    "mega_trim"
+   ],
+   "boundary_edges_total": 0,
+   "audit": {
+    "file": ".ultramath/smy30sq63/m12/audits/audit_mega_sky_crown.json",
+    "inv": 0,
+    "nm": 0,
+    "deg": 0,
+    "bnd": 0,
+    "flo": 0,
+    "inter": 0,
+    "copl": 0,
+    "loose_gap": 310
+   }
+  },
+  "checks": {
+   "exists": {
+    "pass_": true,
+    "detail": ".ultramath/smy30sq63/m12/out/mega_sky_crown.glb"
+   },
+   "budget": {
+    "pass_": true,
+    "detail": "prop_kit        12724   25000    650    0.0     0   10  PASS"
+   },
+   "palette": {
+    "pass_": true,
+    "detail": "10 mats all palette; neon=neon_cyan,neon_magenta,neon_amber,neon_white,neon_red; emissive ladder ok"
+   },
+   "nodes": {
+    "pass_": true,
+    "detail": "all 3 required nodes present: sky_fan,cloud_lens,holo_ribbon"
+   },
+   "brief": {
+    "pass_": true,
+    "detail": "8/8 brief checks pass: sky_fan:bbox [Ø 67.6 x 67.0 (48-64) height 19.0 baseY -1.6 ctr(-0.1,0.0)]; sky_fan:tris<=4200 [4152 tris]; cloud_lens:bbox [H 143.5 (120-150 tower) dish Ø 27.3 x 22.6 (24-32) baseY -2.0 ctr(0.0,1.9)]; cloud_lens:tris<=5800 [5196 tris]; holo_ribbon:bbox [L 108.1 (90-120) W 6.1 H 35.7 baseY -1.8 ctr(0.0,0.0)]; holo_ribbon:tris<=3800 [3376 tris]; kit:tris<=14000 [12724 tris]; kit:nodes3 [mesh nodes present: sky_fan, cloud_lens, holo_ribbon]"
+   },
+   "three_load_check": {
+    "pass_": true,
+    "detail": "meshes=28 tris=12724 nodes=3"
+   },
+   "closed_shells": {
+    "pass_": true,
+    "detail": "3/3 mesh nodes closed (welded 0.1 mm, 0 non-sheet boundary edges)"
+   },
+   "audit": {
+    "pass_": true,
+    "detail": "inv=0 nm=0 deg=0 bnd=0 float=0 inter=0 copl=0 (gap=310) [.ultramath/smy30sq63/m12/audits/audit_mega_sky_crown.json]"
+   },
+   "determinism": {
+    "pass_": true,
+    "detail": "two build sha256 identical (sha256_run1.txt=e7d0560296b3, sha256_run2.txt=e7d0560296b3)"
+   }
+  },
+  "warnings": [
+   "audit loose_gap=310"
+  ]
+ },
+ "js": [
+  {
+   "member": "m1",
+   "file": "environment.js",
+   "path": ".ultramath/smy30sq63/m1/out/environment.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m1/out/environment.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m1/out/selftest.mjs) {\"ok\":true,\"module\":\"environment.js R10 v4\",\"checks\":279,\"failures\":[],\"baselineCompared\":true,\"determinismSha256\":\"1c792a677dc4a05da057cba81927ab42b7a952fe080b"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: Environment"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (1 required, 1 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "23 contract markers present"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (1 GLSL literals)"
+    },
+    "fog_night": {
+     "pass_": true,
+     "detail": "FOG_NIGHT=0.00105 (R9 was 0.00105; sane band 0.0005-0.0016)"
+    },
+    "fog_dusk_unchanged": {
+     "pass_": true,
+     "detail": "FOG_DUSK=0.00175 (R9 0.00175)"
+    },
+    "fog_day_unchanged": {
+     "pass_": true,
+     "detail": "FOG_DAY=0.00280 (R9 0.00280)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: Environment"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "tune={\"fillScale\": 1, \"fogColorMul\": 1, \"fogScale\": 1, \"nightAmb\": 1, \"nightFillWarm\": 0, \"nightHemi\": 1, \"nightKeyWarm\": 0, \"stormLift\": 1}; newKeys=['nightFillWarm', 'nightKeyWarm', 'stormLift']; stateKeys=15 flash=0"
+    },
+    "env24": {
+     "pass_": true,
+     "detail": "24/24 dayT points bit-identical to R9 (state 15 keys + sun/moon dirs + sky.setSun 7 args)"
+    }
+   },
+   "info": {
+    "sha256": "9f4f0fbf0f960af2abe11870160e0e6b1d8b0c5488b80a67de7af7962e2ec1b1",
+    "bytes": 31182,
+    "lines": 483,
+    "selftest": ".ultramath/smy30sq63/m1/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"ok\":true,\"module\":\"environment.js R10 v4\",\"checks\":279,\"failures\":[],\"baselineCompared\":true,\"determinismSha256\":\"1c792a677dc4a05da057cba81927ab42b7a952fe080bbd6b80f9c550060c16dc\",\"parity\":{\"grid\":24,\"comparisons\":480,\"mismatches\":0},\"storm\":{\"stormF\":0.9274,\"fogGain\":1.5749879999999998,\"lightGain\":1.2967680000000001,\"fogAt0\":[0.12402037253610596,0.056337157041403955,0.0886916433288318],\"fogAt1\"",
+    "selftest_json": {
+     "ok": true,
+     "module": "environment.js R10 v4",
+     "checks": 279,
+     "failures": [],
+     "baselineCompared": true,
+     "determinismSha256": "1c792a677dc4a05da057cba81927ab42b7a952fe080bbd6b80f9c550060c16dc",
+     "parity": {
+      "grid": 24,
+      "comparisons": 480,
+      "mismatches": 0
+     },
+     "storm": {
+      "stormF": 0.9274,
+      "fogGain": 1.5749879999999998,
+      "lightGain": 1.2967680000000001,
+      "fogAt0": [
+       0.12402037253610596,
+       0.056337157041403955,
+       0.0886916433288318
+      ],
+      "fogAt1": [
+       0.19533059849989642,
+       0.08873034629432672,
+       0.1396882739431901
+      ],
+      "hemiAt0": 2.1837048,
+      "hemiAt1": 2.8317585060864006
+     },
+     "fogNightFracPct": {
+      "d110": 1.33,
+      "d500": 24.09,
+      "d820": 52.35,
+      "d1100": 73.66
+     },
+     "tuneKeys": [
+      "nightHemi",
+      "nightAmb",
+      "fillScale",
+      "fogScale",
+      "fogColorMul",
+      "nightKeyWarm",
+      "nightFillWarm",
+      "stormLift"
+     ],
+     "comparison": [
+      {
+       "dayT": 0.02,
+       "r9": {
+        "fogRho": 0.00105,
+        "fogHex": "2F345B",
+        "fogLuma": 0.03785,
+        "hemiI": 1.95,
+        "ambI": 0.44,
+        "fillM": 0.55,
+        "fillC": 0.42,
+        "skyHex": "4B6D97",
+        "skyLuma": 0.14758,
+        "groundHex": "6F3C6E",
+        "ambHex": "404E77",
+        "magHex": "FF59CE",
+        "cyaHex": "45EAFF",
+        "sunHex": "C9E5FB",
+        "sunI": 1.655,
+        "lightBasisBR": 1.9226
+       },
+       "r10": {
+        "fogRho": 0.00105,
+        "fogHex": "37354F",
+        "fogLuma": 0.03946,
+        "hemiI": 1.95,
+        "ambI": 0.44,
+        "fillM": 0.55,
+        "fillC": 0.42,
+        "skyHex": "5B6C89",
+        "skyLuma": 0.14765,
+        "groundHex": "77466C",
+        "ambHex": "4C4E6B",
+        "magHex": "FF69C5",
+        "cyaHex": "59EAF8",
+        "sunHex": "C9E5FB",
+        "sunI": 1.655,
+        "lightBasisBR": 1.6388
+       }
+      },
+      {
+       "dayT": 0.74,
+       "r9": {
+        "fogRho": 0.00175,
+        "fogHex": "C56F84",
+        "fogLuma": 0.25013,
+        "hemiI": 1.4194,
+        "ambI": 0.1719,
+        "fillM": 0.2749,
+        "fillC": 0.2099,
+        "skyHex": "AD8BB2",
+        "skyLuma": 0.30486,
+        "groundHex": "955D69",
+        "ambHex": "BE778C",
+        "magHex": "FF59CE",
+        "cyaHex": "45EAFF",
+        "sunHex": "FFAEA0",
+        "sunI": 0.6928,
+        "lightBasisBR": 0.8606
+       },
+       "r10": {
+        "fogRho": 0.00175,
+        "fogHex": "C56F84",
+        "fogLuma": 0.25013,
+        "hemiI": 1.4194,
+        "ambI": 0.1719,
+        "fillM": 0.2749,
+        "fillC": 0.2099,
+        "skyHex": "AD8BB2",
+        "skyLuma": 0.30486,
+        "groundHex": "955D69",
+        "ambHex": "BE778C",
+        "magHex": "FF59CE",
+        "cyaHex": "45EAFF",
+        "sunHex": "FFAEA0",
+        "sunI": 0.6928,
+        "lightBasisBR": 0.8606
+       }
+      },
+      {
+       "dayT": 0.75,
+       "r9": {
+        "fogRho": 0.00173,
+        "fogHex": "B3687D",
+        "fogLuma": 0.21,
+        "hemiI": 1.516,
+        "ambI": 0.2192,
+        "fillM": 0.2632,
+        "fillC": 0.201,
+        "skyHex": "9E83AB",
+        "skyLuma": 0.26497,
+        "groundHex": "8C5B6A",
+        "ambHex": "AA687F",
+        "magHex": "FF59CE",
+        "cyaHex": "45EAFF",
+        "sunHex": "F5BCB7",
+        "sunI": 0.417,
+        "lightBasisBR": 1.0282
+       },
+       "r10": {
+        "fogRho": 0.00173,
+        "fogHex": "B3697B",
+        "fogLuma": 0.21034,
+        "hemiI": 1.516,
+        "ambI": 0.2192,
+        "fillM": 0.2632,
+        "fillC": 0.201,
+        "skyHex": "9F83A9",
+        "skyLuma": 0.26499,
+        "groundHex": "8E5D6A",
+        "ambHex": "AB687C",
+        "magHex": "FF5DCD",
+        "cyaHex": "4AEAFE",
+        "sunHex": "F5BCB7",
+        "sunI": 0.417,
+        "lightBasisBR": 0.992
+       }
+      },
+      {
+       "dayT": 0.313,
+       "r9": {
+        "fogRho": 0.0028,
+        "fogHex": "C29D87",
+        "fogLuma": 0.3733,
+        "hemiI": 1.53,
+        "ambI": 0.24,
+        "fillM": 0,
+        "fillC": 0,
+        "skyHex": "A0C5E2",
+        "skyLuma": 0.52979,
+        "groundHex": "86776F",
+        "ambHex": "899EB3",
+        "magHex": "FF59CE",
+        "cyaHex": "45EAFF",
+        "sunHex": "FFD4B2",
+        "sunI": 4.45,
+        "lightBasisBR": 0.8026
+       },
+       "r10": {
+        "fogRho": 0.0028,
+        "fogHex": "C29D87",
+        "fogLuma": 0.3733,
+        "hemiI": 1.53,
+        "ambI": 0.24,
+        "fillM": 0,
+        "fillC": 0,
+        "skyHex": "A0C5E2",
+        "skyLuma": 0.52979,
+        "groundHex": "86776F",
+        "ambHex": "899EB3",
+        "magHex": "FF59CE",
+        "cyaHex": "45EAFF",
+        "sunHex": "FFD4B2",
+        "sunI": 4.45,
+        "lightBasisBR": 0.8026
+       }
+      },
+      {
+       "dayT": 0.5,
+       "r9": {
+        "fogRho": 0.0028,
+        "fogHex": "C29D87",
+        "fogLuma": 0.3733,
+        "hemiI": 1.53,
+        "ambI": 0.24,
+        "fillM": 0,
+        "fillC": 0,
+        "skyHex": "A0C5E2",
+        "skyLuma": 0.52979,
+        "groundHex": "86776F",
+        "ambHex": "899EB3",
+        "magHex": "FF59CE",
+        "cyaHex": "45EAFF",
+        "sunHex": "FFEDD7",
+        "sunI": 4.45,
+        "lightBasisBR": 0.9861
+       },
+       "r10": {
+        "fogRho": 0.0028,
+        "fogHex": "C29D87",
+        "fogLuma": 0.3733,
+        "hemiI": 1.53,
+        "ambI": 0.24,
+        "fillM": 0,
+        "fillC": 0,
+        "skyHex": "A0C5E2",
+        "skyLuma": 0.52979,
+        "groundHex": "86776F",
+        "ambHex": "899EB3",
+        "magHex": "FF59CE",
+        "cyaHex": "45EAFF",
+        "sunHex": "FFEDD7",
+        "sunI": 4.45,
+        "lightBasisBR": 0.9861
+       }
+      }
+     ],
+     "warmTable": [
+      {
+       "nightKeyWarm": 0,
+       "sunBR": 1.6546,
+       "skyBR": 2.381,
+       "basisBR": 1.6388
+      },
+      {
+       "nightKeyWarm": 0.25,
+       "sunBR": 1.3097,
+       "skyBR": 2,
+       "basisBR": 1.4185
+      },
+      {
+       "nightKeyWarm": 0.5,
+       "sunBR": 1.0397,
+       "skyBR": 1.6863,
+       "basisBR": 1.2293
+      },
+      {
+       "nightKeyWarm": 0.75,
+       "sunBR": 0.8226,
+       "skyBR": 1.4234,
+       "basisBR": 1.065
+      },
+      {
+       "nightKeyWarm": 1,
+       "sunBR": 0.6442,
+       "skyBR": 1.2,
+       "basisBR": 0.9211
+      }
+     ],
+     "fillWarmTable": [
+      {
+       "nightFillWarm": 0,
+       "magBR": 0.56,
+       "cyaBR": 9.4,
+       "basisBR": 1.6388
+      },
+      {
+       "nightFillWarm": 0.5,
+       "magBR": 0.5,
+       "cyaBR": 5.9333,
+       "basisBR": 1.536
+      },
+      {
+       "nightFillWarm": 1,
+       "magBR": 0.44,
+       "cyaBR": 4.2,
+       "basisBR": 1.4447
+      }
+     ]
+    },
+    "exports": [
+     "Environment"
+    ],
+    "uniforms": [
+     "uLight"
+    ],
+    "markers_total": 23,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three",
+     "../utils/noise.js"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "fog_night": "0.00105",
+     "stormLift": "stormLift"
+    },
+    "env24_ok": true,
+    "runtime": {
+     "keys": [
+      "Environment"
+     ],
+     "tune": {
+      "nightHemi": 1,
+      "nightAmb": 1,
+      "fillScale": 1,
+      "fogScale": 1,
+      "fogColorMul": 1,
+      "nightKeyWarm": 0,
+      "nightFillWarm": 0,
+      "stormLift": 1
+     },
+     "staged": true
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m2",
+   "file": "wet_ground.js",
+   "path": ".ultramath/smy30sq63/m2/out/wet_ground.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m2/out/wet_ground.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m2/out/selftest.mjs) {\"module\":\"wet_ground.js\",\"round\":10,\"version\":\"v2\",\"passed\":97,\"failed\":0,\"checks\":97,\"exit\":0,\"uniforms\":22,\"tuneKeys\":7,\"countsKeys\":23,\"grid\":48,\"verts\":240"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: WET_GROUND_BUDGET,WET_GROUND_LIGHTS,WET_GROUND_SHOW_TINTS,createWetGround,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (16 required, 22 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "15 contract markers present"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: three"
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (3 GLSL literals)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: WET_GROUND_BUDGET,WET_GROUND_LIGHTS,WET_GROUND_SHOW_TINTS,createWetGround,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "12 returned keys (R9 baseline 11 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "tune={\"glint\": 1, \"refl\": 1, \"ripple\": 1, \"segment\": 1, \"showGain\": 1, \"spread\": 1, \"wetness\": 1}; setShow=True; counts={\"activeDraws\": 1, \"draws\": 1, \"glint\": 1, \"grid\": 48, \"level\": 1, \"lights\": 8, \"maxDraws\": 1, \"maxTris\": 4608, \"pixelRatio\": 1, \"radius\": 110, \"refl\": 1, \"resamples\": 1,"
+    }
+   },
+   "info": {
+    "sha256": "a56ba6973e8f40d3e4c202a163add8af708ec9f26cf845b12507e863c4f43f36",
+    "bytes": 33866,
+    "lines": 788,
+    "selftest": ".ultramath/smy30sq63/m2/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"module\":\"wet_ground.js\",\"round\":10,\"version\":\"v2\",\"passed\":97,\"failed\":0,\"checks\":97,\"exit\":0,\"uniforms\":22,\"tuneKeys\":7,\"countsKeys\":23,\"grid\":48,\"verts\":2401,\"tris\":4608,\"draws\":1,\"textures\":0}",
+    "selftest_json": {
+     "module": "wet_ground.js",
+     "round": 10,
+     "version": "v2",
+     "passed": 97,
+     "failed": 0,
+     "checks": 97,
+     "exit": 0,
+     "uniforms": 22,
+     "tuneKeys": 7,
+     "countsKeys": 23,
+     "grid": 48,
+     "verts": 2401,
+     "tris": 4608,
+     "draws": 1,
+     "textures": 0
+    },
+    "exports": [
+     "WET_GROUND_BUDGET",
+     "WET_GROUND_LIGHTS",
+     "WET_GROUND_SHOW_TINTS",
+     "createWetGround",
+     "default"
+    ],
+    "uniforms": [
+     "uCamPos",
+     "uDay",
+     "uDusk",
+     "uDuskCol",
+     "uGain",
+     "uGlint",
+     "uLevel",
+     "uLightA",
+     "uLightC",
+     "uNight",
+     "uRefl",
+     "uRipple",
+     "uSeed",
+     "uSegment",
+     "uShow",
+     "uShowPhase",
+     "uShowTint",
+     "uSkyCol",
+     "uSpread",
+     "uStorm",
+     "uTime",
+     "uWetness"
+    ],
+    "markers_total": 15,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "grid": "48",
+     "tris_cap": "5000"
+    },
+    "runtime": {
+     "keys": [
+      "WET_GROUND_BUDGET",
+      "WET_GROUND_LIGHTS",
+      "WET_GROUND_SHOW_TINTS",
+      "createWetGround",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "group",
+      "lights",
+      "materials",
+      "mesh",
+      "resize",
+      "setPixelRatio",
+      "setShow",
+      "tune",
+      "uniforms",
+      "update"
+     ],
+     "tune": {
+      "wetness": 1,
+      "refl": 1,
+      "ripple": 1,
+      "spread": 1,
+      "segment": 1,
+      "glint": 1,
+      "showGain": 1
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "sparkles": 1,
+      "resamples": 1,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1,
+      "ripple": 1,
+      "wet": 1,
+      "visible": true,
+      "spread": 1,
+      "segment": 1,
+      "glint": 1,
+      "show": 0,
+      "showPhase": 0
+     },
+     "hasSetShow": true
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m3",
+   "file": "thunder_lightning.js",
+   "path": ".ultramath/smy30sq63/m3/out/thunder_lightning.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m3/out/thunder_lightning.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m3/out/selftest.mjs) {\"selftest\":\"thunder_lightning_v2\",\"checks\":179,\"failures\":0,\"verdict\":\"PASS\"}"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: createThunder,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (3 required, 12 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "17 contract markers present"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: three"
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (6 GLSL literals)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: createThunder,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "11 returned keys (R9 baseline 11 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "draws=3 tris=1664; clear=[12, 26] storm=[4, 9]; flash=[0,0,trig=0,0.38289]; counts={\"activeDraws\": 0, \"boltAzimuth\": 0, \"boltBottomY\": 0, \"boltRadius\": 0, \"boltTopY\": 0, \"boltTris\": 0, \"draws\": 3, \"farStrikes\": 0, \"flash\": "
+    }
+   },
+   "info": {
+    "sha256": "75a4d6d7f3e47dcd0a404c01dd6d13ec096f3d0b79698e15a003bc41c699d43a",
+    "bytes": 46519,
+    "lines": 1213,
+    "selftest": ".ultramath/smy30sq63/m3/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"selftest\":\"thunder_lightning_v2\",\"checks\":179,\"failures\":0,\"verdict\":\"PASS\"}",
+    "selftest_json": {
+     "selftest": "thunder_lightning_v2",
+     "checks": 179,
+     "failures": 0,
+     "verdict": "PASS"
+    },
+    "exports": [
+     "createThunder",
+     "default"
+    ],
+    "uniforms": [
+     "uAmp",
+     "uAz",
+     "uAzHalf",
+     "uBearing",
+     "uElevHi",
+     "uElevLo",
+     "uFlash",
+     "uNear",
+     "uPulse",
+     "uRadius",
+     "uSeed",
+     "uTime"
+    ],
+    "markers_total": 17,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "calm_min": "12",
+     "calm_max": "26",
+     "storm_min": "4",
+     "storm_max": "9"
+    },
+    "runtime": {
+     "keys": [
+      "createThunder",
+      "default"
+     ],
+     "returnKeys": [
+      "config",
+      "counts",
+      "dispose",
+      "flash",
+      "group",
+      "materials",
+      "resize",
+      "setPixelRatio",
+      "trigger",
+      "uniforms",
+      "update"
+     ],
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 1664,
+      "draws": 3,
+      "activeDraws": 0,
+      "maxDraws": 3,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 0,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 0,
+      "skyFlash": 0,
+      "glow": 1,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0,
+      "sheetTris": 1280,
+      "maxSheetTris": 1280,
+      "sheetVerts": 715,
+      "sheetOn": 0,
+      "sheetPulse": 0,
+      "sheetRadius": 0,
+      "sheetAzimuth": 0,
+      "sheetElevLo": 0,
+      "sheetElevHi": 0,
+      "sheetKindAmp": 0,
+      "lastKind": 1,
+      "boltRadius": 0,
+      "boltTopY": 0,
+      "boltBottomY": 0,
+      "boltAzimuth": 0,
+      "sheetStrikes": 0,
+      "nearStrikes": 0,
+      "farStrikes": 0,
+      "framePitch": 0,
+      "frameVfov": 0
+     },
+     "flash0": 0,
+     "flash5": 0,
+     "flashTrigger": 0,
+     "config": {
+      "seed": 1386467742,
+      "maxRibbons": 5,
+      "maxSeg": 32,
+      "glowRadius": 1700,
+      "glowHeight": 900,
+      "clearInterval": [
+       12,
+       26
+      ],
+      "stormInterval": [
+       4,
+       9
+      ],
+      "stormThreshold": 0.4,
+      "nightMin": 0.25,
+      "strikeSeconds": 0.72,
+      "mainTime": 0.12,
+      "secondAt": 0.18,
+      "secondAmp": 0.78,
+      "sheet": true,
+      "nearBolts": true,
+      "sheetTris": 1280,
+      "sheetVerts": 715,
+      "sheetAzSegments": 64,
+      "sheetElSegments": 10,
+      "nearBand": [
+       500,
+       900
+      ],
+      "farBand": [
+       900,
+       1500
+      ],
+      "sheetBand": [
+       340,
+       420
+      ],
+      "sheetElevBias": 0.36,
+      "sheetElevHalf": 0.105,
+      "kinds": {
+       "sheet": 0,
+       "near": 1,
+       "far": 2
+      },
+      "defaultGroundY": -17,
+      "sheetStrokes": [
+       [
+        0,
+        1,
+        0.055
+       ],
+       [
+        0.09,
+        0.62,
+        0.04
+       ],
+       [
+        0.2,
+        0.88,
+        0.05
+       ],
+       [
+        0.38,
+        0.5,
+        0.065
+       ]
+      ]
+     }
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m4",
+   "file": "night_audio.js",
+   "path": ".ultramath/smy30sq63/m4/out/night_audio.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m4/out/night_audio.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m4/out/selftest.mjs) {\"ok\":true,\"checks\":316,\"passed\":316,\"failed\":0,\"moduleBytes\":51831,\"round\":10,\"version\":\"v2\",\"persistentNodes\":61,\"persistentNodesNoPanner\":58,\"buffers\":{\"rain"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: createNightAudio,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (0 required, 0 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "14 contract markers present"
+    },
+    "forbidden": {
+     "pass_": true,
+     "detail": "no forbidden patterns"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: "
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (0 GLSL literals)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: createNightAudio,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "10 returned keys (R9 baseline 7 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "noopOk=True AudioContext=False counts={\"autoThunders\": 0, \"available\": false, \"bufferBytes\": 0, \"cues\": 0, \"cuesA\": 0, \"cuesB\": 0, \"cuesC\": 0, \"cuesEnd\": 0, \"cuesPeak\": 0, \"cuesPre\": 0, \"c"
+    }
+   },
+   "info": {
+    "sha256": "7ae7d1ef2509e911169ae3534fffa66a3783a33b1bd4c82c31de4631eb6e7454",
+    "bytes": 52175,
+    "lines": 1205,
+    "selftest": ".ultramath/smy30sq63/m4/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"ok\":true,\"checks\":316,\"passed\":316,\"failed\":0,\"moduleBytes\":51831,\"round\":10,\"version\":\"v2\",\"persistentNodes\":61,\"persistentNodesNoPanner\":58,\"buffers\":{\"rainSeconds\":2,\"thunderSeconds\":4,\"bytes\":1152000,\"r9HashesMatch\":true},\"rain\":{\"layers\":4,\"hiss\":\"0.10*wet*gust\",\"curtain\":\"0.06*wet*gust\",\"patter\":\"0.045*wet*(0.35+0.65*gust)*squall\",\"sizzle\":\"0.032*wet*gust^2*squall\",\"gust\":\"0.55..1.0 @0.15H",
+    "selftest_json": {
+     "ok": true,
+     "checks": 316,
+     "passed": 316,
+     "failed": 0,
+     "moduleBytes": 51831,
+     "round": 10,
+     "version": "v2",
+     "persistentNodes": 61,
+     "persistentNodesNoPanner": 58,
+     "buffers": {
+      "rainSeconds": 2,
+      "thunderSeconds": 4,
+      "bytes": 1152000,
+      "r9HashesMatch": true
+     },
+     "rain": {
+      "layers": 4,
+      "hiss": "0.10*wet*gust",
+      "curtain": "0.06*wet*gust",
+      "patter": "0.045*wet*(0.35+0.65*gust)*squall",
+      "sizzle": "0.032*wet*gust^2*squall",
+      "gust": "0.55..1.0 @0.15Hz (R9 exact)",
+      "squall": "0.80..1.00 @0.047Hz"
+     },
+     "thunder": {
+      "forms": {
+       "near": [
+        1,
+        "delay 0.04..0.30 s",
+        "dur 1.0..2.4 s",
+        "lp 220..480 → 70..180 Hz",
+        "crack 0.16..0.40 s"
+       ],
+       "far": [
+        2,
+        "delay 0.8..3.0 s",
+        "dur 2.8..5.2 s",
+        "lp 70..115 → 42..81 Hz",
+        "slow 0.22..0.60 s attack"
+       ],
+       "roll": [
+        3,
+        "delay 0.3..1.5 s",
+        "dur 1.4..3.2 s",
+        "lp 90..160 Hz",
+        "R9 exact"
+       ]
+      },
+      "voices": 3,
+      "panners": 3,
+      "r9LiteralSeed": "0x1234ABCD"
+     },
+     "cues": {
+      "r9": {
+       "start": [
+        5,
+        2,
+        1
+       ],
+       "peak": [
+        6,
+        3,
+        2
+       ],
+       "end": [
+        4,
+        2,
+        3
+       ]
+      },
+      "v2": {
+       "pre": [
+        3,
+        0,
+        4
+       ],
+       "A": [
+        7,
+        3,
+        11
+       ],
+       "B": [
+        7,
+        4,
+        12
+       ],
+       "C": [
+        8,
+        4,
+        13
+       ]
+      }
+     },
+     "tune": [
+      "master",
+      "rainHiss",
+      "rainLow",
+      "rainMid",
+      "rainHigh",
+      "thunder",
+      "cue",
+      "pan"
+     ],
+     "master": 0.22,
+     "r9CountKeys": 25,
+     "v2CountKeys": 42
+    },
+    "exports": [
+     "createNightAudio",
+     "default"
+    ],
+    "uniforms": [],
+    "markers_total": 14,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "master": "0.22",
+     "band": "2200"
+    },
+    "runtime": {
+     "keys": [
+      "createNightAudio",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "setEnabled",
+      "setVolume",
+      "showCue",
+      "showCueKinds",
+      "showCuePre",
+      "thunder",
+      "tune",
+      "update"
+     ],
+     "counts": {
+      "available": false,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 0,
+      "updates": 0,
+      "nodes": 0,
+      "bufferBytes": 0,
+      "sampleRate": 0,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0,
+      "rainLowGain": 0,
+      "masterGain": 0,
+      "visibility": 0,
+      "gust": 0,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0,
+      "rainMidGain": 0,
+      "rainHighGain": 0,
+      "squall": 0,
+      "rainLayers": 4,
+      "hasPanner": false,
+      "thunderNear": 0,
+      "thunderFar": 0,
+      "thunderRoll": 0,
+      "lastThunderForm": 0,
+      "lastThunderPan": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "cuesPre": 0,
+      "cuesA": 0,
+      "cuesB": 0,
+      "cuesC": 0
+     },
+     "noopOk": true,
+     "hasAudioContext": false
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m5",
+   "file": "night_show.js",
+   "path": ".ultramath/smy30sq63/m5/out/night_show.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m5/out/night_show.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m5/out/selftest.mjs) }"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: NIGHT_SHOW_GAINS,NIGHT_SHOW_PHASES,NIGHT_SHOW_PROGRAMS,NIGHT_SHOW_PROGRAM_IDS,NIGHT_SHOW_PROGRAM_KEYS,NIGHT_SHOW_TIMING,createNightShow,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (2 required, 2 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "23 contract markers present"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: "
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (0 GLSL literals)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: NIGHT_SHOW_GAINS,NIGHT_SHOW_PHASES,NIGHT_SHOW_PROGRAMS,NIGHT_SHOW_PROGRAM_IDS,NIGHT_SHOW_PROGRAM_KEYS,NIGHT_SHOW_TIMING,createNightShow,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "9 returned keys (R9 baseline 8 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "state0={\"active\": false, \"cycle\": 0, \"level\": 0, \"phase\": -1, \"pre\": 0, \"program\": 0, \"t\": 0}; trigger(program): B->1 num1->1; timing.period=120 duration=28"
+    }
+   },
+   "info": {
+    "sha256": "2f2f138af833e47d1cb04490e3931e04eef35eac20d417b3122f1e11240cb4b7",
+    "bytes": 35281,
+    "lines": 794,
+    "selftest": ".ultramath/smy30sq63/m5/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "}",
+    "exports": [
+     "NIGHT_SHOW_GAINS",
+     "NIGHT_SHOW_PHASES",
+     "NIGHT_SHOW_PROGRAMS",
+     "NIGHT_SHOW_PROGRAM_IDS",
+     "NIGHT_SHOW_PROGRAM_KEYS",
+     "NIGHT_SHOW_TIMING",
+     "createNightShow",
+     "default"
+    ],
+    "uniforms": [
+     "uLevel",
+     "uShow"
+    ],
+    "markers_total": 23,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "period": "120",
+     "duration": "28",
+     "startAt": "8",
+     "pre": "3"
+    },
+    "runtime": {
+     "keys": [
+      "NIGHT_SHOW_GAINS",
+      "NIGHT_SHOW_PHASES",
+      "NIGHT_SHOW_PROGRAMS",
+      "NIGHT_SHOW_PROGRAM_IDS",
+      "NIGHT_SHOW_PROGRAM_KEYS",
+      "NIGHT_SHOW_TIMING",
+      "createNightShow",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "groups",
+      "programKey",
+      "setEnabled",
+      "state",
+      "timing",
+      "trigger",
+      "update"
+     ],
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 0,
+      "materials": 0,
+      "cyan": 0,
+      "magenta": 0,
+      "amber": 0,
+      "white": 0,
+      "red": 0,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3,
+      "program": 0,
+      "pre": 0,
+      "cuesPre": 0,
+      "preWindows": 0,
+      "programA": 0,
+      "programB": 0,
+      "programC": 0
+     },
+     "state0": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0,
+      "program": 0,
+      "pre": 0
+     },
+     "stateAfterTrigger": {
+      "active": true,
+      "phase": 0,
+      "level": 0,
+      "t": 0,
+      "cycle": 0,
+      "program": 0,
+      "pre": 0
+     },
+     "stateAfter5": {
+      "active": true,
+      "phase": 0,
+      "level": 0.01737164979364151,
+      "t": 0.1,
+      "cycle": 0,
+      "program": 0,
+      "pre": 0
+     },
+     "stateTrigger_B": {
+      "active": true,
+      "phase": 0,
+      "level": 0,
+      "t": 0,
+      "cycle": 0,
+      "program": 1,
+      "pre": 0
+     },
+     "stateTrigger_num1": {
+      "active": true,
+      "phase": 0,
+      "level": 0,
+      "t": 0,
+      "cycle": 0,
+      "program": 1,
+      "pre": 0
+     },
+     "timing": {
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3,
+      "hitPeriod": 1.5,
+      "release": 1.4,
+      "maxGain": 0.9,
+      "pre": 3,
+      "programs": 3
+     },
+     "runOk": true
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m6",
+   "file": "sky.js",
+   "path": ".ultramath/smy30sq63/m6/out/sky.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m6/out/sky.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m6/out/selftest.mjs) }"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: createSky"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (10 required, 15 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "5 contract markers present"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (2 GLSL literals)"
+    },
+    "fbm_delta": {
+     "pass_": true,
+     "detail": "fbm call sites R9 16 -> R10 17 (delta +1; WP +<=2)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: createSky"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "uniforms=15 uGlowW=1 uShow=0 uFlash=0 new=['uCloud', 'uDomeH', 'uHaloW', 'uRain', 'uShowProg']"
+    }
+   },
+   "info": {
+    "sha256": "33f4ca058d628f09731b5fe529ca93f46a750fd887dc53e1161ffd02bf88e069",
+    "bytes": 51655,
+    "lines": 783,
+    "selftest": ".ultramath/smy30sq63/m6/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "}",
+    "exports": [
+     "createSky"
+    ],
+    "uniforms": [
+     "uCloud",
+     "uDay",
+     "uDayRaw",
+     "uDomeH",
+     "uFlash",
+     "uGlowW",
+     "uHaloW",
+     "uMoonDir",
+     "uMoonF",
+     "uRain",
+     "uShow",
+     "uShowProg",
+     "uStorm",
+     "uSunDir",
+     "uTime"
+    ],
+    "markers_total": 5,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "gloww": "1.0",
+     "show": "0",
+     "flash": "0"
+    },
+    "runtime": {
+     "keys": [
+      "createSky"
+     ],
+     "uniforms": {
+      "uCloud": 1,
+      "uDay": 0.8,
+      "uDayRaw": 0.8,
+      "uDomeH": 1,
+      "uFlash": 0,
+      "uGlowW": 1,
+      "uHaloW": 1,
+      "uMoonDir": [
+       0,
+       1,
+       0
+      ],
+      "uMoonF": 0,
+      "uRain": 1,
+      "uShow": 0,
+      "uShowProg": 0,
+      "uStorm": 0,
+      "uSunDir": [
+       0.4,
+       0.5,
+       0.2
+      ],
+      "uTime": 0
+     },
+     "uniformKeys": [
+      "uCloud",
+      "uDay",
+      "uDayRaw",
+      "uDomeH",
+      "uFlash",
+      "uGlowW",
+      "uHaloW",
+      "uMoonDir",
+      "uMoonF",
+      "uRain",
+      "uShow",
+      "uShowProg",
+      "uStorm",
+      "uSunDir",
+      "uTime"
+     ]
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m7",
+   "file": "post.js",
+   "path": ".ultramath/smy30sq63/m7/out/post.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m7/out/post.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m7/out/selftest.mjs) {\"selftest\":\"m7 post.js v4\",\"baseline\":182,\"pass\":240,\"fail\":0,\"verdict\":\"PASS\"}"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: ANA_BLUR_SIGMA,LIGHTNING_GLARE,LIGHTNING_STEP,RAIN_LENS,STARBURST_STEP,TONE_CLOSURE,createPost,cyberAnaThreshold,cyberAnamorphicStrength,cyberChromaticAmount,cyberRainLensAmount,cyberScanAmount,cyberStarburstAmount,cyberStarburstThreshold,cyberToneWeight,cyberWhiteBalanceAmount"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (40 required, 43 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "13 contract markers present"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (6 GLSL literals)"
+    },
+    "samples": {
+     "pass_": true,
+     "detail": "texture2D( taps R9 14 -> R10 16 (delta +2; WP +<=2)"
+    },
+    "blur_sigma": {
+     "pass_": true,
+     "detail": "ANA_BLUR_STEPS sigma=0.0280 frame width (4 taps)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: ANA_BLUR_SIGMA,LIGHTNING_GLARE,LIGHTNING_STEP,RAIN_LENS,STARBURST_STEP,TONE_CLOSURE,createPost,cyberAnaThreshold,cyberAnamorphicStrength,cyberChromaticAmount,cyberRainLensAmount,cyberScan"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "cyberAnamorphicStrength=0.48000; cyberAnaThreshold=0.95000; cyberStarburstAmount=0.42000; cyberChromaticAmount=0.00200"
+    }
+   },
+   "info": {
+    "sha256": "a8ed3138634d48e179d5cd5856f5177f21d7b8cf1fd2c98c292f15003b747c3c",
+    "bytes": 51424,
+    "lines": 870,
+    "selftest": ".ultramath/smy30sq63/m7/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"selftest\":\"m7 post.js v4\",\"baseline\":182,\"pass\":240,\"fail\":0,\"verdict\":\"PASS\"}",
+    "selftest_json": {
+     "selftest": "m7 post.js v4",
+     "baseline": 182,
+     "pass": 240,
+     "fail": 0,
+     "verdict": "PASS"
+    },
+    "exports": [
+     "ANA_BLUR_SIGMA",
+     "LIGHTNING_GLARE",
+     "LIGHTNING_STEP",
+     "RAIN_LENS",
+     "STARBURST_STEP",
+     "TONE_CLOSURE",
+     "createPost",
+     "cyberAnaThreshold",
+     "cyberAnamorphicStrength",
+     "cyberChromaticAmount",
+     "cyberRainLensAmount",
+     "cyberScanAmount",
+     "cyberStarburstAmount",
+     "cyberStarburstThreshold",
+     "cyberToneWeight",
+     "cyberWhiteBalanceAmount"
+    ],
+    "uniforms": [
+     "uAnaGate",
+     "uAnaStrength",
+     "uAnaThreshold",
+     "uAnaW",
+     "uCA",
+     "uCaAmount",
+     "uCyberAna",
+     "uCyberCA",
+     "uCyberStar",
+     "uCyberTone",
+     "uDirt",
+     "uDirtTex",
+     "uExposure",
+     "uFlash",
+     "uFlashCol",
+     "uGodRay",
+     "uGrade",
+     "uGrain",
+     "uHeat",
+     "uHotspot",
+     "uLightW",
+     "uLightning",
+     "uNight",
+     "uRainLens",
+     "uRainLensW",
+     "uRes",
+     "uScanAmt",
+     "uSlide",
+     "uStarAmt",
+     "uStarStep",
+     "uStarThr",
+     "uStarW",
+     "uStep",
+     "uStorm",
+     "uSunUV",
+     "uTexel",
+     "uThreshold",
+     "uTime",
+     "uToeW",
+     "uToneW",
+     "uVignette",
+     "uWarmAmt",
+     "uWarmW"
+    ],
+    "markers_total": 13,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three",
+     "three/addons/postprocessing/EffectComposer.js",
+     "three/addons/postprocessing/RenderPass.js",
+     "three/addons/postprocessing/ShaderPass.js",
+     "three/addons/postprocessing/UnrealBloomPass.js",
+     "three/addons/postprocessing/OutputPass.js",
+     "three/addons/postprocessing/Pass.js",
+     "three/addons/shaders/FXAAShader.js",
+     "./depth_ao.js"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "rainlens": "uRainLensW"
+    },
+    "runtime": {
+     "keys": [
+      "ANA_BLUR_SIGMA",
+      "LIGHTNING_GLARE",
+      "LIGHTNING_STEP",
+      "RAIN_LENS",
+      "STARBURST_STEP",
+      "TONE_CLOSURE",
+      "createPost",
+      "cyberAnaThreshold",
+      "cyberAnamorphicStrength",
+      "cyberChromaticAmount",
+      "cyberRainLensAmount",
+      "cyberScanAmount",
+      "cyberStarburstAmount",
+      "cyberStarburstThreshold",
+      "cyberToneWeight",
+      "cyberWhiteBalanceAmount"
+     ],
+     "curves": {
+      "cyberAnamorphicStrength": 0.48,
+      "cyberAnaThreshold": 0.95,
+      "cyberStarburstAmount": 0.42,
+      "cyberChromaticAmount": 0.002,
+      "cyberToneWeight": 1,
+      "cyberScanAmount": 0.014,
+      "cyberRainLensAmount": 0.55
+     },
+     "curvesN": {
+      "cyberAnamorphicStrength": 0.336,
+      "cyberAnaThreshold": 1.1875,
+      "cyberStarburstAmount": 0.252,
+      "cyberChromaticAmount": 0.002,
+      "cyberToneWeight": 0.7,
+      "cyberScanAmount": 0.0091,
+      "cyberRainLensAmount": 1
+     },
+     "staged": true
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m8",
+   "file": "neon_life.js",
+   "path": ".ultramath/smy30sq63/m8/out/neon_life.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m8/out/neon_life.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m8/out/selftest.mjs) {\"selftest\":\"neon_life_v4\",\"ok\":true,\"fails\":0,\"checks\":2317}"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: SHADERS,SHOW_PROGRAMS,createNeonLife,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (7 required, 10 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "12 contract markers present"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (23 GLSL literals)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: SHADERS,SHOW_PROGRAMS,createNeonLife,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "20 returned keys (R9 baseline 17 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "tune={\"beacon\": 1, \"beam\": 1, \"pillar\": 1, \"traffic\": 1} counts={\"anchors\": 51, \"arcs\": 26, \"beacons\": 54, \"beamTris\": 720, \"beams\": 18, \"candidates\": 7, \"cars\": 384, \"draws\": 4, \"droppedLanes\": [], \"dynamicBeacons\": 3, \"fallbackLanes; std={\"anchors\": 51, \"arcs\": 26, \"beacons\": 54, \"beamTris\": 720, \"beams\": 18, \"candidates\": 7, \"cars\": 384, \"draws\""
+    }
+   },
+   "info": {
+    "sha256": "0e5e2987448bf342dbb7588016352531a31430c6d29699c4632b3191d3a66ffa",
+    "bytes": 87351,
+    "lines": 1740,
+    "selftest": ".ultramath/smy30sq63/m8/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"selftest\":\"neon_life_v4\",\"ok\":true,\"fails\":0,\"checks\":2317}",
+    "selftest_json": {
+     "selftest": "neon_life_v4",
+     "ok": true,
+     "fails": 0,
+     "checks": 2317
+    },
+    "exports": [
+     "SHADERS",
+     "SHOW_PROGRAMS",
+     "createNeonLife",
+     "default"
+    ],
+    "uniforms": [
+     "uCam",
+     "uFocal",
+     "uLevel",
+     "uPR",
+     "uPre",
+     "uProgram",
+     "uShow",
+     "uShowPhase",
+     "uShowRate",
+     "uTime"
+    ],
+    "markers_total": 12,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "lod": "LOD"
+    },
+    "runtime": {
+     "keys": [
+      "SHADERS",
+      "SHOW_PROGRAMS",
+      "createNeonLife",
+      "default"
+     ],
+     "returnKeys": [
+      "anchors",
+      "counts",
+      "dispose",
+      "group",
+      "holo",
+      "lanes",
+      "layout",
+      "materials",
+      "obstacles",
+      "planSource",
+      "resize",
+      "setLOD",
+      "setPixelRatio",
+      "setProgram",
+      "setQuality",
+      "setShow",
+      "show",
+      "stats",
+      "tune",
+      "update"
+     ],
+     "tune": {
+      "beam": 1,
+      "pillar": 1,
+      "traffic": 1,
+      "beacon": 1
+     },
+     "counts": {
+      "lanes": 8,
+      "arcs": 26,
+      "cars": 384,
+      "beacons": 54,
+      "beams": 18,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2768,
+      "trafficTris": 768,
+      "beamTris": 720,
+      "pillarTris": 1280,
+      "candidates": 7,
+      "droppedLanes": [],
+      "fallbackLanes": [
+       "rim-halo-2"
+      ],
+      "laneInfo": [
+       {
+        "id": "rim-halo",
+        "R": 250,
+        "y": 62,
+        "speed": 42,
+        "hero": 0.6,
+        "cars": 65,
+        "arcs": 6,
+        "freeFrac": 0.817,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.35779249665883756,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.4049900478554354,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 2.4521875990520328,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 3.4993851502486306,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.546582701445228,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 5.593780252641825,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         }
+        ]
+       },
+       {
+        "id": "ring-292",
+        "R": 292,
+        "y": 140,
+        "speed": 54,
+        "hero": 0.1,
+        "cars": 50,
+        "arcs": 1,
+        "freeFrac": 1,
+        "full": true,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0,
+          "span": 6.283185307179586,
+          "fade": 0
+         }
+        ]
+       },
+       {
+        "id": "ring-385",
+        "R": 385,
+        "y": 138,
+        "speed": 62,
+        "hero": 0.06,
+        "cars": 50,
+        "arcs": 1,
+        "freeFrac": 0.931,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.47123889803846897,
+          "span": 5.846852994181004,
+          "fade": 0.02
+         }
+        ]
+       },
+       {
+        "id": "ring-495",
+        "R": 495,
+        "y": 215,
+        "speed": 72,
+        "hero": 0.04,
+        "cars": 47,
+        "arcs": 3,
+        "freeFrac": 0.779,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.6632251157578453,
+          "span": 0.6719517620178168,
+          "fade": 0.13529109684316962
+         },
+         {
+          "a0": 1.457349925415265,
+          "span": 1.8936822384138474,
+          "fade": 0.048006518234673085
+         },
+         {
+          "a0": 3.979350694547071,
+          "span": 2.33001455141243,
+          "fade": 0.039016533546532055
+         }
+        ]
+       },
+       {
+        "id": "ring-560",
+        "R": 560,
+        "y": 330,
+        "speed": 82,
+        "hero": 0,
+        "cars": 44,
+        "arcs": 6,
+        "freeFrac": 0.479,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.0471975511965976,
+          "span": 0.445058959258554,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.9984019935335071,
+          "span": 0.39269908169872414,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.022983925846929,
+          "span": 0.1832595714594046,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.66002910282486,
+          "span": 0.23561944901923448,
+          "fade": 0.16
+         },
+         {
+          "a0": 5.19235452468313,
+          "span": 0.74176493209759,
+          "fade": 0.10833235622221449
+         },
+         {
+          "a0": 6.03883921190038,
+          "span": 1.0122909661567112,
+          "fade": 0.07938146792145025
+         }
+        ]
+       },
+       {
+        "id": "ring-690",
+        "R": 690,
+        "y": 470,
+        "speed": 92,
+        "hero": 0,
+        "cars": 41,
+        "arcs": 6,
+        "freeFrac": 0.683,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.1431906600562858,
+          "span": 0.3839724354387525,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.9634954084936207,
+          "span": 0.3839724354387525,
+          "fade": 0.16
+         },
+         {
+          "a0": 2.5656340004316642,
+          "span": 1.4224433403753785,
+          "fade": 0.04584884997045798
+         },
+         {
+          "a0": 4.4244096538056255,
+          "span": 0.3141592653589793,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.878195259324151,
+          "span": 0.6806784082777886,
+          "fade": 0.09581234032288012
+         },
+         {
+          "a0": 6.09119908946021,
+          "span": 1.1082840750163994,
+          "fade": 0.05884537437153267
+         }
+        ]
+       },
+       {
+        "id": "ring-760",
+        "R": 760,
+        "y": 560,
+        "speed": 100,
+        "hero": 0,
+        "cars": 39,
+        "arcs": 2,
+        "freeFrac": 0.885,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.9460421159736774,
+          "span": 2.199114857512855,
+          "fade": 0.026924708417801844
+         },
+         {
+          "a0": 4.468042885105484,
+          "span": 3.359758810089084,
+          "fade": 0.02
+         }
+        ]
+       },
+       {
+        "id": "rim-halo-2",
+        "R": 250,
+        "y": 118,
+        "speed": 46,
+        "hero": 0.22,
+        "cars": 48,
+        "arcs": 1,
+        "freeFrac": 1,
+        "full": true,
+        "fallback": true,
+        "arcData": [
+         {
+          "a0": 0,
+          "span": 6.283185307179586,
+          "fade": 0
+         }
+        ]
+       }
+      ],
+      "planSource": "default",
+      "obstacles": 70,
+      "anchors": 51,
+      "dynamicBeacons": 3
+     },
+     "countsStd": {
+      "lanes": 8,
+      "arcs": 26,
+      "cars": 384,
+      "beacons": 54,
+      "beams": 18,
+      "pillars": 1,
+      "draws": 4,
+      "tris": 2768,
+      "trafficTris": 768,
+      "beamTris": 720,
+      "pillarTris": 1280,
+      "candidates": 7,
+      "droppedLanes": [],
+      "fallbackLanes": [
+       "rim-halo-2"
+      ],
+      "laneInfo": [
+       {
+        "id": "rim-halo",
+        "R": 250,
+        "y": 62,
+        "speed": 42,
+        "hero": 0.6,
+        "cars": 65,
+        "arcs": 6,
+        "freeFrac": 0.817,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.35779249665883756,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.4049900478554354,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 2.4521875990520328,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 3.4993851502486306,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.546582701445228,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         },
+         {
+          "a0": 5.593780252641825,
+          "span": 0.8552113334772213,
+          "fade": 0.16
+         }
+        ]
+       },
+       {
+        "id": "ring-292",
+        "R": 292,
+        "y": 140,
+        "speed": 54,
+        "hero": 0.1,
+        "cars": 50,
+        "arcs": 1,
+        "freeFrac": 1,
+        "full": true,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0,
+          "span": 6.283185307179586,
+          "fade": 0
+         }
+        ]
+       },
+       {
+        "id": "ring-385",
+        "R": 385,
+        "y": 138,
+        "speed": 62,
+        "hero": 0.06,
+        "cars": 50,
+        "arcs": 1,
+        "freeFrac": 0.931,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.47123889803846897,
+          "span": 5.846852994181004,
+          "fade": 0.02
+         }
+        ]
+       },
+       {
+        "id": "ring-495",
+        "R": 495,
+        "y": 215,
+        "speed": 72,
+        "hero": 0.04,
+        "cars": 47,
+        "arcs": 3,
+        "freeFrac": 0.779,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 0.6632251157578453,
+          "span": 0.6719517620178168,
+          "fade": 0.13529109684316962
+         },
+         {
+          "a0": 1.457349925415265,
+          "span": 1.8936822384138474,
+          "fade": 0.048006518234673085
+         },
+         {
+          "a0": 3.979350694547071,
+          "span": 2.33001455141243,
+          "fade": 0.039016533546532055
+         }
+        ]
+       },
+       {
+        "id": "ring-560",
+        "R": 560,
+        "y": 330,
+        "speed": 82,
+        "hero": 0,
+        "cars": 44,
+        "arcs": 6,
+        "freeFrac": 0.479,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.0471975511965976,
+          "span": 0.445058959258554,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.9984019935335071,
+          "span": 0.39269908169872414,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.022983925846929,
+          "span": 0.1832595714594046,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.66002910282486,
+          "span": 0.23561944901923448,
+          "fade": 0.16
+         },
+         {
+          "a0": 5.19235452468313,
+          "span": 0.74176493209759,
+          "fade": 0.10833235622221449
+         },
+         {
+          "a0": 6.03883921190038,
+          "span": 1.0122909661567112,
+          "fade": 0.07938146792145025
+         }
+        ]
+       },
+       {
+        "id": "ring-690",
+        "R": 690,
+        "y": 470,
+        "speed": 92,
+        "hero": 0,
+        "cars": 41,
+        "arcs": 6,
+        "freeFrac": 0.683,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.1431906600562858,
+          "span": 0.3839724354387525,
+          "fade": 0.16
+         },
+         {
+          "a0": 1.9634954084936207,
+          "span": 0.3839724354387525,
+          "fade": 0.16
+         },
+         {
+          "a0": 2.5656340004316642,
+          "span": 1.4224433403753785,
+          "fade": 0.04584884997045798
+         },
+         {
+          "a0": 4.4244096538056255,
+          "span": 0.3141592653589793,
+          "fade": 0.16
+         },
+         {
+          "a0": 4.878195259324151,
+          "span": 0.6806784082777886,
+          "fade": 0.09581234032288012
+         },
+         {
+          "a0": 6.09119908946021,
+          "span": 1.1082840750163994,
+          "fade": 0.05884537437153267
+         }
+        ]
+       },
+       {
+        "id": "ring-760",
+        "R": 760,
+        "y": 560,
+        "speed": 100,
+        "hero": 0,
+        "cars": 39,
+        "arcs": 2,
+        "freeFrac": 0.885,
+        "full": false,
+        "fallback": false,
+        "arcData": [
+         {
+          "a0": 1.9460421159736774,
+          "span": 2.199114857512855,
+          "fade": 0.026924708417801844
+         },
+         {
+          "a0": 4.468042885105484,
+          "span": 3.359758810089084,
+          "fade": 0.02
+         }
+        ]
+       },
+       {
+        "id": "rim-halo-2",
+        "R": 250,
+        "y": 118,
+        "speed": 46,
+        "hero": 0.22,
+        "cars": 48,
+        "arcs": 1,
+        "freeFrac": 1,
+        "full": true,
+        "fallback": true,
+        "arcData": [
+         {
+          "a0": 0,
+          "span": 6.283185307179586,
+          "fade": 0
+         }
+        ]
+       }
+      ],
+      "planSource": "default",
+      "obstacles": 70,
+      "anchors": 51,
+      "dynamicBeacons": 3
+     },
+     "hasSetShow": true
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m9",
+   "file": "sky_holo.js",
+   "path": ".ultramath/smy30sq63/m9/out/sky_holo.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m9/out/sky_holo.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m9/out/selftest.mjs) {\"selftest\":\"sky_holo_v3\",\"ok\":true,\"total\":557,\"passed\":557,\"fails\":0,\"digest\":\"9b4e8bff4dc5b66d35adfee8508d82a317f089997babead396f927503341705b\",\"baselineDige"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: SKY_HOLO_BUDGET,SKY_HOLO_LOW_POSES,SKY_HOLO_POSES,SKY_HOLO_PROGRAMS,createSkyHolo,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (13 required, 14 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "7 contract markers present"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: three"
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (8 GLSL literals)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: SKY_HOLO_BUDGET,SKY_HOLO_LOW_POSES,SKY_HOLO_POSES,SKY_HOLO_PROGRAMS,createSkyHolo,default"
+    },
+    "runtime_fields": {
+     "pass_": true,
+     "detail": "15 returned keys (R9 baseline 12 all present)"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "tune={\"intensity\": 1, \"low\": 1} counts={\"activeDraws\": 0, \"activeLow\": 0, \"draws\": 6, \"holograms\": 6, \"level\": 0, \"lowBodies\": 2, \"lowLevel\": 0, \"maxDraws\": 6, \"maxTris\": 1954, \"program\": 0, \"show\": 0, \"showClock\": 0, \"; poses=6 (R9 4 anchors unchanged)"
+    }
+   },
+   "info": {
+    "sha256": "4df5a7d73a0b483f127b853151d54467012618067fb2e27a8828a5f9edcfdeaf",
+    "bytes": 59215,
+    "lines": 1148,
+    "selftest": ".ultramath/smy30sq63/m9/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"selftest\":\"sky_holo_v3\",\"ok\":true,\"total\":557,\"passed\":557,\"fails\":0,\"digest\":\"9b4e8bff4dc5b66d35adfee8508d82a317f089997babead396f927503341705b\",\"baselineDigest\":\"c5f6f20fd863220f86dd00b77024727e1e7668823069e358dd71de8ce6c7d09d\"}",
+    "selftest_json": {
+     "selftest": "sky_holo_v3",
+     "ok": true,
+     "total": 557,
+     "passed": 557,
+     "fails": 0,
+     "digest": "9b4e8bff4dc5b66d35adfee8508d82a317f089997babead396f927503341705b",
+     "baselineDigest": "c5f6f20fd863220f86dd00b77024727e1e7668823069e358dd71de8ce6c7d09d"
+    },
+    "exports": [
+     "SKY_HOLO_BUDGET",
+     "SKY_HOLO_LOW_POSES",
+     "SKY_HOLO_POSES",
+     "SKY_HOLO_PROGRAMS",
+     "createSkyHolo",
+     "default"
+    ],
+    "uniforms": [
+     "uDetail",
+     "uDusk",
+     "uFocal",
+     "uLat",
+     "uLevel",
+     "uLon",
+     "uNight",
+     "uPR",
+     "uShow",
+     "uShowPh",
+     "uShowProg",
+     "uShowT",
+     "uStorm",
+     "uTime"
+    ],
+    "markers_total": 7,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "gain": "uShow"
+    },
+    "runtime": {
+     "keys": [
+      "SKY_HOLO_BUDGET",
+      "SKY_HOLO_LOW_POSES",
+      "SKY_HOLO_POSES",
+      "SKY_HOLO_PROGRAMS",
+      "createSkyHolo",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "group",
+      "lowPoses",
+      "materials",
+      "poses",
+      "resize",
+      "setPixelRatio",
+      "setProgram",
+      "setQuality",
+      "setShow",
+      "show",
+      "tune",
+      "uniforms",
+      "update"
+     ],
+     "tune": {
+      "intensity": 1,
+      "low": 1
+     },
+     "counts": {
+      "holograms": 6,
+      "lowBodies": 2,
+      "draws": 6,
+      "activeDraws": 0,
+      "activeLow": 0,
+      "tris": 1954,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "trisLowRing": 256,
+      "trisBand": 192,
+      "verts": 1441,
+      "maxTris": 1954,
+      "maxDraws": 6,
+      "level": 0,
+      "lowLevel": 0,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 0,
+      "program": 0
+     },
+     "hasSetShow": true,
+     "poses": [
+      {
+       "key": "halo",
+       "name": "holo-ascension-halo",
+       "x": -300,
+       "y": 1080,
+       "z": -700,
+       "ry": 0
+      },
+      {
+       "key": "sphere",
+       "name": "holo-sphere",
+       "x": 80,
+       "y": 560,
+       "z": -330,
+       "ry": 0
+      },
+      {
+       "key": "banner",
+       "name": "holo-banner",
+       "x": -520,
+       "y": 520,
+       "z": 330,
+       "ry": 2.1362802149497213
+      },
+      {
+       "key": "rune",
+       "name": "holo-rune",
+       "x": 170,
+       "y": 380,
+       "z": 520,
+       "ry": 0
+      },
+      {
+       "key": "lowring",
+       "name": "holo-lowring",
+       "x": 0,
+       "y": 190,
+       "z": 0,
+       "ry": 0
+      },
+      {
+       "key": "band",
+       "name": "holo-band",
+       "x": 0,
+       "y": 290,
+       "z": 0,
+       "ry": 0
+      }
+     ]
+    }
+   },
+   "warnings": []
+  },
+  {
+   "member": "m10",
+   "file": "megacity.js",
+   "path": ".ultramath/smy30sq63/m10/out/megacity.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m10/out/megacity.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m10/out/selftest.mjs) SELFTEST OK — 269 passed, 0 failed"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: AD_ANCHOR_TOPS,CULL,DEFAULT_PLAN,HOST_ANCHORS,MEGACITY_ASSETS,R7_OCCUPANCY,R8_NOMINAL,SHOW_ANCHORS,SHOW_ASSET,SHOW_MOUNT_TABLE,SHOW_NODE_NAMES,SKY_CROWN_ANCHORS,SKY_CROWN_ASSET,SKY_CROWN_MOUNT_TABLE,SKY_CROWN_NODE_NAMES,computeCrownMounts,computeRound8Layout,computeShowMounts,createMegacity,faceCentre,r8Occupancy"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (0 required, 0 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "11 contract markers present"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (43 GLSL literals)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: AD_ANCHOR_TOPS,CULL,DEFAULT_PLAN,HOST_ANCHORS,MEGACITY_ASSETS,R7_OCCUPANCY,R8_NOMINAL,SHOW_ANCHORS,SHOW_ASSET,SHOW_MOUNT_TABLE,SHOW_NODE_NAMES,SKY_CROWN_ANCHORS,SKY_CROWN_ASSET,SKY_CROWN_"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "layoutHash=f886802a ok; exports=['SKY_CROWN_ANCHORS', 'SKY_CROWN_ASSET', 'SKY_CROWN_MOUNT_TABLE', 'SKY_CROWN_NODE_NAMES']; assets crown=True show=True; showMounts=27 crown=0 byBase={\"beam_pod\": 18, \"holo_lens\": 2, \"laser_mast\": 6, \"ring_emitter\": 1}; crownMounts=14 byNode={\"cloud_lens\": 2, \"holo_ribbon\": 6, \"sky_fan\": 6}; computeShowMounts crown=0"
+    },
+    "probe_hi": {
+     "pass_": true,
+     "detail": "hi megacity 65 draws (<=80) / 536969 tris (<=540000) + FX 20/18836 -> total 555805 tris (<=590000); FX=[weather 4/5786; sky 1; wet_ground 1/4608; thunder 3/1664; neon_life 4/2768; sky_holo 6/1954; show_beams 1/2056]"
+    },
+    "probe_std": {
+     "pass_": true,
+     "detail": "std megacity 56 draws / 439671 tris + FX 20/17214 -> total 76 draws (<=95) / 456885 tris (<=470000); FX=[weather 4/4164; sky 1; wet_ground 1/4608; thunder 3/1664; neon_life 4/2768; sky_holo 6/1954; show_beams 1/2056]"
+    },
+    "probe_stats": {
+     "pass_": true,
+     "detail": "instances=140 anchors=90 showMounts=41/41 crown=14/41 stats.crown={\"ok\": true, \"placed\": 14, \"expected\": 14, \"byNode\": {\"sky_fan\": 6, \"cloud_lens\": 2, \"holo_ribbon\": 6}, \"tris\": 30682} materialGroups={\"cyan\": 1, \"magenta\": 1, \"amber\": 1, \"white\": 1, \"red\": 1, \"windows\": 16, \"ads\": 4}"
+    }
+   },
+   "info": {
+    "sha256": "16ff96fdffd3284a3b5b458f679ff3fa98ecbcd59074717c04651365ffdcda13",
+    "bytes": 122409,
+    "lines": 2248,
+    "selftest": ".ultramath/smy30sq63/m10/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "SELFTEST OK — 269 passed, 0 failed",
+    "exports": [
+     "AD_ANCHOR_TOPS",
+     "CULL",
+     "DEFAULT_PLAN",
+     "HOST_ANCHORS",
+     "MEGACITY_ASSETS",
+     "R7_OCCUPANCY",
+     "R8_NOMINAL",
+     "SHOW_ANCHORS",
+     "SHOW_ASSET",
+     "SHOW_MOUNT_TABLE",
+     "SHOW_NODE_NAMES",
+     "SKY_CROWN_ANCHORS",
+     "SKY_CROWN_ASSET",
+     "SKY_CROWN_MOUNT_TABLE",
+     "SKY_CROWN_NODE_NAMES",
+     "computeCrownMounts",
+     "computeRound8Layout",
+     "computeShowMounts",
+     "createMegacity",
+     "faceCentre",
+     "r8Occupancy"
+    ],
+    "uniforms": [],
+    "markers_total": 11,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three",
+     "./assets.js"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "crown": "crown"
+    },
+    "runtime": {
+     "keys": [
+      "AD_ANCHOR_TOPS",
+      "CULL",
+      "DEFAULT_PLAN",
+      "HOST_ANCHORS",
+      "MEGACITY_ASSETS",
+      "R7_OCCUPANCY",
+      "R8_NOMINAL",
+      "SHOW_ANCHORS",
+      "SHOW_ASSET",
+      "SHOW_MOUNT_TABLE",
+      "SHOW_NODE_NAMES",
+      "SKY_CROWN_ANCHORS",
+      "SKY_CROWN_ASSET",
+      "SKY_CROWN_MOUNT_TABLE",
+      "SKY_CROWN_NODE_NAMES",
+      "computeCrownMounts",
+      "computeRound8Layout",
+      "computeShowMounts",
+      "createMegacity",
+      "faceCentre",
+      "r8Occupancy"
+     ],
+     "layoutHash": "f886802a11e176c86b1bdb72dfdf746822d662594e0bda3d5e7feccd13523c82",
+     "layoutLens": {
+      "rimwall": 6,
+      "rimwallDropped": 6,
+      "skyring": 18,
+      "megablocks": 10,
+      "megablocksSkipped": 2,
+      "flagship": 4,
+      "droppedSkyline": 5,
+      "occupancy": 59,
+      "monuments": 4
+     },
+     "assets": [
+      "mega_spire",
+      "mega_arcology_a",
+      "mega_arcology_b",
+      "mega_skyline",
+      "mega_maglev",
+      "mega_holo_ads",
+      "mega_airships",
+      "mega_gate",
+      "mega_refinery",
+      "mega_rimwall",
+      "mega_skyring",
+      "mega_pyramid",
+      "mega_stadium",
+      "mega_megablocks",
+      "mega_holotower",
+      "mega_flagship",
+      "mega_arch",
+      "mega_show_arrays",
+      "mega_sky_crown"
+     ],
+     "showMountCount": 27,
+     "showMountCrownCount": 0,
+     "showMountByNode": {
+      "beam_pod": 18,
+      "ring_emitter": 1,
+      "holo_lens": 2,
+      "laser_mast": 6
+     },
+     "showMountByNodeBase": {
+      "beam_pod": 18,
+      "ring_emitter": 1,
+      "holo_lens": 2,
+      "laser_mast": 6
+     },
+     "crownMountCount": 14,
+     "crownByNode": {
+      "sky_fan": 6,
+      "cloud_lens": 2,
+      "holo_ribbon": 6
+     },
+     "crownByHostNode": {
+      "arch/cloud_lens": {
+       "n": 1,
+       "y": [
+        526.75,
+        526.75
+       ],
+       "x": [
+        -155.29,
+        -155.29
+       ],
+       "z": [
+        -579.56,
+        -579.56
+       ]
+      },
+      "arch/sky_fan": {
+       "n": 2,
+       "y": [
+        470.99,
+        470.99
+       ],
+       "x": [
+        -382.48,
+        71.89
+       ],
+       "z": [
+        -640.43,
+        -518.68
+       ]
+      },
+      "pyramid/sky_fan": {
+       "n": 4,
+       "y": [
+        810,
+        810
+       ],
+       "x": [
+        -130.79,
+        -91.48
+       ],
+       "z": [
+        610.62,
+        649.94
+       ]
+      },
+      "rimwall_03/holo_ribbon": {
+       "n": 1,
+       "y": [
+        176.9,
+        176.9
+       ],
+       "x": [
+        -183.05,
+        -183.05
+       ],
+       "z": [
+        374.39,
+        374.39
+       ]
+      },
+      "rimwall_04/holo_ribbon": {
+       "n": 1,
+       "y": [
+        184,
+        184
+       ],
+       "x": [
+        -235.53,
+        -235.53
+       ],
+       "z": [
+        342.9,
+        342.9
+       ]
+      },
+      "rimwall_05/holo_ribbon": {
+       "n": 1,
+       "y": [
+        176.9,
+        176.9
+       ],
+       "x": [
+        -415.75,
+        -415.75
+       ],
+       "z": [
+        28.67,
+        28.67
+       ]
+      },
+      "rimwall_08/holo_ribbon": {
+       "n": 1,
+       "y": [
+        184,
+        184
+       ],
+       "x": [
+        -179.19,
+        -179.19
+       ],
+       "z": [
+        -375.42,
+        -375.42
+       ]
+      },
+      "rimwall_09/holo_ribbon": {
+       "n": 1,
+       "y": [
+        176.9,
+        176.9
+       ],
+       "x": [
+        183.05,
+        183.05
+       ],
+       "z": [
+        -374.39,
+        -374.39
+       ]
+      },
+      "rimwall_10/holo_ribbon": {
+       "n": 1,
+       "y": [
+        184,
+        184
+       ],
+       "x": [
+        235.53,
+        235.53
+       ],
+       "z": [
+        -342.9,
+        -342.9
+       ]
+      },
+      "stadium/cloud_lens": {
+       "n": 1,
+       "y": [
+        323.3,
+        323.3
+       ],
+       "x": [
+        -536.94,
+        -536.94
+       ],
+       "z": [
+        -310,
+        -310
+       ]
+      }
+     },
+     "crownExports": [
+      "SKY_CROWN_ANCHORS",
+      "SKY_CROWN_ASSET",
+      "SKY_CROWN_MOUNT_TABLE",
+      "SKY_CROWN_NODE_NAMES"
+     ],
+     "hasCrownAsset": true,
+     "staged": true
+    }
+   },
+   "warnings": [
+    "computeShowMounts returns 27 mounts (crown 0); the factory showMounts superset (41 / 14 crown:true) is enforced by probe_stats"
+   ]
+  },
+  {
+   "member": "m11",
+   "file": "show_beams.js",
+   "path": ".ultramath/smy30sq63/m11/out/show_beams.js",
+   "found": true,
+   "pass_": true,
+   "checks": {
+    "exists": {
+     "pass_": true,
+     "detail": ".ultramath/smy30sq63/m11/out/show_beams.js"
+    },
+    "node_check": {
+     "pass_": true,
+     "detail": "node --check ok"
+    },
+    "selftest": {
+     "pass_": true,
+     "detail": "exit 0 (.ultramath/smy30sq63/m11/out/selftest.mjs) {\"tool\":\"selftest.mjs\",\"version\":1,\"ok\":true,\"checks\":217,\"passed\":217,\"failed\":0,\"counts\":{\"R9\":{\"beams\":20,\"cones\":14,\"fans\":6,\"curtains\":0,\"crown\":0,\"low\":18"
+    },
+    "exports": {
+     "pass_": true,
+     "detail": "exports: SHOW_BEAMS_BUDGET,SHOW_BEAMS_CROWN_LIFT,SHOW_BEAMS_DEFAULTS,SHOW_BEAMS_PALETTE,createShowBeams,default"
+    },
+    "uniforms": {
+     "pass_": true,
+     "detail": "all R9 uniform tokens present (0 required, 9 u* tokens)"
+    },
+    "contract": {
+     "pass_": true,
+     "detail": "13 contract markers present"
+    },
+    "deps": {
+     "pass_": true,
+     "detail": "imports: three"
+    },
+    "determinism": {
+     "pass_": true,
+     "detail": "no Math.random"
+    },
+    "essl": {
+     "pass_": true,
+     "detail": "ESSL 1.00 heuristic clean (11 GLSL literals)"
+    },
+    "runtime_exports": {
+     "pass_": true,
+     "detail": "import keys: SHOW_BEAMS_BUDGET,SHOW_BEAMS_CROWN_LIFT,SHOW_BEAMS_DEFAULTS,SHOW_BEAMS_PALETTE,createShowBeams,default"
+    },
+    "runtime_contract": {
+     "pass_": true,
+     "detail": "returnKeys=12 missing=[]; draws=1 tris=2056 beams=16; nightVis=True dayVis=False afterDay={\"activeDraws\": 0, \"beams\": 16, \"cones\": 4, \"crown\": 10, \"curtains\": 2, \"draws\": 1, \"fallback\": 0, \""
+    }
+   },
+   "info": {
+    "sha256": "03e934ea5db6b0b77f73d674bd6983ad1d1ff8fe7c73c593af528551ee7b1929",
+    "bytes": 47656,
+    "lines": 1071,
+    "selftest": ".ultramath/smy30sq63/m11/out/selftest.mjs",
+    "selftest_rc": 0,
+    "selftest_tail": "{\"tool\":\"selftest.mjs\",\"version\":1,\"ok\":true,\"checks\":217,\"passed\":217,\"failed\":0,\"counts\":{\"R9\":{\"beams\":20,\"cones\":14,\"fans\":6,\"curtains\":0,\"crown\":0,\"low\":18,\"hardware\":2,\"fallback\":0,\"draws\":1,\"activeDraws\":1,\"tris\":2736,\"verts\":1736,\"maxTris\":2736,\"maxDraws\":1,\"level\":1,\"show\":1,\"showPhase\":0.25,\"updates\":313},\"R10\":{\"beams\":20,\"cones\":8,\"fans\":10,\"curtains\":2,\"crown\":10,\"low\":10,\"hardware\":0",
+    "selftest_json": {
+     "tool": "selftest.mjs",
+     "version": 1,
+     "ok": true,
+     "checks": 217,
+     "passed": 217,
+     "failed": 0,
+     "counts": {
+      "R9": {
+       "beams": 20,
+       "cones": 14,
+       "fans": 6,
+       "curtains": 0,
+       "crown": 0,
+       "low": 18,
+       "hardware": 2,
+       "fallback": 0,
+       "draws": 1,
+       "activeDraws": 1,
+       "tris": 2736,
+       "verts": 1736,
+       "maxTris": 2736,
+       "maxDraws": 1,
+       "level": 1,
+       "show": 1,
+       "showPhase": 0.25,
+       "updates": 313
+      },
+      "R10": {
+       "beams": 20,
+       "cones": 8,
+       "fans": 10,
+       "curtains": 2,
+       "crown": 10,
+       "low": 10,
+       "hardware": 0,
+       "fallback": 0,
+       "draws": 1,
+       "activeDraws": 1,
+       "tris": 2632,
+       "verts": 1674,
+       "maxTris": 2632,
+       "maxDraws": 1,
+       "level": 1,
+       "show": 1,
+       "showPhase": 0.25,
+       "updates": 3
+      },
+      "fallback": {
+       "beams": 16,
+       "cones": 10,
+       "fans": 6,
+       "curtains": 0,
+       "crown": 0,
+       "low": 12,
+       "hardware": 4,
+       "fallback": 16,
+       "draws": 1,
+       "activeDraws": 0,
+       "tris": 2160,
+       "verts": 1372,
+       "maxTris": 2160,
+       "maxDraws": 1,
+       "level": 0,
+       "show": 0,
+       "showPhase": 0,
+       "updates": 0
+      }
+     },
+     "visibility": {
+      "R9": {
+       "start": [
+        "anchor_billboard_a_03_top",
+        "anchor_billboard_a_02_top",
+        "anchor_light_pylon_04_top"
+       ],
+       "hub": [
+        "anchor_billboard_c_00_top",
+        "anchor_billboard_a_01_top",
+        "anchor_billboard_a_02_top",
+        "anchor_light_pylon_01_top"
+       ],
+       "site_n": [
+        "anchor_light_pylon_07_top",
+        "anchor_light_pylon_09_top"
+       ],
+       "site_s": [
+        "anchor_billboard_c_00_top",
+        "anchor_light_pylon_01_top"
+       ],
+       "site_e": [
+        "anchor_light_pylon_11_top",
+        "anchor_light_pylon_10_top"
+       ],
+       "site_w": [
+        "anchor_light_pylon_04_top"
+       ],
+       "chase_start": [
+        "anchor_billboard_b_00_top",
+        "anchor_billboard_a_00_top",
+        "anchor_neon_arch_03_top",
+        "anchor_billboard_a_05_top",
+        "anchor_light_pylon_11_top",
+        "anchor_light_pylon_10_top",
+        "anchor_light_pylon_09_top"
+       ],
+       "chase_hub": [
+        "anchor_neon_arch_03_top",
+        "anchor_billboard_a_05_top",
+        "anchor_billboard_c_01_top",
+        "anchor_billboard_a_04_top",
+        "anchor_light_pylon_07_top",
+        "anchor_light_pylon_10_top",
+        "anchor_light_pylon_09_top"
+       ]
+      },
+      "R10": {
+       "start": [
+        "anchor_billboard_a_03_top",
+        "anchor_light_pylon_04_top"
+       ],
+       "hub": [
+        "anchor_billboard_c_00_top",
+        "anchor_light_pylon_01_top"
+       ],
+       "site_n": [
+        "anchor_light_pylon_07_top",
+        "anchor_light_pylon_09_top"
+       ],
+       "site_s": [
+        "anchor_billboard_c_00_top",
+        "anchor_light_pylon_01_top"
+       ],
+       "site_e": [
+        "anchor_light_pylon_11_top"
+       ],
+       "site_w": [
+        "anchor_light_pylon_04_top"
+       ],
+       "chase_start": [
+        "anchor_billboard_a_00_top",
+        "anchor_light_pylon_11_top",
+        "anchor_light_pylon_10_top",
+        "anchor_light_pylon_09_top"
+       ],
+       "chase_hub": [
+        "anchor_billboard_c_01_top",
+        "anchor_light_pylon_07_top",
+        "anchor_light_pylon_10_top",
+        "anchor_light_pylon_09_top"
+       ]
+      }
+     },
+     "glslang": "pass",
+     "generated_by": "node out/selftest.mjs"
+    },
+    "exports": [
+     "SHOW_BEAMS_BUDGET",
+     "SHOW_BEAMS_CROWN_LIFT",
+     "SHOW_BEAMS_DEFAULTS",
+     "SHOW_BEAMS_PALETTE",
+     "createShowBeams",
+     "default"
+    ],
+    "uniforms": [
+     "uHueMix",
+     "uIdle",
+     "uLevel",
+     "uNight",
+     "uShow",
+     "uShowGain",
+     "uShowPh",
+     "uStorm",
+     "uTime"
+    ],
+    "markers_total": 13,
+    "markers_missing": [],
+    "soft_missing": [],
+    "imports": [
+     "three"
+    ],
+    "math_random": 0,
+    "essl_hits": 0,
+    "evidence": {
+     "beams": "12"
+    },
+    "runtime": {
+     "keys": [
+      "SHOW_BEAMS_BUDGET",
+      "SHOW_BEAMS_CROWN_LIFT",
+      "SHOW_BEAMS_DEFAULTS",
+      "SHOW_BEAMS_PALETTE",
+      "createShowBeams",
+      "default"
+     ],
+     "returnKeys": [
+      "counts",
+      "dispose",
+      "group",
+      "materials",
+      "poses",
+      "probe",
+      "resize",
+      "setPixelRatio",
+      "setShow",
+      "tune",
+      "uniforms",
+      "update"
+     ],
+     "tune": {
+      "intensity": 1,
+      "idle": 0.2,
+      "showGain": 2.2,
+      "hueMix": 0.7,
+      "stormDim": 0.45
+     },
+     "counts": {
+      "beams": 16,
+      "cones": 4,
+      "fans": 10,
+      "curtains": 2,
+      "crown": 10,
+      "low": 4,
+      "hardware": 2,
+      "fallback": 0,
+      "draws": 1,
+      "activeDraws": 1,
+      "tris": 2056,
+      "verts": 1310,
+      "maxTris": 2056,
+      "maxDraws": 1,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "updates": 4
+     },
+     "groupIsObject3D": true,
+     "groupVisibleNight": true,
+     "groupVisibleDay": false,
+     "countsAfterDay": {
+      "beams": 16,
+      "cones": 4,
+      "fans": 10,
+      "curtains": 2,
+      "crown": 10,
+      "low": 4,
+      "hardware": 2,
+      "fallback": 0,
+      "draws": 1,
+      "activeDraws": 0,
+      "tris": 2056,
+      "verts": 1310,
+      "maxTris": 2056,
+      "maxDraws": 1,
+      "level": 0,
+      "show": 0.5,
+      "showPhase": 0.6,
+      "updates": 2
+     },
+     "runOk": true
+    }
+   },
+   "warnings": []
+  }
+ ],
+ "gates": [
+  {
+   "check": "m12 previews (>=6 png)",
+   "pass_": true,
+   "detail": "13 preview PNG(s) in .ultramath/smy30sq63/m12/previews: kit_cloud_lens_front.png, kit_cloud_lens_night.png, kit_cloud_lens_threeq.png, kit_holo_ribbon_front.png, kit_holo_ribbon_night.png, kit_holo_ribbon_threeq.png, kit_lineup_day.png, kit_lineup_night.png"
+  },
+  {
+   "check": "m13 shot10 tool",
+   "pass_": true,
+   "detail": "shot10.mjs node --check ok; SHOT-TOOL10.md 22237 B"
+  },
+  {
+   "check": "m13 baseline previews (14 png+json 1280x720)",
+   "pass_": true,
+   "detail": "14/14 base10 png+json present, 1280x720"
+  },
+  {
+   "check": "m13 base10 stats+manifest",
+   "pass_": true,
+   "detail": "base10_stats.json + base10_manifest.json ok (58644 B stats)"
+  },
+  {
+   "check": "m14 TUNING-R10.md",
+   "pass_": true,
+   "detail": "27310 bytes, 363 lines, 推荐=True R10=True"
+  },
+  {
+   "check": "m16 scripts",
+   "pass_": true,
+   "detail": "static_scan ok; qa10 ok"
+  },
+  {
+   "check": "m16 static_scan_r9 (404=0)",
+   "pass_": true,
+   "detail": "404-like counters=[0, 0, 0] ok=True -> 0 missing"
+  },
+  {
+   "check": "m16 qa_r10_base",
+   "pass_": true,
+   "detail": "baseline R9 tree: shots=7 (night_start,night_hub,day_start,dusk_start,bolt_start,show_hub,storm_start), pass=100 fail=0 skip=7 warn=0, pageErrors=0 consoleErrors=0"
+  },
+  {
+   "check": "m16 QA report+previews",
+   "pass_": true,
+   "detail": "7 r9base png, QA-REPORT-R10.md 15538 B"
+  }
+ ],
+ "summary": {
+  "glb_pass": 1,
+  "glb_total": 1,
+  "js_pass": 11,
+  "js_total": 11,
+  "gates_pass": 9,
+  "gates_total": 9,
+  "pass_": 21,
+  "fail": 0,
+  "ok": true
+ }
+}

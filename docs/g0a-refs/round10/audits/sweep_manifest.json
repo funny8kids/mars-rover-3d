@@ -1,0 +1,771 @@
+{
+ "tool": "m14/sweep_manifest",
+ "version": 1,
+ "tree": "HEAD faf9383 (R9)",
+ "budget_max_shots": 22,
+ "count": 22,
+ "excluding_control": 21,
+ "shots": [
+  {
+   "name": "diag_nosky",
+   "view": "start",
+   "storm": false,
+   "tag": "diag",
+   "cfg": {},
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/diag_nosky.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/diag_nosky.json",
+   "bytes": 943153,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "skyVisible": false,
+      "clear": "2b2f54"
+     }
+    }
+   ]
+  },
+  {
+   "name": "final_hub",
+   "view": "hub",
+   "storm": false,
+   "tag": "final",
+   "cfg": {
+    "exposure_mul": 0.44,
+    "glowW": 0.7,
+    "wetWetness": 0.46,
+    "wetRefl": 1.6,
+    "keyB": 0.8,
+    "hemiB": 0.86,
+    "fillCyan": 0.6,
+    "fillMag": 1.3,
+    "postSplit": 0.55,
+    "stormLiftM1": 1.45
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/final_hub.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/final_hub.json",
+   "bytes": 924208,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 0.88,
+      "uGlowW": 0.7,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.46,
+       1.6,
+       0.3
+      ],
+      "splitS": 0.55,
+      "wrap": true,
+      "C": {
+       "keyB": 0.8,
+       "hemiB": 0.86,
+       "fillCyan": 0.6,
+       "fillMag": 1.3,
+       "stormLiftM1": 1.45
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "final_site_e",
+   "view": "site_e",
+   "storm": false,
+   "tag": "final",
+   "cfg": {
+    "exposure_mul": 0.44,
+    "glowW": 0.7,
+    "wetWetness": 0.46,
+    "wetRefl": 1.6,
+    "keyB": 0.8,
+    "hemiB": 0.86,
+    "fillCyan": 0.6,
+    "fillMag": 1.3,
+    "postSplit": 0.55,
+    "stormLiftM1": 1.45
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/final_site_e.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/final_site_e.json",
+   "bytes": 801054,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 0.88,
+      "uGlowW": 0.7,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.46,
+       1.6,
+       0.3
+      ],
+      "splitS": 0.55,
+      "wrap": true,
+      "C": {
+       "keyB": 0.8,
+       "hemiB": 0.86,
+       "fillCyan": 0.6,
+       "fillMag": 1.3,
+       "stormLiftM1": 1.45
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "final_start",
+   "view": "start",
+   "storm": false,
+   "tag": "final",
+   "cfg": {
+    "exposure_mul": 0.44,
+    "glowW": 0.7,
+    "wetWetness": 0.46,
+    "wetRefl": 1.6,
+    "keyB": 0.8,
+    "hemiB": 0.86,
+    "fillCyan": 0.6,
+    "fillMag": 1.3,
+    "postSplit": 0.55,
+    "stormLiftM1": 1.45
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/final_start.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/final_start.json",
+   "bytes": 918332,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 0.88,
+      "uGlowW": 0.7,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.46,
+       1.6,
+       0.3
+      ],
+      "splitS": 0.55,
+      "wrap": true,
+      "C": {
+       "keyB": 0.8,
+       "hemiB": 0.86,
+       "fillCyan": 0.6,
+       "fillMag": 1.3,
+       "stormLiftM1": 1.45
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "final_storm",
+   "view": "start",
+   "storm": true,
+   "tag": "final",
+   "cfg": {
+    "exposure_mul": 0.44,
+    "glowW": 0.7,
+    "wetWetness": 0.46,
+    "wetRefl": 1.6,
+    "keyB": 0.8,
+    "hemiB": 0.86,
+    "fillCyan": 0.6,
+    "fillMag": 1.3,
+    "postSplit": 0.55,
+    "stormLiftM1": 1.45
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/final_storm.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/final_storm.json",
+   "bytes": 665348,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 0.88,
+      "uGlowW": 0.7,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.46,
+       1.6,
+       0.3
+      ],
+      "splitS": 0.55,
+      "wrap": true,
+      "C": {
+       "keyB": 0.8,
+       "hemiB": 0.86,
+       "fillCyan": 0.6,
+       "fillMag": 1.3,
+       "stormLiftM1": 1.45
+      }
+     }
+    },
+    {
+     "ok": true,
+     "value": {
+      "phase": "front",
+      "intensity": 1,
+      "speed": 23,
+      "gust": 0,
+      "dustLoad": 0,
+      "windX": 1,
+      "windZ": -4.516403731261318e-16,
+      "edge": 61.80717979207553,
+      "trail": -198.19282020792446,
+      "scheduled": true,
+      "pendingLead": 0,
+      "clearIn": 49.86817525569731
+     }
+    }
+   ]
+  },
+  {
+   "name": "h_glow070",
+   "view": "hub",
+   "storm": false,
+   "tag": "glow",
+   "cfg": {
+    "glowW": 0.7
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/h_glow070.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/h_glow070.json",
+   "bytes": 955810,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.7,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_base",
+   "view": "start",
+   "storm": false,
+   "tag": "control",
+   "cfg": {},
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_base.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_base.json",
+   "bytes": 945113,
+   "evals": []
+  },
+  {
+   "name": "s_exp044",
+   "view": "start",
+   "storm": false,
+   "tag": "exposure",
+   "cfg": {
+    "exposure_mul": 0.44
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_exp044.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_exp044.json",
+   "bytes": 918231,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 0.88,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_exp054",
+   "view": "start",
+   "storm": false,
+   "tag": "exposure",
+   "cfg": {
+    "exposure_mul": 0.54
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_exp054.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_exp054.json",
+   "bytes": 958999,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1.08,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_fillRatio",
+   "view": "start",
+   "storm": false,
+   "tag": "fillRatio",
+   "cfg": {
+    "fillCyan": 0.6,
+    "fillMag": 1.3
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_fillRatio.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_fillRatio.json",
+   "bytes": 939746,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": true,
+      "C": {
+       "fillCyan": 0.6,
+       "fillMag": 1.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_fogC065",
+   "view": "start",
+   "storm": false,
+   "tag": "fogColor",
+   "cfg": {
+    "fogColorMul": 0.65
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_fogC065.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_fogC065.json",
+   "bytes": 943360,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.65,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_fogS090",
+   "view": "start",
+   "storm": false,
+   "tag": "fogScale",
+   "cfg": {
+    "fogScale": 0.9
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_fogS090.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_fogS090.json",
+   "bytes": 945881,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.9,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_fogS110",
+   "view": "start",
+   "storm": false,
+   "tag": "fogScale",
+   "cfg": {
+    "fogScale": 1.1
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_fogS110.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_fogS110.json",
+   "bytes": 939965,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 1.1,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_glow070",
+   "view": "start",
+   "storm": false,
+   "tag": "glow",
+   "cfg": {
+    "glowW": 0.7
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_glow070.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_glow070.json",
+   "bytes": 945097,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.7,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_glow100",
+   "view": "start",
+   "storm": false,
+   "tag": "glow",
+   "cfg": {
+    "glowW": 1.0
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_glow100.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_glow100.json",
+   "bytes": 947102,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 1,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_postS035",
+   "view": "start",
+   "storm": false,
+   "tag": "postSplit",
+   "cfg": {
+    "postSplit": 0.35
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_postS035.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_postS035.json",
+   "bytes": 936025,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": 0.35,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_postS060",
+   "view": "start",
+   "storm": false,
+   "tag": "postSplit",
+   "cfg": {
+    "postSplit": 0.6
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_postS060.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_postS060.json",
+   "bytes": 941666,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": 0.6,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_warm1",
+   "view": "start",
+   "storm": false,
+   "tag": "warmKey",
+   "cfg": {
+    "keyB": 0.78,
+    "hemiB": 0.85
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_warm1.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_warm1.json",
+   "bytes": 939923,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": true,
+      "C": {
+       "keyB": 0.78,
+       "hemiB": 0.85
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_warm2",
+   "view": "start",
+   "storm": false,
+   "tag": "warmKey",
+   "cfg": {
+    "keyB": 0.6,
+    "hemiB": 0.72
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_warm2.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_warm2.json",
+   "bytes": 937125,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": true,
+      "C": {
+       "keyB": 0.6,
+       "hemiB": 0.72
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_wet020",
+   "view": "start",
+   "storm": false,
+   "tag": "wet",
+   "cfg": {
+    "wetWetness": 0.2
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_wet020.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_wet020.json",
+   "bytes": 943868,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.2,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "s_wetRefl19",
+   "view": "start",
+   "storm": false,
+   "tag": "wet",
+   "cfg": {
+    "wetRefl": 1.9
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_wetRefl19.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/s_wetRefl19.json",
+   "bytes": 946308,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.9,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": false,
+      "C": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "storm_lift080",
+   "view": "start",
+   "storm": true,
+   "tag": "storm",
+   "cfg": {
+    "stormLift": 0.8
+   },
+   "png": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/storm_lift080.png",
+   "json": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m14/previews/storm_lift080.json",
+   "bytes": 692950,
+   "evals": [
+    {
+     "ok": true,
+     "value": {
+      "uExposure": 1,
+      "uGlowW": 0.85,
+      "fogScale": 0.977,
+      "fogColorMul": 0.85,
+      "wet": [
+       0.4,
+       1.25,
+       0.3
+      ],
+      "splitS": null,
+      "wrap": true,
+      "C": {
+       "stormLift": 0.8
+      }
+     }
+    },
+    {
+     "ok": true,
+     "value": {
+      "phase": "front",
+      "intensity": 1,
+      "speed": 23,
+      "gust": 0,
+      "dustLoad": 0,
+      "windX": 1,
+      "windZ": 0,
+      "edge": 61.807179802603784,
+      "trail": -198.1928201973962,
+      "scheduled": true,
+      "pendingLead": 0,
+      "clearIn": 49.86817525480603
+     }
+    }
+   ]
+  }
+ ],
+ "tool_copy": "scripts/shot9.mjs (sha256 of .ultramath/smy2mscs2/m13/scripts/shot9.mjs; unmodified)",
+ "stats": "scripts/stats.py (copy of m13)",
+ "final_cfg": "scripts/final_cfg.json"
+}

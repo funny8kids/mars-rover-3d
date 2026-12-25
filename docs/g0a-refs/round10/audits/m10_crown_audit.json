@@ -1,0 +1,505 @@
+{
+ "asset": "mega_sky_crown",
+ "mounts": 14,
+ "rows": [
+  {
+   "name": "crown_pyramid_fan_0",
+   "node": "sky_fan",
+   "host": "pyramid",
+   "hostNode": "pyramid_assembly",
+   "hostLocal": {
+    "lx": 16.97,
+    "ly": 810,
+    "lz": 16.97,
+    "lryDeg": 45
+   },
+   "scale": 0.95,
+   "baseBottomHostLocal": 808.48,
+   "supportMax": 808.8,
+   "supportMin": 781.35,
+   "embed": 0.32,
+   "supportFrac": 0.18,
+   "rays": 49,
+   "miss": 0,
+   "feet": [
+    {
+     "cx": 16.97,
+     "cz": 16.97,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 808.8,
+     "supportMin": 781.35
+    }
+   ],
+   "verdict": "TOUCH",
+   "note": "sky_fan 6.7 m hub at r=24 bridges the pyramid merlon rings (808.8-811.7) over the 791 terrace: 18-31% footprint support, same cross-beam seat as the R9 beam_pod plinths. Lowering ly to 809.2 deepens the embed to >=1.1 m."
+  },
+  {
+   "name": "crown_pyramid_fan_1",
+   "node": "sky_fan",
+   "host": "pyramid",
+   "hostNode": "pyramid_assembly",
+   "hostLocal": {
+    "lx": -16.97,
+    "ly": 810,
+    "lz": 16.97,
+    "lryDeg": -45
+   },
+   "scale": 1,
+   "baseBottomHostLocal": 808.4,
+   "supportMax": 808.8,
+   "supportMin": 784.93,
+   "embed": 0.4,
+   "supportFrac": 0.27,
+   "rays": 49,
+   "miss": 0,
+   "feet": [
+    {
+     "cx": -16.97,
+     "cz": 16.97,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 808.8,
+     "supportMin": 784.93
+    }
+   ],
+   "verdict": "TOUCH",
+   "note": "sky_fan 6.7 m hub at r=24 bridges the pyramid merlon rings (808.8-811.7) over the 791 terrace: 18-31% footprint support, same cross-beam seat as the R9 beam_pod plinths. Lowering ly to 809.2 deepens the embed to >=1.1 m."
+  },
+  {
+   "name": "crown_pyramid_fan_2",
+   "node": "sky_fan",
+   "host": "pyramid",
+   "hostNode": "pyramid_assembly",
+   "hostLocal": {
+    "lx": -16.97,
+    "ly": 810,
+    "lz": -16.97,
+    "lryDeg": -135
+   },
+   "scale": 0.95,
+   "baseBottomHostLocal": 808.48,
+   "supportMax": 809.72,
+   "supportMin": 781.35,
+   "embed": 1.24,
+   "supportFrac": 0.18,
+   "rays": 49,
+   "miss": 0,
+   "feet": [
+    {
+     "cx": -16.97,
+     "cz": -16.97,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 809.72,
+     "supportMin": 781.35
+    }
+   ],
+   "verdict": "CROSS-BEAM",
+   "note": "sky_fan 6.7 m hub at r=24 bridges the pyramid merlon rings (808.8-811.7) over the 791 terrace: 18-31% footprint support, same cross-beam seat as the R9 beam_pod plinths. Lowering ly to 809.2 deepens the embed to >=1.1 m."
+  },
+  {
+   "name": "crown_pyramid_fan_3",
+   "node": "sky_fan",
+   "host": "pyramid",
+   "hostNode": "pyramid_assembly",
+   "hostLocal": {
+    "lx": 16.97,
+    "ly": 810,
+    "lz": -16.97,
+    "lryDeg": -225
+   },
+   "scale": 1.05,
+   "baseBottomHostLocal": 808.32,
+   "supportMax": 810.27,
+   "supportMin": 783.91,
+   "embed": 1.95,
+   "supportFrac": 0.31,
+   "rays": 49,
+   "miss": 0,
+   "feet": [
+    {
+     "cx": 16.97,
+     "cz": -16.97,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 810.27,
+     "supportMin": 783.91
+    }
+   ],
+   "verdict": "SEATED",
+   "note": "sky_fan 6.7 m hub at r=24 bridges the pyramid merlon rings (808.8-811.7) over the 791 terrace: 18-31% footprint support, same cross-beam seat as the R9 beam_pod plinths. Lowering ly to 809.2 deepens the embed to >=1.1 m."
+  },
+  {
+   "name": "crown_arch_fan_e",
+   "node": "sky_fan",
+   "host": "arch",
+   "hostNode": "arch_assembly",
+   "hostLocal": {
+    "lx": 240,
+    "ly": 480.6,
+    "lz": 0,
+    "lryDeg": 90
+   },
+   "scale": 0.95,
+   "baseBottomHostLocal": 479.08,
+   "supportMax": 510.3,
+   "supportMin": 460,
+   "embed": 31.22,
+   "supportFrac": 0.76,
+   "rays": 49,
+   "miss": 0,
+   "feet": [
+    {
+     "cx": 240,
+     "cz": 0,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 510.3,
+     "supportMin": 460
+    }
+   ],
+   "verdict": "SEATED"
+  },
+  {
+   "name": "crown_arch_fan_w",
+   "node": "sky_fan",
+   "host": "arch",
+   "hostNode": "arch_assembly",
+   "hostLocal": {
+    "lx": -240,
+    "ly": 480.6,
+    "lz": 0,
+    "lryDeg": -90
+   },
+   "scale": 1,
+   "baseBottomHostLocal": 479,
+   "supportMax": 510.3,
+   "supportMin": 460,
+   "embed": 31.3,
+   "supportFrac": 0.59,
+   "rays": 49,
+   "miss": 0,
+   "feet": [
+    {
+     "cx": -240,
+     "cz": 0,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 510.3,
+     "supportMin": 460
+    }
+   ],
+   "verdict": "SEATED"
+  },
+  {
+   "name": "crown_arch_lens",
+   "node": "cloud_lens",
+   "host": "arch",
+   "hostNode": "arch_assembly",
+   "hostLocal": {
+    "lx": 0,
+    "ly": 537.5,
+    "lz": 0,
+    "lryDeg": 0
+   },
+   "scale": 1,
+   "baseBottomHostLocal": 535.5,
+   "supportMax": 627.6,
+   "supportMin": 527.3,
+   "embed": 92.1,
+   "supportFrac": 0.92,
+   "rays": 49,
+   "miss": 0,
+   "feet": [
+    {
+     "cx": 0,
+     "cz": 0,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 627.6,
+     "supportMin": 527.3
+    }
+   ],
+   "verdict": "SEATED"
+  },
+  {
+   "name": "crown_stadium_lens",
+   "node": "cloud_lens",
+   "host": "stadium",
+   "hostNode": "stadium_assembly",
+   "hostLocal": {
+    "lx": 0,
+    "ly": 323.3,
+    "lz": 0,
+    "lryDeg": 0
+   },
+   "scale": 0.95,
+   "baseBottomHostLocal": 321.4,
+   "supportMax": 323.3,
+   "supportMin": 292.02,
+   "embed": 1.9,
+   "supportFrac": 0.02,
+   "rays": 49,
+   "miss": 0,
+   "feet": [
+    {
+     "cx": 0,
+     "cz": 0,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 323.3,
+     "supportMin": 292.02
+    }
+   ],
+   "verdict": "CROSS-BEAM",
+   "note": "cloud_lens sits on the hub apex y=323.3 (WP): 14x14 base bottom 321.4 touches the apex, the dome at r=7 is ~292 -> 2% footprint support, same deliberate hub/halo seat as the R9 stadium ring_emitter."
+  },
+  {
+   "name": "crown_rimwall_04_ribbon",
+   "node": "holo_ribbon",
+   "host": "rimwall_04",
+   "hostNode": "rimwall_a",
+   "hostLocal": {
+    "lx": -76,
+    "ly": 184,
+    "lz": 16,
+    "lryDeg": 0
+   },
+   "scale": 0.95,
+   "baseBottomHostLocal": 182.29,
+   "supportMax": 52.6,
+   "supportMin": 48.4,
+   "embed": -129.69,
+   "supportFrac": 0,
+   "rays": 49,
+   "miss": 49,
+   "feet": [
+    {
+     "cx": -124.45,
+     "cz": 16,
+     "hit": 0,
+     "miss": 49,
+     "supportMax": null,
+     "supportMin": null
+    },
+    {
+     "cx": -27.55,
+     "cz": 16,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 52.6,
+     "supportMin": 48.4
+    }
+   ],
+   "verdict": "FLOATING",
+   "note": "m12 holo_ribbon is a 108 m twin-mast span (mast bases at node-local x=+/-51); the WP anchor (a:-76,184 / b:+80,176.9) is a single rimwall tower top, so both mast feet hang over the 52 m parapet (aerial holo band at tower-crown height). Wall-top seat alternative: set this row ly=53.2 (base bottom 53.2-1.8*scale lands on the 52 m parapet, embed ~1 m)."
+  },
+  {
+   "name": "crown_rimwall_08_ribbon",
+   "node": "holo_ribbon",
+   "host": "rimwall_08",
+   "hostNode": "rimwall_a",
+   "hostLocal": {
+    "lx": -76,
+    "ly": 184,
+    "lz": 16,
+    "lryDeg": 0
+   },
+   "scale": 1,
+   "baseBottomHostLocal": 182.2,
+   "supportMax": 52.6,
+   "supportMin": 48.4,
+   "embed": -129.6,
+   "supportFrac": 0,
+   "rays": 49,
+   "miss": 49,
+   "feet": [
+    {
+     "cx": -127,
+     "cz": 16,
+     "hit": 0,
+     "miss": 49,
+     "supportMax": null,
+     "supportMin": null
+    },
+    {
+     "cx": -25,
+     "cz": 16,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 52.6,
+     "supportMin": 48.4
+    }
+   ],
+   "verdict": "FLOATING",
+   "note": "m12 holo_ribbon is a 108 m twin-mast span (mast bases at node-local x=+/-51); the WP anchor (a:-76,184 / b:+80,176.9) is a single rimwall tower top, so both mast feet hang over the 52 m parapet (aerial holo band at tower-crown height). Wall-top seat alternative: set this row ly=53.2 (base bottom 53.2-1.8*scale lands on the 52 m parapet, embed ~1 m)."
+  },
+  {
+   "name": "crown_rimwall_10_ribbon",
+   "node": "holo_ribbon",
+   "host": "rimwall_10",
+   "hostNode": "rimwall_a",
+   "hostLocal": {
+    "lx": -76,
+    "ly": 184,
+    "lz": 16,
+    "lryDeg": 0
+   },
+   "scale": 1.05,
+   "baseBottomHostLocal": 182.11,
+   "supportMax": 52.6,
+   "supportMin": 48.4,
+   "embed": -129.51,
+   "supportFrac": 0,
+   "rays": 49,
+   "miss": 49,
+   "feet": [
+    {
+     "cx": -129.55,
+     "cz": 16,
+     "hit": 0,
+     "miss": 49,
+     "supportMax": null,
+     "supportMin": null
+    },
+    {
+     "cx": -22.45,
+     "cz": 16,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 52.6,
+     "supportMin": 48.4
+    }
+   ],
+   "verdict": "FLOATING",
+   "note": "m12 holo_ribbon is a 108 m twin-mast span (mast bases at node-local x=+/-51); the WP anchor (a:-76,184 / b:+80,176.9) is a single rimwall tower top, so both mast feet hang over the 52 m parapet (aerial holo band at tower-crown height). Wall-top seat alternative: set this row ly=53.2 (base bottom 53.2-1.8*scale lands on the 52 m parapet, embed ~1 m)."
+  },
+  {
+   "name": "crown_rimwall_03_ribbon",
+   "node": "holo_ribbon",
+   "host": "rimwall_03",
+   "hostNode": "rimwall_b",
+   "hostLocal": {
+    "lx": 80,
+    "ly": 176.9,
+    "lz": 16,
+    "lryDeg": 0
+   },
+   "scale": 0.95,
+   "baseBottomHostLocal": 175.19,
+   "supportMax": 51.9,
+   "supportMin": 48.4,
+   "embed": -123.29,
+   "supportFrac": 0,
+   "rays": 49,
+   "miss": 49,
+   "feet": [
+    {
+     "cx": 31.55,
+     "cz": 16,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 51.9,
+     "supportMin": 48.4
+    },
+    {
+     "cx": 128.45,
+     "cz": 16,
+     "hit": 0,
+     "miss": 49,
+     "supportMax": null,
+     "supportMin": null
+    }
+   ],
+   "verdict": "FLOATING",
+   "note": "m12 holo_ribbon is a 108 m twin-mast span (mast bases at node-local x=+/-51); the WP anchor (a:-76,184 / b:+80,176.9) is a single rimwall tower top, so both mast feet hang over the 52 m parapet (aerial holo band at tower-crown height). Wall-top seat alternative: set this row ly=53.2 (base bottom 53.2-1.8*scale lands on the 52 m parapet, embed ~1 m)."
+  },
+  {
+   "name": "crown_rimwall_05_ribbon",
+   "node": "holo_ribbon",
+   "host": "rimwall_05",
+   "hostNode": "rimwall_b",
+   "hostLocal": {
+    "lx": 80,
+    "ly": 176.9,
+    "lz": 16,
+    "lryDeg": 0
+   },
+   "scale": 1,
+   "baseBottomHostLocal": 175.1,
+   "supportMax": 51.9,
+   "supportMin": 48.4,
+   "embed": -123.2,
+   "supportFrac": 0,
+   "rays": 49,
+   "miss": 49,
+   "feet": [
+    {
+     "cx": 29,
+     "cz": 16,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 51.9,
+     "supportMin": 48.4
+    },
+    {
+     "cx": 131,
+     "cz": 16,
+     "hit": 0,
+     "miss": 49,
+     "supportMax": null,
+     "supportMin": null
+    }
+   ],
+   "verdict": "FLOATING",
+   "note": "m12 holo_ribbon is a 108 m twin-mast span (mast bases at node-local x=+/-51); the WP anchor (a:-76,184 / b:+80,176.9) is a single rimwall tower top, so both mast feet hang over the 52 m parapet (aerial holo band at tower-crown height). Wall-top seat alternative: set this row ly=53.2 (base bottom 53.2-1.8*scale lands on the 52 m parapet, embed ~1 m)."
+  },
+  {
+   "name": "crown_rimwall_09_ribbon",
+   "node": "holo_ribbon",
+   "host": "rimwall_09",
+   "hostNode": "rimwall_b",
+   "hostLocal": {
+    "lx": 80,
+    "ly": 176.9,
+    "lz": 16,
+    "lryDeg": 0
+   },
+   "scale": 1.05,
+   "baseBottomHostLocal": 175.01,
+   "supportMax": 51.9,
+   "supportMin": 48.4,
+   "embed": -123.11,
+   "supportFrac": 0,
+   "rays": 49,
+   "miss": 49,
+   "feet": [
+    {
+     "cx": 26.45,
+     "cz": 16,
+     "hit": 49,
+     "miss": 0,
+     "supportMax": 51.9,
+     "supportMin": 48.4
+    },
+    {
+     "cx": 133.55,
+     "cz": 16,
+     "hit": 0,
+     "miss": 49,
+     "supportMax": null,
+     "supportMin": null
+    }
+   ],
+   "verdict": "FLOATING",
+   "note": "m12 holo_ribbon is a 108 m twin-mast span (mast bases at node-local x=+/-51); the WP anchor (a:-76,184 / b:+80,176.9) is a single rimwall tower top, so both mast feet hang over the 52 m parapet (aerial holo band at tower-crown height). Wall-top seat alternative: set this row ly=53.2 (base bottom 53.2-1.8*scale lands on the 52 m parapet, embed ~1 m)."
+  }
+ ],
+ "verdicts": {
+  "TOUCH": 2,
+  "CROSS-BEAM": 2,
+  "SEATED": 4,
+  "FLOATING": 6
+ }
+}

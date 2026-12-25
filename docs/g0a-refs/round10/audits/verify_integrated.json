@@ -1,0 +1,353 @@
+{
+ "schema": "rsb.round10_verify/v1",
+ "mode": "integrated src=public/assets",
+ "repo": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo",
+ "integrated": true,
+ "baseline": {
+  "file": ".ultramath/smy30sq63/m15/out/baseline_r9_contract.json",
+  "loaded": true,
+  "sha256": "6865071982052d6648d1c072ea7697c22abab54ba5b2341ae466602d9b8e86d6"
+ },
+ "glb": {
+  "asset": "mega_sky_crown",
+  "member": "m12",
+  "pass_": true,
+  "found": true,
+  "path": "public/assets/mega_sky_crown.glb",
+  "info": {
+   "tris": 12724,
+   "verts": 17686,
+   "kb": 650.3046875,
+   "imgMB": 0.0,
+   "maxRes": 0,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "mega_glass",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_white",
+    "neon_red"
+   ],
+   "emissiveStrength": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    5,
+    5,
+    4.5,
+    4,
+    6
+   ],
+   "prims": 28,
+   "meshes": 3,
+   "extensionsUsed": [
+    "KHR_materials_emissive_strength"
+   ],
+   "mats": 10,
+   "images": 0,
+   "nodeCount": 3,
+   "nodeTris": {
+    "cloud_lens": 5196,
+    "holo_ribbon": 3376,
+    "sky_fan": 4152
+   },
+   "sha256": "e7d0560296b30fed4e69722f4552bcf03e7264cfeb29f3dfa4c0c4a07cc5d186",
+   "bytes": 665912,
+   "budget_line": "mega_sky_crown        prop_kit        12724   25000    650    0.0     0   10  PASS",
+   "brief": {
+    "sky_fan:bbox": {
+     "ok": true,
+     "detail": "Ø 67.6 x 67.0 (48-64) height 19.0 baseY -1.6 ctr(-0.1,0.0)"
+    },
+    "sky_fan:tris<=4200": {
+     "ok": true,
+     "detail": "4152 tris"
+    },
+    "cloud_lens:bbox": {
+     "ok": true,
+     "detail": "H 143.5 (120-150 tower) dish Ø 27.3 x 22.6 (24-32) baseY -2.0 ctr(0.0,1.9)"
+    },
+    "cloud_lens:tris<=5800": {
+     "ok": true,
+     "detail": "5196 tris"
+    },
+    "holo_ribbon:bbox": {
+     "ok": true,
+     "detail": "L 108.1 (90-120) W 6.1 H 35.7 baseY -1.8 ctr(0.0,0.0)"
+    },
+    "holo_ribbon:tris<=3800": {
+     "ok": true,
+     "detail": "3376 tris"
+    },
+    "kit:tris<=14000": {
+     "ok": true,
+     "detail": "12724 tris"
+    },
+    "kit:nodes3": {
+     "ok": true,
+     "detail": "mesh nodes present: sky_fan, cloud_lens, holo_ribbon"
+    }
+   },
+   "bbox": {
+    "cloud_lens": [
+     -13.66,
+     -2.0,
+     -9.34,
+     13.66,
+     141.53,
+     13.23
+    ],
+    "holo_ribbon": [
+     -54.05,
+     -1.8,
+     -3.05,
+     54.05,
+     33.85,
+     3.05
+    ],
+    "sky_fan": [
+     -33.88,
+     -1.6,
+     -33.48,
+     33.73,
+     17.45,
+     33.56
+    ]
+   },
+   "three_bbox": {
+    "min": [
+     0,
+     -2,
+     -33.47829818725586
+    ],
+    "max": [
+     211.02213668823242,
+     141.5301971435547,
+     33.56401062011719
+    ]
+   },
+   "three_tris": 12724,
+   "nodes_closed": 3,
+   "nodes_total": 3,
+   "sheet_forecast": [
+    "mega_dark",
+    "mega_hull",
+    "mega_steel",
+    "mega_trim"
+   ],
+   "boundary_edges_total": 0,
+   "audit": {
+    "file": "docs/g0a-refs/round10/audits/m12_audit_mega_sky_crown.json",
+    "inv": 0,
+    "nm": 0,
+    "deg": 0,
+    "bnd": 0,
+    "flo": 0,
+    "inter": 0,
+    "copl": 0,
+    "loose_gap": 310
+   }
+  },
+  "checks": {
+   "exists": {
+    "pass_": true,
+    "detail": "public/assets/mega_sky_crown.glb"
+   },
+   "budget": {
+    "pass_": true,
+    "detail": "prop_kit        12724   25000    650    0.0     0   10  PASS"
+   },
+   "palette": {
+    "pass_": true,
+    "detail": "10 mats all palette; neon=neon_cyan,neon_magenta,neon_amber,neon_white,neon_red; emissive ladder ok"
+   },
+   "nodes": {
+    "pass_": true,
+    "detail": "all 3 required nodes present: sky_fan,cloud_lens,holo_ribbon"
+   },
+   "brief": {
+    "pass_": true,
+    "detail": "8/8 brief checks pass: sky_fan:bbox [Ø 67.6 x 67.0 (48-64) height 19.0 baseY -1.6 ctr(-0.1,0.0)]; sky_fan:tris<=4200 [4152 tris]; cloud_lens:bbox [H 143.5 (120-150 tower) dish Ø 27.3 x 22.6 (24-32) baseY -2.0 ctr(0.0,1.9)]; cloud_lens:tris<=5800 [5196 tris]; holo_ribbon:bbox [L 108.1 (90-120) W 6.1 H 35.7 baseY -1.8 ctr(0.0,0.0)]; holo_ribbon:tris<=3800 [3376 tris]; kit:tris<=14000 [12724 tris]; kit:nodes3 [mesh nodes present: sky_fan, cloud_lens, holo_ribbon]"
+   },
+   "three_load_check": {
+    "pass_": true,
+    "detail": "meshes=28 tris=12724 nodes=3"
+   },
+   "closed_shells": {
+    "pass_": true,
+    "detail": "3/3 mesh nodes closed (welded 0.1 mm, 0 non-sheet boundary edges)"
+   },
+   "audit": {
+    "pass_": true,
+    "detail": "inv=0 nm=0 deg=0 bnd=0 float=0 inter=0 copl=0 (gap=310) [docs/g0a-refs/round10/audits/m12_audit_mega_sky_crown.json]"
+   },
+   "determinism": {
+    "pass_": true,
+    "detail": "WARN no sha256 logs in m12/audits"
+   }
+  },
+  "warnings": [
+   "audit loose_gap=310"
+  ]
+ },
+ "js": [],
+ "gates": [
+  {
+   "check": "audit_double_sided --check",
+   "pass_": true,
+   "detail": "SHEET_MATERIALS matches the library: 61 materials, 701934 of 1348936 triangles kept DoubleSide (52.0%)."
+  },
+  {
+   "check": "check-js",
+   "pass_": true,
+   "detail": "RESULT: PASS  (0 syntax, 0 missing, 0 bare, 0 cycles)"
+  },
+  {
+   "check": "check-imports",
+   "pass_": true,
+   "detail": "PASS — 0 errors"
+  },
+  {
+   "check": "fonts check",
+   "pass_": true,
+   "detail": "OK (--check wrote nothing)"
+  },
+  {
+   "check": "js m1 (environment.js)",
+   "pass_": true,
+   "detail": "src/world/environment.js: node --check ok; contract 10/10"
+  },
+  {
+   "check": "js m2 (wet_ground.js)",
+   "pass_": true,
+   "detail": "src/fx/wet_ground.js: node --check ok; contract 9/9"
+  },
+  {
+   "check": "js m3 (thunder_lightning.js)",
+   "pass_": true,
+   "detail": "src/fx/thunder_lightning.js: node --check ok; contract 9/9"
+  },
+  {
+   "check": "js m4 (night_audio.js)",
+   "pass_": true,
+   "detail": "src/audio/night_audio.js: node --check ok; contract 10/10"
+  },
+  {
+   "check": "js m5 (night_show.js)",
+   "pass_": true,
+   "detail": "src/fx/night_show.js: node --check ok; contract 9/9"
+  },
+  {
+   "check": "js m6 (sky.js)",
+   "pass_": true,
+   "detail": "src/world/sky.js: node --check ok; contract 7/7"
+  },
+  {
+   "check": "js m7 (post.js)",
+   "pass_": true,
+   "detail": "src/fx/post.js: node --check ok; contract 8/8"
+  },
+  {
+   "check": "js m8 (neon_life.js)",
+   "pass_": true,
+   "detail": "src/fx/neon_life.js: node --check ok; contract 7/7"
+  },
+  {
+   "check": "js m9 (sky_holo.js)",
+   "pass_": true,
+   "detail": "src/fx/sky_holo.js: node --check ok; contract 9/9"
+  },
+  {
+   "check": "js m10 (megacity.js)",
+   "pass_": true,
+   "detail": "src/world/megacity.js: node --check ok; contract 9/9; WARN computeShowMounts returns 27 mounts (crown 0); the factory showMounts superset (41 / 14 crown:true) is enforced by probe_stats"
+  },
+  {
+   "check": "js m11 (show_beams.js)",
+   "pass_": true,
+   "detail": "src/fx/show_beams.js: node --check ok; contract 8/8"
+  },
+  {
+   "check": "wiring main import show_beams",
+   "pass_": true,
+   "detail": "main.js imports show_beams + createShowBeams"
+  },
+  {
+   "check": "wiring main showBeams/wetGround",
+   "pass_": true,
+   "detail": "main.js wires showBeams + wetGround"
+  },
+  {
+   "check": "wiring megacity crown",
+   "pass_": true,
+   "detail": "megacity.js references mega_sky_crown + 3 crown nodes + computeCrownMounts"
+  },
+  {
+   "check": "wiring night_show showBeams+wetGround",
+   "pass_": true,
+   "detail": "night_show.js drives showBeams/wetGround via setShow"
+  },
+  {
+   "check": "m12 previews (>=6 png)",
+   "pass_": true,
+   "detail": "13 preview PNG(s) in .ultramath/smy30sq63/m12/previews: kit_cloud_lens_front.png, kit_cloud_lens_night.png, kit_cloud_lens_threeq.png, kit_holo_ribbon_front.png, kit_holo_ribbon_night.png, kit_holo_ribbon_threeq.png, kit_lineup_day.png, kit_lineup_night.png"
+  },
+  {
+   "check": "m13 shot10 tool",
+   "pass_": true,
+   "detail": "shot10.mjs node --check ok; SHOT-TOOL10.md 22237 B"
+  },
+  {
+   "check": "m13 baseline previews (14 png+json 1280x720)",
+   "pass_": true,
+   "detail": "14/14 base10 png+json present, 1280x720"
+  },
+  {
+   "check": "m13 base10 stats+manifest",
+   "pass_": true,
+   "detail": "base10_stats.json + base10_manifest.json ok (58644 B stats)"
+  },
+  {
+   "check": "m14 TUNING-R10.md",
+   "pass_": true,
+   "detail": "27297 bytes, 363 lines, 推荐=True R10=True"
+  },
+  {
+   "check": "m16 scripts",
+   "pass_": true,
+   "detail": "static_scan ok; qa10 ok"
+  },
+  {
+   "check": "m16 static_scan_r9 (404=0)",
+   "pass_": true,
+   "detail": "404-like counters=[0, 0, 0] ok=True -> 0 missing"
+  },
+  {
+   "check": "m16 qa_r10_base",
+   "pass_": true,
+   "detail": "baseline R9 tree: shots=7 (night_start,night_hub,day_start,dusk_start,bolt_start,show_hub,storm_start), pass=100 fail=0 skip=7 warn=0, pageErrors=0 consoleErrors=0"
+  },
+  {
+   "check": "m16 QA report+previews",
+   "pass_": true,
+   "detail": "7 r9base png, QA-REPORT-R10.md 15538 B"
+  }
+ ],
+ "summary": {
+  "glb_pass": 1,
+  "glb_total": 1,
+  "js_pass": 0,
+  "js_total": 0,
+  "gates_pass": 28,
+  "gates_total": 28,
+  "pass_": 29,
+  "fail": 0,
+  "ok": true
+ }
+}

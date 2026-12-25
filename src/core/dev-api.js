@@ -18,7 +18,7 @@ export function createDevApi(ctx) {
     contracts:()=>({sol:ctx.contractState.sol,active:activeContract(ctx.contractState),offers:ctx.contractState.offers.map(o=>({id:o.id,type:o.type,reward:o.reward,progress:o.progress,complete:o.complete})),credits:ctx.contractState.credits,completed:ctx.contractState.completed}),
     geometry:()=>ctx.geometryReport,
     megacity:()=>(ctx.megacity?{stats:ctx.megacity.stats,missing:ctx.megacity.missing,showMounts:ctx.megacity.showMounts,anchors:ctx.megacity.anchors,materialGroups:ctx.megacity.materialGroups}:null),
-    neon:()=>({life:ctx.neonLife?ctx.neonLife.counts:null,weather:ctx.neonWeather?ctx.neonWeather.counts:null,holo:ctx.skyHolo?ctx.skyHolo.counts:null,wet:ctx.wetGround?ctx.wetGround.counts:null,thunder:ctx.thunder?ctx.thunder.counts:null,show:ctx.nightShow?{state:ctx.nightShow.state,counts:ctx.nightShow.counts}:null,audio:ctx.nightAudio?ctx.nightAudio.counts:null}),
+    neon:()=>({life:ctx.neonLife?ctx.neonLife.counts:null,weather:ctx.neonWeather?ctx.neonWeather.counts:null,holo:ctx.skyHolo?ctx.skyHolo.counts:null,wet:ctx.wetGround?ctx.wetGround.counts:null,thunder:ctx.thunder?ctx.thunder.counts:null,beams:ctx.showBeams?ctx.showBeams.counts:null,show:ctx.nightShow?{state:ctx.nightShow.state,counts:ctx.nightShow.counts}:null,audio:ctx.nightAudio?ctx.nightAudio.counts:null}),
     // Round 9 module handles for the QA harness (counts / state / tune / trigger / setShow).
     get wetGround() { return ctx.wetGround; },
     get thunder() { return ctx.thunder; },
@@ -27,6 +27,7 @@ export function createDevApi(ctx) {
     get neonLife() { return ctx.neonLife; },
     get neonWeather() { return ctx.neonWeather; },
     get skyHolo() { return ctx.skyHolo; },
+    get showBeams() { return ctx.showBeams; },
     vehicle:(truck=true)=>selectVehicle(truck),
     paint:i=>ctx.rover.setLivery(i),
     filmBase:()=>ctx.base,mailSites:()=>ctx.mail.sites,

@@ -1,0 +1,881 @@
+{
+ "sky_fan": {
+  "bbox_gltf": {
+   "min": [
+    -33.88,
+    -1.6,
+    -33.48
+   ],
+   "max": [
+    33.73,
+    17.45,
+    33.56
+   ]
+  },
+  "size": [
+   67.61,
+   19.05,
+   67.04
+  ],
+  "ring_center": [
+   0.0,
+   6.0,
+   -0.0
+  ],
+  "ring_major_radius": 24.9,
+  "ring_tube_radius": 1.2,
+  "ring_outer_radius": 26.1,
+  "ring_diameter": 52.2,
+  "inner_ring_radius": 22.3,
+  "mount_hub_bottom": [
+   0.0,
+   -1.6,
+   -0.0
+  ],
+  "hub_top_beacon": [
+   0.0,
+   4.28,
+   -0.0
+  ],
+  "mount_footprint": "central hub o6.7 at origin (bottom y=-1.6, embed 1.6 m); ring hovers y 4.8..7.2",
+  "beam_tubes": [
+   {
+    "index": 0,
+    "azimuth_deg": 22.5,
+    "elevation_deg": 28.0,
+    "base": [
+     23.005,
+     8.55,
+     -9.529
+    ],
+    "lens_center": [
+     32.712,
+     14.137,
+     -13.55
+    ],
+    "muzzle_tip": [
+     33.299,
+     14.475,
+     -13.793
+    ],
+    "beam_dir": [
+     0.8157,
+     0.4695,
+     -0.3379
+    ],
+    "lens_radius": 1.58
+   },
+   {
+    "index": 1,
+    "azimuth_deg": 67.5,
+    "elevation_deg": 36.0,
+    "base": [
+     9.529,
+     8.55,
+     -23.005
+    ],
+    "lens_center": [
+     13.213,
+     15.545,
+     -31.899
+    ],
+    "muzzle_tip": [
+     13.436,
+     15.968,
+     -32.437
+    ],
+    "beam_dir": [
+     0.3096,
+     0.5878,
+     -0.7474
+    ],
+    "lens_radius": 1.58
+   },
+   {
+    "index": 2,
+    "azimuth_deg": 112.5,
+    "elevation_deg": 31.0,
+    "base": [
+     -9.529,
+     8.55,
+     -23.005
+    ],
+    "lens_center": [
+     -13.432,
+     14.679,
+     -32.428
+    ],
+    "muzzle_tip": [
+     -13.668,
+     15.05,
+     -32.999
+    ],
+    "beam_dir": [
+     -0.328,
+     0.515,
+     -0.7919
+    ],
+    "lens_radius": 1.58
+   },
+   {
+    "index": 3,
+    "azimuth_deg": 157.5,
+    "elevation_deg": 38.0,
+    "base": [
+     -23.005,
+     8.55,
+     -9.529
+    ],
+    "lens_center": [
+     -31.668,
+     15.876,
+     -13.117
+    ],
+    "muzzle_tip": [
+     -32.192,
+     16.32,
+     -13.334
+    ],
+    "beam_dir": [
+     -0.728,
+     0.6157,
+     -0.3016
+    ],
+    "lens_radius": 1.58
+   },
+   {
+    "index": 4,
+    "azimuth_deg": 202.5,
+    "elevation_deg": 26.0,
+    "base": [
+     -23.005,
+     8.55,
+     9.529
+    ],
+    "lens_center": [
+     -32.886,
+     13.767,
+     13.622
+    ],
+    "muzzle_tip": [
+     -33.484,
+     14.082,
+     13.87
+    ],
+    "beam_dir": [
+     -0.8304,
+     0.4384,
+     0.344
+    ],
+    "lens_radius": 1.58
+   },
+   {
+    "index": 5,
+    "azimuth_deg": 247.5,
+    "elevation_deg": 34.0,
+    "base": [
+     -9.529,
+     8.55,
+     23.005
+    ],
+    "lens_center": [
+     -13.304,
+     15.204,
+     32.119
+    ],
+    "muzzle_tip": [
+     -13.533,
+     15.607,
+     32.671
+    ],
+    "beam_dir": [
+     -0.3173,
+     0.5592,
+     0.7659
+    ],
+    "lens_radius": 1.58
+   },
+   {
+    "index": 6,
+    "azimuth_deg": 292.5,
+    "elevation_deg": 30.0,
+    "base": [
+     9.529,
+     8.55,
+     23.005
+    ],
+    "lens_center": [
+     13.473,
+     14.5,
+     32.526
+    ],
+    "muzzle_tip": [
+     13.711,
+     14.86,
+     33.102
+    ],
+    "beam_dir": [
+     0.3314,
+     0.5,
+     0.8001
+    ],
+    "lens_radius": 1.58
+   },
+   {
+    "index": 7,
+    "azimuth_deg": 337.5,
+    "elevation_deg": 40.0,
+    "base": [
+     23.005,
+     8.55,
+     9.529
+    ],
+    "lens_center": [
+     31.427,
+     16.199,
+     13.017
+    ],
+    "muzzle_tip": [
+     31.936,
+     16.662,
+     13.228
+    ],
+    "beam_dir": [
+     0.7077,
+     0.6428,
+     0.2932
+    ],
+    "lens_radius": 1.58
+   }
+  ],
+  "ring_beacons": [
+   [
+    17.607,
+    9.1,
+    -17.607
+   ],
+   [
+    -17.607,
+    9.1,
+    -17.607
+   ],
+   [
+    -17.607,
+    9.1,
+    17.607
+   ],
+   [
+    17.607,
+    9.1,
+    17.607
+   ]
+  ]
+ },
+ "cloud_lens": {
+  "bbox_gltf": {
+   "min": [
+    -13.66,
+    -2.0,
+    -9.34
+   ],
+   "max": [
+    13.66,
+    141.53,
+    13.23
+   ]
+  },
+  "size": [
+   27.32,
+   143.53,
+   22.57
+  ],
+  "base_footprint": "14x14 chamfered slab, bottom y=-2.0 (embed 2 m), top y=1.0; trim 15x15",
+  "tower_height_m": 129.8,
+  "tower_shaft_top": [
+   0.0,
+   128.0,
+   0.0
+  ],
+  "platforms_y": [
+   45.0,
+   91.0
+  ],
+  "bands": [
+   {
+    "color": "neon_amber",
+    "y": 30.0
+   },
+   {
+    "color": "neon_cyan",
+    "y": 59.0
+   },
+   {
+    "color": "neon_amber",
+    "y": 82.0
+   },
+   {
+    "color": "neon_magenta",
+    "y": 105.0
+   }
+  ],
+  "platform_beacons": [
+   [
+    5.252,
+    46.68,
+    -2.176
+   ],
+   [
+    -2.176,
+    46.68,
+    -5.252
+   ],
+   [
+    -5.252,
+    46.68,
+    2.176
+   ],
+   [
+    2.176,
+    46.68,
+    5.252
+   ],
+   [
+    4.131,
+    92.68,
+    -1.711
+   ],
+   [
+    -1.711,
+    92.68,
+    -4.131
+   ],
+   [
+    -4.131,
+    92.68,
+    1.711
+   ],
+   [
+    1.711,
+    92.68,
+    4.131
+   ]
+  ],
+  "dish_center": [
+   0.0,
+   132.0,
+   2.5
+  ],
+  "dish_dir": [
+   0.0,
+   0.788,
+   0.6157
+  ],
+  "dish_pitch_deg": 52.0,
+  "dish_outer_radius": 13.66,
+  "dish_diameter": 27.32,
+  "dish_top_dir": [
+   0.0,
+   0.6157,
+   -0.788
+  ],
+  "lens_center": [
+   0.0,
+   129.132,
+   0.259
+  ],
+  "top_beacon": [
+   0.0,
+   140.656,
+   -8.579
+  ]
+ },
+ "holo_ribbon": {
+  "bbox_gltf": {
+   "min": [
+    -54.05,
+    -1.8,
+    -3.05
+   ],
+   "max": [
+    54.05,
+    33.85,
+    3.05
+   ]
+  },
+  "size": [
+   108.1,
+   35.65,
+   6.1
+  ],
+  "span_length_m": 108.1,
+  "mast_a_base": [
+   -51.0,
+   0.0,
+   0.0
+  ],
+  "mast_b_base": [
+   51.0,
+   0.0,
+   0.0
+  ],
+  "mast_top_lens": [
+   [
+    -51.0,
+    33.05,
+    0.0
+   ],
+   [
+    51.0,
+    33.05,
+    0.0
+   ]
+  ],
+  "mast_head_dir": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "deck_top_y": 31.15,
+  "upper_rail_y": 27.6,
+  "lower_rail_y": 21.8,
+  "footprint": "two 5.4x5.4 footings at x=+-51 (bottom y=-1.8, embed 1.8 m); trim 6.1x6.1",
+  "top_segments": [
+   {
+    "index": 0,
+    "color": "neon_cyan",
+    "center": [
+     -45.65,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 1,
+    "color": "neon_magenta",
+    "center": [
+     -37.35,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 2,
+    "color": "neon_cyan",
+    "center": [
+     -29.05,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 3,
+    "color": "neon_magenta",
+    "center": [
+     -20.75,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 4,
+    "color": "neon_cyan",
+    "center": [
+     -12.45,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 5,
+    "color": "neon_magenta",
+    "center": [
+     -4.15,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 6,
+    "color": "neon_cyan",
+    "center": [
+     4.15,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 7,
+    "color": "neon_magenta",
+    "center": [
+     12.45,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 8,
+    "color": "neon_cyan",
+    "center": [
+     20.75,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 9,
+    "color": "neon_magenta",
+    "center": [
+     29.05,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 10,
+    "color": "neon_cyan",
+    "center": [
+     37.35,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   },
+   {
+    "index": 11,
+    "color": "neon_magenta",
+    "center": [
+     45.65,
+     27.2,
+     0.82
+    ],
+    "size": [
+     7.2,
+     1.7,
+     0.72
+    ]
+   }
+  ],
+  "lower_segments": [
+   {
+    "index": 0,
+    "color": "neon_magenta",
+    "center": [
+     -41.3,
+     21.8,
+     0.6
+    ],
+    "size": [
+     5.0,
+     1.25,
+     0.62
+    ]
+   },
+   {
+    "index": 1,
+    "color": "neon_cyan",
+    "center": [
+     -29.5,
+     21.8,
+     0.6
+    ],
+    "size": [
+     5.0,
+     1.25,
+     0.62
+    ]
+   },
+   {
+    "index": 2,
+    "color": "neon_magenta",
+    "center": [
+     -17.7,
+     21.8,
+     0.6
+    ],
+    "size": [
+     5.0,
+     1.25,
+     0.62
+    ]
+   },
+   {
+    "index": 3,
+    "color": "neon_cyan",
+    "center": [
+     -5.9,
+     21.8,
+     0.6
+    ],
+    "size": [
+     5.0,
+     1.25,
+     0.62
+    ]
+   },
+   {
+    "index": 4,
+    "color": "neon_magenta",
+    "center": [
+     5.9,
+     21.8,
+     0.6
+    ],
+    "size": [
+     5.0,
+     1.25,
+     0.62
+    ]
+   },
+   {
+    "index": 5,
+    "color": "neon_cyan",
+    "center": [
+     17.7,
+     21.8,
+     0.6
+    ],
+    "size": [
+     5.0,
+     1.25,
+     0.62
+    ]
+   },
+   {
+    "index": 6,
+    "color": "neon_magenta",
+    "center": [
+     29.5,
+     21.8,
+     0.6
+    ],
+    "size": [
+     5.0,
+     1.25,
+     0.62
+    ]
+   },
+   {
+    "index": 7,
+    "color": "neon_cyan",
+    "center": [
+     41.3,
+     21.8,
+     0.6
+    ],
+    "size": [
+     5.0,
+     1.25,
+     0.62
+    ]
+   }
+  ],
+  "emitter_pods": [
+   {
+    "index": 0,
+    "lens_center": [
+     -44.1,
+     29.9,
+     0.0
+    ],
+    "muzzle_tip": [
+     -44.1,
+     30.1,
+     0.0
+    ],
+    "beam_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lens_radius": 0.76
+   },
+   {
+    "index": 1,
+    "lens_center": [
+     -31.5,
+     29.9,
+     0.0
+    ],
+    "muzzle_tip": [
+     -31.5,
+     30.1,
+     0.0
+    ],
+    "beam_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lens_radius": 0.76
+   },
+   {
+    "index": 2,
+    "lens_center": [
+     -18.9,
+     29.9,
+     0.0
+    ],
+    "muzzle_tip": [
+     -18.9,
+     30.1,
+     0.0
+    ],
+    "beam_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lens_radius": 0.76
+   },
+   {
+    "index": 3,
+    "lens_center": [
+     -6.3,
+     29.9,
+     0.0
+    ],
+    "muzzle_tip": [
+     -6.3,
+     30.1,
+     0.0
+    ],
+    "beam_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lens_radius": 0.76
+   },
+   {
+    "index": 4,
+    "lens_center": [
+     6.3,
+     29.9,
+     0.0
+    ],
+    "muzzle_tip": [
+     6.3,
+     30.1,
+     0.0
+    ],
+    "beam_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lens_radius": 0.76
+   },
+   {
+    "index": 5,
+    "lens_center": [
+     18.9,
+     29.9,
+     0.0
+    ],
+    "muzzle_tip": [
+     18.9,
+     30.1,
+     0.0
+    ],
+    "beam_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lens_radius": 0.76
+   },
+   {
+    "index": 6,
+    "lens_center": [
+     31.5,
+     29.9,
+     0.0
+    ],
+    "muzzle_tip": [
+     31.5,
+     30.1,
+     0.0
+    ],
+    "beam_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lens_radius": 0.76
+   },
+   {
+    "index": 7,
+    "lens_center": [
+     44.1,
+     29.9,
+     0.0
+    ],
+    "muzzle_tip": [
+     44.1,
+     30.1,
+     0.0
+    ],
+    "beam_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "lens_radius": 0.76
+   }
+  ]
+ }
+}

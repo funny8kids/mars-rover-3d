@@ -1,0 +1,165 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/out/mega_sky_crown.glb",
+ "checks": {
+  "palette": true,
+  "mats_le_10": true,
+  "neon_strength": true,
+  "no_textures": true,
+  "nodes_3": true,
+  "cap_cloud_lens": true,
+  "closed_cloud_lens": true,
+  "cap_holo_ribbon": true,
+  "closed_holo_ribbon": true,
+  "cap_sky_fan": true,
+  "closed_sky_fan": true,
+  "total_tris_le_14000": true,
+  "bottom_centre_origin": true,
+  "embed_le_3m": true,
+  "cloud_lens_height_120_150": true,
+  "holo_ribbon_length_90_120": true,
+  "anchors_sky_fan_8_tubes_25_40deg": true,
+  "anchors_sky_fan_ring_dia_48_64": true,
+  "anchors_cloud_lens_dish_dia_24_32": true,
+  "anchors_cloud_lens_front_up_dish": true,
+  "anchors_holo_ribbon_span_90_120": true,
+  "anchors_holo_ribbon_cyan_magenta_segments": true,
+  "anchors_inside_bbox": true,
+  "audit_files_present": true,
+  "visual_audit_all_zero": true,
+  "glb_report_ok": true,
+  "three_load_ok": true,
+  "visual_audit_log_zero_line": true,
+  "sha256_matches_run1": true,
+  "previews_ge_6": true
+ },
+ "details": {
+  "mats_le_10": 10,
+  "neon_strength": "cyan5 magenta5 amber4.5 white4 red6",
+  "cap_cloud_lens": 5196,
+  "cap_holo_ribbon": 3376,
+  "cap_sky_fan": 4152,
+  "nodes": {
+   "cloud_lens": {
+    "tris": 5196,
+    "verts": 6759,
+    "bnd": 0,
+    "bbox": {
+     "min": [
+      -13.65999984741211,
+      -2,
+      -9.339430809020996
+     ],
+     "max": [
+      13.65999984741211,
+      141.5301971435547,
+      13.234975814819336
+     ]
+    },
+    "materials": [
+     "mega_dark",
+     "mega_glass",
+     "mega_hull",
+     "mega_steel",
+     "mega_trim",
+     "neon_amber",
+     "neon_cyan",
+     "neon_magenta",
+     "neon_red",
+     "neon_white"
+    ]
+   },
+   "holo_ribbon": {
+    "tris": 3376,
+    "verts": 5472,
+    "bnd": 0,
+    "bbox": {
+     "min": [
+      -54.04999923706055,
+      -1.7999999523162842,
+      -3.049999952316284
+     ],
+     "max": [
+      54.04999923706055,
+      33.854000091552734,
+      3.049999952316284
+     ]
+    },
+    "materials": [
+     "mega_dark",
+     "mega_glass",
+     "mega_hull",
+     "mega_steel",
+     "mega_trim",
+     "neon_amber",
+     "neon_cyan",
+     "neon_magenta",
+     "neon_red",
+     "neon_white"
+    ]
+   },
+   "sky_fan": {
+    "tris": 4152,
+    "verts": 5455,
+    "bnd": 0,
+    "bbox": {
+     "min": [
+      -33.875938415527344,
+      -1.600000023841858,
+      -33.47829818725586
+     ],
+     "max": [
+      33.7262077331543,
+      17.44670295715332,
+      33.56401062011719
+     ]
+    },
+    "materials": [
+     "mega_dark",
+     "mega_glass",
+     "mega_hull",
+     "mega_steel",
+     "mega_trim",
+     "neon_cyan",
+     "neon_red",
+     "neon_white"
+    ]
+   }
+  },
+  "total_tris_le_14000": 12724,
+  "embed_le_3m": [
+   -1.600000023841858,
+   -2,
+   -1.7999999523162842
+  ],
+  "cloud_lens_height_120_150": 143.5301971435547,
+  "holo_ribbon_length_90_120": 108.0999984741211,
+  "anchors_sky_fan_ring_dia_48_64": 52.2,
+  "anchors_cloud_lens_dish_dia_24_32": 27.32,
+  "anchors_holo_ribbon_span_90_120": 108.1,
+  "visual_audit_all_zero": {
+   "bnd": 0,
+   "nm": 0,
+   "deg": 0,
+   "inc": 0,
+   "inv": 0,
+   "float": 0,
+   "inter": 0,
+   "copl": 0
+  },
+  "three_load_ok": {
+   "nodeCount": 3,
+   "tris": 12724
+  },
+  "previews_ge_6": 13
+ },
+ "ok": true,
+ "bytes": 665912,
+ "sha256": "e7d0560296b30fed4e69722f4552bcf03e7264cfeb29f3dfa4c0c4a07cc5d186",
+ "node_names": [
+  "cloud_lens",
+  "holo_ribbon",
+  "sky_fan"
+ ],
+ "total_tris": 12724,
+ "total_verts": 17686
+}

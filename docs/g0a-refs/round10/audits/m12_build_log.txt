@@ -1,0 +1,24 @@
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/scripts/build_mega_sky_crown.py:58: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+NODE sky_fan       tri= 4152 (polys=1792) verts= 2278 faces= 1792 bnd=0 nm=0 loose=0 deg=0 local bbox [-33.88 -33.56 -1.60]..[33.73 33.48 17.45]
+NODE cloud_lens    tri= 5196 (polys=2374) verts= 2854 faces= 2374 bnd=0 nm=0 loose=0 deg=0 local bbox [-13.66 -13.23 -2.00]..[13.66 9.34 141.53]
+NODE holo_ribbon   tri= 3376 (polys=1404) verts= 1996 faces= 1404 bnd=0 nm=0 loose=0 deg=0 local bbox [-54.05 -3.05 -1.80]..[54.05 3.05 33.85]
+PLACED sky_fan       x0=0.00 x1=67.60
+PLACED cloud_lens    x0=71.60 x1=98.92
+PLACED holo_ribbon   x0=102.92 x1=211.02
+TOTAL_TRIS 12724
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/tmp/appimage_extracted_065e63fc3f86181bca904414577ed177/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/tmp/appimage_extracted_065e63fc3f86181bca904414577ed177/lib/libbf_intern_meshopt_bridge.so
+13:52:40 | INFO: Starting glTF 2.0 export
+13:52:40 | INFO: Extracting primitive: cloud_lens
+13:52:40 | INFO: Primitives created: 10
+13:52:40 | INFO: Extracting primitive: holo_ribbon
+13:52:40 | INFO: Primitives created: 10
+13:52:40 | INFO: Extracting primitive: sky_fan
+13:52:40 | INFO: Primitives created: 8
+13:52:40 | INFO: Finished glTF 2.0 export in 0.10937929153442383 s
+
+EXPORTED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/out/mega_sky_crown.glb bytes 665912 rc {'FINISHED'} t=1.2s
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

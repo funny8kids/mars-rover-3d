@@ -1,0 +1,6747 @@
+{
+ "generator": "m13/scripts/base10_audit.py",
+ "version": 2,
+ "round": "RED STARBASE R10 baseline on the R9 working tree (HEAD faf9383), src/public/assets unmodified",
+ "tool_chain": {
+  "shot": "out/shot10.mjs",
+  "stats": "out/stats10.py",
+  "runner": "scripts/shoot_base10.sh",
+  "assemble": "scripts/base10_audit.py"
+ },
+ "chrome": "chrome-headless-shell 159 (SwiftShader WebGL2), 1280x720, --wait=2500, auto quality std",
+ "view_table": {
+  "photo": "warp face = pos - forward*100 (camera at rover + dir(face)*cos(0.22)*8 looking back)",
+  "chase": "warp face = pos + forward*100 (rover heads along the visible scene; camera ~8.7 m behind, fov 56)",
+  "views": {
+   "start": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ]
+   },
+   "hub": {
+    "x": 0.0,
+    "z": 0.0,
+    "forward": [
+     0.0,
+     1.0
+    ]
+   },
+   "site_n": {
+    "x": 0.0,
+    "z": -175.0,
+    "forward": [
+     0.0,
+     -1.0
+    ]
+   },
+   "site_s": {
+    "x": 0.0,
+    "z": 175.0,
+    "forward": [
+     0.0,
+     1.0
+    ]
+   },
+   "site_e": {
+    "x": 175.0,
+    "z": 0.0,
+    "forward": [
+     1.0,
+     0.0
+    ]
+   },
+   "site_w": {
+    "x": -175.0,
+    "z": 0.0,
+    "forward": [
+     -1.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "shots_expected": [
+  "start",
+  "hub",
+  "site_n",
+  "site_s",
+  "site_e",
+  "site_w",
+  "chase_start",
+  "chase_hub",
+  "dusk_start",
+  "day_start",
+  "storm_start",
+  "show_hub",
+  "bolt_start",
+  "menu"
+ ],
+ "counts": {
+  "bolt": 1,
+  "chase": 2,
+  "day": 1,
+  "dusk": 1,
+  "menu": 1,
+  "night": 6,
+  "show": 1,
+  "storm": 1
+ },
+ "total_png_bytes": 13136943,
+ "targets_reference_r10": {
+  "night_median_each_max": {
+   "le": 50,
+   "unit": "0..255 luma median, every one of the 6 night views"
+  },
+  "night_median_mean": {
+   "le": 46,
+   "unit": "mean of the 6 per-view medians"
+  },
+  "night_mean_mean": {
+   "le": 46,
+   "unit": "mean luma averaged over the 6 night views"
+  },
+  "clip_any_pct": {
+   "lt": 1.2,
+   "unit": "% pixels any channel >= 250 (mean of 6 night views)"
+  },
+  "night_tbr_start_hub_site_e_max": {
+   "le": 1.15,
+   "unit": "top/bottom band mean ratio"
+  },
+  "blue_red_ratio_mean": {
+   "le": 2.1,
+   "unit": "B/R channel mean ratio (6 night views)"
+  },
+  "hbar_share_pct_mean": {
+   "le": 3.5,
+   "unit": "% of frame in the anamorphic horizontal-bar proxy"
+  },
+  "hbar_mean_thick_px": {
+   "le": 10,
+   "unit": "mean vertical thickness of the bar proxy"
+  },
+  "storm_median": {
+   "ge": 38,
+   "unit": "0..255 luma median of base10_storm_start"
+  }
+ },
+ "integrity": {
+  "missing_files": [],
+  "width_ok": true,
+  "height_ok": true,
+  "quality_std": true,
+  "json_ok": true,
+  "net_missing": [],
+  "exceptions_total": 0,
+  "console_errors_total": 0,
+  "console_warnings_max": 40,
+  "requests_total": 5734,
+  "ge400_total": 0,
+  "failed_total": 0,
+  "canceled_total": 1
+ },
+ "network_overall": {
+  "byStatus": {
+   "200": 5734
+  },
+  "menu_afterglow": [
+   {
+    "url": "http://127.0.0.1:5173/afterglow.png",
+    "status": 200,
+    "mime": "image/png",
+    "encodedBytes": 2407355,
+    "failed": false
+   }
+  ]
+ },
+ "shots": [
+  {
+   "view": "start",
+   "kind": "night",
+   "mode": "photo",
+   "viewpoint": "start",
+   "image": "previews/base10_start.png",
+   "png_sha256": "4bd6e4bc0889bda0df3e2e30ee8d3cf9160e344577b47401ff6b91b52782de24",
+   "png_bytes": 941272,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_start.json",
+   "shot_json_sha256": "62697f2871ad21b37dd49c62978c7c75bb78a48c184df8078853d27ea6aa1222",
+   "net_json": "previews/base10_start.net.json",
+   "net_json_sha256": "e35cc60960950f1d9050de1b50a745a33d2822740f124e70d9d82a785fc85768",
+   "args": [
+    "--view=start",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_start --view=start --day=0.02 --photo --wait=2500 --net-log",
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 766,
+     "triangles": 2165807,
+     "points": 4607,
+     "lines": 0,
+     "frame": 695,
+     "geometries": 615,
+     "textures": 218,
+     "programs": 86
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.4787,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.4787,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 19.324705921299756,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 106,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 19.324705921299756,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 3,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.4786999999284722
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 106,
+      "updates": 106,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.09094177473289988,
+      "rainLowGain": 0.05456506483973993,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.9094177473289988,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_start.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 68450,
+    "chromeStartMs": 5019,
+    "bootMs": 4784,
+    "startMs": 6187,
+    "waitMs": 2500,
+    "framesMs": 857,
+    "prepMs": 286,
+    "shotMs": 52215,
+    "captures": [
+     {
+      "bytes": 941272,
+      "ms": 52215
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "hub",
+   "kind": "night",
+   "mode": "photo",
+   "viewpoint": "hub",
+   "image": "previews/base10_hub.png",
+   "png_sha256": "d33c85de04e0f36a4a3b4cd6983f737a725a238a032b3fbb969304b3c95c13e1",
+   "png_bytes": 958371,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_hub.json",
+   "shot_json_sha256": "f90cd5b7c33ea6da272edccc0c59107234b1e3d1a224f78910e22d7baf2bfbeb",
+   "net_json": "previews/base10_hub.net.json",
+   "net_json_sha256": "a05bc309998f4de368b426ecd735181860abe91575eeca602c4ee65ab05385c0",
+   "args": [
+    "--view=hub",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_hub --view=hub --day=0.02 --photo --wait=2500 --net-log",
+   "request": {
+    "x": 0.0,
+    "z": 0.0,
+    "forward": [
+     0.0,
+     1.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -4,
+     1.06,
+     -4
+    ],
+    "rover_yaw_rad": 3.1,
+    "camera_pos": [
+     -3.675,
+     3.346,
+     -11.8
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -0.325,
+     7.8
+    ],
+    "heading_error_deg": 2.39,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 998,
+     "triangles": 2586481,
+     "points": 4548,
+     "lines": 0,
+     "frame": 825,
+     "geometries": 718,
+     "textures": 277,
+     "programs": 90
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.5169,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.5169,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 19.324705921299756,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 109,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 19.324705921299756,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 4,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.516900000095365
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 109,
+      "updates": 109,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.09047857519922048,
+      "rainLowGain": 0.05428714511953229,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.9047857519922048,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_hub.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 74477,
+    "chromeStartMs": 4712,
+    "bootMs": 4486,
+    "startMs": 3565,
+    "waitMs": 2500,
+    "framesMs": 8404,
+    "prepMs": 273,
+    "shotMs": 50584,
+    "captures": [
+     {
+      "bytes": 958371,
+      "ms": 50584
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "site_n",
+   "kind": "night",
+   "mode": "photo",
+   "viewpoint": "site_n",
+   "image": "previews/base10_site_n.png",
+   "png_sha256": "f8d036a90eb9c9a38e2ef7fb36463becb951807cdc4dee8fce9884abcf8eaf2e",
+   "png_bytes": 831268,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_site_n.json",
+   "shot_json_sha256": "31425cef79943f357a089dd434575f55031806a4d734cf58d7777816091590e0",
+   "net_json": "previews/base10_site_n.net.json",
+   "net_json_sha256": "00ef2b3ba8697e56f91d88d633a77a55d767cb6afd7727c34856ba41c21f908a",
+   "args": [
+    "--view=site_n",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_site_n --view=site_n --day=0.02 --photo --wait=2500 --net-log",
+   "request": {
+    "x": 0.0,
+    "z": -175.0,
+    "forward": [
+     0.0,
+     -1.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -4,
+     1.01,
+     -179
+    ],
+    "rover_yaw_rad": 0.0384,
+    "camera_pos": [
+     -3.7,
+     3.296,
+     -171.199
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -0.3,
+     -7.801
+    ],
+    "heading_error_deg": 2.2,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 301,
+     "triangles": 1509003,
+     "points": 4535,
+     "lines": 0,
+     "frame": 747,
+     "geometries": 503,
+     "textures": 138,
+     "programs": 81
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.4992,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.4992,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 19.324705921299756,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 107,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 19.324705921299756,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 4,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.4992000000476815
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 107,
+      "updates": 107,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.09069983110050313,
+      "rainLowGain": 0.05441989866030187,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.9069983110050313,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_site_n.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 81054,
+    "chromeStartMs": 4503,
+    "bootMs": 4267,
+    "startMs": 3386,
+    "waitMs": 2500,
+    "framesMs": 781,
+    "prepMs": 267,
+    "shotMs": 69363,
+    "captures": [
+     {
+      "bytes": 831268,
+      "ms": 69363
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "site_s",
+   "kind": "night",
+   "mode": "photo",
+   "viewpoint": "site_s",
+   "image": "previews/base10_site_s.png",
+   "png_sha256": "0a4a8f5787d9b200072f3534cd348e146e6c5f0f22b12b880ce481325698f680",
+   "png_bytes": 849909,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_site_s.json",
+   "shot_json_sha256": "dc87b4e8001094332fc16bda13cecc2afe3040a5391cd5ba614b6b185b056db0",
+   "net_json": "previews/base10_site_s.net.json",
+   "net_json_sha256": "29f98b90878dd0cb3fc3d7e14447f81246061ff52de98c270edd3cd887050f87",
+   "args": [
+    "--view=site_s",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_site_s --view=site_s --day=0.02 --photo --wait=2500 --net-log",
+   "request": {
+    "x": 0.0,
+    "z": 175.0,
+    "forward": [
+     0.0,
+     1.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -4,
+     1.01,
+     171
+    ],
+    "rover_yaw_rad": 3.1,
+    "camera_pos": [
+     -3.675,
+     3.296,
+     163.2
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -0.325,
+     7.8
+    ],
+    "heading_error_deg": 2.39,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 314,
+     "triangles": 1510981,
+     "points": 4524,
+     "lines": 0,
+     "frame": 617,
+     "geometries": 780,
+     "textures": 296,
+     "programs": 91
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.5035,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.5035,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 19.324705921299756,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 104,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 19.324705921299756,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 4,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.5034999999999976
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 104,
+      "updates": 104,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.09064713232194606,
+      "rainLowGain": 0.05438827939316763,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.9064713232194606,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_site_s.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 153350,
+    "chromeStartMs": 7034,
+    "bootMs": 6785,
+    "startMs": 7807,
+    "waitMs": 2500,
+    "framesMs": 932,
+    "prepMs": 319,
+    "shotMs": 131989,
+    "captures": [
+     {
+      "bytes": 849909,
+      "ms": 131989
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "site_e",
+   "kind": "night",
+   "mode": "photo",
+   "viewpoint": "site_e",
+   "image": "previews/base10_site_e.png",
+   "png_sha256": "6d30ac1f953434d94eae6f9ee35529c15ac7ef78d2e868b55319355b1db5199a",
+   "png_bytes": 827306,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_site_e.json",
+   "shot_json_sha256": "725438f95f3e40ade34da345cb773a40287e32cb3db799d8a0c1a610bf211344",
+   "net_json": "previews/base10_site_e.net.json",
+   "net_json_sha256": "47dda3303858c96768ccc2ba5eb2151752500e616485e92844dcfe4103e0ef16",
+   "args": [
+    "--view=site_e",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_site_e --view=site_e --day=0.02 --photo --wait=2500 --net-log",
+   "request": {
+    "x": 175.0,
+    "z": 0.0,
+    "forward": [
+     1.0,
+     0.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     171,
+     1.01,
+     -4
+    ],
+    "rover_yaw_rad": -1.5292,
+    "camera_pos": [
+     163.2,
+     3.296,
+     -3.675
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     7.8,
+     -0.325
+    ],
+    "heading_error_deg": 2.39,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 260,
+     "triangles": 1473427,
+     "points": 4517,
+     "lines": 0,
+     "frame": 695,
+     "geometries": 478,
+     "textures": 140,
+     "programs": 80
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.3248,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.3248,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 19.391372587966423,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 100,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 19.391372587966423,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 14,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.324799999952315
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 100,
+      "updates": 100,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.09227090045913261,
+      "rainLowGain": 0.05536254027547956,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.922709004591326,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_site_e.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 115029,
+    "chromeStartMs": 6889,
+    "bootMs": 6634,
+    "startMs": 7820,
+    "waitMs": 2500,
+    "framesMs": 815,
+    "prepMs": 270,
+    "shotMs": 96468,
+    "captures": [
+     {
+      "bytes": 827306,
+      "ms": 96468
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "site_w",
+   "kind": "night",
+   "mode": "photo",
+   "viewpoint": "site_w",
+   "image": "previews/base10_site_w.png",
+   "png_sha256": "ceb204de74b4b93a1d889aefd3b502ae3a3850769c4348d9a34c4aa117c16306",
+   "png_bytes": 801506,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_site_w.json",
+   "shot_json_sha256": "5cec6d136d703bb8a40523db0dca41197efc030e73a9784a67e502d5a0f942e4",
+   "net_json": "previews/base10_site_w.net.json",
+   "net_json_sha256": "76294e76ebd0abd4ddf5e98102b6fc5204d3c34d678b38672fbe89af6a612ea4",
+   "args": [
+    "--view=site_w",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_site_w --view=site_w --day=0.02 --photo --wait=2500 --net-log",
+   "request": {
+    "x": -175.0,
+    "z": 0.0,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -179,
+     1.01,
+     -4
+    ],
+    "rover_yaw_rad": 1.5324,
+    "camera_pos": [
+     -171.199,
+     3.296,
+     -3.7
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.801,
+     -0.3
+    ],
+    "heading_error_deg": 2.2,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 317,
+     "triangles": 1508993,
+     "points": 4547,
+     "lines": 0,
+     "frame": 747,
+     "geometries": 480,
+     "textures": 136,
+     "programs": 81
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.5422,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.5422,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 19.324705921299756,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 106,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 19.324705921299756,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 4,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.542200000047681
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 106,
+      "updates": 106,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.09014247199001742,
+      "rainLowGain": 0.05408548319401044,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.9014247199001741,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 1,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_site_w.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 177539,
+    "chromeStartMs": 6217,
+    "bootMs": 5995,
+    "startMs": 5131,
+    "waitMs": 2500,
+    "framesMs": 793,
+    "prepMs": 288,
+    "shotMs": 143809,
+    "captures": [
+     {
+      "bytes": 801506,
+      "ms": 143809
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "chase_start",
+   "kind": "chase",
+   "mode": "chase",
+   "viewpoint": "start",
+   "image": "previews/base10_chase_start.png",
+   "png_sha256": "494c68f018c1f440beb6c8a6c8591e18badd3911394ebfe904a74e69cabcba09",
+   "png_bytes": 980034,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_chase_start.json",
+   "shot_json_sha256": "415208695e9213c728eb38b54704d100e16df0684366ba78cd4c3ddfb23313e0",
+   "net_json": "previews/base10_chase_start.net.json",
+   "net_json_sha256": "8eca5b67b21d905704a0bed949d2c3a6ea0d94b9c5a61f4412db332e683b2122",
+   "args": [
+    "--view=start",
+    "--day=0.02",
+    "--chase",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_chase_start --view=start --day=0.02 --chase --wait=2500 --net-log",
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face_kind": "chase"
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": -1.5708,
+    "camera_pos": [
+     -17.3,
+     4.58,
+     -33.6
+    ],
+    "camera_fov": 56,
+    "view_forward_xz": [
+     -8.7,
+     0.0
+    ],
+    "heading_error_deg": 0.0,
+    "orbit_dist_m": 8.7
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 768,
+     "triangles": 2175643,
+     "points": 4548,
+     "lines": 0,
+     "frame": 643,
+     "geometries": 479,
+     "textures": 135,
+     "programs": 81
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.4626,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.4626,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 19.35803925463309,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 107,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 19.35803925463309,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 2,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.4626000000238397
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 107,
+      "updates": 107,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.09112101489125796,
+      "rainLowGain": 0.054672608934754764,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.9112101489125795,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_chase_start.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 146806,
+    "chromeStartMs": 6721,
+    "bootMs": 6478,
+    "startMs": 4541,
+    "waitMs": 2500,
+    "framesMs": 6470,
+    "prepMs": 837,
+    "shotMs": 125475,
+    "captures": [
+     {
+      "bytes": 980034,
+      "ms": 125475
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "chase"
+   }
+  },
+  {
+   "view": "chase_hub",
+   "kind": "chase",
+   "mode": "chase",
+   "viewpoint": "hub",
+   "image": "previews/base10_chase_hub.png",
+   "png_sha256": "fc6f7693737a4b85e4ba6234572693dd229bf2cce8e9e92768e404cd87a805ae",
+   "png_bytes": 1022452,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_chase_hub.json",
+   "shot_json_sha256": "d461811251ba83d5d6a7b41767d1c2bcb470367a47d6bca0c47e33d287745d91",
+   "net_json": "previews/base10_chase_hub.net.json",
+   "net_json_sha256": "88b9664cdd6ecf8158bf975fd7a64ea425a2752f6016f4fd1d5694dda4e9996e",
+   "args": [
+    "--view=hub",
+    "--day=0.02",
+    "--chase",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_chase_hub --view=hub --day=0.02 --chase --wait=2500 --net-log",
+   "request": {
+    "x": 0.0,
+    "z": 0.0,
+    "forward": [
+     0.0,
+     1.0
+    ],
+    "face_kind": "chase"
+   },
+   "effective": {
+    "rover_pos": [
+     -4,
+     1.06,
+     -4
+    ],
+    "rover_yaw_rad": 0.0384,
+    "camera_pos": [
+     -4.3,
+     5.174,
+     -11.802
+    ],
+    "camera_fov": 56,
+    "view_forward_xz": [
+     0.3,
+     7.802
+    ],
+    "heading_error_deg": 2.2,
+    "orbit_dist_m": 7.808
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 960,
+     "triangles": 2539377,
+     "points": 4583,
+     "lines": 0,
+     "frame": 435,
+     "geometries": 623,
+     "textures": 204,
+     "programs": 89
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.301,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.301,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 19.391372587966423,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 99,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 19.391372587966423,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 3,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.3009999999999984
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 99,
+      "updates": 99,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.0924012129569942,
+      "rainLowGain": 0.055440727774196515,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.9240121295699419,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_chase_hub.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 107982,
+    "chromeStartMs": 10805,
+    "bootMs": 10533,
+    "startMs": 5790,
+    "waitMs": 2500,
+    "framesMs": 2219,
+    "prepMs": 31,
+    "shotMs": 86248,
+    "captures": [
+     {
+      "bytes": 1022452,
+      "ms": 86248
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "chase"
+   }
+  },
+  {
+   "view": "dusk_start",
+   "kind": "dusk",
+   "mode": "photo",
+   "viewpoint": "start",
+   "image": "previews/base10_dusk_start.png",
+   "png_sha256": "fa16d35534d380851161b931ca7b190976fc0205c165f35e99d103b1718cbe44",
+   "png_bytes": 975623,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_dusk_start.json",
+   "shot_json_sha256": "28901942864a2961eb72470cad93feb8af669147d42d31cceeafd27dd5c4ab7e",
+   "net_json": "previews/base10_dusk_start.net.json",
+   "net_json_sha256": "7c7fe827e3bd8d73c29563d8cab861818b1b2a655fbde21e35ac655c9f5b27e4",
+   "args": [
+    "--view=start",
+    "--day=0.74",
+    "--photo",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_dusk_start --view=start --day=0.74 --photo --wait=2500 --net-log",
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": 0.74,
+    "nightF": 0,
+    "duskF": 0.9997,
+    "dayF": 0.149,
+    "stormF": 0,
+    "clock": "17:45",
+    "fogDensity": 0.00171,
+    "fogColor": {
+     "hex": "#b7677a",
+     "linear": [
+      0.476,
+      0.136,
+      0.1955
+     ]
+    },
+    "lights": {
+     "hemi": 1.419,
+     "amb": 0.172,
+     "fill": 0.388,
+     "fillMagenta": 0.275,
+     "fillCyan": 0.21,
+     "sun": 0.693,
+     "sunColor": "#ffaea0",
+     "hemiSky": "#ad8bb2",
+     "hemiGround": "#955d69"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 1.024,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 772,
+     "triangles": 2280263,
+     "points": 4580,
+     "lines": 0,
+     "frame": 721,
+     "geometries": 588,
+     "textures": 218,
+     "programs": 85
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.4,
+      "threshold": 6,
+      "radius": 0.28
+     },
+     "final": {
+      "uNight": 0,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0,
+      "uAnaStrength": 0.1,
+      "uAnaThreshold": 2,
+      "uAnaGate": 1,
+      "uStarAmt": 0,
+      "uStarThr": 3.6,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.4672,
+      "uSunUV": [
+       0.9907,
+       0.7623,
+       null
+      ],
+      "uGodRay": 0.149,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 0.12,
+      "uScanAmt": 0,
+      "uRainLens": 0
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0.149,
+     "uDayRaw": 0.149,
+     "uStorm": 0,
+     "uTime": 3.4672,
+     "uMoonF": 0,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": 0.0629,
+     "uMoonDirY": 0.3523
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 0.5498372043139724,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 0.6925127195444801,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 0,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 107,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 0,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 0,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 3,
+      "pixelRatio": 1,
+      "level": 0.6925127195444801,
+      "refl": 0.8656408994306002,
+      "ripple": 0.20775381586334404,
+      "wet": 0.27700508781779204,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 0.5498372043139724,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.467199999928472
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 107,
+      "updates": 107,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.06373066990003617,
+      "rainLowGain": 0.0382384019400217,
+      "masterGain": 0.22,
+      "visibility": 0.6997928054905103,
+      "gust": 0.9107077037661886,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_dusk_start.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 127049,
+    "chromeStartMs": 7046,
+    "bootMs": 6762,
+    "startMs": 3722,
+    "waitMs": 2500,
+    "framesMs": 5292,
+    "prepMs": 6831,
+    "shotMs": 98707,
+    "captures": [
+     {
+      "bytes": 975623,
+      "ms": 98707
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "day_start",
+   "kind": "day",
+   "mode": "photo",
+   "viewpoint": "start",
+   "image": "previews/base10_day_start.png",
+   "png_sha256": "47904f5e6de37bfb3c12a710a97894013ae607f4538de2b26fda66dd955793f7",
+   "png_bytes": 968059,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_day_start.json",
+   "shot_json_sha256": "8b40ccbe92e6064057eea2f2a34f8cee6008ca369f621f7a7edb659d55c2f50a",
+   "net_json": "previews/base10_day_start.net.json",
+   "net_json_sha256": "7faa5e437e14a5875e9dfc5fc0dfb5d427be758e95ef2ca24c4c4a9e7f0189bd",
+   "args": [
+    "--view=start",
+    "--day=0.5",
+    "--photo",
+    "--wait=2500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_day_start --view=start --day=0.5 --photo --wait=2500 --net-log",
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": 0.5,
+    "nightF": 0,
+    "duskF": 0,
+    "dayF": 1,
+    "stormF": 0,
+    "clock": "12:00",
+    "fogDensity": 0.002736,
+    "fogColor": {
+     "hex": "#b4927d",
+     "linear": [
+      0.459,
+      0.2865,
+      0.2057
+     ]
+    },
+    "lights": {
+     "hemi": 1.53,
+     "amb": 0.24,
+     "fill": 0.49,
+     "fillMagenta": 0,
+     "fillCyan": 0,
+     "sun": 4.45,
+     "sunColor": "#ffedd7",
+     "hemiSky": "#a0c5e2",
+     "hemiGround": "#86776f"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.99,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 722,
+     "triangles": 2101839,
+     "points": 4556,
+     "lines": 0,
+     "frame": 903,
+     "geometries": 471,
+     "textures": 134,
+     "programs": 73
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.4,
+      "threshold": 6,
+      "radius": 0.28
+     },
+     "final": {
+      "uNight": 0,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0,
+      "uAnaStrength": 0.1,
+      "uAnaThreshold": 2,
+      "uAnaGate": 1,
+      "uStarAmt": 0,
+      "uStarThr": 3.6,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.2831,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 0.12,
+      "uScanAmt": 0,
+      "uRainLens": 0
+     }
+    },
+    "skyUniforms": {
+     "uDay": 1,
+     "uDayRaw": 1,
+     "uStorm": 0,
+     "uTime": 3.2831,
+     "uMoonF": 0,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": 1,
+     "uMoonDirY": 0.3523
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 1
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 0,
+      "activeDraws": 0
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 0,
+      "activeDraws": 0
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 0,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 99,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 0,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 0,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 0,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 2,
+      "pixelRatio": 1,
+      "level": 0,
+      "refl": 0,
+      "ripple": 0,
+      "wet": 0,
+      "visible": false
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 0,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 0,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.28310000002384
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 99,
+      "updates": 99,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0,
+      "rainLowGain": 0,
+      "masterGain": 0.22,
+      "visibility": 0,
+      "gust": 0.9248638082030438,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_day_start.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 132191,
+    "chromeStartMs": 6090,
+    "bootMs": 5857,
+    "startMs": 5909,
+    "waitMs": 2500,
+    "framesMs": 846,
+    "prepMs": 7758,
+    "shotMs": 108773,
+    "captures": [
+     {
+      "bytes": 968059,
+      "ms": 108773
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "storm_start",
+   "kind": "storm",
+   "mode": "photo",
+   "viewpoint": "start",
+   "image": "previews/base10_storm_start.png",
+   "png_sha256": "7c170830d273ff8cfe90cf057339fa2d7d0b75e7c89671c72fe48bc0bef13963",
+   "png_bytes": 668883,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_storm_start.json",
+   "shot_json_sha256": "0c038dd38e1bba9f05e27ffbabcaca60d60703b842918aabcc1578b344420882",
+   "net_json": "previews/base10_storm_start.net.json",
+   "net_json_sha256": "8555d155278508aff493d3e413e70fe8b34b44683703a85de3d56b4ab5266cd8",
+   "args": [
+    "--view=start",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--storm",
+    "--eval=window.__RSB.pinStorm(\"front\", -80)",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_storm_start --view=start --day=0.02 --photo --wait=2500 --storm --eval=window.__RSB.pinStorm(\"front\", -80) --net-log",
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0.9295,
+    "clock": "00:28",
+    "fogDensity": 0.02221,
+    "fogColor": {
+     "hex": "#5b3e50",
+     "linear": [
+      0.1039,
+      0.0475,
+      0.0793
+     ]
+    },
+    "lights": {
+     "hemi": 1.311,
+     "amb": 0.4,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.9,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#545878",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 763,
+     "triangles": 2182437,
+     "points": 4643,
+     "lines": 0,
+     "frame": 903,
+     "geometries": 480,
+     "textures": 135,
+     "programs": 82
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.2618,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0.92955,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.34614,
+      "uAnaThreshold": 1.17077,
+      "uAnaGate": 1,
+      "uStarAmt": 0.26384,
+      "uStarThr": 2.8135,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.4645,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.2742,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0.58272,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 0.72114,
+      "uScanAmt": 0.00945,
+      "uRainLens": 0.9683
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0.9295,
+     "uTime": 3.2742,
+     "uMoonF": 0.1634,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 0.34931537779790534,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 0,
+      "strikes": 0,
+      "activeDraws": 0,
+      "nextIn": 4.071900716020416,
+      "schedule": 1
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 99,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 0,
+      "maxRibbons": 5,
+      "verts": 0,
+      "maxVerts": 330,
+      "boltTris": 0,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 0,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0.9299920572761591,
+      "schedule": 1,
+      "nextIn": 4.071900716020416,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 0,
+      "lastTopY": 0,
+      "lastBottomY": 0,
+      "lastAzimuth": 0
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 2,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 0.901418952391735,
+      "ripple": 0.14662433905236338,
+      "wet": 0.47436395682309657,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 0.34931537779790534,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.2742000000476823
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 99,
+      "updates": 99,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 0,
+      "autoThunders": 0,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.04952154292098876,
+      "rainLowGain": 0.029712925752593253,
+      "masterGain": 0.22,
+      "visibility": 0.5352252698556467,
+      "gust": 0.9252467271275326,
+      "flash": 0,
+      "lastThunderStrength": 0,
+      "lastThunderDelay": 0,
+      "lastThunderDur": 0,
+      "lastThunderCutoff": 0,
+      "lastThunderCutoffLo": 0
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": null,
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_storm_start.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 88296,
+    "chromeStartMs": 6146,
+    "bootMs": 5899,
+    "startMs": 5833,
+    "waitMs": 2500,
+    "framesMs": 7302,
+    "prepMs": 3482,
+    "shotMs": 62687,
+    "captures": [
+     {
+      "bytes": 668883,
+      "ms": 62687
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "view"
+   }
+  },
+  {
+   "view": "show_hub",
+   "kind": "show",
+   "mode": "photo",
+   "viewpoint": "hub",
+   "image": "previews/base10_show_hub.png",
+   "png_sha256": "4eddca498233a4fc1abcf677461a5769b4b677dd0552d6da9bb697aa8e1e09d0",
+   "png_bytes": 974108,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_show_hub.json",
+   "shot_json_sha256": "ceb8c1b91d55b215f87037d07eae40391b37b4d4691d0d53eee4ee3d1e069821",
+   "net_json": "previews/base10_show_hub.net.json",
+   "net_json_sha256": "44b16e2fdba2c97410e4c36f4269a112ffb52ca0f522da0e9f558dd3d7081373",
+   "args": [
+    "--view=hub",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--shot=show",
+    "--show-t=23",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_show_hub --view=hub --day=0.02 --photo --wait=2500 --shot=show --show-t=23 --net-log",
+   "request": {
+    "x": 0.0,
+    "z": 0.0,
+    "forward": [
+     0.0,
+     1.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -4,
+     1.06,
+     -4
+    ],
+    "rover_yaw_rad": 3.1,
+    "camera_pos": [
+     -3.675,
+     3.346,
+     -11.8
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -0.325,
+     7.8
+    ],
+    "heading_error_deg": 2.39,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#2b2f54",
+     "linear": [
+      0.0238,
+      0.0289,
+      0.0892
+     ]
+    },
+    "lights": {
+     "hemi": 1.17,
+     "amb": 0.33,
+     "fill": 0.37,
+     "fillMagenta": 0.468,
+     "fillCyan": 0.357,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0,
+    "envShow": 0.9639
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 998,
+     "triangles": 2580717,
+     "points": 4733,
+     "lines": 0,
+     "frame": 1952,
+     "geometries": 718,
+     "textures": 277,
+     "programs": 90
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 26.4466,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 26.4466,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0.9639,
+     "uFlash": 0,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 0,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0,
+      "ribbons": 5,
+      "strikes": 1,
+      "activeDraws": 0,
+      "nextIn": 8.941322004856982,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": true,
+       "phase": 3,
+       "level": 0.9638957956090543,
+       "t": 23.000000000000476,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": true,
+      "phase": 3,
+      "level": 0.9638957956090543,
+      "t": 23.000000000000476,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 1,
+      "phase": 3,
+      "level": 0.9638957956090543,
+      "peakLevel": 0.9638957956090543,
+      "peakGain": 0.8766247080774565,
+      "shows": 1,
+      "scheduled": 0,
+      "triggered": 1,
+      "completed": 0,
+      "releases": 0,
+      "cues": 2,
+      "cuesStart": 1,
+      "cuesPeak": 1,
+      "cuesEnd": 0,
+      "updates": 799,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0,
+     "counts": {
+      "ribbons": 5,
+      "maxRibbons": 5,
+      "verts": 186,
+      "maxVerts": 330,
+      "boltTris": 176,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 0,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 0,
+      "maxDraws": 2,
+      "strikes": 1,
+      "flash": 0,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 8.941322004856982,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 1165.0252641644329,
+      "lastTopY": 867.4475046806037,
+      "lastBottomY": 287.99304543063045,
+      "lastAzimuth": 1.152644662980662
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 4,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0.9638957956090543,
+      "showPhase": 0.75,
+      "showClock": 55.72130192453789
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 799,
+      "updates": 799,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 2,
+      "autoThunders": 2,
+      "cues": 2,
+      "lastCue": 2,
+      "rainGain": 0.0859374888276147,
+      "rainLowGain": 0.05156249329656881,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.8593748882761469,
+      "flash": 0,
+      "lastThunderStrength": 0.8310588284237685,
+      "lastThunderDelay": 0.7435852303169668,
+      "lastThunderDur": 2.7035742036908323,
+      "lastThunderCutoff": 149.8622744018212,
+      "lastThunderCutoffLo": 101.23245114379462
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": {
+    "kind": "show",
+    "triggered": true,
+    "program": null,
+    "target": 23,
+    "steps": 690,
+    "dt": 0.03333333333333333,
+    "state": {
+     "active": true,
+     "phase": 3,
+     "level": 0.9638957956090543,
+     "t": 23.000000000000476,
+     "cycle": 0
+    },
+    "uShow": 0.9638957956090543,
+    "envShow": 0.9638957956090543,
+    "counts": {
+     "enabled": 1,
+     "active": 1,
+     "phase": 3,
+     "level": 0.9638957956090543,
+     "peakLevel": 0.9638957956090543,
+     "peakGain": 0.8766247080774565,
+     "shows": 1,
+     "scheduled": 0,
+     "triggered": 1,
+     "completed": 0,
+     "releases": 0,
+     "cues": 2,
+     "cuesStart": 1,
+     "cuesPeak": 1,
+     "cuesEnd": 0,
+     "updates": 799,
+     "materials": 9,
+     "cyan": 2,
+     "magenta": 2,
+     "amber": 2,
+     "white": 1,
+     "red": 2,
+     "period": 120,
+     "duration": 28,
+     "startAt": 8,
+     "nightMin": 0.3
+    }
+   },
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_show_hub.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 59323,
+    "chromeStartMs": 4831,
+    "bootMs": 4610,
+    "startMs": 3028,
+    "waitMs": 2500,
+    "framesMs": 4864,
+    "prepMs": 1301,
+    "shotMs": 37027,
+    "captures": [
+     {
+      "bytes": 974108,
+      "ms": 37027
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "show"
+   }
+  },
+  {
+   "view": "bolt_start",
+   "kind": "bolt",
+   "mode": "photo",
+   "viewpoint": "start",
+   "image": "previews/base10_bolt_start.png",
+   "png_sha256": "4e250e8caf9d374fc29173610ce18e03de6a70646bf480cb41d78e4ca9dded6f",
+   "png_bytes": 953950,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_bolt_start.json",
+   "shot_json_sha256": "53e64c088420a3c731e827449f8d41f4dd9fd3b946f1cda8d61c96e5941e11ef",
+   "net_json": "previews/base10_bolt_start.net.json",
+   "net_json_sha256": "4925652079fc005fb4b3029a803d0d7a32e48a7d64faf3a7f397a05f7a96b5b3",
+   "args": [
+    "--view=start",
+    "--day=0.02",
+    "--photo",
+    "--wait=2500",
+    "--shot=bolt",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_bolt_start --view=start --day=0.02 --photo --wait=2500 --shot=bolt --net-log",
+   "request": {
+    "x": -22.0,
+    "z": -33.6,
+    "forward": [
+     -1.0,
+     0.0
+    ],
+    "face_kind": "photo"
+   },
+   "effective": {
+    "rover_pos": [
+     -26,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": 1.5708,
+    "camera_pos": [
+     -18.193,
+     3.296,
+     -33.6
+    ],
+    "camera_fov": 55.05,
+    "view_forward_xz": [
+     -7.807,
+     0.0
+    ],
+    "heading_error_deg": 0.0,
+    "orbit_dist_m": 7.807
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": 1,
+    "duskF": 0,
+    "dayF": 0,
+    "stormF": 0,
+    "clock": "00:28",
+    "fogDensity": 0.001026,
+    "fogColor": {
+     "hex": "#9a9fb2",
+     "linear": [
+      0.3212,
+      0.3479,
+      0.4475
+     ]
+    },
+    "lights": {
+     "hemi": 1.906,
+     "amb": 0.538,
+     "fill": 0.603,
+     "fillMagenta": 0.762,
+     "fillCyan": 0.582,
+     "sun": 0.91,
+     "sunColor": "#c9e5fb",
+     "hemiSky": "#4b6d97",
+     "hemiGround": "#6f3c6e"
+    },
+    "envTune": {
+     "nightHemi": 1,
+     "nightAmb": 1,
+     "fillScale": 1,
+     "fogScale": 0.977,
+     "fogColorMul": 0.85
+    },
+    "exposure": 0.555,
+    "envFlash": 0.7866,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": 1,
+    "drawSize": [
+     1280,
+     720
+    ],
+    "frameStats": {
+     "calls": 763,
+     "triangles": 2178725,
+     "points": 4623,
+     "lines": 0,
+     "frame": 877,
+     "geometries": 480,
+     "textures": 135,
+     "programs": 82
+    },
+    "post": {
+     "bloom": {
+      "strength": 0.232,
+      "threshold": 0.45,
+      "radius": 0.62
+     },
+     "final": {
+      "uNight": 1,
+      "uStorm": 0,
+      "uCyberAna": 0,
+      "uCyberCA": 0,
+      "uCaAmount": 0.002,
+      "uAnaStrength": 0.48,
+      "uAnaThreshold": 0.95,
+      "uAnaGate": 1,
+      "uStarAmt": 0.42,
+      "uStarThr": 2.2,
+      "uStarStep": 0.0075,
+      "uCyberStar": 0,
+      "uFlash": 0,
+      "uExposure": 1,
+      "uGrade": 1,
+      "uVignette": 0.26,
+      "uGrain": 0.008,
+      "uAnaW": 1,
+      "uStarW": 1,
+      "uRainLensW": 1,
+      "uTime": 3.4727,
+      "uSunUV": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uGodRay": 0,
+      "uCA": 0,
+      "uDirt": 0,
+      "uHeat": 0,
+      "uHotspot": [
+       0.5,
+       0.5,
+       null
+      ],
+      "uRes": [
+       1280,
+       720,
+       null
+      ],
+      "uCyberTone": 1,
+      "uScanAmt": 0.014,
+      "uRainLens": 0.55
+     }
+    },
+    "skyUniforms": {
+     "uDay": 0,
+     "uDayRaw": 0,
+     "uStorm": 0,
+     "uTime": 3.4727,
+     "uMoonF": 1,
+     "uGlowW": 0.85,
+     "uShow": 0,
+     "uFlash": 0.7866,
+     "uSunDirY": -0.9543,
+     "uMoonDirY": 0.6131
+    }
+   },
+   "modules": {
+    "neon_counts_summary": {
+     "life": {
+      "draws": 4,
+      "tris": 2368,
+      "lanes": 8,
+      "cars": 264,
+      "arcs": 20,
+      "beacons": 37,
+      "beams": 14,
+      "pillars": 1
+     },
+     "weather": {
+      "draws": 4,
+      "tris": 4164,
+      "maxDraws": 4,
+      "maxTris": 7406,
+      "rainDrops": 1600,
+      "splashes": 480,
+      "activeDraws": 4
+     },
+     "holo": {
+      "draws": 4,
+      "tris": 1506,
+      "maxDraws": 4,
+      "maxTris": 1506,
+      "holograms": 4,
+      "level": 1,
+      "activeDraws": 4
+     },
+     "wet": {
+      "draws": 1,
+      "tris": 4608,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "level": 1,
+      "activeDraws": 1
+     },
+     "thunder": {
+      "draws": 2,
+      "tris": 160,
+      "maxDraws": 2,
+      "maxTris": 384,
+      "flash": 0.7866278610664876,
+      "ribbons": 4,
+      "strikes": 2,
+      "activeDraws": 1,
+      "nextIn": 18.94461202678457,
+      "schedule": 0
+     },
+     "show": {
+      "show_state": {
+       "active": false,
+       "phase": -1,
+       "level": 0,
+       "t": 0,
+       "cycle": 0
+      }
+     },
+     "audio": {
+      "flash": 0.7866278610664876,
+      "nodes": 39
+     }
+    },
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": {
+     "state": {
+      "active": false,
+      "phase": -1,
+      "level": 0,
+      "t": 0,
+      "cycle": 0
+     },
+     "counts": {
+      "enabled": 1,
+      "active": 0,
+      "phase": -1,
+      "level": 0,
+      "peakLevel": 0,
+      "peakGain": 0,
+      "shows": 0,
+      "scheduled": 0,
+      "triggered": 0,
+      "completed": 0,
+      "releases": 0,
+      "cues": 0,
+      "cuesStart": 0,
+      "cuesPeak": 0,
+      "cuesEnd": 0,
+      "updates": 123,
+      "materials": 9,
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "period": 120,
+      "duration": 28,
+      "startAt": 8,
+      "nightMin": 0.3
+     }
+    },
+    "thunder": {
+     "flash": 0.786628,
+     "counts": {
+      "ribbons": 4,
+      "maxRibbons": 5,
+      "verts": 168,
+      "maxVerts": 330,
+      "boltTris": 160,
+      "maxBoltTris": 320,
+      "glowTris": 64,
+      "tris": 160,
+      "maxTris": 384,
+      "draws": 2,
+      "activeDraws": 1,
+      "maxDraws": 2,
+      "strikes": 2,
+      "flash": 0.7866278610664876,
+      "nightF": 1,
+      "stormF": 0,
+      "schedule": 0,
+      "nextIn": 18.94461202678457,
+      "skyFlash": 1,
+      "glow": 0,
+      "lastRadius": 946.9462013337761,
+      "lastTopY": 844.4133941782638,
+      "lastBottomY": 290.52555087953806,
+      "lastAzimuth": -2.9139751808004117
+     }
+    },
+    "wetGround": {
+     "tune": {
+      "wetness": 0.4,
+      "refl": 1.25,
+      "ripple": 0.3
+     },
+     "counts": {
+      "grid": 48,
+      "verts": 2401,
+      "tris": 4608,
+      "draws": 1,
+      "activeDraws": 1,
+      "maxDraws": 1,
+      "maxTris": 4608,
+      "radius": 110,
+      "lights": 8,
+      "ripples": 3,
+      "resamples": 2,
+      "pixelRatio": 1,
+      "level": 1,
+      "refl": 1.25,
+      "ripple": 0.3,
+      "wet": 0.4,
+      "visible": true
+     }
+    },
+    "skyHolo": {
+     "counts": {
+      "holograms": 4,
+      "draws": 4,
+      "activeDraws": 4,
+      "tris": 1506,
+      "trisHalo": 192,
+      "trisSphere": 1216,
+      "trisBanner": 2,
+      "trisRune": 96,
+      "verts": 989,
+      "maxTris": 1506,
+      "maxDraws": 4,
+      "level": 1,
+      "show": 0,
+      "showPhase": 0,
+      "showClock": 3.472700000047679
+     }
+    },
+    "nightAudio": {
+     "counts": {
+      "available": true,
+      "enabled": true,
+      "muted": false,
+      "running": false,
+      "frames": 123,
+      "updates": 123,
+      "nodes": 39,
+      "bufferBytes": 1058400,
+      "sampleRate": 44100,
+      "volume": 1,
+      "thunders": 1,
+      "autoThunders": 1,
+      "cues": 0,
+      "lastCue": 0,
+      "rainGain": 0.09100968011646053,
+      "rainLowGain": 0.05460580806987631,
+      "masterGain": 0.22,
+      "visibility": 1,
+      "gust": 0.9100968011646052,
+      "flash": 0.7866278610664876,
+      "lastThunderStrength": 0.6220592079364167,
+      "lastThunderDelay": 0.8137419814243911,
+      "lastThunderDur": 2.3481637697950446,
+      "lastThunderCutoff": 123.05372088681906,
+      "lastThunderCutoffLo": 90
+     }
+    },
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": true,
+     "neonLife": true,
+     "skyHolo": true,
+     "megacity": true,
+     "others": [
+      "wetGround",
+      "thunder",
+      "nightAudio",
+      "nightShow"
+     ],
+     "r10": [
+      "wetGround",
+      "skyHolo"
+     ]
+    }
+   },
+   "shot_meta": {
+    "kind": "bolt",
+    "trigger": true,
+    "replayTrigger": true,
+    "strength": 1,
+    "dt": 0.002,
+    "probeSteps": 7,
+    "peakStep": 6,
+    "peakVal": 0.7866278610664876,
+    "finalFlash": 0.7866278610664876,
+    "envFlash": 0.7866278610664876,
+    "skyFlash": 0.7866278610664876,
+    "counts": {
+     "ribbons": 4,
+     "verts": 168,
+     "boltTris": 160,
+     "tris": 160,
+     "activeDraws": 1,
+     "strikes": 2,
+     "flash": 0.7866278610664876,
+     "schedule": 0,
+     "lastRadius": 946.9462013337761,
+     "lastTopY": 844.4133941782638,
+     "lastBottomY": 290.52555087953806,
+     "lastAzimuth": -2.9139751808004117
+    }
+   },
+   "network": {
+    "summary": {
+     "total": 410,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 410
+     }
+    },
+    "file": "previews/base10_bolt_start.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 40
+   },
+   "timing": {
+    "totalMs": 50868,
+    "chromeStartMs": 3449,
+    "bootMs": 3231,
+    "startMs": 2600,
+    "waitMs": 2500,
+    "framesMs": 779,
+    "prepMs": 4686,
+    "shotMs": 36781,
+    "captures": [
+     {
+      "bytes": 953950,
+      "ms": 36781
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "bolt"
+   }
+  },
+  {
+   "view": "menu",
+   "kind": "menu",
+   "mode": "menu",
+   "viewpoint": null,
+   "image": "previews/base10_menu.png",
+   "png_sha256": "215c4dd113a1e68f771164a177cb323c8e61bf6076033443d47f79067c4e87fd",
+   "png_bytes": 1384202,
+   "width": 1280,
+   "height": 720,
+   "shot_json": "previews/base10_menu.json",
+   "shot_json_sha256": "9deb5efcb4d40d122e82440d3132a49f28e9aad93ddfaf8a882d9d626ff689e4",
+   "net_json": "previews/base10_menu.net.json",
+   "net_json_sha256": "4506cab486282cf4d72b67b993c093cd993f37236f54243075465980ddaf113e",
+   "args": [
+    "--menu",
+    "--wait=1500",
+    "--net-log"
+   ],
+   "command": "node .ultramath/smy30sq63/m13/out/shot10.mjs .ultramath/smy30sq63/m13/previews/base10_menu --menu --wait=1500 --net-log",
+   "request": null,
+   "effective": {
+    "rover_pos": [
+     -22,
+     1.01,
+     -33.6
+    ],
+    "rover_yaw_rad": -1.5708,
+    "camera_pos": [
+     0,
+     0,
+     0
+    ],
+    "camera_fov": 60,
+    "view_forward_xz": null,
+    "heading_error_deg": null,
+    "orbit_dist_m": null
+   },
+   "env": {
+    "dayT_pin": null,
+    "nightF": null,
+    "duskF": null,
+    "dayF": null,
+    "stormF": null,
+    "clock": null,
+    "fogDensity": null,
+    "fogColor": null,
+    "lights": null,
+    "envTune": null,
+    "exposure": null,
+    "envFlash": null,
+    "envShow": null
+   },
+   "render": {
+    "quality": "std",
+    "pixelRatio": null,
+    "drawSize": null,
+    "frameStats": null,
+    "post": null,
+    "skyUniforms": null
+   },
+   "modules": {
+    "neon_counts_summary": {},
+    "megacity": {
+     "missing": [],
+     "instances": 123,
+     "draws": 82,
+     "tris": 510184,
+     "materials": 40,
+     "assets": {
+      "loaded": 18,
+      "missing": 0,
+      "total": 18
+     },
+     "airships": 2,
+     "flagship": 2,
+     "droppedSkyline": 13,
+     "showArrays": {
+      "asset": "mega_show_arrays",
+      "ok": true,
+      "expected": 21,
+      "placed": 21,
+      "byNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "specByNode": {
+       "beam_pod": 15,
+       "ring_emitter": 1,
+       "holo_lens": 2,
+       "laser_mast": 3
+      },
+      "missingNodes": [],
+      "tris": 59648
+     },
+     "showMounts_summary": {
+      "count": 21,
+      "crown": 0
+     },
+     "anchors_summary": {
+      "count": 65
+     },
+     "materialGroups": {
+      "cyan": 2,
+      "magenta": 2,
+      "amber": 2,
+      "white": 1,
+      "red": 2,
+      "windows": 16,
+      "ads": 4
+     }
+    },
+    "nightShow": null,
+    "thunder": null,
+    "wetGround": null,
+    "skyHolo": null,
+    "nightAudio": null,
+    "showBeams": null,
+    "showOn": null,
+    "modules": {
+     "neonWeather": false,
+     "neonLife": false,
+     "skyHolo": false,
+     "megacity": true,
+     "others": [],
+     "r10": []
+    }
+   },
+   "shot_meta": {
+    "kind": "menu",
+    "ready": {
+     "coverOk": true,
+     "coverW": 1672,
+     "coverH": 941,
+     "fontsStatus": "loaded"
+    },
+    "menuVisible": true,
+    "loaderHidden": true,
+    "backgroundImage": "linear-gradient(90deg, rgba(0, 20, 31, 0.333), rgba(0, 0, 0, 0) 55%), url(\"http://127.0.0.1:5173/afterglow.png\")",
+    "coverResource": [
+     {
+      "name": "http://127.0.0.1:5173/afterglow.png",
+      "duration": 14,
+      "transferSize": 2407439,
+      "decodedBodySize": 2407139,
+      "responseStatus": 200
+     }
+    ],
+    "cover": {
+     "complete": true,
+     "w": 1672,
+     "h": 941
+    },
+    "fonts": "loaded",
+    "startBtn": {
+     "x": 95,
+     "y": 256,
+     "w": 269,
+     "h": 39
+    },
+    "startLabel": "开始行动",
+    "wordmark": "REDSTARBASE",
+    "title": "RED STARBASE · 赤星基地 · 余晖行动"
+   },
+   "network": {
+    "summary": {
+     "total": 404,
+     "ge400": 0,
+     "failed": 0,
+     "canceled": 0,
+     "byStatus": {
+      "200": 404
+     }
+    },
+    "file": "previews/base10_menu.net.json"
+   },
+   "console": {
+    "exceptions": 0,
+    "errors": 0,
+    "warnings": 0
+   },
+   "timing": {
+    "totalMs": 7305,
+    "chromeStartMs": 4360,
+    "bootMs": 4137,
+    "startMs": 0,
+    "waitMs": 1500,
+    "framesMs": 0,
+    "prepMs": 0,
+    "shotMs": 1390,
+    "captures": [
+     {
+      "bytes": 1384202,
+      "ms": 1390
+     }
+    ]
+   },
+   "tool": {
+    "shot": "shot10.mjs",
+    "version": 2,
+    "kind": "menu"
+   }
+  }
+ ]
+}

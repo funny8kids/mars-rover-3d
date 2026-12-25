@@ -1,0 +1,20 @@
+{
+ "tool": "selftest.mjs",
+ "member": "m13",
+ "round": 10,
+ "ok": true,
+ "checks": 268,
+ "passed": 268,
+ "failed": 0,
+ "failures": [],
+ "highlights": {
+  "previews": 14,
+  "png_total_mb": 13.14,
+  "night_median_mean": 50.098,
+  "storm_median": 30.485,
+  "bolt_flash": 0.7866278610664876,
+  "show_level": 0.9638957956090543,
+  "network_ge400": 0,
+  "console_errors": 0
+ }
+}

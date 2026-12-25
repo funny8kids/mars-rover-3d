@@ -1,0 +1,12 @@
+{
+ "exposure_mul": 0.44,
+ "glowW": 0.70,
+ "wetWetness": 0.46,
+ "wetRefl": 1.60,
+ "keyB": 0.80,
+ "hemiB": 0.86,
+ "fillCyan": 0.60,
+ "fillMag": 1.30,
+ "postSplit": 0.55,
+ "stormLiftM1": 1.45
+}

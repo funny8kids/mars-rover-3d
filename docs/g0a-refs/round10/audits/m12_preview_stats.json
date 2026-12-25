@@ -1,0 +1,119 @@
+{
+ "kit_cloud_lens_front.png": {
+  "w": 520,
+  "h": 900,
+  "mean": 60.6,
+  "median": 60.1,
+  "p99": 126.8,
+  "max": 230.7,
+  "bright220": 0.0038
+ },
+ "kit_cloud_lens_night.png": {
+  "w": 520,
+  "h": 900,
+  "mean": 15.9,
+  "median": 13.1,
+  "p99": 53.8,
+  "max": 239.8,
+  "bright220": 0.0039
+ },
+ "kit_cloud_lens_threeq.png": {
+  "w": 520,
+  "h": 900,
+  "mean": 57.8,
+  "median": 57.1,
+  "p99": 114.2,
+  "max": 231.4,
+  "bright220": 0.0034
+ },
+ "kit_holo_ribbon_front.png": {
+  "w": 1100,
+  "h": 460,
+  "mean": 70.4,
+  "median": 58.0,
+  "p99": 227.4,
+  "max": 246.5,
+  "bright220": 0.0422
+ },
+ "kit_holo_ribbon_night.png": {
+  "w": 1100,
+  "h": 460,
+  "mean": 33.3,
+  "median": 17.2,
+  "p99": 235.2,
+  "max": 250.9,
+  "bright220": 0.0345
+ },
+ "kit_holo_ribbon_threeq.png": {
+  "w": 1100,
+  "h": 460,
+  "mean": 63.1,
+  "median": 54.1,
+  "p99": 226.9,
+  "max": 246.1,
+  "bright220": 0.0306
+ },
+ "kit_lineup_day.png": {
+  "w": 1200,
+  "h": 420,
+  "mean": 60.0,
+  "median": 56.3,
+  "p99": 225.7,
+  "max": 246.9,
+  "bright220": 0.0111
+ },
+ "kit_lineup_night.png": {
+  "w": 1200,
+  "h": 420,
+  "mean": 19.7,
+  "median": 16.9,
+  "p99": 233.8,
+  "max": 250.8,
+  "bright220": 0.0118
+ },
+ "kit_sky_fan_front.png": {
+  "w": 880,
+  "h": 620,
+  "mean": 67.1,
+  "median": 58.0,
+  "p99": 227.7,
+  "max": 247.8,
+  "bright220": 0.0328
+ },
+ "kit_sky_fan_night.png": {
+  "w": 880,
+  "h": 620,
+  "mean": 31.3,
+  "median": 17.9,
+  "p99": 235.3,
+  "max": 251.4,
+  "bright220": 0.0283
+ },
+ "kit_sky_fan_threeq.png": {
+  "w": 880,
+  "h": 620,
+  "mean": 60.8,
+  "median": 55.1,
+  "p99": 227.1,
+  "max": 247.1,
+  "bright220": 0.0244
+ },
+ "mega_sky_crown_front.png": {
+  "w": 700,
+  "h": 860,
+  "mean": 63.4,
+  "median": 60.2,
+  "p99": 216.9,
+  "max": 247.8,
+  "bright220": 0.0094
+ },
+ "mega_sky_crown_threeq.png": {
+  "w": 700,
+  "h": 860,
+  "mean": 63.4,
+  "median": 60.2,
+  "p99": 220.0,
+  "max": 247.8,
+  "bright220": 0.01
+ }
+}

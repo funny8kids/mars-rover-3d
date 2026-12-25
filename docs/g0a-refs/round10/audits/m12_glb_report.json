@@ -1,0 +1,218 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/out/mega_sky_crown.glb",
+ "bytes": 665912,
+ "kb": 650.3,
+ "extensionsUsed": [
+  "KHR_materials_emissive_strength"
+ ],
+ "images": 0,
+ "textures": 0,
+ "materials": [
+  {
+   "name": "mega_dark",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_steel",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_hull",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_trim",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_glass",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "neon_cyan",
+   "emissiveStrength": 5,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_magenta",
+   "emissiveStrength": 5,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_amber",
+   "emissiveStrength": 4.5,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_white",
+   "emissiveStrength": 4,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_red",
+   "emissiveStrength": 6,
+   "has_emissive": true
+  }
+ ],
+ "nodes": {
+  "cloud_lens": {
+   "tris": 5196,
+   "verts_gltf": 6759,
+   "primitives": 10,
+   "materials": {
+    "mega_dark": 980,
+    "mega_steel": 880,
+    "mega_hull": 496,
+    "mega_trim": 1636,
+    "mega_glass": 12,
+    "neon_cyan": 564,
+    "neon_magenta": 28,
+    "neon_amber": 80,
+    "neon_white": 448,
+    "neon_red": 72
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -13.66,
+     -2.0,
+     -9.339
+    ],
+    "max": [
+     13.66,
+     141.53,
+     13.235
+    ]
+   },
+   "size_xyz": [
+    27.32,
+    143.53,
+    22.574
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    85.26214599609375,
+    0,
+    0
+   ]
+  },
+  "holo_ribbon": {
+   "tris": 3376,
+   "verts_gltf": 5472,
+   "primitives": 10,
+   "materials": {
+    "mega_dark": 1020,
+    "mega_steel": 780,
+    "mega_hull": 32,
+    "mega_trim": 488,
+    "mega_glass": 24,
+    "neon_cyan": 464,
+    "neon_magenta": 248,
+    "neon_amber": 24,
+    "neon_white": 280,
+    "neon_red": 16
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -54.05,
+     -1.8,
+     -3.05
+    ],
+    "max": [
+     54.05,
+     33.854,
+     3.05
+    ]
+   },
+   "size_xyz": [
+    108.1,
+    35.654,
+    6.1
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    156.97213745117188,
+    0,
+    0
+   ]
+  },
+  "sky_fan": {
+   "tris": 4152,
+   "verts_gltf": 5455,
+   "primitives": 8,
+   "materials": {
+    "mega_dark": 746,
+    "mega_steel": 752,
+    "mega_hull": 1024,
+    "mega_trim": 582,
+    "mega_glass": 48,
+    "neon_cyan": 608,
+    "neon_white": 352,
+    "neon_red": 40
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -33.876,
+     -1.6,
+     -33.478
+    ],
+    "max": [
+     33.726,
+     17.447,
+     33.564
+    ]
+   },
+   "size_xyz": [
+    67.602,
+    19.047,
+    67.042
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    33.875938415527344,
+    0,
+    0
+   ]
+  }
+ },
+ "checks": {
+  "palette_ok": true,
+  "mats_le_10": true,
+  "neon_strength_ok": true,
+  "bad_materials": [],
+  "bad_neon": [],
+  "required_nodes": true,
+  "all_closed": true,
+  "tris_le_14000": true,
+  "verts_le_30000": true,
+  "kb_le_3072": true,
+  "no_textures": true,
+  "per_node_caps": {
+   "sky_fan": true,
+   "cloud_lens": true,
+   "holo_ribbon": true
+  },
+  "sky_fan_ring_diameter_in_48_64": true,
+  "cloud_lens_height_in_120_150": true,
+  "holo_ribbon_length_in_90_120": true,
+  "sky_fan_centered_origin": true,
+  "cloud_lens_centered_origin": true,
+  "holo_ribbon_centered_origin": true,
+  "bottom_origin_embed_le_3m": true
+ },
+ "total_tris": 12724,
+ "total_verts_gltf": 17686,
+ "node_names": [
+  "cloud_lens",
+  "holo_ribbon",
+  "sky_fan"
+ ],
+ "all_checks_ok": true
+}

@@ -216,7 +216,7 @@ function recentre(root) {
 // centre recentre would slide mega_skyline ~74 m off-centre for no benefit.
 const NO_RECENTRE = new Set(['sol_kite','sol_outposts','rim_rock', 'lox_stand', 'flag_cloth', 'sol_tower', 'starship_stack', 'sol_districts',
   'mega_spire', 'mega_arcology_a', 'mega_arcology_b', 'mega_skyline', 'mega_maglev', 'mega_holo_ads', 'mega_airships', 'mega_gate', 'mega_refinery',
-  'mega_rimwall', 'mega_skyring', 'mega_pyramid', 'mega_stadium', 'mega_megablocks', 'mega_holotower', 'mega_flagship', 'mega_arch', 'mega_show_arrays']);
+  'mega_rimwall', 'mega_skyring', 'mega_pyramid', 'mega_stadium', 'mega_megablocks', 'mega_holotower', 'mega_flagship', 'mega_arch', 'mega_show_arrays', 'mega_sky_crown']);
 
 // name may carry a subfolder prefix, e.g. 'kenney/space/hangar_largeA'
 // These two legacy GLBs were modelled with Y-up translations but Z-up

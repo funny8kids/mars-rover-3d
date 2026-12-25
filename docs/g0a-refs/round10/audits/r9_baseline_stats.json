@@ -1,0 +1,1223 @@
+{
+ "start": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_start.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 58.522,
+  "median": 47.989,
+  "std": 33.727,
+  "min": 10.1,
+  "max": 242.81,
+  "p5": 26.149,
+  "p95": 122.044,
+  "p99": 203.844,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.5343,
+  "dark_pct": 0.0,
+  "bands": {
+   "top": {
+    "mean": 69.577,
+    "median": 54.766,
+    "p95": 178.02
+   },
+   "mid": {
+    "mean": 61.925,
+    "median": 61.93,
+    "p95": 90.6
+   },
+   "bottom": {
+    "mean": 44.063,
+    "median": 39.764,
+    "p95": 84.51
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 1.579,
+   "top_over_mid": 1.1236,
+   "mid_over_bottom": 1.4054
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 80.508,
+    "median": 65.76,
+    "p95": 186.93
+   },
+   "horizon": {
+    "mean": 68.701,
+    "median": 73.265,
+    "p95": 98.04
+   },
+   "bottom20": {
+    "mean": 44.608,
+    "median": 38.814,
+    "p95": 92.86
+   }
+  },
+  "channel_mean": {
+   "r": 39.027,
+   "g": 60.589,
+   "b": 95.444
+  },
+  "blue_red_ratio": 2.4456,
+  "blue_green_ratio": 1.5753,
+  "sat_mean": 0.6549,
+  "sat_p95": 0.954,
+  "cyan": {
+   "pct": 17.6522,
+   "lum_pct": 21.9438,
+   "pixels": 162683
+  },
+  "magenta": {
+   "pct": 2.8104,
+   "lum_pct": 3.618,
+   "pixels": 25901
+  },
+  "amber": {
+   "pct": 0.4724,
+   "lum_pct": 1.3721,
+   "pixels": 4354
+  },
+  "neon": {
+   "pct": 4.1315,
+   "lum_pct": 7.527,
+   "pixels": 38076
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 8884,
+   "share_pct": 0.964,
+   "lum_share_pct": 3.3245,
+   "mean_thick_px": 6.749,
+   "p95_thick_px": 17.0,
+   "max_thick_px": 28,
+   "mean_len_px": 62.66,
+   "p95_len_px": 161.0,
+   "mean_sat": 0.255,
+   "blue_red_ratio": 0.996
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 1953,
+   "share_pct": 0.2119,
+   "lum_share_pct": 0.818,
+   "mean_thick_px": 3.634,
+   "p95_thick_px": 9.0,
+   "max_thick_px": 15,
+   "mean_len_px": 56.14,
+   "p95_len_px": 160.0,
+   "mean_sat": 0.1893,
+   "blue_red_ratio": 1.018
+  }
+ },
+ "hub": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_hub.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 41.328,
+  "median": 30.76,
+  "std": 30.958,
+  "min": 4.37,
+  "max": 244.01,
+  "p5": 13.752,
+  "p95": 95.211,
+  "p99": 183.597,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.1817,
+  "dark_pct": 1.5736,
+  "bands": {
+   "top": {
+    "mean": 52.425,
+    "median": 44.146,
+    "p95": 128.69
+   },
+   "mid": {
+    "mean": 43.241,
+    "median": 39.283,
+    "p95": 84.8
+   },
+   "bottom": {
+    "mean": 28.319,
+    "median": 22.535,
+    "p95": 79.43
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 1.8512,
+   "top_over_mid": 1.2124,
+   "mid_over_bottom": 1.5269
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 57.23,
+    "median": 49.026,
+    "p95": 140.27
+   },
+   "horizon": {
+    "mean": 48.192,
+    "median": 46.855,
+    "p95": 87.61
+   },
+   "bottom20": {
+    "mean": 31.407,
+    "median": 22.59,
+    "p95": 101.69
+   }
+  },
+  "channel_mean": {
+   "r": 29.662,
+   "g": 42.272,
+   "b": 66.335
+  },
+  "blue_red_ratio": 2.2363,
+  "blue_green_ratio": 1.5692,
+  "sat_mean": 0.6539,
+  "sat_p95": 0.9714,
+  "cyan": {
+   "pct": 11.7319,
+   "lum_pct": 16.5668,
+   "pixels": 108121
+  },
+  "magenta": {
+   "pct": 1.7501,
+   "lum_pct": 2.3174,
+   "pixels": 16129
+  },
+  "amber": {
+   "pct": 1.7445,
+   "lum_pct": 4.1141,
+   "pixels": 16077
+  },
+  "neon": {
+   "pct": 1.5704,
+   "lum_pct": 4.3384,
+   "pixels": 14473
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 3565,
+   "share_pct": 0.3868,
+   "lum_share_pct": 1.9532,
+   "mean_thick_px": 6.618,
+   "p95_thick_px": 15.0,
+   "max_thick_px": 18,
+   "mean_len_px": 51.27,
+   "p95_len_px": 117.0,
+   "mean_sat": 0.2127,
+   "blue_red_ratio": 0.946
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 1079,
+   "share_pct": 0.1171,
+   "lum_share_pct": 0.6365,
+   "mean_thick_px": 3.904,
+   "p95_thick_px": 9.0,
+   "max_thick_px": 9,
+   "mean_len_px": 40.89,
+   "p95_len_px": 89.0,
+   "mean_sat": 0.1828,
+   "blue_red_ratio": 0.92
+  }
+ },
+ "site_n": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_site_n.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 67.385,
+  "median": 68.068,
+  "std": 37.497,
+  "min": 10.74,
+  "max": 244.56,
+  "p5": 22.485,
+  "p95": 161.785,
+  "p99": 209.843,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.2841,
+  "dark_pct": 0.0,
+  "bands": {
+   "top": {
+    "mean": 57.611,
+    "median": 38.933,
+    "p95": 177.26
+   },
+   "mid": {
+    "mean": 62.727,
+    "median": 65.883,
+    "p95": 99.91
+   },
+   "bottom": {
+    "mean": 81.817,
+    "median": 74.715,
+    "p95": 168.34
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 0.7041,
+   "top_over_mid": 0.9184,
+   "mid_over_bottom": 0.7667
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 60.957,
+    "median": 43.575,
+    "p95": 162.73
+   },
+   "horizon": {
+    "mean": 48.135,
+    "median": 45.379,
+    "p95": 92.31
+   },
+   "bottom20": {
+    "mean": 83.891,
+    "median": 71.855,
+    "p95": 170.48
+   }
+  },
+  "channel_mean": {
+   "r": 32.302,
+   "g": 73.508,
+   "b": 110.037
+  },
+  "blue_red_ratio": 3.4065,
+  "blue_green_ratio": 1.4969,
+  "sat_mean": 0.7241,
+  "sat_p95": 1.0,
+  "cyan": {
+   "pct": 59.3747,
+   "lum_pct": 69.2951,
+   "pixels": 547197
+  },
+  "magenta": {
+   "pct": 3.3639,
+   "lum_pct": 2.1519,
+   "pixels": 31002
+  },
+  "amber": {
+   "pct": 0.2013,
+   "lum_pct": 0.4985,
+   "pixels": 1855
+  },
+  "neon": {
+   "pct": 6.135,
+   "lum_pct": 9.6446,
+   "pixels": 56540
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 14654,
+   "share_pct": 1.5901,
+   "lum_share_pct": 4.4485,
+   "mean_thick_px": 7.025,
+   "p95_thick_px": 16.0,
+   "max_thick_px": 29,
+   "mean_len_px": 99.62,
+   "p95_len_px": 280.0,
+   "mean_sat": 0.3257,
+   "blue_red_ratio": 1.351
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 4352,
+   "share_pct": 0.4722,
+   "lum_share_pct": 1.5598,
+   "mean_thick_px": 4.588,
+   "p95_thick_px": 9.0,
+   "max_thick_px": 13,
+   "mean_len_px": 50.62,
+   "p95_len_px": 152.0,
+   "mean_sat": 0.1647,
+   "blue_red_ratio": 1.15
+  }
+ },
+ "site_s": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_site_s.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 54.807,
+  "median": 48.724,
+  "std": 34.143,
+  "min": 11.38,
+  "max": 243.26,
+  "p5": 22.58,
+  "p95": 125.985,
+  "p99": 212.348,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.4146,
+  "dark_pct": 0.0,
+  "bands": {
+   "top": {
+    "mean": 55.61,
+    "median": 40.559,
+    "p95": 161.88
+   },
+   "mid": {
+    "mean": 49.549,
+    "median": 44.57,
+    "p95": 100.92
+   },
+   "bottom": {
+    "mean": 59.263,
+    "median": 51.787,
+    "p95": 124.87
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 0.9384,
+   "top_over_mid": 1.1223,
+   "mid_over_bottom": 0.8361
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 65.648,
+    "median": 49.865,
+    "p95": 190.44
+   },
+   "horizon": {
+    "mean": 44.701,
+    "median": 37.38,
+    "p95": 89.92
+   },
+   "bottom20": {
+    "mean": 61.629,
+    "median": 52.422,
+    "p95": 140.79
+   }
+  },
+  "channel_mean": {
+   "r": 39.197,
+   "g": 56.782,
+   "b": 81.214
+  },
+  "blue_red_ratio": 2.0719,
+  "blue_green_ratio": 1.4303,
+  "sat_mean": 0.598,
+  "sat_p95": 0.9041,
+  "cyan": {
+   "pct": 18.3351,
+   "lum_pct": 19.3235,
+   "pixels": 168976
+  },
+  "magenta": {
+   "pct": 2.828,
+   "lum_pct": 2.6429,
+   "pixels": 26063
+  },
+  "amber": {
+   "pct": 3.7691,
+   "lum_pct": 6.1959,
+   "pixels": 34736
+  },
+  "neon": {
+   "pct": 1.8109,
+   "lum_pct": 4.2537,
+   "pixels": 16689
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 12302,
+   "share_pct": 1.3349,
+   "lum_share_pct": 4.8804,
+   "mean_thick_px": 8.829,
+   "p95_thick_px": 30.0,
+   "max_thick_px": 42,
+   "mean_len_px": 70.93,
+   "p95_len_px": 135.0,
+   "mean_sat": 0.251,
+   "blue_red_ratio": 0.877
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 5081,
+   "share_pct": 0.5513,
+   "lum_share_pct": 2.2654,
+   "mean_thick_px": 6.731,
+   "p95_thick_px": 10.0,
+   "max_thick_px": 27,
+   "mean_len_px": 60.33,
+   "p95_len_px": 130.0,
+   "mean_sat": 0.1936,
+   "blue_red_ratio": 0.877
+  }
+ },
+ "site_e": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_site_e.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 58.323,
+  "median": 45.916,
+  "std": 39.551,
+  "min": 11.17,
+  "max": 245.49,
+  "p5": 26.658,
+  "p95": 150.337,
+  "p99": 221.728,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.7222,
+  "dark_pct": 0.0,
+  "bands": {
+   "top": {
+    "mean": 77.541,
+    "median": 57.486,
+    "p95": 203.93
+   },
+   "mid": {
+    "mean": 46.059,
+    "median": 37.893,
+    "p95": 90.27
+   },
+   "bottom": {
+    "mean": 51.369,
+    "median": 46.868,
+    "p95": 108.42
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 1.5095,
+   "top_over_mid": 1.6835,
+   "mid_over_bottom": 0.8966
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 92.186,
+    "median": 73.042,
+    "p95": 214.32
+   },
+   "horizon": {
+    "mean": 45.899,
+    "median": 38.567,
+    "p95": 86.29
+   },
+   "bottom20": {
+    "mean": 53.658,
+    "median": 49.371,
+    "p95": 111.15
+   }
+  },
+  "channel_mean": {
+   "r": 41.684,
+   "g": 60.486,
+   "b": 85.888
+  },
+  "blue_red_ratio": 2.0604,
+  "blue_green_ratio": 1.42,
+  "sat_mean": 0.5957,
+  "sat_p95": 0.8947,
+  "cyan": {
+   "pct": 20.163,
+   "lum_pct": 23.6363,
+   "pixels": 185822
+  },
+  "magenta": {
+   "pct": 3.1873,
+   "lum_pct": 3.4033,
+   "pixels": 29374
+  },
+  "amber": {
+   "pct": 0.8188,
+   "lum_pct": 2.533,
+   "pixels": 7546
+  },
+  "neon": {
+   "pct": 3.0155,
+   "lum_pct": 6.75,
+   "pixels": 27791
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 20615,
+   "share_pct": 2.2369,
+   "lum_share_pct": 7.6701,
+   "mean_thick_px": 9.318,
+   "p95_thick_px": 32.0,
+   "max_thick_px": 66,
+   "mean_len_px": 69.31,
+   "p95_len_px": 157.0,
+   "mean_sat": 0.294,
+   "blue_red_ratio": 1.025
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 7293,
+   "share_pct": 0.7913,
+   "lum_share_pct": 2.9995,
+   "mean_thick_px": 5.171,
+   "p95_thick_px": 10.0,
+   "max_thick_px": 25,
+   "mean_len_px": 43.97,
+   "p95_len_px": 72.0,
+   "mean_sat": 0.2547,
+   "blue_red_ratio": 0.903
+  }
+ },
+ "site_w": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_site_w.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 62.933,
+  "median": 61.108,
+  "std": 37.01,
+  "min": 11.25,
+  "max": 245.03,
+  "p5": 21.969,
+  "p95": 143.951,
+  "p99": 211.217,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.3652,
+  "dark_pct": 0.0,
+  "bands": {
+   "top": {
+    "mean": 52.922,
+    "median": 31.345,
+    "p95": 190.03
+   },
+   "mid": {
+    "mean": 64.783,
+    "median": 64.058,
+    "p95": 101.43
+   },
+   "bottom": {
+    "mean": 71.095,
+    "median": 64.023,
+    "p95": 143.74
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 0.7444,
+   "top_over_mid": 0.8169,
+   "mid_over_bottom": 0.9112
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 64.204,
+    "median": 41.176,
+    "p95": 205.98
+   },
+   "horizon": {
+    "mean": 58.924,
+    "median": 56.574,
+    "p95": 91.1
+   },
+   "bottom20": {
+    "mean": 73.421,
+    "median": 62.448,
+    "p95": 144.02
+   }
+  },
+  "channel_mean": {
+   "r": 36.255,
+   "g": 67.196,
+   "b": 99.269
+  },
+  "blue_red_ratio": 2.7381,
+  "blue_green_ratio": 1.4773,
+  "sat_mean": 0.7175,
+  "sat_p95": 1.0,
+  "cyan": {
+   "pct": 52.2587,
+   "lum_pct": 53.7994,
+   "pixels": 481616
+  },
+  "magenta": {
+   "pct": 3.0944,
+   "lum_pct": 2.9921,
+   "pixels": 28518
+  },
+  "amber": {
+   "pct": 0.4479,
+   "lum_pct": 1.2741,
+   "pixels": 4128
+  },
+  "neon": {
+   "pct": 1.7769,
+   "lum_pct": 3.1638,
+   "pixels": 16376
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 11148,
+   "share_pct": 1.2096,
+   "lum_share_pct": 3.989,
+   "mean_thick_px": 8.713,
+   "p95_thick_px": 27.0,
+   "max_thick_px": 56,
+   "mean_len_px": 58.15,
+   "p95_len_px": 124.0,
+   "mean_sat": 0.2129,
+   "blue_red_ratio": 1.032
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 5538,
+   "share_pct": 0.6009,
+   "lum_share_pct": 2.1233,
+   "mean_thick_px": 6.308,
+   "p95_thick_px": 15.0,
+   "max_thick_px": 37,
+   "mean_len_px": 48.22,
+   "p95_len_px": 99.0,
+   "mean_sat": 0.1865,
+   "blue_red_ratio": 1.067
+  }
+ },
+ "storm": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_storm.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 36.608,
+  "median": 30.369,
+  "std": 19.896,
+  "min": 6.01,
+  "max": 242.81,
+  "p5": 16.359,
+  "p95": 67.078,
+  "p99": 106.421,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.053,
+  "dark_pct": 0.3231,
+  "bands": {
+   "top": {
+    "mean": 29.69,
+    "median": 24.851,
+    "p95": 64.93
+   },
+   "mid": {
+    "mean": 45.915,
+    "median": 45.223,
+    "p95": 67.5
+   },
+   "bottom": {
+    "mean": 34.22,
+    "median": 29.229,
+    "p95": 82.59
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 0.8676,
+   "top_over_mid": 0.6466,
+   "mid_over_bottom": 1.3418
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 32.538,
+    "median": 25.348,
+    "p95": 66.0
+   },
+   "horizon": {
+    "mean": 51.488,
+    "median": 55.843,
+    "p95": 71.72
+   },
+   "bottom20": {
+    "mean": 35.926,
+    "median": 28.269,
+    "p95": 95.94
+   }
+  },
+  "channel_mean": {
+   "r": 41.124,
+   "g": 34.448,
+   "b": 44.709
+  },
+  "blue_red_ratio": 1.0872,
+  "blue_green_ratio": 1.2979,
+  "sat_mean": 0.366,
+  "sat_p95": 0.6087,
+  "cyan": {
+   "pct": 2.5029,
+   "lum_pct": 2.0203,
+   "pixels": 23067
+  },
+  "magenta": {
+   "pct": 26.6335,
+   "lum_pct": 21.2291,
+   "pixels": 245454
+  },
+  "amber": {
+   "pct": 5.9583,
+   "lum_pct": 11.3017,
+   "pixels": 54912
+  },
+  "neon": {
+   "pct": 0.122,
+   "lum_pct": 0.5406,
+   "pixels": 1124
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 1268,
+   "share_pct": 0.1376,
+   "lum_share_pct": 0.7723,
+   "mean_thick_px": 6.361,
+   "p95_thick_px": 9.0,
+   "max_thick_px": 9,
+   "mean_len_px": 41.68,
+   "p95_len_px": 117.0,
+   "mean_sat": 0.1913,
+   "blue_red_ratio": 0.798
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 144,
+   "share_pct": 0.0156,
+   "lum_share_pct": 0.0921,
+   "mean_thick_px": 4.167,
+   "p95_thick_px": 5.0,
+   "max_thick_px": 5,
+   "mean_len_px": 24.0,
+   "p95_len_px": 24.0,
+   "mean_sat": 0.0976,
+   "blue_red_ratio": 0.902
+  }
+ },
+ "dusk": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_dusk.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 75.499,
+  "median": 62.262,
+  "std": 39.002,
+  "min": 4.94,
+  "max": 247.0,
+  "p5": 37.527,
+  "p95": 175.232,
+  "p99": 211.149,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.4874,
+  "dark_pct": 0.0163,
+  "bands": {
+   "top": {
+    "mean": 90.189,
+    "median": 68.005,
+    "p95": 197.63
+   },
+   "mid": {
+    "mean": 80.623,
+    "median": 80.432,
+    "p95": 119.25
+   },
+   "bottom": {
+    "mean": 55.685,
+    "median": 53.651,
+    "p95": 69.17
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 1.6196,
+   "top_over_mid": 1.1187,
+   "mid_over_bottom": 1.4478
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 102.281,
+    "median": 77.796,
+    "p95": 200.85
+   },
+   "horizon": {
+    "mean": 87.294,
+    "median": 92.93,
+    "p95": 125.94
+   },
+   "bottom20": {
+    "mean": 54.082,
+    "median": 51.986,
+    "p95": 62.51
+   }
+  },
+  "channel_mean": {
+   "r": 95.141,
+   "g": 68.722,
+   "b": 84.795
+  },
+  "blue_red_ratio": 0.8913,
+  "blue_green_ratio": 1.2339,
+  "sat_mean": 0.3554,
+  "sat_p95": 0.633,
+  "cyan": {
+   "pct": 1.3493,
+   "lum_pct": 1.1143,
+   "pixels": 12435
+  },
+  "magenta": {
+   "pct": 28.737,
+   "lum_pct": 26.0153,
+   "pixels": 264840
+  },
+  "amber": {
+   "pct": 3.1516,
+   "lum_pct": 7.4405,
+   "pixels": 29045
+  },
+  "neon": {
+   "pct": 4.4622,
+   "lum_pct": 6.481,
+   "pixels": 41124
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 14481,
+   "share_pct": 1.5713,
+   "lum_share_pct": 3.8505,
+   "mean_thick_px": 10.819,
+   "p95_thick_px": 20.0,
+   "max_thick_px": 47,
+   "mean_len_px": 82.76,
+   "p95_len_px": 170.0,
+   "mean_sat": 0.2616,
+   "blue_red_ratio": 0.798
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 3486,
+   "share_pct": 0.3783,
+   "lum_share_pct": 1.0981,
+   "mean_thick_px": 5.984,
+   "p95_thick_px": 20.0,
+   "max_thick_px": 22,
+   "mean_len_px": 73.9,
+   "p95_len_px": 188.0,
+   "mean_sat": 0.2171,
+   "blue_red_ratio": 0.892
+  }
+ },
+ "day": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_day.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 123.657,
+  "median": 131.259,
+  "std": 39.276,
+  "min": 7.59,
+  "max": 244.0,
+  "p5": 36.605,
+  "p95": 188.018,
+  "p99": 216.406,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.51,
+  "dark_pct": 0.0175,
+  "bands": {
+   "top": {
+    "mean": 116.238,
+    "median": 113.38,
+    "p95": 196.79
+   },
+   "mid": {
+    "mean": 127.045,
+    "median": 137.689,
+    "p95": 161.59
+   },
+   "bottom": {
+    "mean": 127.688,
+    "median": 129.93,
+    "p95": 146.04
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 0.9103,
+   "top_over_mid": 0.9149,
+   "mid_over_bottom": 0.995
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 120.592,
+    "median": 123.219,
+    "p95": 198.94
+   },
+   "horizon": {
+    "mean": 128.592,
+    "median": 139.291,
+    "p95": 164.95
+   },
+   "bottom20": {
+    "mean": 129.989,
+    "median": 129.807,
+    "p95": 145.79
+   }
+  },
+  "channel_mean": {
+   "r": 148.944,
+   "g": 118.316,
+   "b": 102.102
+  },
+  "blue_red_ratio": 0.6855,
+  "blue_green_ratio": 0.863,
+  "sat_mean": 0.3309,
+  "sat_p95": 0.6606,
+  "cyan": {
+   "pct": 2.2945,
+   "lum_pct": 0.7414,
+   "pixels": 21146
+  },
+  "magenta": {
+   "pct": 0.6117,
+   "lum_pct": 0.9079,
+   "pixels": 5637
+  },
+  "amber": {
+   "pct": 34.2684,
+   "lum_pct": 36.3987,
+   "pixels": 315818
+  },
+  "neon": {
+   "pct": 18.9223,
+   "lum_pct": 19.87,
+   "pixels": 174388
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 40666,
+   "share_pct": 4.4125,
+   "lum_share_pct": 6.3038,
+   "mean_thick_px": 10.639,
+   "p95_thick_px": 24.0,
+   "max_thick_px": 47,
+   "mean_len_px": 131.31,
+   "p95_len_px": 404.0,
+   "mean_sat": 0.2098,
+   "blue_red_ratio": 0.822
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 5577,
+   "share_pct": 0.6051,
+   "lum_share_pct": 1.0569,
+   "mean_thick_px": 4.34,
+   "p95_thick_px": 7.0,
+   "max_thick_px": 21,
+   "mean_len_px": 147.36,
+   "p95_len_px": 281.0,
+   "mean_sat": 0.148,
+   "blue_red_ratio": 0.922
+  }
+ },
+ "show_hub": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_show_hub.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 47.724,
+  "median": 41.001,
+  "std": 30.938,
+  "min": 4.95,
+  "max": 245.44,
+  "p5": 16.046,
+  "p95": 103.018,
+  "p99": 189.995,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.2449,
+  "dark_pct": 1.2397,
+  "bands": {
+   "top": {
+    "mean": 56.626,
+    "median": 47.708,
+    "p95": 138.17
+   },
+   "mid": {
+    "mean": 45.068,
+    "median": 43.663,
+    "p95": 83.34
+   },
+   "bottom": {
+    "mean": 41.476,
+    "median": 38.009,
+    "p95": 92.31
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 1.3653,
+   "top_over_mid": 1.2565,
+   "mid_over_bottom": 1.0866
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 62.299,
+    "median": 53.789,
+    "p95": 149.11
+   },
+   "horizon": {
+    "mean": 47.448,
+    "median": 46.484,
+    "p95": 84.17
+   },
+   "bottom20": {
+    "mean": 46.484,
+    "median": 40.171,
+    "p95": 111.99
+   }
+  },
+  "channel_mean": {
+   "r": 31.271,
+   "g": 49.684,
+   "b": 76.751
+  },
+  "blue_red_ratio": 2.4544,
+  "blue_green_ratio": 1.5448,
+  "sat_mean": 0.6731,
+  "sat_p95": 0.9626,
+  "cyan": {
+   "pct": 16.3577,
+   "lum_pct": 18.7426,
+   "pixels": 150753
+  },
+  "magenta": {
+   "pct": 1.7007,
+   "lum_pct": 1.9798,
+   "pixels": 15674
+  },
+  "amber": {
+   "pct": 1.6483,
+   "lum_pct": 3.2449,
+   "pixels": 15191
+  },
+  "neon": {
+   "pct": 1.3801,
+   "lum_pct": 3.343,
+   "pixels": 12719
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 4362,
+   "share_pct": 0.4733,
+   "lum_share_pct": 2.0898,
+   "mean_thick_px": 7.53,
+   "p95_thick_px": 16.0,
+   "max_thick_px": 39,
+   "mean_len_px": 58.6,
+   "p95_len_px": 117.0,
+   "mean_sat": 0.1892,
+   "blue_red_ratio": 0.963
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 1205,
+   "share_pct": 0.1308,
+   "lum_share_pct": 0.6245,
+   "mean_thick_px": 3.824,
+   "p95_thick_px": 9.0,
+   "max_thick_px": 9,
+   "mean_len_px": 42.2,
+   "p95_len_px": 92.0,
+   "mean_sat": 0.1447,
+   "blue_red_ratio": 0.95
+  }
+ },
+ "bolt": {
+  "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/docs/g0a-refs/round9/previews/r9_bolt.png",
+  "width": 1280,
+  "height": 720,
+  "pixels": 921600,
+  "mean": 65.43,
+  "median": 54.628,
+  "std": 34.524,
+  "min": 12.89,
+  "max": 242.81,
+  "p5": 31.112,
+  "p95": 134.757,
+  "p99": 205.931,
+  "clip_pct": 0.0,
+  "clip_any_pct": 0.4983,
+  "dark_pct": 0.0,
+  "bands": {
+   "top": {
+    "mean": 80.46,
+    "median": 67.418,
+    "p95": 181.34
+   },
+   "mid": {
+    "mean": 66.545,
+    "median": 66.085,
+    "p95": 96.43
+   },
+   "bottom": {
+    "mean": 49.284,
+    "median": 45.112,
+    "p95": 89.51
+   }
+  },
+  "band_ratios": {
+   "top_over_bottom": 1.6326,
+   "top_over_mid": 1.2091,
+   "mid_over_bottom": 1.3502
+  },
+  "extra_bands": {
+   "top20": {
+    "mean": 92.293,
+    "median": 85.193,
+    "p95": 190.14
+   },
+   "horizon": {
+    "mean": 72.686,
+    "median": 77.256,
+    "p95": 103.73
+   },
+   "bottom20": {
+    "mean": 49.663,
+    "median": 43.972,
+    "p95": 96.29
+   }
+  },
+  "channel_mean": {
+   "r": 48.633,
+   "g": 66.778,
+   "b": 101.53
+  },
+  "blue_red_ratio": 2.0877,
+  "blue_green_ratio": 1.5204,
+  "sat_mean": 0.5863,
+  "sat_p95": 0.8654,
+  "cyan": {
+   "pct": 10.1469,
+   "lum_pct": 12.7592,
+   "pixels": 93514
+  },
+  "magenta": {
+   "pct": 4.1606,
+   "lum_pct": 4.5728,
+   "pixels": 38344
+  },
+  "amber": {
+   "pct": 0.4365,
+   "lum_pct": 1.1782,
+   "pixels": 4023
+  },
+  "neon": {
+   "pct": 4.878,
+   "lum_pct": 7.6777,
+   "pixels": 44956
+  },
+  "hbar": {
+   "threshold": 150,
+   "pixels": 9447,
+   "share_pct": 1.0251,
+   "lum_share_pct": 3.1598,
+   "mean_thick_px": 7.023,
+   "p95_thick_px": 18.0,
+   "max_thick_px": 29,
+   "mean_len_px": 65.76,
+   "p95_len_px": 168.0,
+   "mean_sat": 0.2441,
+   "blue_red_ratio": 1.006
+  },
+  "hbar_bright": {
+   "threshold": 200,
+   "pixels": 1995,
+   "share_pct": 0.2165,
+   "lum_share_pct": 0.7473,
+   "mean_thick_px": 3.691,
+   "p95_thick_px": 9.0,
+   "max_thick_px": 15,
+   "mean_len_px": 57.19,
+   "p95_len_px": 161.0,
+   "mean_sat": 0.1875,
+   "blue_red_ratio": 1.006
+  }
+ }
+}

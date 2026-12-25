@@ -1,0 +1,397 @@
+{
+ "schema": "rsb.round10_perf/v1",
+ "baseline_loaded": true,
+ "glb": {
+  "asset": "mega_sky_crown",
+  "member": "m12",
+  "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/out/mega_sky_crown.glb",
+  "found": true,
+  "checks": {
+   "exists": {
+    "pass_": true,
+    "detail": ".ultramath/smy30sq63/m12/out/mega_sky_crown.glb"
+   },
+   "budget": {
+    "pass_": true,
+    "detail": "prop_kit        12724   25000    650    0.0     0   10  PASS"
+   },
+   "palette": {
+    "pass_": true,
+    "detail": "10 mats all palette; neon=neon_cyan,neon_magenta,neon_amber,neon_white,neon_red; emissive ladder ok"
+   },
+   "nodes": {
+    "pass_": true,
+    "detail": "all 3 required nodes present: sky_fan,cloud_lens,holo_ribbon"
+   },
+   "brief": {
+    "pass_": true,
+    "detail": "8/8 brief checks pass: sky_fan:bbox [Ø 67.6 x 67.0 (48-64) height 19.0 baseY -1.6 ctr(-0.1,0.0)]; sky_fan:tris<=4200 [4152 tris]; cloud_lens:bbox [H 143.5 (120-150 tower) dish Ø 27.3 x 22.6 (24-32) baseY -2.0 ctr(0.0,1.9)]; cloud_lens:tris<=5800 [5196 tris]; holo_ribbon:bbox [L 108.1 (90-120) W 6.1 H 35.7 baseY -1.8 ctr(0.0,0.0)]; holo_ribbon:tris<=3800 [3376 tris]; kit:tris<=14000 [12724 tris]; kit:nodes3 [mesh nodes present: sky_fan, cloud_lens, holo_ribbon]"
+   },
+   "three_load_check": {
+    "pass_": true,
+    "detail": "meshes=28 tris=12724 nodes=3"
+   },
+   "closed_shells": {
+    "pass_": true,
+    "detail": "3/3 mesh nodes closed (welded 0.1 mm, 0 non-sheet boundary edges)"
+   },
+   "audit": {
+    "pass_": true,
+    "detail": "inv=0 nm=0 deg=0 bnd=0 float=0 inter=0 copl=0 (gap=310) [.ultramath/smy30sq63/m12/audits/audit_mega_sky_crown.json]"
+   },
+   "determinism": {
+    "pass_": true,
+    "detail": "two build sha256 identical (sha256_run1.txt=e7d0560296b3, sha256_run2.txt=e7d0560296b3)"
+   }
+  },
+  "info": {
+   "tris": 12724,
+   "verts": 17686,
+   "kb": 650.3046875,
+   "imgMB": 0.0,
+   "maxRes": 0,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "mega_glass",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_white",
+    "neon_red"
+   ],
+   "emissiveStrength": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    5,
+    5,
+    4.5,
+    4,
+    6
+   ],
+   "prims": 28,
+   "meshes": 3,
+   "extensionsUsed": [
+    "KHR_materials_emissive_strength"
+   ],
+   "mats": 10,
+   "images": 0,
+   "nodeCount": 3,
+   "nodeTris": {
+    "cloud_lens": 5196,
+    "holo_ribbon": 3376,
+    "sky_fan": 4152
+   },
+   "sha256": "e7d0560296b30fed4e69722f4552bcf03e7264cfeb29f3dfa4c0c4a07cc5d186",
+   "bytes": 665912,
+   "budget_line": "mega_sky_crown        prop_kit        12724   25000    650    0.0     0   10  PASS",
+   "brief": {
+    "sky_fan:bbox": {
+     "ok": true,
+     "detail": "Ø 67.6 x 67.0 (48-64) height 19.0 baseY -1.6 ctr(-0.1,0.0)"
+    },
+    "sky_fan:tris<=4200": {
+     "ok": true,
+     "detail": "4152 tris"
+    },
+    "cloud_lens:bbox": {
+     "ok": true,
+     "detail": "H 143.5 (120-150 tower) dish Ø 27.3 x 22.6 (24-32) baseY -2.0 ctr(0.0,1.9)"
+    },
+    "cloud_lens:tris<=5800": {
+     "ok": true,
+     "detail": "5196 tris"
+    },
+    "holo_ribbon:bbox": {
+     "ok": true,
+     "detail": "L 108.1 (90-120) W 6.1 H 35.7 baseY -1.8 ctr(0.0,0.0)"
+    },
+    "holo_ribbon:tris<=3800": {
+     "ok": true,
+     "detail": "3376 tris"
+    },
+    "kit:tris<=14000": {
+     "ok": true,
+     "detail": "12724 tris"
+    },
+    "kit:nodes3": {
+     "ok": true,
+     "detail": "mesh nodes present: sky_fan, cloud_lens, holo_ribbon"
+    }
+   },
+   "bbox": {
+    "cloud_lens": [
+     -13.66,
+     -2.0,
+     -9.34,
+     13.66,
+     141.53,
+     13.23
+    ],
+    "holo_ribbon": [
+     -54.05,
+     -1.8,
+     -3.05,
+     54.05,
+     33.85,
+     3.05
+    ],
+    "sky_fan": [
+     -33.88,
+     -1.6,
+     -33.48,
+     33.73,
+     17.45,
+     33.56
+    ]
+   },
+   "three_bbox": {
+    "min": [
+     0,
+     -2,
+     -33.47829818725586
+    ],
+    "max": [
+     211.02213668823242,
+     141.5301971435547,
+     33.56401062011719
+    ]
+   },
+   "three_tris": 12724,
+   "nodes_closed": 3,
+   "nodes_total": 3,
+   "sheet_forecast": [
+    "mega_dark",
+    "mega_hull",
+    "mega_steel",
+    "mega_trim"
+   ],
+   "boundary_edges_total": 0,
+   "audit": {
+    "file": ".ultramath/smy30sq63/m12/audits/audit_mega_sky_crown.json",
+    "inv": 0,
+    "nm": 0,
+    "deg": 0,
+    "bnd": 0,
+    "flo": 0,
+    "inter": 0,
+    "copl": 0,
+    "loose_gap": 310
+   }
+  },
+  "errors": [],
+  "warnings": [
+   "audit loose_gap=310"
+  ],
+  "pass_": true
+ },
+ "hi": {
+  "ok": true,
+  "buildMs": 306.2,
+  "quality": "hi",
+  "instances": 140,
+  "assets": {
+   "loaded": 19,
+   "missing": 0,
+   "total": 19
+  },
+  "missing": [],
+  "draws": 65,
+  "tris": 536969,
+  "verts": 550417,
+  "drawsByGroup": {
+   "static": 27,
+   "maglev": 0,
+   "airships": 19,
+   "flagship": 19
+  },
+  "materialCount": 31,
+  "showArrays": {
+   "ok": true,
+   "expected": 27,
+   "placed": 27,
+   "byNode": {
+    "beam_pod": 18,
+    "ring_emitter": 1,
+    "holo_lens": 2,
+    "laser_mast": 6
+   },
+   "tris": 38067
+  },
+  "crown": {
+   "ok": true,
+   "placed": 14,
+   "expected": 14,
+   "byNode": {
+    "sky_fan": 6,
+    "cloud_lens": 2,
+    "holo_ribbon": 6
+   },
+   "tris": 30682
+  },
+  "showMounts": 41,
+  "showMountByNode": {
+   "beam_pod": 18,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 6,
+   "sky_fan": 6,
+   "cloud_lens": 2,
+   "holo_ribbon": 6
+  },
+  "showMountByNodeBase": {
+   "beam_pod": 18,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 6
+  },
+  "showMountCrownCount": 14,
+  "anchors": 90,
+  "anchorKinds": {
+   "tower": 16,
+   "hub": 1,
+   "billboard": 12,
+   "arch": 4,
+   "pylon": 12,
+   "muzzle": 24,
+   "ring": 1,
+   "emitter": 4,
+   "lens": 4,
+   "fan": 6,
+   "ribbon": 6
+  },
+  "materialGroups": {
+   "cyan": 1,
+   "magenta": 1,
+   "amber": 1,
+   "white": 1,
+   "red": 1,
+   "windows": 16,
+   "ads": 4
+  },
+  "byAssetShow": {
+   "ok": true,
+   "instances": 27,
+   "tris": 38067
+  },
+  "byAssetCrown": {
+   "ok": true,
+   "instances": 14,
+   "tris": 30682
+  },
+  "droppedSkyline": 13,
+  "groupChildren": 4,
+  "crownGlb": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/out/mega_sky_crown.glb"
+ },
+ "std": {
+  "ok": true,
+  "buildMs": 247.5,
+  "quality": "std",
+  "instances": 123,
+  "assets": {
+   "loaded": 19,
+   "missing": 0,
+   "total": 19
+  },
+  "missing": [],
+  "draws": 56,
+  "tris": 439671,
+  "verts": 440653,
+  "drawsByGroup": {
+   "static": 27,
+   "maglev": 0,
+   "airships": 10,
+   "flagship": 19
+  },
+  "materialCount": 31,
+  "showArrays": {
+   "ok": true,
+   "expected": 21,
+   "placed": 21,
+   "byNode": {
+    "beam_pod": 15,
+    "ring_emitter": 1,
+    "holo_lens": 2,
+    "laser_mast": 3
+   },
+   "tris": 25560
+  },
+  "crown": {
+   "ok": true,
+   "placed": 11,
+   "expected": 11,
+   "byNode": {
+    "sky_fan": 6,
+    "cloud_lens": 2,
+    "holo_ribbon": 3
+   },
+   "tris": 24128
+  },
+  "showMounts": 32,
+  "showMountByNode": {
+   "beam_pod": 15,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 3,
+   "sky_fan": 6,
+   "cloud_lens": 2,
+   "holo_ribbon": 3
+  },
+  "showMountByNodeBase": {
+   "beam_pod": 15,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 3
+  },
+  "showMountCrownCount": 11,
+  "anchors": 76,
+  "anchorKinds": {
+   "tower": 13,
+   "hub": 1,
+   "billboard": 10,
+   "arch": 4,
+   "pylon": 12,
+   "muzzle": 18,
+   "ring": 1,
+   "emitter": 4,
+   "lens": 4,
+   "fan": 6,
+   "ribbon": 3
+  },
+  "materialGroups": {
+   "cyan": 1,
+   "magenta": 1,
+   "amber": 1,
+   "white": 1,
+   "red": 1,
+   "windows": 16,
+   "ads": 4
+  },
+  "byAssetShow": {
+   "ok": true,
+   "instances": 21,
+   "tris": 25560
+  },
+  "byAssetCrown": {
+   "ok": true,
+   "instances": 11,
+   "tris": 24128
+  },
+  "droppedSkyline": 13,
+  "groupChildren": 4,
+  "crownGlb": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy30sq63/m12/out/mega_sky_crown.glb"
+ },
+ "fx_hi": [
+  20,
+  18836
+ ],
+ "fx_std": [
+  20,
+  17214
+ ]
+}

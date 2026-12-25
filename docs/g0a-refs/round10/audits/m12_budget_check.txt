@@ -1,0 +1,4 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+mega_sky_crown        prop_kit        12724   25000    650    0.0     0   10  PASS
+
+SUMMARY assets=1 pass=1 fail=0  (exit 0)

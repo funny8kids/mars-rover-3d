@@ -1,7 +1,8 @@
-// Megacity assembly — round 9 "Rain-night Neon · Sky Dome Show" (WP m10) — megacity.js v3.
+// Megacity assembly — round 10 "Rain-night Neon · Show 2.0 + Performance" (WP m10) — megacity.js v5.
 //
-// createMegacity(scene, opts) loads the eighteen authored mega-structure GLBs (the 17 R7/R8
-// pieces + the R9 show-hardware kit mega_show_arrays) through the existing
+// createMegacity(scene, opts) loads the nineteen authored mega-structure GLBs (the 17 R7/R8
+// pieces + the R9 show-hardware kit mega_show_arrays + the R10 sky-crown kit mega_sky_crown)
+// through the existing
 // asset registry (assets.js `loadModel`), places them in the standard ring plan around the playable
 // crater rim (everything ground-based at r >= 300 m, no colliders, no shadow casters, fog on), and
 // returns a driver whose update(dt, elapsed, camera, state) flies the airship fleet and the flagship
@@ -61,6 +62,40 @@
 //   * `stats.showArrays` — { ok, expected, placed, byNode, specByNode, missingNodes, tris };
 //     `stats.anchors` = anchors.length.
 //
+// Round 10 additions (this WP — megacity.js v5; the R9 140-instance table, droppedSkyline,
+// auto-avoidance log, layoutHash f886802a…, the 27 mega_show_arrays mounts and every world pose
+// are unchanged):
+//   * PERFORMANCE (the city keeps the same 140 instances and the same look):
+//       - palette material signatures merge on name across GLBs (the five neon_* names already
+//         did in R9; R10 also merges mega_dark / mega_steel / mega_hull / mega_trim / mega_glass /
+//         mega_rust and drops `side` from the signature — mega_arch / mega_gate / mega_show_arrays
+//         authored their copies DoubleSide, the canonical bucket material is upgraded to
+//         DoubleSide when any source is, so nothing that was visible in R9 disappears).
+//       - the 38 maglev spans + 19 maglev pylons (same node, static placement, palette materials
+//         that already exist in the static batch) are baked into the static buckets instead of 15
+//         separate InstancedMesh draws -> 0 extra draws.
+//       - `cullChunk()`: every static chunk is filtered in world space against two provably
+//         invisible classes: (a) triangles entirely below the crater floor (max y < CULL.floorY,
+//         floor is >= -27.8 m everywhere around the ring) or downward-facing caps at ground level;
+//         (b) sub-pixel triangles: projected area < CULL.pxArea px² at 1280x720 / FOV 55 for a
+//         camera anywhere in the playable camera cylinder (r <= CULL.rPlay, 0 <= y <= CULL.yPlay).
+//         Instanced ship nodes are culled with an analytic lower-bound distance over their whole
+//         flight path. CULL is exported and `stats.cull` reports processed / dropped / kept tris.
+//   * NEW ASSET `mega_sky_crown` (3-node kit: sky_fan / cloud_lens / holo_ribbon), loaded in its own
+//     try/catch and recorded in `missing` like every other GLB. 14 show-crown mounts are resolved
+//     by `computeCrownMounts(plan, layout)` from a host-local table: 4 sky_fan on the pyramid crown
+//     (r 24, y 810), 2 sky_fan on the arch tower tops (x ±240, y 480.6) + 1 cloud_lens on the arch
+//     crown (y 537.5, host scale 0.98), 1 cloud_lens on the stadium hub (y 323.3), 6 holo_ribbon on
+//     the six kept rimwall chords (rimwall_a x -76 / y 184, rimwall_b x +80 / y 176.9, z 16). A
+//     mount whose host or kit node is missing is skipped (never floating).
+//   * `showMounts` is a SUPERSET: the R9 27 records first (unchanged), then the 14 crown records
+//     with `crown: true` — they are NOT added to `instances` (still the 140 R8 records).
+//   * `stats.crown = { asset, ok, expected, placed, byNode, specByNode, missingNodes, tris }`.
+//   * `anchors` grows with one geometry-measured crown anchor per installed crown mount (local
+//     bbox top of the mounted node, world-transformed through the mount record).
+//   * new exports: `SKY_CROWN_ASSET`, `SKY_CROWN_NODE_NAMES`, `SKY_CROWN_MOUNT_TABLE`,
+//     `SKY_CROWN_ANCHORS`, `computeCrownMounts(plan, layout)`, `CULL`.
+//
 // Determinism: no randomness, no Date/performance clocks; every angle/scale comes from the plan
 // tables below, so the instance table and `layout` are reproducible byte for byte.
 //
@@ -113,6 +148,8 @@ export const MEGACITY_ASSETS = [
   'mega_holotower', 'mega_flagship', 'mega_arch',
   // Round 9
   'mega_show_arrays',
+  // Round 10
+  'mega_sky_crown',
 ];
 
 // Heading for a model whose +Z face should look at the pit centre from (x, z) — the same
@@ -294,6 +331,11 @@ export const DEFAULT_PLAN = {
   // computeShowMounts(). `enabled: false` disables the kit; `skip` drops mounts by mount name,
   // host name or node name (e.g. 'beam_pod') — a ready-made quality trim hook.
   showArrays: { enabled: true, skip: [] },
+
+  // Round 10 sky-crown light rig (mega_sky_crown): 14 mounts are resolved from the host placements
+  // by computeCrownMounts(). `enabled: false` disables the kit; `skip` drops mounts by mount name,
+  // host name or node name ('sky_fan' / 'cloud_lens' / 'holo_ribbon') — a quality trim hook.
+  skyCrown: { enabled: true, skip: [] },
 };
 
 // ───────────────────────── plan plumbing ─────────────────────────
@@ -332,6 +374,7 @@ function clonePlan(src) {
     megablocks: copySection(src.megablocks),
     flagship: { ...src.flagship, ships: src.flagship.ships.map((o) => ({ ...o })), escorts: src.flagship.escorts.map((o) => ({ ...o })) },
     showArrays: { ...(src.showArrays || { enabled: true, skip: [] }), ...(Array.isArray(src.showArrays && src.showArrays.skip) ? { skip: src.showArrays.skip.slice() } : {}) },
+    skyCrown: { ...(src.skyCrown || { enabled: true, skip: [] }), ...(Array.isArray(src.skyCrown && src.skyCrown.skip) ? { skip: src.skyCrown.skip.slice() } : {}) },
   };
 }
 
@@ -370,7 +413,7 @@ function applyInstanceList(plan, list) {
 }
 
 const R8_OBJECT_KEYS = ['rimwall', 'skyring', 'pyramid', 'stadium', 'arch', 'holotower', 'megablocks', 'flagship'];
-const R9_OBJECT_KEYS = ['showArrays'];
+const R9_OBJECT_KEYS = ['showArrays', 'skyCrown'];
 
 function applyPlanOverride(plan, override) {
   if (!override || typeof override !== 'object') return plan;
@@ -445,22 +488,39 @@ const QUALITY_STD = {
 // emission carries the look, so neon_* merge on name + emissive colour/strength alone — one draw
 // per neon colour for the whole city instead of one per (GLB, colour).
 const NEON_PALETTE = new Set(['neon_cyan', 'neon_magenta', 'neon_amber', 'neon_white', 'neon_red']);
+// R10: the six shared construction palette names merge on name across GLBs too (the measured
+// variants differ only in `side`: mega_arch / mega_gate / mega_show_arrays authored DoubleSide
+// copies, every other GLB FrontSide). `side` is therefore not part of the signature for any
+// palette name; canonicalMaterial() upgrades the canonical bucket material to DoubleSide when
+// any source is DoubleSide, so a face that was drawn in R9 is still drawn.
+const PALETTE_SHARED = new Set(['mega_dark', 'mega_steel', 'mega_hull', 'mega_trim', 'mega_glass', 'mega_rust']);
 function materialSignature(m) {
   if (!m) return 'null';
   const c = m.color, e = m.emissive;
   const em = e ? `${e.r.toFixed(3)},${e.g.toFixed(3)},${e.b.toFixed(3)}` : '';
   if (NEON_PALETTE.has(m.name)) {
-    return `neon|${m.name}|e${em}|ei${(m.emissiveIntensity ?? 1).toFixed(3)}|o${(m.opacity ?? 1).toFixed(2)}|t${m.transparent ? 1 : 0}|s${m.side ?? 0}`;
+    return `neon|${m.name}|e${em}|ei${(m.emissiveIntensity ?? 1).toFixed(3)}|o${(m.opacity ?? 1).toFixed(2)}|t${m.transparent ? 1 : 0}`;
   }
   let s = `${m.type || ''}|${m.name || ''}`;
   s += '|' + (c ? `${c.r.toFixed(3)},${c.g.toFixed(3)},${c.b.toFixed(3)}` : '');
   s += '|' + em;
   s += `|${(m.emissiveIntensity ?? 1).toFixed(3)}|${(m.metalness ?? 0).toFixed(3)}|${(m.roughness ?? 0).toFixed(3)}`;
-  s += `|${(m.opacity ?? 1).toFixed(2)}|${m.transparent ? 1 : 0}|${m.side ?? 0}|${m.vertexColors ? 1 : 0}`;
+  s += `|${(m.opacity ?? 1).toFixed(2)}|${m.transparent ? 1 : 0}|${m.vertexColors ? 1 : 0}`;
+  if (!PALETTE_SHARED.has(m.name)) s += `|s${m.side ?? 0}`;
   for (const k of ['map', 'emissiveMap', 'normalMap', 'metalnessMap', 'roughnessMap', 'aoMap', 'alphaMap']) {
     if (m[k]) s += `|${k}:${m[k].uuid}`;
   }
   return s;
+}
+// One canonical material per signature. If a later source of the same signature is DoubleSide
+// (mega_arch / mega_gate / mega_show_arrays) the canonical is upgraded so the union of visible
+// faces is a superset of R9. FrontSide sources stay FrontSide when nothing is double-sided.
+function canonicalMaterial(canonical, material) {
+  const sig = materialSignature(material);
+  let canon = canonical.get(sig);
+  if (!canon) { canon = material; canonical.set(sig, canon); }
+  if (material.side === THREE.DoubleSide && canon.side !== THREE.DoubleSide) canon.side = THREE.DoubleSide;
+  return { sig, canon };
 }
 
 const _mA = new THREE.Matrix4();
@@ -481,6 +541,265 @@ function placementMatrix(p) {
   _pA.set(p.x || 0, p.y || 0, p.z || 0);
   _sA.set(sx, sy, sz);
   return new THREE.Matrix4().compose(_pA, _qA, _sA);
+}
+
+// ───────────────────────── Round 10 screen-space cull + LOD ─────────────────────────
+// Three geometry filters run at assembly time (world-space for the baked static batch, the
+// analytic flight-path envelope for the instanced ships). None of them can remove a pixel that is
+// visible from the normal gameplay camera envelope:
+//   * floor      every placed chunk is world-space. The crater floor around the ring was sampled
+//                with surfaceAt() over r 265..800 on all azimuths: its lowest point is -27.8 m, so
+//                a triangle with max(y) < CULL.floorY (-30) is buried everywhere; a downward-facing
+//                triangle whose highest vertex is below CULL.bottomY (1 m) is a plinth bottom cap.
+//   * sub-pixel  projected triangle area at 1280x720 / vertical FOV CULL.fov (55 deg = the
+//                gameplay FOV; the camera runs 55–60 and 55 gives the larger pixel footprint) for a
+//                camera anywhere in the playable camera envelope: r <= CULL.rPlay (252 =
+//                PLAYFIELD_R RIM.face 240 + 12 m chase offset) and 0 <= y <= CULL.yPlay (80 m; the
+//                chase camera rides ~5–15 m and a standard photo tripod stays below 30 m). dmin is
+//                the distance from the triangle centroid to that cylinder. A triangle smaller than
+//                CULL.pxArea px² cannot cover a pixel; long slivers (max edge >= sliverEdgePx px)
+//                survive unless area < tinyPxArea px² (a 3 m neon wire stays a line of pixels).
+//   * ships      the instanced airship / flagship nodes are culled against an analytic lower bound
+//                of the distance to that cylinder over their ENTIRE flight path (orbit radius,
+//                ping-pong segment, static pose, bob amplitude), never the current pose.
+//   * vertex-cluster LOD — the two authored show-hardware kits are dense lens / lattice detail
+//                that is sub-pixel at their mount distance. A lens/emitter node is clustered on a
+//                grid of CULL.lodPx px at the mount's closest camera distance (cap lodCellMax m);
+//                every static asset chunk is clustered on a grid of CULL.lodAllPx px at the chunk's
+//                closest vertex distance (cap lodAllCellMax m, 0 = off). Vertices snap to their
+//                cell average; collapsed triangles are dropped. Worst-case position error is half
+//                a cell = <= 1.2 px (hardware) / <= 2.4 px (far static chunks) at the envelope.
+// `stats.cull` reports the bookkeeping: processed (triangles entering the sub-pixel cull, i.e.
+// after LOD), kept, dropped = droppedGround + droppedSubpixel, lodProcessed / lodKept.
+export const CULL = {
+  rPlay: 252,
+  yPlay: 80,
+  fov: 55,
+  h: 720,
+  pxArea: 1.0,
+  tinyPxArea: 0.15,
+  sliverEdgePx: 2.0,
+  floorY: -30,
+  bottomY: 1.0,
+  bottomNy: -0.25,
+  lodPx: 1.2,
+  lodCellMax: 1.5,
+  lodAllPx: 2.4,
+  lodAllCellMax: 1.8,
+};
+const _CULL_MPX = 2 * Math.tan((CULL.fov * Math.PI / 180) / 2) / CULL.h;
+function makeCullStats() { return { processed: 0, kept: 0, dropped: 0, droppedGround: 0, droppedSubpixel: 0, lodProcessed: 0, lodKept: 0 }; }
+
+// static world chunks: distance from the triangle centroid to the playable camera cylinder.
+const STATIC_CULL = {
+  kind: 'static',
+  ground: true,
+  dmin(mx, my, mz) {
+    const rr = Math.sqrt(mx * mx + mz * mz);
+    const hx = rr > CULL.rPlay ? rr - CULL.rPlay : 0;
+    const vy = my > CULL.yPlay ? my - CULL.yPlay : (my < 0 ? -my : 0);
+    const d = Math.sqrt(hx * hx + vy * vy);
+    return d < 1 ? 1 : d;
+  },
+};
+// minimum horizontal distance of a ship origin to the world origin over its whole flight path
+function shipPathRadius(s) {
+  const x = s.x || 0, z = s.z || 0;
+  if ((s.mode || 'orbit') === 'pingpong') {
+    const tx = s.tx ?? x, tz = s.tz ?? z;
+    const dx = tx - x, dz = tz - z, L2 = dx * dx + dz * dz;
+    let f = L2 > 1e-12 ? -(x * dx + z * dz) / L2 : 0;
+    f = Math.max(0, Math.min(1, f));
+    return Math.hypot(x + dx * f, z + dz * f);
+  }
+  return Math.hypot(x, z);
+}
+function shipPathMinY(s) {
+  const y = s.y || 0;
+  const bob = Number.isFinite(s.bob) ? s.bob : 1.5;
+  if ((s.mode || 'orbit') === 'pingpong') return Math.min(y, s.ty ?? y) - bob;
+  return y - bob;
+}
+// node-local ship geometry: triangle rho (rotation-invariant horizontal offset) and lowest local y
+// give a conservative minimum distance to the playable cylinder over every ship of the type.
+function makeShipCullCtx(ships) {
+  const env = ships.map((s) => ({ rBase: shipPathRadius(s), yMin: shipPathMinY(s) }));
+  return {
+    kind: 'ships',
+    ground: false,
+    dmin(mx, my, mz, ax, ay, az, bx, by, bz, cx, cy, cz) {
+      const rho = Math.max(Math.hypot(ax, az), Math.hypot(bx, bz), Math.hypot(cx, cz));
+      const ly = Math.min(ay, by, cy);
+      let best = Infinity;
+      for (let i = 0; i < env.length; i++) {
+        const e = env[i];
+        const rmin = Math.max(0, e.rBase - rho);
+        const hx = rmin > CULL.rPlay ? rmin - CULL.rPlay : 0;
+        const wy = e.yMin + ly;
+        const vy = wy > CULL.yPlay ? wy - CULL.yPlay : (wy < 0 ? -wy : 0);
+        const d = Math.sqrt(hx * hx + vy * vy);
+        if (d < best) best = d;
+      }
+      return best < 1 ? 1 : best;
+    },
+  };
+}
+
+// World-space chunk filter. Returns the same chunk when nothing is dropped, a compacted chunk
+// when some triangles are dropped, or null when the chunk is empty.
+function cullChunk(chunk, ctx, stats, mult) {
+  if (!ctx || !chunk || !stats) return chunk;
+  const { pos, nrm, uv, idx, count, indexCount } = chunk;
+  const nTri = indexCount / 3;
+  if (!nTri) return chunk;
+  const keep = new Uint8Array(nTri);
+  let kept = 0;
+  const mpx = _CULL_MPX;
+  for (let t = 0; t < nTri; t++) {
+    const i0 = idx[t * 3], i1 = idx[t * 3 + 1], i2 = idx[t * 3 + 2];
+    const ax = pos[i0 * 3], ay = pos[i0 * 3 + 1], az = pos[i0 * 3 + 2];
+    const bx = pos[i1 * 3], by = pos[i1 * 3 + 1], bz = pos[i1 * 3 + 2];
+    const cx = pos[i2 * 3], cy = pos[i2 * 3 + 1], cz = pos[i2 * 3 + 2];
+    const e1x = bx - ax, e1y = by - ay, e1z = bz - az;
+    const e2x = cx - ax, e2y = cy - ay, e2z = cz - az;
+    const nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x;
+    const len = Math.sqrt(nx * nx + ny * ny + nz * nz);
+    let drop = 0;
+    if (ctx.ground) {
+      const maxY = Math.max(ay, by, cy);
+      if (maxY < CULL.floorY) drop = 1;
+      else if (maxY < CULL.bottomY && len > 1e-12 && ny / len < CULL.bottomNy) drop = 1;
+    }
+    if (!drop) {
+      const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3, mz = (az + bz + cz) / 3;
+      const d = ctx.dmin(mx, my, mz, ax, ay, az, bx, by, bz, cx, cy, cz);
+      const px = mpx * d;
+      const pxArea = 0.5 * len / (px * px);
+      if (pxArea < CULL.pxArea) {
+        const e1 = Math.sqrt(e1x * e1x + e1y * e1y + e1z * e1z);
+        const e2 = Math.sqrt(e2x * e2x + e2y * e2y + e2z * e2z);
+        const e3x = cx - bx, e3y = cy - by, e3z = cz - bz;
+        const e3 = Math.sqrt(e3x * e3x + e3y * e3y + e3z * e3z);
+        const maxE = Math.max(e1, e2, e3);
+        if (pxArea < CULL.tinyPxArea || maxE < CULL.sliverEdgePx * px) drop = 2;
+      }
+    }
+    if (drop) {
+      stats.processed += mult; stats.dropped += mult;
+      if (drop === 1) stats.droppedGround += mult; else stats.droppedSubpixel += mult;
+      continue;
+    }
+    keep[t] = 1; kept++;
+  }
+  stats.processed += kept * mult; stats.kept += kept * mult;
+  if (kept === nTri) return chunk;
+  if (kept === 0) return null;
+  // compact: copy only the vertices referenced by kept triangles
+  const remap = new Int32Array(count).fill(-1);
+  const outPos = new Float32Array(kept * 9);
+  const outNrm = new Float32Array(kept * 9);
+  const outUv = new Float32Array(kept * 6);
+  const outIdx = new Uint32Array(kept * 3);
+  let vc = 0, io = 0;
+  for (let t = 0; t < nTri; t++) {
+    if (!keep[t]) continue;
+    for (let k = 0; k < 3; k++) {
+      const src = idx[t * 3 + k];
+      let ni = remap[src];
+      if (ni < 0) {
+        ni = remap[src] = vc++;
+        outPos[ni * 3] = pos[src * 3]; outPos[ni * 3 + 1] = pos[src * 3 + 1]; outPos[ni * 3 + 2] = pos[src * 3 + 2];
+        outNrm[ni * 3] = nrm[src * 3]; outNrm[ni * 3 + 1] = nrm[src * 3 + 1]; outNrm[ni * 3 + 2] = nrm[src * 3 + 2];
+        outUv[ni * 2] = uv[src * 2]; outUv[ni * 2 + 1] = uv[src * 2 + 1];
+      }
+      outIdx[io++] = ni;
+    }
+  }
+  return {
+    pos: outPos.slice(0, vc * 3), nrm: outNrm.slice(0, vc * 3), uv: outUv.slice(0, vc * 2),
+    idx: outIdx, count: vc, indexCount: kept * 3,
+  };
+}
+
+// Distance-aware vertex clustering (grid snap) for small show-hardware props. Vertices are
+// bucketed into cells of `cell` metres, replaced by their average position / normal / uv, and
+// triangles that collapse (two corners in one cell) are dropped. Position error <= ~cell/2, i.e.
+// <= ~0.5 px at the mount's closest camera distance when cell = CULL.lodPx * dmin * m-per-px.
+function clusterChunk(chunk, cell) {
+  if (!chunk || !(cell > 1e-3)) return chunk;
+  const { pos, nrm, uv, idx, count, indexCount } = chunk;
+  const inv = 1 / cell;
+  const map = new Map();
+  const vmap = new Int32Array(count);
+  const buckets = [];                 // { x,y,z, nx,ny,nz, u,v, n }
+  for (let i = 0; i < count; i++) {
+    const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+    const key = `${Math.floor(x * inv)},${Math.floor(y * inv)},${Math.floor(z * inv)}`;
+    let bi = map.get(key);
+    if (bi === undefined) {
+      bi = buckets.length; map.set(key, bi);
+      buckets.push({ x: 0, y: 0, z: 0, nx: 0, ny: 0, nz: 0, u: 0, v: 0, n: 0, fx: 0, fy: 0, fz: 0 });
+    }
+    vmap[i] = bi;
+    const b = buckets[bi];
+    // Remember the first vertex normal of the cell: a cluster of two back-to-back faces (thin
+    // plates) cancels to a zero sum, and a zero normal in a MeshStandardMaterial turns into
+    // normalize(0) = NaN in the fragment shader. At 720p the bloom mip chain then spreads that
+    // one NaN over the whole frame (the hub view went fully black before this fallback).
+    if (b.n === 0) { b.fx = nrm[i * 3]; b.fy = nrm[i * 3 + 1]; b.fz = nrm[i * 3 + 2]; }
+    b.x += x; b.y += y; b.z += z;
+    b.nx += nrm[i * 3]; b.ny += nrm[i * 3 + 1]; b.nz += nrm[i * 3 + 2];
+    b.u += uv[i * 2]; b.v += uv[i * 2 + 1];
+    b.n++;
+  }
+  const nTri = indexCount / 3;
+  const keep = new Uint8Array(nTri);
+  let kept = 0;
+  for (let t = 0; t < nTri; t++) {
+    const a = vmap[idx[t * 3]], b = vmap[idx[t * 3 + 1]], c = vmap[idx[t * 3 + 2]];
+    if (a === b || b === c || a === c) continue;
+    keep[t] = 1; kept++;
+  }
+  if (kept === nTri) return chunk;
+  if (kept === 0) return null;
+  // compact the used buckets
+  const bmap = new Int32Array(buckets.length).fill(-1);
+  const outPos = new Float32Array(kept * 9);
+  const outNrm = new Float32Array(kept * 9);
+  const outUv = new Float32Array(kept * 6);
+  const outIdx = new Uint32Array(kept * 3);
+  let vc = 0, io = 0;
+  for (let t = 0; t < nTri; t++) {
+    if (!keep[t]) continue;
+    for (let k = 0; k < 3; k++) {
+      const bi = vmap[idx[t * 3 + k]];
+      let ni = bmap[bi];
+      if (ni < 0) {
+        ni = bmap[bi] = vc++;
+        const b = buckets[bi];
+        const invN = 1 / b.n;
+        outPos[ni * 3] = b.x * invN; outPos[ni * 3 + 1] = b.y * invN; outPos[ni * 3 + 2] = b.z * invN;
+        const nl2 = b.nx * b.nx + b.ny * b.ny + b.nz * b.nz;
+        let ux, uy, uz;
+        if (nl2 > 1e-12) {
+          const il = 1 / Math.sqrt(nl2);
+          ux = b.nx * il; uy = b.ny * il; uz = b.nz * il;
+        } else {
+          // cancelled cluster: fall back to the cell's first normal, then to +Y (never zero)
+          const fl2 = b.fx * b.fx + b.fy * b.fy + b.fz * b.fz;
+          if (fl2 > 1e-12) { const il = 1 / Math.sqrt(fl2); ux = b.fx * il; uy = b.fy * il; uz = b.fz * il; }
+          else { ux = 0; uy = 1; uz = 0; }
+        }
+        outNrm[ni * 3] = ux; outNrm[ni * 3 + 1] = uy; outNrm[ni * 3 + 2] = uz;
+        outUv[ni * 2] = b.u * invN; outUv[ni * 2 + 1] = b.v * invN;
+      }
+      outIdx[io++] = ni;
+    }
+  }
+  return {
+    pos: outPos.slice(0, vc * 3), nrm: outNrm.slice(0, vc * 3), uv: outUv.slice(0, vc * 2),
+    idx: outIdx, count: vc, indexCount: kept * 3,
+  };
 }
 
 // Copy one (possibly grouped) geometry range into world space as flat typed arrays. The merge
@@ -508,7 +827,8 @@ function extractChunk(geo, matrix, rangeStart, rangeCount) {
     _vA.fromBufferAttribute(pos, i).applyMatrix4(matrix);
     outPos[i * 3] = _vA.x; outPos[i * 3 + 1] = _vA.y; outPos[i * 3 + 2] = _vA.z;
     _vB.fromBufferAttribute(nrm, i).applyMatrix3(nm);
-    if (_vB.lengthSq() > 1e-20) _vB.normalize();
+    // A zero-length normal would normalize to NaN in MeshStandardMaterial; never emit one.
+    if (_vB.lengthSq() > 1e-20) _vB.normalize(); else _vB.set(0, 1, 0);
     outNrm[i * 3] = _vB.x; outNrm[i * 3 + 1] = _vB.y; outNrm[i * 3 + 2] = _vB.z;
     if (uv) { outUv[i * 2] = uv.getX(i); outUv[i * 2 + 1] = uv.getY(i); }
   }
@@ -532,29 +852,47 @@ function extractChunk(geo, matrix, rangeStart, rangeCount) {
 }
 
 // One mesh -> one or more { material, chunk } pairs (material arrays + draw groups are split).
-function meshChunks(mesh, worldMatrix, out) {
+function meshChunks(mesh, worldMatrix, out, cullCtx, cullStats, mult, lodCell) {
   const geo = mesh.geometry;
   if (!geo || !geo.getAttribute('position')) return;
   const mat = mesh.material;
+  const push = (material, raw) => {
+    if (!raw || raw.indexCount <= 0) return;
+    let chunk = raw;
+    let cell = lodCell;
+    if (!(cell > 0) && CULL.lodAllPx > 0 && cullCtx && cullCtx.kind === 'static') {
+      // per-chunk cell from the closest vertex distance to the playable cylinder
+      let dminChunk = Infinity;
+      const pos = chunk.pos, cnt = chunk.count;
+      for (let i = 0; i < cnt; i++) {
+        const d = cullCtx.dmin(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+        if (d < dminChunk) dminChunk = d;
+      }
+      if (Number.isFinite(dminChunk)) cell = Math.min(CULL.lodAllCellMax, CULL.lodAllPx * dminChunk * _CULL_MPX);
+    }
+    if (cell > 0 && cullStats) {
+      cullStats.lodProcessed = (cullStats.lodProcessed || 0) + raw.indexCount / 3 * (mult ?? 1);
+      chunk = clusterChunk(chunk, cell);
+      if (chunk) cullStats.lodKept = (cullStats.lodKept || 0) + chunk.indexCount / 3 * (mult ?? 1);
+    }
+    chunk = cullCtx ? cullChunk(chunk, cullCtx, cullStats, mult ?? 1) : chunk;
+    if (chunk && chunk.indexCount > 0) out.push({ material, chunk });
+  };
   if (!Array.isArray(mat)) {
     if (!mat) return;
-    const chunk = extractChunk(geo, worldMatrix, 0, null);
-    if (chunk && chunk.indexCount > 0) out.push({ material: mat, chunk });
+    push(mat, extractChunk(geo, worldMatrix, 0, null));
     return;
   }
   const groups = geo.groups && geo.groups.length ? geo.groups : [{ start: 0, count: Infinity, materialIndex: 0 }];
   for (const gr of groups) {
     const m = mat[gr.materialIndex] || mat[0];
     if (!m) continue;
-    const chunk = extractChunk(geo, worldMatrix, gr.start, gr.count);
-    if (chunk && chunk.indexCount > 0) out.push({ material: m, chunk });
+    push(m, extractChunk(geo, worldMatrix, gr.start, gr.count));
   }
 }
 
 function bucketAdd(target, canonical, material, chunk) {
-  const sig = materialSignature(material);
-  let canon = canonical.get(sig);
-  if (!canon) { canon = material; canonical.set(sig, canon); }
+  const { sig, canon } = canonicalMaterial(canonical, material);
   let b = target.get(sig);
   if (!b) target.set(sig, b = { sig, material: canon, chunks: [], tris: 0 });
   b.chunks.push(chunk);
@@ -1118,6 +1456,104 @@ export function computeShowMounts(plan, layout) {
   return out;
 }
 
+
+// ───────────────────────── Round 10 sky-crown light rig (mega_sky_crown) ─────────────────────────
+
+// The R10 `mega_sky_crown` kit (m12) carries three show-crown nodes, every one authored origin
+// bottom-centre, +Y up, +Z front:
+//   sky_fan      Ø48–64 m truss ring + 8 up-tilted (25–40°) beam barrels, white-cyan / cyan lens
+//   cloud_lens   120–150 m lattice tower on a base + Ø24–32 m dish on top
+//   holo_ribbon  90–120 m twin-mast light-ribbon rig (cyan / magenta segments)
+// The 14 mounts below are expressed in their HOST's local frame (same frames as the R9
+// SHOW_MOUNT_TABLE: measured host crowns from mega_*.glb) and resolved to world space through the
+// host record from computeRound8Layout(), so moving/rotating a host in opts.plan carries its
+// crown along.  They never touch the 140-record `instances` table: they live in `showMounts`
+// with `crown: true`.
+export const SKY_CROWN_ASSET = 'mega_sky_crown';
+export const SKY_CROWN_NODE_NAMES = ['sky_fan', 'cloud_lens', 'holo_ribbon'];
+// Crown anchor metadata: one anchor per installed mount at the measured local bbox top of the
+// mounted node (world-transformed through the mount record), colour/kind per node.
+export const SKY_CROWN_ANCHORS = {
+  sky_fan: { color: 'cyan', kind: 'fan' },
+  cloud_lens: { color: 'white', kind: 'lens' },
+  holo_ribbon: { color: 'magenta', kind: 'ribbon' },
+};
+function crownSpec(host, node, lx, ly, lz, lryDeg, scale, tag, color) {
+  return { host, node, lx, ly, lz, lry: lryDeg * DEG, scale, tag, color, repeat: false };
+}
+function crownRepeatSpec(host, node, lx, ly, lz, lryDeg, scale, tag, color) {
+  return { host, node, lx, ly, lz, lry: lryDeg * DEG, scale, tag, color, repeat: true };
+}
+export const SKY_CROWN_MOUNT_TABLE = (() => {
+  const rows = [];
+  // ── pyramid: 4 × sky_fan around the summit ring at r=24, y=810 (same crown ledge as the R9
+  //    beam pods at r=23.5; the 4 fans sit on the diagonal azimuths, +Z facing radially outward).
+  for (let i = 0; i < 4; i++) {
+    const az = 45 + i * 90;
+    rows.push(crownSpec('pyramid', 'sky_fan', 24 * Math.cos(az * DEG), 810.0, 24 * Math.sin(az * DEG),
+      90 - az, [0.95, 1.0, 0.95, 1.05][i], `fan_${i}`, 'cyan'));
+  }
+  // ── arch: 2 × sky_fan on the twin tower tops (x ±240, y 480.6, +Z facing ±X outward) and
+  //    1 × cloud_lens on the crown pad — host-local y 537.5, host scale 0.98 -> world 526.75.
+  rows.push(crownSpec('arch', 'sky_fan', 240, 480.6, 0, 90, 0.95, 'fan_e', 'cyan'));
+  rows.push(crownSpec('arch', 'sky_fan', -240, 480.6, 0, -90, 1.0, 'fan_w', 'cyan'));
+  rows.push(crownSpec('arch', 'cloud_lens', 0, 537.5, 0, 0, 1.0, 'lens', 'white'));
+  // ── stadium: 1 × cloud_lens on the roof hub apex (y 323.3).
+  rows.push(crownSpec('stadium', 'cloud_lens', 0, 323.3, 0, 0, 0.95, 'lens', 'white'));
+  // ── rimwall: 1 × holo_ribbon on the tall tower of each kept chord — rimwall_a local
+  //    (-76, 184, 16), rimwall_b local (+80, 176.9, 16), identical to the R9 laser_mast seat.
+  rows.push(crownRepeatSpec('rimwall_a', 'holo_ribbon', -76.0, 184.0, 16.0, 0, 1.0, 'ribbon', 'magenta'));
+  rows.push(crownRepeatSpec('rimwall_b', 'holo_ribbon', 80.0, 176.9, 16.0, 0, 1.0, 'ribbon', 'magenta'));
+  return rows;
+})();
+
+// Resolve SKY_CROWN_MOUNT_TABLE against the R8 layout -> world-space crown mount records.
+// Pure and deterministic (depends on plan + layout only). Same record shape as computeShowMounts
+// plus `crown: true`: the 14 records are the R10 superset appended to `showMounts`.
+export function computeCrownMounts(plan, layout) {
+  const L = layout || computeRound8Layout(plan || DEFAULT_PLAN);
+  const cfg = (plan && plan.skyCrown) || {};
+  if (cfg.enabled === false) return [];
+  const skip = new Set(Array.isArray(cfg.skip) ? cfg.skip.map(String) : []);
+  const singles = new Map();
+  for (const key of ['pyramid', 'stadium', 'arch', 'holotower']) {
+    if (L.monuments[key]) singles.set(key, L.monuments[key]);
+  }
+  const repeats = new Map();
+  for (const rec of L.rimwall) {
+    if (!repeats.has(rec.node)) repeats.set(rec.node, []);
+    repeats.get(rec.node).push(rec);
+  }
+  const out = [];
+  for (const spec of SKY_CROWN_MOUNT_TABLE) {
+    const picks = [];
+    if (spec.repeat) {
+      const list = repeats.get(spec.host) || [];
+      list.forEach((rec, idx) => picks.push({ rec, name: `crown_${rec.name}_${spec.tag}`, mult: SHOW_REPEAT_MULT[idx % SHOW_REPEAT_MULT.length] }));
+    } else {
+      const rec = singles.get(spec.host);
+      if (rec) picks.push({ rec, name: `crown_${spec.host}_${spec.tag}`, mult: 1 });
+    }
+    for (const p of picks) {
+      if (skip.has(p.name) || skip.has(spec.host) || skip.has(spec.node)) continue;
+      const h = p.rec;
+      const hsx = h.sx ?? h.scale ?? 1, hsy = h.sy ?? h.scale ?? 1, hsz = h.sz ?? h.scale ?? 1;
+      const hry = h.ry || 0, hc = Math.cos(hry), hs = Math.sin(hry);
+      const scale = Math.round(spec.scale * p.mult * 1e4) / 1e4;
+      const x = (h.x || 0) + hsx * spec.lx * hc + hsz * spec.lz * hs;
+      const y = (h.y || 0) + hsy * spec.ly;
+      const z = (h.z || 0) - hsx * spec.lx * hs + hsz * spec.lz * hc;
+      out.push({
+        name: p.name, asset: SKY_CROWN_ASSET, node: spec.node, kind: 'show', crown: true,
+        host: h.name, hostNode: h.node || null,
+        x, y, z, ry: hry + spec.lry, scale, sx: hsx * scale, sy: hsy * scale, sz: hsz * scale,
+        lx: spec.lx, ly: spec.ly, lz: spec.lz, lry: spec.lry, color: spec.color,
+      });
+    }
+  }
+  return out;
+}
+
 // ───────────────────────── main ─────────────────────────
 
 export async function createMegacity(scene, opts = {}) {
@@ -1160,6 +1596,7 @@ export async function createMegacity(scene, opts = {}) {
   const matsByAsset = {};
   const canonical = new Map();          // material signature -> shared material instance
   const staticBatch = new Map();        // material signature -> { material, chunks, tris }
+  const cullStats = makeCullStats();    // R10: processed / kept / dropped triangle bookkeeping
   const noteTris = (asset, tris) => { trisByAsset[asset] = (trisByAsset[asset] || 0) + tris; };
   const noteMat = (asset, mat) => {
     let set = matsByAsset[asset];
@@ -1178,7 +1615,7 @@ export async function createMegacity(scene, opts = {}) {
         _mA.multiplyMatrices(_mInv, o.matrixWorld);
         _mB.multiplyMatrices(placement, _mA);
         const list = [];
-        meshChunks(o, _mB, list);
+        meshChunks(o, _mB, list, STATIC_CULL, cullStats, 1);
         for (const e of list) { noteTris(asset, bucketAdd(staticBatch, canonical, e.material, e.chunk)); noteMat(asset, e.material); }
         return;
       }
@@ -1189,7 +1626,7 @@ export async function createMegacity(scene, opts = {}) {
 
   // One kit node at `placement`: geometry is taken relative to the node's own origin, so the
   // packing position the kit author gave the node is irrelevant.
-  function addNodeStatic(node, placement, asset) {
+  function addNodeStatic(node, placement, asset, lodCell = 0) {
     node.updateWorldMatrix(true, true);
     _mInv.copy(node.matrixWorld).invert();
     node.traverse((o) => {
@@ -1197,7 +1634,7 @@ export async function createMegacity(scene, opts = {}) {
       _mA.multiplyMatrices(_mInv, o.matrixWorld);
       _mB.multiplyMatrices(placement, _mA);
       const list = [];
-      meshChunks(o, _mB, list);
+      meshChunks(o, _mB, list, STATIC_CULL, cullStats, 1, lodCell);
       for (const e of list) { noteTris(asset, bucketAdd(staticBatch, canonical, e.material, e.chunk)); noteMat(asset, e.material); }
     });
   }
@@ -1222,7 +1659,7 @@ export async function createMegacity(scene, opts = {}) {
     return true;
   }
 
-  function nodeBuckets(node) {
+  function nodeBuckets(node, cullCtx, mult) {
     const buckets = new Map();
     node.updateWorldMatrix(true, true);
     _mInv.copy(node.matrixWorld).invert();
@@ -1230,7 +1667,7 @@ export async function createMegacity(scene, opts = {}) {
       if (!o.isMesh) return;
       _mA.multiplyMatrices(_mInv, o.matrixWorld);
       const list = [];
-      meshChunks(o, _mA, list);
+      meshChunks(o, _mA, list, cullCtx || null, cullStats, mult ?? 1);
       for (const e of list) bucketAdd(buckets, canonical, e.material, e.chunk);
     });
     return buckets;
@@ -1348,8 +1785,6 @@ export async function createMegacity(scene, opts = {}) {
     if (!stationNode) missing.push('mega_maglev#maglev_station');
 
     const spanLen = Number(plan.maglev.spanLength) > 0 ? Number(plan.maglev.spanLength) : 120;
-    const spanTransforms = [];
-    const pylonTransforms = [];
     const spanRecs = [];
     const pylonRecs = [];
     plan.maglev.rings.forEach((ring, ri) => {
@@ -1376,22 +1811,23 @@ export async function createMegacity(scene, opts = {}) {
         if (spanNode) {
           const rec = { name: 'maglev_span', asset: 'mega_maglev', node: 'maglev_span', kind: 'maglev', ring: ri, x, y, z, ry, scale: 1, sx, sy: 1, sz: 1 };
           spanRecs.push(rec);
-          spanTransforms.push(placementMatrix(rec));
         }
         if (pylonNode && i % every === 0) {
           const rec = { name: 'maglev_pylon', asset: 'mega_maglev', node: 'maglev_pylon', kind: 'maglev', ring: ri, x, y: 0, z, ry, scale: 1, sx: 1, sy: pylonScaleY, sz: 1 };
           pylonRecs.push(rec);
-          pylonTransforms.push(placementMatrix(rec));
         }
       }
     });
+    // R10: the 38 spans and 19 pylons are static repeats whose palette materials already exist in
+    // the shared static buckets — baking them there costs 0 extra draws instead of 15
+    // InstancedMesh draws (the recs / instances table are unchanged). The maglevGroup stays in
+    // the scene graph for the contract (it only carries the two station records' geometry, which
+    // already live in the static batch).
     if (spanNode) {
-      for (const im of buildInstanced(nodeBuckets(spanNode), spanTransforms, 'maglev_span', 'mega_maglev', false)) maglevGroup.add(im);
-      for (const rec of spanRecs) instances.push(rec);
+      for (const rec of spanRecs) { addNodeStatic(spanNode, placementMatrix(rec), 'mega_maglev'); instances.push(rec); }
     }
     if (pylonNode) {
-      for (const im of buildInstanced(nodeBuckets(pylonNode), pylonTransforms, 'maglev_pylon', 'mega_maglev', false)) maglevGroup.add(im);
-      for (const rec of pylonRecs) instances.push(rec);
+      for (const rec of pylonRecs) { addNodeStatic(pylonNode, placementMatrix(rec), 'mega_maglev'); instances.push(rec); }
     }
     if (stationNode) {
       // The station's track deck must sit at the ring deck height. Its own tower hangs to
@@ -1455,6 +1891,18 @@ export async function createMegacity(scene, opts = {}) {
   // cyber megablocks (6-node kit, design picked per slot by clearance)
   for (const rec of layout.megablocks) { if (addKitPiece('mega_megablocks', rec.node, rec)) instances.push(rec); }
 
+  // R10 distance-aware LOD cell for a mounted show-hardware node: CULL.lodPx pixels (at 720p /
+  // FOV 55) at the mount's closest possible camera distance, capped at CULL.lodCellMax metres.
+  // Mounts inside / right above the playable cylinder (dmin = 1 m) get a sub-millimetre cell,
+  // i.e. no clustering at all; far crown mounts get 0.2-1.0 m.
+  function mountLodCell(rec) {
+    const rr = Math.hypot(rec.x, rec.z);
+    const hx = Math.max(0, rr - CULL.rPlay);
+    const vy = Math.max(0, rec.y - CULL.yPlay, -rec.y);
+    const d = Math.max(1, Math.hypot(hx, vy));
+    return Math.min(CULL.lodCellMax, CULL.lodPx * d * _CULL_MPX);
+  }
+
   // ── 3c. Round 9 show hardware (mega_show_arrays, baked into the same static batch) ───────
   // Deterministic mount list from the plan + R8 layout (never touches `instances`); each mount
   // is emitted only when its host is present and the kit node exists.
@@ -1470,10 +1918,57 @@ export async function createMegacity(scene, opts = {}) {
         if (!showNodeMissing.has(rec.node)) { showNodeMissing.add(rec.node); missing.push(`${SHOW_ASSET}#${rec.node}`); }
         continue;
       }
-      addNodeStatic(node, placementMatrix(rec), SHOW_ASSET);
+      addNodeStatic(node, placementMatrix(rec), SHOW_ASSET, mountLodCell(rec));
       showMounts.push(rec);
     }
   }
+
+  // ── 3c-bis. Round 10 sky-crown light rig (mega_sky_crown, same static batch) ──────────────
+  // 14 mounts (4 pyramid sky_fan, 2 arch sky_fan + 1 arch cloud_lens, 1 stadium cloud_lens,
+  // 6 rimwall holo_ribbon). Same host-presence + kit-node rules as the R9 show arrays; the
+  // records are appended to `showMounts` with `crown: true` (never to `instances`).
+  const crownModel = models[SKY_CROWN_ASSET] || null;
+  const crownSpecs = computeCrownMounts(plan, layout);
+  const crownMounts = [];
+  const crownNodeMissing = new Set();
+  const crownTops = new Map();       // mount name -> node-local bbox top (m)
+  // Node-local top of the mounted node (measured on the actual GLB geometry) for the crown anchor.
+  function nodeLocalTop(node) {
+    node.updateWorldMatrix(true, true);
+    _mInv.copy(node.matrixWorld).invert();
+    let top = -Infinity;
+    node.traverse((o) => {
+      if (!o.isMesh) return;
+      let bb = o.geometry.boundingBox;
+      if (!bb) { o.geometry.computeBoundingBox(); bb = o.geometry.boundingBox; }
+      if (!bb) return;
+      _mA.multiplyMatrices(_mInv, o.matrixWorld);
+      const e = _mA.elements;
+      for (let k = 0; k < 8; k++) {
+        const cx = (k & 1) ? bb.max.x : bb.min.x;
+        const cy = (k & 2) ? bb.max.y : bb.min.y;
+        const cz = (k & 4) ? bb.max.z : bb.min.z;
+        const wy = e[1] * cx + e[5] * cy + e[9] * cz + e[13];
+        if (wy > top) top = wy;
+      }
+    });
+    return Number.isFinite(top) ? top : 0;
+  }
+  if (crownModel) {
+    for (const rec of crownSpecs) {
+      if (!presentHosts.has(rec.host)) continue;
+      const node = findNode(crownModel, rec.node);
+      if (!node) {
+        if (!crownNodeMissing.has(rec.node)) { crownNodeMissing.add(rec.node); missing.push(`${SKY_CROWN_ASSET}#${rec.node}`); }
+        continue;
+      }
+      crownTops.set(rec.name, nodeLocalTop(node));
+      addNodeStatic(node, placementMatrix(rec), SKY_CROWN_ASSET, mountLodCell(rec));
+      crownMounts.push(rec);
+    }
+  }
+  // R10 `showMounts` superset: R9 27 records first (byte-identical), then the 14 crown records.
+  const allMounts = showMounts.concat(crownMounts);
 
   // ── 3d. show anchors: { name, x, y, z, color } for night_show / neon_life ─────────────────
   const anchors = [];
@@ -1515,7 +2010,7 @@ export async function createMegacity(scene, opts = {}) {
       pushAnchor(`anchor_${rec.name}_top`, p[0], p[1], p[2], ad.color, ad.kind, rec.name);
     }
   }
-  for (const m of showMounts) {
+  for (const m of allMounts) {
     const sp = SHOW_ANCHORS[m.node];
     if (!sp) continue;
     const p = localToWorld(m, sp.offset[0], sp.offset[1], sp.offset[2]);
@@ -1528,6 +2023,14 @@ export async function createMegacity(scene, opts = {}) {
         pushAnchor(`${m.name}_pod_${k}`, q[0], q[1], q[2], sp.color, 'emitter', m.host);
       }
     }
+  }
+  // R10 crown anchors: one per installed mega_sky_crown mount, at the measured local bbox top of
+  // the mounted node (world-transformed through the mount record).
+  for (const m of crownMounts) {
+    const meta = SKY_CROWN_ANCHORS[m.node];
+    if (!meta) continue;
+    const p = localToWorld(m, 0, crownTops.get(m.name) || 0, 0);
+    pushAnchor(`${m.name}_${meta.kind}`, p[0], p[1], p[2], meta.color, meta.kind, m.host);
   }
 
   // ── 4. airships + flagship squad (InstancedMesh per type; update() rewrites the matrices) ──
@@ -1592,7 +2095,8 @@ export async function createMegacity(scene, opts = {}) {
     const node = findNode(model, entry.nodeName);
     if (!node) { missing.push(`${entry.asset}#${entry.nodeName}`); continue; }
     const transforms = entry.ships.map((s) => airshipMatrix(s, 0, new THREE.Matrix4()));
-    const meshes = buildInstanced(nodeBuckets(node), transforms, entry.nodeName, entry.asset, true);
+    const shipCull = makeShipCullCtx(entry.ships);   // R10: lower-bound distance over the whole flight path
+    const meshes = buildInstanced(nodeBuckets(node, shipCull, transforms.length), transforms, entry.nodeName, entry.asset, true);
     for (const im of meshes) entry.group.add(im);
     fleet.push({ asset: entry.asset, node: entry.nodeName, ships: entry.ships, transforms, meshes });
     for (const s of entry.ships) {
@@ -1689,6 +2193,7 @@ export async function createMegacity(scene, opts = {}) {
   }
   // show hardware is not part of the 140-record `instances` table: count its mounts on the asset.
   assets[SHOW_ASSET].instances = showMounts.length;
+  assets[SKY_CROWN_ASSET].instances = crownMounts.length;
   // kit nodes that actually made it in
   const nodeReport = {
     mega_maglev: ['maglev_span', 'maglev_pylon', 'maglev_station'],
@@ -1703,6 +2208,7 @@ export async function createMegacity(scene, opts = {}) {
     mega_flagship: ['mothership_a', 'escort_a'],
     mega_arch: ['arch_assembly'],
     mega_show_arrays: SHOW_NODE_NAMES,
+    mega_sky_crown: SKY_CROWN_NODE_NAMES,
   };
   for (const [assetName, nodes] of Object.entries(nodeReport)) {
     if (!assets[assetName].ok) continue;
@@ -1735,6 +2241,17 @@ export async function createMegacity(scene, opts = {}) {
       missingNodes: [...showNodeMissing],
       tris: Math.round(trisByAsset[SHOW_ASSET] || 0),
     },
+    crown: {
+      asset: SKY_CROWN_ASSET,
+      ok: !!crownModel,
+      expected: crownSpecs.length,
+      placed: crownMounts.length,
+      byNode: Object.fromEntries(SKY_CROWN_NODE_NAMES.map((n) => [n, crownMounts.reduce((c, m) => c + (m.node === n ? 1 : 0), 0)])),
+      specByNode: Object.fromEntries(SKY_CROWN_NODE_NAMES.map((n) => [n, crownSpecs.reduce((c, m) => c + (m.node === n ? 1 : 0), 0)])),
+      missingNodes: [...crownNodeMissing],
+      tris: Math.round(trisByAsset[SKY_CROWN_ASSET] || 0),
+    },
+    cull: { ...cullStats },
   };
 
   function dispose() {
@@ -1742,5 +2259,5 @@ export async function createMegacity(scene, opts = {}) {
     if (group.parent) group.parent.remove(group);
   }
 
-  return { group, assets, instances, missing, droppedSkyline, update, stats, materials, plan, layout, dispose, materialGroups, anchors, showMounts };
+  return { group, assets, instances, missing, droppedSkyline, update, stats, materials, plan, layout, dispose, materialGroups, anchors, showMounts: allMounts };
 }

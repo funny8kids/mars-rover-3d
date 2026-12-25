@@ -1,76 +1,92 @@
 import * as THREE from 'three';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// wet_ground.js — RED STARBASE round 9 ("Rain Night · Neon Reflections · Sky Show")
+// wet_ground.js — RED STARBASE round 10 v2 ("Rain Night · Wet Ground 2.0")
 //
-// One camera-following sheet of rain-soaked ground, drawn in a single additive
-// ShaderMaterial over a 48 × 48 quad grid (49 × 49 = 2 401 vertices, 4 608 tris).
-// It is the ground half of the round-9 rain night: the weather module owns the
-// falling drops and their splash points, this module owns the water that has
-// already landed — the film on the asphalt, the puddles, the rings the next
-// drop stamps into them, and the neon columns mirrored down the street.
+// R9 contract superset. One camera-following sheet of rain-soaked ground, drawn
+// in a single additive ShaderMaterial over a 48 × 48 quad grid (49 × 49 = 2 401
+// vertices, 4 608 tris).  R10 keeps every R9 export / uniform / return key /
+// state read / tune key and adds:
 //
-// Geometry
-//   * A square grid of 48 × 48 cells in warped parameter space: x = sign(u) ·
-//     |u|^1.7 · 110 m, clustered around the camera (≈0.5 m step at the eye,
-//     ≈3.9 m at the rim) so the relief is sampled where the viewer can see it.
-//   * Every vertex sits at y = opts.groundAt(x, z) + 0.06 (groundAt optional,
-//     defaults to 0; a throw or a non-finite return falls back to 0 per vertex).
-//     Normals are derived from the sampled height lattice itself (no extra
-//     groundAt probes).  When the camera has moved more than 8 m from the grid
-//     centre the 2 401 heights are resampled in place — update() never allocates.
-//   * The visible disc fades out over r = 82 → 102 m.  Because the grid is
-//     only re-centred past 8 m, its boundary is never closer than 110 − 8 =
-//     102 m, so the fade always lands on geometry and the edge is never seen.
+//   * neon columns 2.0  — 1.25× wider core + wider halo, +12 % energy, a narrow
+//                         specular streak (core², pulsing nodes) and crisp
+//                         "building window" segmentation along the mirror
+//                         (uSegment blends smooth R9-style bands → windowed
+//                         bands; uSpread widens/narrows the angular profile).
+//   * puddles 2.0       — elongated basins (anisotropic mid octave), micro
+//                         pools from the high-frequency octave, a damp
+//                         shoreline fringe around every basin.
+//   * ripples 2.0       — each drop now stamps a primary ring + a trailing inner
+//                         ring; the mirror wobble is perturbed by the rings.
+//   * raindrop landing sparkle — a fourth world-cell layer of brief 4-point star
+//                         flashes at fresh impact points (uGlint trims it).
+//   * show pulse        — setShow(level, phase[, program]) / state.show drives
+//                         uShow / uShowPhase / uShowTint: the columns brighten,
+//                         a wave travels outward across the reflection and the
+//                         puddles pick up the show's tint.  uShow = 0 is the
+//                         exact baseline (every show term is multiplied by it).
+//
+// Geometry (unchanged from R9)
+//   * 48 × 48 cells in warped parameter space: x = sign(u) · |u|^1.7 · 110 m,
+//     clustered around the camera (≈0.5 m step at the eye, ≈3.9 m at the rim).
+//   * Every vertex sits at y = opts.groundAt(x, z) + 0.06 (optional, default 0;
+//     throws / non-finite returns fall back to 0 per vertex).  Normals come
+//     from the sampled height lattice.  Camera > 8 m from the grid centre
+//     resamples the 2 401 heights in place — update() never allocates.
+//   * Visible disc fades over r = 82 → 102 m (grid boundary is never closer
+//     than 110 − 8 = 102 m, so the fade always lands on geometry).
 //
 // Fragment (world space, deterministic, no textures, strict GLSL ES 1.00)
-//   ① puddle mask    — three octaves of value noise on world xz (≈23 m / 6 m /
-//                      1.7 m) biased toward flat ground (vNrm.y), split into a
-//                      visible puddle body and a deeper mirror core.
-//   ② rain rings     — three world-cell hash layers (1.4 / 2.15 / 3.3 m cells);
-//                      each cell seeds a drop whose ring expands 0.10 → 0.50 m
-//                      (etc.) over 0.40–0.72 s from uTime, with a fresh-drop
-//                      glint at burst.  Rings always close inside their own
-//                      cell, so there is no neighbour search and no clipped arc.
+//   ① puddle mask    — value-noise basins (elongated mid octave) + flatness
+//                      bias, micro pools, damp shoreline ring.
+//   ② rain rings     — three world-cell hash layers (1.4 / 2.15 / 3.3 m cells),
+//                      each cell seeds one drop: primary ring + trailing inner
+//                      ring + fresh-drop glint.
+//   ②b landing sparkle — one world-cell hash layer (0.92 m, 0.31 s) of very
+//                      brief 4-point star flashes at drop impact points.
 //   ③ neon columns   — eight world anchors (spire / arcology / holotower /
-//                      stadium / gate rune / banner / pyramid / dome), each a
-//                      light pillar whose mirror image stretches along the
-//                      camera→anchor azimuth on the ground plane, as a vertical
-//                      blurred band: narrow angular core + wide halo, broken
-//                      into travelling segments along the radial distance and
-//                      bent by a slow noise wobble.  Fresnel (Schlick-like,
-//                      (1−N·V)^4) boosts the grazing far end; puddles are the
-//                      strong mirror, wet asphalt keeps a faint 10 % ghost.
-//   ④ wet asphalt    — low-frequency film noise catching the night (or dusk)
-//                      sky colour + a puddle sky reflection, both fresnel
-//                      weighted.  Deliberately restrained: the round-9 brief is
-//                      a dark rain night, not a lit floor.
+//                      stadium / gate rune / banner / pyramid / dome) mirrored
+//                      along the camera→anchor azimuth: narrow specular core +
+//                      core halo + wide halo, windowed radial segments,
+//                      Fresnel-weighted, puddles mirror / asphalt 10 % ghost.
+//   ④ show pulse     — uShow / uShowPhase / uShowTint, zero at uShow = 0.
+//                      Built for m5 night_show v2's call convention
+//                      setShow(level, phase, program): level 0..1, phase =
+//                      stage/4 in {0, .25, .5, .75} (any finite number wraps to
+//                      [0,1)), program 0=A cyan / 1=B magenta /
+//                      2=C white-hot (strings 'A'/'B'/'C' and [r,g,b]
+//                      accepted too; omitted program keeps the current tint).
+//   ⑤ wet asphalt    — low-frequency film + shoreline fringe + puddle sky glow.
 //
-// Visibility
-//   state (env.state) keys read: nightF, duskF, stormF, dayF (all optional,
-//   default 0).  level = max(nightF, duskF · 0.80) · (1 − 0.90 · dayF), so the
-//   layer is hidden in daylight.  stormF thins the rings (×1 − 0.55·storm — the
-//   rain itself is halved in a dust storm), damps the reflections ×1 − 0.30
-//   and fattens the wet film ×1 + 0.20.  Camera === null keeps the last eye.
+// Visibility (env.state keys read: nightF, duskF, stormF, dayF — optional, 0)
+//   level = max(nightF, duskF · 0.80) · (1 − 0.90 · dayF), hidden in daylight.
+//   stormF: wet film ×(1 + 0.20·storm), reflections ×(1 − 0.30·storm), rings
+//   ×(1 − 0.55·storm).  Camera === null keeps the last eye.
 //
 // Budget / contract
 //   draws = 1, tris = 4 608 (≤ 5 000), 0 textures, 0 extra render targets.
 //   additive, depthWrite=false, depthTest=true, fog=false, polygonOffset(-2,-2),
 //   FrontSide (+Y winding), frustumCulled=false, renderOrder 2.
-//   createWetGround(scene, opts) → { group, update(dt, elapsed, camera, state),
-//     setPixelRatio(pr), resize(w, h), dispose(), counts, tune, materials,
-//     uniforms, mesh }.
-//   tune = { wetness: 1, refl: 1, ripple: 1 } — live multipliers copied into
-//   uWetness / uRefl / uRipple every update (clamped 0..4, non-finite → 1).
+//   createWetGround(scene, opts) → { group, update, setPixelRatio, resize,
+//     dispose, counts, tune, mesh, materials, uniforms, lights, setShow }.
+//   tune = { wetness: 1, refl: 1, ripple: 1,                (R9 keys, clamp 0..4)
+//            spread: 1, segment: 1, glint: 1, showGain: 1 } (R10 keys, see below)
+//   setShow(level, phase, program?) — level 0..1, phase wrapped to [0,1),
+//     program 0/1/2 or 'A'/'B'/'C' (or [r,g,b]) selects the show tint; omitted
+//     program keeps the current one (default A cyan).  A finite state.show /
+//     state.showPhase / state.showProgram on the state passed to update() overrides
+//     for that frame only (non-sticky); m5 night_show calls setShow directly.
 //   No Math.random, no Date: every pattern is a pure function of world position
 //   and uTime; two builds with the same opts are bit-identical.
 //
 // Integration (main.js, coordinator):
 //   import { createWetGround } from './fx/wet_ground.js';
-//   wetGround = createWetGround(scene, { groundAt: surfaceAt, pixelRatio: renderer.getPixelRatio() });
-//   wetGround.update(dt, elapsed, camera, st);      // next to neonWeather.update(...)
+//   wetGround = createWetGround(scene, { groundAt: surfaceAt, pixelRatio: renderer.getPixelRatio(),
+//     tune: { wetness: 0.40, refl: 1.00, ripple: 0.50 } });
+//   wetGround.update(dt, elapsed, camera, st);
+//   wetGround.setShow(level, phase, program);   // after nightShow.update() (optional)
 //   wetGround.setPixelRatio(renderer.getPixelRatio()); wetGround.resize(innerWidth, innerHeight);
-//   wetGround.tune.wetness / .refl / .ripple         // live trims (m14 sweep)
+//   wetGround.tune.wetness / .refl / .ripple / .spread / .segment / .glint / .showGain
 // ─────────────────────────────────────────────────────────────────────────────
 
 const TAU = Math.PI * 2;
@@ -88,19 +104,15 @@ const FADE_END = 102;               // m
 const DEFAULT_SEED = 0x9e3779b9;
 const MAX_LIGHTS = 8;
 
+// Show programme tints (linear RGB): A cyan, B magenta, C white-hot.
+export const WET_GROUND_SHOW_TINTS = Object.freeze([
+  Object.freeze([0.18, 0.80, 1.00]),
+  Object.freeze([1.00, 0.22, 0.68]),
+  Object.freeze([1.00, 0.88, 0.72]),
+]);
+
 // Default world anchors of the eight neon columns, in metres (x = east, z =
-// south, the megacity.js convention) and linear RGB.  They sit on the round-8
-// megastructure layout so a reflection always points at the thing it mirrors:
-//   spire / ascension halo  (-300, -700)   cyan     strongest: 1 080 m hologram + 1 700 m pillar
-//   arcology A1             ( 720, -320)   cyan
-//   holotower               ( 321,  459)   magenta  r 560 @ 55°
-//   stadium                 (-537, -310)   magenta  r 620 @ 210°
-//   gate rune               ( 170,  520)   amber    halo over the gate
-//   banner / arcology B     (-520,  330)   amber    150 × 380 m banner hologram
-//   pyramid                 (-111,  630)   white    r 640 @ 100°
-//   dome                    ( 253, -780)   white-violet
-// The list is fixed data: overriding opts.lights replaces it (1..8 entries,
-// padded with zero-strength slots; positions are world xz anchors, not angles).
+// south, the megacity.js convention) and linear RGB.  Unchanged from R9.
 export const WET_GROUND_LIGHTS = Object.freeze([
   Object.freeze({ name: 'spire',     x: -300, z: -700, color: [0.08, 0.78, 1.00], strength: 1.12, width: 0.015 }),
   Object.freeze({ name: 'arco_a1',   x:  720, z: -320, color: [0.06, 0.66, 1.00], strength: 0.60, width: 0.018 }),
@@ -114,12 +126,13 @@ export const WET_GROUND_LIGHTS = Object.freeze([
 
 export const WET_GROUND_BUDGET = Object.freeze({
   grid: GRID, verts: SIDE * SIDE, tris: TRIS, draws: 1, lights: MAX_LIGHTS, rippleLayers: 3,
-  textures: 0, maxTris: 5000,
+  sparkleLayers: 1, textures: 0, maxTris: 5000,
 });
 
 function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 function num(v, d) { return typeof v === 'number' && Number.isFinite(v) ? v : d; }
+function wrap01(v) { const f = v - Math.floor(v); return f < 0 ? 0 : f > 1 ? 1 : f; }
 
 // Deterministic PRNG (mulberry32) — used only once at build time to derive the
 // per-instance world-noise offset from opts.seed.  No runtime randomness.
@@ -132,6 +145,31 @@ function mulberry32(seed) {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+function programIndex(program, fallback) {
+  if (typeof program === 'string') {
+    const c = program.toUpperCase();
+    if (c === 'A' || c === 'CYAN' || c === '0') return 0;
+    if (c === 'B' || c === 'MAGENTA' || c === '1') return 1;
+    if (c === 'C' || c === 'WHITE' || c === '2') return 2;
+    return fallback;
+  }
+  if (typeof program === 'number' && Number.isFinite(program)) {
+    return ((Math.floor(program) % 3) + 3) % 3;
+  }
+  if (Array.isArray(program) && program.length >= 3) {
+    // explicit colour array: nearest of the three programme tints
+    const r = num(program[0], 0), g = num(program[1], 0), b = num(program[2], 0);
+    let best = 0, bestD = 1e9;
+    for (let i = 0; i < 3; i++) {
+      const t = WET_GROUND_SHOW_TINTS[i];
+      const d = (r - t[0]) * (r - t[0]) + (g - t[1]) * (g - t[1]) + (b - t[2]) * (b - t[2]);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+  return fallback;
 }
 
 // ── shaders (GLSL ES 1.00 only — three compiles them on WebGL2 through its
@@ -158,6 +196,12 @@ uniform float uWetness;
 uniform float uRefl;
 uniform float uRipple;
 uniform float uGain;
+uniform float uSpread;
+uniform float uSegment;
+uniform float uGlint;
+uniform float uShow;
+uniform float uShowPhase;
+uniform vec3 uShowTint;
 uniform vec3 uCamPos;
 uniform vec2 uSeed;
 uniform vec3 uSkyCol;
@@ -185,6 +229,7 @@ float vnoise(vec2 p){
 // One world-cell layer of rain rings.  The origin jitters around the cell
 // centre and the radius stays below 0.42 * cell, so a ring always closes well
 // inside its own cell — no 3x3 neighbour search, no arc cut at the cell wall.
+// R10: primary ring + trailing inner ring + fresh-drop impact glint.
 float rippleLayer(vec2 p, float t, float cell, float rMin, float rMax, float cycle, float seed){
   vec2 q = p / cell;
   vec2 id = floor(q);
@@ -194,12 +239,35 @@ float rippleLayer(vec2 p, float t, float cell, float rMin, float rMax, float cyc
   float d = length(f - c) * cell;
   float ph = fract(t / cycle + h);
   float rad = mix(rMin, rMax, ph);
-  float wid = mix(0.055, 0.022, ph);
+  float wid = mix(0.050, 0.020, ph);
   float ring = 1.0 - smoothstep(0.0, wid, abs(d - rad));
   ring *= (1.0 - ph) * (1.0 - ph);
   ring *= smoothstep(0.0, 0.04, ph);
-  float glint = exp(-d * d * 420.0) * (1.0 - smoothstep(0.0, 0.09, ph));
-  return ring + glint * 0.55;
+  float rad2 = rad * 0.58;
+  float ring2 = 1.0 - smoothstep(0.0, wid * 0.72, abs(d - rad2));
+  ring2 *= (1.0 - ph) * (1.0 - ph) * (1.0 - ph);
+  ring2 *= smoothstep(0.05, 0.12, ph);
+  float glint = exp(-d * d * 330.0) * (1.0 - smoothstep(0.0, 0.095, ph));
+  return ring + 0.42 * ring2 + glint * 0.62;
+}
+// R10 raindrop landing sparkle: one jittered point per 0.92 m cell that flashes
+// for the first ~50 ms of its 0.31 s cycle with a small 4-point star.
+float sparkleLayer(vec2 p, float t, float cell, float cycle, float seed){
+  vec2 q = p / cell;
+  vec2 id = floor(q);
+  vec2 f = fract(q) - 0.5;
+  float h = hash12(id + vec2(seed, seed * 2.17 + 9.3));
+  vec2 c = (vec2(fract(h * 17.13), fract(h * 9.37)) - 0.5) * 0.46;
+  vec2 d2 = (f - c) * cell;
+  float d = length(d2);
+  float ph = fract(t / cycle + h * 11.7);
+  float q1 = 1.0 - ph;
+  float q2 = q1 * q1;
+  float flash = q2 * q2 * q1 * smoothstep(0.0, 0.055, ph);
+  float glow = exp(-d * d * 520.0);
+  float lx = 1.0 - smoothstep(0.0, 0.024, abs(d2.y));
+  float lz = 1.0 - smoothstep(0.0, 0.024, abs(d2.x));
+  return glow * (0.55 + 0.85 * (lx + lz)) * flash;
 }
 
 void main(){
@@ -226,17 +294,23 @@ void main(){
   float wetLvl = lvl * (1.0 + 0.20 * storm) * uWetness;
   float reflLvl = lvl * (1.0 - 0.30 * storm) * uRefl;
   float ripLvl = lvl * (1.0 - 0.55 * storm) * uRipple;
+  float spreadW = clamp(uSpread, 0.2, 3.0);
+  float segAmt = clamp(uSegment, 0.0, 2.0);
+  float glintAmt = clamp(uGlint, 0.0, 3.0);
 
   vec2 p = P.xz + uSeed * 37.0;
 
-  // ① puddle mask — broad basins + mid breakup + fine shoreline, biased to flat ground
+  // ① puddle mask — elongated basins + micro pools + damp shoreline, flat-ground biased
   float f1 = vnoise(p * 0.043 + vec2(11.3, 4.7));
-  float f2 = vnoise(p * 0.155 + vec2(3.1, 27.4));
+  float f2 = vnoise(vec2(p.x * 0.185, p.y * 0.118) + vec2(3.1, 27.4));
   float f3 = vnoise(p * 0.58 + vec2(17.9, 8.2));
   float pond = f1 * 0.56 + f2 * 0.30 + f3 * 0.14;
   float flatness = smoothstep(0.84, 0.992, up);
-  float puddle = smoothstep(0.455, 0.625, pond) * mix(0.30, 1.0, flatness);
-  float deep = smoothstep(0.53, 0.78, pond) * flatness;
+  float basin = smoothstep(0.455, 0.625, pond) * mix(0.30, 1.0, flatness);
+  float micro = smoothstep(0.685, 0.800, f3) * flatness * 0.62;
+  float puddle = max(basin, micro);
+  float deep = max(smoothstep(0.53, 0.78, pond), smoothstep(0.77, 0.88, f3) * 0.55) * flatness;
+  float damp = smoothstep(0.375, 0.455, pond) * (1.0 - smoothstep(0.455, 0.575, pond));
   float filmN = vnoise(p * 0.62 + vec2(5.2, 9.1)) * 0.62
               + vnoise(p * 1.85 + vec2(1.7, 6.4)) * 0.38;
 
@@ -251,11 +325,16 @@ void main(){
         + rippleLayer(p, t, 3.30, 0.18, 0.75, 0.72, 41.30) * 0.80;
     rip *= ripFade;
   }
-  vec3 rippleCol = vec3(0.46, 0.74, 1.00) * (rip * ripLvl * (0.30 + 0.70 * puddle) * 0.30);
+  // ②b raindrop landing sparkle (near field 1–26 m)
+  float sparkFade = (1.0 - smoothstep(9.0, 26.0, r)) * smoothstep(0.3, 1.0, r);
+  float spark = 0.0;
+  if (sparkFade > 0.003) spark = sparkleLayer(p, t, 0.92, 0.31, 71.3) * sparkFade;
+  vec3 rippleCol = vec3(0.46, 0.74, 1.00) * (rip * ripLvl * (0.30 + 0.70 * puddle) * 0.33);
+  rippleCol += vec3(0.74, 0.88, 1.00) * (spark * ripLvl * glintAmt * (0.30 + 0.70 * puddle) * 0.70);
 
   // ③ neon columns mirrored along the camera → anchor azimuth
   vec2 dir = rel / max(r, 0.0001);
-  float wob = (vnoise(p * 1.7 + vec2(3.7, t * 0.85)) - 0.5) * 0.020;
+  float wob = (vnoise(p * 1.7 + vec2(3.7, t * 0.85)) - 0.5) * 0.020 + rip * 0.008;
   float radial = smoothstep(1.2, 10.0, r);
   vec3 refl = vec3(0.0);
   for (int i = 0; i < 8; i++) {
@@ -264,23 +343,43 @@ void main(){
     vec2 ldir = toL / max(length(toL), 1.0);
     float front = smoothstep(0.02, 0.40, dot(dir, ldir));
     float th = dir.x * ldir.y - dir.y * ldir.x + wob;
-    float x = th / max(A.w, 0.004);
+    float x = th / max(A.w * 1.25 * spreadW, 0.004);
     float x2 = x * x;
     float core = exp(-x2);
-    float halo = exp(-x2 * 0.16);
-    float seg = 0.68 + 0.20 * sin(r * 0.19 - t * 0.8 + float(i) * 1.7)
-                     + 0.12 * sin(r * 0.43 - t * 1.5 + float(i) * 2.6 + th * 26.0);
-    refl += uLightC[i] * (A.z * front * seg * (core + 0.30 * halo));
+    float halo = exp(-x2 * 0.11);
+    float spec = core * core;
+    float fi = float(i);
+    float s1 = sin(r * 0.19 - t * 0.8 + fi * 1.7);
+    float s2 = sin(r * 0.43 - t * 1.5 + fi * 2.6 + th * 26.0);
+    float s3 = sin(r * 0.58 - t * 1.15 + fi * 2.1 + th * 5.0);
+    float s4 = sin(r * 1.31 - t * 0.7 + fi * 2.7);
+    float slow = 0.68 + 0.20 * s1 + 0.12 * s2;
+    float win = smoothstep(-0.50, 0.30, s3 + 0.42 * s4);
+    float seg = slow * (1.0 - 0.45 * min(segAmt, 1.0)) + 0.55 * segAmt * win;
+    float sp = max(0.0, s3);
+    float sparkN = sp * sp * sp;
+    float prof = 0.50 * spec * (0.55 + 0.85 * sparkN) + 0.82 * core + 0.40 * halo;
+    refl += uLightC[i] * (A.z * front * seg * prof);
   }
   float mirror = (0.10 + 0.90 * puddle) * (0.75 + 0.25 * deep);
-  vec3 neon = refl * (mirror * (0.05 + 0.92 * fresR) * radial * reflLvl * 0.50);
+  vec3 neon = refl * (mirror * (0.05 + 0.92 * fresR) * radial * reflLvl * 0.56);
 
-  // ④ wet asphalt film + puddle sky glow
+  // ④ show pulse (v2) — every term carries uShow, so uShow = 0 is the baseline
+  float sh = clamp(uShow, 0.0, 1.0);
+  float sph = clamp(uShowPhase, 0.0, 1.0);
+  float waveD = fract(sph - r * 0.010) - 0.5;
+  float sWave = exp(-waveD * waveD * 49.0);
+  float sBeat = 0.5 + 0.5 * sin(sph * 12.5663706);
+  float sBoost = 0.28 + 0.26 * sBeat + 0.55 * sWave;
+  neon *= 1.0 + sh * sBoost;
+  neon += uShowTint * (sh * (0.18 + 0.62 * sWave) * mirror * (0.05 + 0.92 * fresR) * radial * reflLvl * 0.16);
+
+  // ⑤ wet asphalt film + puddle sky glow (+ damp shoreline fringe)
   float duskMix = clamp(uDusk * (1.0 - uNight), 0.0, 1.0);
   vec3 skyC = mix(uSkyCol, uDuskCol, duskMix);
   float sheen = (0.30 + 0.70 * filmN) * (0.55 + 0.45 * flatness) * (0.35 + 0.65 * fres);
-  vec3 base = skyC * (sheen * wetLvl * (1.0 - 0.55 * clamp(uDay, 0.0, 1.0)) * 0.11);
-  float dome = (0.35 + 0.65 * filmN) * (puddle * 0.55 + deep * 0.65) * (0.30 + 0.70 * fres);
+  vec3 base = skyC * (sheen * wetLvl * (1.0 - 0.55 * clamp(uDay, 0.0, 1.0)) * (0.11 + 0.035 * damp));
+  float dome = (0.35 + 0.65 * filmN) * (puddle * 0.55 + deep * 0.65 + damp * 0.12) * (0.30 + 0.70 * fres);
   vec3 skyRefl = skyC * (dome * wetLvl * 0.42);
 
   vec3 col = (neon + rippleCol + base + skyRefl) * (edge * uGain);
@@ -334,6 +433,12 @@ export function createWetGround(scene, opts = {}) {
     uRefl: { value: 1 },
     uRipple: { value: 1 },
     uGain: { value: clamp(num(o.gain, 1), 0, 4) },
+    uSpread: { value: 1 },
+    uSegment: { value: 1 },
+    uGlint: { value: 1 },
+    uShow: { value: 0 },
+    uShowPhase: { value: 0 },
+    uShowTint: { value: new THREE.Color(WET_GROUND_SHOW_TINTS[0][0], WET_GROUND_SHOW_TINTS[0][1], WET_GROUND_SHOW_TINTS[0][2]) },
     uCamPos: { value: new THREE.Vector3(0, 8, 0) },
     uSeed: { value: new THREE.Vector2(seedU[0], seedU[1]) },
     // Night sky film / dusk rose sky film (linear RGB, kept dim on purpose).
@@ -469,10 +574,17 @@ export function createWetGround(scene, opts = {}) {
   if (scene && typeof scene.add === 'function') scene.add(group);
 
   // Public live tuning trims: copied into uniforms every update().
+  // R9 keys: wetness / refl / ripple (default 1, clamp 0..4).
+  // R10 keys: spread (0.4..2.5 angular width), segment (0..2 windowed bands),
+  //           glint (0..3 sparkle + specular), showGain (0..3 show pulse).
   const tune = {
     wetness: clamp(num(o.tune?.wetness, 1), 0, 4),
     refl: clamp(num(o.tune?.refl, 1), 0, 4),
     ripple: clamp(num(o.tune?.ripple, 1), 0, 4),
+    spread: clamp(num(o.tune?.spread, 1), 0.4, 2.5),
+    segment: clamp(num(o.tune?.segment, 1), 0, 2),
+    glint: clamp(num(o.tune?.glint, 1), 0, 3),
+    showGain: clamp(num(o.tune?.showGain, 1), 0, 3),
   };
 
   const camPos = new THREE.Vector3(0, 8, 0);
@@ -485,6 +597,41 @@ export function createWetGround(scene, opts = {}) {
   let viewH = (typeof window !== 'undefined' && window.innerHeight > 0) ? window.innerHeight : 720;
   let disposed = false;
 
+  // ── show state (v2) ────────────────────────────────────────────────────────
+  // showLevel / showPhase / showProg are the setShow() source of truth; the
+  // effective values written to uniforms are recomputed in update() so that a
+  // finite state.show / state.showPhase / state.showProgram mirror overrides
+  // for that frame only (non-sticky) while setShow() write-through still lands
+  // immediately between updates.
+  let showLevel = 0;        // 0..1 requested level (setShow)
+  let showPhase = 0;        // wrapped 0..1
+  let showProg = 0;         // 0 = A cyan, 1 = B magenta, 2 = C white-hot
+  let effLevel = 0, effPhase = 0, effProg = 0;
+
+  function applyShowUniforms() {
+    const g = clamp(num(tune.showGain, 1), 0, 3);
+    const eff = clamp01(effLevel * g);
+    const t = WET_GROUND_SHOW_TINTS[effProg];
+    uniforms.uShow.value = eff;
+    uniforms.uShowPhase.value = effPhase;
+    uniforms.uShowTint.value.setRGB(t[0], t[1], t[2]);
+    counts.show = eff;
+    counts.showPhase = effPhase;
+  }
+
+  // setShow(level, phase?, program?) — level 0..1, phase wrapped 0..1, program
+  // optional (0/1/2 or 'A'/'B'/'C' or [r,g,b]; omitted keeps the current tint).
+  function setShow(level, phase, program) {
+    if (disposed) return;
+    const lv = clamp01(num(level, 0));
+    showLevel = lv;
+    if (lv <= 0) showPhase = 0;
+    else if (typeof phase === 'number' && Number.isFinite(phase)) showPhase = wrap01(phase);
+    if (program !== undefined && program !== null) showProg = programIndex(program, showProg);
+    effLevel = showLevel; effPhase = showPhase; effProg = showProg;
+    applyShowUniforms();
+  }
+
   const counts = {
     grid: GRID,
     verts: count,
@@ -496,6 +643,7 @@ export function createWetGround(scene, opts = {}) {
     radius,
     lights: activeLights,
     ripples: 3,
+    sparkles: 1,
     resamples: 0,
     pixelRatio,
     level: 0,
@@ -503,6 +651,11 @@ export function createWetGround(scene, opts = {}) {
     ripple: 0,
     wet: 0,
     visible: false,
+    spread: 1,
+    segment: 1,
+    glint: 1,
+    show: 0,
+    showPhase: 0,
   };
 
   function setPixelRatio(pr) {
@@ -549,11 +702,28 @@ export function createWetGround(scene, opts = {}) {
       day = clamp01(num(state.dayF, 0));
     }
 
+    // v2 show mirror: finite state.show / state.showPhase / state.showProgram
+    // overrides the setShow() values for this frame only (non-sticky).
+    effLevel = showLevel; effPhase = showPhase; effProg = showProg;
+    if (state) {
+      const stShow = num(state.show, NaN);
+      if (Number.isFinite(stShow)) {
+        effLevel = clamp01(stShow);
+        if (Number.isFinite(state.showPhase)) effPhase = wrap01(state.showPhase);
+        if (state.showProgram !== undefined && state.showProgram !== null) {
+          effProg = programIndex(state.showProgram, effProg);
+        }
+      }
+    }
+
     // R9 visibility: night / dusk only, hidden in daylight, storm trims as above.
     const level = clamp01(Math.max(night, dusk * 0.80) * (1 - 0.90 * day));
     const wet = clamp(num(tune.wetness, 1), 0, 4);
     const refl = clamp(num(tune.refl, 1), 0, 4);
     const ripple = clamp(num(tune.ripple, 1), 0, 4);
+    const spread = clamp(num(tune.spread, 1), 0.4, 2.5);
+    const segment = clamp(num(tune.segment, 1), 0, 2);
+    const glint = clamp(num(tune.glint, 1), 0, 3);
 
     uniforms.uTime.value = t;
     uniforms.uCamPos.value.copy(camPos);
@@ -565,6 +735,10 @@ export function createWetGround(scene, opts = {}) {
     uniforms.uWetness.value = wet;
     uniforms.uRefl.value = refl;
     uniforms.uRipple.value = ripple;
+    uniforms.uSpread.value = spread;
+    uniforms.uSegment.value = segment;
+    uniforms.uGlint.value = glint;
+    applyShowUniforms();
 
     const on = level > 0.004;
     mesh.visible = on;
@@ -572,6 +746,9 @@ export function createWetGround(scene, opts = {}) {
     counts.wet = level * (1 + 0.20 * storm) * wet;
     counts.refl = level * (1 - 0.30 * storm) * refl;
     counts.ripple = level * (1 - 0.55 * storm) * ripple;
+    counts.spread = spread;
+    counts.segment = segment;
+    counts.glint = glint;
     counts.activeDraws = on ? 1 : 0;
     counts.resamples = resamples;
     counts.pixelRatio = pixelRatio;
@@ -594,6 +771,7 @@ export function createWetGround(scene, opts = {}) {
   return {
     group,
     update,
+    setShow,
     setPixelRatio,
     resize,
     dispose,

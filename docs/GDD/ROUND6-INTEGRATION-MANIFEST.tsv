@@ -1,0 +1,52 @@
+asset	chosen_source	chosen_path	sha256	changed	note
+arch	input_latest	.scratch/latest/arch.glb	f455041dc0131e1f5d8a542f4978ff76c33ad3676a34adaca7eb601d3c3de9e7	0	
+astronaut	input_latest	.scratch/latest/astronaut.glb	ff5d10ed3eb216459146a37b62bf275f629c891c66082f62eeec9df17db9d61f	0	
+barrier_kit	input_latest	.scratch/latest/barrier_kit.glb	25dd1f460ac0a60ad7b0e63c87ebd6a9879919224b8e6febb12c641d44af47fe	0	
+beacon_kit	input_latest	.scratch/latest/beacon_kit.glb	9f79a8bffc3107e6dfb737ab89a5116c2131fc6cb6aa64ed6070da3d8a0337e2	0	
+comm_dish	input_latest	.scratch/latest/comm_dish.glb	5bcc77c5ae1d88191bbe3eb351963d0a78a3e1c08d3e192d24a05d427dc84bac	0	
+crew_rover	input_latest	.scratch/latest/crew_rover.glb	029b76e51a4291576e57b32143137c4f581d1d48afdbd7e2045cf414ccb7ad4c	0	
+cryo_tank	m14/out	.ultramath/smy2cen3n/m14/out/cryo_tank.glb	31eb606550f35b8b98373c6bca2237c3a1f393fca2ff494c4e6cf64b29459b5b	1	10 组毫米级错层/沉入/贴座清除 124 对共面（0.073→0.000 m²）与 2 悬空箭头片（float 2→0）；法线/索引字节不变。遗留 inconsistent_edges 32（99.943%，输入即有，第5轮 m8 弧形饰
+crystal	input_latest	.scratch/latest/crystal.glb	e986f7d5efb2857071db3232abaa393f82ec9c91778bd755a3528842e9e0bc97	0	
+drone	input_latest	.scratch/latest/drone.glb	5360ac6f333f625d67ab90937534611203e659466fca54157953675065b5c5a2	0	
+drum_crate	input_latest	.scratch/latest/drum_crate.glb	14efdb70ccc44c22702676a99a5a880fb2d3e3b2d57ed5495d129f78a1df1985	0	
+feeder_pillar	m13/out	.ultramath/smy2cen3n/m13/out/feeder_pillar.glb	5a4bb950004e0e7ab6a28cdf9184c7fbdb701047504a96d5dbecc6b7de0d81b4	1	输入 copl 仅 0.0028 m²；清理后 0.000 m²，其余指标/节点/预算不变。
+flag_cloth	input_latest	public/assets/flag_cloth.glb	da89e8c0eeceefd7b3d120a16abf17c93aba6562a281f8eda3b7748573c110f6	0	
+flag_mast	input_latest	.scratch/latest/flag_mast.glb	82720b31afa30e1a3bb1b0ac1cad402930e7759fa101df848497a7598c67f7f2	0	
+gantry_service	m11/out	.ultramath/smy2cen3n/m11/out/gantry_service.glb	21cb973a198d66953f6726efbf4fc54c056eaa94bb298f847d93583fd18323f4	1	扶手立柱-甲板边梁等 1713 对共面按组错层/沉入/去重（>copl_tol），nm 40→0（拆共享焊接边），并删除重复内面。copl 11.08→0.59 m²（≤2），tris 33,956→33,832，bnd 0，y_max/C
+gate	m7/out	.ultramath/smy2cen3n/m7/out/gate.glb	07f34601e8bb859b338588c77ad6a78e25470f455e18a2e5edd64768aabc1234	1	7 个 44-tri 内翻倒角盒壳（post_l/post_r）反绕向+取反顶点法线（外科二进制补丁，其余字节不变）。inv 7→0，其余指标全 0 不变。
+greenhouse	m10/out	.ultramath/smy2cen3n/m10/out/greenhouse.glb	0b845215fcb82d5b25c5e62862e9c784eac121c2c6bbead1bfdec9f2fcc22f62	1	压条/框架/步道板按组错层消可见共面；float/nm 处理见 m10 报告。
+hab_link	input_latest	.scratch/latest/hab_link.glb	e9cad85e7c4a51db10a2f19742b8e37a6a42a9001d12e3b482e0d14660518f2d	0	
+habitat_dome	m10/out	.ultramath/smy2cen3n/m10/out/habitat_dome.glb	40bdd9c143f2c8393c928533da6926341a84133d9dc9f33e3e899dc462de48e4	1	habitat_shell 自共面/玻璃窗错层；nm/float 处理见 m10 报告。
+hazard_sign	input_latest	.scratch/latest/hazard_sign.glb	4b2bfde4092a4440a35eddfa20109173451aff77a587f549434b7ca70e2278db	0	
+high_bay	m6/out	.ultramath/smy2cen3n/m6/out/high_bay.glb	9cb4b0ffa21b4145bc2a1a2acdf73734563af4f030dd2ed87d380ef9400fce6e	1	track/wall 共面组按层错层（3–9cm >copl_tol 63mm）；vent 叶片外移 25mm 解开 4-面共边 nm 15→0；wall_w 竖肋移到外侧对齐立面；copl 8.62→0.006 m²。zmin −0.12
+hub_plaza	m9/out	.ultramath/smy2cen3n/m9/out/hub_plaza.glb	a48300d428fb6860142b892038f3111d03c7a02ceb0ea3b6a353a2a425282927	1	铺装外缘内缩 30mm、路缘抬升 10mm、缝/门槛按 >16mm 容差或换 10mm d 桶错层（2–4mm 仍在 m2 容差内故不可行）。copl 17.44→0.0075 m²（≤2）；bbox 0..0.20 不变。
+lamp	input_latest	.scratch/latest/lamp.glb	ba7aea586d208cbad53e1f538f25a97dd22187b70106e2582835ca7bf1cd530a	0	
+lander	m15/out	.ultramath/smy2cen3n/m15/out/lander.glb	908c4bc8fb43d67492627588ddb83beeec815b93e88bdbff9b1bc2d6babd66a6	1	nm 2→0（两条 44-tri 油箱管壳焊接边：一壳 +1mm 解开）；8 对腿销钉轴向缩 0.34→0.25 清除共面（0.11→0.01 m²）；1 个浮空舱门铰链环 X −55mm 就座（float 12→11）。运行时 dawn7
+launch_tower	m5/out	.ultramath/smy2cen3n/m5/out/launch_tower.glb	fb2aec79ecdd1bb0cad48969453d343cb2a94b5ef7386359395f1cdc443eac20	1	platform_* 自共面与管箍/板件内部重合面按 >copl_tol 错层/搭接并删除完全重复内面；臂梁/夹指等 9 肋并入板体。tris 15,776→16,040；copl 140.28→1.91 m²（≤10）；inv/float
+lox_stand	input_latest	.scratch/latest/lox_stand.glb	71c35d2ded51ee8c4d8f68185aa4ae4d671dc54798ab7bcfcaaa4f5b3983fc7d	0	
+olm	m12/out	.ultramath/smy2cen3n/m12/out/olm.glb	95e0823b425cad21c6c7942109d87ce2df86ab482bed9cb83796bce0df4f23c0	1	water_ring_0 沉 40mm 解除与 clamp 基座顶面 2.22m² 共面；clamp_base_* 销鼓加高/侧块错位等；共面 2.46→0.000 m²。浮空 9（300-tri @z 8.04/14.85/21.0）在运
+optimus_bot	input_latest	.scratch/latest/optimus_bot.glb	23745fc5d03c016ec776e1e9cd2d0043ce42c906086c9bec4121b88431e3ca84	0	
+overhead_crane	m13/out	.ultramath/smy2cen3n/m13/out/overhead_crane.glb	d8058937900a8ac40ef15a8a8fa09514799aa617cbd8943bfbae27be6cf0ce31	1	自共面 836 对/2.87m² 按组微移/错层，重跑后 0.38m²（≤1）；C21 全闭壳、bbox/parity 与 C20 复算保持。
+pipe_kit	m14/out	.ultramath/smy2cen3n/m14/out/pipe_kit.glb	bd52b657d420d84764b828132a852d1413645feaa5fccd3808ac80aebfb56548	0	认证干净：deg/nm/inv/float/copl/重复面 0、绕向 100%；bnd 942 = CC0 管件两端插座开口（有意开壳）。输出为输入逐字节拷贝（sha 相同），不改。
+portable_generator	m14/out	.ultramath/smy2cen3n/m14/out/portable_generator.glb	4d578217d03d0af7e28246d387757ac329d7bc2263320412dcde3ad466232c96	1	仅删除 2 个真实零面积共线薄三角并压缩 2 个孤立顶点：deg 2→0，bnd 2963→2961。CC0 双面开壳 bnd 2961/nm 75 与法线/UV/贴图字节原样保留（豁免）。
+production_tent	input_latest	.scratch/latest/production_tent.glb	bc2c4fd76a5a23575373054b6b76dc3fd834c0779137a607941e8582bcdf8e11	0	
+reactor_tap	m12/out	.ultramath/smy2cen3n/m12/out/reactor_tap.glb	b509ff512671cb64b5b4ed63626e5e1a4f36df79cb4944d5dc929fff440113dc	1	brace 自共面 0.057→0.0002 m²；套筒/腿按 outward 方向 5mm 错层；102 节点 TRS/拉伸契约不变。
+rim_rock	input_latest	.scratch/latest/rim_rock.glb	4ef1dd149a536497a47f57a9b3b76df1db4715a03cdfeabc5b59c496ea7c88a2	0	
+roadster	m8/out	.ultramath/smy2cen3n/m8/out/roadster.glb	b7ee2b81af8a91b430e93196d86a97767a8746717739bdc682f752db1fca32f7	1	2 个反转轮辋闭合壳翻正（反绕向+取反法线）；glass~cabin 共面：座舱壳沿法线内沉 4.0mm（玻璃仍为外轮廓，bbox 不变）。inv 2→0，copl 0.156→0.0184 m²（≤0.02）。
+rock_cluster	input_latest	.scratch/latest/rock_cluster.glb	50df74cee4c24b100dc17ff40c1c3599d184f6af153323cd0beaa5e9ffb674dc	0	
+rover	m8/out	.ultramath/smy2cen3n/m8/out/rover.glb	aea9d087e015aa30ba5a41b8f782d255e4b26f95d0bb552c2c2aeb8fa08f675f	1	solar_cells2 整板下移 3.5mm 离 deck 顶 5mm；bayin±1 外侧面外扩 4mm（与 bayrim/louver 各留 4mm 三层错落）。copl 1.20→0.148 m²（≤0.2）；tris/nodes/
+site_kit	input_latest	.scratch/latest/site_kit.glb	5182a58f4b415b6984a8f916a328c0282ff3e5ade7dc39469e20f882e39fd918	0	
+sol_districts	m4/out	.ultramath/smy2cen3n/m4/out/sol_districts.glb	b7cb5b9d333d018e8335d9816c231ad9033b817d25d91aded5935dc0f0ab2e3c	1	hab_stone~hab_wire 等 +Z 重合大面饰层/线框错层 2–5mm，完全重复面去重。残余可见共面 2.98 m²（≤5 目标，51 族小搭接缝，成员留证不改）；nm 120（实测为 arcade/atrium/hab 等薄壳
+sol_kite	input_latest	.scratch/latest/sol_kite.glb	c22c8a2942083727c1e7bc69c8bee1af8eea7ec4a50037ca25cd4fd2bcf0a3aa	0	
+sol_outposts	input_latest	.scratch/latest/sol_outposts.glb	87a00c263e001faec465ed842939e65ffb0d48a3e15609417781f169c34d8d96	0	
+sol_rover	input_latest	.scratch/latest/sol_rover.glb	e6839bbbe94540c2b5b99ae3459774c0d7cc11d03ea5767f5a6c29fb8c5e7f44	0	
+sol_tower	m3/out	.ultramath/smy2cen3n/m3/out/sol_tower.glb	16e93037904c49690482e357f351bbeb6fe3e745f1891965090faf879d05ea2f	1	tower_fixed_bare~tower_fixed_alloy 等同面大面饰层错层/内缩，残余共面对错层/去重；catch_plus_weld 反转壳翻正。
+sol_truck	input_latest	.scratch/latest/sol_truck.glb	fe5789ccba706c962a87c2b4a52dd0718822f486e693e2236c828cf1984f8ec2	0	
+solar_array	m2/out	.ultramath/smy2cen3n/m2/out/solar_array.glb	d99b32f1588a3eaa4bd0c744acb67807930d72e53a613d0d746227009e962096	1	94 反转壳按 flood-fill 分量翻绕向+角点法线；4 根穿插边框盒改为单一闭合斜接倒角框环；横汇流条在竖条处分 6 段留 2mm 净空；pylon 地脚螺栓杆顶内缩 11mm（藏于螺母内）。tris 8,112→9,096（+98
+spaceport_gate	m7/out	.ultramath/smy2cen3n/m7/out/spaceport_gate.glb	d90d58061df22bf976d795daccb10cf48f105feb04e249a7027119bed2efe2f6	1	8 个 68-tri 内翻螺栓壳（chan_brk*）反绕向+取反法线。inv 8→0。残余 m2 可见共面 0.2933 m²/236 对为 m2 16.96mm 大容差命中的 1–5mm 实体错层（非真 z-fight；WP 未设 co
+starship_stack	input_latest	.scratch/latest/starship_stack.glb	9c07e10a2b26b2bbfa003c92c0bccad2d472b1fb690c07adc182809b29f3eac9	0	
+tank_farm	m1/out	.ultramath/smy2cen3n/m1/out/tank_farm.glb	f1c9bd65166dc6c7c80d8a80702f63e1fc338940c664aa5a49867e893935b62e	1	52 反转闭合壳按连通壳体积翻正（其中 4 颗微型螺栓为 m2 float32 原点式体积误报，体积展大后转正）；共面按 >copl_tol(64mm) 分离：lox/ch4 管腿/法兰环/手轮环/盖板微移 85–140mm；5 悬空→0（
+telemetry_board	input_latest	.scratch/latest/telemetry_board.glb	1a63e5f23b3b6cc288a8bd32def6294d859496a1cde0b5fbb0aefbdcb3531d59	0	
+teleport_pad	input_latest	.scratch/latest/teleport_pad.glb	abe98955ceb08d0e935b6db7f6bd0bd8b0049e32c378728269ae602527106bfa	0	
+telescope	input_latest	.scratch/latest/telescope.glb	ad7ef0004c4ef35fc4edbf55e95717df28319ecc7e5e842d159a15efd8479212	0	
+watch_deck	input_latest	.scratch/latest/watch_deck.glb	6ce38017b23eb7400c9b121a796d2e4a4e61566d53fa7b338b80186e85f74cc8	0	

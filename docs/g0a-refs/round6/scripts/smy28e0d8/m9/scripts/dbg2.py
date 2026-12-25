@@ -1,0 +1,20 @@
+import bpy, sys, os, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blib
+blib.reset(); blib.import_glb(os.path.abspath(sys.argv[sys.argv.index('--')+1]))
+def mats(tag): print(tag, [(m.name, m.users) for m in bpy.data.materials])
+mats('IMPORT')
+o=blib.obj_by_name('drum'); bm=blib.bm_begin(o); mi=blib.mat_slot(o,'tap_iron')
+blib.add_cyl_w(o,bm,0.74,0.66,0.09,(0,0,0.435),seg=24,mat_index=mi,smooth=True)
+blib.bm_end(o,bm,autosmooth=40)
+mats('DRUM bm_end+autosmooth')
+o=blib.obj_by_name('cage0')
+bm=__import__('bmesh').new(); bmesh=__import__('bmesh')
+res=bmesh.ops.create_cube(bm,size=1.0)
+bmesh.ops.transform(bm,matrix=__import__('mathutils').Matrix.Translation((0,0.72,5.6985)) @ __import__('mathutils').Matrix.Diagonal((0.055,0.055,1.767,1.0)), verts=res['verts'])
+for v in bm.verts: v.co = v.co - __import__('mathutils').Vector((0,0.72,5.85))
+for f in bm.faces: f.material_index=0; f.smooth=False
+bm.to_mesh(o.data); bm.free(); o.data.update()
+mats('CAGE bm.to_mesh')
+blib.rebake(o,40)
+mats('CAGE rebake')

@@ -1,0 +1,549 @@
+{
+ "tool": "shot11.mjs",
+ "version": 3,
+ "kind": "menu",
+ "ok": true,
+ "prefix": ".scratch/r11/r11f_menu",
+ "png": ".scratch/r11/r11f_menu.png",
+ "json": ".scratch/r11/r11f_menu.json",
+ "netJson": ".scratch/r11/r11f_menu.net.json",
+ "bytes": 1384211,
+ "captures": [
+  {
+   "bytes": 1384211,
+   "ms": 440
+  }
+ ],
+ "width": 1280,
+ "height": 720,
+ "url": "http://127.0.0.1:5173/index.html",
+ "argv": [
+  ".scratch/r11/r11f_menu",
+  "--menu",
+  "--wait=1500",
+  "--net-log"
+ ],
+ "options": {
+  "view": null,
+  "day": null,
+  "warp": null,
+  "photo": false,
+  "chase": false,
+  "menu": true,
+  "snap": 0,
+  "storm": false,
+  "wait": 1500,
+  "frames": 0,
+  "frameMs": 0,
+  "quality": null,
+  "query": null,
+  "shot": "none",
+  "showT": null,
+  "showProgram": null,
+  "boltStrength": null,
+  "netLog": true,
+  "fireworksWindow": null,
+  "fireworksMetric": null,
+  "fireworksProbe": null
+ },
+ "capabilities": [
+  "menu",
+  "chase",
+  "show",
+  "bolt",
+  "fireworks",
+  "net-log"
+ ],
+ "timing": {
+  "totalMs": 5424,
+  "chromeStartMs": 3447,
+  "bootMs": 3232,
+  "startMs": 0,
+  "waitMs": 1500,
+  "framesMs": 0,
+  "prepMs": 0,
+  "shotMs": 440,
+  "captures": [
+   {
+    "bytes": 1384211,
+    "ms": 440
+   }
+  ]
+ },
+ "host": {
+  "node": "v24.24.0",
+  "platform": "linux",
+  "serverSpawned": false,
+  "port": 5173,
+  "devPort": 9326
+ },
+ "info": {
+  "fps": 60.01,
+  "calls": null,
+  "tris": null,
+  "quality": "std",
+  "nightF": null,
+  "duskF": null,
+  "dayF": null,
+  "stormF": null,
+  "fogDensity": null,
+  "pixelRatio": null,
+  "drawSize": null,
+  "frameStats": null,
+  "state": {
+   "started": false,
+   "paused": false,
+   "bootMs": 0,
+   "pos": [
+    -22,
+    1.010000011920929,
+    -33.6
+   ],
+   "speed": 0,
+   "yaw": -1.5707963267948966,
+   "fps": 60.00600059433684,
+   "mission": 0,
+   "launch": "idle",
+   "launchY": 0,
+   "samples": 0,
+   "leak": false,
+   "quality": "std",
+   "battery": 1,
+   "gridOnline": 0,
+   "gridDead": false,
+   "faults": 0,
+   "rescue": "",
+   "rescueEvents": 0
+  },
+  "envState": {},
+  "fogColor": null,
+  "lights": null,
+  "envTune": null,
+  "envFlash": null,
+  "envShow": null,
+  "exposure": null,
+  "skyUniforms": null,
+  "post": null,
+  "camera": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "fov": 60,
+   "near": 0.4,
+   "far": 9000,
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  "rover": {
+   "pos": [
+    -22,
+    1.01,
+    -33.6
+   ],
+   "yaw": -1.5708,
+   "speed": 0
+  },
+  "neon": {
+   "life": null,
+   "weather": null,
+   "holo": null,
+   "wet": null,
+   "thunder": null,
+   "beams": null,
+   "fireworks": null,
+   "show": null,
+   "audio": null
+  },
+  "megacity": {
+   "missing": [],
+   "stats": {
+    "assets": {
+     "loaded": 20,
+     "missing": 0,
+     "total": 20
+    },
+    "instances": 123,
+    "draws": 56,
+    "tris": 419269,
+    "verts": 388670,
+    "drawsByGroup": {
+     "static": 27,
+     "maglev": 0,
+     "airships": 10,
+     "flagship": 19
+    },
+    "materials": 31,
+    "materialNames": [
+     "mega_dark",
+     "mega_steel",
+     "mega_trim",
+     "mega_hull",
+     "mega_windows",
+     "neon_cyan",
+     "neon_magenta",
+     "neon_amber",
+     "neon_red",
+     "mega_rust",
+     "mega_glass",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "neon_white",
+     "mega_ads",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_windows",
+     "mega_ads",
+     "mega_windows",
+     "mega_windows",
+     "mega_ads",
+     "mega_windows",
+     "mega_ads"
+    ],
+    "airships": 2,
+    "flagship": 2,
+    "droppedSkyline": 13,
+    "nodeFallbacks": [],
+    "byAsset": {
+     "mega_spire": {
+      "ok": true,
+      "instances": 1,
+      "tris": 13153
+     },
+     "mega_arcology_a": {
+      "ok": true,
+      "instances": 2,
+      "tris": 18890
+     },
+     "mega_arcology_b": {
+      "ok": true,
+      "instances": 1,
+      "tris": 18461
+     },
+     "mega_skyline": {
+      "ok": true,
+      "instances": 1,
+      "tris": 8305
+     },
+     "mega_maglev": {
+      "ok": true,
+      "instances": 59,
+      "tris": 51017
+     },
+     "mega_holo_ads": {
+      "ok": true,
+      "instances": 26,
+      "tris": 49818
+     },
+     "mega_airships": {
+      "ok": true,
+      "instances": 2,
+      "tris": 20188
+     },
+     "mega_gate": {
+      "ok": true,
+      "instances": 1,
+      "tris": 14755
+     },
+     "mega_refinery": {
+      "ok": true,
+      "instances": 1,
+      "tris": 15472
+     },
+     "mega_rimwall": {
+      "ok": true,
+      "instances": 3,
+      "tris": 19094
+     },
+     "mega_skyring": {
+      "ok": true,
+      "instances": 15,
+      "tris": 32626
+     },
+     "mega_pyramid": {
+      "ok": true,
+      "instances": 1,
+      "tris": 17387
+     },
+     "mega_stadium": {
+      "ok": true,
+      "instances": 1,
+      "tris": 22421
+     },
+     "mega_megablocks": {
+      "ok": true,
+      "instances": 5,
+      "tris": 14053
+     },
+     "mega_holotower": {
+      "ok": true,
+      "instances": 1,
+      "tris": 14604
+     },
+     "mega_flagship": {
+      "ok": true,
+      "instances": 2,
+      "tris": 19567
+     },
+     "mega_arch": {
+      "ok": true,
+      "instances": 1,
+      "tris": 12069
+     },
+     "mega_show_arrays": {
+      "ok": true,
+      "instances": 21,
+      "tris": 21918
+     },
+     "mega_sky_crown": {
+      "ok": true,
+      "instances": 11,
+      "tris": 17758
+     },
+     "mega_festival_kit": {
+      "ok": true,
+      "instances": 11,
+      "tris": 17713
+     }
+    },
+    "anchors": 87,
+    "showArrays": {
+     "asset": "mega_show_arrays",
+     "ok": true,
+     "expected": 21,
+     "placed": 21,
+     "byNode": {
+      "beam_pod": 15,
+      "ring_emitter": 1,
+      "holo_lens": 2,
+      "laser_mast": 3
+     },
+     "specByNode": {
+      "beam_pod": 15,
+      "ring_emitter": 1,
+      "holo_lens": 2,
+      "laser_mast": 3
+     },
+     "missingNodes": [],
+     "tris": 21918
+    },
+    "crown": {
+     "asset": "mega_sky_crown",
+     "ok": true,
+     "expected": 11,
+     "placed": 11,
+     "byNode": {
+      "sky_fan": 6,
+      "cloud_lens": 2,
+      "holo_ribbon": 3
+     },
+     "specByNode": {
+      "sky_fan": 6,
+      "cloud_lens": 2,
+      "holo_ribbon": 3
+     },
+     "missingNodes": [],
+     "tris": 17758
+    },
+    "festival": {
+     "asset": "mega_festival_kit",
+     "ok": true,
+     "expected": 11,
+     "placed": 11,
+     "byNode": {
+      "mortar_pod": 3,
+      "lantern_rig": 6,
+      "stage_sign": 2
+     },
+     "specByNode": {
+      "mortar_pod": 3,
+      "lantern_rig": 6,
+      "stage_sign": 2
+     },
+     "missingNodes": [],
+     "tris": 17713
+    },
+    "glow": {
+     "enabled": true,
+     "materials": 25,
+     "groups": {
+      "windows": 16,
+      "ads": 4,
+      "cyan": 1,
+      "magenta": 1,
+      "amber": 1,
+      "white": 1,
+      "red": 1
+     },
+     "plan": {
+      "windows": 1,
+      "ads": 1,
+      "cyan": 1,
+      "magenta": 1,
+      "amber": 1,
+      "white": 1,
+      "red": 1
+     },
+     "tuneKeys": 8
+    },
+    "cull": {
+     "processed": 430137,
+     "kept": 419269,
+     "dropped": 10868,
+     "droppedGround": 3715,
+     "droppedSubpixel": 7153,
+     "lodProcessed": 545256,
+     "lodKept": 388793
+    }
+   },
+   "showMounts": {
+    "count": 32,
+    "crown": 11
+   },
+   "anchors": {
+    "count": 87
+   },
+   "materialGroups": {
+    "cyan": 1,
+    "magenta": 1,
+    "amber": 1,
+    "white": 1,
+    "red": 1,
+    "windows": 16,
+    "ads": 4
+   }
+  },
+  "showOn": null,
+  "loopStopped": false,
+  "modules": {
+   "neonWeather": false,
+   "neonLife": false,
+   "skyHolo": false,
+   "megacity": true,
+   "others": [],
+   "r10": [],
+   "r11": [
+    "megacity",
+    "post",
+    "env"
+   ],
+   "fireworks": false
+  },
+  "nightShow": null,
+  "thunder": null,
+  "wetGround": null,
+  "skyHolo": null,
+  "nightAudio": null,
+  "showBeams": null,
+  "menu": {
+   "ready": {
+    "coverOk": true,
+    "coverW": 1672,
+    "coverH": 941,
+    "fontsStatus": "loaded"
+   },
+   "state": {
+    "menuVisible": true,
+    "loaderHidden": true,
+    "backgroundImage": "linear-gradient(90deg, rgba(0, 20, 31, 0.333), rgba(0, 0, 0, 0) 55%), url(\"http://127.0.0.1:5173/afterglow.png\")",
+    "coverResource": [
+     {
+      "name": "http://127.0.0.1:5173/afterglow.png",
+      "duration": 13,
+      "transferSize": 2407439,
+      "decodedBodySize": 2407139,
+      "responseStatus": 200
+     }
+    ],
+    "cover": {
+     "complete": true,
+     "w": 1672,
+     "h": 941
+    },
+    "fonts": "loaded",
+    "startBtn": {
+     "x": 95,
+     "y": 256,
+     "w": 269,
+     "h": 39
+    },
+    "startLabel": "开始行动",
+    "wordmark": "REDSTARBASE",
+    "bodyClass": "",
+    "title": "RED STARBASE · 赤星基地 · 余晖行动"
+   },
+   "coverOk": true
+  },
+  "fireworks": {
+   "present": false
+  },
+  "envShowExtra": null,
+  "shot": null,
+  "network": {
+   "enabled": true,
+   "total": 408,
+   "ge400": 0,
+   "failed": 0,
+   "canceled": 0,
+   "byStatus": {
+    "200": 408
+   },
+   "bad": []
+  },
+  "setup": [
+   {
+    "step": "menu",
+    "ok": true,
+    "state": {
+     "menuVisible": true,
+     "loaderHidden": true,
+     "backgroundImage": "linear-gradient(90deg, rgba(0, 20, 31, 0.333), rgba(0, 0, 0, 0) 55%), url(\"http://127.0.0.1:5173/afterglow.png\")",
+     "coverResource": [
+      {
+       "name": "http://127.0.0.1:5173/afterglow.png",
+       "duration": 13,
+       "transferSize": 2407439,
+       "decodedBodySize": 2407139,
+       "responseStatus": 200
+      }
+     ],
+     "cover": {
+      "complete": true,
+      "w": 1672,
+      "h": 941
+     },
+     "fonts": "loaded",
+     "startBtn": {
+      "x": 95,
+      "y": 256,
+      "w": 269,
+      "h": 39
+     },
+     "startLabel": "开始行动",
+     "wordmark": "REDSTARBASE",
+     "bodyClass": "",
+     "title": "RED STARBASE · 赤星基地 · 余晖行动"
+    }
+   }
+  ],
+  "evals": [],
+  "console": {
+   "exceptions": [],
+   "errors": [],
+   "warnings": []
+  },
+  "drawSize_err": "Cannot read properties of undefined (reading 'composer')"
+ },
+ "consoleTail": " Floss manager service not available, cannot set Floss enable/disable.\n[1226/032528.530293:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n[1226/032528.530036:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1651] drmGetDevices2() has not found any devices\n[1226/032528.532154:ERROR:content/browser/zygote_host/zygote_host_impl_linux.cc:331] Failed to adjust OOM score of renderer with pid 425267: Permission denied (13)\n[1226/032528.533413:WARNING:sandbox/policy/linux/sandbox_linux.cc:406] InitializeSandbox() called with multiple threads in process gpu-process.\n[1226/032528.536420:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n[1226/032531.595552:INFO:CONSOLE:371] \"GEOMETRY_PRIMITIVE_REVIEW 304\", source: http://127.0.0.1:5173/src/main.js (371)\n[1226/032531.942449:INFO:CONSOLE:405] \"MEGACITY 56 419269 ok\", source: http://127.0.0.1:5173/src/main.js (405)\n[1226/032531.957095:INFO:CONSOLE:87] \"Drone model loaded: 4 rotors, 8 LEDs\", source: http://127.0.0.1:5173/src/vehicle/drone.js (87)\n"
+}

@@ -1,0 +1,391 @@
+{
+  "validator": "glslangValidator (ESSL 1.00 + three r169 ShaderMaterial prefix)",
+  "ok": true,
+  "failed": 0,
+  "shaders": [
+    {
+      "stage": "vert",
+      "ok": true,
+      "status": 0,
+      "log": ""
+    },
+    {
+      "stage": "frag",
+      "ok": true,
+      "status": 0,
+      "log": ""
+    }
+  ],
+  "lint": {
+    "ok": true,
+    "total": 85,
+    "passed": 85,
+    "checks": [
+      {
+        "ok": true,
+        "msg": "material is a THREE.ShaderMaterial"
+      },
+      {
+        "ok": true,
+        "msg": "material state: transparent+Additive+depthWrite:false+depthTest:true+fog:false+DoubleSide+toneMapped:false"
+      },
+      {
+        "ok": true,
+        "msg": "single material / 1 draw (counts.draws=1 <= 2)"
+      },
+      {
+        "ok": true,
+        "msg": "tris 6504 <= 8000"
+      },
+      {
+        "ok": true,
+        "msg": "material has no map"
+      },
+      {
+        "ok": true,
+        "msg": "GLSL: no texture / sampler"
+      },
+      {
+        "ok": true,
+        "msg": "vertex writes gl_Position"
+      },
+      {
+        "ok": true,
+        "msg": "fragment writes gl_FragColor"
+      },
+      {
+        "ok": true,
+        "msg": "no in/out qualifiers"
+      },
+      {
+        "ok": true,
+        "msg": "no arrays"
+      },
+      {
+        "ok": true,
+        "msg": "no loops"
+      },
+      {
+        "ok": true,
+        "msg": "no duplicate fragment uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uGain declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uHalo declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uLevel declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uNight declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uProgram declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uShow declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uShowT declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uSize declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uStorm declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uTime declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uTrail declared in GLSL and present in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uGain is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uHalo is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uLevel is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uNight is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uProgram is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uShow is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uShowT is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uSize is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uStorm is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uTime is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "material.uniforms.uTrail is used by the shader"
+      },
+      {
+        "ok": true,
+        "msg": "FS varyings [vColor,vCorner,vFade,vFlick,vKind,vSeed] == VS varyings [vColor,vCorner,vFade,vFlick,vKind,vSeed]"
+      },
+      {
+        "ok": true,
+        "msg": "VS assigns varying vColor"
+      },
+      {
+        "ok": true,
+        "msg": "FS reads varying vColor"
+      },
+      {
+        "ok": true,
+        "msg": "VS assigns varying vCorner"
+      },
+      {
+        "ok": true,
+        "msg": "FS reads varying vCorner"
+      },
+      {
+        "ok": true,
+        "msg": "VS assigns varying vFade"
+      },
+      {
+        "ok": true,
+        "msg": "FS reads varying vFade"
+      },
+      {
+        "ok": true,
+        "msg": "VS assigns varying vFlick"
+      },
+      {
+        "ok": true,
+        "msg": "FS reads varying vFlick"
+      },
+      {
+        "ok": true,
+        "msg": "VS assigns varying vKind"
+      },
+      {
+        "ok": true,
+        "msg": "FS reads varying vKind"
+      },
+      {
+        "ok": true,
+        "msg": "VS assigns varying vSeed"
+      },
+      {
+        "ok": true,
+        "msg": "FS reads varying vSeed"
+      },
+      {
+        "ok": true,
+        "msg": "custom attribute aColor declared in VS and present on geometry"
+      },
+      {
+        "ok": true,
+        "msg": "VS reads attribute aColor"
+      },
+      {
+        "ok": true,
+        "msg": "custom attribute aCorner declared in VS and present on geometry"
+      },
+      {
+        "ok": true,
+        "msg": "VS reads attribute aCorner"
+      },
+      {
+        "ok": true,
+        "msg": "custom attribute aDir declared in VS and present on geometry"
+      },
+      {
+        "ok": true,
+        "msg": "VS reads attribute aDir"
+      },
+      {
+        "ok": true,
+        "msg": "custom attribute aLook declared in VS and present on geometry"
+      },
+      {
+        "ok": true,
+        "msg": "VS reads attribute aLook"
+      },
+      {
+        "ok": true,
+        "msg": "custom attribute aPhys declared in VS and present on geometry"
+      },
+      {
+        "ok": true,
+        "msg": "VS reads attribute aPhys"
+      },
+      {
+        "ok": true,
+        "msg": "custom attribute aTime declared in VS and present on geometry"
+      },
+      {
+        "ok": true,
+        "msg": "VS reads attribute aTime"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uTime exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uShowT exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uProgram exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uShow exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uSize exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uTrail exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uHalo exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uLevel exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uNight exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uStorm exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "uniform uGain exists in material.uniforms"
+      },
+      {
+        "ok": true,
+        "msg": "initial uTime finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uShowT finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uProgram finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uShow finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uSize finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uTrail finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uHalo finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uLevel finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uNight finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uStorm finite"
+      },
+      {
+        "ok": true,
+        "msg": "initial uGain finite"
+      },
+      {
+        "ok": true,
+        "msg": "fragment discards sub-threshold alpha"
+      },
+      {
+        "ok": true,
+        "msg": "vertex shader selects the active programme via uProgram"
+      },
+      {
+        "ok": true,
+        "msg": "tune uniforms uHalo/uSize/uTrail read in VS"
+      },
+      {
+        "ok": true,
+        "msg": "gate uniforms uGain/uLevel/uNight/uStorm read in FS"
+      }
+    ]
+  },
+  "counts": {
+    "bursts": 69,
+    "burstsA": 20,
+    "burstsB": 33,
+    "burstsC": 16,
+    "sparks": 3114,
+    "quads": 3252,
+    "draws": 1,
+    "activeDraws": 0,
+    "tris": 6504,
+    "maxTris": 6504,
+    "maxDraws": 1,
+    "verts": 13008,
+    "sites": 19,
+    "programs": 3,
+    "activeBursts": 0,
+    "burstsFired": 0,
+    "level": 0,
+    "show": 0,
+    "showPhase": 0,
+    "showT": 0,
+    "program": 0,
+    "updates": 0,
+    "framesVisible": 0
+  }
+}

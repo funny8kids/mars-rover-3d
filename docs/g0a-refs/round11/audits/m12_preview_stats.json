@@ -1,0 +1,197 @@
+{
+ "kit_all_front.png": {
+  "w": 1280,
+  "h": 420,
+  "mean": 65.6,
+  "median": 59.3,
+  "p99": 228.5,
+  "max": 245.8,
+  "bright220": 0.0153,
+  "bright_hue": {
+   "amber": 0.177,
+   "white": 0.253,
+   "cyan": 0.17,
+   "magenta": 0.008
+  }
+ },
+ "kit_all_threeq.png": {
+  "w": 1280,
+  "h": 420,
+  "mean": 60.0,
+  "median": 56.1,
+  "p99": 222.2,
+  "max": 245.0,
+  "bright220": 0.0104,
+  "bright_hue": {
+   "amber": 0.2,
+   "white": 0.268,
+   "cyan": 0.17,
+   "magenta": 0.008
+  }
+ },
+ "kit_lantern_rig_front.png": {
+  "w": 560,
+  "h": 900,
+  "mean": 66.1,
+  "median": 60.2,
+  "p99": 229.1,
+  "max": 245.7,
+  "bright220": 0.0237,
+  "bright_hue": {
+   "amber": 0.103,
+   "white": 0.014,
+   "cyan": 0.069,
+   "magenta": 0.0
+  }
+ },
+ "kit_lantern_rig_night.png": {
+  "w": 560,
+  "h": 900,
+  "mean": 24.1,
+  "median": 17.2,
+  "p99": 237.9,
+  "max": 250.8,
+  "bright220": 0.0232,
+  "bright_hue": {
+   "amber": 0.051,
+   "white": 0.008,
+   "cyan": 0.095,
+   "magenta": 0.038
+  }
+ },
+ "kit_lantern_rig_threeq.png": {
+  "w": 560,
+  "h": 900,
+  "mean": 62.1,
+  "median": 58.3,
+  "p99": 228.9,
+  "max": 244.9,
+  "bright220": 0.0219,
+  "bright_hue": {
+   "amber": 0.101,
+   "white": 0.013,
+   "cyan": 0.1,
+   "magenta": 0.0
+  }
+ },
+ "kit_lineup_day.png": {
+  "w": 1280,
+  "h": 400,
+  "mean": 60.5,
+  "median": 56.3,
+  "p99": 219.2,
+  "max": 245.0,
+  "bright220": 0.0099,
+  "bright_hue": {
+   "amber": 0.212,
+   "white": 0.269,
+   "cyan": 0.167,
+   "magenta": 0.008
+  }
+ },
+ "kit_lineup_night.png": {
+  "w": 1280,
+  "h": 400,
+  "mean": 22.6,
+  "median": 16.9,
+  "p99": 229.8,
+  "max": 250.9,
+  "bright220": 0.0114,
+  "bright_hue": {
+   "amber": 0.1,
+   "white": 0.25,
+   "cyan": 0.158,
+   "magenta": 0.058
+  }
+ },
+ "kit_mortar_pod_front.png": {
+  "w": 900,
+  "h": 620,
+  "mean": 68.0,
+  "median": 59.3,
+  "p99": 243.9,
+  "max": 245.6,
+  "bright220": 0.025,
+  "bright_hue": {
+   "amber": 0.035,
+   "white": 0.573,
+   "cyan": 0.196,
+   "magenta": 0.012
+  }
+ },
+ "kit_mortar_pod_night.png": {
+  "w": 900,
+  "h": 620,
+  "mean": 26.5,
+  "median": 16.9,
+  "p99": 243.6,
+  "max": 250.8,
+  "bright220": 0.0189,
+  "bright_hue": {
+   "amber": 0.031,
+   "white": 0.509,
+   "cyan": 0.214,
+   "magenta": 0.07
+  }
+ },
+ "kit_mortar_pod_threeq.png": {
+  "w": 900,
+  "h": 620,
+  "mean": 60.5,
+  "median": 55.3,
+  "p99": 235.1,
+  "max": 245.6,
+  "bright220": 0.0173,
+  "bright_hue": {
+   "amber": 0.048,
+   "white": 0.563,
+   "cyan": 0.217,
+   "magenta": 0.016
+  }
+ },
+ "kit_stage_sign_front.png": {
+  "w": 920,
+  "h": 760,
+  "mean": 72.5,
+  "median": 60.3,
+  "p99": 229.3,
+  "max": 245.6,
+  "bright220": 0.0275,
+  "bright_hue": {
+   "amber": 0.111,
+   "white": 0.233,
+   "cyan": 0.224,
+   "magenta": 0.006
+  }
+ },
+ "kit_stage_sign_night.png": {
+  "w": 920,
+  "h": 760,
+  "mean": 29.1,
+  "median": 17.9,
+  "p99": 237.9,
+  "max": 251.0,
+  "bright220": 0.023,
+  "bright_hue": {
+   "amber": 0.053,
+   "white": 0.217,
+   "cyan": 0.189,
+   "magenta": 0.122
+  }
+ },
+ "kit_stage_sign_threeq.png": {
+  "w": 920,
+  "h": 760,
+  "mean": 65.0,
+  "median": 59.3,
+  "p99": 229.0,
+  "max": 245.8,
+  "bright220": 0.0205,
+  "bright_hue": {
+   "amber": 0.113,
+   "white": 0.263,
+   "cyan": 0.211,
+   "magenta": 0.004
+  }
+ }
+}

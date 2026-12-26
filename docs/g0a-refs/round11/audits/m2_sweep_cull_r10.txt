@@ -1,0 +1,50 @@
+px=1 lod=1.2 all=2.4 cm=1.5 allcm=1.8 | hi 65d 536969t | std 56d 439671t | cull {"processed":564575,"kept":536969,"dropped":27606,"droppedGround":4450,"droppedSubpixel":23156,"lodProcessed":594528,"lodKept":490343}
+px=1 lod=2 all=2.4 cm=1.5 allcm=1.8 | hi 65d 529722t | std 56d 434493t | cull {"processed":549459,"kept":529722,"dropped":19737,"droppedGround":4450,"droppedSubpixel":15287,"lodProcessed":594528,"lodKept":475227}
+px=1 lod=2.5 all=2.4 cm=1.5 allcm=1.8 | hi 65d 526248t | std 56d 432252t | cull {"processed":545325,"kept":526248,"dropped":19077,"droppedGround":4450,"droppedSubpixel":14627,"lodProcessed":594528,"lodKept":471093}
+px=1 lod=1.2 all=3.2 cm=1.5 allcm=1.8 | hi 65d 517944t | std 56d 422538t | cull {"processed":544016,"kept":517944,"dropped":26072,"droppedGround":4204,"droppedSubpixel":21868,"lodProcessed":594528,"lodKept":469784}
+px=1 lod=1.2 all=2.4 cm=1.5 allcm=2.4 | hi 65d 535597t | std 56d 438350t | cull {"processed":562307,"kept":535597,"dropped":26710,"droppedGround":4452,"droppedSubpixel":22258,"lodProcessed":594528,"lodKept":488075}
+px=1 lod=2 all=3.2 cm=1.5 allcm=2.4 | hi 65d 507596t | std 56d 414544t | cull {"processed":524694,"kept":507596,"dropped":17098,"droppedGround":4198,"droppedSubpixel":12900,"lodProcessed":594528,"lodKept":450462}
+px=1.5 lod=2 all=3.2 cm=1.5 allcm=2.4 | hi 65d 506384t | std 56d 413580t | cull {"processed":524694,"kept":506384,"dropped":18310,"droppedGround":4198,"droppedSubpixel":14112,"lodProcessed":594528,"lodKept":450462}
+px=1 lod=2.5 all=4 cm=1.5 allcm=2.6 | hi 65d 484731t | std 56d 394777t | cull {"processed":500389,"kept":484731,"dropped":15658,"droppedGround":3917,"droppedSubpixel":11741,"lodProcessed":594528,"lodKept":426157}
+
+== hi byAsset tris
+    59269  x59  mega_maglev
+    57069  x28  mega_holo_ads
+    40380  x 6  mega_rimwall
+    39134  x 4  mega_flagship
+    38196  x18  mega_skyring
+    38067  x27  mega_show_arrays
+    30848  x 4  mega_airships
+    30682  x14  mega_sky_crown
+    30572  x10  mega_megablocks
+    22702  x 1  mega_stadium
+    21036  x 2  mega_arcology_a
+    20329  x 1  mega_arcology_b
+    18127  x 1  mega_pyramid
+    17847  x 1  mega_refinery
+    16182  x 1  mega_holotower
+    15800  x 1  mega_gate
+    14566  x 1  mega_spire
+    13648  x 1  mega_skyline
+    12515  x 1  mega_arch
+
+== std byAsset tris
+    59269  x59  mega_maglev
+    54945  x26  mega_holo_ads
+    32850  x15  mega_skyring
+    25560  x21  mega_show_arrays
+    24128  x11  mega_sky_crown
+    22702  x 1  mega_stadium
+    21036  x 2  mega_arcology_a
+    20329  x 1  mega_arcology_b
+    20188  x 2  mega_airships
+    19666  x 3  mega_rimwall
+    19567  x 2  mega_flagship
+    18127  x 1  mega_pyramid
+    17847  x 1  mega_refinery
+    16182  x 1  mega_holotower
+    15800  x 1  mega_gate
+    15581  x 5  mega_megablocks
+    14566  x 1  mega_spire
+    12515  x 1  mega_arch
+     8813  x 1  mega_skyline

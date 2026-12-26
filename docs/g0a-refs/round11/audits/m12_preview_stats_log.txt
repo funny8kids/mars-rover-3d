@@ -1,0 +1,93 @@
+{
+ "kit_all_front.png": [
+  1280,
+  420,
+  65.6,
+  59.3,
+  0.0153
+ ],
+ "kit_all_threeq.png": [
+  1280,
+  420,
+  60.0,
+  56.1,
+  0.0104
+ ],
+ "kit_lantern_rig_front.png": [
+  560,
+  900,
+  66.1,
+  60.2,
+  0.0237
+ ],
+ "kit_lantern_rig_night.png": [
+  560,
+  900,
+  24.1,
+  17.2,
+  0.0232
+ ],
+ "kit_lantern_rig_threeq.png": [
+  560,
+  900,
+  62.1,
+  58.3,
+  0.0219
+ ],
+ "kit_lineup_day.png": [
+  1280,
+  400,
+  60.5,
+  56.3,
+  0.0099
+ ],
+ "kit_lineup_night.png": [
+  1280,
+  400,
+  22.6,
+  16.9,
+  0.0114
+ ],
+ "kit_mortar_pod_front.png": [
+  900,
+  620,
+  68.0,
+  59.3,
+  0.025
+ ],
+ "kit_mortar_pod_night.png": [
+  900,
+  620,
+  26.5,
+  16.9,
+  0.0189
+ ],
+ "kit_mortar_pod_threeq.png": [
+  900,
+  620,
+  60.5,
+  55.3,
+  0.0173
+ ],
+ "kit_stage_sign_front.png": [
+  920,
+  760,
+  72.5,
+  60.3,
+  0.0275
+ ],
+ "kit_stage_sign_night.png": [
+  920,
+  760,
+  29.1,
+  17.9,
+  0.023
+ ],
+ "kit_stage_sign_threeq.png": [
+  920,
+  760,
+  65.0,
+  59.3,
+  0.0205
+ ]
+}

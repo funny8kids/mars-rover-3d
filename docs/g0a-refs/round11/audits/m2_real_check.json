@@ -1,0 +1,1809 @@
+{
+ "tool": "m2/scripts/real_check.mjs",
+ "kit": {
+  "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/out/mega_festival_kit.glb",
+  "bytes": 464816
+ },
+ "r10": {
+  "hi": {
+   "draws": 65,
+   "tris": 536969,
+   "verts": 550417,
+   "materials": 31,
+   "drawsByGroup": {
+    "static": 27,
+    "maglev": 0,
+    "airships": 19,
+    "flagship": 19
+   },
+   "byAsset": {
+    "mega_spire": {
+     "ok": true,
+     "instances": 1,
+     "tris": 14566
+    },
+    "mega_arcology_a": {
+     "ok": true,
+     "instances": 2,
+     "tris": 21036
+    },
+    "mega_arcology_b": {
+     "ok": true,
+     "instances": 1,
+     "tris": 20329
+    },
+    "mega_skyline": {
+     "ok": true,
+     "instances": 1,
+     "tris": 13648
+    },
+    "mega_maglev": {
+     "ok": true,
+     "instances": 59,
+     "tris": 59269
+    },
+    "mega_holo_ads": {
+     "ok": true,
+     "instances": 28,
+     "tris": 57069
+    },
+    "mega_airships": {
+     "ok": true,
+     "instances": 4,
+     "tris": 30848
+    },
+    "mega_gate": {
+     "ok": true,
+     "instances": 1,
+     "tris": 15800
+    },
+    "mega_refinery": {
+     "ok": true,
+     "instances": 1,
+     "tris": 17847
+    },
+    "mega_rimwall": {
+     "ok": true,
+     "instances": 6,
+     "tris": 40380
+    },
+    "mega_skyring": {
+     "ok": true,
+     "instances": 18,
+     "tris": 38196
+    },
+    "mega_pyramid": {
+     "ok": true,
+     "instances": 1,
+     "tris": 18127
+    },
+    "mega_stadium": {
+     "ok": true,
+     "instances": 1,
+     "tris": 22702
+    },
+    "mega_megablocks": {
+     "ok": true,
+     "instances": 10,
+     "tris": 30572
+    },
+    "mega_holotower": {
+     "ok": true,
+     "instances": 1,
+     "tris": 16182
+    },
+    "mega_flagship": {
+     "ok": true,
+     "instances": 4,
+     "tris": 39134
+    },
+    "mega_arch": {
+     "ok": true,
+     "instances": 1,
+     "tris": 12515
+    },
+    "mega_show_arrays": {
+     "ok": true,
+     "instances": 27,
+     "tris": 38067
+    },
+    "mega_sky_crown": {
+     "ok": true,
+     "instances": 14,
+     "tris": 30682
+    }
+   },
+   "showArrays": {
+    "asset": "mega_show_arrays",
+    "ok": true,
+    "expected": 27,
+    "placed": 27,
+    "byNode": {
+     "beam_pod": 18,
+     "ring_emitter": 1,
+     "holo_lens": 2,
+     "laser_mast": 6
+    },
+    "specByNode": {
+     "beam_pod": 18,
+     "ring_emitter": 1,
+     "holo_lens": 2,
+     "laser_mast": 6
+    },
+    "missingNodes": [],
+    "tris": 38067
+   },
+   "crown": {
+    "asset": "mega_sky_crown",
+    "ok": true,
+    "expected": 14,
+    "placed": 14,
+    "byNode": {
+     "sky_fan": 6,
+     "cloud_lens": 2,
+     "holo_ribbon": 6
+    },
+    "specByNode": {
+     "sky_fan": 6,
+     "cloud_lens": 2,
+     "holo_ribbon": 6
+    },
+    "missingNodes": [],
+    "tris": 30682
+   },
+   "cull": {
+    "processed": 564575,
+    "kept": 536969,
+    "dropped": 27606,
+    "droppedGround": 4450,
+    "droppedSubpixel": 23156,
+    "lodProcessed": 594528,
+    "lodKept": 490343
+   },
+   "assets": {
+    "loaded": 19,
+    "missing": 0,
+    "total": 19
+   },
+   "instances": 140,
+   "anchors": 90,
+   "showMounts": 41,
+   "missing": [],
+   "droppedSkyline": 13,
+   "layoutHash": "c14cf7d5d7f2a0404af79afd56e3243a981b7c88ffc13f010c40fcf879f73dfe",
+   "instancesHash": "31eddf2e915f0bb3b92c736992a772c6ce3fdd3bc8ec50bb0f539904ad07849f",
+   "showMountsHash": "ac9507d4110ba120f43be678a3a66da662d9541050e506394084fb076a6e8b41",
+   "anchorsHash": "bcfff4007029394fce5f5b49bed2587c400d8a7d3ac24de7c32b70b22981f1b8"
+  },
+  "std": {
+   "draws": 56,
+   "tris": 439671,
+   "verts": 440653,
+   "materials": 31,
+   "drawsByGroup": {
+    "static": 27,
+    "maglev": 0,
+    "airships": 10,
+    "flagship": 19
+   },
+   "byAsset": {
+    "mega_spire": {
+     "ok": true,
+     "instances": 1,
+     "tris": 14566
+    },
+    "mega_arcology_a": {
+     "ok": true,
+     "instances": 2,
+     "tris": 21036
+    },
+    "mega_arcology_b": {
+     "ok": true,
+     "instances": 1,
+     "tris": 20329
+    },
+    "mega_skyline": {
+     "ok": true,
+     "instances": 1,
+     "tris": 8813
+    },
+    "mega_maglev": {
+     "ok": true,
+     "instances": 59,
+     "tris": 59269
+    },
+    "mega_holo_ads": {
+     "ok": true,
+     "instances": 26,
+     "tris": 54945
+    },
+    "mega_airships": {
+     "ok": true,
+     "instances": 2,
+     "tris": 20188
+    },
+    "mega_gate": {
+     "ok": true,
+     "instances": 1,
+     "tris": 15800
+    },
+    "mega_refinery": {
+     "ok": true,
+     "instances": 1,
+     "tris": 17847
+    },
+    "mega_rimwall": {
+     "ok": true,
+     "instances": 3,
+     "tris": 19666
+    },
+    "mega_skyring": {
+     "ok": true,
+     "instances": 15,
+     "tris": 32850
+    },
+    "mega_pyramid": {
+     "ok": true,
+     "instances": 1,
+     "tris": 18127
+    },
+    "mega_stadium": {
+     "ok": true,
+     "instances": 1,
+     "tris": 22702
+    },
+    "mega_megablocks": {
+     "ok": true,
+     "instances": 5,
+     "tris": 15581
+    },
+    "mega_holotower": {
+     "ok": true,
+     "instances": 1,
+     "tris": 16182
+    },
+    "mega_flagship": {
+     "ok": true,
+     "instances": 2,
+     "tris": 19567
+    },
+    "mega_arch": {
+     "ok": true,
+     "instances": 1,
+     "tris": 12515
+    },
+    "mega_show_arrays": {
+     "ok": true,
+     "instances": 21,
+     "tris": 25560
+    },
+    "mega_sky_crown": {
+     "ok": true,
+     "instances": 11,
+     "tris": 24128
+    }
+   },
+   "showArrays": {
+    "asset": "mega_show_arrays",
+    "ok": true,
+    "expected": 21,
+    "placed": 21,
+    "byNode": {
+     "beam_pod": 15,
+     "ring_emitter": 1,
+     "holo_lens": 2,
+     "laser_mast": 3
+    },
+    "specByNode": {
+     "beam_pod": 15,
+     "ring_emitter": 1,
+     "holo_lens": 2,
+     "laser_mast": 3
+    },
+    "missingNodes": [],
+    "tris": 25560
+   },
+   "crown": {
+    "asset": "mega_sky_crown",
+    "ok": true,
+    "expected": 11,
+    "placed": 11,
+    "byNode": {
+     "sky_fan": 6,
+     "cloud_lens": 2,
+     "holo_ribbon": 3
+    },
+    "specByNode": {
+     "sky_fan": 6,
+     "cloud_lens": 2,
+     "holo_ribbon": 3
+    },
+    "missingNodes": [],
+    "tris": 24128
+   },
+   "cull": {
+    "processed": 462713,
+    "kept": 439671,
+    "dropped": 23042,
+    "droppedGround": 4127,
+    "droppedSubpixel": 18915,
+    "lodProcessed": 514272,
+    "lodKept": 421369
+   },
+   "assets": {
+    "loaded": 19,
+    "missing": 0,
+    "total": 19
+   },
+   "instances": 123,
+   "anchors": 76,
+   "showMounts": 32,
+   "missing": [],
+   "droppedSkyline": 13,
+   "layoutHash": "7ee65235712b5f2bd0f5ecb182681c54fe492656ce7d0fa7a1f2f29bdaef4e4b",
+   "instancesHash": "300d2e037611b9a760c90bcf4c8a8a29631f10454f0ced4e78b0fe977bb93d55",
+   "showMountsHash": "faec190a12a2cc83e63a8e2c3ebc18f98ac4bb9961b25890f0f8944d3658694c",
+   "anchorsHash": "810664762311dcc8875fcd2a9af644056138adcfdf506458f748f43dedf5d431"
+  }
+ },
+ "v6": {
+  "hi": {
+   "draws": 65,
+   "tris": 511567,
+   "verts": 483585,
+   "materials": 31,
+   "drawsByGroup": {
+    "static": 27,
+    "maglev": 0,
+    "airships": 19,
+    "flagship": 19
+   },
+   "byAsset": {
+    "mega_spire": {
+     "ok": true,
+     "instances": 1,
+     "tris": 13153
+    },
+    "mega_arcology_a": {
+     "ok": true,
+     "instances": 2,
+     "tris": 18890
+    },
+    "mega_arcology_b": {
+     "ok": true,
+     "instances": 1,
+     "tris": 18461
+    },
+    "mega_skyline": {
+     "ok": true,
+     "instances": 1,
+     "tris": 12758
+    },
+    "mega_maglev": {
+     "ok": true,
+     "instances": 59,
+     "tris": 51017
+    },
+    "mega_holo_ads": {
+     "ok": true,
+     "instances": 28,
+     "tris": 51899
+    },
+    "mega_airships": {
+     "ok": true,
+     "instances": 4,
+     "tris": 30848
+    },
+    "mega_gate": {
+     "ok": true,
+     "instances": 1,
+     "tris": 14755
+    },
+    "mega_refinery": {
+     "ok": true,
+     "instances": 1,
+     "tris": 15472
+    },
+    "mega_rimwall": {
+     "ok": true,
+     "instances": 6,
+     "tris": 39262
+    },
+    "mega_skyring": {
+     "ok": true,
+     "instances": 18,
+     "tris": 37972
+    },
+    "mega_pyramid": {
+     "ok": true,
+     "instances": 1,
+     "tris": 17387
+    },
+    "mega_stadium": {
+     "ok": true,
+     "instances": 1,
+     "tris": 22421
+    },
+    "mega_megablocks": {
+     "ok": true,
+     "instances": 10,
+     "tris": 27684
+    },
+    "mega_holotower": {
+     "ok": true,
+     "instances": 1,
+     "tris": 14604
+    },
+    "mega_flagship": {
+     "ok": true,
+     "instances": 4,
+     "tris": 39134
+    },
+    "mega_arch": {
+     "ok": true,
+     "instances": 1,
+     "tris": 12069
+    },
+    "mega_show_arrays": {
+     "ok": true,
+     "instances": 27,
+     "tris": 32506
+    },
+    "mega_sky_crown": {
+     "ok": true,
+     "instances": 14,
+     "tris": 22821
+    },
+    "mega_festival_kit": {
+     "ok": true,
+     "instances": 17,
+     "tris": 18454
+    }
+   },
+   "showArrays": {
+    "asset": "mega_show_arrays",
+    "ok": true,
+    "expected": 27,
+    "placed": 27,
+    "byNode": {
+     "beam_pod": 18,
+     "ring_emitter": 1,
+     "holo_lens": 2,
+     "laser_mast": 6
+    },
+    "specByNode": {
+     "beam_pod": 18,
+     "ring_emitter": 1,
+     "holo_lens": 2,
+     "laser_mast": 6
+    },
+    "missingNodes": [],
+    "tris": 32506
+   },
+   "crown": {
+    "asset": "mega_sky_crown",
+    "ok": true,
+    "expected": 14,
+    "placed": 14,
+    "byNode": {
+     "sky_fan": 6,
+     "cloud_lens": 2,
+     "holo_ribbon": 6
+    },
+    "specByNode": {
+     "sky_fan": 6,
+     "cloud_lens": 2,
+     "holo_ribbon": 6
+    },
+    "missingNodes": [],
+    "tris": 22821
+   },
+   "cull": {
+    "processed": 526095,
+    "kept": 511567,
+    "dropped": 14528,
+    "droppedGround": 4050,
+    "droppedSubpixel": 10478,
+    "lodProcessed": 638856,
+    "lodKept": 451863
+   },
+   "assets": {
+    "loaded": 20,
+    "missing": 0,
+    "total": 20
+   },
+   "instances": 140,
+   "anchors": 107,
+   "showMounts": 41,
+   "missing": [],
+   "droppedSkyline": 13,
+   "layoutHash": "c14cf7d5d7f2a0404af79afd56e3243a981b7c88ffc13f010c40fcf879f73dfe",
+   "instancesHash": "31eddf2e915f0bb3b92c736992a772c6ce3fdd3bc8ec50bb0f539904ad07849f",
+   "showMountsHash": "ac9507d4110ba120f43be678a3a66da662d9541050e506394084fb076a6e8b41",
+   "anchorsHash": "a32a8d1cf94294b1608bf4cc54eaf390407cfca1cdca88c5f6e84ccb5bc8210f"
+  },
+  "std": {
+   "draws": 56,
+   "tris": 419078,
+   "verts": 388640,
+   "materials": 31,
+   "drawsByGroup": {
+    "static": 27,
+    "maglev": 0,
+    "airships": 10,
+    "flagship": 19
+   },
+   "byAsset": {
+    "mega_spire": {
+     "ok": true,
+     "instances": 1,
+     "tris": 13153
+    },
+    "mega_arcology_a": {
+     "ok": true,
+     "instances": 2,
+     "tris": 18890
+    },
+    "mega_arcology_b": {
+     "ok": true,
+     "instances": 1,
+     "tris": 18461
+    },
+    "mega_skyline": {
+     "ok": true,
+     "instances": 1,
+     "tris": 8305
+    },
+    "mega_maglev": {
+     "ok": true,
+     "instances": 59,
+     "tris": 51017
+    },
+    "mega_holo_ads": {
+     "ok": true,
+     "instances": 26,
+     "tris": 49818
+    },
+    "mega_airships": {
+     "ok": true,
+     "instances": 2,
+     "tris": 20188
+    },
+    "mega_gate": {
+     "ok": true,
+     "instances": 1,
+     "tris": 14755
+    },
+    "mega_refinery": {
+     "ok": true,
+     "instances": 1,
+     "tris": 15472
+    },
+    "mega_rimwall": {
+     "ok": true,
+     "instances": 3,
+     "tris": 19094
+    },
+    "mega_skyring": {
+     "ok": true,
+     "instances": 15,
+     "tris": 32626
+    },
+    "mega_pyramid": {
+     "ok": true,
+     "instances": 1,
+     "tris": 17387
+    },
+    "mega_stadium": {
+     "ok": true,
+     "instances": 1,
+     "tris": 22421
+    },
+    "mega_megablocks": {
+     "ok": true,
+     "instances": 5,
+     "tris": 14053
+    },
+    "mega_holotower": {
+     "ok": true,
+     "instances": 1,
+     "tris": 14604
+    },
+    "mega_flagship": {
+     "ok": true,
+     "instances": 2,
+     "tris": 19567
+    },
+    "mega_arch": {
+     "ok": true,
+     "instances": 1,
+     "tris": 12069
+    },
+    "mega_show_arrays": {
+     "ok": true,
+     "instances": 21,
+     "tris": 21918
+    },
+    "mega_sky_crown": {
+     "ok": true,
+     "instances": 11,
+     "tris": 17758
+    },
+    "mega_festival_kit": {
+     "ok": true,
+     "instances": 11,
+     "tris": 17522
+    }
+   },
+   "showArrays": {
+    "asset": "mega_show_arrays",
+    "ok": true,
+    "expected": 21,
+    "placed": 21,
+    "byNode": {
+     "beam_pod": 15,
+     "ring_emitter": 1,
+     "holo_lens": 2,
+     "laser_mast": 3
+    },
+    "specByNode": {
+     "beam_pod": 15,
+     "ring_emitter": 1,
+     "holo_lens": 2,
+     "laser_mast": 3
+    },
+    "missingNodes": [],
+    "tris": 21918
+   },
+   "crown": {
+    "asset": "mega_sky_crown",
+    "ok": true,
+    "expected": 11,
+    "placed": 11,
+    "byNode": {
+     "sky_fan": 6,
+     "cloud_lens": 2,
+     "holo_ribbon": 3
+    },
+    "specByNode": {
+     "sky_fan": 6,
+     "cloud_lens": 2,
+     "holo_ribbon": 3
+    },
+    "missingNodes": [],
+    "tris": 17758
+   },
+   "cull": {
+    "processed": 429895,
+    "kept": 419078,
+    "dropped": 10817,
+    "droppedGround": 3715,
+    "droppedSubpixel": 7102,
+    "lodProcessed": 544608,
+    "lodKept": 388551
+   },
+   "assets": {
+    "loaded": 20,
+    "missing": 0,
+    "total": 20
+   },
+   "instances": 123,
+   "anchors": 87,
+   "showMounts": 32,
+   "missing": [],
+   "droppedSkyline": 13,
+   "layoutHash": "7ee65235712b5f2bd0f5ecb182681c54fe492656ce7d0fa7a1f2f29bdaef4e4b",
+   "instancesHash": "300d2e037611b9a760c90bcf4c8a8a29631f10454f0ced4e78b0fe977bb93d55",
+   "showMountsHash": "faec190a12a2cc83e63a8e2c3ebc18f98ac4bb9961b25890f0f8944d3658694c",
+   "anchorsHash": "18e344f2ff149eb9447ed2bd079c6ffafbcd1862598d2639c5ec2210e7a5b0fb"
+  }
+ },
+ "invariants": {
+  "instancesIdenticalHi": true,
+  "instancesIdenticalStd": true,
+  "layoutIdenticalHi": true,
+  "droppedSkylineIdentical": true,
+  "showMountsIdentical": true,
+  "anchorsPrefix90Identical": true,
+  "festivalMountsIsExtraAnchors": true,
+  "materialGroupsKeys": [
+   "cyan",
+   "magenta",
+   "amber",
+   "white",
+   "red",
+   "windows",
+   "ads"
+  ],
+  "materialGroupLens": {
+   "cyan": 1,
+   "magenta": 1,
+   "amber": 1,
+   "white": 1,
+   "red": 1,
+   "windows": 16,
+   "ads": 4
+  }
+ },
+ "glow": {
+  "tune": {
+   "glow": 1,
+   "glowWindows": 1,
+   "glowAds": 1,
+   "glowCyan": 1,
+   "glowMagenta": 1,
+   "glowAmber": 1,
+   "glowWhite": 1,
+   "glowRed": 1
+  },
+  "tuneDefaults": {
+   "glow": 1,
+   "glowWindows": 1,
+   "glowAds": 1,
+   "glowCyan": 1,
+   "glowMagenta": 1,
+   "glowAmber": 1,
+   "glowWhite": 1,
+   "glowRed": 1
+  },
+  "groups": [
+   "windows",
+   "ads",
+   "cyan",
+   "magenta",
+   "amber",
+   "white",
+   "red"
+  ],
+  "stats": {
+   "enabled": true,
+   "materials": 25,
+   "groups": {
+    "windows": 16,
+    "ads": 4,
+    "cyan": 1,
+    "magenta": 1,
+    "amber": 1,
+    "white": 1,
+    "red": 1
+   },
+   "plan": {
+    "windows": 1,
+    "ads": 1,
+    "cyan": 1,
+    "magenta": 1,
+    "amber": 1,
+    "white": 1,
+    "red": 1
+   },
+   "tuneKeys": 8
+  },
+  "materials": [
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "neon_cyan",
+    "emissive": [
+     0.05,
+     0.92,
+     1
+    ],
+    "emissiveIntensity": 5
+   },
+   {
+    "name": "neon_magenta",
+    "emissive": [
+     1,
+     0.08,
+     0.62
+    ],
+    "emissiveIntensity": 5
+   },
+   {
+    "name": "neon_amber",
+    "emissive": [
+     1,
+     0.42,
+     0.05
+    ],
+    "emissiveIntensity": 4.5
+   },
+   {
+    "name": "neon_red",
+    "emissive": [
+     1,
+     0.05,
+     0.03
+    ],
+    "emissiveIntensity": 6
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "neon_white",
+    "emissive": [
+     0.85,
+     0.95,
+     1
+    ],
+    "emissiveIntensity": 4
+   },
+   {
+    "name": "mega_ads",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 3.5
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_ads",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 3.5
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_ads",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 3.5
+   },
+   {
+    "name": "mega_windows",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 2.5999999046325684
+   },
+   {
+    "name": "mega_ads",
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "emissiveIntensity": 3.5
+   }
+  ]
+ },
+ "festival": {
+  "hi": {
+   "asset": "mega_festival_kit",
+   "ok": true,
+   "expected": 17,
+   "placed": 17,
+   "byNode": {
+    "mortar_pod": 6,
+    "lantern_rig": 6,
+    "stage_sign": 5
+   },
+   "specByNode": {
+    "mortar_pod": 6,
+    "lantern_rig": 6,
+    "stage_sign": 5
+   },
+   "missingNodes": [],
+   "tris": 18454
+  },
+  "std": {
+   "asset": "mega_festival_kit",
+   "ok": true,
+   "expected": 11,
+   "placed": 11,
+   "byNode": {
+    "mortar_pod": 3,
+    "lantern_rig": 6,
+    "stage_sign": 2
+   },
+   "specByNode": {
+    "mortar_pod": 3,
+    "lantern_rig": 6,
+    "stage_sign": 2
+   },
+   "missingNodes": [],
+   "tris": 17522
+  },
+  "mountsHi": [
+   {
+    "name": "festival_rimwall_04_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_04",
+    "hostNode": "rimwall_a",
+    "x": -342.8956062219761,
+    "y": 179.2,
+    "z": 235.52815444520746,
+    "ry": -3.9269908169872414,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": 76,
+    "ly": 179.2,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_rimwall_08_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_08",
+    "hostNode": "rimwall_a",
+    "x": -32.52556194502628,
+    "y": 179.2,
+    "z": -414.7203830569004,
+    "ry": -6.021385919380437,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": 76,
+    "ly": 179.2,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_rimwall_10_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_10",
+    "hostNode": "rimwall_a",
+    "x": 342.89560622197604,
+    "y": 179.2,
+    "z": -235.52815444520752,
+    "ry": -7.0685834705770345,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": 76,
+    "ly": 179.2,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_rimwall_03_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_03",
+    "hostNode": "rimwall_b",
+    "x": -28.66591282221937,
+    "y": 178.9,
+    "z": 415.7545729224241,
+    "ry": -3.4033920413889427,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": -80,
+    "ly": 178.9,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_rimwall_05_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_05",
+    "hostNode": "rimwall_b",
+    "x": -374.38697830147873,
+    "y": 178.9,
+    "z": 183.05187773450012,
+    "ry": -4.4505895925855405,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": -80,
+    "ly": 178.9,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_rimwall_09_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_09",
+    "hostNode": "rimwall_b",
+    "x": 28.66591282221912,
+    "y": 178.9,
+    "z": -415.754572922424,
+    "ry": -6.544984694978735,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": -80,
+    "ly": 178.9,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_00_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_00",
+    "hostNode": "light_pylon",
+    "x": 289.7777478867205,
+    "y": 46.800000000000004,
+    "z": 77.64571353075623,
+    "ry": -1.8325957145940461,
+    "scale": 1,
+    "sx": 0.9,
+    "sy": 0.9,
+    "sz": 0.9,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_02_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_02",
+    "hostNode": "light_pylon",
+    "x": 77.64571353075623,
+    "y": 49.92,
+    "z": 289.7777478867205,
+    "ry": -2.879793265790644,
+    "scale": 1,
+    "sx": 0.96,
+    "sy": 0.96,
+    "sz": 0.96,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_04_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_04",
+    "hostNode": "light_pylon",
+    "x": -347.89653634378135,
+    "y": 53.04,
+    "z": 347.8965363437814,
+    "ry": 2.356194490192345,
+    "scale": 1,
+    "sx": 1.02,
+    "sy": 1.02,
+    "sz": 1.02,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_06_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_06",
+    "hostNode": "light_pylon",
+    "x": -289.7777478867205,
+    "y": 58.24000000000001,
+    "z": -77.64571353075624,
+    "ry": 1.3089969389957472,
+    "scale": 1,
+    "sx": 1.12,
+    "sy": 1.12,
+    "sz": 1.12,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_08_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_08",
+    "hostNode": "light_pylon",
+    "x": -77.64571353075618,
+    "y": 55.120000000000005,
+    "z": -289.7777478867205,
+    "ry": 0.2617993877991493,
+    "scale": 1,
+    "sx": 1.06,
+    "sy": 1.06,
+    "sz": 1.06,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_10_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_10",
+    "hostNode": "light_pylon",
+    "x": 347.8965363437813,
+    "y": 59.8,
+    "z": -347.89653634378146,
+    "ry": -0.7853981633974481,
+    "scale": 1,
+    "sx": 1.15,
+    "sy": 1.15,
+    "sz": 1.15,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_megablock_00_a_sign",
+    "asset": "mega_festival_kit",
+    "node": "stage_sign",
+    "kind": "festival",
+    "festival": true,
+    "host": "megablock_00_a",
+    "hostNode": "megablock_a",
+    "x": 410.12193308819747,
+    "y": 300,
+    "z": -410.12193308819764,
+    "ry": -0.7853981633974481,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "lx": 0,
+    "ly": 300,
+    "lz": 0,
+    "lry": 0,
+    "color": "magenta"
+   },
+   {
+    "name": "festival_megablock_06_a_sign",
+    "asset": "mega_festival_kit",
+    "node": "stage_sign",
+    "kind": "festival",
+    "festival": true,
+    "host": "megablock_06_a",
+    "hostNode": "megablock_a",
+    "x": 329.6243679424347,
+    "y": 300,
+    "z": -548.5870724493519,
+    "ry": -0.541052068118242,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "lx": 0,
+    "ly": 300,
+    "lz": 0,
+    "lry": 0,
+    "color": "magenta"
+   },
+   {
+    "name": "festival_megablock_02_c_sign",
+    "asset": "mega_festival_kit",
+    "node": "stage_sign",
+    "kind": "festival",
+    "festival": true,
+    "host": "megablock_02_c",
+    "hostNode": "megablock_c",
+    "x": -344.4475217515831,
+    "y": 420,
+    "z": 551.231262501677,
+    "ry": 2.5830872929516078,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "lx": 0,
+    "ly": 420,
+    "lz": 0,
+    "lry": 0,
+    "color": "magenta"
+   },
+   {
+    "name": "festival_megablock_08_c_sign",
+    "asset": "mega_festival_kit",
+    "node": "stage_sign",
+    "kind": "festival",
+    "festival": true,
+    "host": "megablock_08_c",
+    "hostNode": "megablock_c",
+    "x": -647.5265537596346,
+    "y": 420,
+    "z": 56.651232785977825,
+    "ry": 1.6580627893946132,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "lx": 0,
+    "ly": 420,
+    "lz": 0,
+    "lry": 0,
+    "color": "magenta"
+   },
+   {
+    "name": "festival_megablock_05_f_sign",
+    "asset": "mega_festival_kit",
+    "node": "stage_sign",
+    "kind": "festival",
+    "festival": true,
+    "host": "megablock_05_f",
+    "hostNode": "megablock_f",
+    "x": 185.5738480405791,
+    "y": 640,
+    "z": -538.9455880916107,
+    "ry": -0.3316125578789222,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "lx": 0,
+    "ly": 640,
+    "lz": 0,
+    "lry": 0,
+    "color": "magenta"
+   }
+  ],
+  "mountsStd": [
+   {
+    "name": "festival_rimwall_04_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_04",
+    "hostNode": "rimwall_a",
+    "x": -342.8956062219761,
+    "y": 179.2,
+    "z": 235.52815444520746,
+    "ry": -3.9269908169872414,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": 76,
+    "ly": 179.2,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_rimwall_08_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_08",
+    "hostNode": "rimwall_a",
+    "x": -32.52556194502628,
+    "y": 179.2,
+    "z": -414.7203830569004,
+    "ry": -6.021385919380437,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": 76,
+    "ly": 179.2,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_rimwall_10_mortar",
+    "asset": "mega_festival_kit",
+    "node": "mortar_pod",
+    "kind": "festival",
+    "festival": true,
+    "host": "rimwall_10",
+    "hostNode": "rimwall_a",
+    "x": 342.89560622197604,
+    "y": 179.2,
+    "z": -235.52815444520752,
+    "ry": -7.0685834705770345,
+    "scale": 1,
+    "sx": 0.9989507003956941,
+    "sy": 1,
+    "sz": 1,
+    "lx": 76,
+    "ly": 179.2,
+    "lz": 16,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_00_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_00",
+    "hostNode": "light_pylon",
+    "x": 289.7777478867205,
+    "y": 46.800000000000004,
+    "z": 77.64571353075623,
+    "ry": -1.8325957145940461,
+    "scale": 1,
+    "sx": 0.9,
+    "sy": 0.9,
+    "sz": 0.9,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_02_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_02",
+    "hostNode": "light_pylon",
+    "x": 77.64571353075623,
+    "y": 49.92,
+    "z": 289.7777478867205,
+    "ry": -2.879793265790644,
+    "scale": 1,
+    "sx": 0.96,
+    "sy": 0.96,
+    "sz": 0.96,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_04_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_04",
+    "hostNode": "light_pylon",
+    "x": -212.13203435596424,
+    "y": 53.04,
+    "z": 212.13203435596427,
+    "ry": 2.356194490192345,
+    "scale": 1,
+    "sx": 1.02,
+    "sy": 1.02,
+    "sz": 1.02,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_06_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_06",
+    "hostNode": "light_pylon",
+    "x": -289.7777478867205,
+    "y": 58.24000000000001,
+    "z": -77.64571353075624,
+    "ry": 1.3089969389957472,
+    "scale": 1,
+    "sx": 1.12,
+    "sy": 1.12,
+    "sz": 1.12,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_08_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_08",
+    "hostNode": "light_pylon",
+    "x": -77.64571353075618,
+    "y": 55.120000000000005,
+    "z": -289.7777478867205,
+    "ry": 0.2617993877991493,
+    "scale": 1,
+    "sx": 1.06,
+    "sy": 1.06,
+    "sz": 1.06,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_light_pylon_10_lantern",
+    "asset": "mega_festival_kit",
+    "node": "lantern_rig",
+    "kind": "festival",
+    "festival": true,
+    "host": "light_pylon_10",
+    "hostNode": "light_pylon",
+    "x": 212.1320343559642,
+    "y": 59.8,
+    "z": -212.1320343559643,
+    "ry": -0.7853981633974481,
+    "scale": 1,
+    "sx": 1.15,
+    "sy": 1.15,
+    "sz": 1.15,
+    "lx": 0,
+    "ly": 52,
+    "lz": 0,
+    "lry": 0,
+    "color": "amber"
+   },
+   {
+    "name": "festival_megablock_00_a_sign",
+    "asset": "mega_festival_kit",
+    "node": "stage_sign",
+    "kind": "festival",
+    "festival": true,
+    "host": "megablock_00_a",
+    "hostNode": "megablock_a",
+    "x": 401.2982057577929,
+    "y": 300,
+    "z": -361.3305274337834,
+    "ry": -0.8377580409572782,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "lx": 0,
+    "ly": 300,
+    "lz": 0,
+    "lry": 0,
+    "color": "magenta"
+   },
+   {
+    "name": "festival_megablock_02_c_sign",
+    "asset": "mega_festival_kit",
+    "node": "stage_sign",
+    "kind": "festival",
+    "festival": true,
+    "host": "megablock_02_c",
+    "hostNode": "megablock_c",
+    "x": -344.4475217515831,
+    "y": 420,
+    "z": 551.231262501677,
+    "ry": 2.5830872929516078,
+    "scale": 1,
+    "sx": 1,
+    "sy": 1,
+    "sz": 1,
+    "lx": 0,
+    "ly": 420,
+    "lz": 0,
+    "lry": 0,
+    "color": "magenta"
+   }
+  ]
+ },
+ "byAssetDelta": {
+  "mega_spire": {
+   "r10_hi": 14566,
+   "v6_hi": 13153,
+   "r10_std": 14566,
+   "v6_std": 13153,
+   "inst_hi": 1
+  },
+  "mega_arcology_a": {
+   "r10_hi": 21036,
+   "v6_hi": 18890,
+   "r10_std": 21036,
+   "v6_std": 18890,
+   "inst_hi": 2
+  },
+  "mega_arcology_b": {
+   "r10_hi": 20329,
+   "v6_hi": 18461,
+   "r10_std": 20329,
+   "v6_std": 18461,
+   "inst_hi": 1
+  },
+  "mega_skyline": {
+   "r10_hi": 13648,
+   "v6_hi": 12758,
+   "r10_std": 8813,
+   "v6_std": 8305,
+   "inst_hi": 1
+  },
+  "mega_maglev": {
+   "r10_hi": 59269,
+   "v6_hi": 51017,
+   "r10_std": 59269,
+   "v6_std": 51017,
+   "inst_hi": 59
+  },
+  "mega_holo_ads": {
+   "r10_hi": 57069,
+   "v6_hi": 51899,
+   "r10_std": 54945,
+   "v6_std": 49818,
+   "inst_hi": 28
+  },
+  "mega_airships": {
+   "r10_hi": 30848,
+   "v6_hi": 30848,
+   "r10_std": 20188,
+   "v6_std": 20188,
+   "inst_hi": 4
+  },
+  "mega_gate": {
+   "r10_hi": 15800,
+   "v6_hi": 14755,
+   "r10_std": 15800,
+   "v6_std": 14755,
+   "inst_hi": 1
+  },
+  "mega_refinery": {
+   "r10_hi": 17847,
+   "v6_hi": 15472,
+   "r10_std": 17847,
+   "v6_std": 15472,
+   "inst_hi": 1
+  },
+  "mega_rimwall": {
+   "r10_hi": 40380,
+   "v6_hi": 39262,
+   "r10_std": 19666,
+   "v6_std": 19094,
+   "inst_hi": 6
+  },
+  "mega_skyring": {
+   "r10_hi": 38196,
+   "v6_hi": 37972,
+   "r10_std": 32850,
+   "v6_std": 32626,
+   "inst_hi": 18
+  },
+  "mega_pyramid": {
+   "r10_hi": 18127,
+   "v6_hi": 17387,
+   "r10_std": 18127,
+   "v6_std": 17387,
+   "inst_hi": 1
+  },
+  "mega_stadium": {
+   "r10_hi": 22702,
+   "v6_hi": 22421,
+   "r10_std": 22702,
+   "v6_std": 22421,
+   "inst_hi": 1
+  },
+  "mega_megablocks": {
+   "r10_hi": 30572,
+   "v6_hi": 27684,
+   "r10_std": 15581,
+   "v6_std": 14053,
+   "inst_hi": 10
+  },
+  "mega_holotower": {
+   "r10_hi": 16182,
+   "v6_hi": 14604,
+   "r10_std": 16182,
+   "v6_std": 14604,
+   "inst_hi": 1
+  },
+  "mega_flagship": {
+   "r10_hi": 39134,
+   "v6_hi": 39134,
+   "r10_std": 19567,
+   "v6_std": 19567,
+   "inst_hi": 4
+  },
+  "mega_arch": {
+   "r10_hi": 12515,
+   "v6_hi": 12069,
+   "r10_std": 12515,
+   "v6_std": 12069,
+   "inst_hi": 1
+  },
+  "mega_show_arrays": {
+   "r10_hi": 38067,
+   "v6_hi": 32506,
+   "r10_std": 25560,
+   "v6_std": 21918,
+   "inst_hi": 27
+  },
+  "mega_sky_crown": {
+   "r10_hi": 30682,
+   "v6_hi": 22821,
+   "r10_std": 24128,
+   "v6_std": 17758,
+   "inst_hi": 14
+  },
+  "mega_festival_kit": {
+   "r10_hi": null,
+   "v6_hi": 18454,
+   "r10_std": null,
+   "v6_std": 17522,
+   "inst_hi": 17
+  }
+ }
+}

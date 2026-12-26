@@ -1,0 +1,1138 @@
+{
+  "tool": "selftest.mjs",
+  "version": 1,
+  "ok": true,
+  "checks": [
+    {
+      "ok": true,
+      "msg": "source: exports createFireworks(scene, opts)"
+    },
+    {
+      "ok": true,
+      "msg": "source: default export is createFireworks"
+    },
+    {
+      "ok": true,
+      "msg": "source: single import, three only",
+      "detail": [
+        "import * as THREE from 'three'"
+      ]
+    },
+    {
+      "ok": true,
+      "msg": "source: no Math.random"
+    },
+    {
+      "ok": true,
+      "msg": "source: no wall-clock reads"
+    },
+    {
+      "ok": true,
+      "msg": "source: no DOM / timers"
+    },
+    {
+      "ok": true,
+      "msg": "source: zero textures / samplers"
+    },
+    {
+      "ok": true,
+      "msg": "budget constants: 2 draws / 8000 tris"
+    },
+    {
+      "ok": true,
+      "msg": "tune defaults"
+    },
+    {
+      "ok": true,
+      "msg": "programme keys A,B,C"
+    },
+    {
+      "ok": true,
+      "msg": "site table size"
+    },
+    {
+      "ok": true,
+      "msg": "factory adds group to the scene"
+    },
+    {
+      "ok": true,
+      "msg": "return object exposes group"
+    },
+    {
+      "ok": true,
+      "msg": "return object exposes update"
+    },
+    {
+      "ok": true,
+      "msg": "return object exposes setShow"
+    },
+    {
+      "ok": true,
+      "msg": "return object exposes setPixelRatio"
+    },
+    {
+      "ok": true,
+      "msg": "return object exposes resize"
+    },
+    {
+      "ok": true,
+      "msg": "return object exposes dispose"
+    },
+    {
+      "ok": true,
+      "msg": "return object exposes counts"
+    },
+    {
+      "ok": true,
+      "msg": "return object exposes tune"
+    },
+    {
+      "ok": true,
+      "msg": "API members are functions"
+    },
+    {
+      "ok": true,
+      "msg": "group is an Object3D named fireworks"
+    },
+    {
+      "ok": true,
+      "msg": "group carries exactly one mesh (1 draw)"
+    },
+    {
+      "ok": true,
+      "msg": "exactly one ShaderMaterial"
+    },
+    {
+      "ok": true,
+      "msg": "material state: transparent + additive + depthWrite:false + depthTest:true + fog:false + DoubleSide + toneMapped:false"
+    },
+    {
+      "ok": true,
+      "msg": "mesh: frustumCulled false, matrixAutoUpdate false"
+    },
+    {
+      "ok": true,
+      "msg": "hidden before first update"
+    },
+    {
+      "ok": true,
+      "msg": "pixelRatio stored in probe"
+    },
+    {
+      "ok": true,
+      "msg": "ctor works with null scene"
+    },
+    {
+      "ok": true,
+      "msg": "ctor works with {} opts"
+    },
+    {
+      "ok": true,
+      "msg": "single material / 1 draw (counts.draws=1)"
+    },
+    {
+      "ok": true,
+      "msg": "tris 6504 in [1000, 8000]"
+    },
+    {
+      "ok": true,
+      "msg": "index count === tris * 3"
+    },
+    {
+      "ok": true,
+      "msg": "counts.verts === position count"
+    },
+    {
+      "ok": true,
+      "msg": "quad/tri/vert bookkeeping"
+    },
+    {
+      "ok": true,
+      "msg": "bursts = A + B + C"
+    },
+    {
+      "ok": true,
+      "msg": "every burst = 1 rocket + 1 core + N sparks"
+    },
+    {
+      "ok": true,
+      "msg": "counts.sites === site table length"
+    },
+    {
+      "ok": true,
+      "msg": "geometry attribute position"
+    },
+    {
+      "ok": true,
+      "msg": "geometry attribute aDir"
+    },
+    {
+      "ok": true,
+      "msg": "geometry attribute aTime"
+    },
+    {
+      "ok": true,
+      "msg": "geometry attribute aPhys"
+    },
+    {
+      "ok": true,
+      "msg": "geometry attribute aLook"
+    },
+    {
+      "ok": true,
+      "msg": "geometry attribute aColor"
+    },
+    {
+      "ok": true,
+      "msg": "geometry attribute aCorner"
+    },
+    {
+      "ok": true,
+      "msg": "all attributes have the same vertex count"
+    },
+    {
+      "ok": true,
+      "msg": "attribute position is finite (39024 floats)"
+    },
+    {
+      "ok": true,
+      "msg": "attribute aDir is finite (39024 floats)"
+    },
+    {
+      "ok": true,
+      "msg": "attribute aTime is finite (52032 floats)"
+    },
+    {
+      "ok": true,
+      "msg": "attribute aPhys is finite (52032 floats)"
+    },
+    {
+      "ok": true,
+      "msg": "attribute aLook is finite (52032 floats)"
+    },
+    {
+      "ok": true,
+      "msg": "attribute aColor is finite (39024 floats)"
+    },
+    {
+      "ok": true,
+      "msg": "attribute aCorner is finite (26016 floats)"
+    },
+    {
+      "ok": true,
+      "msg": "index buffer in range"
+    },
+    {
+      "ok": true,
+      "msg": "aPhys.z kind is 0 (streak) or 1 (billboard)"
+    },
+    {
+      "ok": true,
+      "msg": "aPhys.y program in {0,1,2}"
+    },
+    {
+      "ok": true,
+      "msg": "streak aDir is unit length"
+    },
+    {
+      "ok": true,
+      "msg": "positive widths and lifetimes"
+    },
+    {
+      "ok": true,
+      "msg": "aCorner is a quad corner (±1, ±1)"
+    },
+    {
+      "ok": true,
+      "msg": "aColor non-negative"
+    },
+    {
+      "ok": true,
+      "msg": "every quad shares one origin / birth / program / kind across its 4 vertices"
+    },
+    {
+      "ok": true,
+      "msg": "bounding sphere finite (r=462.8)"
+    },
+    {
+      "ok": true,
+      "msg": "3 programmes"
+    },
+    {
+      "ok": true,
+      "msg": "programme 0 id/index (A)"
+    },
+    {
+      "ok": true,
+      "msg": "programme A palette: 5 finite RGB entries"
+    },
+    {
+      "ok": true,
+      "msg": "programme A burst count >= 10 (20)"
+    },
+    {
+      "ok": true,
+      "msg": "programme A burst times strictly increasing"
+    },
+    {
+      "ok": true,
+      "msg": "programme A bursts in (0.2, 27.6) s (1.25..26.95)"
+    },
+    {
+      "ok": true,
+      "msg": "programme A sites exist in FIREWORKS_SITES"
+    },
+    {
+      "ok": true,
+      "msg": "programme A patterns exist"
+    },
+    {
+      "ok": true,
+      "msg": "programme A colours/scale valid"
+    },
+    {
+      "ok": true,
+      "msg": "programme A has >= 4 climax bursts (9)"
+    },
+    {
+      "ok": true,
+      "msg": "programme A has a fresh detonation inside the 23 s show frame (3)"
+    },
+    {
+      "ok": true,
+      "msg": "FIREWORKS_SCHEDULE.A mirrors programme bursts"
+    },
+    {
+      "ok": true,
+      "msg": "programme A poses carry finite rocket rise (0.994,0.994,0.962...)"
+    },
+    {
+      "ok": true,
+      "msg": "programme 1 id/index (B)"
+    },
+    {
+      "ok": true,
+      "msg": "programme B palette: 5 finite RGB entries"
+    },
+    {
+      "ok": true,
+      "msg": "programme B burst count >= 10 (33)"
+    },
+    {
+      "ok": true,
+      "msg": "programme B burst times strictly increasing"
+    },
+    {
+      "ok": true,
+      "msg": "programme B bursts in (0.2, 27.6) s (0.9..27.15)"
+    },
+    {
+      "ok": true,
+      "msg": "programme B sites exist in FIREWORKS_SITES"
+    },
+    {
+      "ok": true,
+      "msg": "programme B patterns exist"
+    },
+    {
+      "ok": true,
+      "msg": "programme B colours/scale valid"
+    },
+    {
+      "ok": true,
+      "msg": "programme B has >= 4 climax bursts (13)"
+    },
+    {
+      "ok": true,
+      "msg": "programme B has a fresh detonation inside the 23 s show frame (4)"
+    },
+    {
+      "ok": true,
+      "msg": "FIREWORKS_SCHEDULE.B mirrors programme bursts"
+    },
+    {
+      "ok": true,
+      "msg": "programme B poses carry finite rocket rise (0.88,1.155,1.155...)"
+    },
+    {
+      "ok": true,
+      "msg": "programme 2 id/index (C)"
+    },
+    {
+      "ok": true,
+      "msg": "programme C palette: 5 finite RGB entries"
+    },
+    {
+      "ok": true,
+      "msg": "programme C burst count >= 10 (16)"
+    },
+    {
+      "ok": true,
+      "msg": "programme C burst times strictly increasing"
+    },
+    {
+      "ok": true,
+      "msg": "programme C bursts in (0.2, 27.6) s (1.6..27)"
+    },
+    {
+      "ok": true,
+      "msg": "programme C sites exist in FIREWORKS_SITES"
+    },
+    {
+      "ok": true,
+      "msg": "programme C patterns exist"
+    },
+    {
+      "ok": true,
+      "msg": "programme C colours/scale valid"
+    },
+    {
+      "ok": true,
+      "msg": "programme C has >= 4 climax bursts (7)"
+    },
+    {
+      "ok": true,
+      "msg": "programme C has a fresh detonation inside the 23 s show frame (4)"
+    },
+    {
+      "ok": true,
+      "msg": "FIREWORKS_SCHEDULE.C mirrors programme bursts"
+    },
+    {
+      "ok": true,
+      "msg": "programme C poses carry finite rocket rise (1.188,1.155,1.188...)"
+    },
+    {
+      "ok": true,
+      "msg": "pattern recipes have >= 20 sparks"
+    },
+    {
+      "ok": true,
+      "msg": "counts bursts per programme match schedules"
+    },
+    {
+      "ok": true,
+      "msg": "night without show -> hidden"
+    },
+    {
+      "ok": true,
+      "msg": "night + show -> visible (1 draw)"
+    },
+    {
+      "ok": true,
+      "msg": "night uLevel = 1"
+    },
+    {
+      "ok": true,
+      "msg": "day -> hidden, activeDraws 0, uLevel 0"
+    },
+    {
+      "ok": true,
+      "msg": "night again -> visible"
+    },
+    {
+      "ok": true,
+      "msg": "dusk -> visible at 0.55 gate"
+    },
+    {
+      "ok": true,
+      "msg": "storm dims the gate by stormDim * stormF"
+    },
+    {
+      "ok": true,
+      "msg": "null state -> hidden"
+    },
+    {
+      "ok": true,
+      "msg": "state without stormF tolerated"
+    },
+    {
+      "ok": true,
+      "msg": "out-of-range state values clamped"
+    },
+    {
+      "ok": true,
+      "msg": "state.show / state.program fallback before setShow"
+    },
+    {
+      "ok": true,
+      "msg": "state.show 0 hides"
+    },
+    {
+      "ok": true,
+      "msg": "setShow(1, 0.25, 0, 0)"
+    },
+    {
+      "ok": true,
+      "msg": "integer stage index 2 -> phase 0.5"
+    },
+    {
+      "ok": true,
+      "msg": "integer stage index 3 -> phase 0.75"
+    },
+    {
+      "ok": true,
+      "msg": "string programme B"
+    },
+    {
+      "ok": true,
+      "msg": "string programme C"
+    },
+    {
+      "ok": true,
+      "msg": "level clamped to 1, negative phase -> 0"
+    },
+    {
+      "ok": true,
+      "msg": "non-finite level keeps previous level"
+    },
+    {
+      "ok": true,
+      "msg": "setShow is tolerant: no-throw on missing / string / object arguments"
+    },
+    {
+      "ok": true,
+      "msg": "object form {level,phase,program,t}"
+    },
+    {
+      "ok": true,
+      "msg": "setShow(0,0) resets"
+    },
+    {
+      "ok": true,
+      "msg": "show clock starts at 0 on the onset frame"
+    },
+    {
+      "ok": true,
+      "msg": "show clock advances with elapsed (1 s)"
+    },
+    {
+      "ok": true,
+      "msg": "show clock = elapsed - onset (22 s)"
+    },
+    {
+      "ok": true,
+      "msg": "exact 5th argument overrides the clock (showT = 23)"
+    },
+    {
+      "ok": true,
+      "msg": "level 0 resets the clock and hides"
+    },
+    {
+      "ok": true,
+      "msg": "clock restarts at 0 for the next show"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 0: activeBursts >= 1 (5)"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 0: burstsFired >= 10 (16)"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 0: counters coherent"
+    },
+    {
+      "ok": true,
+      "msg": "programme 0: counts all finite"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 1: activeBursts >= 1 (5)"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 1: burstsFired >= 10 (28)"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 1: counters coherent"
+    },
+    {
+      "ok": true,
+      "msg": "programme 1: counts all finite"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 2: activeBursts >= 1 (5)"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 2: burstsFired >= 10 (13)"
+    },
+    {
+      "ok": true,
+      "msg": "t=23 programme 2: counters coherent"
+    },
+    {
+      "ok": true,
+      "msg": "programme 2: counts all finite"
+    },
+    {
+      "ok": true,
+      "msg": "counts exposes draws/tris/activeDraws/bursts/sparks/activeBursts"
+    },
+    {
+      "ok": true,
+      "msg": "counts all finite"
+    },
+    {
+      "ok": true,
+      "msg": "tune defaults exposed"
+    },
+    {
+      "ok": true,
+      "msg": "opts.tune override"
+    },
+    {
+      "ok": true,
+      "msg": "tune written to uniforms"
+    },
+    {
+      "ok": true,
+      "msg": "tune clamped live (4, 0, 0.25, 0.25, 3)"
+    },
+    {
+      "ok": true,
+      "msg": "non-finite tune falls back to defaults"
+    },
+    {
+      "ok": true,
+      "msg": "setPixelRatio / resize reflected in probe"
+    },
+    {
+      "ok": true,
+      "msg": "setPixelRatio / resize ignore bad values"
+    },
+    {
+      "ok": true,
+      "msg": "dispose removes the group from the scene"
+    },
+    {
+      "ok": true,
+      "msg": "dispose disposes geometry and material"
+    },
+    {
+      "ok": true,
+      "msg": "dispose hides and zeroes activeDraws"
+    },
+    {
+      "ok": true,
+      "msg": "update/setShow safe after dispose; dispose idempotent"
+    },
+    {
+      "ok": true,
+      "msg": "two instances: byte-identical attribute buffers + index",
+      "detail": {
+        "d1": "82dfa63694082745"
+      }
+    },
+    {
+      "ok": true,
+      "msg": "two instances: identical poses"
+    },
+    {
+      "ok": true,
+      "msg": "anchors never move a burst centre (sites are fixed)"
+    },
+    {
+      "ok": true,
+      "msg": "low anchors relocate rocket launch pads (69 moved, high ignored)"
+    },
+    {
+      "ok": true,
+      "msg": "anchors do not change the triangle / burst budget"
+    },
+    {
+      "ok": true,
+      "msg": "megacity.anchors accepted"
+    },
+    {
+      "ok": true,
+      "msg": "burstSites override (x/y/z and az/r/y forms)"
+    },
+    {
+      "ok": true,
+      "msg": "burstSites override keeps the schedule"
+    },
+    {
+      "ok": true,
+      "msg": "update()/setShow() bodies located for lint"
+    },
+    {
+      "ok": true,
+      "msg": "static lint: no `new` in update()/setShow()"
+    },
+    {
+      "ok": true,
+      "msg": "static lint: no array literals in update()/setShow()"
+    },
+    {
+      "ok": true,
+      "msg": "static lint: no closures in update()/setShow()"
+    },
+    {
+      "ok": true,
+      "msg": "static lint: no allocating array methods"
+    },
+    {
+      "ok": true,
+      "msg": "600 frames: uniform / counts / material / attribute identities unchanged"
+    },
+    {
+      "ok": true,
+      "msg": "600 frames: update counter = 600"
+    },
+    {
+      "ok": true,
+      "msg": "frame loop advances showT"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ start: >= 24 in-frame quads at some sampled t (83 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ hub: >= 24 in-frame quads at some sampled t (53 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ site_n: >= 24 in-frame quads at some sampled t (44 @ 20s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ site_s: >= 24 in-frame quads at some sampled t (53 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ site_e: >= 24 in-frame quads at some sampled t (50 @ 25.5s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ site_w: >= 24 in-frame quads at some sampled t (83 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ chase_start: >= 24 in-frame quads at some sampled t (83 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ chase_hub: >= 24 in-frame quads at some sampled t (53 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ start t=23.0: >= 10 in-frame quads (83)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ hub t=23.0: >= 10 in-frame quads (53)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ site_s t=23.0: >= 10 in-frame quads (53)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ site_e t=23.0: >= 10 in-frame quads (40)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility A @ site_w t=23.0: >= 10 in-frame quads (83)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ start: >= 24 in-frame quads at some sampled t (95 @ 8s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ hub: >= 24 in-frame quads at some sampled t (54 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ site_n: >= 24 in-frame quads at some sampled t (43 @ 20s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ site_s: >= 24 in-frame quads at some sampled t (54 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ site_e: >= 24 in-frame quads at some sampled t (50 @ 17s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ site_w: >= 24 in-frame quads at some sampled t (95 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ chase_start: >= 24 in-frame quads at some sampled t (95 @ 8s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ chase_hub: >= 24 in-frame quads at some sampled t (54 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ start t=23.0: >= 10 in-frame quads (95)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ hub t=23.0: >= 10 in-frame quads (54)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ site_s t=23.0: >= 10 in-frame quads (54)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ site_e t=23.0: >= 10 in-frame quads (44)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility B @ site_w t=23.0: >= 10 in-frame quads (95)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ start: >= 24 in-frame quads at some sampled t (49 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ hub: >= 24 in-frame quads at some sampled t (84 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ site_n: >= 24 in-frame quads at some sampled t (36 @ 13s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ site_s: >= 24 in-frame quads at some sampled t (84 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ site_e: >= 24 in-frame quads at some sampled t (35 @ 20s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ site_w: >= 24 in-frame quads at some sampled t (46 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ chase_start: >= 24 in-frame quads at some sampled t (49 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ chase_hub: >= 24 in-frame quads at some sampled t (84 @ 23s)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ start t=23.0: >= 10 in-frame quads (49)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ hub t=23.0: >= 10 in-frame quads (84)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ site_s t=23.0: >= 10 in-frame quads (84)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ site_e t=23.0: >= 10 in-frame quads (31)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility C @ site_w t=23.0: >= 10 in-frame quads (46)"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility: total best-quads across programmes x 8 cameras = 1509"
+    },
+    {
+      "ok": true,
+      "msg": "CPU visibility: day frame hidden"
+    },
+    {
+      "ok": true,
+      "msg": "uniforms bidirectional (11): uGain,uHalo,uLevel,uNight,uProgram,uShow,uShowT,uSize,uStorm,uTime,uTrail"
+    },
+    {
+      "ok": true,
+      "msg": "varyings match VS==FS: [vColor,vCorner,vFade,vFlick,vKind,vSeed]"
+    },
+    {
+      "ok": true,
+      "msg": "custom attribute aColor declared in VS and present on geometry"
+    },
+    {
+      "ok": true,
+      "msg": "custom attribute aCorner declared in VS and present on geometry"
+    },
+    {
+      "ok": true,
+      "msg": "custom attribute aDir declared in VS and present on geometry"
+    },
+    {
+      "ok": true,
+      "msg": "custom attribute aLook declared in VS and present on geometry"
+    },
+    {
+      "ok": true,
+      "msg": "custom attribute aPhys declared in VS and present on geometry"
+    },
+    {
+      "ok": true,
+      "msg": "custom attribute aTime declared in VS and present on geometry"
+    },
+    {
+      "ok": true,
+      "msg": "GLSL: no textures / samplers"
+    },
+    {
+      "ok": true,
+      "msg": "GLSL: no arrays"
+    },
+    {
+      "ok": true,
+      "msg": "GLSL: no loops"
+    },
+    {
+      "ok": true,
+      "msg": "GLSL: no GLSL3 in/out qualifiers"
+    },
+    {
+      "ok": true,
+      "msg": "GLSL: writes gl_Position and gl_FragColor"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uTime present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uShowT present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uProgram present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uShow present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uSize present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uTrail present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uHalo present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uLevel present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uNight present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uStorm present"
+    },
+    {
+      "ok": true,
+      "msg": "required uniform uGain present"
+    },
+    {
+      "ok": true,
+      "msg": "GLSL: discards sub-threshold alpha"
+    },
+    {
+      "ok": true,
+      "msg": "glslangValidator ESSL 1.00 vert compiles"
+    },
+    {
+      "ok": true,
+      "msg": "glslangValidator ESSL 1.00 frag compiles"
+    }
+  ],
+  "passed": 238,
+  "failed": 0,
+  "counts": {
+    "bursts": 69,
+    "burstsA": 20,
+    "burstsB": 33,
+    "burstsC": 16,
+    "sparks": 3114,
+    "quads": 3252,
+    "tris": 6504,
+    "verts": 13008,
+    "draws": 1,
+    "sites": 19
+  },
+  "schedule": {
+    "A": {
+      "bursts": 20,
+      "first": 1.25,
+      "last": 26.95,
+      "climax": 9,
+      "near23": 3
+    },
+    "B": {
+      "bursts": 33,
+      "first": 0.9,
+      "last": 27.15,
+      "climax": 13,
+      "near23": 4
+    },
+    "C": {
+      "bursts": 16,
+      "first": 1.6,
+      "last": 27,
+      "climax": 7,
+      "near23": 4
+    }
+  },
+  "visibility": {
+    "A": {
+      "start": {
+        "maxQuads": 83,
+        "atT": 23,
+        "at23": 83
+      },
+      "hub": {
+        "maxQuads": 53,
+        "atT": 23,
+        "at23": 53
+      },
+      "site_n": {
+        "maxQuads": 44,
+        "atT": 20
+      },
+      "site_s": {
+        "maxQuads": 53,
+        "atT": 23,
+        "at23": 53
+      },
+      "site_e": {
+        "maxQuads": 50,
+        "atT": 25.5,
+        "at23": 40
+      },
+      "site_w": {
+        "maxQuads": 83,
+        "atT": 23,
+        "at23": 83
+      },
+      "chase_start": {
+        "maxQuads": 83,
+        "atT": 23
+      },
+      "chase_hub": {
+        "maxQuads": 53,
+        "atT": 23
+      }
+    },
+    "B": {
+      "start": {
+        "maxQuads": 95,
+        "atT": 8,
+        "at23": 95
+      },
+      "hub": {
+        "maxQuads": 54,
+        "atT": 23,
+        "at23": 54
+      },
+      "site_n": {
+        "maxQuads": 43,
+        "atT": 20
+      },
+      "site_s": {
+        "maxQuads": 54,
+        "atT": 23,
+        "at23": 54
+      },
+      "site_e": {
+        "maxQuads": 50,
+        "atT": 17,
+        "at23": 44
+      },
+      "site_w": {
+        "maxQuads": 95,
+        "atT": 23,
+        "at23": 95
+      },
+      "chase_start": {
+        "maxQuads": 95,
+        "atT": 8
+      },
+      "chase_hub": {
+        "maxQuads": 54,
+        "atT": 23
+      }
+    },
+    "C": {
+      "start": {
+        "maxQuads": 49,
+        "atT": 23,
+        "at23": 49
+      },
+      "hub": {
+        "maxQuads": 84,
+        "atT": 23,
+        "at23": 84
+      },
+      "site_n": {
+        "maxQuads": 36,
+        "atT": 13
+      },
+      "site_s": {
+        "maxQuads": 84,
+        "atT": 23,
+        "at23": 84
+      },
+      "site_e": {
+        "maxQuads": 35,
+        "atT": 20,
+        "at23": 31
+      },
+      "site_w": {
+        "maxQuads": 46,
+        "atT": 23,
+        "at23": 46
+      },
+      "chase_start": {
+        "maxQuads": 49,
+        "atT": 23
+      },
+      "chase_hub": {
+        "maxQuads": 84,
+        "atT": 23
+      }
+    }
+  },
+  "glsl": {
+    "ok": true,
+    "logs": [
+      {
+        "stage": "vert",
+        "ok": true,
+        "log": ""
+      },
+      {
+        "stage": "frag",
+        "ok": true,
+        "log": ""
+      }
+    ]
+  },
+  "digest": "82dfa636940827450d35a0e1ac7545dceaa3033aedc14e95ca73f83c4f7fe63a",
+  "generated_by": "node out/selftest.mjs"
+}

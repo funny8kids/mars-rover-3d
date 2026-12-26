@@ -1,43 +1,51 @@
 import * as THREE from 'three';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// thunder_lightning.js — RED STARBASE round 10 (visible lightning, v2)
+// thunder_lightning.js — RED STARBASE round 11 (visible lightning, v3)
 //
 // Deterministic thunderstorm lightning rig. Three meshes at most, zero textures,
 // zero allocations inside update():
 //
 //   • bolt  — ONE merged additive ribbon mesh carrying 3–5 camera-facing jagged
-//             lightning ribbons (R9 far channel, kept bit-for-bit in shape).
-//             Rebuilt from a seeded PRNG at every CG strike. Two placement bands:
-//               far  (R9)   r 900–1500 m, top y 840–900, bottom y 250–330
-//               near (v2)   r  500–900 m, bottom at ground y≈-15, top at
-//                           camY + r·tan(frameTop + 6–12°)
-//             The near band is what a low, downward-looking camera can see: the
-//             photo orbit (pitch ≈ −10.5°, 55° vfov) and the chase rig
-//             (pitch ≈ −11.7°, 56–70° vfov) only show elevation < +15–22°, so the
-//             R9 far ribbon (elev 29–45°) fell above the frame; a 500–900 m bolt
-//             crosses the whole sky band from the horizon line to the frame top.
-//             Radius is drawn near-weighted (500 + 400·u³, mean 600 m): closer
-//             bolts stand in front of the megacity ring and stay visible over it
-//             (skyline OBB audit: 33 % vs 6 % mean visible corridor at 500 vs 900 m).
+//             lightning ribbons (R9 far channel shape kept for the far kind).
+//             Rebuilt from a seeded PRNG at every CG strike. Placement bands:
+//               far   (R9)   r 900–1500 m, top y 840–900, bottom y 250–330
+//               near  (v3)   r 130–220 m from the eye, foot just under the
+//                            terrain (default -20), top frameTop + 2.5–4.0°.
+//             R10 placed the near band at r 500–900 m: the real-device bolt
+//             audit showed that band lands behind the rimwall (r 418–464 m,
+//             top y 188 m) from start/hub/chase and behind the outpost stations
+//             (r 188.5 m, 7.7–29.5 m tall) from the four site views, so the R10
+//             bolt shot (peak flash 0.787) was ~1 luma over the night frame.
+//             v3 keeps the near channel INSIDE the rimwall and inside the
+//             megacity ring from every standard photo/chase camera (corridor
+//             audit, audits/visibility_audit.json):
+//               start/hub/chase_start/chase_hub  ~98 % visible in-frame
+//               site_n/site_s/site_e/site_w      76–100 % visible in-frame
+//             Site views look outward past an outpost station that fills the
+//             centre of the sky band; the v3 bearing rule places the channel on
+//             the open side of the station (+/-26–28 deg, side derived from the
+//             camera lateral offset from the origin radial line).
+//             opts.placement='r10' (or legacy:true) restores the R10 500–900 m
+//             band + 340–420 m sheet bit-for-bit (selftest legacy checks).
 //
-//   • sheet — v2 near-field cloud flash (sheet lightning), ONE draw, static
+//   • sheet — near-field cloud flash (sheet lightning), ONE draw, static
 //             vertex grid whose vertex shader maps (u,v) to a cylindrical band
-//             of radius 340–420 m around cameraPosition at a fixed elevation
-//             band derived from the live camera pitch + vertical fov:
+//             of radius 190–240 m (R10: 340–420 m) around cameraPosition at a
+//             fixed elevation band derived from the live camera pitch + fov:
 //               centre  = pitch + 0.36·vfov   (photo: +9.3°)
 //               half    = 0.105·vfov         (photo: ±5.8° → 3.5°..15.1°)
-//             so the band always lands inside the visible sky strip of a
-//             downward-looking camera and follows the eye without any CPU
-//             buffer writes. The radius band 340–420 m sits in front of the
-//             rimwall (425 m) and megacity ring (540–650 m), so the additive glow
-//             reads over the skyline instead of being hidden behind it (skyline
-//             OBB audit: mean visible 62 % at 380 m vs 13 % at 600 m). In storm
-//             the dust wall (renderOrder 4, depthWrite off) draws first, so the
-//             sheet (18) and bolt (20) add over the dust even when pinned 80 m
-//             ahead of the eye. The fragment shader draws a procedural cloud field
-//             (2-octave value noise + veins) with four-stroke flicker, gated by
-//             uPulse (0..1) — soft ellipse mask, zero alpha at every edge.
+//             v3 radius sits in front of the rimwall from every standard view
+//             (in-frame visibility 99–100 % centre / 39–93 % site views with the
+//             real outpost-station silhouettes included; R10: 0–72 %).
+//             The fragment shader draws a procedural cloud field (2-octave value
+//             noise + veins), gated by uPulse (0..1) and a fast return-stroke
+//             core flare uHit (new, 0 in timing='r10'). Timing is per kind:
+//               near : main 0 s τ48ms · rebound 46 ms · second stroke 175 ms
+//                      (synced to the R9 0.18 s second flash) · 330 ms · 450 ms
+//               sheet: 4-stroke cloud flicker 0 / 90 / 210 / 400 ms
+//               far  : 3 soft strokes 0 / 160 / 360 ms
+//             All envelopes are closed-form and die before the 0.72 s window.
 //
 //   • glow  — R9 fallback low-sky canopy glow (64 tris, 1 draw). Only drawn
 //             when opts.sky.mat.uniforms.uFlash is absent; when sky v3/v4 is
@@ -45,31 +53,28 @@ import * as THREE from 'three';
 //
 // Flash: R9 double stroke — main flash 0.12 s (τ 0.05 s, 12 ms attack), then a
 // second stroke 0.18 s later (amplitude 0.78, τ 0.09 s); total ≈0.72 s; always
-// clamped to [0, 1]. Written every frame to opts.env.flash (when given),
-// opts.sky.mat.uniforms.uFlash.value (when present, including late wiring) and
-// the returned object's `flash`. The sheet carries its own four-stroke flicker
-// envelope (also ≤0.72 s, also 0..1) so the cloud pulses like sheet lightning
-// while the scene flash keeps the R9 waveform exactly.
+// clamped to [0, 1]. Bit-identical to R9/R10 (drives sky uFlash / env.flash /
+// post lightning glare / audio). v3 only refines the *visual* strength of the
+// channel: uBoost = tune.nearGain (default 1.15) for near CG, uHalo multiplies
+// the ribbon halo, sheet uAmp = sheetBrightness × kindAmp × tune.sheetGain.
 //
-// Schedule (deterministic, PRNG seeded, no Math.random / Date):
+// Schedule (deterministic, PRNG seeded, no RNG or wall-clock calls; unchanged):
 //   clear night: 12–26 s between strikes; storm (stormF > 0.4): 4–9 s.
-//   Only while nightF > 0.25; the output is gated by smoothstep(0.25, 0.45, nightF)
-//   so at nightF ≤ 0.25 flash is exactly 0 and no mesh is visible.
-//   Each auto strike draws a kind from an independent PRNG stream:
-//     clear: 32 % sheet-only · 46 % near CG + sheet · 22 % far CG + sheet
-//     storm: 18 % sheet-only · 62 % near CG + sheet · 20 % far CG + sheet
-//   trigger(strength, kind?) fires immediately; kind defaults to 'near' (sheet +
-//   near CG, guaranteed visible from photo / chase), 'far' reproduces the R9 far
-//   ribbon and 'sheet' is cloud flash only. trigger(strength) keeps the R9 shape.
+//   Only while nightF > 0.25; output gated by smoothstep(0.25, 0.45, nightF).
+//   clear: 32 % sheet-only · 46 % near CG + sheet · 22 % far CG + sheet
+//   storm: 18 % sheet-only · 62 % near CG + sheet · 20 % far CG + sheet
+//   trigger(strength, kind?) fires immediately; kind defaults to 'near'.
 //
-// Contract (R9 superset — same return shape as neon_weather.js):
+// Contract (R9/R10 strict superset):
 //   createThunder(scene, opts) -> { group, update(dt, elapsed, camera, state),
-//     setPixelRatio, resize, dispose, counts, flash, trigger, materials, uniforms, config }
+//     setPixelRatio, resize, dispose, counts, flash, trigger, materials, uniforms,
+//     config, tune }
 //   `scene`, `camera`, `state`, `opts.env` and `opts.sky` are all optional.
 //   update() reads state.nightF / state.duskF / state.stormF / state.dayF.
 //
 // Budgets (hard): draws ≤ 3 (bolt + sheet + fallback glow; 2 with sky wired),
 //   tris ≤ 1,664 (bolt ≤ 320 + sheet 1,280 + glow 64), 0 textures.
+//   v3 keeps the R10 buffers untouched (no extra draws/tris).
 // ─────────────────────────────────────────────────────────────────────────────
 
 const TAU = Math.PI * 2;
@@ -148,6 +153,38 @@ const SHEET_AMP_FAR = 0.62;
 // Default frame guess (photo orbit): pitch −10.5°, vfov 55.05°.
 const DEFAULT_FRAME_PITCH = -0.183;
 const DEFAULT_FRAME_VFOV = 0.9608;
+
+// ── v3 near-field band (inside the rimwall 418–464 m and skyring-ringed basin) ──
+const V3_NEAR_R_MIN = 130, V3_NEAR_R_SPAN = 90;    // 130–220 m from the eye
+const V3_NEAR_GROUND_Y = -20;                      // terrain datum at r 130–220 (heightAt audit)
+const V3_NEAR_BOT_UNDER = 0.5, V3_NEAR_BOT_SPAN = 2.5;   // foot 0.5–3.0 m under the surface
+const V3_NEAR_TOP_MARGIN = 0.020, V3_NEAR_TOP_MARGIN_SPAN = 0.020;  // frameTop + 1.15–2.3°
+const V3_NEAR_MIN_SPAN = 20;                       // m minimum channel length
+const V3_NEAR_REACH_FRAC = 0.16;                   // fork lateral reach cap = 0.16·r
+const V3_SHEET_R_MIN = 190, V3_SHEET_R_SPAN = 50;  // sheet band 190–240 m
+const V3_AZ_SPREAD_FRAC = 0.55;                    // centre views: ±0.55·half-hfov
+const V3_CENTER_SHEET_AZ = 0.30;                   // centre sheet centre spread (rad)
+const V3_SITE_RADIAL = 100;                        // camera radial > 100 m + looking outward
+const V3_SITE_OUT_DOT = 0.5;                       //   → outpost-station "site" view
+const V3_SITE_AZ = 0.457, V3_SITE_AZ_SPAN = 0.035; // 26.2–28.2° open-side bolt aim (rad)
+const V3_SITE_SHEET_AZ = 0.36, V3_SITE_SHEET_AZ_SPAN = 0.10;  // 20.6–26.4° sheet centre
+// v3 per-kind sheet amplitudes (× sheetBrightness × tune.sheetGain)
+const V3_AMP_SHEET = 1.00;
+const V3_AMP_NEAR = 0.94;
+const V3_AMP_FAR = 0.60;
+// v3 sheet flicker tables: [at seconds, amplitude, tau seconds]; attack = tune.sheetAttack.
+// Near: main return stroke + 46 ms rebound + second stroke at 175 ms (synced with the R9
+// 0.18 s second flash) + 330 ms + 450 ms tail; dies before the 0.72 s window.
+const SHEET_V3_NEAR = [[0.000, 1.00, 0.048], [0.046, 0.42, 0.030], [0.175, 0.92, 0.050],
+  [0.330, 0.40, 0.060], [0.450, 0.18, 0.042]];
+const SHEET_V3_SHEET = [[0.000, 1.00, 0.055], [0.090, 0.60, 0.040], [0.210, 0.86, 0.050],
+  [0.400, 0.45, 0.055]];
+const SHEET_V3_FAR = [[0.000, 1.00, 0.065], [0.160, 0.62, 0.060], [0.360, 0.34, 0.060]];
+// v3 fast core-flare envelope (uHit): main 0 s τ35 ms, echo 60 ms, second stroke 176 ms τ45 ms.
+const HIT_ECHO_AT = 0.060, HIT_SECOND_AT = 0.176;
+const HIT_MAIN_TAU = 0.035, HIT_ECHO_TAU = 0.030, HIT_SECOND_TAU = 0.045;
+const V3_HIT_SHEET = 0.65, V3_HIT_NEAR = 1.00, V3_HIT_FAR = 0.35;
+const DEFAULT_FRAME_HALF_H = Math.atan((16 / 9) * Math.tan(DEFAULT_FRAME_VFOV / 2));
 
 // Strike kinds.
 const KIND_SHEET = 0;
@@ -232,6 +269,8 @@ void main(){
 const BOLT_FS = /* glsl */`
 precision highp float;
 uniform float uFlash;
+uniform float uBoost;
+uniform float uHalo;
 varying float vAcross;
 varying float vAlong;
 varying float vBright;
@@ -247,7 +286,7 @@ void main(){
   vec3 white = vec3(1.0, 1.0, 1.0);
   vec3 col = mix(violet, cyan, clamp(core * 1.15 + (1.0 - vKind) * 0.20, 0.0, 1.0));
   col = mix(col, white, core * core * 0.75);
-  float amp = (core * 1.45 + halo * 0.42) * vBright * ends * uFlash;
+  float amp = (core * 1.45 + halo * 0.42 * uHalo) * vBright * ends * uFlash * uBoost;
   gl_FragColor = vec4(col * amp, 1.0);
 }
 `;
@@ -281,6 +320,7 @@ uniform float uPulse;
 uniform float uTime;
 uniform float uAmp;
 uniform float uSeed;
+uniform float uHit;
 varying vec2 vSheet;
 varying vec3 vWorld;
 
@@ -321,7 +361,8 @@ void main(){
   float a = mask * edge * (body * 0.55 + vein * 0.70 + vein2 * 0.22) * (0.52 + 0.48 * core);
   vec3 col = mix(vec3(0.40, 0.52, 0.94), vec3(0.80, 0.90, 1.0), clamp(vein * 0.9 + core * 0.35, 0.0, 1.0));
   col = mix(col, vec3(0.70, 0.56, 1.0), (1.0 - mask) * 0.30 + 0.10 * (1.0 - n));
-  gl_FragColor = vec4(col * (a * uPulse * uAmp * 0.55), 1.0);
+  float flare = core * core * uHit * uAmp * 0.36;
+  gl_FragColor = vec4(col * (a * uPulse * uAmp * 0.55 + flare), 1.0);
 }
 `;
 
@@ -371,6 +412,45 @@ export function createThunder(scene, opts = {}) {
   const groundFn = (typeof opts.groundAt === 'function') ? opts.groundAt : null;
   const groundYOpt = (typeof opts.groundY === 'number' && Number.isFinite(opts.groundY)) ? opts.groundY : null;
 
+  // v3 modes (defaults: v3 placement + v3 sheet timing; `legacy:true` = R10 exact).
+  const legacyOpt = opts.legacy === true || opts.legacy === 'r10' || opts.mode === 'r10';
+  const placementR10 = opts.placement === 'r10' || legacyOpt;
+  const timingR10 = opts.timing === 'r10' || legacyOpt;
+  // near / sheet bands (numeric pair overrides allowed for probes and tuning).
+  let nearBandMin = placementR10 ? NEAR_R_MIN : V3_NEAR_R_MIN;
+  let nearBandMax = placementR10 ? NEAR_R_MIN + NEAR_R_SPAN : V3_NEAR_R_MIN + V3_NEAR_R_SPAN;
+  if (Array.isArray(opts.nearBand) && opts.nearBand.length === 2
+    && Number.isFinite(opts.nearBand[0]) && Number.isFinite(opts.nearBand[1])
+    && opts.nearBand[0] >= 4 && opts.nearBand[1] > opts.nearBand[0]) {
+    nearBandMin = opts.nearBand[0];
+    nearBandMax = opts.nearBand[1];
+  }
+  let sheetBandMin = placementR10 ? SHEET_R_MIN : V3_SHEET_R_MIN;
+  let sheetBandMax = placementR10 ? SHEET_R_MIN + SHEET_R_SPAN : V3_SHEET_R_MIN + V3_SHEET_R_SPAN;
+  if (Array.isArray(opts.sheetBand) && opts.sheetBand.length === 2
+    && Number.isFinite(opts.sheetBand[0]) && Number.isFinite(opts.sheetBand[1])
+    && opts.sheetBand[0] >= 4 && opts.sheetBand[1] > opts.sheetBand[0]) {
+    sheetBandMin = opts.sheetBand[0];
+    sheetBandMax = opts.sheetBand[1];
+  }
+  // Live-adjustable v3 tune knobs (plain object, clamped every update; NaN falls back).
+  const tune = {
+    nearGain: timingR10 ? 1 : 1.15,
+    sheetGain: timingR10 ? 1 : 1.05,
+    sheetAttack: timingR10 ? SHEET_ATTACK : 0.010,
+    aimSpread: placementR10 ? 1 : V3_AZ_SPREAD_FRAC,
+    siteAz: V3_SITE_AZ,
+    boltHalo: 1,
+  };
+  if (opts.tune && typeof opts.tune === 'object') {
+    if (typeof opts.tune.nearGain === 'number' && Number.isFinite(opts.tune.nearGain)) tune.nearGain = opts.tune.nearGain;
+    if (typeof opts.tune.sheetGain === 'number' && Number.isFinite(opts.tune.sheetGain)) tune.sheetGain = opts.tune.sheetGain;
+    if (typeof opts.tune.sheetAttack === 'number' && Number.isFinite(opts.tune.sheetAttack)) tune.sheetAttack = opts.tune.sheetAttack;
+    if (typeof opts.tune.aimSpread === 'number' && Number.isFinite(opts.tune.aimSpread)) tune.aimSpread = opts.tune.aimSpread;
+    if (typeof opts.tune.siteAz === 'number' && Number.isFinite(opts.tune.siteAz)) tune.siteAz = opts.tune.siteAz;
+    if (typeof opts.tune.boltHalo === 'number' && Number.isFinite(opts.tune.boltHalo)) tune.boltHalo = opts.tune.boltHalo;
+  }
+
   const group = new THREE.Group();
   group.name = 'thunder-lightning';
   group.userData.rsbNoMerge = true;
@@ -404,6 +484,8 @@ export function createThunder(scene, opts = {}) {
   const boltUniforms = {
     uFlash: { value: 0 },
     uTime: { value: 0 },
+    uBoost: { value: 1 },
+    uHalo: { value: 1 },
   };
   const boltMat = new THREE.ShaderMaterial({
     uniforms: boltUniforms,
@@ -462,9 +544,10 @@ export function createThunder(scene, opts = {}) {
       uAzHalf: { value: SHEET_AZ_MIN },
       uElevLo: { value: 0.06 },
       uElevHi: { value: 0.26 },
-      uRadius: { value: SHEET_R_MIN },
+      uRadius: { value: sheetBandMin },
       uAmp: { value: 1 },
       uSeed: { value: 0 },
+      uHit: { value: 0 },
     };
     sheetMat = new THREE.ShaderMaterial({
       uniforms: sheetUniforms,
@@ -538,6 +621,7 @@ export function createThunder(scene, opts = {}) {
   let azSpread = AZ_SPREAD;
   let framePitch = DEFAULT_FRAME_PITCH;
   let frameVfov = DEFAULT_FRAME_VFOV;
+  let frameHalfH = DEFAULT_FRAME_HALF_H;
 
   let timeAcc = 0;
   let lastT = 0;
@@ -616,6 +700,26 @@ export function createThunder(scene, opts = {}) {
     farStrikes: 0,
     framePitch: 0,
     frameVfov: 0,
+    // v3 keys
+    placementR10: placementR10 ? 1 : 0,
+    timingR10: timingR10 ? 1 : 0,
+    nearBandMin,
+    nearBandMax,
+    sheetBandMin,
+    sheetBandMax,
+    nearGroundY: V3_NEAR_GROUND_Y,
+    nearAzOffset: 0,
+    nearSiteSide: 0,
+    nearTopElev: 0,
+    nearBottomElev: 0,
+    nearMainInFrame: 0,
+    sheetAzOffset: 0,
+    nearGainNow: timingR10 ? 1 : 1.15,
+    sheetGainNow: timingR10 ? 1 : 1.05,
+    sheetAttackNow: timingR10 ? SHEET_ATTACK : 0.010,
+    aimSpreadNow: placementR10 ? 1 : V3_AZ_SPREAD_FRAC,
+    siteAzNow: V3_SITE_AZ,
+    boltHaloNow: 1,
   };
 
   // ── build helpers (closure scope: no per-call allocations) ────────────────
@@ -713,9 +817,12 @@ export function createThunder(scene, opts = {}) {
   }
 
   // Build 3–5 ribbons for a channel top→bottom using the current strikeRand
-  // sequence. `floorY` clamps fork ends, `wMul` widens the stroke.
-  function buildBolt(topX, topY, topZ, botX, botY, botZ, r, wMul) {
+  // sequence. `floorY` clamps fork ends, `wMul` widens the stroke, `reachCap`
+  // (v3 near only; 0 = R10 exact) caps the lateral fork reach at 0.16·r.
+  function buildBolt(topX, topY, topZ, botX, botY, botZ, r, wMul, reachCap) {
     const spanY = topY - botY;
+    const dropCap = Math.min(60, spanY * 0.42);
+    const subDropCap = Math.min(30, spanY * 0.22);
     genPolyline(scratchA, SEG_MAIN, topX, topY, topZ, botX, botY, botZ, r * 0.052);
     const mainW = r * (0.011 + strikeRand() * 0.005) * widthScale * wMul;
     emitRibbon(scratchA, SEG_MAIN, mainW, brightScale, 0);
@@ -748,10 +855,11 @@ export function createThunder(scene, opts = {}) {
       const fdx = hx * ca - hz * sa;
       const fdz = hx * sa + hz * ca;
       const len = (0.30 + strikeRand() * 0.32) * spanY;
-      const reach = len * (0.35 + strikeRand() * 0.45);
+      let reach = len * (0.35 + strikeRand() * 0.45);
+      if (reachCap > 0 && reach > reachCap) reach = reachCap;
       let ey = ay - len;
       if (ey < floorY) ey = floorY;
-      if (ey > ay - 60) ey = ay - 60;
+      if (ey > ay - dropCap) ey = ay - dropCap;
       const ex = ax + fdx * reach;
       const ez = az + fdz * reach;
       genPolyline(scratchB, SEG_FORK, ax, ay, az, ex, ey, ez, len * 0.07);
@@ -775,10 +883,11 @@ export function createThunder(scene, opts = {}) {
         const gdx = gx * c2 - gz * s2;
         const gdz = gx * s2 + gz * c2;
         const slen = len * 0.45;
-        const sreach = slen * 0.45;
+        let sreach = slen * 0.45;
+        if (reachCap > 0 && sreach > reachCap * 0.45) sreach = reachCap * 0.45;
         let sey = sy - slen;
         if (sey < floorY) sey = floorY;
-        if (sey > sy - 30) sey = sy - 30;
+        if (sey > sy - subDropCap) sey = sy - subDropCap;
         genPolyline(scratchC, SEG_SUB, sx, sy, sz, sx + gdx * sreach, sey, sz + gdz * sreach, slen * 0.07);
         const sw = r * (0.0045 + strikeRand() * 0.002) * widthScale * wMul;
         const sb2 = (0.50 + strikeRand() * 0.15) * brightScale;
@@ -790,7 +899,7 @@ export function createThunder(scene, opts = {}) {
   // Place the near-field cloud-flash band from the live camera frame.
   function placeSheet(bearing) {
     if (!sheetEnabled) return;
-    const sr = SHEET_R_MIN + strikeRand() * SHEET_R_SPAN;
+    const sr = sheetBandMin + strikeRand() * (sheetBandMax - sheetBandMin);
     const azHalf = SHEET_AZ_MIN + strikeRand() * SHEET_AZ_SPAN;
     const topElev = framePitch + frameVfov * 0.5;
     const halfH = frameVfov * SHEET_ELEV_HALF;
@@ -824,16 +933,79 @@ export function createThunder(scene, opts = {}) {
     counts.sheetElevHi = hi;
   }
 
+  // Clamped live tune readers (zero allocation; NaN falls back to the mode default).
+  function curNearGain() { return clamp(num(tune.nearGain, timingR10 ? 1 : 1.15), 0.2, 3); }
+  function curSheetGain() { return clamp(num(tune.sheetGain, timingR10 ? 1 : 1.05), 0.1, 3); }
+  function curSheetAttack() { return clamp(num(tune.sheetAttack, timingR10 ? SHEET_ATTACK : 0.010), 0.004, 0.06); }
+  function curAimSpread() { return clamp(num(tune.aimSpread, placementR10 ? 1 : V3_AZ_SPREAD_FRAC), 0.15, 0.95); }
+  function curSiteAz() { return clamp(num(tune.siteAz, V3_SITE_AZ), 0.15, 0.95); }
+  function curBoltHalo() { return clamp(num(tune.boltHalo, 1), 0, 3); }
+
+  // Fraction of the main-channel centre line (33 points of ribbon 0) inside the live
+  // camera frame (camera yaw/pitch + projection-derived vfov/hfov).
+  function mainChannelInFrame() {
+    if (segTotal <= 0 || ribbonCount <= 0) return 0;
+    const fl = Math.sqrt(fwdX * fwdX + fwdZ * fwdZ);
+    const fx = fl > 1e-4 ? fwdX / fl : 0;
+    const fz = fl > 1e-4 ? fwdZ / fl : -1;
+    const cp = Math.cos(framePitch);
+    const sp = Math.sin(framePitch);
+    const tanV = Math.tan(frameVfov * 0.5);
+    const tanH = Math.tan(frameHalfH);
+    const fx3 = fx * cp, fy3 = sp, fz3 = fz * cp;
+    let inside = 0;
+    for (let i = 0; i <= SEG_MAIN; i++) {
+      const o = i * 6;                       // vertex 2*i (column s=0), ribbon 0 base 0
+      const dx = posArr[o] - camPos.x;
+      const dy = posArr[o + 1] - camPos.y;
+      const dz = posArr[o + 2] - camPos.z;
+      const z = dx * fx3 + dy * fy3 + dz * fz3;
+      if (z <= 0.01) continue;
+      const nx = (dx * (-fz) + dz * fx) / z / tanH;
+      const ny = (-dx * fx * sp + dy * cp - dz * fz * sp) / z / tanV;
+      if (nx >= -1 && nx <= 1 && ny >= -1 && ny <= 1) inside++;
+    }
+    return inside / (SEG_MAIN + 1);
+  }
+
   // Rebuild the geometry for one strike and arm the flash.
   function startStrike(amp, kind) {
     const camX = camPos.x;
     const camZ = camPos.z;
-    const bearing = Math.atan2(fwdZ, fwdX) + (strikeRand() * 2 - 1) * azSpread;
+    const az0 = Math.atan2(fwdZ, fwdX);
+
+    // v3 site-outward side hint: +1/-1 = open side of the outpost station, 0 = centre view.
+    let side = 0;
+    if (!placementR10) {
+      const rc = Math.sqrt(camX * camX + camZ * camZ);
+      if (rc > V3_SITE_RADIAL && (camX * fwdX + camZ * fwdZ) > V3_SITE_OUT_DOT * rc) {
+        const fl = Math.sqrt(fwdX * fwdX + fwdZ * fwdZ);
+        if (fl > 1e-4) {
+          const rhx = -fwdZ / fl, rhz = fwdX / fl;
+          const d = camX * rhx + camZ * rhz;
+          side = d >= 0 ? -1 : 1;
+        }
+      }
+    }
+
+    let bearing, sheetBearing;
+    if (placementR10) {
+      // R10 exact: one spread draw, sheet shares the bolt bearing.
+      bearing = az0 + (strikeRand() * 2 - 1) * azSpread;
+      sheetBearing = bearing;
+    } else if (side !== 0) {
+      // Site views: aim the channel on the open side of the outpost station.
+      bearing = az0 + side * (curSiteAz() + strikeRand() * V3_SITE_AZ_SPAN);
+      sheetBearing = az0 + side * (V3_SITE_SHEET_AZ + strikeRand() * V3_SITE_SHEET_AZ_SPAN);
+    } else {
+      bearing = az0 + (strikeRand() * 2 - 1) * frameHalfH * curAimSpread();
+      sheetBearing = az0 + (strikeRand() * 2 - 1) * V3_CENTER_SHEET_AZ;
+    }
     const cb = Math.cos(bearing);
     const sb = Math.sin(bearing);
 
-    // Cloud flash is part of every v2 strike (drawn in every kind when enabled).
-    if (sheetEnabled) placeSheet(bearing);
+    // Cloud flash is part of every strike (drawn in every kind when enabled).
+    if (sheetEnabled) placeSheet(sheetBearing);
 
     if (kind === KIND_SHEET && sheetEnabled) {
       vCount = 0;
@@ -852,33 +1024,64 @@ export function createThunder(scene, opts = {}) {
       counts.lastTopY = 0;
       counts.lastBottomY = 0;
       counts.lastAzimuth = bearing;
-      counts.sheetKindAmp = SHEET_AMP_SHEET;
+      counts.sheetKindAmp = timingR10 ? SHEET_AMP_SHEET : V3_AMP_SHEET;
       counts.sheetStrikes += 1;
+      counts.nearMainInFrame = 0;
+      counts.nearTopElev = 0;
+      counts.nearBottomElev = 0;
     } else {
-      let r, topX, topY, topZ, botX, botY, botZ, wMul;
+      let r, topX, topY, topZ, botX, botY, botZ, wMul, reachCap;
       if (kind === KIND_NEAR && nearEnabled) {
-        const uNear = strikeRand();
-        r = NEAR_R_MIN + NEAR_R_SPAN * uNear * uNear * uNear;
-        topX = camX + cb * r;
-        topZ = camZ + sb * r;
-        const drift = NEAR_DRIFT * r;
-        botX = topX + (strikeRand() * 2 - 1) * drift;
-        botZ = topZ + (strikeRand() * 2 - 1) * drift;
-        let gy = DEFAULT_GROUND_Y;
-        if (groundFn) {
-          const g = groundFn(topX, topZ);
-          if (typeof g === 'number' && Number.isFinite(g)) gy = g;
-        } else if (groundYOpt !== null) gy = groundYOpt;
-        botY = gy + 1.5 + strikeRand() * 7;
-        const topElev = clamp((framePitch + frameVfov * 0.5) + NEAR_TOP_MARGIN + strikeRand() * NEAR_TOP_MARGIN_SPAN,
-          NEAR_TOP_MIN_ELEV, NEAR_TOP_MAX_ELEV);
-        topY = camPos.y + r * Math.tan(topElev);
-        if (topY > NEAR_TOP_MAX_Y) topY = NEAR_TOP_MAX_Y;
-        if (topY < botY + NEAR_SPAN_MIN) topY = botY + NEAR_SPAN_MIN;
-        floorY = botY + (topY - botY) * 0.12;
-        wMul = NEAR_WIDTH_MUL;
+        if (placementR10) {
+          // R10 exact near band (500–900 m, foot 1.5–8.5 m above the -17 datum).
+          const uNear = strikeRand();
+          r = NEAR_R_MIN + NEAR_R_SPAN * uNear * uNear * uNear;
+          topX = camX + cb * r;
+          topZ = camZ + sb * r;
+          const drift = NEAR_DRIFT * r;
+          botX = topX + (strikeRand() * 2 - 1) * drift;
+          botZ = topZ + (strikeRand() * 2 - 1) * drift;
+          let gy = DEFAULT_GROUND_Y;
+          if (groundFn) {
+            const g = groundFn(topX, topZ);
+            if (typeof g === 'number' && Number.isFinite(g)) gy = g;
+          } else if (groundYOpt !== null) gy = groundYOpt;
+          botY = gy + 1.5 + strikeRand() * 7;
+          const topElev = clamp((framePitch + frameVfov * 0.5) + NEAR_TOP_MARGIN + strikeRand() * NEAR_TOP_MARGIN_SPAN,
+            NEAR_TOP_MIN_ELEV, NEAR_TOP_MAX_ELEV);
+          topY = camPos.y + r * Math.tan(topElev);
+          if (topY > NEAR_TOP_MAX_Y) topY = NEAR_TOP_MAX_Y;
+          if (topY < botY + NEAR_SPAN_MIN) topY = botY + NEAR_SPAN_MIN;
+          floorY = botY + (topY - botY) * 0.12;
+          wMul = NEAR_WIDTH_MUL;
+          reachCap = 0;
+        } else {
+          // v3 near band: r 130–220 m, foot just under the terrain, top frameTop + 2.5–4°.
+          const uNear = strikeRand();
+          r = nearBandMin + (nearBandMax - nearBandMin) * uNear * uNear;
+          topX = camX + cb * r;
+          topZ = camZ + sb * r;
+          const drift = NEAR_DRIFT * r;
+          botX = topX + (strikeRand() * 2 - 1) * drift;
+          botZ = topZ + (strikeRand() * 2 - 1) * drift;
+          let gy = V3_NEAR_GROUND_Y;
+          if (groundFn) {
+            const g = groundFn(topX, topZ);
+            if (typeof g === 'number' && Number.isFinite(g)) gy = g;
+          } else if (groundYOpt !== null) gy = groundYOpt;
+          botY = gy - V3_NEAR_BOT_UNDER - strikeRand() * V3_NEAR_BOT_SPAN;
+          const frameTop = framePitch + frameVfov * 0.5;
+          const topElev = clamp(frameTop + V3_NEAR_TOP_MARGIN + strikeRand() * V3_NEAR_TOP_MARGIN_SPAN,
+            Math.max(frameTop + 0.015, 0.12), NEAR_TOP_MAX_ELEV);
+          topY = camPos.y + r * Math.tan(topElev);
+          if (topY > NEAR_TOP_MAX_Y) topY = NEAR_TOP_MAX_Y;
+          if (topY < botY + V3_NEAR_MIN_SPAN) topY = botY + V3_NEAR_MIN_SPAN;
+          floorY = botY + (topY - botY) * 0.12;
+          wMul = NEAR_WIDTH_MUL;
+          reachCap = r * V3_NEAR_REACH_FRAC;
+        }
         counts.nearStrikes += 1;
-        counts.sheetKindAmp = SHEET_AMP_NEAR;
+        counts.sheetKindAmp = timingR10 ? SHEET_AMP_NEAR : V3_AMP_NEAR;
       } else {
         // R9 far band — identical placement draws/order to Round 9.
         r = R_MIN + strikeRand() * R_SPAN;
@@ -891,15 +1094,17 @@ export function createThunder(scene, opts = {}) {
         botZ = topZ + (strikeRand() * 2 - 1) * drift;
         floorY = 250;
         wMul = 1;
+        reachCap = 0;
         counts.farStrikes += 1;
-        counts.sheetKindAmp = sheetEnabled ? SHEET_AMP_FAR : 0;
+        if (timingR10) counts.sheetKindAmp = sheetEnabled ? SHEET_AMP_FAR : 0;
+        else counts.sheetKindAmp = sheetEnabled ? V3_AMP_FAR : 0;
       }
 
       vCount = 0;
       iCount = 0;
       segTotal = 0;
       ribbonCount = 0;
-      buildBolt(topX, topY, topZ, botX, botY, botZ, r, wMul);
+      buildBolt(topX, topY, topZ, botX, botY, botZ, r, wMul, reachCap);
 
       posAttr.needsUpdate = true;
       tanAttr.needsUpdate = true;
@@ -919,10 +1124,18 @@ export function createThunder(scene, opts = {}) {
       counts.boltTopY = topY;
       counts.boltBottomY = botY;
       counts.boltAzimuth = bearing;
+      counts.nearTopElev = Math.atan2(topY - camPos.y, r);
+      counts.nearBottomElev = Math.atan2(botY - camPos.y, r);
+      counts.nearMainInFrame = mainChannelInFrame();
 
       if (glowUniforms) glowUniforms.uAz.value.set(cb, sb);
     }
-    if (sheetUniforms) sheetUniforms.uAmp.value = sheetBright * (counts.sheetKindAmp || 0);
+    if (sheetUniforms) {
+      sheetUniforms.uAmp.value = sheetBright * (counts.sheetKindAmp || 0) * curSheetGain();
+    }
+    counts.nearAzOffset = bearing - az0;
+    counts.sheetAzOffset = sheetBearing - az0;
+    counts.nearSiteSide = side;
 
     strikeT = lastT;
     strikeAmp = amp;
@@ -962,6 +1175,42 @@ export function createThunder(scene, opts = {}) {
       s += SHEET_S3_AMP * (d < SHEET_ATTACK ? d / SHEET_ATTACK : 1) * Math.exp(-d / SHEET_S3_TAU);
     }
     return s > 1 ? 1 : s;
+  }
+
+  // v3 per-kind sheet flicker (closed form, ≤1, zero after STRIKE_END).
+  function sheetEnvelopeV3(age, kind, attack) {
+    if (age < 0 || age > STRIKE_END) return 0;
+    const table = kind === KIND_NEAR ? SHEET_V3_NEAR
+      : kind === KIND_FAR ? SHEET_V3_FAR : SHEET_V3_SHEET;
+    let s = 0;
+    for (let i = 0; i < table.length; i++) {
+      const row = table[i];
+      if (age >= row[0]) {
+        const d = age - row[0];
+        s += row[1] * (d < attack ? d / attack : 1) * Math.exp(-d / row[2]);
+      }
+    }
+    return s > 1 ? 1 : s;
+  }
+
+  // v3 fast return-stroke core flare envelope (uHit): main stroke + 60 ms echo + second
+  // stroke at 176 ms (synced to the R9 0.18 s second flash); closed form, ≤1.
+  function hitEnvelopeV3(age, attack) {
+    if (age < 0 || age > STRIKE_END) return 0;
+    let h = 0;
+    {
+      const d = age;
+      h += (d < attack ? d / attack : 1) * Math.exp(-d / HIT_MAIN_TAU);
+    }
+    if (age >= HIT_ECHO_AT) {
+      const d = age - HIT_ECHO_AT;
+      h += 0.35 * (d < attack ? d / attack : 1) * Math.exp(-d / HIT_ECHO_TAU);
+    }
+    if (age >= HIT_SECOND_AT) {
+      const d = age - HIT_SECOND_AT;
+      h += 0.85 * (d < attack ? d / attack : 1) * Math.exp(-d / HIT_SECOND_TAU);
+    }
+    return h > 1 ? 1 : h;
   }
 
   // ── public methods ────────────────────────────────────────────────────────
@@ -1041,6 +1290,8 @@ export function createThunder(scene, opts = {}) {
         if (Number.isFinite(p0) && p0 > 0.05) {
           const sp = Math.atan((1 / p0) * 0.72);
           if (Number.isFinite(sp)) azSpread = clamp(sp, AZ_SPREAD_MIN, AZ_SPREAD_MAX);
+          const hh = Math.atan(1 / p0);
+          if (Number.isFinite(hh)) frameHalfH = clamp(hh, 0.2, 1.25);
         }
         if (Number.isFinite(p1) && p1 > 0.1) {
           const vf = 2 * Math.atan(1 / p1);
@@ -1073,8 +1324,23 @@ export function createThunder(scene, opts = {}) {
       nextAt = t + drawInterval(mode);
     }
 
+    // Live v3 tune values (clamped every frame; NaN falls back to the mode default).
+    const tNearGain = curNearGain();
+    const tSheetGain = curSheetGain();
+    const tSheetAttack = curSheetAttack();
+    const tBoltHalo = curBoltHalo();
+    const tAimSpread = curAimSpread();
+    if (boltUniforms) {
+      boltUniforms.uHalo.value = tBoltHalo;
+      boltUniforms.uBoost.value = lastKind === KIND_NEAR ? tNearGain : 1;
+    }
+    if (sheetUniforms) {
+      sheetUniforms.uAmp.value = sheetBright * (counts.sheetKindAmp || 0) * tSheetGain;
+    }
+
     let f = 0;
     let p = 0;
+    let hit = 0;
     const gate = sstep(NIGHT_MIN, NIGHT_FULL, night);
     if (active) {
       const age = t - strikeT;
@@ -1083,7 +1349,14 @@ export function createThunder(scene, opts = {}) {
       } else if (gate > 0) {
         // Both envelopes are strictly gated at the night threshold: nightF <= 0.25 -> 0.
         f = clamp01(envelope(age) * strikeAmp * gate);
-        p = clamp01(sheetEnvelope(age) * strikeAmp * gate);
+        if (timingR10) {
+          p = clamp01(sheetEnvelope(age) * strikeAmp * gate);
+        } else {
+          p = clamp01(sheetEnvelopeV3(age, lastKind, tSheetAttack) * strikeAmp * gate);
+          const hitAmp = lastKind === KIND_NEAR ? V3_HIT_NEAR
+            : lastKind === KIND_FAR ? V3_HIT_FAR : V3_HIT_SHEET;
+          hit = clamp01(hitEnvelopeV3(age, tSheetAttack) * strikeAmp * gate * hitAmp);
+        }
       }
     }
 
@@ -1108,10 +1381,11 @@ export function createThunder(scene, opts = {}) {
       glowMesh.position.set(camPos.x, 0, camPos.z);
       glowUniforms.uFlash.value = f;
     }
-    const sheetOn = !!sheetMesh && p > 0.002;
+    const sheetOn = !!sheetMesh && (p > 0.002 || hit > 0.002);
     if (sheetMesh) {
       sheetMesh.visible = sheetOn;
       sheetUniforms.uPulse.value = p;
+      sheetUniforms.uHit.value = hit;
       sheetUniforms.uTime.value = t;
     }
 
@@ -1126,6 +1400,12 @@ export function createThunder(scene, opts = {}) {
     counts.glow = (glowEnabled && !skyFlash) ? 1 : 0;
     counts.framePitch = framePitch;
     counts.frameVfov = frameVfov;
+    counts.nearGainNow = tNearGain;
+    counts.sheetGainNow = tSheetGain;
+    counts.sheetAttackNow = tSheetAttack;
+    counts.aimSpreadNow = tAimSpread;
+    counts.siteAzNow = curSiteAz();
+    counts.boltHaloNow = tBoltHalo;
     counts.activeDraws = (boltOn ? 1 : 0) + (glowOn ? 1 : 0) + (sheetOn ? 1 : 0);
     counts.tris = (boltOn ? counts.boltTris : 0) + (glowOn ? GLOW_TRIS : 0) + (sheetOn ? SHEET_TRIS : 0);
   }
@@ -1144,7 +1424,7 @@ export function createThunder(scene, opts = {}) {
     if (env) env.flash = 0;
     boltUniforms.uFlash.value = 0;
     if (glowUniforms) glowUniforms.uFlash.value = 0;
-    if (sheetUniforms) sheetUniforms.uPulse.value = 0;
+    if (sheetUniforms) { sheetUniforms.uPulse.value = 0; sheetUniforms.uHit.value = 0; }
     boltMesh.visible = false;
     if (sheetMesh) sheetMesh.visible = false;
     if (glowMesh) glowMesh.visible = false;
@@ -1190,9 +1470,9 @@ export function createThunder(scene, opts = {}) {
       sheetVerts: sheetEnabled ? SHEET_VERTS : 0,
       sheetAzSegments: SHEET_AZ,
       sheetElSegments: SHEET_EL,
-      nearBand: [NEAR_R_MIN, NEAR_R_MIN + NEAR_R_SPAN],
+      nearBand: [nearBandMin, nearBandMax],
       farBand: [R_MIN, R_MIN + R_SPAN],
-      sheetBand: [SHEET_R_MIN, SHEET_R_MIN + SHEET_R_SPAN],
+      sheetBand: [sheetBandMin, sheetBandMax],
       sheetElevBias: SHEET_ELEV_BIAS,
       sheetElevHalf: SHEET_ELEV_HALF,
       kinds: { sheet: KIND_SHEET, near: KIND_NEAR, far: KIND_FAR },
@@ -1203,7 +1483,37 @@ export function createThunder(scene, opts = {}) {
         [SHEET_S2_AT, SHEET_S2_AMP, SHEET_S2_TAU],
         [SHEET_S3_AT, SHEET_S3_AMP, SHEET_S3_TAU],
       ],
+      // v3
+      placementMode: placementR10 ? 'r10' : 'v3',
+      timingMode: timingR10 ? 'r10' : 'v3',
+      nearBandV3: [V3_NEAR_R_MIN, V3_NEAR_R_MIN + V3_NEAR_R_SPAN],
+      nearBandR10: [NEAR_R_MIN, NEAR_R_MIN + NEAR_R_SPAN],
+      sheetBandV3: [V3_SHEET_R_MIN, V3_SHEET_R_MIN + V3_SHEET_R_SPAN],
+      sheetBandR10: [SHEET_R_MIN, SHEET_R_MIN + SHEET_R_SPAN],
+      nearGroundY: V3_NEAR_GROUND_Y,
+      nearBotUnder: [V3_NEAR_BOT_UNDER, V3_NEAR_BOT_UNDER + V3_NEAR_BOT_SPAN],
+      nearTopMargin: [V3_NEAR_TOP_MARGIN, V3_NEAR_TOP_MARGIN + V3_NEAR_TOP_MARGIN_SPAN],
+      nearMinSpan: V3_NEAR_MIN_SPAN,
+      nearReachFrac: V3_NEAR_REACH_FRAC,
+      aimSpread: V3_AZ_SPREAD_FRAC,
+      sheetCenterAz: V3_CENTER_SHEET_AZ,
+      siteRadial: V3_SITE_RADIAL,
+      siteOutDot: V3_SITE_OUT_DOT,
+      siteAz: [V3_SITE_AZ, V3_SITE_AZ + V3_SITE_AZ_SPAN],
+      siteSheetAz: [V3_SITE_SHEET_AZ, V3_SITE_SHEET_AZ + V3_SITE_SHEET_AZ_SPAN],
+      sheetAmpV3: { sheet: V3_AMP_SHEET, near: V3_AMP_NEAR, far: V3_AMP_FAR },
+      sheetStrokesV3: {
+        sheet: SHEET_V3_SHEET.map((r) => r.slice()),
+        near: SHEET_V3_NEAR.map((r) => r.slice()),
+        far: SHEET_V3_FAR.map((r) => r.slice()),
+      },
+      hitEnvelope: { echoAt: HIT_ECHO_AT, secondAt: HIT_SECOND_AT, mainTau: HIT_MAIN_TAU,
+        echoTau: HIT_ECHO_TAU, secondTau: HIT_SECOND_TAU,
+        amp: { sheet: V3_HIT_SHEET, near: V3_HIT_NEAR, far: V3_HIT_FAR } },
+      tune: { nearGain: tune.nearGain, sheetGain: tune.sheetGain, sheetAttack: tune.sheetAttack,
+        aimSpread: tune.aimSpread, siteAz: tune.siteAz, boltHalo: tune.boltHalo },
     },
+    tune,
   };
 
   return api;

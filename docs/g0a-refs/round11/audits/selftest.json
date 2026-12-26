@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "checks": 639,
+ "failed": [],
+ "manifest_runs": 22,
+ "sweeps": 15,
+ "f3": {
+  "r10_mean": 50.349,
+  "f3_mean": 39.163,
+  "r10_median": 43.822,
+  "f3_median": 35.408,
+  "f3_median_max": 49.103,
+  "f3_clip_any_max": 0.2744,
+  "f3_tbr_start_hub_site_e": {
+   "start": 0.9951,
+   "hub": 1.036,
+   "site_e": 0.9936
+  },
+  "f3_blue_red_all_le_2.1": true,
+  "f3_median_all_le_50": true
+ },
+ "fw_pct8": 1.768
+}

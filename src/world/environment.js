@@ -73,6 +73,7 @@ const STORM_LIFT_LIGHT = 0.32;
 const DEFAULT_TUNE = Object.freeze({
   nightHemi: 1, nightAmb: 1, fillScale: 1, fogScale: 1, fogColorMul: 1,
   nightKeyWarm: 0, nightFillWarm: 0, stormLift: 1,
+  nightHeightFog: 0, nightTopDark: 0,
 });
 const tuneOr = (v, d = 1) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
 // FogExp2 transmittance is exp(-(d*rho)^2). Anchors (measured table in REPORT.md), R9:
@@ -88,6 +89,120 @@ const FOG_NIGHT = 0.00105, FOG_DUSK = 0.00175, FOG_DAY = 0.00280;
 // behind its leading edge is ~260 m deep, so the probes straddle it and one beyond.
 const SUN_PATH = [45, 110, 190, 285, 400];
 
+// ── R11 night height fog / top-band fog gradient (m1 environment.js v5) ─────────────────────────
+// R10 measured the rain-show top band (rows 0-240) at 83 % megacity towers + fog + bloom; the sky
+// dome is only 17 % of it. This module's lever is the air itself: the three.js FogExp2 law is
+// extended (installNightFogPatch) with a world-height ramp so the upper air above the street
+// carries a denser, darker night haze. FogExp2 grows with depth^2, so the ramp mostly touches the
+// mid/far towers and skyline ring (300-1000 m out; ramp 12-110 m of world Y, full above) and leaves
+// the street, the ground and the near pads (bottom band) untouched. All parameters ride ONE shared
+// vec4 uniform uNightFog:
+//   x  height-ramp strength = tune.nightHeightFog * nightF * (1 - TOP_FOG_STORM * stormMix)
+//      (TOP_FOG_STORM = 1: the height gradient fades out completely in a full storm)
+//      (0 = off: the shader takes the exact R10 branch)
+//   y  world Y (m) where the ramp starts        TOP_FOG_LO
+//   z  world Y (m) where the ramp is full       TOP_FOG_HI
+//   w  upper-haze colour darkening 0..1         = tune.nightTopDark
+//      (fog colour -> neutral dark vec3(luma(fogColor) * TOP_FOG_DARK) by clamp(hf * w, 0, 1);
+//       the neutral target keeps neon hues intact instead of dragging magenta toward violet)
+// The uniform is registered into THREE.UniformsLib.fog and every fog-enabled THREE.ShaderLib entry
+// as a plain {x,y,z,w} object: UniformsUtils.clone copies plain-object uniform values by reference,
+// so every built-in material shares the SAME object and WebGLUniforms' vec4 setter reads
+// .x/.y/.z/.w directly. update() writes two numbers per frame (zero allocation, no scene traversal,
+// no new scene object / draw / triangle / texture). With tune.nightHeightFog = 0 (default) x is
+// exactly 0 and the shader executes the unmodified R10 fog expression, so the default behaviour,
+// the 24-point dayT probe and the day / dusk anchors stay bit-identical to R10.
+const TOP_FOG_LO = 12;        // m of world Y where the upper-air haze starts to ramp in
+const TOP_FOG_HI = 110;       // m of world Y where the ramp reaches full strength
+const TOP_FOG_GAIN = 1.0;     // extra optical depth per unit height-ramp strength (x fogDensity)
+const TOP_FOG_DARK = 0.22;    // upper-haze neutral luma factor (x luma(fogColor)) at full height / dark
+const TOP_FOG_STORM = 1.0;    // storm damping: the ramp fades fully out at stormF 1 (stormLift median intact)
+
+const NIGHT_FOG_PARS_VERTEX = `#ifdef USE_FOG
+	varying float vFogDepth;
+	varying vec3 vFogWorldPos;
+#endif`;
+
+const NIGHT_FOG_VERTEX = `#ifdef USE_FOG
+	vFogDepth = - mvPosition.z;
+	vec4 nfWorld = vec4( position, 1.0 );
+	#ifdef USE_BATCHING
+		nfWorld = batchingMatrix * nfWorld;
+	#endif
+	#ifdef USE_INSTANCING
+		nfWorld = instanceMatrix * nfWorld;
+	#endif
+	vFogWorldPos = ( modelMatrix * nfWorld ).xyz;
+#endif`;
+
+const NIGHT_FOG_PARS_FRAGMENT = `#ifdef USE_FOG
+	uniform vec3 fogColor;
+	varying float vFogDepth;
+	varying vec3 vFogWorldPos;
+	uniform vec4 uNightFog;
+	#ifdef FOG_EXP2
+		uniform float fogDensity;
+	#else
+		uniform float fogNear;
+		uniform float fogFar;
+	#endif
+#endif`;
+
+const NIGHT_FOG_FRAGMENT = `#ifdef USE_FOG
+	#ifdef FOG_EXP2
+		float fogFactor;
+		vec3 fogTarget = fogColor;
+		if ( uNightFog.x > 0.0 ) {
+			float nfH = smoothstep( uNightFog.y, uNightFog.z, vFogWorldPos.y ) * uNightFog.x;
+			float nfD = fogDensity * ( 1.0 + ${TOP_FOG_GAIN.toFixed(1)} * nfH );
+			fogFactor = 1.0 - exp( - nfD * nfD * vFogDepth * vFogDepth );
+			float nfL = dot( fogColor, vec3( 0.2126, 0.7152, 0.0722 ) );
+			fogTarget = mix( fogColor, vec3( nfL * ${TOP_FOG_DARK.toFixed(2)} ), clamp( nfH * uNightFog.w, 0.0, 1.0 ) );
+		} else {
+			fogFactor = 1.0 - exp( - fogDensity * fogDensity * vFogDepth * vFogDepth );
+		}
+	#else
+		float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
+		vec3 fogTarget = fogColor;
+	#endif
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogTarget, fogFactor );
+#endif`;
+
+// ONE plain {x,y,z,w} object, shared by reference through THREE.UniformsLib.fog and every
+// THREE.ShaderLib uniforms clone (see the header note). A second evaluation of this module in the
+// same process re-uses the existing owner, so the registered material uniform always points at the
+// object update() writes.
+const NIGHT_FOG_OWNER = (() => {
+  const lib = THREE.UniformsLib && THREE.UniformsLib.fog;
+  if (lib) {
+    if (!lib.uNightFog) lib.uNightFog = { value: { x: 0, y: TOP_FOG_LO, z: TOP_FOG_HI, w: 0 } };
+    return lib.uNightFog.value;
+  }
+  return { x: 0, y: TOP_FOG_LO, z: TOP_FOG_HI, w: 0 };
+})();
+const NIGHT_FOG_U = NIGHT_FOG_OWNER;
+
+function installNightFogPatch() {
+  const C = THREE.ShaderChunk;
+  if (C && typeof C.fog_fragment === 'string' && C.fog_fragment.indexOf('vFogWorldPos') < 0) {
+    C.fog_pars_vertex = NIGHT_FOG_PARS_VERTEX;
+    C.fog_vertex = NIGHT_FOG_VERTEX;
+    C.fog_pars_fragment = NIGHT_FOG_PARS_FRAGMENT;
+    C.fog_fragment = NIGHT_FOG_FRAGMENT;
+  }
+  const S = THREE.ShaderLib;
+  if (S) {
+    for (const k in S) {
+      const u = S[k] && S[k].uniforms;
+      if (u && u.fogColor) {
+        if (!u.uNightFog) u.uNightFog = { value: NIGHT_FOG_OWNER };
+        else if (u.uNightFog.value !== NIGHT_FOG_OWNER) u.uNightFog.value = NIGHT_FOG_OWNER;
+      }
+    }
+  }
+}
+installNightFogPatch();
+
 // Sun path, ambient/fog moods, the travelling storm field, real-time env cube camera.
 // R9: night-light convergence (hemi/amb/fills/NIGHT_SKY pulled down), thicker + deeper night fog
 // (FOG_NIGHT 0.00095 -> 0.00105, NIGHT_FOG (0.028,0.034,0.105)), runtime `tune` multipliers and
@@ -99,6 +214,9 @@ const SUN_PATH = [45, 110, 190, 285, 400];
 // and the 15 state keys are unchanged; at the default tune state / sun / moonDir /
 // sky.setSun(...) stay bit-identical to R9 over the 24-point dayT grid, and day/dusk stay
 // bit-identical everywhere (all R10 palette changes weight by nightF / stormF).
+// R11: night height fog / top-band fog gradient via the shared uNightFog vec4 and an
+// idempotent fog-chunk patch (see TOP_FOG_* above); tune.nightHeightFog (0..2) and
+// tune.nightTopDark (0..1) default to 0 = off -> every R10 output stays bit-identical.
 export class Environment {
   constructor(scene, sky, quality, field) {
     this.scene = scene; this.sky = sky; this.q = quality;
@@ -197,11 +315,16 @@ export class Environment {
     //                x(1+0.30w) magenta / x(1-0.40w) cyan (1 = m14 fillRatio 1.30/0.60).    default 0
     //   stormLift    0..2 scales the storm-night fog/light lift (1 = nominal: fog x1.575 and
     //                lights x1.297 at stormF 0.9274; 0 = R9 storm night).                    default 1
+    //   nightHeightFog 0..2 R11 night height fog / top-band fog gradient strength (0 = off,
+    //                R10 bit-identical; 1 = upper-air density x(1 + hf) above 110 m).        default 0
+    //   nightTopDark   0..1 R11 upper-air fog colour darkening (0 = ground fog colour;
+    //                1 = neutral dark 0.22 x luma(fogColor) at full height and strength).   default 0
     // The original five keys default to 1 = the shipped R9 night; all knobs are applied fresh
     // each frame (never accumulated), so resetting them restores the baseline bit for bit.
     this.tune = {
       nightHemi: 1, nightAmb: 1, fillScale: 1, fogScale: 1, fogColorMul: 1,
       nightKeyWarm: 0, nightFillWarm: 0, stormLift: 1,
+      nightHeightFog: 0, nightTopDark: 0,
     };
     // Latched so a nightFillWarm return to 0 restores the v4 fill colours exactly (no alloc).
     this._fillWarmOn = false;
@@ -232,13 +355,19 @@ export class Environment {
     const tnHemi = tuneOr(tune.nightHemi), tnAmb = tuneOr(tune.nightAmb);
     const tnFill = tuneOr(tune.fillScale), tnFog = tuneOr(tune.fogScale);
     const tnFogCol = tuneOr(tune.fogColorMul);
-    // R10 knobs: warm blends clamp to 0..1, stormLift clamps to 0..2 (non-finite -> defaults).
+    // R10 knobs: warm blends clamp to 0..1, stormLift clamps to 0..3 (R11 raised the ceiling from
+    // 2 so the 0.38x night exposure can be compensated; values <= 2 behave exactly as R10).
     const kwRaw = tuneOr(tune.nightKeyWarm, 0);
     const tnKeyWarm = kwRaw <= 0 ? 0 : kwRaw >= 1 ? 1 : kwRaw;
     const fwRaw = tuneOr(tune.nightFillWarm, 0);
     const tnFillWarm = fwRaw <= 0 ? 0 : fwRaw >= 1 ? 1 : fwRaw;
     const slRaw = tuneOr(tune.stormLift, 1);
-    const tnStormLift = slRaw <= 0 ? 0 : slRaw >= 2 ? 2 : slRaw;
+    const tnStormLift = slRaw <= 0 ? 0 : slRaw >= 3 ? 3 : slRaw;
+    // R11 height-fog knobs (default 0 = off): strength clamps to 0..2, darkening to 0..1.
+    const hfRaw = tuneOr(tune.nightHeightFog, 0);
+    const tnHeightFog = hfRaw <= 0 ? 0 : hfRaw >= 2 ? 2 : hfRaw;
+    const tdRaw = tuneOr(tune.nightTopDark, 0);
+    const tnTopDark = tdRaw <= 0 ? 0 : tdRaw >= 1 ? 1 : tdRaw;
     const fRaw = this.flash;
     const flash = typeof fRaw === 'number' && Number.isFinite(fRaw) ? (fRaw <= 0 ? 0 : fRaw >= 1 ? 1 : fRaw) : 0;
     // One call, one truth: the field owns its own timing and reports how much dust is at the rover.
@@ -253,6 +382,13 @@ export class Environment {
     const stormMix = here;
     // R10 storm-night gate: 0 in daylight / clear air, ->1 under a full storm at night.
     const liftW = nightF * stormMix;
+    // R11 night height fog: write the shared uNightFog vec4 (two plain number writes, zero
+    // allocation). x is gated by nightF so day and the dayT 0.74 dusk anchor (nightF = 0)
+    // never enter the height-fog branch, and damped by stormMix so a storm night keeps the
+    // median stormLift restores. y/z are the fixed world-Y ramp (m), w the colour darkening.
+    NIGHT_FOG_U.x = (tnHeightFog > 0 && nightF > 0)
+      ? tnHeightFog * nightF * (1 - TOP_FOG_STORM * stormMix) : 0;
+    NIGHT_FOG_U.w = tnTopDark;
     const street = Math.max(nightF, duskF * 0.58, stormMix * 0.7);
     if (this.streetLevel) this.streetLevel.value = street;
     if (this.streetLights) {

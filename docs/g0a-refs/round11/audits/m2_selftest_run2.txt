@@ -1,0 +1,4 @@
+── R11 megacity.js v6 selftest ──
+
+SELFTEST OK — 370 passed, 0 failed
+{"module":"megacity.js","round":11,"version":"v6","passed":370,"failed":0,"checks":370,"exports":33,"glowGroups":7,"glowTuneKeys":8,"assets":20,"festivalMounts":6,"showMounts":41,"instances":140,"anchors":107,"exit":0}

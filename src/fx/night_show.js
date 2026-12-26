@@ -1,4 +1,36 @@
-// src/fx/night_show.js — Round 10 sky-show director v2 (m5). "Rain-night Finale - Show 2.0"
+// src/fx/night_show.js — Round 11 sky-show director v3 (m5). "Rain-night Finale - Show 3.0"
+//
+// Round 11 additions (strict superset of R10 v2 — with opts.fireworks absent every call, cue,
+// uniform and material value is BIT-IDENTICAL to the R10 module, verified against
+// audits/r10_night_show_ref.js):
+//   fireworks  optional opts.fireworks (m4 fireworks.js handle). When attached the director
+//       fans its state out to fireworks.setShow(level, phase, program, pre[, showT]) exactly
+//       like the other show consumers (pre-window: setShow(0, 0, upcomingProgram, ramp);
+//       show/release: live (level, stage/4, program, 0); finish / forced cut / dispose:
+//       setShow(0, 0, p, 0)). On show frames the 5th argument is the exact show clock `tt`
+//       (m4 fireworks.js: "when a finite 5th argument is given it is used verbatim as the show
+//       clock — exact frame sync"). The director runs the per-program firework timetable
+//       NIGHT_SHOW_FIREWORKS (burst times + shell sizes mirrored from m4 FIREWORKS_SCHEDULE):
+//         at launch t = burst - rise  -> audio.showCue('firework', program, power*0.25)
+//                                        + optional fireworks.launch(slot, program, power)
+//         at burst  t                 -> audio.showCue('burst', program, power)
+//                                        + optional fireworks.burst(slot, program, power)
+//                                        + optional wetGround.setBurst(energy, x, z, program)
+//       `rise` is the per-event ascent: when fireworks.events[] is published (m4 does:
+//       {program, t, rise, x, z, ...}) the exact event rise / burst x,z are used; otherwise
+//       the nominal per-program lead. night_show does NOT call fireworks.update() — main.js
+//       calls it once per frame after nightShow.update(dt, elapsed, st). The launch/burst
+//       hooks and wetGround.setBurst are optional supersets (typeof === 'function' guards);
+//       audio cues are emitted regardless of which cue kinds the audio object advertises
+//       (unknown kinds must stay harmless no-ops, as in R10 night_audio).
+//   counts   + fireworks (0/1 attached), fwShows, fwLaunches, fwBursts, cuesFirework,
+//       cuesBurst. R10 relation cues = cuesStart + cuesPeak + cuesEnd is preserved
+//       (burst/firework cues are counted separately and never touch counts.cues).
+//   exports  + NIGHT_SHOW_FIREWORKS (frozen 3-program timetable: lead, launches[], bursts[],
+//       power[] — burst times and shell sizes identical to m4 FIREWORKS_SCHEDULE /
+//       FIREWORKS_PROGRAMS[*].bursts[*].s) and get fireworksState on the returned handle.
+//   state    still exactly the R10 7 keys { active, phase, level, t, cycle, program, pre };
+//       timing still exactly the R10 9 keys; all R10 exports keep their exact values.
 //
 // Pure JS: no imports, no DOM, no timers, no RNG — every value is a pure function of the `elapsed`
 // seconds the render loop hands in, so the same timeline always produces the same uniforms /
@@ -43,6 +75,7 @@
 //   neonLife.setShow(level, phase, program, pre)                            [neon_life.js v3/v4]
 //   showBeams.setShow(level, phase, program, pre)                           [show_beams.js] (opts.showBeams, alias opts.beams)
 //   wetGround.setShow(level, phase, program, pre)                           [wet_ground.js v2] (level is arg 1; extra args ignored by shorter callees)
+//   fireworks.setShow(level, phase, program, pre)                           [fireworks.js]     (opts.fireworks; R11)
 //       `phase` is always stage / 4 (0, 0.25, 0.5, 0.75) exactly as in R9; `program` is the third
 //       argument (0 A / 1 B / 2 C) and `pre` (4th, R10) is the 0..1 pre-show ramp — 1 − pre/3,
 //       nonzero only inside the 3 s pre-show window (0 otherwise, so setShow(level, phase, prog, 0)
@@ -164,6 +197,50 @@ export const NIGHT_SHOW_PROGRAMS = Object.freeze([
 export const NIGHT_SHOW_PROGRAM_KEYS = Object.freeze(['cyan', 'magenta', 'white']);
 export const NIGHT_SHOW_PROGRAM_IDS = Object.freeze(['A', 'B', 'C']);
 
+// ── Round 11 fireworks timetable (m5 director → m4 fireworks.js / m6 night_audio.js) ──────────
+// The burst times and shell sizes mirror m4 fireworks.js FIREWORKS_SCHEDULE / FIREWORKS_PROGRAMS
+// (burst times t and shell sizes s, re-synced with scripts/sync_m4_schedule.mjs) so every audio cue and wet-ground burst lands on
+// the exact frame a shell detonates. Per program: `lead` = nominal ascent (s) used when the
+// fireworks handle does not publish events[]; `launches[i] = bursts[i] − lead` (ms-rounded);
+// `power[i]` = shell size multiplier from m4's table (0.95..1.35; passed as the audio strength
+// and to the optional hooks). Runtime ascent: when fireworks.events[] is available the exact
+// per-event rise is used for the launch cue (m4 rockets are born burst − rise).
+export const NIGHT_SHOW_FIREWORKS = Object.freeze([
+  Object.freeze({                                   // A cyan tide
+    index: 0, id: 'A', key: 'cyan', lead: 1.1,
+    bursts: Object.freeze([1.25, 2.85, 4.45, 5.7, 8.05, 9.95, 11.75, 13.55, 15.25, 16.95,
+      18.55, 19.95, 21.2, 22.05, 22.55, 22.8, 23.6, 24.7, 25.85, 26.95]),
+    launches: Object.freeze([0.15, 1.75, 3.35, 4.6, 6.95, 8.85, 10.65, 12.45, 14.15, 15.85,
+      17.45, 18.85, 20.1, 20.95, 21.45, 21.7, 22.5, 23.6, 24.75, 25.85]),
+    power: Object.freeze([1.0, 0.95, 1.0, 1.05, 1.0, 1.05, 1.0, 1.0, 0.95, 1.0,
+      1.0, 1.25, 1.15, 1.15, 1.25, 1.15, 1.15, 1.15, 1.2, 1.3]),
+  }),
+  Object.freeze({                                   // B magenta storm
+    index: 1, id: 'B', key: 'magenta', lead: 0.8,
+    bursts: Object.freeze([0.9, 1.75, 2.6, 3.45, 4.3, 5.15, 5.8, 6.55, 7.15, 7.9,
+      8.75, 9.65, 10.55, 11.45, 12.35, 13.25, 14.15, 15.05, 15.95, 16.85,
+      17.95, 19.0, 20.05, 21.05, 22.05, 22.3, 22.65, 22.82, 23.65, 24.65,
+      25.6, 26.5, 27.15]),
+    launches: Object.freeze([0.1, 0.95, 1.8, 2.65, 3.5, 4.35, 5.0, 5.75, 6.35, 7.1,
+      7.95, 8.85, 9.75, 10.65, 11.55, 12.45, 13.35, 14.25, 15.15, 16.05,
+      17.15, 18.2, 19.25, 20.25, 21.25, 21.5, 21.85, 22.02, 22.85, 23.85,
+      24.8, 25.7, 26.35]),
+    power: Object.freeze([1.0, 0.95, 1.0, 1.0, 0.95, 1.05, 1.05, 1.0, 1.0, 1.0,
+      1.05, 1.0, 1.0, 1.0, 1.0, 1.0, 1.05, 1.05, 1.0, 1.0,
+      1.25, 1.15, 1.2, 1.15, 1.25, 1.15, 1.25, 1.15, 1.2, 1.2,
+      1.25, 1.3, 1.35]),
+  }),
+  Object.freeze({                                   // C 白热终章 — white-hot finale
+    index: 2, id: 'C', key: 'white', lead: 1.2,
+    bursts: Object.freeze([1.6, 4.0, 5.7, 8.9, 11.4, 13.8, 16.2, 18.6, 20.6, 22.45,
+      22.72, 22.84, 22.95, 24.6, 25.95, 27.0]),
+    launches: Object.freeze([0.4, 2.8, 4.5, 7.7, 10.2, 12.6, 15.0, 17.4, 19.4, 21.25,
+      21.52, 21.64, 21.75, 23.4, 24.75, 25.8]),
+    power: Object.freeze([1.0, 1.05, 1.1, 1.0, 1.05, 1.05, 1.1, 1.1, 1.15, 1.25,
+      1.25, 1.25, 1.25, 1.25, 1.3, 1.35]),
+  }),
+]);
+
 const GROUP_KEYS = ['cyan', 'magenta', 'amber', 'white', 'red'];
 const GROUP_MAT = ['neon_cyan', 'neon_magenta', 'neon_amber', 'neon_white', 'neon_red'];
 const N_PROGRAMS = 3;
@@ -215,6 +292,35 @@ for (let pi = 0; pi < N_PROGRAMS; pi++) {
 const PULSE_AMP = new Float64Array(20);
 for (let p = 0; p < 4; p++) {
   for (let g = 0; g < 5; g++) PULSE_AMP[p * 5 + g] = NIGHT_SHOW_GAINS[GROUP_KEYS[g]][p];
+}
+
+// ── R11 flat firework timetable (advanceFireworks() reads scalars only) ───────────────────────
+// launches / bursts / power are concatenated in program order; FW_LOFF / FW_BOFF = program base.
+const FW_LEAD = new Float64Array(N_PROGRAMS);
+const FW_N = new Int32Array(N_PROGRAMS);
+const FW_LOFF = new Int32Array(N_PROGRAMS);
+const FW_BOFF = new Int32Array(N_PROGRAMS);
+let FW_TOTAL = 0;
+for (let pi = 0; pi < N_PROGRAMS; pi++) FW_TOTAL += NIGHT_SHOW_FIREWORKS[pi].bursts.length;
+const FW_LAUNCH = new Float64Array(FW_TOTAL);
+const FW_BURST = new Float64Array(FW_TOTAL);
+const FW_POWER = new Float64Array(FW_TOTAL);
+{
+  let o = 0;
+  for (let pi = 0; pi < N_PROGRAMS; pi++) {
+    const F = NIGHT_SHOW_FIREWORKS[pi];
+    const n = F.bursts.length;
+    FW_LEAD[pi] = F.lead;
+    FW_N[pi] = n;
+    FW_LOFF[pi] = o;
+    FW_BOFF[pi] = o;
+    for (let i = 0; i < n; i++) {
+      FW_LAUNCH[o + i] = F.launches[i];
+      FW_BURST[o + i] = F.bursts[i];
+      FW_POWER[o + i] = F.power[i];
+    }
+    o += n;
+  }
 }
 
 function smooth01(e0, e1, x) {
@@ -275,6 +381,51 @@ export function createNightShow(opts = {}) {
   const wetGround = opts.wetGround || null;
   const audio = opts.audio || null;
   const env = opts.env || null;
+  const fireworks = opts.fireworks || null;      // R11: optional m4 fireworks.js handle
+
+  // ── optional introspection of fireworks.events[] ({program, t, rise, x, z, ...} — m4 publishes
+  // it): the exact per-event rocket rise (launch = burst − rise) and burst world x,z for the
+  // launch cue and the optional wetGround.setBurst() anchor. Falls back to the nominal lead and
+  // no anchor when events[] is absent / does not match the timetable. Init-only allocation.
+  let fwRise = null, fwAx = null, fwAz = null;
+  if (fireworks && Array.isArray(fireworks.events)) {
+    const evs = fireworks.events;
+    let have = false;
+    for (let k = 0; k < evs.length; k++) {
+      const ev = evs[k];
+      if (!ev || typeof ev !== 'object') continue;
+      const ep = ev.program;
+      if (typeof ep !== 'number' || !(ep >= 0 && ep < N_PROGRAMS) || ep !== Math.floor(ep)) continue;
+      const et = ev.t;
+      if (typeof et !== 'number' || !Number.isFinite(et)) continue;
+      const bo = FW_BOFF[ep];
+      const n = FW_N[ep];
+      for (let i = 0; i < n; i++) {
+        if (Math.abs(FW_BURST[bo + i] - et) > 1e-6) continue;
+        if (!have) {
+          fwRise = new Float64Array(FW_TOTAL);
+          fwAx = new Float64Array(FW_TOTAL);
+          fwAz = new Float64Array(FW_TOTAL);
+          for (let q = 0; q < N_PROGRAMS; q++) {
+            for (let j = 0; j < FW_N[q]; j++) {
+              fwRise[FW_BOFF[q] + j] = FW_LEAD[q];
+              fwAx[FW_BOFF[q] + j] = NaN;
+              fwAz[FW_BOFF[q] + j] = NaN;
+            }
+          }
+          have = true;
+        }
+        if (typeof ev.rise === 'number' && Number.isFinite(ev.rise) && ev.rise > 0) fwRise[bo + i] = ev.rise;
+        if (typeof ev.x === 'number' && Number.isFinite(ev.x)
+            && typeof ev.z === 'number' && Number.isFinite(ev.z)) {
+          fwAx[bo + i] = ev.x;
+          fwAz[bo + i] = ev.z;
+        }
+        break;
+      }
+    }
+    if (!have) { fwRise = null; fwAx = null; fwAz = null; }
+  }
 
   // ── collect neon palette materials: megacity.materialGroups (v3) + megacity.materials (by name) ──
   const groups = [[], [], [], [], []];     // material objects per palette group
@@ -396,6 +547,9 @@ export function createNightShow(opts = {}) {
     // ── R10 additions (all finite numbers, fixed key set) ──
     program: 0, pre: 0, cuesPre: 0, preWindows: 0,
     programA: 0, programB: 0, programC: 0,
+    // ── R11 additions (all finite numbers, fixed key set) ──
+    fireworks: fireworks ? 1 : 0, fwShows: 0, fwLaunches: 0, fwBursts: 0,
+    cuesFirework: 0, cuesBurst: 0,
   };
 
   let enabled = true;
@@ -420,6 +574,8 @@ export function createNightShow(opts = {}) {
   let program = 0;            // state.program: active → activeProgram; pre → upcoming; else cycle
   let pre = 0;                // state.pre: s countdown inside the 3 s pre-show window (0 outside)
   let prevPre = 0;            // previous frame's pre (edge detect for the 'pre' cue / window count)
+  let fwLi = 0;               // R11: index of the next launch event in the running show's table
+  let fwBi = 0;               // R11: index of the next burst event in the running show's table
   const cutGain = new Float64Array(5);
   const gainNow = new Float64Array(5);   // gains written by the current frame (for the cut snapshot)
 
@@ -438,6 +594,76 @@ export function createNightShow(opts = {}) {
     if (audio && typeof audio.showCue === 'function') {
       try { audio.showCue('pre', prog); } catch (e) { /* optional */ }
     }
+  }
+
+  // R11 firework cues: 'firework' at shell launch (ascent), 'burst' at detonation. Counted in
+  // cuesFirework / cuesBurst (never in counts.cues — the R10 relation cues = start+peak+end holds).
+  // Optional fireworks.launch / fireworks.burst hooks are called only when they are functions.
+  function fireworkLaunch(slot, pi, power) {
+    counts.cuesFirework++;
+    counts.fwLaunches++;
+    if (audio && typeof audio.showCue === 'function') {
+      // 'firework' = ascent / launch cue, a quiet pop: night_audio v3 takes an optional 3rd arg
+      // strength (0.05..1.5, default 1) so the launch cue is ~0.25x the detonation shell; R10
+      // audio ignores the extra arg and returns false for the unknown kind (harmless no-op).
+      try { audio.showCue('firework', pi, power * 0.25); } catch (e) { /* optional */ }
+    }
+    if (fireworks && typeof fireworks.launch === 'function') {
+      try { fireworks.launch(slot, pi, power); } catch (e) { /* optional */ }
+    }
+  }
+
+  function fireworkBurst(slot, pi, power) {
+    counts.cuesBurst++;
+    counts.fwBursts++;
+    if (audio && typeof audio.showCue === 'function') {
+      // 'burst' = detonation cue; strength = shell power (0.95..1.35), the primary m6 cue kind.
+      try { audio.showCue('burst', pi, power); } catch (e) { /* optional */ }
+    }
+    if (fireworks && typeof fireworks.burst === 'function') {
+      try { fireworks.burst(slot, pi, power); } catch (e) { /* optional */ }
+    }
+    // Optional m9 wet_ground v3 burst reflection: energy from shell size, world anchor from the
+    // fireworks event when published, tint = active program. R10 wet_ground has no setBurst.
+    if (wetGround && typeof wetGround.setBurst === 'function') {
+      let en = power * 0.75;
+      if (en > 1) en = 1;
+      const idx = FW_BOFF[pi] + slot;
+      try {
+        if (fwAx) wetGround.setBurst(en, fwAx[idx], fwAz[idx], pi);
+        else wetGround.setBurst(en, undefined, undefined, pi);
+      } catch (e) { /* optional */ }
+    }
+  }
+
+  // Emit every scheduled launch / burst event whose show-local time is ≤ tt (chronological merge;
+  // launch wins an exact tie). Runs once per applyShow() frame — zero allocation, O(1) at rest.
+  function advanceFireworks(tt) {
+    if (!fireworks) return;
+    const pi = activeProgram;
+    const bo = FW_BOFF[pi];
+    const lo = FW_LOFF[pi];
+    const n = FW_N[pi];
+    while (fwLi < n || fwBi < n) {
+      const tl = fwLi < n ? (fwRise ? FW_BURST[lo + fwLi] - fwRise[lo + fwLi] : FW_LAUNCH[lo + fwLi]) : 1e9;
+      const tb = fwBi < n ? FW_BURST[bo + fwBi] : 1e9;
+      if (tl <= tb) {
+        if (tl > tt) break;
+        fireworkLaunch(fwLi, pi, FW_POWER[lo + fwLi]);
+        fwLi++;
+      } else {
+        if (tb > tt) break;
+        fireworkBurst(fwBi, pi, FW_POWER[bo + fwBi]);
+        fwBi++;
+      }
+    }
+  }
+
+  // Arm the timetable for the next show (called at every show start: scheduled, pending, trigger()).
+  function armFireworksShow() {
+    fwLi = 0;
+    fwBi = 0;
+    if (fireworks) counts.fwShows++;
   }
 
   function driveHolo(levelV, phaseV, progV, preV, on) {
@@ -467,13 +693,24 @@ export function createNightShow(opts = {}) {
     }
   }
 
+  // m4 fireworks.js setShow(level, phase, program, pre[, showT]): the 5th argument is the exact
+  // show clock — passed on show frames only (pre-window / release / finish call the 4-arg form).
+  function driveFireworks(levelV, phaseV, progV, preV, showT) {
+    if (!fireworks || typeof fireworks.setShow !== 'function') return;
+    try {
+      if (typeof showT === 'number' && Number.isFinite(showT)) fireworks.setShow(levelV, phaseV, progV, preV, showT);
+      else fireworks.setShow(levelV, phaseV, progV, preV);
+    } catch (e) { /* optional */ }
+  }
+
   // Every show consumer gets (level, phase, program, pre): level 0 / phase 0 is the "show finished"
   // call; pre is the 0..1 pre-show ramp (nonzero only in the 3 s pre-show window).
-  function driveAll(levelV, phaseV, progV, preV, on) {
+  function driveAll(levelV, phaseV, progV, preV, on, showT) {
     driveHolo(levelV, phaseV, progV, preV, on);
     driveLife(levelV, phaseV, progV, preV);
     driveBeams(levelV, phaseV, progV, preV);
     driveWet(levelV, phaseV, progV, preV);
+    driveFireworks(levelV, phaseV, progV, preV, showT);
   }
 
   function restoreMaterials() {
@@ -609,7 +846,7 @@ export function createNightShow(opts = {}) {
     if (!skyShowU && sky && sky.mat && sky.mat.uniforms && sky.mat.uniforms.uShow) skyShowU = sky.mat.uniforms.uShow;
     if (skyShowU) skyShowU.value = lvl;
     const phOut = p * 0.25;                       // normalized stage position (0, .25, .5, .75)
-    driveAll(lvl, phOut, pi, 0, true);
+    driveAll(lvl, phOut, pi, 0, true, tt);        // tt = exact show clock for fireworks.setShow
     writeEnv(lvl, pi, 0, phOut);
 
     phase = p;
@@ -620,6 +857,9 @@ export function createNightShow(opts = {}) {
     counts.phase = p;
     counts.level = lvl;
     counts.program = pi;
+
+    // ── 4. R11 fireworks timetable: chronological 'firework' (launch) / 'burst' cues + hooks ───
+    advanceFireworks(tt);
   }
 
   function update(dt, elapsed, state) {
@@ -705,6 +945,7 @@ export function createNightShow(opts = {}) {
         counts.shows++; counts.triggered++;
         if (prog === 0) counts.programA++; else if (prog === 1) counts.programB++; else counts.programC++;
         counts.active = 1; counts.phase = 0;
+        armFireworksShow();
         fireCue('start', prog);
         applyShow(0);
         return;
@@ -717,6 +958,7 @@ export function createNightShow(opts = {}) {
         peakCued = false;
         counts.shows++; counts.scheduled++;
         if (prog === 0) counts.programA++; else if (prog === 1) counts.programB++; else counts.programC++;
+        armFireworksShow();
         fireCue('start', prog);
         applyShow(tSched);
         return;
@@ -741,6 +983,7 @@ export function createNightShow(opts = {}) {
       counts.shows++; counts.triggered++;
       if (prog === 0) counts.programA++; else if (prog === 1) counts.programB++; else counts.programC++;
       counts.active = 1; counts.phase = 0;
+      armFireworksShow();
       fireCue('start', prog);
       return true;
     }
@@ -781,6 +1024,21 @@ export function createNightShow(opts = {}) {
     update, trigger, setEnabled, dispose, groups,
     get state() { return { active, phase, level, t, cycle, program, pre }; },
     get programKey() { return NIGHT_SHOW_PROGRAM_KEYS[program]; },
+    get fireworksState() {
+      const pi = active ? activeProgram : program;
+      const n = FW_N[pi];
+      return {
+        attached: fireworks ? 1 : 0,
+        active: active ? 1 : 0,
+        program: pi,
+        table: n,
+        launches: fwLi,
+        bursts: fwBi,
+        nextLaunch: fwLi < n ? (fwRise ? FW_BURST[FW_LOFF[pi] + fwLi] - fwRise[FW_LOFF[pi] + fwLi]
+          : FW_LAUNCH[FW_LOFF[pi] + fwLi]) : -1,
+        nextBurst: fwBi < n ? FW_BURST[FW_BOFF[pi] + fwBi] : -1,
+      };
+    },
     counts,
     timing: Object.freeze({
       period, duration, startAt, nightMin,

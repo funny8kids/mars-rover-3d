@@ -1,0 +1,25 @@
+program view: maxQuads@t (at23 for main views)
+A start: max 83 @ 23s | t23 83
+A hub: max 53 @ 23s | t23 53
+A site_n: max 44 @ 20s
+A site_s: max 53 @ 23s | t23 53
+A site_e: max 50 @ 25.5s | t23 40
+A site_w: max 83 @ 23s | t23 83
+A chase_start: max 83 @ 23s
+A chase_hub: max 53 @ 23s
+B start: max 95 @ 8s | t23 95
+B hub: max 54 @ 23s | t23 54
+B site_n: max 43 @ 20s
+B site_s: max 54 @ 23s | t23 54
+B site_e: max 50 @ 17s | t23 44
+B site_w: max 95 @ 23s | t23 95
+B chase_start: max 95 @ 8s
+B chase_hub: max 54 @ 23s
+C start: max 49 @ 23s | t23 49
+C hub: max 84 @ 23s | t23 84
+C site_n: max 36 @ 13s
+C site_s: max 84 @ 23s | t23 84
+C site_e: max 35 @ 20s | t23 31
+C site_w: max 46 @ 23s | t23 46
+C chase_start: max 49 @ 23s
+C chase_hub: max 84 @ 23s

@@ -1,0 +1,81 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/out/mega_festival_kit.glb",
+ "exists": true,
+ "bytes": 464816,
+ "nodes": [
+  {
+   "name": "mortar_pod",
+   "found": true,
+   "tris": 2552,
+   "meshes": 8,
+   "bboxMin": [
+    -4.91,
+    -0.85,
+    -4.56
+   ],
+   "bboxMax": [
+    4.91,
+    7.19,
+    4.9
+   ],
+   "size": [
+    9.82,
+    8.04,
+    9.46
+   ]
+  },
+  {
+   "name": "lantern_rig",
+   "found": true,
+   "tris": 3076,
+   "meshes": 8,
+   "bboxMin": [
+    -6.39,
+    -1.2,
+    -2.38
+   ],
+   "bboxMax": [
+    6.39,
+    13.85,
+    2.48
+   ],
+   "size": [
+    12.79,
+    15.05,
+    4.86
+   ]
+  },
+  {
+   "name": "stage_sign",
+   "found": true,
+   "tris": 2112,
+   "meshes": 8,
+   "bboxMin": [
+    -6.88,
+    -1.1,
+    -1.77
+   ],
+   "bboxMax": [
+    6.88,
+    10.15,
+    4.45
+   ],
+   "size": [
+    13.75,
+    11.25,
+    6.22
+   ]
+  }
+ ],
+ "totalTris": 7740,
+ "materials": [
+  "mega_dark",
+  "mega_hull",
+  "mega_steel",
+  "mega_trim",
+  "neon_amber",
+  "neon_cyan",
+  "neon_magenta",
+  "neon_white"
+ ]
+}

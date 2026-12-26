@@ -1,0 +1,224 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/out/mega_festival_kit.glb",
+ "bytes": 477120,
+ "kb": 465.9,
+ "extensionsUsed": [
+  "KHR_materials_emissive_strength"
+ ],
+ "images": 0,
+ "textures": 0,
+ "materials": [
+  {
+   "name": "mega_dark",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_steel",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_hull",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "mega_trim",
+   "emissiveStrength": null,
+   "has_emissive": false
+  },
+  {
+   "name": "neon_cyan",
+   "emissiveStrength": 5,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_magenta",
+   "emissiveStrength": 5,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_amber",
+   "emissiveStrength": 4.5,
+   "has_emissive": true
+  },
+  {
+   "name": "neon_white",
+   "emissiveStrength": 4,
+   "has_emissive": true
+  }
+ ],
+ "nodes": {
+  "lantern_rig": {
+   "tris": 3076,
+   "verts_gltf": 4718,
+   "primitives": 8,
+   "materials": {
+    "mega_dark": 770,
+    "mega_steel": 444,
+    "mega_hull": 264,
+    "mega_trim": 498,
+    "neon_cyan": 80,
+    "neon_magenta": 56,
+    "neon_amber": 940,
+    "neon_white": 24
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -6.395,
+     -1.2,
+     -2.375
+    ],
+    "max": [
+     6.395,
+     13.852,
+     2.48
+    ]
+   },
+   "size_xyz": [
+    12.79,
+    15.052,
+    4.855
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    19.21500015258789,
+    0,
+    0
+   ]
+  },
+  "mortar_pod": {
+   "tris": 2768,
+   "verts_gltf": 4044,
+   "primitives": 8,
+   "materials": {
+    "mega_dark": 446,
+    "mega_steel": 348,
+    "mega_hull": 568,
+    "mega_trim": 774,
+    "neon_cyan": 156,
+    "neon_magenta": 120,
+    "neon_amber": 116,
+    "neon_white": 240
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -4.91,
+     -0.85,
+     -4.56
+    ],
+    "max": [
+     4.91,
+     7.285,
+     4.9
+    ]
+   },
+   "size_xyz": [
+    9.82,
+    8.135,
+    9.46
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    4.909999847412109,
+    0,
+    0
+   ]
+  },
+  "stage_sign": {
+   "tris": 2112,
+   "verts_gltf": 4016,
+   "primitives": 8,
+   "materials": {
+    "mega_dark": 310,
+    "mega_steel": 352,
+    "mega_hull": 88,
+    "mega_trim": 406,
+    "neon_cyan": 220,
+    "neon_magenta": 172,
+    "neon_amber": 352,
+    "neon_white": 212
+   },
+   "local_bbox_gltf": {
+    "min": [
+     -6.875,
+     -1.1,
+     -1.775
+    ],
+    "max": [
+     6.875,
+     10.15,
+     4.45
+    ]
+   },
+   "size_xyz": [
+    13.75,
+    11.25,
+    6.225
+   ],
+   "boundary_edges": 0,
+   "closed": true,
+   "node_translation": [
+    35.48500061035156,
+    0,
+    0
+   ]
+  }
+ },
+ "checks": {
+  "palette_ok": true,
+  "mats_le_8": true,
+  "neon_strength_ok": true,
+  "bad_materials": [],
+  "bad_neon": [],
+  "required_nodes": true,
+  "all_closed": true,
+  "tris_le_8000": true,
+  "verts_le_30000": true,
+  "kb_le_3072": true,
+  "no_textures": true,
+  "per_node_caps": {
+   "mortar_pod": true,
+   "lantern_rig": true,
+   "stage_sign": true
+  },
+  "x_centered_all": true,
+  "z_centered_mortar_lantern": true,
+  "embed_in_range": true,
+  "mortar_pod_size": true,
+  "lantern_rig_size": true,
+  "stage_sign_size": true,
+  "all_eight_palette_used": true,
+  "each_node_multi_material": true,
+  "sheet_forecast_ok": true,
+  "anchors_muzzles_12": true,
+  "anchors_lanterns_12": true,
+  "anchors_swags_4": true,
+  "anchors_marquee_34": true,
+  "anchors_crest_7": true,
+  "anchors_inside_bbox": true,
+  "anchors_recommended_present": true,
+  "anchors_launch_points": true
+ },
+ "total_tris": 7956,
+ "total_verts_gltf": 12778,
+ "node_names": [
+  "lantern_rig",
+  "mortar_pod",
+  "stage_sign"
+ ],
+ "per_primitive_open_materials": {
+  "mega_dark": 1526,
+  "mega_steel": 1144,
+  "mega_hull": 920,
+  "mega_trim": 1678,
+  "neon_amber": 940,
+  "neon_cyan": 156,
+  "neon_magenta": 120
+ },
+ "sheet_materials_missing": [],
+ "all_checks_ok": true
+}

@@ -1,0 +1,16 @@
+{
+ "ruler": "scripts/stats_core.js vs m13 stats10.py on r10f_start/r10f_site_n PNG (1280x720)",
+ "images": {
+  "start": {
+   "name": "start",
+   "ok": true,
+   "worstAbsDiff": 0.0005
+  },
+  "site_n": {
+   "name": "site_n",
+   "ok": true,
+   "worstAbsDiff": 0.0004
+  }
+ },
+ "ok": true
+}

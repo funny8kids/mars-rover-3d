@@ -2,6 +2,12 @@ import * as THREE from 'three';
 
 // Round 8 "Sky Vault" — sky holograms. Round 9 v2 adds the night-show layer.
 // Round 10 v3 adds two low-altitude, photo/chase-visible bodies + program-switching show batches.
+// Round 11 v4 adds the opt-in `enhance` layer (tune.enhance / opts.enhance, default 0 = R10
+// bit-exact): large, readable per-program emblems on the two low-altitude bodies (10/8/6 wave
+// crests / storm bolts / solar crowns on lowring, 12/8/6 on band) plus matching programme seals
+// on the four high bodies, and a modest low-body contrast lift.  With uEnhance=0 every v4
+// fragment block is skipped and the R10 shader math runs unchanged; same 6 draws / 1,954 tris,
+// same 4+2 anchors.  New uniform uEnhance (0..2); new frozen export SKY_HOLO_MOTIFS.
 //
 // v3 (Round 10) is a strict contract superset of v2: the R8 four holograms keep their anchors,
 // geometry, shaders and the 11 v2 uniforms bit-for-bit (baseline uShow=0 is unchanged), and the
@@ -101,6 +107,14 @@ export const SKY_HOLO_PROGRAMS = Object.freeze([
   Object.freeze({ key: 'C', name: 'white-hot', program: 2 }),
 ]);
 
+// v4 program emblems (uEnhance > 0): counts + half-width (fraction of a sector) match the GLSL
+// constants in LOWRING_FS / BAND_FS, so the CPU audit and the shader cannot drift apart.
+export const SKY_HOLO_MOTIFS = Object.freeze([
+  Object.freeze({ key: 'A', program: 0, name: 'tide-crest', lowring: Object.freeze({ count: 24, halfWidth: 0.300, motif: 'wave' }), band: Object.freeze({ count: 24, halfWidth: 0.300, motif: 'wave' }) }),
+  Object.freeze({ key: 'B', program: 1, name: 'storm-bolt', lowring: Object.freeze({ count: 20, halfWidth: 0.250, motif: 'bolt' }), band: Object.freeze({ count: 20, halfWidth: 0.250, motif: 'bolt' }) }),
+  Object.freeze({ key: 'C', program: 2, name: 'solar-crown', lowring: Object.freeze({ count: 16, halfWidth: 0.200, motif: 'crown' }), band: Object.freeze({ count: 16, halfWidth: 0.200, motif: 'crown' }) }),
+]);
+
 // The banner faces the pit centre: three.js rotation.y so local +Z points at (0, 0) from (x, z)
 // — the same faceCentre() convention megacity.js uses.
 function faceCentre(x, z) { return Math.atan2(-x, -z); }
@@ -141,6 +155,7 @@ uniform float uShow;    // 0..1 night-show level (setShow): brightness x(1+0.6*u
 uniform float uShowT;   // show-accelerated clock: d/dt = 1 + 1.8*uShow (== uTime while show is off)
 uniform float uShowPh;  // 0..1 show phase => pattern batch / sweep offsets (0 at baseline)
 uniform float uShowProg; // 0..2 show program: 0 = A cyan tide, 1 = B magenta storm, 2 = C white-hot
+uniform float uEnhance;  // v4: 0 = R10 bit-exact; 1..2 = large programme emblems + low-body lift
 varying vec3 vLocal;
 varying vec3 vWorld;
 varying float vDist;
@@ -153,6 +168,11 @@ float h21(vec2 p) {
 }
 // Distance d to a line axis, half width hw (metres), pixel footprint px (metres/pixel).
 float aaLine(float d, float hw, float px) {
+  float w = max(hw, px * 0.72);
+  return 1.0 - smoothstep(w - px, w + px, d);
+}
+// v4 motif band AA, in motif-local units (same footprint convention as aaLine).
+float aaBand(float d, float hw, float px) {
   float w = max(hw, px * 0.72);
   return 1.0 - smoothstep(w - px, w + px, d);
 }
@@ -252,6 +272,23 @@ void main() {
   float dwv = (r - waveR) / 5.5;
   float showWave = exp(-dwv * dwv) * (1.0 - wr);
   col += mix(white, showProgMain(), 0.55 * uShow) * showWave * uShow * 1.1;
+
+  // v4 programme seals (uEnhance > 0, show only; skipped at uEnhance=0 => R10 exact)
+  if (uEnhance > 0.001) {
+    float eS = uEnhance * uShow;
+    vec3 pMain = showProgMain();
+    vec3 pAcc = showProgAccent();
+    float pb = step(0.5, uShowProg) * (1.0 - step(1.5, uShowProg));
+    float pc = step(1.5, uShowProg);
+    float nSeal = 3.0 + pb + 2.0 * pc;                    // 3 / 4 / 6
+    float sa = (a - uShowT * 0.05 + 3.14159265) / 6.2831853 * nSeal;
+    float sf = fract(sa) - 0.5;
+    float spoke = aaLine(abs(sf) * 6.2831853 * r / nSeal, 2.4, px);
+    float sealBand = smoothstep(156.0, 164.0, r) * (1.0 - smoothstep(190.0, 198.0, r));
+    float ringSeal = aaLine(abs(r - 177.0) - 14.0, 2.2, px);
+    col += pMain * (spoke * 0.95 + ringSeal * 0.75) * sealBand * eS * 1.05;
+    col += pAcc * aaLine(abs(r - 177.0), 1.5, px) * sealBand * (1.0 - smoothstep(0.12, 0.30, abs(sf))) * eS * 0.85;
+  }
 
   // time-quantised glitch sector + breathing flicker
   float glq = floor(uTime * 2.1);
@@ -364,6 +401,23 @@ void main() {
   // vertical scan sweep
   float sweep = exp(-pow((fract(uShowT * 0.09) * 2.8 - 1.4 - n.y) * 5.5, 2.0));
   col += cyan * sweep * (latLine + lonLine) * 0.75 * face;
+
+  // v4 programme crown: three large orbiting node seals + inclined white-hot band (show only)
+  if (uEnhance > 0.001) {
+    float eS = uEnhance * uShow;
+    vec3 pMain = showProgMain();
+    vec3 pAcc = showProgAccent();
+    vec3 kr = normalize(vec3(0.0, 0.88, 0.48));
+    float bandCrown = aaLine(abs(dot(n, kr)) * 130.0, 2.0, px);
+    col += mix(pAcc, white, 0.35) * bandCrown * eS * 1.20 * face;
+    float ang0 = uShowT * 0.42 + uShowProg * 1.0471976;
+    vec3 d1 = normalize(vec3(cos(ang0) * 0.82, 0.56, sin(ang0) * 0.82));
+    vec3 d2 = normalize(vec3(cos(ang0 + 2.0943951) * 0.82, -0.34, sin(ang0 + 2.0943951) * 0.82));
+    vec3 d3 = normalize(vec3(cos(ang0 + 4.1887902) * 0.82, 0.56, sin(ang0 + 4.1887902) * 0.82));
+    float seal = nodeGlow(n, d1, 15.0) + nodeGlow(n, d2, 14.0) + nodeGlow(n, d3, 13.0);
+    col += pMain * seal * eS * 2.15 * face;
+    col += pAcc * pow(min(seal, 1.0), 4.0) * eS * 1.35 * face;
+  }
 
   float fl = (0.88 + 0.12 * sin(uTime * 2.1) * sin(uTime * 0.57 + 2.2)) * (1.0 - 0.25 * uStorm);
   col *= mix(vec3(1.0), vec3(1.12, 0.80, 0.86), duskTint(uDusk, uNight));
@@ -481,6 +535,23 @@ void main() {
   // footer line
   col += cyan * aaLine(abs(y + 181.4), 0.6, px) * (1.0 - smoothstep(70.0, 72.0, abs(x))) * 1.0;
 
+  // v4 programme wheel: large ring + 3/4/6 spokes on the upper board (show only)
+  if (uEnhance > 0.001) {
+    float eS = uEnhance * uShow;
+    vec3 pMain = showProgMain();
+    vec3 pAcc = showProgAccent();
+    float pb = step(0.5, uShowProg) * (1.0 - step(1.5, uShowProg));
+    float pc = step(1.5, uShowProg);
+    float nSp = 3.0 + pb + 3.0 * pc;                      // 3 / 4 / 6
+    vec2 ec = vec2(x, y - 44.0);
+    float er = length(ec);
+    float ea = atan(ec.y, ec.x) + uShowT * 0.16;
+    float sp = aaLine(abs(fract(ea * nSp / 6.2831853 + 0.5) - 0.5) * 6.2831853 * er / nSp, 1.7, px);
+    col += pMain * aaLine(abs(er - 44.0), 2.4, px) * eS * 1.15;
+    col += pMain * sp * smoothstep(14.0, 18.0, er) * (1.0 - smoothstep(42.0, 46.0, er)) * eS * 0.95;
+    col += pAcc * aaLine(abs(er - 14.0), 2.0, px) * eS * 0.85;
+  }
+
   // glitch band mix + flicker + signal dropout
   float nz = step(0.55, h21(vec2(floor(x * 0.8), floor(y * 1.1) + gq)));
   col = mix(col, col * 0.30 + white * (0.35 + 0.45 * nz), band * 0.75);
@@ -581,6 +652,21 @@ void main() {
   // show-only second pulse wave, white and faster (0 at baseline)
   float pulse2 = pow(max(0.0, sin((r - uShowT * 24.0) * 0.24)), 16.0);
   col += mix(white, showProgAccent(), 0.5 * uShow) * pulse2 * 0.40 * uShow * (1.0 - smoothstep(90.0, 96.0, r));
+
+  // v4 programme spokes + seal rings inside the hexagram (show only)
+  if (uEnhance > 0.001) {
+    float eS = uEnhance * uShow;
+    vec3 pMain = showProgMain();
+    vec3 pAcc = showProgAccent();
+    float pb = step(0.5, uShowProg) * (1.0 - step(1.5, uShowProg));
+    float pc = step(1.5, uShowProg);
+    float nSp = 3.0 + pb + 3.0 * pc;                      // 3 / 4 / 6
+    float ea = atan(vLocal.z, vLocal.x) + uShowT * 0.16;
+    float sp = aaLine(abs(fract(ea * nSp / 6.2831853 + 0.5) - 0.5) * 6.2831853 * r / nSp, 1.1, px);
+    col += pMain * sp * smoothstep(8.0, 12.0, r) * (1.0 - smoothstep(52.0, 56.0, r)) * eS * 1.10;
+    col += pAcc * aaLine(abs(r - 50.0), 1.6, px) * eS * 1.15;
+    col += pAcc * aaLine(abs(r - 16.0), 1.4, px) * eS * 0.85;
+  }
 
   // glitch sector + flicker
   float glq = floor(uTime * 1.9);
@@ -684,6 +770,53 @@ void main() {
   float dwv2 = (r - waveR2) / 5.0;
   col += white * exp(-dwv2 * dwv2) * (1.0 - wr2) * uShow * pC * 0.95;
 
+  // ── v4 (tune.enhance / uEnhance): large readable programme emblems on the low ring ──────
+  // uEnhance=0 skips this block entirely, so the R10 fragment math is byte-for-byte unchanged.
+  if (uEnhance > 0.001) {
+    col *= 1.0 - 0.12 * clamp(uEnhance, 0.0, 1.0) * (1.0 - clamp(uShow, 0.0, 1.0));
+    float eGain = uEnhance * (0.25 + 0.75 * uShow);
+    vec3 pMain = showProgMain();
+    vec3 pAcc = showProgAccent();
+    float eB = step(0.5, uShowProg) * (1.0 - step(1.5, uShowProg));
+    float eC = step(1.5, uShowProg);
+    float eA = 1.0 - eB - eC;
+    // 24 (A) / 20 (B) / 16 (C) emblems around the ring, each ~9 deg wide (~135 px at the pit);
+    // constants mirror SKY_HOLO_MOTIFS: nMot = 24 - 4*B - 8*C, hwF = 0.300 - 0.050*B - 0.100*C.
+    float nMot = 24.0 - 4.0 * eB - 8.0 * eC;
+    float hwF = 0.300 - 0.050 * eB - 0.100 * eC;
+    float ma = (a - uShowT * 0.032 + 3.14159265) / 6.2831853 * nMot;
+    float mi = floor(ma);
+    float mf = fract(ma) - 0.5;
+    float mu = mf / hwF;                              // -1..1 across one emblem
+    float mv = (r - 900.0) / 56.0;                    // -1..1 across the ring band
+    float mPanel = 1.0 - smoothstep(hwF * 0.86, hwF, abs(mf));
+    float arcW = hwF * (6.2831853 / nMot) * r;
+    float pux = px / max(arcW, 1.0);
+    float pvy = px / 56.0;
+    float pe = max(pux, pvy);
+    float mClamp = mPanel * step(846.0, r) * step(r, 956.0);
+    // A: three flowing tide crests.
+    float wave = 0.36 * sin(mu * 8.5 + 0.6);
+    float crest = aaBand(abs(mv - wave), 0.17, pe * 2.4)
+                + aaBand(abs(mv - wave * 0.55 + 0.46), 0.10, pe * 2.0) * 0.75
+                + aaBand(abs(mv - wave * 0.55 - 0.44), 0.075, pe * 1.8) * 0.55;
+    // B: double storm bolt (zigzag through the band).
+    float zig = (abs(fract(mu * 1.9 + 0.30) - 0.5) * 2.0 - 0.5) * 1.25;
+    float bolt = aaBand(abs(mv - zig), 0.17, pe * 2.6)
+               + aaBand(abs(mv + zig * 0.72 - 0.10), 0.085, pe * 2.1) * 0.65;
+    // C: solar crown — diamond seal + solid core + radial rays.
+    float dia = abs(mu) * 0.78 + abs(mv) * 0.95;
+    float crown = aaBand(abs(dia - 0.62), 0.13, pe * 2.4)
+                + (1.0 - smoothstep(0.22, 0.34, dia)) * 0.75
+                + aaBand(abs(mu), 0.13, pe * 2.2) * smoothstep(0.48, 0.58, abs(mv)) * step(abs(mv), 0.94) * 0.85;
+    float emblem = (crest * eA + bolt * eB + crown * eC) * mClamp;
+    vec3 embCol = mix(pMain, pAcc, 0.25 + 0.20 * sin(mi * 1.9 + uShowT * 0.7));
+    col += embCol * emblem * eGain * 0.78;
+    // framed double rim on each emblem (segmented, so it never becomes a continuous hbar).
+    float rim = (aaLine(abs(r - 953.0), 2.2, px) + aaLine(abs(r - 847.0), 1.8, px)) * mPanel;
+    col += mix(pAcc, white, 0.25) * rim * eGain * 0.48;
+  }
+
   // time-quantised glitch sector + breathing flicker (same convention as halo)
   float glq = floor(uTime * 2.1);
   float glitch = step(h21(vec2(glq, 41.0)), 0.05 + 0.22 * uStorm);
@@ -770,6 +903,53 @@ void main() {
   float ign = pow(0.5 + 0.5 * cos(a * 2.0 - uShowT * 0.9 + uShowPh * 6.2831853), 8.0);
   col += showProgMain() * ign * colMask * (0.30 + 0.70 * (1.0 - h)) * uShow * 1.10;
 
+  // ── v4 (tune.enhance / uEnhance): big readable programme emblems on the horizon curtain ──
+  if (uEnhance > 0.001) {
+    col *= 1.0 - 0.12 * clamp(uEnhance, 0.0, 1.0) * (1.0 - clamp(uShow, 0.0, 1.0));
+    float eGain = uEnhance * (0.25 + 0.75 * uShow);
+    vec3 pMain = showProgMain();
+    vec3 pAcc = showProgAccent();
+    float eB = step(0.5, uShowProg) * (1.0 - step(1.5, uShowProg));
+    float eC = step(1.5, uShowProg);
+    float eA = 1.0 - eB - eC;
+    // 24 (A) / 20 (B) / 16 (C) emblems around the curtain, each ~9 deg wide; constants mirror
+    // SKY_HOLO_MOTIFS: nMot = 24 - 4*B - 8*C, hwF = 0.300 - 0.050*B - 0.100*C.
+    float nMot = 24.0 - 4.0 * eB - 8.0 * eC;
+    float hwF = 0.300 - 0.050 * eB - 0.100 * eC;
+    float ma = (a - uShowT * 0.022 + 3.14159265) / 6.2831853 * nMot;
+    float mi = floor(ma);
+    float mf = fract(ma) - 0.5;
+    float mu = mf / hwF;                              // -1..1 across one emblem
+    float mv = yl / 70.0;                             // -1..1 up the 140 m curtain
+    float mPanel = 1.0 - smoothstep(hwF * 0.86, hwF, abs(mf));
+    float arcW = hwF * (6.2831853 / nMot) * 1400.0;
+    float pux = px / max(arcW, 1.0);
+    float pvy = px / 70.0;
+    float pe = max(pux, pvy);
+    float mClamp = mPanel * step(-69.0, yl) * step(yl, 69.0);
+    // A: stacked tide crests.
+    float waveA = 0.42 * sin(mu * 8.0 + 0.8);
+    float tide = aaBand(abs(mv - waveA), 0.085, pe * 2.4)
+               + aaBand(abs(mv - waveA * 0.5 - 0.48), 0.065, pe * 2.0) * 0.80
+               + aaBand(abs(mv - waveA * 0.5 + 0.48), 0.065, pe * 2.0) * 0.80;
+    // B: vertical storm bolt + return stroke.
+    float zb = (abs(fract(mv * 0.95 + 0.25) - 0.5) * 2.0 - 0.5) * 1.25;
+    float bolt = aaBand(abs(mu - zb), 0.095, pe * 2.8)
+               + aaBand(abs(mu + zb * 0.65 - 0.12), 0.055, pe * 2.2) * 0.65;
+    // C: solar crown — diamond + core + four rays.
+    float dia = abs(mu) * 0.85 + abs(mv) * 0.80;
+    float crown = aaBand(abs(dia - 0.52), 0.085, pe * 2.6)
+                + (1.0 - smoothstep(0.16, 0.26, dia)) * 0.70
+                + aaBand(abs(abs(mu) - 0.52), 0.045, pe * 2.0) * step(abs(mv), 0.62) * 0.70
+                + aaBand(abs(mv), 0.045, pe * 1.8) * step(0.32, abs(mu)) * step(abs(mu), 0.86) * 0.55;
+    float emblem = (tide * eA + bolt * eB + crown * eC) * mClamp;
+    vec3 embCol = mix(pMain, pAcc, 0.20 + 0.20 * sin(mi * 1.7 + uShowT * 0.6));
+    col += embCol * emblem * eGain * 0.94;
+    // slim side brackets frame each emblem.
+    float bracket = aaBand(abs(abs(mu) - 0.94), 0.035, pe * 1.6) * step(abs(mv), 0.86);
+    col += pAcc * bracket * mClamp * eGain * 0.38;
+  }
+
   // glitch band + flicker (same convention as halo)
   float gq = floor(uTime * 2.3);
   float glitch = step(h21(vec2(gq, 47.0)), 0.05 + 0.22 * uStorm);
@@ -782,7 +962,7 @@ void main() {
   gl_FragColor = vec4(col * (uLevel * fl * drop * (1.0 + 0.6 * uShow)), 1.0);
 }`;
 
-const UNIFORM_KEYS = ['uTime', 'uLevel', 'uStorm', 'uNight', 'uDusk', 'uFocal', 'uPR', 'uDetail', 'uShow', 'uShowT', 'uShowPh', 'uShowProg'];
+const UNIFORM_KEYS = ['uTime', 'uLevel', 'uStorm', 'uNight', 'uDusk', 'uFocal', 'uPR', 'uDetail', 'uShow', 'uShowT', 'uShowPh', 'uShowProg', 'uEnhance'];
 
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
@@ -800,6 +980,7 @@ function makeUniforms(pr, detail) {
     uShowT: { value: 0 },
     uShowPh: { value: 0 },
     uShowProg: { value: 0 },
+    uEnhance: { value: 0 },
   };
 }
 
@@ -837,14 +1018,21 @@ export function createSkyHolo(scene, opts = {}) {
     }
   }
 
-  // Live tuning knobs (v2 -> v3): tune.intensity multiplies uLevel of all six bodies;
-  // tune.low (new) multiplies uLevel of the two low-altitude bodies only. 1 = neutral.
-  const tune = { intensity: 1, low: 1 };
+  // Live tuning knobs (v2 -> v3 -> v4): tune.intensity multiplies uLevel of all six bodies;
+  // tune.low multiplies uLevel of the two low-altitude bodies only; tune.enhance (v4, default 0)
+  // enables the large programme emblems + low-body lift (0 = exact R10 behaviour, clamped 0..2).
+  const tune = { intensity: 1, low: 1, enhance: 0 };
   if (opts.tune && typeof opts.tune === 'object' && Number.isFinite(opts.tune.intensity)) {
     tune.intensity = Math.min(4, Math.max(0, opts.tune.intensity));
   }
   if (opts.tune && typeof opts.tune === 'object' && Number.isFinite(opts.tune.low)) {
     tune.low = Math.min(4, Math.max(0, opts.tune.low));
+  }
+  if (opts.tune && typeof opts.tune === 'object' && Number.isFinite(opts.tune.enhance)) {
+    tune.enhance = Math.min(2, Math.max(0, opts.tune.enhance));
+  }
+  if (Number.isFinite(opts.enhance)) {
+    tune.enhance = Math.min(2, Math.max(0, opts.enhance));
   }
 
   const group = new THREE.Group();
@@ -965,6 +1153,7 @@ export function createSkyHolo(scene, opts = {}) {
     showPhase: 0,
     showClock: 0,
     program: 0,
+    enhance: 0,
   };
 
   function update(dt, elapsed, camera, state) {
@@ -992,6 +1181,8 @@ export function createSkyHolo(scene, opts = {}) {
     const ti = Number.isFinite(tv) ? Math.min(4, Math.max(0, tv)) : 1;
     const lvT = tune.low;
     const tl = Number.isFinite(lvT) ? Math.min(4, Math.max(0, lvT)) : 1;
+    const evT = tune.enhance;
+    const te = Number.isFinite(evT) ? Math.min(2, Math.max(0, evT)) : 0;
     const lvl = clamp01(nf + 0.55 * df) * (1 - 0.70 * sf) * intensity * ti;
     const lowLvl = lvl * tl;
     const ph = showLevel > 0 ? showPhase : 0;
@@ -1010,6 +1201,7 @@ export function createSkyHolo(scene, opts = {}) {
       u.uShowT.value = showClock;
       u.uShowPh.value = ph;
       u.uShowProg.value = pg;
+      u.uEnhance.value = te;
     }
 
     const on = lvl > 0.004;
@@ -1029,6 +1221,7 @@ export function createSkyHolo(scene, opts = {}) {
     counts.showPhase = ph;
     counts.showClock = showClock;
     counts.program = pg;
+    counts.enhance = te;
   }
 
   // Program argument parser (v3, setShow v2): 0/1/2 (mod 3), 'A'/'B'/'C', 'cyan'/'magenta'/'white'
@@ -1104,6 +1297,16 @@ export function createSkyHolo(scene, opts = {}) {
     return { level: showLevel, phase: showLevel > 0 ? showPhase : 0, program: showLevel > 0 ? showProgram : 0 };
   }
 
+  // setEnhance(v) — v4 convenience setter for tune.enhance (clamped 0..2; zero allocation).
+  // Writes uEnhance immediately; update() also re-syncs from tune.enhance every frame.
+  function setEnhance(v) {
+    if (disposed) return;
+    if (Number.isFinite(v)) tune.enhance = Math.min(2, Math.max(0, v));
+    const e = Number.isFinite(tune.enhance) ? Math.min(2, Math.max(0, tune.enhance)) : 0;
+    for (let i = 0; i < 6; i++) materials[i].uniforms.uEnhance.value = e;
+    counts.enhance = e;
+  }
+
   function setPixelRatio(pr) {
     if (Number.isFinite(pr) && pr > 0) {
       pixelRatio = Math.max(0.25, Math.min(4, pr));
@@ -1139,9 +1342,10 @@ export function createSkyHolo(scene, opts = {}) {
     counts.activeLow = 0;
     counts.level = 0;
     counts.lowLevel = 0;
+    counts.enhance = 0;
   }
 
-  return { group, update, setPixelRatio, setQuality, resize, dispose, counts, materials, uniforms: materials.map(m => m.uniforms), poses, setShow, setProgram, show, tune, lowPoses: SKY_HOLO_LOW_POSES };
+  return { group, update, setPixelRatio, setQuality, resize, dispose, counts, materials, uniforms: materials.map(m => m.uniforms), poses, setShow, setProgram, setEnhance, show, tune, lowPoses: SKY_HOLO_LOW_POSES, motifs: SKY_HOLO_MOTIFS, version: 4 };
 }
 
 export default createSkyHolo;

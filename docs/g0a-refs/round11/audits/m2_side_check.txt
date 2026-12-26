@@ -1,0 +1,2 @@
+v6 materials 31 R10 31
+v6 names equal R10? true

@@ -1,0 +1,2684 @@
+{
+ "asset": "mega_festival_kit",
+ "version": "R11",
+ "units": "metres",
+ "frame": "glTF node-local: +X right, +Y up, +Z front (Blender -Y); origin = bottom-centre ground reference, base embedded below y=0. The node TRS stored in the GLB only lays the three nodes apart along +X for inspection (translation.x > 0) and must be reset to 0 on use.",
+ "palette": [
+  "mega_dark",
+  "mega_steel",
+  "mega_hull",
+  "mega_trim",
+  "neon_cyan",
+  "neon_magenta",
+  "neon_amber",
+  "neon_white"
+ ],
+ "neon_strength": {
+  "neon_cyan": 5,
+  "neon_magenta": 5,
+  "neon_amber": 4.5,
+  "neon_white": 4
+ },
+ "node_order": [
+  "mortar_pod",
+  "lantern_rig",
+  "stage_sign"
+ ],
+ "mortar_pod": {
+  "role": "festival firework mortar battery: 12 tubes (3 rows x 4 columns) on a chamfered plinth",
+  "tris": 2768,
+  "bbox_gltf": {
+   "min": [
+    -4.91,
+    -0.85,
+    -4.56
+   ],
+   "max": [
+    4.91,
+    7.285,
+    4.9
+   ]
+  },
+  "size": [
+   9.82,
+   8.135,
+   9.46
+  ],
+  "embed_m": 0.85,
+  "plinth_top_y": 0.8,
+  "base_footprint": [
+   9.8,
+   8.4
+  ],
+  "slew_center": [
+   0,
+   1.05,
+   -0.05
+  ],
+  "slew_radius": 3,
+  "ring_radius": 3.35,
+  "ring_top_y": 1.36,
+  "muzzle_count": 12,
+  "tube_length": 3.62,
+  "muzzle_anchor_d": 3.5,
+  "muzzle_radius": 0.42,
+  "collar_radius": 0.55,
+  "fan": {
+   "elev_deg": [
+    68,
+    80
+   ],
+   "az_deg": [
+    -19,
+    19
+   ],
+   "rows": {
+    "back": {
+     "y_blender": 1.35,
+     "base_y_gltf": 3.55,
+     "elev_deg": 80
+    },
+    "mid": {
+     "y_blender": 0,
+     "base_y_gltf": 2.65,
+     "elev_deg": 74
+    },
+    "front": {
+     "y_blender": -1.35,
+     "base_y_gltf": 1.75,
+     "elev_deg": 68
+    }
+   }
+  },
+  "muzzles": [
+   {
+    "index": 0,
+    "row": "back",
+    "row_i": 0,
+    "col": 0,
+    "base": [
+     -2.55,
+     3.55,
+     -1.35
+    ],
+    "muzzle_center": [
+     -2.748,
+     6.997,
+     -0.775
+    ],
+    "dir": [
+     -0.0565,
+     0.9848,
+     0.1642
+    ],
+    "elev_deg": 80,
+    "az_deg": -19,
+    "accent": "neon_cyan",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 1,
+    "row": "back",
+    "row_i": 0,
+    "col": 1,
+    "base": [
+     -0.85,
+     3.55,
+     -1.35
+    ],
+    "muzzle_center": [
+     -0.919,
+     6.997,
+     -0.746
+    ],
+    "dir": [
+     -0.0197,
+     0.9848,
+     0.1725
+    ],
+    "elev_deg": 80,
+    "az_deg": -6.5,
+    "accent": "neon_magenta",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 2,
+    "row": "back",
+    "row_i": 0,
+    "col": 2,
+    "base": [
+     0.85,
+     3.55,
+     -1.35
+    ],
+    "muzzle_center": [
+     0.919,
+     6.997,
+     -0.746
+    ],
+    "dir": [
+     0.0197,
+     0.9848,
+     0.1725
+    ],
+    "elev_deg": 80,
+    "az_deg": 6.5,
+    "accent": "neon_magenta",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 3,
+    "row": "back",
+    "row_i": 0,
+    "col": 3,
+    "base": [
+     2.55,
+     3.55,
+     -1.35
+    ],
+    "muzzle_center": [
+     2.748,
+     6.997,
+     -0.775
+    ],
+    "dir": [
+     0.0565,
+     0.9848,
+     0.1642
+    ],
+    "elev_deg": 80,
+    "az_deg": 19,
+    "accent": "neon_cyan",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 4,
+    "row": "mid",
+    "row_i": 1,
+    "col": 0,
+    "base": [
+     -2.55,
+     2.65,
+     0
+    ],
+    "muzzle_center": [
+     -2.864,
+     6.014,
+     0.912
+    ],
+    "dir": [
+     -0.0897,
+     0.9613,
+     0.2606
+    ],
+    "elev_deg": 74,
+    "az_deg": -19,
+    "accent": "neon_cyan",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 5,
+    "row": "mid",
+    "row_i": 1,
+    "col": 1,
+    "base": [
+     -0.85,
+     2.65,
+     0
+    ],
+    "muzzle_center": [
+     -0.959,
+     6.014,
+     0.959
+    ],
+    "dir": [
+     -0.0312,
+     0.9613,
+     0.2739
+    ],
+    "elev_deg": 74,
+    "az_deg": -6.5,
+    "accent": "neon_magenta",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 6,
+    "row": "mid",
+    "row_i": 1,
+    "col": 2,
+    "base": [
+     0.85,
+     2.65,
+     0
+    ],
+    "muzzle_center": [
+     0.959,
+     6.014,
+     0.959
+    ],
+    "dir": [
+     0.0312,
+     0.9613,
+     0.2739
+    ],
+    "elev_deg": 74,
+    "az_deg": 6.5,
+    "accent": "neon_magenta",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 7,
+    "row": "mid",
+    "row_i": 1,
+    "col": 3,
+    "base": [
+     2.55,
+     2.65,
+     0
+    ],
+    "muzzle_center": [
+     2.864,
+     6.014,
+     0.912
+    ],
+    "dir": [
+     0.0897,
+     0.9613,
+     0.2606
+    ],
+    "elev_deg": 74,
+    "az_deg": 19,
+    "accent": "neon_cyan",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 8,
+    "row": "front",
+    "row_i": 2,
+    "col": 0,
+    "base": [
+     -2.55,
+     1.75,
+     1.35
+    ],
+    "muzzle_center": [
+     -2.977,
+     4.995,
+     2.59
+    ],
+    "dir": [
+     -0.122,
+     0.9272,
+     0.3542
+    ],
+    "elev_deg": 68,
+    "az_deg": -19,
+    "accent": "neon_cyan",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 9,
+    "row": "front",
+    "row_i": 2,
+    "col": 1,
+    "base": [
+     -0.85,
+     1.75,
+     1.35
+    ],
+    "muzzle_center": [
+     -0.998,
+     4.995,
+     2.653
+    ],
+    "dir": [
+     -0.0424,
+     0.9272,
+     0.3722
+    ],
+    "elev_deg": 68,
+    "az_deg": -6.5,
+    "accent": "neon_magenta",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 10,
+    "row": "front",
+    "row_i": 2,
+    "col": 2,
+    "base": [
+     0.85,
+     1.75,
+     1.35
+    ],
+    "muzzle_center": [
+     0.998,
+     4.995,
+     2.653
+    ],
+    "dir": [
+     0.0424,
+     0.9272,
+     0.3722
+    ],
+    "elev_deg": 68,
+    "az_deg": 6.5,
+    "accent": "neon_magenta",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   },
+   {
+    "index": 11,
+    "row": "front",
+    "row_i": 2,
+    "col": 3,
+    "base": [
+     2.55,
+     1.75,
+     1.35
+    ],
+    "muzzle_center": [
+     2.977,
+     4.995,
+     2.59
+    ],
+    "dir": [
+     0.122,
+     0.9272,
+     0.3542
+    ],
+    "elev_deg": 68,
+    "az_deg": 19,
+    "accent": "neon_cyan",
+    "radius": 0.42,
+    "collar_radius": 0.55,
+    "length": 3.62
+   }
+  ],
+  "service_hatch": [
+   0,
+   0.1,
+   4.15
+  ],
+  "front_ramp_z": 4.9,
+  "console": [
+   1.9,
+   1.5,
+   3.06
+  ],
+  "exhaust_stack_top": [
+   0.85,
+   1.95,
+   -4.15
+  ],
+  "corner_beacons": [
+   [
+    -3.55,
+    1.64,
+    2.85
+   ],
+   [
+    -3.55,
+    1.64,
+    -2.85
+   ],
+   [
+    3.55,
+    1.64,
+    2.85
+   ],
+   [
+    3.55,
+    1.64,
+    -2.85
+   ]
+  ],
+  "firework_use": "muzzles[].muzzle_center are local launch origins and muzzles[].dir launch directions (12 shells per pod; accent = tube glow band). World positions depend on the mount: recommended_mounts puts the pods on the pyramid outer merlon ring (y~814) — see firework_launch_points / firework_launch_note."
+ },
+ "lantern_rig": {
+  "role": "lantern mast: 13.5 m tapered lattice mast, two tiers of upturned arms, 12 ribbed lanterns, 4 light strings",
+  "tris": 3076,
+  "bbox_gltf": {
+   "min": [
+    -6.395,
+    -1.2,
+    -2.375
+   ],
+   "max": [
+    6.395,
+    13.852,
+    2.48
+   ]
+  },
+  "size": [
+   12.79,
+   15.052,
+   4.855
+  ],
+  "embed_m": 1.2,
+  "base_top_y": 0.65,
+  "base_footprint": [
+   5.15,
+   4.75
+  ],
+  "mast": {
+   "base_y": 0.55,
+   "top_y": 10.45,
+   "half_width_base": 0.92,
+   "half_width_top": 0.52,
+   "frames_y": [
+    2.2,
+    4.5,
+    6.8,
+    9.1
+   ],
+   "bands": [
+    {
+     "color": "neon_cyan",
+     "y": 3
+    },
+    {
+     "color": "neon_magenta",
+     "y": 7.6
+    }
+   ],
+   "ladder_rungs_y": [
+    1.4,
+    2.6,
+    3.8,
+    5,
+    6.2,
+    7.4,
+    8.6,
+    9.8
+   ]
+  },
+  "head_drum": {
+   "center": [
+    0,
+    10.51,
+    0
+   ],
+   "radius": 1.05,
+   "y_range": [
+    10.12,
+    10.9
+   ]
+  },
+  "flange": {
+   "radius": 1.2,
+   "y_range": [
+    10.7,
+    11
+   ]
+  },
+  "finial_lantern": {
+   "center": [
+    0,
+    11.98,
+    0
+   ],
+   "radius": 0.52,
+   "half_height": 0.676,
+   "color": "neon_amber"
+  },
+  "spire_tip": [
+   0,
+   13.58,
+   0
+  ],
+  "mast_top_beacon": [
+   0,
+   13.66,
+   0
+  ],
+  "arm_tiers": {
+   "upper": {
+    "points_xz_blender": [
+     [
+      0.55,
+      9.55
+     ],
+     [
+      1.8,
+      9.92
+     ],
+     [
+      3.3,
+      10.1
+     ],
+     [
+      4.7,
+      10.26
+     ],
+     [
+      5.55,
+      10.62
+     ],
+     [
+      6.15,
+      11.15
+     ]
+    ],
+    "tip_pos_x": [
+     6.15,
+     11.15,
+     0
+    ],
+    "tip_neg_x": [
+     -6.15,
+     11.15,
+     0
+    ],
+    "span_half_m": 6.15,
+    "section_w": [
+     0.52,
+     0.26
+    ],
+    "section_h": [
+     0.46,
+     0.22
+    ]
+   },
+   "lower": {
+    "points_xz_blender": [
+     [
+      0.55,
+      7.35
+     ],
+     [
+      1.5,
+      7.58
+     ],
+     [
+      2.4,
+      7.7
+     ],
+     [
+      3,
+      7.95
+     ],
+     [
+      3.2,
+      8.3
+     ]
+    ],
+    "tip_pos_x": [
+     3.2,
+     8.3,
+     0
+    ],
+    "tip_neg_x": [
+     -3.2,
+     8.3,
+     0
+    ],
+    "span_half_m": 3.2,
+    "section_w": [
+     0.44,
+     0.22
+    ],
+    "section_h": [
+     0.38,
+     0.18
+    ]
+   }
+  },
+  "lantern_count": 12,
+  "lanterns": [
+   {
+    "index": 0,
+    "tier": "upper",
+    "side": "L",
+    "center": [
+     -3.55,
+     8.343,
+     0
+    ],
+    "top": [
+     -3.55,
+     8.863,
+     0
+    ],
+    "hang_from": [
+     -3.55,
+     10.013,
+     0
+    ],
+    "arm_z": 10.1286,
+    "arm_h": 0.3314,
+    "drop": 1.15,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     -3.55,
+     7.563,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 1,
+    "tier": "upper",
+    "side": "L",
+    "center": [
+     -4.4,
+     8.752,
+     0
+    ],
+    "top": [
+     -4.4,
+     9.272,
+     0
+    ],
+    "hang_from": [
+     -4.4,
+     10.122,
+     0
+    ],
+    "arm_z": 10.2257,
+    "arm_h": 0.295,
+    "drop": 0.85,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     -4.4,
+     7.972,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 2,
+    "tier": "upper",
+    "side": "L",
+    "center": [
+     -5.15,
+     8.789,
+     0
+    ],
+    "top": [
+     -5.15,
+     9.309,
+     0
+    ],
+    "hang_from": [
+     -5.15,
+     10.359,
+     0
+    ],
+    "arm_z": 10.4506,
+    "arm_h": 0.2629,
+    "drop": 1.05,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     -5.15,
+     8.009,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 3,
+    "tier": "upper",
+    "side": "L",
+    "center": [
+     -5.75,
+     9.444,
+     0
+    ],
+    "top": [
+     -5.75,
+     9.964,
+     0
+    ],
+    "hang_from": [
+     -5.75,
+     10.714,
+     0
+    ],
+    "arm_z": 10.7967,
+    "arm_h": 0.2371,
+    "drop": 0.75,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     -5.75,
+     8.664,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 4,
+    "tier": "lower",
+    "side": "L",
+    "center": [
+     -1.75,
+     6.442,
+     0
+    ],
+    "top": [
+     -1.75,
+     6.962,
+     0
+    ],
+    "hang_from": [
+     -1.75,
+     7.512,
+     0
+    ],
+    "arm_z": 7.6133,
+    "arm_h": 0.2894,
+    "drop": 0.55,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     -1.75,
+     5.662,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 5,
+    "tier": "lower",
+    "side": "L",
+    "center": [
+     -2.65,
+     6.357,
+     0
+    ],
+    "top": [
+     -2.65,
+     6.877,
+     0
+    ],
+    "hang_from": [
+     -2.65,
+     7.727,
+     0
+    ],
+    "arm_z": 7.8042,
+    "arm_h": 0.2215,
+    "drop": 0.85,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     -2.65,
+     5.577,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 6,
+    "tier": "upper",
+    "side": "R",
+    "center": [
+     3.55,
+     8.343,
+     0
+    ],
+    "top": [
+     3.55,
+     8.863,
+     0
+    ],
+    "hang_from": [
+     3.55,
+     10.013,
+     0
+    ],
+    "arm_z": 10.1286,
+    "arm_h": 0.3314,
+    "drop": 1.15,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     3.55,
+     7.563,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 7,
+    "tier": "upper",
+    "side": "R",
+    "center": [
+     4.4,
+     8.752,
+     0
+    ],
+    "top": [
+     4.4,
+     9.272,
+     0
+    ],
+    "hang_from": [
+     4.4,
+     10.122,
+     0
+    ],
+    "arm_z": 10.2257,
+    "arm_h": 0.295,
+    "drop": 0.85,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     4.4,
+     7.972,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 8,
+    "tier": "upper",
+    "side": "R",
+    "center": [
+     5.15,
+     8.789,
+     0
+    ],
+    "top": [
+     5.15,
+     9.309,
+     0
+    ],
+    "hang_from": [
+     5.15,
+     10.359,
+     0
+    ],
+    "arm_z": 10.4506,
+    "arm_h": 0.2629,
+    "drop": 1.05,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     5.15,
+     8.009,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 9,
+    "tier": "upper",
+    "side": "R",
+    "center": [
+     5.75,
+     9.444,
+     0
+    ],
+    "top": [
+     5.75,
+     9.964,
+     0
+    ],
+    "hang_from": [
+     5.75,
+     10.714,
+     0
+    ],
+    "arm_z": 10.7967,
+    "arm_h": 0.2371,
+    "drop": 0.75,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     5.75,
+     8.664,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 10,
+    "tier": "lower",
+    "side": "R",
+    "center": [
+     1.75,
+     6.442,
+     0
+    ],
+    "top": [
+     1.75,
+     6.962,
+     0
+    ],
+    "hang_from": [
+     1.75,
+     7.512,
+     0
+    ],
+    "arm_z": 7.6133,
+    "arm_h": 0.2894,
+    "drop": 0.55,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     1.75,
+     5.662,
+     0
+    ],
+    "color": "neon_amber"
+   },
+   {
+    "index": 11,
+    "tier": "lower",
+    "side": "R",
+    "center": [
+     2.65,
+     6.357,
+     0
+    ],
+    "top": [
+     2.65,
+     6.877,
+     0
+    ],
+    "hang_from": [
+     2.65,
+     7.727,
+     0
+    ],
+    "arm_z": 7.8042,
+    "arm_h": 0.2215,
+    "drop": 0.85,
+    "radius": 0.4,
+    "half_height": 0.52,
+    "tassel_tip": [
+     2.65,
+     5.577,
+     0
+    ],
+    "color": "neon_amber"
+   }
+  ],
+  "light_strings": [
+   {
+    "index": 0,
+    "tier": "upper",
+    "side": "L",
+    "points": [
+     [
+      -0.62,
+      10.46,
+      0.8
+     ],
+     [
+      -1.565,
+      9.988,
+      0.6
+     ],
+     [
+      -2.51,
+      9.79,
+      0.4
+     ],
+     [
+      -3.455,
+      9.868,
+      0.2
+     ],
+     [
+      -4.4,
+      10.22,
+      0
+     ]
+    ],
+    "bulb_count": 3
+   },
+   {
+    "index": 1,
+    "tier": "upper",
+    "side": "R",
+    "points": [
+     [
+      0.62,
+      10.46,
+      0.8
+     ],
+     [
+      1.565,
+      9.988,
+      0.6
+     ],
+     [
+      2.51,
+      9.79,
+      0.4
+     ],
+     [
+      3.455,
+      9.868,
+      0.2
+     ],
+     [
+      4.4,
+      10.22,
+      0
+     ]
+    ],
+    "bulb_count": 3
+   },
+   {
+    "index": 2,
+    "tier": "lower",
+    "side": "L",
+    "points": [
+     [
+      -0.62,
+      7.6,
+      0.8
+     ],
+     [
+      -1.065,
+      7.362,
+      0.6
+     ],
+     [
+      -1.51,
+      7.3,
+      0.4
+     ],
+     [
+      -1.955,
+      7.412,
+      0.2
+     ],
+     [
+      -2.4,
+      7.7,
+      0
+     ]
+    ],
+    "bulb_count": 3
+   },
+   {
+    "index": 3,
+    "tier": "lower",
+    "side": "R",
+    "points": [
+     [
+      0.62,
+      7.6,
+      0.8
+     ],
+     [
+      1.065,
+      7.362,
+      0.6
+     ],
+     [
+      1.51,
+      7.3,
+      0.4
+     ],
+     [
+      1.955,
+      7.412,
+      0.2
+     ],
+     [
+      2.4,
+      7.7,
+      0
+     ]
+    ],
+    "bulb_count": 3
+   }
+  ],
+  "corner_beacons": [
+   [
+    -1.75,
+    1.28,
+    1.55
+   ],
+   [
+    -1.75,
+    1.28,
+    -1.55
+   ],
+   [
+    1.75,
+    1.28,
+    1.55
+   ],
+   [
+    1.75,
+    1.28,
+    -1.55
+   ]
+  ],
+  "light_use": "lanterns[].center are the glowing bodies (neon_amber) for per-lantern sway/bloom; light_strings[].points are the 4 sagging swags with alternating cyan/magenta/white/amber bulbs."
+ },
+ "stage_sign": {
+  "role": "festival marquee light sign: 13.6 m twin-pylon board with firework emblem, glyphs, crest fan and stage deck",
+  "tris": 2112,
+  "bbox_gltf": {
+   "min": [
+    -6.875,
+    -1.1,
+    -1.775
+   ],
+   "max": [
+    6.875,
+    10.15,
+    4.45
+   ]
+  },
+  "size": [
+   13.75,
+   11.25,
+   6.225
+  ],
+  "embed_m": 1.1,
+  "pylon_x": [
+   -5,
+   5
+  ],
+  "pylon_top": {
+   "spire_tip": [
+    5,
+    9.82,
+    0
+   ],
+   "beacon": [
+    5,
+    9.9,
+    0
+   ]
+  },
+  "board": {
+   "center": [
+    0,
+    5.75,
+    -0.16
+   ],
+   "frame_outer": [
+    9.9,
+    5.1
+   ],
+   "aperture": [
+    8.4,
+    3.8
+   ],
+   "panel": [
+    9,
+    4.3
+   ],
+   "frame_front_z": 0.3,
+   "panel_front_z": 0.22,
+   "hull_back_z": -0.62
+  },
+  "face": {
+   "center": [
+    0,
+    5.75,
+    0.22
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "width": 8.4,
+   "height": 3.8
+  },
+  "emblem": {
+   "center": [
+    0,
+    5.75,
+    0.52
+   ],
+   "medallion_radius": 0.46,
+   "ray_inner": 0.62,
+   "ray_outer": 1.55,
+   "rays": 8,
+   "ray_colors": [
+    "neon_white",
+    "neon_cyan",
+    "neon_white",
+    "neon_magenta",
+    "neon_white",
+    "neon_cyan",
+    "neon_white",
+    "neon_magenta"
+   ]
+  },
+  "glyphs": [
+   {
+    "side": "L",
+    "center": [
+     -2.95,
+     5.75,
+     0.26
+    ]
+   },
+   {
+    "side": "R",
+    "center": [
+     2.95,
+     5.75,
+     0.26
+    ]
+   }
+  ],
+  "crest": {
+   "pivot": [
+    0,
+    8.3,
+    -0.14
+   ],
+   "blade_count": 7,
+   "angles_deg": [
+    30,
+    50,
+    70,
+    90,
+    110,
+    130,
+    150
+   ],
+   "radius": [
+    0.34,
+    1.68
+   ],
+   "blade_width": 0.11,
+   "hub_radius": 0.42,
+   "core_radius": 0.27,
+   "top": [
+    0,
+    9.98,
+    -0.14
+   ],
+   "colors": [
+    "neon_cyan",
+    "neon_white",
+    "neon_amber",
+    "neon_white",
+    "neon_amber",
+    "neon_white",
+    "neon_magenta"
+   ]
+  },
+  "marquee": {
+   "count": 34,
+   "front_z": 0.36,
+   "top_row_y": 7.98,
+   "bottom_row_y": 3.52,
+   "side_x": [
+    -4.55,
+    4.55
+   ],
+   "bulbs": [
+    {
+     "row": "top",
+     "x": -3.9,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "top",
+     "x": -3.12,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "top",
+     "x": -2.34,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_cyan"
+    },
+    {
+     "row": "top",
+     "x": -1.56,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_magenta"
+    },
+    {
+     "row": "top",
+     "x": -0.78,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "top",
+     "x": 0,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "top",
+     "x": 0.78,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_cyan"
+    },
+    {
+     "row": "top",
+     "x": 1.56,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_magenta"
+    },
+    {
+     "row": "top",
+     "x": 2.34,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "top",
+     "x": 3.12,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "top",
+     "x": 3.9,
+     "y": 7.98,
+     "z": 0.36,
+     "color": "neon_cyan"
+    },
+    {
+     "row": "bottom",
+     "x": -3.9,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_magenta"
+    },
+    {
+     "row": "bottom",
+     "x": -3.12,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "bottom",
+     "x": -2.34,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "bottom",
+     "x": -1.56,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_cyan"
+    },
+    {
+     "row": "bottom",
+     "x": -0.78,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_magenta"
+    },
+    {
+     "row": "bottom",
+     "x": 0,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "bottom",
+     "x": 0.78,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "bottom",
+     "x": 1.56,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_cyan"
+    },
+    {
+     "row": "bottom",
+     "x": 2.34,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_magenta"
+    },
+    {
+     "row": "bottom",
+     "x": 3.12,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "bottom",
+     "x": 3.9,
+     "y": 3.52,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "side",
+     "side": "L",
+     "x": -4.55,
+     "y": 4.35,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "side",
+     "side": "L",
+     "x": -4.55,
+     "y": 4.91,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "side",
+     "side": "L",
+     "x": -4.55,
+     "y": 5.47,
+     "z": 0.36,
+     "color": "neon_cyan"
+    },
+    {
+     "row": "side",
+     "side": "L",
+     "x": -4.55,
+     "y": 6.03,
+     "z": 0.36,
+     "color": "neon_magenta"
+    },
+    {
+     "row": "side",
+     "side": "L",
+     "x": -4.55,
+     "y": 6.59,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "side",
+     "side": "L",
+     "x": -4.55,
+     "y": 7.15,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "side",
+     "side": "R",
+     "x": 4.55,
+     "y": 4.35,
+     "z": 0.36,
+     "color": "neon_cyan"
+    },
+    {
+     "row": "side",
+     "side": "R",
+     "x": 4.55,
+     "y": 4.91,
+     "z": 0.36,
+     "color": "neon_magenta"
+    },
+    {
+     "row": "side",
+     "side": "R",
+     "x": 4.55,
+     "y": 5.47,
+     "z": 0.36,
+     "color": "neon_amber"
+    },
+    {
+     "row": "side",
+     "side": "R",
+     "x": 4.55,
+     "y": 6.03,
+     "z": 0.36,
+     "color": "neon_white"
+    },
+    {
+     "row": "side",
+     "side": "R",
+     "x": 4.55,
+     "y": 6.59,
+     "z": 0.36,
+     "color": "neon_cyan"
+    },
+    {
+     "row": "side",
+     "side": "R",
+     "x": 4.55,
+     "y": 7.15,
+     "z": 0.36,
+     "color": "neon_magenta"
+    }
+   ]
+  },
+  "pylon_light_bars": [
+   {
+    "side": "L",
+    "face": "front",
+    "center": [
+     -5,
+     5.15,
+     0.62
+    ],
+    "color": "neon_amber",
+    "length": 2.4
+   },
+   {
+    "side": "L",
+    "face": "outward",
+    "center": [
+     -5.58,
+     4.2,
+     0
+    ],
+    "color": "neon_cyan",
+    "length": 2.4
+   },
+   {
+    "side": "R",
+    "face": "front",
+    "center": [
+     5,
+     5.15,
+     0.62
+    ],
+    "color": "neon_amber",
+    "length": 2.4
+   },
+   {
+    "side": "R",
+    "face": "outward",
+    "center": [
+     5.58,
+     4.2,
+     0
+    ],
+    "color": "neon_cyan",
+    "length": 2.4
+   }
+  ],
+  "pylon_rings": [
+   {
+    "side": "L",
+    "y": 3.73,
+    "color": "neon_cyan"
+   },
+   {
+    "side": "L",
+    "y": 6.68,
+    "color": "neon_magenta"
+   },
+   {
+    "side": "R",
+    "y": 3.73,
+    "color": "neon_magenta"
+   },
+   {
+    "side": "R",
+    "y": 6.68,
+    "color": "neon_cyan"
+   }
+  ],
+  "stage_deck": {
+   "center": [
+    0,
+    0.38,
+    1.95
+   ],
+   "radius": 2.35,
+   "top_y": 0.38,
+   "embed_m": 0.55,
+   "trim_radius": 2.5,
+   "amber_radius": 2.44,
+   "uplights": [
+    [
+     1.308,
+     0.68,
+     0.642
+    ],
+    [
+     -1.308,
+     0.68,
+     0.642
+    ],
+    [
+     -1.308,
+     0.68,
+     3.258
+    ],
+    [
+     1.308,
+     0.68,
+     3.258
+    ]
+   ]
+  }
+ },
+ "recommended_mounts": [
+  {
+   "id": "lantern_rimwall_03_tower_b",
+   "node": "lantern_rig",
+   "space": "host-local",
+   "host": "rimwall_03",
+   "host_node": "rimwall_b",
+   "host_anchor": "tower_b",
+   "lx": -80,
+   "ly": 179.05,
+   "lz": 16,
+   "lry_deg": 0,
+   "scale": 0.95,
+   "x": -28.666,
+   "y": 179.05,
+   "z": 415.755,
+   "ry_deg": -195,
+   "seat_basis": "measured tower_b top y=178.9 (megacity.js HOST_ANCHORS) + 0.15 m; base spans y -1.2..0.65 locals -> bottom 177.91 (>=0.99 m inside the tower), base collar top 179.67 sits on the tower top",
+   "clearance": {
+    "dist_m": 159.83,
+    "nearest": "show_rimwall_03_mast"
+   },
+   "note": "free second tower of a kept rimwall chord; R9/R10 hardware sits on tower_a (opposite end of the chord). lry=0 keeps the 12.4 m lantern span tangent to the ring."
+  },
+  {
+   "id": "lantern_rimwall_04_tower_b",
+   "node": "lantern_rig",
+   "space": "host-local",
+   "host": "rimwall_04",
+   "host_node": "rimwall_a",
+   "host_anchor": "tower_b",
+   "lx": 76,
+   "ly": 179.35,
+   "lz": 16,
+   "lry_deg": 0,
+   "scale": 1,
+   "x": -342.896,
+   "y": 179.35,
+   "z": 235.528,
+   "ry_deg": -225,
+   "seat_basis": "measured tower_b top y=179.2 (megacity.js HOST_ANCHORS) + 0.15 m; base spans y -1.2..0.65 locals -> bottom 178.15 (>=0.99 m inside the tower), base collar top 180.00 sits on the tower top",
+   "clearance": {
+    "dist_m": 151.84,
+    "nearest": "show_rimwall_04_mast"
+   },
+   "note": "free second tower of a kept rimwall chord; R9/R10 hardware sits on tower_a (opposite end of the chord). lry=0 keeps the 12.4 m lantern span tangent to the ring."
+  },
+  {
+   "id": "lantern_rimwall_05_tower_b",
+   "node": "lantern_rig",
+   "space": "host-local",
+   "host": "rimwall_05",
+   "host_node": "rimwall_b",
+   "host_anchor": "tower_b",
+   "lx": -80,
+   "ly": 179.05,
+   "lz": 16,
+   "lry_deg": 0,
+   "scale": 1.05,
+   "x": -374.387,
+   "y": 179.05,
+   "z": 183.052,
+   "ry_deg": -255,
+   "seat_basis": "measured tower_b top y=178.9 (megacity.js HOST_ANCHORS) + 0.15 m; base spans y -1.2..0.65 locals -> bottom 177.79 (>=0.99 m inside the tower), base collar top 179.73 sits on the tower top",
+   "clearance": {
+    "dist_m": 137.79,
+    "nearest": "show_holotower_beam_0"
+   },
+   "note": "free second tower of a kept rimwall chord; R9/R10 hardware sits on tower_a (opposite end of the chord). lry=0 keeps the 12.4 m lantern span tangent to the ring."
+  },
+  {
+   "id": "lantern_rimwall_08_tower_b",
+   "node": "lantern_rig",
+   "space": "host-local",
+   "host": "rimwall_08",
+   "host_node": "rimwall_a",
+   "host_anchor": "tower_b",
+   "lx": 76,
+   "ly": 179.35,
+   "lz": 16,
+   "lry_deg": 0,
+   "scale": 0.95,
+   "x": -32.526,
+   "y": 179.35,
+   "z": -414.72,
+   "ry_deg": -345,
+   "seat_basis": "measured tower_b top y=179.2 (megacity.js HOST_ANCHORS) + 0.15 m; base spans y -1.2..0.65 locals -> bottom 178.21 (>=0.99 m inside the tower), base collar top 179.97 sits on the tower top",
+   "clearance": {
+    "dist_m": 151.84,
+    "nearest": "show_rimwall_08_mast"
+   },
+   "note": "free second tower of a kept rimwall chord; R9/R10 hardware sits on tower_a (opposite end of the chord). lry=0 keeps the 12.4 m lantern span tangent to the ring."
+  },
+  {
+   "id": "lantern_rimwall_09_tower_b",
+   "node": "lantern_rig",
+   "space": "host-local",
+   "host": "rimwall_09",
+   "host_node": "rimwall_b",
+   "host_anchor": "tower_b",
+   "lx": -80,
+   "ly": 179.05,
+   "lz": 16,
+   "lry_deg": 0,
+   "scale": 1,
+   "x": 28.666,
+   "y": 179.05,
+   "z": -415.755,
+   "ry_deg": -375,
+   "seat_basis": "measured tower_b top y=178.9 (megacity.js HOST_ANCHORS) + 0.15 m; base spans y -1.2..0.65 locals -> bottom 177.85 (>=0.99 m inside the tower), base collar top 179.70 sits on the tower top",
+   "clearance": {
+    "dist_m": 159.83,
+    "nearest": "show_rimwall_09_mast"
+   },
+   "note": "free second tower of a kept rimwall chord; R9/R10 hardware sits on tower_a (opposite end of the chord). lry=0 keeps the 12.4 m lantern span tangent to the ring."
+  },
+  {
+   "id": "lantern_rimwall_10_tower_b",
+   "node": "lantern_rig",
+   "space": "host-local",
+   "host": "rimwall_10",
+   "host_node": "rimwall_a",
+   "host_anchor": "tower_b",
+   "lx": 76,
+   "ly": 179.35,
+   "lz": 16,
+   "lry_deg": 0,
+   "scale": 1.05,
+   "x": 342.896,
+   "y": 179.35,
+   "z": -235.528,
+   "ry_deg": -405,
+   "seat_basis": "measured tower_b top y=179.2 (megacity.js HOST_ANCHORS) + 0.15 m; base spans y -1.2..0.65 locals -> bottom 178.09 (>=0.99 m inside the tower), base collar top 180.03 sits on the tower top",
+   "clearance": {
+    "dist_m": 151.84,
+    "nearest": "show_rimwall_10_mast"
+   },
+   "note": "free second tower of a kept rimwall chord; R9/R10 hardware sits on tower_a (opposite end of the chord). lry=0 keeps the 12.4 m lantern span tangent to the ring."
+  },
+  {
+   "id": "mortar_pyramid_0",
+   "node": "mortar_pod",
+   "space": "host-local",
+   "host": "pyramid",
+   "host_node": "pyramid_assembly",
+   "host_anchor": "outer_merlon_ring",
+   "lx": 27.5,
+   "ly": 808.8,
+   "lz": 0,
+   "lry_deg": 90,
+   "scale": 0.72,
+   "x": -138.217,
+   "y": 808.8,
+   "z": 625.502,
+   "ry_deg": 260,
+   "seat_basis": "outer merlon ring r 27-28.5, top 808.8-809.4 (R9/R10 ray casts); azimuths 0/90/180/270 clear of the diagonal R9 beam_pod (r 23.5) and R10 sky_fan (r 24) mounts by 45 deg / 19.9 m",
+   "clearance": {
+    "dist_m": 19.86,
+    "nearest": "show_pyramid_beam_3"
+   },
+   "note": "scale 0.72: tube top 808.8 + 0.72*7.19 = 813.98 < sky_fan ring underside 814.8; base bottom 808.8 - 0.72*0.85 = 808.19 sits 0.6-1.2 m inside the merlon tops. Verify visible seating against mega_pyramid.glb before enabling."
+  },
+  {
+   "id": "mortar_pyramid_90",
+   "node": "mortar_pod",
+   "space": "host-local",
+   "host": "pyramid",
+   "host_node": "pyramid_assembly",
+   "host_anchor": "outer_merlon_ring",
+   "lx": 0,
+   "ly": 808.8,
+   "lz": 27.5,
+   "lry_deg": 0,
+   "scale": 0.72,
+   "x": -106.36,
+   "y": 808.8,
+   "z": 603.195,
+   "ry_deg": 170,
+   "seat_basis": "outer merlon ring r 27-28.5, top 808.8-809.4 (R9/R10 ray casts); azimuths 0/90/180/270 clear of the diagonal R9 beam_pod (r 23.5) and R10 sky_fan (r 24) mounts by 45 deg / 19.9 m",
+   "clearance": {
+    "dist_m": 19.86,
+    "nearest": "show_pyramid_beam_0"
+   },
+   "note": "scale 0.72: tube top 808.8 + 0.72*7.19 = 813.98 < sky_fan ring underside 814.8; base bottom 808.8 - 0.72*0.85 = 808.19 sits 0.6-1.2 m inside the merlon tops. Verify visible seating against mega_pyramid.glb before enabling."
+  },
+  {
+   "id": "mortar_pyramid_180",
+   "node": "mortar_pod",
+   "space": "host-local",
+   "host": "pyramid",
+   "host_node": "pyramid_assembly",
+   "host_anchor": "outer_merlon_ring",
+   "lx": -27.5,
+   "ly": 808.8,
+   "lz": 0,
+   "lry_deg": -90,
+   "scale": 0.72,
+   "x": -84.053,
+   "y": 808.8,
+   "z": 635.052,
+   "ry_deg": 80,
+   "seat_basis": "outer merlon ring r 27-28.5, top 808.8-809.4 (R9/R10 ray casts); azimuths 0/90/180/270 clear of the diagonal R9 beam_pod (r 23.5) and R10 sky_fan (r 24) mounts by 45 deg / 19.9 m",
+   "clearance": {
+    "dist_m": 19.86,
+    "nearest": "show_pyramid_beam_1"
+   },
+   "note": "scale 0.72: tube top 808.8 + 0.72*7.19 = 813.98 < sky_fan ring underside 814.8; base bottom 808.8 - 0.72*0.85 = 808.19 sits 0.6-1.2 m inside the merlon tops. Verify visible seating against mega_pyramid.glb before enabling."
+  },
+  {
+   "id": "mortar_pyramid_270",
+   "node": "mortar_pod",
+   "space": "host-local",
+   "host": "pyramid",
+   "host_node": "pyramid_assembly",
+   "host_anchor": "outer_merlon_ring",
+   "lx": 0,
+   "ly": 808.8,
+   "lz": -27.5,
+   "lry_deg": -180,
+   "scale": 0.72,
+   "x": -115.91,
+   "y": 808.8,
+   "z": 657.359,
+   "ry_deg": -10,
+   "seat_basis": "outer merlon ring r 27-28.5, top 808.8-809.4 (R9/R10 ray casts); azimuths 0/90/180/270 clear of the diagonal R9 beam_pod (r 23.5) and R10 sky_fan (r 24) mounts by 45 deg / 19.9 m",
+   "clearance": {
+    "dist_m": 19.86,
+    "nearest": "show_pyramid_beam_2"
+   },
+   "note": "scale 0.72: tube top 808.8 + 0.72*7.19 = 813.98 < sky_fan ring underside 814.8; base bottom 808.8 - 0.72*0.85 = 808.19 sits 0.6-1.2 m inside the merlon tops. Verify visible seating against mega_pyramid.glb before enabling."
+  },
+  {
+   "id": "stage_sign_hub_plaza_north",
+   "node": "stage_sign",
+   "space": "world",
+   "x": -5.4,
+   "y": 0.6,
+   "z": 15.3,
+   "ry_deg": 180,
+   "scale": 0.78,
+   "ground_y_measured": 0.6,
+   "seat_basis": "hub plaza flat (heightAt = 0.60 m); base embed 1.10 m x 0.78 = 0.86 m -> origin at ground 0.60 sinks the plinth bottom to -0.26; deck embed 0.55 x 0.78 = 0.43 m",
+   "clearance": {
+    "width_m": 10.73,
+    "height_m": 8.78,
+    "depth_m": 4.85
+   },
+   "note": "faces -Z (yaw 180) toward the hub/start camera. Footprint x [-10.77,-0.03], z [14.72,15.88]: 1.0 m clear of the atrium frontage (x>=1 @ z 14.27..19.73), 5.3 m from the teleport pad centre (>3.58 rim), 10 m from the lamp ring. At 0.78 it fills a large part of the 1280x720 hub frame at 23 m - re-check show-frame metrics (median/clip) or move off the six scored photo viewpoints."
+  },
+  {
+   "id": "lantern_plaza_-12_4.5",
+   "node": "lantern_rig",
+   "space": "world",
+   "x": -12,
+   "y": 0.6,
+   "z": 4.5,
+   "ry_deg": 110.556,
+   "scale": 0.62,
+   "ground_y_measured": 0.6,
+   "seat_basis": "hub plaza flat (heightAt = 0.60); base embed 1.2 x 0.62 = 0.74 m; footprint 3.2 x 2.9 m",
+   "clearance": {
+    "clear_of": [
+     "hab x<=-14.25",
+     "arcade x>=14.25",
+     "lamp ring r 7",
+     "teleport pad (-6.77,9.98) r 3.58",
+     "flagmast (5.53,4)"
+    ],
+    "margin_m": 0.65
+   },
+   "note": "optional festival dressing (4 posts around the hub lamp ring); span 12.8*0.62 = 7.9 m, mast top 14.3*0.62 = 8.9 m. Verify against housekeeping props before enabling."
+  },
+  {
+   "id": "lantern_plaza_12_4.5",
+   "node": "lantern_rig",
+   "space": "world",
+   "x": 12,
+   "y": 0.6,
+   "z": 4.5,
+   "ry_deg": -110.556,
+   "scale": 0.62,
+   "ground_y_measured": 0.6,
+   "seat_basis": "hub plaza flat (heightAt = 0.60); base embed 1.2 x 0.62 = 0.74 m; footprint 3.2 x 2.9 m",
+   "clearance": {
+    "clear_of": [
+     "hab x<=-14.25",
+     "arcade x>=14.25",
+     "lamp ring r 7",
+     "teleport pad (-6.77,9.98) r 3.58",
+     "flagmast (5.53,4)"
+    ],
+    "margin_m": 0.65
+   },
+   "note": "optional festival dressing (4 posts around the hub lamp ring); span 12.8*0.62 = 7.9 m, mast top 14.3*0.62 = 8.9 m. Verify against housekeeping props before enabling."
+  },
+  {
+   "id": "lantern_plaza_-12_-6",
+   "node": "lantern_rig",
+   "space": "world",
+   "x": -12,
+   "y": 0.6,
+   "z": -6,
+   "ry_deg": 63.435,
+   "scale": 0.62,
+   "ground_y_measured": 0.6,
+   "seat_basis": "hub plaza flat (heightAt = 0.60); base embed 1.2 x 0.62 = 0.74 m; footprint 3.2 x 2.9 m",
+   "clearance": {
+    "clear_of": [
+     "hab x<=-14.25",
+     "arcade x>=14.25",
+     "lamp ring r 7",
+     "teleport pad (-6.77,9.98) r 3.58",
+     "flagmast (5.53,4)"
+    ],
+    "margin_m": 0.65
+   },
+   "note": "optional festival dressing (4 posts around the hub lamp ring); span 12.8*0.62 = 7.9 m, mast top 14.3*0.62 = 8.9 m. Verify against housekeeping props before enabling."
+  },
+  {
+   "id": "lantern_plaza_12_-6",
+   "node": "lantern_rig",
+   "space": "world",
+   "x": 12,
+   "y": 0.6,
+   "z": -6,
+   "ry_deg": -63.435,
+   "scale": 0.62,
+   "ground_y_measured": 0.6,
+   "seat_basis": "hub plaza flat (heightAt = 0.60); base embed 1.2 x 0.62 = 0.74 m; footprint 3.2 x 2.9 m",
+   "clearance": {
+    "clear_of": [
+     "hab x<=-14.25",
+     "arcade x>=14.25",
+     "lamp ring r 7",
+     "teleport pad (-6.77,9.98) r 3.58",
+     "flagmast (5.53,4)"
+    ],
+    "margin_m": 0.65
+   },
+   "note": "optional festival dressing (4 posts around the hub lamp ring); span 12.8*0.62 = 7.9 m, mast top 14.3*0.62 = 8.9 m. Verify against housekeeping props before enabling."
+  }
+ ],
+ "firework_launch_points": [
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 0,
+   "row": "back",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -137.324,
+   "y": 813.838,
+   "z": 623.65,
+   "dx": -0.1519,
+   "dy": 0.9848,
+   "dz": -0.0842
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 1,
+   "row": "back",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -137.573,
+   "y": 813.838,
+   "z": 624.943,
+   "dx": -0.1665,
+   "dy": 0.9848,
+   "dz": -0.0494
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 2,
+   "row": "back",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -137.803,
+   "y": 813.838,
+   "z": 626.247,
+   "dx": -0.1733,
+   "dy": 0.9848,
+   "dz": -0.0106
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 3,
+   "row": "back",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -138.011,
+   "y": 813.838,
+   "z": 627.547,
+   "dx": -0.1715,
+   "dy": 0.9848,
+   "dz": 0.0271
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 4,
+   "row": "mid",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -138.506,
+   "y": 813.13,
+   "z": 623.357,
+   "dx": -0.2411,
+   "dy": 0.9613,
+   "dz": -0.1336
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 5,
+   "row": "mid",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -138.777,
+   "y": 813.13,
+   "z": 624.702,
+   "dx": -0.2643,
+   "dy": 0.9613,
+   "dz": -0.0783
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 6,
+   "row": "mid",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -139.017,
+   "y": 813.13,
+   "z": 626.062,
+   "dx": -0.2752,
+   "dy": 0.9613,
+   "dz": -0.0168
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 7,
+   "row": "mid",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -139.222,
+   "y": 813.13,
+   "z": 627.418,
+   "dx": -0.2722,
+   "dy": 0.9613,
+   "dz": 0.0431
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 8,
+   "row": "front",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -139.681,
+   "y": 812.396,
+   "z": 623.067,
+   "dx": -0.3276,
+   "dy": 0.9272,
+   "dz": -0.1817
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 9,
+   "row": "front",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -139.973,
+   "y": 812.396,
+   "z": 624.462,
+   "dx": -0.3592,
+   "dy": 0.9272,
+   "dz": -0.1064
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 10,
+   "row": "front",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -140.223,
+   "y": 812.396,
+   "z": 625.878,
+   "dx": -0.3739,
+   "dy": 0.9272,
+   "dz": -0.0229
+  },
+  {
+   "pod": "mortar_pyramid_0",
+   "muzzle": 11,
+   "row": "front",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -140.426,
+   "y": 812.396,
+   "z": 627.289,
+   "dx": -0.37,
+   "dy": 0.9272,
+   "dz": 0.0586
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 0,
+   "row": "back",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -104.508,
+   "y": 813.838,
+   "z": 604.088,
+   "dx": 0.0842,
+   "dy": 0.9848,
+   "dz": -0.1519
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 1,
+   "row": "back",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -105.801,
+   "y": 813.838,
+   "z": 603.839,
+   "dx": 0.0494,
+   "dy": 0.9848,
+   "dz": -0.1665
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 2,
+   "row": "back",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -107.104,
+   "y": 813.838,
+   "z": 603.609,
+   "dx": 0.0106,
+   "dy": 0.9848,
+   "dz": -0.1733
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 3,
+   "row": "back",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -108.405,
+   "y": 813.838,
+   "z": 603.401,
+   "dx": -0.0271,
+   "dy": 0.9848,
+   "dz": -0.1715
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 4,
+   "row": "mid",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -104.215,
+   "y": 813.13,
+   "z": 602.906,
+   "dx": 0.1336,
+   "dy": 0.9613,
+   "dz": -0.2411
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 5,
+   "row": "mid",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -105.56,
+   "y": 813.13,
+   "z": 602.635,
+   "dx": 0.0783,
+   "dy": 0.9613,
+   "dz": -0.2643
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 6,
+   "row": "mid",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -106.92,
+   "y": 813.13,
+   "z": 602.395,
+   "dx": 0.0168,
+   "dy": 0.9613,
+   "dz": -0.2752
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 7,
+   "row": "mid",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -108.276,
+   "y": 813.13,
+   "z": 602.19,
+   "dx": -0.0431,
+   "dy": 0.9613,
+   "dz": -0.2722
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 8,
+   "row": "front",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -103.925,
+   "y": 812.396,
+   "z": 601.73,
+   "dx": 0.1817,
+   "dy": 0.9272,
+   "dz": -0.3276
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 9,
+   "row": "front",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -105.32,
+   "y": 812.396,
+   "z": 601.438,
+   "dx": 0.1064,
+   "dy": 0.9272,
+   "dz": -0.3592
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 10,
+   "row": "front",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -106.735,
+   "y": 812.396,
+   "z": 601.189,
+   "dx": 0.0229,
+   "dy": 0.9272,
+   "dz": -0.3739
+  },
+  {
+   "pod": "mortar_pyramid_90",
+   "muzzle": 11,
+   "row": "front",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -108.147,
+   "y": 812.396,
+   "z": 600.986,
+   "dx": -0.0586,
+   "dy": 0.9272,
+   "dz": -0.37
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 0,
+   "row": "back",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -84.946,
+   "y": 813.838,
+   "z": 636.904,
+   "dx": 0.1519,
+   "dy": 0.9848,
+   "dz": 0.0842
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 1,
+   "row": "back",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -84.696,
+   "y": 813.838,
+   "z": 635.611,
+   "dx": 0.1665,
+   "dy": 0.9848,
+   "dz": 0.0494
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 2,
+   "row": "back",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -84.467,
+   "y": 813.838,
+   "z": 634.307,
+   "dx": 0.1733,
+   "dy": 0.9848,
+   "dz": 0.0106
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 3,
+   "row": "back",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -84.259,
+   "y": 813.838,
+   "z": 633.007,
+   "dx": 0.1715,
+   "dy": 0.9848,
+   "dz": -0.0271
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 4,
+   "row": "mid",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -83.764,
+   "y": 813.13,
+   "z": 637.197,
+   "dx": 0.2411,
+   "dy": 0.9613,
+   "dz": 0.1336
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 5,
+   "row": "mid",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -83.493,
+   "y": 813.13,
+   "z": 635.852,
+   "dx": 0.2643,
+   "dy": 0.9613,
+   "dz": 0.0783
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 6,
+   "row": "mid",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -83.253,
+   "y": 813.13,
+   "z": 634.492,
+   "dx": 0.2752,
+   "dy": 0.9613,
+   "dz": 0.0168
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 7,
+   "row": "mid",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -83.048,
+   "y": 813.13,
+   "z": 633.136,
+   "dx": 0.2722,
+   "dy": 0.9613,
+   "dz": -0.0431
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 8,
+   "row": "front",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -82.588,
+   "y": 812.396,
+   "z": 637.487,
+   "dx": 0.3276,
+   "dy": 0.9272,
+   "dz": 0.1817
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 9,
+   "row": "front",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -82.296,
+   "y": 812.396,
+   "z": 636.092,
+   "dx": 0.3592,
+   "dy": 0.9272,
+   "dz": 0.1064
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 10,
+   "row": "front",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -82.047,
+   "y": 812.396,
+   "z": 634.676,
+   "dx": 0.3739,
+   "dy": 0.9272,
+   "dz": 0.0229
+  },
+  {
+   "pod": "mortar_pyramid_180",
+   "muzzle": 11,
+   "row": "front",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -81.844,
+   "y": 812.396,
+   "z": 633.265,
+   "dx": 0.37,
+   "dy": 0.9272,
+   "dz": -0.0586
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 0,
+   "row": "back",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -117.762,
+   "y": 813.838,
+   "z": 656.466,
+   "dx": -0.0842,
+   "dy": 0.9848,
+   "dz": 0.1519
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 1,
+   "row": "back",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -116.469,
+   "y": 813.838,
+   "z": 656.715,
+   "dx": -0.0494,
+   "dy": 0.9848,
+   "dz": 0.1665
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 2,
+   "row": "back",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -115.165,
+   "y": 813.838,
+   "z": 656.945,
+   "dx": -0.0106,
+   "dy": 0.9848,
+   "dz": 0.1733
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 3,
+   "row": "back",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -113.865,
+   "y": 813.838,
+   "z": 657.153,
+   "dx": 0.0271,
+   "dy": 0.9848,
+   "dz": 0.1715
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 4,
+   "row": "mid",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -118.055,
+   "y": 813.13,
+   "z": 657.648,
+   "dx": -0.1336,
+   "dy": 0.9613,
+   "dz": 0.2411
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 5,
+   "row": "mid",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -116.71,
+   "y": 813.13,
+   "z": 657.919,
+   "dx": -0.0783,
+   "dy": 0.9613,
+   "dz": 0.2643
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 6,
+   "row": "mid",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -115.35,
+   "y": 813.13,
+   "z": 658.159,
+   "dx": -0.0168,
+   "dy": 0.9613,
+   "dz": 0.2752
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 7,
+   "row": "mid",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -113.993,
+   "y": 813.13,
+   "z": 658.364,
+   "dx": 0.0431,
+   "dy": 0.9613,
+   "dz": 0.2722
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 8,
+   "row": "front",
+   "col": 0,
+   "accent": "neon_cyan",
+   "x": -118.345,
+   "y": 812.396,
+   "z": 658.823,
+   "dx": -0.1817,
+   "dy": 0.9272,
+   "dz": 0.3276
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 9,
+   "row": "front",
+   "col": 1,
+   "accent": "neon_magenta",
+   "x": -116.949,
+   "y": 812.396,
+   "z": 659.116,
+   "dx": -0.1064,
+   "dy": 0.9272,
+   "dz": 0.3592
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 10,
+   "row": "front",
+   "col": 2,
+   "accent": "neon_magenta",
+   "x": -115.534,
+   "y": 812.396,
+   "z": 659.365,
+   "dx": -0.0229,
+   "dy": 0.9272,
+   "dz": 0.3739
+  },
+  {
+   "pod": "mortar_pyramid_270",
+   "muzzle": 11,
+   "row": "front",
+   "col": 3,
+   "accent": "neon_cyan",
+   "x": -114.123,
+   "y": 812.396,
+   "z": 659.568,
+   "dx": 0.0586,
+   "dy": 0.9272,
+   "dz": 0.37
+  }
+ ],
+ "firework_launch_note": [
+  "firework_launch_points = the 48 world-space muzzles of the 4 recommended pyramid mortar_pod mounts (y ~ 814).",
+  "m4 fireworks.js currently only relocates rocket launch pads for anchors with y <= 140 and keeps its own burst site table (r 372-450, y 44-74), so these high muzzle points are visual launch sources unless m4 opts in OR mortar_pod is mounted at a low site (the transform is the same host->world rule as recommended_mounts; anchors.json carries the 12 local muzzle_center/dir per pod)."
+ ],
+ "recommended_summary": {
+  "lantern_rig_host_local": 6,
+  "mortar_pod_host_local": 4,
+  "stage_sign_world": 1,
+  "lantern_rig_world_optional": 4,
+  "existing_r9_r10_show_mounts": 41,
+  "host_local_transform": "identical to megacity.js computeShowMounts: x=h.x+hsx*lx*cos(hry)+hsz*lz*sin(hry); y=h.y+hsy*ly; z=h.z-hsx*lx*sin(hry)+hsz*lz*cos(hry); ry=hry+lry; world_scale=host_scale*mount_scale",
+  "min_clearance_host_local_m": 19.86
+ },
+ "avoid": [
+  "skyring_pier: only 6 piers exist (00,02,04,06,08,10) and all carry R9 beam_pod at y=94.0 / yaw 180 / scale 0.9",
+  "pyramid azimuths 45+90k (r 23.5-24): R9 beam_pod + R10 sky_fan",
+  "rimwall tower_a seats: R9 laser_mast + R10 holo_ribbon (rimwall_a x=-76, rimwall_b x=+80, z=16)",
+  "stadium hub (y 320-323): R9 ring_emitter + R10 cloud_lens; stadium towers: R9 beam_pod; arch crown/towers: R9 + R10 mounts; holotower crown: R9 beam_pod + holo_lens",
+  "hub plaza furniture (R10 props.js): FRONTAGES atrium x 1..15 z 14.27..19.73, hab x -19.8..-14.3, arcade x 14.3..19.8 z -9.5..3.5; lamp ring r 7; teleport pad (-6.77, 9.98, rim 3.15); flagmast (5.53, 4); astronaut (3, 6); spaceport gate z -13.5"
+ ]
+}

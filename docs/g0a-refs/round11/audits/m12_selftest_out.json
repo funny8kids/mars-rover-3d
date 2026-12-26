@@ -1,0 +1,230 @@
+{
+ "file": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/out/mega_festival_kit.glb",
+ "checks": {
+  "palette_subset": true,
+  "mats_le_8": true,
+  "mats_exactly_8": true,
+  "neon_strength": true,
+  "no_textures": true,
+  "nodes_3": true,
+  "layout_apart_lantern_rig": true,
+  "layout_apart_mortar_pod": true,
+  "layout_apart_stage_sign": true,
+  "cap_lantern_rig": true,
+  "closed_lantern_rig": true,
+  "multi_mat_lantern_rig": true,
+  "cap_mortar_pod": true,
+  "closed_mortar_pod": true,
+  "multi_mat_mortar_pod": true,
+  "cap_stage_sign": true,
+  "closed_stage_sign": true,
+  "multi_mat_stage_sign": true,
+  "total_tris_le_8000": true,
+  "total_verts_le_30000": true,
+  "kb_le_3072": true,
+  "all_8_palette_used": true,
+  "x_centered_origin": true,
+  "z_centered_mortar_lantern": true,
+  "embed_range": true,
+  "mortar_pod_size": true,
+  "lantern_rig_size": true,
+  "stage_sign_size": true,
+  "anchors_12_muzzles_up": true,
+  "anchors_12_lanterns_4_swags": true,
+  "anchors_34_marquee_bulbs": true,
+  "anchors_crest_emblem": true,
+  "anchors_inside_bbox": true,
+  "anchors_host_local_mounts": true,
+  "anchors_world_ground_measured": true,
+  "anchors_48_launch_points": true,
+  "anchors_avoid_list": true,
+  "audit_files_present": true,
+  "visual_audit_all_zero": true,
+  "glb_report_ok": true,
+  "three_load_ok": true,
+  "art_budget_pass": true,
+  "visual_audit_log_zero_line": true,
+  "sha256_two_builds_match": true,
+  "previews_ge_6": true,
+  "preview_stats_ge_6": true
+ },
+ "details": {
+  "mats_le_8": 8,
+  "neon_strength": "cyan5 magenta5 amber4.5 white4",
+  "layout_apart_lantern_rig": [
+   19.22,
+   0,
+   0
+  ],
+  "layout_apart_mortar_pod": [
+   4.91,
+   0,
+   0
+  ],
+  "layout_apart_stage_sign": [
+   35.49,
+   0,
+   0
+  ],
+  "cap_lantern_rig": 3076,
+  "multi_mat_lantern_rig": 8,
+  "cap_mortar_pod": 2768,
+  "multi_mat_mortar_pod": 8,
+  "cap_stage_sign": 2112,
+  "multi_mat_stage_sign": 8,
+  "nodes": {
+   "lantern_rig": {
+    "tris": 3076,
+    "verts": 4718,
+    "bnd": 0,
+    "bbox": {
+     "min": [
+      -6.395,
+      -1.2,
+      -2.375
+     ],
+     "max": [
+      6.395,
+      13.852,
+      2.48
+     ]
+    },
+    "materials": [
+     "mega_dark",
+     "mega_hull",
+     "mega_steel",
+     "mega_trim",
+     "neon_amber",
+     "neon_cyan",
+     "neon_magenta",
+     "neon_white"
+    ]
+   },
+   "mortar_pod": {
+    "tris": 2768,
+    "verts": 4044,
+    "bnd": 0,
+    "bbox": {
+     "min": [
+      -4.91,
+      -0.85,
+      -4.56
+     ],
+     "max": [
+      4.91,
+      7.285,
+      4.9
+     ]
+    },
+    "materials": [
+     "mega_dark",
+     "mega_hull",
+     "mega_steel",
+     "mega_trim",
+     "neon_amber",
+     "neon_cyan",
+     "neon_magenta",
+     "neon_white"
+    ]
+   },
+   "stage_sign": {
+    "tris": 2112,
+    "verts": 4016,
+    "bnd": 0,
+    "bbox": {
+     "min": [
+      -6.875,
+      -1.1,
+      -1.775
+     ],
+     "max": [
+      6.875,
+      10.15,
+      4.45
+     ]
+    },
+    "materials": [
+     "mega_dark",
+     "mega_hull",
+     "mega_steel",
+     "mega_trim",
+     "neon_amber",
+     "neon_cyan",
+     "neon_magenta",
+     "neon_white"
+    ]
+   }
+  },
+  "total_tris_le_8000": 7956,
+  "total_verts_le_30000": 12778,
+  "kb_le_3072": 466,
+  "z_centered_mortar_lantern": {
+   "mp": 0.34000000000000075,
+   "lr": 0.10499999999999998
+  },
+  "embed_range": [
+   -0.85,
+   -1.2,
+   -1.1
+  ],
+  "mortar_pod_size": [
+   9.82,
+   8.13,
+   9.46
+  ],
+  "lantern_rig_size": [
+   12.79,
+   15.05,
+   4.86
+  ],
+  "stage_sign_size": [
+   13.75,
+   11.25,
+   6.22
+  ],
+  "anchors_host_local_mounts": 10,
+  "anchors_world_ground_measured": 5,
+  "visual_audit_all_zero": {
+   "bnd": 0,
+   "nm": 0,
+   "deg": 0,
+   "inc": 0,
+   "inv": 0,
+   "looseV": 0,
+   "looseE": 0,
+   "float": 0,
+   "encl": 0,
+   "inter": 0,
+   "copl": 0,
+   "dup": 0,
+   "obj": 0
+  },
+  "three_load_ok": {
+   "nodeCount": 3,
+   "tris": 7956
+  },
+  "art_budget_pass": {
+   "bytes": 477120,
+   "kb": 465.94,
+   "tris": 7956,
+   "verts": 12778,
+   "images": 0,
+   "imgMB": 0,
+   "maxResPx": 0,
+   "mats": 8
+  },
+  "sha256_two_builds_match": "ff86e1f5671ed531120e70633f167ef2f2d051028907115b56bb7b6a8d114ef1",
+  "previews_ge_6": 13,
+  "preview_stats_ge_6": 13
+ },
+ "ok": true,
+ "bytes": 477120,
+ "sha256": "ff86e1f5671ed531120e70633f167ef2f2d051028907115b56bb7b6a8d114ef1",
+ "node_names": [
+  "lantern_rig",
+  "mortar_pod",
+  "stage_sign"
+ ],
+ "total_tris": 7956,
+ "total_verts": 12778
+}

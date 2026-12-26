@@ -1,0 +1,383 @@
+{
+ "schema": "rsb.round11_verify/v1",
+ "mode": "integrated src=public/assets",
+ "repo": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo",
+ "integrated": true,
+ "baseline": {
+  "file": ".ultramath/smy3piz6g/m15/out/baseline_r10_contract.json",
+  "loaded": true,
+  "sha256": "2a7c079cf775979e68d0c7147c1970e1538985aa28c79c7105aa581b181fe5f9"
+ },
+ "glb": {
+  "asset": "mega_festival_kit",
+  "member": "m12",
+  "pass_": true,
+  "found": true,
+  "path": "public/assets/mega_festival_kit.glb",
+  "info": {
+   "tris": 7956,
+   "verts": 12778,
+   "kb": 465.9375,
+   "imgMB": 0.0,
+   "maxRes": 0,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_white"
+   ],
+   "emissiveStrength": [
+    null,
+    null,
+    null,
+    null,
+    5,
+    5,
+    4.5,
+    4
+   ],
+   "prims": 24,
+   "meshes": 3,
+   "extensionsUsed": [
+    "KHR_materials_emissive_strength"
+   ],
+   "mats": 8,
+   "images": 0,
+   "nodeCount": 3,
+   "nodeTris": {
+    "lantern_rig": 3076,
+    "mortar_pod": 2768,
+    "stage_sign": 2112
+   },
+   "sha256": "ff86e1f5671ed531120e70633f167ef2f2d051028907115b56bb7b6a8d114ef1",
+   "bytes": 477120,
+   "textures": 0,
+   "budget_line": "mega_festival_kit     prop_kit         7956   25000    466    0.0     0    8  PASS",
+   "brief": {
+    "mortar_pod:bbox": {
+     "ok": true,
+     "detail": "W 9.8 H 8.1 D 9.5 baseY -0.9 ctr(0.0,0.2)"
+    },
+    "mortar_pod:tris>0": {
+     "ok": true,
+     "detail": "2768 tris"
+    },
+    "lantern_rig:bbox": {
+     "ok": true,
+     "detail": "W 12.8 H 15.1 D 4.9 baseY -1.2 ctr(0.0,0.1)"
+    },
+    "lantern_rig:tris>0": {
+     "ok": true,
+     "detail": "3076 tris"
+    },
+    "stage_sign:bbox": {
+     "ok": true,
+     "detail": "W 13.8 H 11.2 D 6.2 baseY -1.1 ctr(0.0,1.3)"
+    },
+    "stage_sign:tris>0": {
+     "ok": true,
+     "detail": "2112 tris"
+    },
+    "kit:tris<=8000": {
+     "ok": true,
+     "detail": "7956 tris"
+    },
+    "kit:nodes3": {
+     "ok": true,
+     "detail": "mesh nodes present: mortar_pod, lantern_rig, stage_sign"
+    }
+   },
+   "bbox": {
+    "lantern_rig": [
+     -6.39,
+     -1.2,
+     -2.38,
+     6.39,
+     13.85,
+     2.48
+    ],
+    "mortar_pod": [
+     -4.91,
+     -0.85,
+     -4.56,
+     4.91,
+     7.29,
+     4.9
+    ],
+    "stage_sign": [
+     -6.88,
+     -1.1,
+     -1.77,
+     6.88,
+     10.15,
+     4.45
+    ]
+   },
+   "three_bbox": {
+    "min": [
+     0,
+     -1.2000000476837158,
+     -4.559999942779541
+    ],
+    "max": [
+     42.36000061035156,
+     13.85200023651123,
+     4.900000095367432
+    ]
+   },
+   "three_tris": 7956,
+   "nodes_closed": 3,
+   "nodes_total": 3,
+   "sheet_forecast": [
+    "mega_dark",
+    "mega_hull",
+    "mega_steel",
+    "mega_trim",
+    "neon_amber",
+    "neon_cyan",
+    "neon_magenta"
+   ],
+   "boundary_edges_total": 0,
+   "audit": {
+    "file": ".ultramath/smy3piz6g/m12/audits/visual_audit.json",
+    "inv": 0,
+    "nm": 0,
+    "deg": 0,
+    "bnd": 0,
+    "flo": 0,
+    "inter": 0,
+    "copl": 0,
+    "loose_gap": 337
+   },
+   "anchors_file": ".ultramath/smy3piz6g/m12/audits/anchors.json"
+  },
+  "checks": {
+   "exists": {
+    "pass_": true,
+    "detail": "public/assets/mega_festival_kit.glb"
+   },
+   "budget": {
+    "pass_": true,
+    "detail": "prop_kit         7956   25000    466    0.0     0    8  PASS"
+   },
+   "palette": {
+    "pass_": true,
+    "detail": "8 mats all palette (<=8); neon=neon_cyan,neon_magenta,neon_amber,neon_white; 0 textures"
+   },
+   "nodes": {
+    "pass_": true,
+    "detail": "all 3 required nodes present: mortar_pod,lantern_rig,stage_sign"
+   },
+   "brief": {
+    "pass_": true,
+    "detail": "8/8 brief checks pass: mortar_pod:bbox [W 9.8 H 8.1 D 9.5 baseY -0.9 ctr(0.0,0.2)]; mortar_pod:tris>0 [2768 tris]; lantern_rig:bbox [W 12.8 H 15.1 D 4.9 baseY -1.2 ctr(0.0,0.1)]; lantern_rig:tris>0 [3076 tris]; stage_sign:bbox [W 13.8 H 11.2 D 6.2 baseY -1.1 ctr(0.0,1.3)]; stage_sign:tris>0 [2112 tris]; kit:tris<=8000 [7956 tris]; kit:nodes3 [mesh nodes present: mortar_pod, lantern_rig, stage_sign]"
+   },
+   "three_load_check": {
+    "pass_": true,
+    "detail": "meshes=24 tris=7956 nodes=3"
+   },
+   "closed_shells": {
+    "pass_": true,
+    "detail": "3/3 mesh nodes closed (welded 0.1 mm, 0 non-sheet boundary edges)"
+   },
+   "audit": {
+    "pass_": true,
+    "detail": "inv=0 nm=0 deg=0 bnd=0 float=0 inter=0 copl=0 (gap=337) [.ultramath/smy3piz6g/m12/audits/visual_audit.json]"
+   },
+   "anchors": {
+    "pass_": true,
+    "detail": "anchors.json .ultramath/smy3piz6g/m12/audits/anchors.json: nodes=mortar_pod,lantern_rig,stage_sign mountTable=True (47249 B)"
+   },
+   "determinism": {
+    "pass_": true,
+    "detail": "WARN no sha256 logs in m12/audits"
+   }
+  },
+  "warnings": [
+   "audit loose_gap=337"
+  ]
+ },
+ "js": [],
+ "gates": [
+  {
+   "check": "audit_double_sided --check",
+   "pass_": true,
+   "detail": "SHEET_MATERIALS matches the library: 61 materials, 709414 of 1356892 triangles kept DoubleSide (52.3%)."
+  },
+  {
+   "check": "check-js",
+   "pass_": true,
+   "detail": "RESULT: PASS  (0 syntax, 0 missing, 0 bare, 0 cycles)"
+  },
+  {
+   "check": "check-imports",
+   "pass_": true,
+   "detail": "PASS — 0 errors"
+  },
+  {
+   "check": "fonts check",
+   "pass_": true,
+   "detail": "OK (--check wrote nothing)"
+  },
+  {
+   "check": "asset public/assets/mega_festival_kit.glb",
+   "pass_": true,
+   "detail": "present (477120 B)"
+  },
+  {
+   "check": "js m1 (environment.js)",
+   "pass_": true,
+   "detail": "src/world/environment.js: node --check ok; contract 12/12"
+  },
+  {
+   "check": "js m2 (megacity.js)",
+   "pass_": true,
+   "detail": "src/world/megacity.js: node --check ok; contract 12/12"
+  },
+  {
+   "check": "js m3 (post.js)",
+   "pass_": true,
+   "detail": "src/fx/post.js: node --check ok; contract 11/11"
+  },
+  {
+   "check": "js m4 (fireworks.js)",
+   "pass_": true,
+   "detail": "src/fx/fireworks.js: node --check ok; contract 9/9"
+  },
+  {
+   "check": "js m5 (night_show.js)",
+   "pass_": true,
+   "detail": "src/fx/night_show.js: node --check ok; contract 10/10; WARN night_show delegates fireworks.update() to main.js (setShow=3362; check integrated wiring)"
+  },
+  {
+   "check": "js m6 (night_audio.js)",
+   "pass_": true,
+   "detail": "src/audio/night_audio.js: node --check ok; contract 11/11"
+  },
+  {
+   "check": "js m7 (sky.js)",
+   "pass_": true,
+   "detail": "src/world/sky.js: node --check ok; contract 9/9"
+  },
+  {
+   "check": "js m8 (sky_holo.js)",
+   "pass_": true,
+   "detail": "src/fx/sky_holo.js: node --check ok; contract 10/10"
+  },
+  {
+   "check": "js m9 (wet_ground.js)",
+   "pass_": true,
+   "detail": "src/fx/wet_ground.js: node --check ok; contract 10/10"
+  },
+  {
+   "check": "js m10 (neon_life.js)",
+   "pass_": true,
+   "detail": "src/fx/neon_life.js: node --check ok; contract 9/9"
+  },
+  {
+   "check": "js m11 (thunder_lightning.js)",
+   "pass_": true,
+   "detail": "src/fx/thunder_lightning.js: node --check ok; contract 10/10"
+  },
+  {
+   "check": "wiring main import fireworks",
+   "pass_": true,
+   "detail": "main.js imports fireworks.js + createFireworks"
+  },
+  {
+   "check": "wiring main fireworks/nightShow/showBeams/wetGround",
+   "pass_": true,
+   "detail": "main.js wires fireworks,nightShow,createNightShow,showBeams,wetGround"
+  },
+  {
+   "check": "wiring main fireworks.update",
+   "pass_": true,
+   "detail": "main.js calls fireworks.update(...) each frame"
+  },
+  {
+   "check": "wiring megacity crown",
+   "pass_": true,
+   "detail": "megacity.js references mega_sky_crown + 3 crown nodes + computeCrownMounts"
+  },
+  {
+   "check": "wiring night_show fireworks+showBeams+wetGround",
+   "pass_": true,
+   "detail": "night_show.js drives fireworks/showBeams/wetGround via setShow"
+  },
+  {
+   "check": "wiring audio burst cue",
+   "pass_": true,
+   "detail": "night_audio.js + night_show.js carry the 'burst' cue"
+  },
+  {
+   "check": "wiring festival kit asset",
+   "pass_": true,
+   "detail": "mega_festival_kit referenced in megacity.js"
+  },
+  {
+   "check": "src fireworks module present",
+   "pass_": true,
+   "detail": "src/fx/fireworks.js present with createFireworks"
+  },
+  {
+   "check": "m12 previews (>=6 png)",
+   "pass_": true,
+   "detail": "13 preview PNG(s) in .ultramath/smy3piz6g/m12/previews: kit_all_front.png, kit_all_threeq.png, kit_lantern_rig_front.png, kit_lantern_rig_night.png, kit_lantern_rig_threeq.png, kit_lineup_day.png, kit_lineup_night.png, kit_mortar_pod_front.png"
+  },
+  {
+   "check": "m13 shot11 tool (shot11.mjs+stats11.py+SHOT-TOOL11.md)",
+   "pass_": true,
+   "detail": "shot11.mjs node --check ok; fireworks=True show-program=True; stats11.py syntax ok; SHOT-TOOL11.md 23906 B"
+  },
+  {
+   "check": "m13 baseline previews (>=14 base11 png+json 1280x720)",
+   "pass_": true,
+   "detail": "present=14 (start,hub,site_n,site_s,site_e,site_w,chase_start,chase_hub,dusk_start,day_start,storm_start,show_hub,bolt_start,menu)"
+  },
+  {
+   "check": "m13 base11 stats+manifest",
+   "pass_": true,
+   "detail": "base11_stats.json + base11_manifest.json ok (70165 B stats)"
+  },
+  {
+   "check": "m14 TUNING-R11.md + selftest.mjs",
+   "pass_": true,
+   "detail": "40605 bytes, 547 lines, 推荐=True R11=True 敏感度=True; selftest.mjs=ok"
+  },
+  {
+   "check": "m16 scripts (static_scan + qa11)",
+   "pass_": true,
+   "detail": "static_scan ok; qa11 ok"
+  },
+  {
+   "check": "m16 static_scan_r11 (404=0)",
+   "pass_": true,
+   "detail": "404-like counters=[0, 0, 0] ok=True -> 0 missing"
+  },
+  {
+   "check": "m16 qa_r11_base",
+   "pass_": true,
+   "detail": "R10-tree baseline: shots=11 (night_start,night_hub,night_site_n,night_site_s,night_site_e,night_site_w,day_start,dusk_start), pass=150 fail=0 skip=7 warn=0, pageErrors=0 consoleErrors=0"
+  },
+  {
+   "check": "m16 QA report+previews",
+   "pass_": true,
+   "detail": "28 preview png, QA-REPORT-R11.md 29196 B"
+  }
+ ],
+ "summary": {
+  "glb_pass": 1,
+  "glb_total": 1,
+  "js_pass": 0,
+  "js_total": 0,
+  "gates_pass": 33,
+  "gates_total": 33,
+  "pass_": 34,
+  "fail": 0,
+  "ok": true
+ }
+}

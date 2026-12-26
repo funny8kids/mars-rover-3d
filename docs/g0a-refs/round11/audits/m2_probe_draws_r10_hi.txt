@@ -1,0 +1,73 @@
+stats {"draws":65,"tris":536969,"verts":550417,"materials":31,"byGroup":{"static":27,"maglev":0,"airships":19,"flagship":19}}
+cull {"processed":564575,"kept":536969,"dropped":27606,"droppedGround":4450,"droppedSubpixel":23156,"lodProcessed":594528,"lodKept":490343}
+
+== Megacity static  draws=27 tris=466987 verts=481775
+   140910 tris  116827 v  x1  [mega_steel]  mega_static:mega_steel
+    66682 tris   76611 v  x1  [mega_dark]  mega_static:mega_dark
+    65785 tris   75594 v  x1  [mega_trim]  mega_static:mega_trim
+    47601 tris   55537 v  x1  [mega_hull]  mega_static:mega_hull
+    44096 tris   43986 v  x1  [neon_cyan]  mega_static:neon_cyan
+    37833 tris   39187 v  x1  [neon_amber]  mega_static:neon_amber
+    17893 tris   20992 v  x1  [neon_magenta]  mega_static:neon_magenta
+     7020 tris    5231 v  x1  [neon_white]  mega_static:neon_white
+     6419 tris   10066 v  x1  [neon_red]  mega_static:neon_red
+     4592 tris    5130 v  x1  [mega_windows]  mega_static:mega_windows
+     4402 tris    2615 v  x1  [mega_rust]  mega_static:mega_rust
+     3744 tris    7488 v  x1  [mega_windows]  mega_static:mega_windows
+     3430 tris    4191 v  x1  [mega_windows]  mega_static:mega_windows
+     3416 tris    2785 v  x1  [mega_windows]  mega_static:mega_windows
+     2905 tris    3114 v  x1  [mega_windows]  mega_static:mega_windows
+     1628 tris    1937 v  x1  [mega_windows]  mega_static:mega_windows
+     1593 tris    1799 v  x1  [mega_windows]  mega_static:mega_windows
+     1540 tris    1967 v  x1  [mega_ads]  mega_static:mega_ads
+     1472 tris     992 v  x1  [mega_windows]  mega_static:mega_windows
+     1416 tris    2188 v  x1  [mega_glass]  mega_static:mega_glass
+     1270 tris    1242 v  x1  [mega_windows]  mega_static:mega_windows
+      560 tris    1120 v  x1  [mega_windows]  mega_static:mega_windows
+      360 tris     720 v  x1  [mega_windows]  mega_static:mega_windows
+      280 tris     202 v  x1  [mega_windows]  mega_static:mega_windows
+       72 tris     144 v  x1  [mega_windows]  mega_static:mega_windows
+       48 tris      96 v  x1  [mega_windows]  mega_static:mega_windows
+       20 tris      14 v  x1  [mega_ads]  mega_static:mega_ads
+
+== Airship fleet  draws=19 tris=30848 verts=30592
+     6444 tris    4966 v  x2  [mega_steel]  airship_a:mega_steel#1
+     4088 tris    3548 v  x2  [mega_trim]  airship_a:mega_trim#2
+     3858 tris    3228 v  x2  [mega_steel]  airship_b:mega_steel#1
+     3536 tris    4328 v  x2  [neon_cyan]  airship_a:neon_cyan#6
+     2080 tris    1172 v  x2  [mega_hull]  airship_a:mega_hull#0
+     1992 tris    1930 v  x2  [mega_trim]  airship_b:mega_trim#2
+     1332 tris     774 v  x2  [mega_hull]  airship_b:mega_hull#0
+     1320 tris    1516 v  x2  [mega_glass]  airship_a:mega_glass#3
+     1292 tris    2076 v  x2  [neon_cyan]  airship_b:neon_cyan#6
+     1064 tris    1348 v  x2  [neon_magenta]  airship_b:neon_magenta#7
+      704 tris    1216 v  x2  [mega_ads]  airship_a:mega_ads#5
+      672 tris    1056 v  x2  [mega_windows]  airship_a:mega_windows#4
+      608 tris    1056 v  x2  [neon_magenta]  airship_a:neon_magenta#7
+      466 tris     446 v  x2  [mega_glass]  airship_b:mega_glass#3
+      432 tris     720 v  x2  [mega_ads]  airship_b:mega_ads#5
+      384 tris     432 v  x2  [neon_red]  airship_a:neon_red#8
+      352 tris     436 v  x2  [neon_white]  airship_a:neon_white#9
+      176 tris     288 v  x2  [mega_windows]  airship_b:mega_windows#4
+       48 tris      56 v  x2  [neon_white]  airship_b:neon_white#8
+
+== Flagship squad  draws=19 tris=39134 verts=38050
+     8800 tris    6458 v  x2  [mega_steel]  mothership_a:mega_steel#1
+     6904 tris    5484 v  x2  [mega_trim]  mothership_a:mega_trim#2
+     4824 tris    2814 v  x2  [mega_hull]  mothership_a:mega_hull#0
+     3984 tris    4542 v  x2  [neon_cyan]  mothership_a:neon_cyan#6
+     2528 tris    2456 v  x2  [mega_glass]  mothership_a:mega_glass#3
+     2464 tris    4424 v  x2  [mega_windows]  mothership_a:mega_windows#4
+     1512 tris    2720 v  x2  [mega_ads]  mothership_a:mega_ads#5
+     1448 tris    1932 v  x2  [neon_amber]  mothership_a:neon_amber#8
+     1228 tris     970 v  x2  [mega_steel]  escort_a:mega_steel#1
+     1218 tris     748 v  x2  [mega_hull]  escort_a:mega_hull#0
+      896 tris    1008 v  x2  [neon_red]  mothership_a:neon_red#9
+      840 tris     932 v  x2  [neon_cyan]  escort_a:neon_cyan#5
+      744 tris    1240 v  x2  [neon_magenta]  mothership_a:neon_magenta#7
+      720 tris    1144 v  x2  [neon_white]  mothership_a:neon_white#10
+      224 tris     204 v  x2  [mega_glass]  escort_a:mega_glass#3
+      208 tris     336 v  x2  [mega_windows]  escort_a:mega_windows#4
+      208 tris     336 v  x2  [neon_magenta]  escort_a:neon_magenta#6
+      192 tris     130 v  x2  [mega_trim]  escort_a:mega_trim#2
+      192 tris     172 v  x2  [neon_amber]  escort_a:neon_amber#7

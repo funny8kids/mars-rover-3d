@@ -1,0 +1,35 @@
+== mega_rimwall
+   rimwall_a            min [-118.9,-50,-24] max [118.9,188,23.8]
+   rimwall_b            min [-118.9,-50,-24] max [118.9,184,23.8]
+== mega_skyring
+   skyring_span         min [-68,0,-8] max [68,9.1,8]
+   skyring_pier         min [-10.2,-45,-10.2] max [10.2,96,10.2]
+== mega_holo_ads
+   billboard_a          min [-40.5,-20,-4.5] max [40.5,65,3.1]
+   billboard_b          min [-17.9,-14,-5.7] max [17.9,99.2,1.5]
+   billboard_c          min [-60,-17.5,-5.7] max [60,71.2,2.5]
+   neon_arch            min [-36,-15,-5] max [36,56.5,5]
+   light_pylon          min [-13,-11,-13] max [13,52,13]
+== mega_megablocks
+   megablock_a          min [-57.3,0,-39.5] max [57.3,300,40.7]
+   megablock_b          min [-56.3,0,-32.5] max [56.3,360,33.7]
+   megablock_c          min [-53.3,0,-37.5] max [53.3,420,38.7]
+   megablock_d          min [-53.3,0,-39.5] max [53.3,480,40.7]
+   megablock_e          min [-59.3,0,-39.5] max [59.3,560,40.7]
+   megablock_f          min [-60.3,0,-40.5] max [60.3,640,41.7]
+== mega_pyramid
+   pyramid_assembly     min [-130.7,-55,-131.7] max [130.7,840,143.6]
+== mega_stadium
+   stadium_assembly     min [-197.5,-45,-197.5] max [197.5,401.2,197.5]
+== mega_holotower
+   holotower_assembly   min [-66,-45,-69.4] max [66,430,69.4]
+== mega_arch
+   arch_assembly        min [-273,-50,-49.4] max [273,627.6,49.4]
+== mega_gate
+   gate_pylon_l         min [-95.6,-30.6,-20.2] max [-10,246.7,25.4]
+   gate_pylon_r         min [10,-30.6,-20.2] max [95.6,246.7,25.4]
+   gate_ring            min [-94,0.9,-14] max [94,254.5,14.1]
+== mega_refinery
+   refinery_assembly NOT FOUND; top-level: cooling_a,cooling_b,furnace,pipe_rack_1,pipe_rack_2,refinery_base,stack_1,stack_2,stack_3,stack_4
+== mega_spire
+   spire_assembly NOT FOUND; top-level: spire_base,spire_climber_1,spire_climber_2,spire_climber_3,spire_crown,spire_shaft,spire_tether

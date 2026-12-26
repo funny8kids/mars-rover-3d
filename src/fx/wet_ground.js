@@ -1,13 +1,34 @@
 import * as THREE from 'three';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// wet_ground.js — RED STARBASE round 10 v2 ("Rain Night · Wet Ground 2.0")
+// wet_ground.js — RED STARBASE round 11 v3 ("Rain Night · Wet Ground 3.0")
 //
-// R9 contract superset. One camera-following sheet of rain-soaked ground, drawn
+// R10 contract superset. One camera-following sheet of rain-soaked ground, drawn
 // in a single additive ShaderMaterial over a 48 × 48 quad grid (49 × 49 = 2 401
-// vertices, 4 608 tris).  R10 keeps every R9 export / uniform / return key /
-// state read / tune key and adds:
+// vertices, 4 608 tris).  R11 keeps every R9/R10 export, uniform name, return
+// key, tune key, state read, setShow(level, phase, program, pre) convention and
+// the bit-exact R10 baseline when the new knobs sit at their neutral defaults:
 //
+//   * firework burst reflection (NEW, opt-in via uBurst / setBurst / state.burst
+//     or tune.autoBurst): a firework burst anchored at a world (x, z) lights the
+//     wet ground with (a) a broad tinted puddle flood, (b) a mirrored burst
+//     column along the camera→burst azimuth (core + wide halo + specular),
+//     (c) a world-cell glitter twinkle across the puddles.  Every term is
+//     multiplied by uBurst (default 0) → R10 baseline exact until a burst is fed.
+//   * ring restraint — new tune.ringGain (default 1 = R10) scales the rain rings
+//     and their mirror wobble only (the landing sparkle stays on uRipple ×
+//     uGlint); values < 1 keep the ring field quieter without touching the
+//     sparkle highlights.
+//   * show reflection gain — new tune.showRefl (default 1 = R10) scales the R10
+//     show pulse + show tint terms so the show reads stronger on the ground.
+//   * pre-show glow — new tune.preGlow (default 0 = off = R10): the 4th setShow
+//     argument `pre` (0..1 pre-show ramp from night_show) lifts uShow softly in
+//     the upcoming program's tint before the show starts.
+//   * auto bursts — new tune.autoBurst (default 0 = off = R10): a deterministic
+//     per-program burst envelope derived from uShow / uShowPhase / uTime when no
+//     explicit burst source (setBurst / setShow 5th arg / state.burst) is given.
+//
+// R10 features kept verbatim (all still active, defaults unchanged)
 //   * neon columns 2.0  — 1.25× wider core + wider halo, +12 % energy, a narrow
 //                         specular streak (core², pulsing nodes) and crisp
 //                         "building window" segmentation along the mirror
@@ -16,15 +37,15 @@ import * as THREE from 'three';
 //   * puddles 2.0       — elongated basins (anisotropic mid octave), micro
 //                         pools from the high-frequency octave, a damp
 //                         shoreline fringe around every basin.
-//   * ripples 2.0       — each drop now stamps a primary ring + a trailing inner
+//   * ripples 2.0       — each drop stamps a primary ring + a trailing inner
 //                         ring; the mirror wobble is perturbed by the rings.
-//   * raindrop landing sparkle — a fourth world-cell layer of brief 4-point star
+//   * raindrop landing sparkle — a world-cell layer of brief 4-point star
 //                         flashes at fresh impact points (uGlint trims it).
-//   * show pulse        — setShow(level, phase[, program]) / state.show drives
-//                         uShow / uShowPhase / uShowTint: the columns brighten,
-//                         a wave travels outward across the reflection and the
-//                         puddles pick up the show's tint.  uShow = 0 is the
-//                         exact baseline (every show term is multiplied by it).
+//   * show pulse        — setShow(level, phase[, program[, pre[, burst]]]) /
+//                         state.show drives uShow / uShowPhase / uShowTint: the
+//                         columns brighten, a wave travels outward across the
+//                         reflection and the puddles pick up the show's tint.
+//                         uShow = 0 is the exact baseline.
 //
 // Geometry (unchanged from R9)
 //   * 48 × 48 cells in warped parameter space: x = sign(u) · |u|^1.7 · 110 m,
@@ -41,7 +62,7 @@ import * as THREE from 'three';
 //                      bias, micro pools, damp shoreline ring.
 //   ② rain rings     — three world-cell hash layers (1.4 / 2.15 / 3.3 m cells),
 //                      each cell seeds one drop: primary ring + trailing inner
-//                      ring + fresh-drop glint.
+//                      ring + fresh-drop glint; scaled by uRingGain (R11).
 //   ②b landing sparkle — one world-cell hash layer (0.92 m, 0.31 s) of very
 //                      brief 4-point star flashes at drop impact points.
 //   ③ neon columns   — eight world anchors (spire / arcology / holotower /
@@ -49,13 +70,15 @@ import * as THREE from 'three';
 //                      along the camera→anchor azimuth: narrow specular core +
 //                      core halo + wide halo, windowed radial segments,
 //                      Fresnel-weighted, puddles mirror / asphalt 10 % ghost.
-//   ④ show pulse     — uShow / uShowPhase / uShowTint, zero at uShow = 0.
-//                      Built for m5 night_show v2's call convention
-//                      setShow(level, phase, program): level 0..1, phase =
-//                      stage/4 in {0, .25, .5, .75} (any finite number wraps to
-//                      [0,1)), program 0=A cyan / 1=B magenta /
-//                      2=C white-hot (strings 'A'/'B'/'C' and [r,g,b]
-//                      accepted too; omitted program keeps the current tint).
+//   ④ show pulse     — uShow / uShowPhase / uShowTint (× uShowRefl), zero at
+//                      uShow = 0.  Built for m5 night_show's call convention
+//                      setShow(level, phase, program, pre[, burst]): level 0..1,
+//                      phase = stage/4 in {0, .25, .5, .75} (any finite number
+//                      wraps to [0,1)), program 0=A cyan / 1=B magenta /
+//                      2=C white-hot (strings 'A'/'B'/'C' and [r,g,b] accepted
+//                      too; omitted program keeps the current tint).
+//   ④b burst reflect  — uBurst / uBurstTint / uBurstDir (× uFireworkGain), zero
+//                      at uBurst = 0: puddle flood + burst column + glitter.
 //   ⑤ wet asphalt    — low-frequency film + shoreline fringe + puddle sky glow.
 //
 // Visibility (env.state keys read: nightF, duskF, stormF, dayF — optional, 0)
@@ -67,26 +90,52 @@ import * as THREE from 'three';
 //   draws = 1, tris = 4 608 (≤ 5 000), 0 textures, 0 extra render targets.
 //   additive, depthWrite=false, depthTest=true, fog=false, polygonOffset(-2,-2),
 //   FrontSide (+Y winding), frustumCulled=false, renderOrder 2.
-//   createWetGround(scene, opts) → { group, update, setPixelRatio, resize,
-//     dispose, counts, tune, mesh, materials, uniforms, lights, setShow }.
+//   createWetGround(scene, opts) → { group, update, setShow, setBurst,
+//     setFireworks, setPixelRatio, resize, dispose, counts, tune, mesh,
+//     materials, uniforms, lights }.
 //   tune = { wetness: 1, refl: 1, ripple: 1,                (R9 keys, clamp 0..4)
-//            spread: 1, segment: 1, glint: 1, showGain: 1 } (R10 keys, see below)
-//   setShow(level, phase, program?) — level 0..1, phase wrapped to [0,1),
-//     program 0/1/2 or 'A'/'B'/'C' (or [r,g,b]) selects the show tint; omitted
-//     program keeps the current one (default A cyan).  A finite state.show /
-//     state.showPhase / state.showProgram on the state passed to update() overrides
-//     for that frame only (non-sticky); m5 night_show calls setShow directly.
+//            spread: 1, segment: 1, glint: 1, showGain: 1,  (R10 keys)
+//            ringGain: 1, showRefl: 1, fireworkGain: 1,      (R11 keys, default = R10)
+//            autoBurst: 0, preGlow: 0 }                      (R11 switches, default off)
+//   setShow(level, phase, program?, pre?, burst?) — level 0..1, phase wrapped to
+//     [0,1), program 0/1/2 or 'A'/'B'/'C' (or [r,g,b]) selects the show tint;
+//     omitted program keeps the current one (default A cyan).  pre = 0..1
+//     pre-show ramp (ignored unless tune.preGlow > 0).  burst = optional burst
+//     energy number or {energy|level|amp, x, z, color|tint|program|r,g,b};
+//     omitted keeps the current burst unless level <= 0 (show finished clears it).
+//     A finite state.show / state.showPhase / state.showProgram on the state
+//     passed to update() overrides for that frame only (non-sticky); m5
+//     night_show calls setShow directly.
+//   setBurst(energy 0..1, x?, z?, tint?) — R11 new: immediate write-through
+//     burst request (world anchor x/z = burst azimuth centre, tint 0/1/2 or
+//     'A'/'B'/'C' or [r,g,b], omitted → active program tint).  Also accepts a
+//     single object argument.  The energy is an impulse stamped at the current
+//     uTime and decays exp(−2.2·age) (e-fold 0.455 s) in later frames — call it
+//     each frame (or at each burst event, as m5 night_show v3 does) to sustain
+//     or re-flash the reflection.  setBurst(0) is the exact R10 baseline.
+//   setFireworks(fw) / opts.fireworks — R11 optional: bind an m4 fireworks.js
+//     instance; update() then mirrors its live shell (counts.program/showT/
+//     activeBursts + events[].triples/x/z) as a burst flash at the exact burst
+//     azimuth in the programme tint (0.85·exp(−5.5·age/life) after detonation,
+//     0.10·(t−launch)/rise during ascent).  Unbound = no change (R10 exact).
+//   Optional state mirror (non-sticky, one frame): state.burst (or
+//     state.firework) 0..1, state.burstX, state.burstZ, state.burstTint
+//     ([r,g,b] or program), state.burstR/G/B.
 //   No Math.random, no Date: every pattern is a pure function of world position
 //   and uTime; two builds with the same opts are bit-identical.
 //
 // Integration (main.js, coordinator):
 //   import { createWetGround } from './fx/wet_ground.js';
 //   wetGround = createWetGround(scene, { groundAt: surfaceAt, pixelRatio: renderer.getPixelRatio(),
-//     tune: { wetness: 0.40, refl: 1.00, ripple: 0.50 } });
+//     tune: { wetness: 0.40, refl: 1.25, ripple: 0.40 } });          // R10 tune exact
+//   // R11 recommended (see REPORT.md): add ringGain 0.55, showRefl 1.6, autoBurst 1
+//   // or drive bursts from night_show: wetGround.setShow(level, phase, program, pre, burst)
 //   wetGround.update(dt, elapsed, camera, st);
-//   wetGround.setShow(level, phase, program);   // after nightShow.update() (optional)
+//   wetGround.setShow(level, phase, program, pre, burst);   // after nightShow.update()
+//   wetGround.setBurst(energy, x, z, tint);                 // optional direct burst
 //   wetGround.setPixelRatio(renderer.getPixelRatio()); wetGround.resize(innerWidth, innerHeight);
 //   wetGround.tune.wetness / .refl / .ripple / .spread / .segment / .glint / .showGain
+//   wetGround.tune.ringGain / .showRefl / .fireworkGain / .autoBurst / .preGlow
 // ─────────────────────────────────────────────────────────────────────────────
 
 const TAU = Math.PI * 2;
@@ -124,9 +173,20 @@ export const WET_GROUND_LIGHTS = Object.freeze([
   Object.freeze({ name: 'dome',      x:  253, z: -780, color: [0.64, 0.84, 1.00], strength: 0.64, width: 0.019 }),
 ]);
 
+// Default burst anchor candidates for the self-driven `tune.autoBurst` rhythm
+// (metres, same x/z convention as WET_GROUND_LIGHTS).  A burst lights the
+// reflection along the camera → anchor azimuth, like a firework burst in that
+// direction.  Override with opts.burstAnchors = [{x, z}, ...].
+export const WET_GROUND_BURST_ANCHORS = Object.freeze([
+  Object.freeze({ name: 'spire',     x: -300, z: -700 }),
+  Object.freeze({ name: 'holotower', x:  321, z:  459 }),
+  Object.freeze({ name: 'stadium',   x: -537, z: -310 }),
+  Object.freeze({ name: 'gate',      x:  170, z:  520 }),
+]);
+
 export const WET_GROUND_BUDGET = Object.freeze({
   grid: GRID, verts: SIDE * SIDE, tris: TRIS, draws: 1, lights: MAX_LIGHTS, rippleLayers: 3,
-  sparkleLayers: 1, textures: 0, maxTris: 5000,
+  sparkleLayers: 1, textures: 0, maxTris: 5000, burstAnchors: 4, burstSlots: 1,
 });
 
 function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
@@ -199,9 +259,15 @@ uniform float uGain;
 uniform float uSpread;
 uniform float uSegment;
 uniform float uGlint;
+uniform float uRingGain;
+uniform float uShowRefl;
+uniform float uFireworkGain;
+uniform float uBurst;
 uniform float uShow;
 uniform float uShowPhase;
 uniform vec3 uShowTint;
+uniform vec3 uBurstTint;
+uniform vec2 uBurstDir;
 uniform vec3 uCamPos;
 uniform vec2 uSeed;
 uniform vec3 uSkyCol;
@@ -297,6 +363,9 @@ void main(){
   float spreadW = clamp(uSpread, 0.2, 3.0);
   float segAmt = clamp(uSegment, 0.0, 2.0);
   float glintAmt = clamp(uGlint, 0.0, 3.0);
+  float ringAmt = clamp(uRingGain, 0.0, 4.0);
+  float showReflW = clamp(uShowRefl, 0.0, 4.0);
+  float fwAmt = clamp(uFireworkGain, 0.0, 4.0);
 
   vec2 p = P.xz + uSeed * 37.0;
 
@@ -325,6 +394,9 @@ void main(){
         + rippleLayer(p, t, 3.30, 0.18, 0.75, 0.72, 41.30) * 0.80;
     rip *= ripFade;
   }
+  // R11: uRingGain trims the rain rings (+ their mirror wobble) only; the
+  // landing sparkle below stays on uRipple × uGlint.  uRingGain = 1 is R10.
+  rip *= ringAmt;
   // ②b raindrop landing sparkle (near field 1–26 m)
   float sparkFade = (1.0 - smoothstep(9.0, 26.0, r)) * smoothstep(0.3, 1.0, r);
   float spark = 0.0;
@@ -366,13 +438,44 @@ void main(){
 
   // ④ show pulse (v2) — every term carries uShow, so uShow = 0 is the baseline
   float sh = clamp(uShow, 0.0, 1.0);
+  float shr = sh * showReflW;
   float sph = clamp(uShowPhase, 0.0, 1.0);
   float waveD = fract(sph - r * 0.010) - 0.5;
   float sWave = exp(-waveD * waveD * 49.0);
   float sBeat = 0.5 + 0.5 * sin(sph * 12.5663706);
   float sBoost = 0.28 + 0.26 * sBeat + 0.55 * sWave;
-  neon *= 1.0 + sh * sBoost;
-  neon += uShowTint * (sh * (0.18 + 0.62 * sWave) * mirror * (0.05 + 0.92 * fresR) * radial * reflLvl * 0.16);
+  neon *= 1.0 + shr * sBoost;
+  neon += uShowTint * (shr * (0.18 + 0.62 * sWave) * mirror * (0.05 + 0.92 * fresR) * radial * reflLvl * 0.16);
+
+  // ④b firework burst reflection (R11) — every term carries uBurst, so the
+  //     default uBurst = 0 is the exact R10 baseline: puddle flood + mirrored
+  //     burst column along the camera → burst azimuth + world-cell glitter.
+  float bst = clamp(uBurst, 0.0, 1.0) * fwAmt;
+  if (bst > 0.0005) {
+    vec2 bto = uBurstDir - uCamPos.xz;
+    vec2 bdir = bto / max(length(bto), 1.0);
+    float bfront = smoothstep(-0.18, 0.42, dot(dir, bdir));
+    float bth = dir.x * bdir.y - dir.y * bdir.x + wob * 1.6;
+    float bx = bth / max(0.16 * spreadW, 0.004);
+    float bx2 = bx * bx;
+    float bcore = exp(-bx2);
+    float bhalo = exp(-bx2 * 0.085);
+    float bprof = 0.55 * bcore * bcore + 0.62 * bcore + 0.42 * bhalo;
+    float bFres = 0.05 + 0.92 * fresR;
+    float bBase = bst * mirror * bFres * radial * reflLvl;
+    vec3 burst = uBurstTint * (bBase * (0.26 + 0.22 * deep + 0.30 * bfront * bprof));
+    vec2 gq = p / 2.4;
+    vec2 gid = floor(gq);
+    vec2 gf = fract(gq) - 0.5;
+    float gh = hash12(gid + vec2(9.1, 3.7));
+    vec2 gc = (vec2(fract(gh * 11.3), fract(gh * 7.1)) - 0.5) * 0.5;
+    vec2 gd2 = (gf - gc) * 2.4;
+    float gd = length(gd2);
+    float tw = 0.5 + 0.5 * sin(t * (4.0 + 7.0 * gh) + gh * 6.2831853);
+    float glit = exp(-gd * gd * 180.0) * tw * tw * tw;
+    burst += uBurstTint * (glit * bBase * (0.45 + 0.55 * deep) * 0.80);
+    neon += burst;
+  }
 
   // ⑤ wet asphalt film + puddle sky glow (+ damp shoreline fringe)
   float duskMix = clamp(uDusk * (1.0 - uNight), 0.0, 1.0);
@@ -422,6 +525,20 @@ export function createWetGround(scene, opts = {}) {
   const uLightA = lightSlots.map(L => new THREE.Vector4(L.x, L.z, L.strength, L.width));
   const uLightC = lightSlots.map(L => new THREE.Color(L.color[0], L.color[1], L.color[2]));
 
+  // R11 burst anchor candidates (opts.burstAnchors overrides; default = the
+  // frozen WET_GROUND_BURST_ANCHORS table).  Objects are built once here.
+  let burstAnchors = WET_GROUND_BURST_ANCHORS;
+  if (Array.isArray(o.burstAnchors)) {
+    const arr = [];
+    for (let i = 0; i < o.burstAnchors.length && arr.length < 16; i++) {
+      const B = o.burstAnchors[i];
+      if (!B) continue;
+      const bax = num(B.x, NaN), baz = num(B.z, NaN);
+      if (Number.isFinite(bax) && Number.isFinite(baz)) arr.push({ x: bax, z: baz });
+    }
+    if (arr.length > 0) burstAnchors = arr;
+  }
+
   const uniforms = {
     uTime: { value: 0 },
     uLevel: { value: 0 },
@@ -439,6 +556,12 @@ export function createWetGround(scene, opts = {}) {
     uShow: { value: 0 },
     uShowPhase: { value: 0 },
     uShowTint: { value: new THREE.Color(WET_GROUND_SHOW_TINTS[0][0], WET_GROUND_SHOW_TINTS[0][1], WET_GROUND_SHOW_TINTS[0][2]) },
+    uRingGain: { value: 1 },
+    uShowRefl: { value: 1 },
+    uFireworkGain: { value: 1 },
+    uBurst: { value: 0 },
+    uBurstTint: { value: new THREE.Color(WET_GROUND_SHOW_TINTS[0][0], WET_GROUND_SHOW_TINTS[0][1], WET_GROUND_SHOW_TINTS[0][2]) },
+    uBurstDir: { value: new THREE.Vector2(burstAnchors[0].x, burstAnchors[0].z) },
     uCamPos: { value: new THREE.Vector3(0, 8, 0) },
     uSeed: { value: new THREE.Vector2(seedU[0], seedU[1]) },
     // Night sky film / dusk rose sky film (linear RGB, kept dim on purpose).
@@ -577,6 +700,10 @@ export function createWetGround(scene, opts = {}) {
   // R9 keys: wetness / refl / ripple (default 1, clamp 0..4).
   // R10 keys: spread (0.4..2.5 angular width), segment (0..2 windowed bands),
   //           glint (0..3 sparkle + specular), showGain (0..3 show pulse).
+  // R11 keys: ringGain (0..4 rain-ring trim, 1 = R10), showRefl (0..4 show
+  //           reflection gain, 1 = R10), fireworkGain (0..4 burst gain, 1 = R10),
+  //           autoBurst (0..2 self-driven bursts, 0 = off = R10),
+  //           preGlow (0..2 pre-show glow, 0 = off = R10).
   const tune = {
     wetness: clamp(num(o.tune?.wetness, 1), 0, 4),
     refl: clamp(num(o.tune?.refl, 1), 0, 4),
@@ -585,6 +712,11 @@ export function createWetGround(scene, opts = {}) {
     segment: clamp(num(o.tune?.segment, 1), 0, 2),
     glint: clamp(num(o.tune?.glint, 1), 0, 3),
     showGain: clamp(num(o.tune?.showGain, 1), 0, 3),
+    ringGain: clamp(num(o.tune?.ringGain, 1), 0, 4),
+    showRefl: clamp(num(o.tune?.showRefl, 1), 0, 4),
+    fireworkGain: clamp(num(o.tune?.fireworkGain, 1), 0, 4),
+    autoBurst: clamp(num(o.tune?.autoBurst, 0), 0, 2),
+    preGlow: clamp(num(o.tune?.preGlow, 0), 0, 2),
   };
 
   const camPos = new THREE.Vector3(0, 8, 0);
@@ -597,39 +729,241 @@ export function createWetGround(scene, opts = {}) {
   let viewH = (typeof window !== 'undefined' && window.innerHeight > 0) ? window.innerHeight : 720;
   let disposed = false;
 
-  // ── show state (v2) ────────────────────────────────────────────────────────
-  // showLevel / showPhase / showProg are the setShow() source of truth; the
-  // effective values written to uniforms are recomputed in update() so that a
-  // finite state.show / state.showPhase / state.showProgram mirror overrides
-  // for that frame only (non-sticky) while setShow() write-through still lands
-  // immediately between updates.
+  // ── show state (v2 / v3) ───────────────────────────────────────────────────
+  // showLevel / showPhase / showProg / showPre are the setShow() source of
+  // truth; the effective values written to uniforms are recomputed in update()
+  // so that a finite state.show / state.showPhase / state.showProgram mirror
+  // overrides for that frame only (non-sticky) while setShow() write-through
+  // still lands immediately between updates.
   let showLevel = 0;        // 0..1 requested level (setShow)
   let showPhase = 0;        // wrapped 0..1
   let showProg = 0;         // 0 = A cyan, 1 = B magenta, 2 = C white-hot
-  let effLevel = 0, effPhase = 0, effProg = 0;
+  let showPre = 0;          // R11: 0..1 pre-show ramp (setShow arg 4; needs tune.preGlow)
+  let effLevel = 0, effPhase = 0, effProg = 0, effPre = 0;
+
+  // R11 burst request (setBurst / setShow 5th arg / state mirror).  Ref values
+  // are the request; cur values are the per-frame effective ones.
+  let burstLevel = 0;       // 0..1 requested burst energy (impulse stamped at burstTime)
+  let burstTime = 0;        // uTime when the last burst request was armed
+  let burstX = burstAnchors[0].x, burstZ = burstAnchors[0].z;
+  let burstR = WET_GROUND_SHOW_TINTS[0][0], burstG = WET_GROUND_SHOW_TINTS[0][1], burstB = WET_GROUND_SHOW_TINTS[0][2];
+  let curBurstLevel = 0, curBurstX = burstX, curBurstZ = burstZ;
+  let curBurstR = burstR, curBurstG = burstG, curBurstB = burstB;
+  let curBurstNoDecay = false;
+  let effBurst = 0;
+  const BURST_DECAY = 2.2;  // 1/s — e-fold 0.455 s: a firework burst flash reflected on the wet ground
+
+  // R11 optional synchronised fireworks source (m4 fireworks.js instance).  Pass
+  // opts.fireworks at construction or call setFireworks(fw) later.  When bound,
+  // update() reads fw.counts.{program, showT, activeBursts} + fw.events[].triples
+  // / x / z to mirror the live shell on the wet ground (burst flash envelope +
+  // exact burst azimuth + programme tint).  Unbound (default) = R10 exact.
+  let fwRef = (o.fireworks && typeof o.fireworks === 'object') ? o.fireworks : null;
+  function setFireworks(fw) {
+    fwRef = (fw && typeof fw === 'object') ? fw : null;
+    return fwRef;
+  }
+
+  function copyBurstReqToCur() {
+    curBurstLevel = burstLevel; curBurstX = burstX; curBurstZ = burstZ;
+    curBurstR = burstR; curBurstG = burstG; curBurstB = burstB;
+    curBurstNoDecay = false;
+  }
+
+  // Parse a burst argument: number (energy, tint = active program), object
+  // { energy|level|amp, x, z, color|tint|program|r,g,b } or [r,g,b].
+  function applyBurstArg(arg, prog) {
+    if (typeof arg === 'number') {
+      if (Number.isFinite(arg)) { burstLevel = clamp01(arg); burstTime = uniforms.uTime.value; }
+      const tt = WET_GROUND_SHOW_TINTS[prog];
+      burstR = tt[0]; burstG = tt[1]; burstB = tt[2];
+      return;
+    }
+    if (Array.isArray(arg) && arg.length >= 3) {
+      burstR = clamp01(num(arg[0], burstR)); burstG = clamp01(num(arg[1], burstG)); burstB = clamp01(num(arg[2], burstB));
+      return;
+    }
+    if (!arg || typeof arg !== 'object') return;
+    const lvRaw = num(arg.energy, num(arg.level, num(arg.amp, NaN)));
+    if (Number.isFinite(lvRaw)) { burstLevel = clamp01(lvRaw); burstTime = uniforms.uTime.value; }
+    const ax = num(arg.x, NaN), az = num(arg.z, NaN);
+    if (Number.isFinite(ax) && Number.isFinite(az)) { burstX = ax; burstZ = az; }
+    let tinted = false;
+    const c = arg.color !== undefined ? arg.color : arg.tint;
+    if (Array.isArray(c) && c.length >= 3) {
+      burstR = clamp01(num(c[0], burstR)); burstG = clamp01(num(c[1], burstG)); burstB = clamp01(num(c[2], burstB));
+      tinted = true;
+    } else if (typeof c === 'number' || typeof c === 'string') {
+      const tt = WET_GROUND_SHOW_TINTS[programIndex(c, prog)];
+      burstR = tt[0]; burstG = tt[1]; burstB = tt[2];
+      tinted = true;
+    } else if (arg.program !== undefined && arg.program !== null) {
+      const tt = WET_GROUND_SHOW_TINTS[programIndex(arg.program, prog)];
+      burstR = tt[0]; burstG = tt[1]; burstB = tt[2];
+      tinted = true;
+    }
+    const rr = num(arg.r, NaN), gg = num(arg.g, NaN), bb = num(arg.b, NaN);
+    if (Number.isFinite(rr) && Number.isFinite(gg) && Number.isFinite(bb)) {
+      burstR = clamp01(rr); burstG = clamp01(gg); burstB = clamp01(bb);
+      tinted = true;
+    }
+    if (!tinted) {
+      const tt = WET_GROUND_SHOW_TINTS[prog];
+      burstR = tt[0]; burstG = tt[1]; burstB = tt[2];
+    }
+  }
 
   function applyShowUniforms() {
     const g = clamp(num(tune.showGain, 1), 0, 3);
-    const eff = clamp01(effLevel * g);
+    const pg = clamp(num(tune.preGlow, 0), 0, 2);
+    const sr = clamp(num(tune.showRefl, 1), 0, 4);
+    const fg = clamp(num(tune.fireworkGain, 1), 0, 4);
+    const rg = clamp(num(tune.ringGain, 1), 0, 4);
+    const ab = clamp(num(tune.autoBurst, 0), 0, 2);
+    let s = effLevel * g;
+    if (pg > 0 && effPre > 0) s += effPre * pg * (1 - clamp01(effLevel));
+    const eff = clamp01(s);
     const t = WET_GROUND_SHOW_TINTS[effProg];
     uniforms.uShow.value = eff;
     uniforms.uShowPhase.value = effPhase;
     uniforms.uShowTint.value.setRGB(t[0], t[1], t[2]);
+    uniforms.uRingGain.value = rg;
+    uniforms.uShowRefl.value = sr;
+    uniforms.uFireworkGain.value = fg;
+
+    // ④b burst: explicit request (setBurst / setShow 5th arg / state mirror)
+    // vs the deterministic auto envelope (tune.autoBurst, off by default) vs a
+    // bound m4 fireworks instance (④c).  The explicit request is an impulse:
+    // it decays exp(−BURST_DECAY·age) from the uTime it was armed at unless the
+    // state.burst mirror supplied this frame's value directly.
+    let e = curBurstLevel;
+    if (!curBurstNoDecay && e > 0) {
+      const age = uniforms.uTime.value - burstTime;
+      if (age > 0) e = e * Math.exp(-BURST_DECAY * age);
+    }
+    let bx = curBurstX, bz = curBurstZ;
+    let br = curBurstR, bg = curBurstG, bb = curBurstB;
+    if (ab > 0 && eff > 0.0005) {
+      const per = effProg === 1 ? 0.62 : effProg === 2 ? 1.30 : 0.95;
+      const c = uniforms.uTime.value / per;
+      const k = Math.floor(c);
+      const u = c - k;
+      const att = u < 0.05 ? u / 0.05 : 1;
+      const d = 1 - u;
+      const stg = 0.5 + 0.5 * Math.min(1, effPhase / 0.75);
+      const ae = att * d * d * d * stg * ab * eff;
+      if (ae > e) {
+        e = ae;
+        const n = burstAnchors.length;
+        const ai = ((k % n) + n) % n;
+        const A = burstAnchors[ai];
+        bx = A.x; bz = A.z;
+        br = t[0]; bg = t[1]; bb = t[2];
+      }
+    }
+    // ④c sync with a bound m4 fireworks instance (live shell → burst flash +
+    //     burst azimuth + programme tint); skipped entirely when unbound.
+    if (fwRef && eff > 0.0005) {
+      const fc = fwRef.counts;
+      const evs = fwRef.events;
+      if (fc && Array.isArray(evs) && fc.activeBursts > 0 && fc.showT > 0) {
+        const fp = Number.isFinite(fc.program) ? ((Math.floor(fc.program) % 3) + 3) % 3 : effProg;
+        const ft = fc.showT;
+        let bestE = 0, bestX = 0, bestZ = 0;
+        for (let i = 0; i < evs.length; i++) {
+          const ev = evs[i];
+          if (!ev || ev.program !== fp) continue;
+          const tr = ev.triples;
+          if (!tr || tr.length < 3) continue;
+          if (ft < tr[0] || ft > tr[2]) continue;
+          let env;
+          if (ft < tr[1]) {
+            const rise = tr[1] - tr[0];
+            env = rise > 1e-3 ? 0.10 * (ft - tr[0]) / rise : 0.10;
+          } else {
+            const life = tr[2] - tr[1];
+            env = life > 1e-3 ? 0.85 * Math.exp(-5.5 * (ft - tr[1]) / life) : 0;
+          }
+          if (env > bestE) { bestE = env; bestX = ev.x; bestZ = ev.z; }
+        }
+        const sy = bestE;
+        if (sy > e) {
+          e = sy; bx = bestX; bz = bestZ;
+          const ts = WET_GROUND_SHOW_TINTS[fp];
+          br = ts[0]; bg = ts[1]; bb = ts[2];
+        }
+      }
+    }
+    effBurst = clamp01(e);
+    uniforms.uBurst.value = effBurst;
+    uniforms.uBurstTint.value.setRGB(clamp01(br), clamp01(bg), clamp01(bb));
+    uniforms.uBurstDir.value.set(bx, bz);
+
     counts.show = eff;
     counts.showPhase = effPhase;
+    counts.ringGain = rg;
+    counts.showRefl = sr;
+    counts.fireworkGain = fg;
+    counts.autoBurst = ab;
+    counts.preGlow = pg;
+    counts.pre = effPre;
+    counts.burst = effBurst;
+    counts.burstX = bx;
+    counts.burstZ = bz;
   }
 
-  // setShow(level, phase?, program?) — level 0..1, phase wrapped 0..1, program
-  // optional (0/1/2 or 'A'/'B'/'C' or [r,g,b]; omitted keeps the current tint).
-  function setShow(level, phase, program) {
+  // setShow(level, phase?, program?, pre?, burst?) — level 0..1, phase wrapped
+  // 0..1, program optional (0/1/2 or 'A'/'B'/'C' or [r,g,b]; omitted keeps the
+  // current tint), pre = 0..1 pre-show ramp (used only when tune.preGlow > 0),
+  // burst = optional burst energy number / object (see applyBurstArg).  An
+  // omitted burst keeps the current request unless level <= 0 (show finished
+  // clears the burst request → setShow(0, 0) is the exact R10 baseline again).
+  function setShow(level, phase, program, pre, burstArg) {
     if (disposed) return;
     const lv = clamp01(num(level, 0));
     showLevel = lv;
     if (lv <= 0) showPhase = 0;
     else if (typeof phase === 'number' && Number.isFinite(phase)) showPhase = wrap01(phase);
     if (program !== undefined && program !== null) showProg = programIndex(program, showProg);
-    effLevel = showLevel; effPhase = showPhase; effProg = showProg;
+    showPre = (typeof pre === 'number' && Number.isFinite(pre)) ? clamp01(pre) : 0;
+    if (burstArg !== undefined && burstArg !== null) applyBurstArg(burstArg, showProg);
+    else if (lv <= 0) burstLevel = 0;
+    effLevel = showLevel; effPhase = showPhase; effProg = showProg; effPre = showPre;
+    copyBurstReqToCur();
     applyShowUniforms();
+  }
+
+  // setBurst(energy 0..1, x?, z?, tint?) — R11 new.  Immediate write-through of
+  // the burst request; also accepts one object argument ({energy|level|amp, x,
+  // z, color|tint|program|r,g,b}).  setBurst(0) restores the exact R10 baseline.
+  function setBurst(energy, x, z, tint) {
+    if (disposed) return 0;
+    if (energy !== null && typeof energy === 'object') {
+      applyBurstArg(energy, showProg);
+    } else {
+      if (typeof energy === 'boolean') { burstLevel = energy ? 1 : 0; burstTime = uniforms.uTime.value; }
+      else if (typeof energy === 'number' && Number.isFinite(energy)) {
+        burstLevel = clamp01(energy);
+        burstTime = uniforms.uTime.value;
+      }
+      if (typeof x === 'number' && Number.isFinite(x) && typeof z === 'number' && Number.isFinite(z)) {
+        burstX = x; burstZ = z;
+      }
+      if (tint !== undefined && tint !== null) {
+        if (Array.isArray(tint) && tint.length >= 3) {
+          burstR = clamp01(num(tint[0], burstR)); burstG = clamp01(num(tint[1], burstG)); burstB = clamp01(num(tint[2], burstB));
+        } else {
+          const tt = WET_GROUND_SHOW_TINTS[programIndex(tint, showProg)];
+          burstR = tt[0]; burstG = tt[1]; burstB = tt[2];
+        }
+      } else if (typeof energy === 'number') {
+        const tt = WET_GROUND_SHOW_TINTS[showProg];
+        burstR = tt[0]; burstG = tt[1]; burstB = tt[2];
+      }
+    }
+    copyBurstReqToCur();
+    applyShowUniforms();
+    return effBurst;
   }
 
   const counts = {
@@ -656,6 +990,9 @@ export function createWetGround(scene, opts = {}) {
     glint: 1,
     show: 0,
     showPhase: 0,
+    // ── R11 additions (all finite numbers, fixed key set) ──
+    ringGain: 1, showRefl: 1, fireworkGain: 1, autoBurst: 0, preGlow: 0,
+    pre: 0, burst: 0, burstX: burstAnchors[0].x, burstZ: burstAnchors[0].z,
   };
 
   function setPixelRatio(pr) {
@@ -702,9 +1039,10 @@ export function createWetGround(scene, opts = {}) {
       day = clamp01(num(state.dayF, 0));
     }
 
-    // v2 show mirror: finite state.show / state.showPhase / state.showProgram
+    // v2/v3 show mirror: finite state.show / state.showPhase / state.showProgram
     // overrides the setShow() values for this frame only (non-sticky).
-    effLevel = showLevel; effPhase = showPhase; effProg = showProg;
+    effLevel = showLevel; effPhase = showPhase; effProg = showProg; effPre = showPre;
+    copyBurstReqToCur();
     if (state) {
       const stShow = num(state.show, NaN);
       if (Number.isFinite(stShow)) {
@@ -712,6 +1050,29 @@ export function createWetGround(scene, opts = {}) {
         if (Number.isFinite(state.showPhase)) effPhase = wrap01(state.showPhase);
         if (state.showProgram !== undefined && state.showProgram !== null) {
           effProg = programIndex(state.showProgram, effProg);
+        }
+      }
+      // R11 burst mirror (non-sticky, same pattern as state.show): state.burst
+      // or its alias state.firework, optional anchor + tint.
+      let stBurst = num(state.burst, NaN);
+      if (!Number.isFinite(stBurst)) stBurst = num(state.firework, NaN);
+      if (Number.isFinite(stBurst)) {
+        curBurstLevel = clamp01(stBurst);
+        curBurstNoDecay = true;
+        const sx = num(state.burstX, NaN), sz = num(state.burstZ, NaN);
+        if (Number.isFinite(sx) && Number.isFinite(sz)) { curBurstX = sx; curBurstZ = sz; }
+        const stTint = state.burstTint;
+        if (Array.isArray(stTint) && stTint.length >= 3) {
+          curBurstR = clamp01(num(stTint[0], curBurstR));
+          curBurstG = clamp01(num(stTint[1], curBurstG));
+          curBurstB = clamp01(num(stTint[2], curBurstB));
+        } else if (stTint !== undefined && stTint !== null) {
+          const tt = WET_GROUND_SHOW_TINTS[programIndex(stTint, effProg)];
+          curBurstR = tt[0]; curBurstG = tt[1]; curBurstB = tt[2];
+        }
+        const sr = num(state.burstR, NaN), sg = num(state.burstG, NaN), sb = num(state.burstB, NaN);
+        if (Number.isFinite(sr) && Number.isFinite(sg) && Number.isFinite(sb)) {
+          curBurstR = clamp01(sr); curBurstG = clamp01(sg); curBurstB = clamp01(sb);
         }
       }
     }
@@ -772,6 +1133,8 @@ export function createWetGround(scene, opts = {}) {
     group,
     update,
     setShow,
+    setBurst,
+    setFireworks,
     setPixelRatio,
     resize,
     dispose,

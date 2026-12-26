@@ -7,6 +7,25 @@ void main(){
   vec4 wp = modelMatrix * vec4(position,1.0);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
 }`;
+// Round 11 — "Finale" sky v5 = R10 sky v4 + cloud ceiling curtain, distant in-cloud sheet
+// lightning, halo v2 and a sky-side night top-band rolloff. v5 adds on top of every R10
+// layer documented below (all night-gated by rainNight, storm-gated by (1-smoothstep(0.05,
+// 0.65,uStorm)) and reduced to R10 exactly by the new keys):
+//   * cloud ceiling: a second larger billow field (+1 fbm3 call site) thickens the
+//     overcast above el ~5 deg with a deep warm-grey body (R/B ~ 1.5) and a faint city-glow
+//     underside; scaled by uTopW (default 1; 0 removes every uTopW term -> R10 night);
+//   * night top-band rolloff: multiplicative upper-dome trim above el ~3.5 deg with a
+//     warm-grey tint (blue dimmed slightly more) — horizon slot (y < 0.06) and city-glow
+//     band keep R10 values; scaled by uTopW;
+//   * distant in-cloud sheet lightning: two deterministic uTime cycles
+//     (5.3 s / 8.9 s) fire wide pale-blue sheets inside the cloud deck with a fast attack
+//     and a re-strike; hashed azimuth/altitude, show-program tinted, scaled by uSheetW
+//     (default 1; 0 = off);
+//   * halo v2 under the existing uHaloW weight (0..2, still linear): 22 deg ring core + broad
+//     cool skirt + crisp inner rim + faint 20 deg forward-scatter wash, and the cloud silver
+//     rim now also scales with uHaloW (uHaloW=0 = all lunar halo off).
+// R10's 15 uniforms keep their names, order and defaults; uTopW/uSheetW are appended.
+//
 // Round 10 — "Rainy Neon Night" sky v4 = R9 sky v3 + rain-night weather, lower dome top, halo.
 // v4 adds on top of every R9 layer documented below:
 //   * rain-night low cloud deck (uRain / uCloud, +2 fbm3 call sites): wind-drifted two-octave
@@ -72,6 +91,8 @@ uniform float uCloud;    // R10: low rain-cloud cover multiplier (1 = authored, 
 uniform float uDomeH;    // R10: night light-dome height scale (1 = R10 reshaped dome; <=1 lower)
 uniform float uShowProg; // R10: show program palette 0 = A cyan, 1 = B magenta, 2 = C white-hot
 uniform float uHaloW;    // R10: moon halo weight (22° ice ring + corona; 1 = authored, 0 = off)
+uniform float uTopW;     // R11: night cloud-ceiling + top-band rolloff weight (1 = authored, 0 = R10 night)
+uniform float uSheetW;   // R11: distant in-cloud sheet-lightning weight (1 = authored, 0 = off)
 
 float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float vn(vec2 p){
@@ -152,6 +173,28 @@ float auroraCurtain(float az, float y, float az0, float w, float h0, float hgt, 
 float orbZone(float a, float a0, float hw){
   float da = mod(a - a0 + 3.14159265, 6.2831853) - 3.14159265;
   return 1.0 - smoothstep(hw * 0.72, hw, abs(da));
+}
+
+// R11 distant in-cloud sheet lightning: one deterministic cycle (period cyc seconds). Each
+// window hashes an azimuth and an altitude inside the cloud deck and fires a wide pale sheet
+// with a fast attack, a re-strike at ~0.18 s and an exponential decay (active 0.85 s).
+// Returns 0..1 envelope x spatial lobe; uTime is the only time source (no random, no Date).
+float sheetFlash(float t, float cyc, float seed, float azr, float y, float dsh){
+  float tc = t / cyc;
+  float k = floor(tc);
+  float lt = (tc - k) * cyc;
+  if (lt > 0.85) return 0.0;
+  float r1 = h21(vec2(k, seed + 1.7));
+  float r2 = h21(vec2(k, seed + 5.3));
+  float r3 = h21(vec2(k, seed + 9.1));
+  float az0 = (r1 * 2.0 - 1.0) * 3.14159265;
+  float y0 = 0.115 + 0.150 * r2;
+  float lobe = glowLobe(azr, az0, 0.36 + 0.22 * r2);
+  float dy = (y - y0) / 0.090;
+  float band = exp(-dy * dy);
+  float p1 = exp(-lt * 6.5) + 0.70 * exp(-max(lt - 0.18, 0.0) * 8.0) * step(0.18, lt);
+  float att = smoothstep(0.0, 0.035, lt);
+  return (0.45 + 0.55 * r3) * lobe * band * p1 * att * (0.35 + 0.65 * dsh);
 }
 
 void main(){
@@ -240,6 +283,9 @@ void main(){
   vec3 showTint = mix(vec3(1.0), showPal(uShowProg), 0.60 * showL);
   float cCover = 0.0;                                       // 0..1 cloud opacity at this pixel
   vec3 cCol = vec3(0.0);
+  float ceilA = 0.0;                                        // R11 cloud-ceiling opacity
+  vec3 ceilCol = vec3(0.0);                                 // R11 cloud-ceiling radiance
+  float sheetA = 0.0;                                       // R11 sheet-lightning envelope
   if (cloudW > 0.002 && y > 0.028) {
     vec2 cbase = d.xz / max(y + 0.110, 0.110);
     float cf1 = fbm3(vec2(cbase.x * 0.42, cbase.y * 1.15) + vec2(uTime * 0.010, uTime * 0.004));  // +1 fbm
@@ -248,6 +294,10 @@ void main(){
     vec2 cdet = vec2(cbase.x * 2.60 + 5.1, cbase.y * 4.50 + 1.7) - vec2(uTime * 0.030, 0.0);
     float cf2 = 0.62 * vn(cdet) + 0.38 * vn(cdet * 2.03 + 3.7);
     float dens = cf1 * 0.70 + cf2 * 0.30;
+    // R11 cloud ceiling: a second, larger slow billow field (+1 fbm3) that closes
+    // the upper dome and gives the overcast readable structure above the R10 deck.
+    float cf3 = fbm3(vec2(cbase.x * 0.24 + 3.7, cbase.y * 0.66 + 1.9) + vec2(-uTime * 0.007, uTime * 0.0025));  // +1 fbm
+    float bill = cf3 * 0.58 + dens * 0.42;
     float env = smoothstep(0.036, 0.105, y) * (0.94 + 0.06 * smoothstep(0.20, 0.62, y));
     float cov = smoothstep(0.24, 0.40, dens + 0.08 * env) * env;
     // a moon break: the rain deck thins around the moon (uMoonDir) so the disc and its 22° halo
@@ -266,8 +316,20 @@ void main(){
     vec3 lit = (glowWarm * 2.20 + cityAmb) * showTint * (0.34 + 0.90 * under) * (0.42 + 0.58 * dsh) * showLit;
     vec3 body = mix(vec3(0.016, 0.013, 0.011), vec3(0.062, 0.047, 0.035), dsh) * (0.72 + 0.28 * cf2);
     cCol = body * (0.52 + 0.48 * dsh) + lit * 0.55;
-    cCol += vec3(0.16, 0.20, 0.32) * (mbrk * (1.0 - mbrk) * 1.8) * (0.4 + 0.6 * cf2);
+    cCol += vec3(0.16, 0.20, 0.32) * (mbrk * (1.0 - mbrk) * 1.8) * (0.4 + 0.6 * cf2) * clamp(uHaloW, 0.0, 2.0);
     cCover = clamp(cov * cloudW, 0.0, 0.96);
+    // R11 cloud ceiling: billows thicken with elevation (el > ~5 deg), keeping the low
+    // horizon slot (y < 0.05) and the R10 deck untouched. The body is a deep warm grey
+    // (R/B ~ 1.5) so the darkened top stays in the R10 cloud hue, never drifting blue.
+    float ceilK = clamp(uTopW, 0.0, 2.0);
+    float ceilY = smoothstep(0.092, 0.250, y + 0.060 * (cf3 - 0.5));
+    ceilA = clamp(ceilY * (0.40 + 0.60 * smoothstep(0.30, 0.66, bill)) * cloudW * ceilK, 0.0, 0.90);
+    ceilCol = mix(vec3(0.009, 0.007, 0.0055), vec3(0.036, 0.028, 0.021), smoothstep(0.32, 0.72, bill)) * (0.62 + 0.38 * cf2);
+    ceilCol += glowWarm * vec3(1.0, 0.97, 0.82) * 0.085 * (1.0 - smoothstep(0.11, 0.26, y)) * showTint * showLit;
+    ceilCol += vec3(0.10, 0.13, 0.20) * (mbrk * (1.0 - mbrk) * 1.4) * clamp(uHaloW, 0.0, 2.0) * (0.4 + 0.6 * cf2);
+    // R11 distant in-cloud sheet lightning: two staggered deterministic cycles.
+    sheetA = (sheetFlash(uTime, 5.3, 11.0, azr, y, dsh) + 0.80 * sheetFlash(uTime + 2.7, 8.9, 23.0, azr, y, dsh))
+           * cloudW * clamp(uSheetW, 0.0, 2.0);
   }
 
   // ── 1. Ringed gas giant ────────────────────────────────────────────────────────────────────
@@ -478,7 +540,16 @@ void main(){
     float h22 = exp(-h22r * h22r);
     float hcor = pow(mdot, 480.0) * 0.28;
     vec3 hCol = mix(vec3(0.52, 0.64, 0.94), vec3(0.95, 0.88, 0.78), smoothstep(0.9272, 0.9480, mdot) * 0.55);
-    sky += hCol * (h22 * 0.130 + hcor) * uMoonF * clamp(uHaloW, 0.0, 2.0) * (1.0 - smoothstep(0.05, 0.70, uStorm));
+    // R11 halo v2: a broad cool skirt around the 22° ring, a crisp inner rim on the ring's
+    // moonward edge and a faint 20° forward-scatter wash on the overcast. Every term still
+    // carries clamp(uHaloW, 0, 2), so the R10 linear halo weight holds exactly.
+    float haloWk = clamp(uHaloW, 0.0, 2.0);
+    float h22b = exp(-h22r * h22r * 0.16);
+    float hRim = exp(-(mdot - 0.9410) * (mdot - 0.9410) / 0.000016);
+    sky += hCol * (h22 * 0.130 + hcor + h22b * 0.026) * uMoonF * haloWk * (1.0 - smoothstep(0.05, 0.70, uStorm));
+    float hWash = (1.0 - smoothstep(0.9988, 0.9995, mdot));   // keep the R10 moon disc untouched
+    sky += (vec3(0.30, 0.40, 0.66) * hRim * 0.055 + vec3(0.34, 0.44, 0.70) * pow(mdot, 18.0) * 0.016 * hWash)
+         * uMoonF * haloWk * (1.0 - smoothstep(0.05, 0.70, uStorm));
     // the disc is only ~1.5° wide, so the maria are evaluated inside it — projecting the whole
     // sky through a gnomonic UV would divide by ~0 behind the moon and feed sin() values near
     // 1e10, which is enough to NaN the entire dome white
@@ -618,6 +689,17 @@ void main(){
     sky = mix(sky, cCol, cCover);
     cloudFlash = max(cloudFlash, cCover);
   }
+  // R11: the cloud ceiling composites over the deck (denser and darker overhead) and the
+  // distant sheet lightning lights it from inside. Both are rainNight + storm gated upstream
+  // through cloudW; uTopW / uSheetW = 0 skip them and restore the R10 night exactly.
+  if (ceilA > 0.002) {
+    sky = mix(sky, ceilCol, ceilA);
+    cloudFlash = max(cloudFlash, ceilA);
+  }
+  if (sheetA > 0.0005) {
+    sky += vec3(0.52, 0.66, 0.96) * mix(vec3(1.0), showPal(uShowProg), 0.35 * showL)
+         * (sheetA * 0.100) * (1.0 + 0.30 * showL);
+  }
 
   // Tableland lit along the rim, then a closer escarpment. The extra
   // stepped fissures turn broad silhouettes into distinct rock terraces.
@@ -718,6 +800,20 @@ void main(){
     sky = mix(sky, dustLow * (0.5 + uDayRaw * 0.8), billow * uStorm * 0.55);
   }
 
+  // ── R11 night top-band rolloff (sky side) ───────────────────────────────────────────────────
+  // v4 reshaped the light dome and covered the dome in rain cloud; what is left of a low
+  // camera's top third is the dome's own upper sky. v5 darkens the night dome above el ~3.5°
+  // with a smooth night-only, storm-gated weight; the tint is warm grey (blue dimmed a bit
+  // more than red) so the dimmed dome keeps the R10 cloud hue. The horizon slot (y < 0.06,
+  // el < 3.4°) and the city-glow band keep their R10 values. uTopW = 0 -> factor exactly 1.0
+  // (R10 night); rainNight + storm gate keep day, dusk and the full sandstorm bit-identical.
+  float topK = clamp(uTopW, 0.0, 2.0) * rainNight * (1.0 - smoothstep(0.05, 0.65, uStorm));
+  if (topK > 0.001) {
+    float dk = smoothstep(0.060, 0.300, y);
+    float dkAmt = clamp(topK * (0.20 * dk + 0.06 * smoothstep(0.20, 0.60, y)), 0.0, 0.68);
+    sky *= vec3(1.0 - 0.60 * dkAmt, 1.0 - 0.86 * dkAmt, 1.0 - 1.00 * dkAmt);
+  }
+
   // ── 9. Lightning flash (R9 uFlash) ─────────────────────────────────────────────────────────
   // uFlash is driven by thunder_lightning.js (0..1 double-flash envelope). The cool-white lift is
   // gated by nightF (no daytime overexposure is possible) and bounded by construction:
@@ -753,6 +849,7 @@ export function createSky(scene) {
       uGlowW: { value: 1.0 }, uShow: { value: 0 }, uFlash: { value: 0 },
       uRain: { value: 1.0 }, uCloud: { value: 1.0 }, uDomeH: { value: 1.0 },
       uShowProg: { value: 0.0 }, uHaloW: { value: 1.0 },
+      uTopW: { value: 1.0 }, uSheetW: { value: 1.0 },
     },
     side: THREE.BackSide, depthWrite: false, fog: false,
   });

@@ -1,0 +1,127 @@
+{
+ "tool": "m2/scripts/audit_r11.mjs",
+ "r10": {
+  "hi": {
+   "draws": 65,
+   "tris": 536969,
+   "verts": 550417,
+   "materials": 31,
+   "drawsByGroup": {
+    "static": 27,
+    "maglev": 0,
+    "airships": 19,
+    "flagship": 19
+   },
+   "cull": {
+    "processed": 564575,
+    "kept": 536969,
+    "dropped": 27606,
+    "droppedGround": 4450,
+    "droppedSubpixel": 23156,
+    "lodProcessed": 594528,
+    "lodKept": 490343
+   },
+   "kitTris": 0
+  },
+  "std": {
+   "draws": 56,
+   "tris": 439671,
+   "verts": 440653,
+   "materials": 31,
+   "drawsByGroup": {
+    "static": 27,
+    "maglev": 0,
+    "airships": 10,
+    "flagship": 19
+   },
+   "cull": {
+    "processed": 462713,
+    "kept": 439671,
+    "dropped": 23042,
+    "droppedGround": 4127,
+    "droppedSubpixel": 18915,
+    "lodProcessed": 514272,
+    "lodKept": 421369
+   },
+   "kitTris": 0
+  }
+ },
+ "v6": {
+  "hi": {
+   "draws": 65,
+   "tris": 511634,
+   "verts": 483652,
+   "materials": 31,
+   "drawsByGroup": {
+    "static": 27,
+    "maglev": 0,
+    "airships": 19,
+    "flagship": 19
+   },
+   "cull": {
+    "processed": 526179,
+    "kept": 511634,
+    "dropped": 14545,
+    "droppedGround": 4050,
+    "droppedSubpixel": 10495,
+    "lodProcessed": 638856,
+    "lodKept": 451947
+   },
+   "kitTris": 18521
+  },
+  "std": {
+   "draws": 56,
+   "tris": 419046,
+   "verts": 388598,
+   "materials": 31,
+   "drawsByGroup": {
+    "static": 27,
+    "maglev": 0,
+    "airships": 10,
+    "flagship": 19
+   },
+   "cull": {
+    "processed": 429869,
+    "kept": 419046,
+    "dropped": 10823,
+    "droppedGround": 3715,
+    "droppedSubpixel": 7108,
+    "lodProcessed": 544608,
+    "lodKept": 388525
+   },
+   "kitTris": 17490
+  }
+ },
+ "core": {
+  "hi": 493113,
+  "std": 401556
+ },
+ "budgets": {
+  "hi_mega_draws_max": 65,
+  "hi_mega_draws_stretch": 60,
+  "hi_mega_tris_max": 540000,
+  "hi_mega_tris_stretch": 520000,
+  "hi_total_tris_max": 590000,
+  "std_total_draws_max": 95,
+  "std_total_tris_max": 470000
+ },
+ "delta": {
+  "hi_tris": -25335,
+  "std_tris": -20625,
+  "hi_core_tris": -43856
+ },
+ "ledger_hi_total": {
+  "megacity": 511634,
+  "fx_r10": 19412,
+  "fireworks_cap": 8000,
+  "total_worst": 539046,
+  "cap": 590000
+ },
+ "ledger_std_total": {
+  "megacity": 419046,
+  "fx_r10": 17550,
+  "fireworks_cap": 8000,
+  "total_worst": 444596,
+  "cap": 470000
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "A6": {
+  "HF2": {
+   "ring_mean_luma": 77.59,
+   "base_mean": 60.59,
+   "excess_px_gt40": 1276,
+   "max_luma": 239.5,
+   "excess_centroid": [
+    701.9,
+    148.4
+   ]
+  },
+  "HS2": {
+   "ring_mean_luma": 60.85,
+   "base_mean": 75.62,
+   "excess_px_gt40": 24,
+   "max_luma": 234.8,
+   "excess_centroid": [
+    576.7,
+    122.7
+   ]
+  }
+ },
+ "B23": {
+  "HF2": {
+   "ring_mean_luma": 53.63,
+   "base_mean": 60.59,
+   "excess_px_gt40": 129,
+   "max_luma": 234.6,
+   "excess_centroid": [
+    725.4,
+    155.8
+   ]
+  },
+  "HS2": {
+   "ring_mean_luma": 73.07,
+   "base_mean": 75.62,
+   "excess_px_gt40": 388,
+   "max_luma": 241.5,
+   "excess_centroid": [
+    580.9,
+    147.4
+   ]
+  }
+ },
+ "B23_minus_A6_HF2": {
+  "mean_luma": -23.96,
+  "px_gt20": 45,
+  "px_lt-20": 1690
+ },
+ "B23_minus_A6_HS2": {
+  "mean_luma": 12.22,
+  "px_gt20": 1071,
+  "px_lt-20": 8
+ },
+ "shotA6": {
+  "prog": 0,
+  "t": 6,
+  "eval": {
+   "ok": true,
+   "prog": 0,
+   "tShow": 6,
+   "ms": {
+    "importMs": 6,
+    "createMs": 26,
+    "updateMs": 0
+   },
+   "anchors": 76,
+   "pixelRatio": 1,
+   "counts": {
+    "bursts": 69,
+    "burstsA": 20,
+    "burstsB": 33,
+    "burstsC": 16,
+    "sparks": 3114,
+    "quads": 3252,
+    "draws": 1,
+    "activeDraws": 1,
+    "tris": 6504,
+    "maxTris": 6504,
+    "maxDraws": 1,
+    "verts": 13008,
+    "sites": 19,
+    "programs": 3,
+    "activeBursts": 2,
+    "burstsFired": 4,
+    "level": 1,
+    "show": 1,
+    "showPhase": 0.75,
+    "showT": 6,
+    "program": 0,
+    "updates": 1,
+    "framesVisible": 1
+   },
+   "state": {
+    "active": 0.954,
+    "level": 1,
+    "phase": 0.75,
+    "program": 0,
+    "t": 6,
+    "bursts": 2,
+    "fired": 4,
+    "key": "A"
+   },
+   "program": 0,
+   "programKey": "A",
+   "visible": {
+    "group": true,
+    "mesh": true
+   },
+   "uniforms": {
+    "uTime": 106,
+    "uShowT": 6,
+    "uProgram": 0,
+    "uShow": 1,
+    "uLevel": 1,
+    "uNight": 1,
+    "uStorm": 0,
+    "uSize": 1,
+    "uTrail": 1,
+    "uGain": 1,
+    "uHalo": 1
+   },
+   "cam": {
+    "pos": [
+     -3.67,
+     3.35,
+     -11.8
+    ],
+    "fov": 55.05
+   },
+   "gate": {
+    "bloomThreshold": 0.45,
+    "bloomStrength": 0.2,
+    "exposure": 0.488
+   },
+   "envState": {
+    "nightF": 1,
+    "duskF": 0,
+    "stormF": 0
+   }
+  },
+  "net_ge400": 0,
+  "console_errors": 0,
+  "exceptions": 0,
+  "timing": {
+   "totalMs": 301452,
+   "framesMs": 47198,
+   "prepMs": 30834,
+   "shotMs": 200384
+  }
+ },
+ "shotB23": {
+  "prog": 1,
+  "t": 23,
+  "eval": {
+   "ok": true,
+   "prog": 1,
+   "tShow": 23,
+   "ms": {
+    "importMs": 6,
+    "createMs": 25,
+    "updateMs": 0
+   },
+   "anchors": 76,
+   "pixelRatio": 1,
+   "counts": {
+    "bursts": 69,
+    "burstsA": 20,
+    "burstsB": 33,
+    "burstsC": 16,
+    "sparks": 3114,
+    "quads": 3252,
+    "draws": 1,
+    "activeDraws": 1,
+    "tris": 6504,
+    "maxTris": 6504,
+    "maxDraws": 1,
+    "verts": 13008,
+    "sites": 19,
+    "programs": 3,
+    "activeBursts": 5,
+    "burstsFired": 28,
+    "level": 1,
+    "show": 1,
+    "showPhase": 0.75,
+    "showT": 23,
+    "program": 1,
+    "updates": 1,
+    "framesVisible": 1
+   },
+   "state": {
+    "active": 2.434,
+    "level": 1,
+    "phase": 0.75,
+    "program": 1,
+    "t": 23,
+    "bursts": 5,
+    "fired": 28,
+    "key": "B"
+   },
+   "program": 1,
+   "programKey": "B",
+   "visible": {
+    "group": true,
+    "mesh": true
+   },
+   "uniforms": {
+    "uTime": 123,
+    "uShowT": 23,
+    "uProgram": 1,
+    "uShow": 1,
+    "uLevel": 1,
+    "uNight": 1,
+    "uStorm": 0,
+    "uSize": 1,
+    "uTrail": 1,
+    "uGain": 1,
+    "uHalo": 1
+   },
+   "cam": {
+    "pos": [
+     -3.67,
+     3.35,
+     -11.8
+    ],
+    "fov": 55.05
+   },
+   "gate": {
+    "bloomThreshold": 0.45,
+    "bloomStrength": 0.2,
+    "exposure": 0.488
+   },
+   "envState": {
+    "nightF": 1,
+    "duskF": 0,
+    "stormF": 0
+   }
+  },
+  "net_ge400": 0,
+  "console_errors": 0,
+  "exceptions": 0,
+  "timing": {
+   "totalMs": 200985,
+   "framesMs": 8335,
+   "prepMs": 5642,
+   "shotMs": 152966
+  }
+ }
+}

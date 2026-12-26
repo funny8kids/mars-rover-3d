@@ -1,0 +1,24 @@
+/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/scripts/build_mega_festival_kit.py:55: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+NODE mortar_pod  tri= 2768 (polys=1124) verts= 1582 faces= 1124 bnd=0 nm=0 loose=0 deg=0 local bbox [-4.91 -4.90 -0.85]..[4.91 4.56 7.29]
+NODE lantern_rig tri= 3076 (polys=1492) verts= 1782 faces= 1492 bnd=0 nm=0 loose=0 deg=0 local bbox [-6.39 -2.48 -1.20]..[6.39 2.38 13.85]
+NODE stage_sign  tri= 2112 (polys=1100) verts= 1320 faces= 1100 bnd=0 nm=0 loose=0 deg=0 local bbox [-6.88 -4.45 -1.10]..[6.88 1.77 10.15]
+PLACED mortar_pod  x0=0.00 x1=9.82
+PLACED lantern_rig x0=12.82 x1=25.61
+PLACED stage_sign  x0=28.61 x1=42.36
+TOTAL_TRIS 7956
+INFO Draco is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/tmp/appimage_extracted_065e63fc3f86181bca904414577ed177/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/tmp/appimage_extracted_065e63fc3f86181bca904414577ed177/lib/libbf_intern_meshopt_bridge.so
+01:40:24 | INFO: Starting glTF 2.0 export
+01:40:24 | INFO: Extracting primitive: lantern_rig
+01:40:24 | INFO: Primitives created: 8
+01:40:24 | INFO: Extracting primitive: mortar_pod
+01:40:24 | INFO: Primitives created: 8
+01:40:24 | INFO: Extracting primitive: stage_sign
+01:40:24 | INFO: Primitives created: 8
+01:40:24 | INFO: Finished glTF 2.0 export in 0.11020040512084961 s
+
+EXPORTED /workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/out/mega_festival_kit.glb bytes 477120 rc {'FINISHED'} t=0.4s
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

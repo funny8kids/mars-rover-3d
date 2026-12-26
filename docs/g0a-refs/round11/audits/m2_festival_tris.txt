@@ -1,0 +1,8 @@
+hi base 65 525838 kit 19818 {"mortar_pod":6,"lantern_rig":6,"stage_sign":5}
+  hi without mortar_pod   delta 7583 draws 65
+  hi without lantern_rig  delta 10476 draws 65
+  hi without stage_sign   delta 1759 draws 65
+std base 56 431593 kit 18625 {"mortar_pod":3,"lantern_rig":6,"stage_sign":2}
+  std without mortar_pod   delta 3821 draws 56
+  std without lantern_rig  delta 14014 draws 56
+  std without stage_sign   delta 790 draws 56

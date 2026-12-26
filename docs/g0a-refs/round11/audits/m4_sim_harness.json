@@ -1,0 +1,141 @@
+{
+ "tool": "sim_harness.mjs",
+ "ok": true,
+ "shows": [
+  {
+   "i": 0,
+   "program": "A",
+   "maxActive": 5,
+   "at6": {
+    "active": 2,
+    "fired": 4,
+    "score": 1.013,
+    "vis": true,
+    "showT": 5.97
+   },
+   "at23": {
+    "active": 5,
+    "fired": 16,
+    "score": 1.899,
+    "vis": true,
+    "showT": 22.97
+   },
+   "after": {
+    "vis": false,
+    "showT": 0,
+    "activeBursts": 0
+   }
+  },
+  {
+   "i": 1,
+   "program": "B",
+   "maxActive": 6,
+   "at6": {
+    "active": 5,
+    "fired": 7,
+    "score": 1.368,
+    "vis": true,
+    "showT": 5.97
+   },
+   "at23": {
+    "active": 5,
+    "fired": 28,
+    "score": 2.377,
+    "vis": true,
+    "showT": 22.97
+   },
+   "after": {
+    "vis": false,
+    "showT": 0,
+    "activeBursts": 0
+   }
+  },
+  {
+   "i": 2,
+   "program": "C",
+   "maxActive": 6,
+   "at6": {
+    "active": 2,
+    "fired": 3,
+    "score": 0.96,
+    "vis": true,
+    "showT": 5.97
+   },
+   "at23": {
+    "active": 5,
+    "fired": 13,
+    "score": 2.207,
+    "vis": true,
+    "showT": 22.97
+   },
+   "after": {
+    "vis": false,
+    "showT": 0,
+    "activeBursts": 0
+   }
+  },
+  {
+   "i": 3,
+   "program": "A",
+   "maxActive": 5,
+   "at6": {
+    "active": 2,
+    "fired": 4,
+    "score": 1.013,
+    "vis": true,
+    "showT": 5.97
+   },
+   "at23": {
+    "active": 5,
+    "fired": 16,
+    "score": 1.899,
+    "vis": true,
+    "showT": 22.97
+   },
+   "after": {
+    "vis": false,
+    "showT": 0,
+    "activeBursts": 0
+   }
+  }
+ ],
+ "counts": {
+  "bursts": 69,
+  "burstsA": 20,
+  "burstsB": 33,
+  "burstsC": 16,
+  "sparks": 3114,
+  "quads": 3252,
+  "draws": 1,
+  "activeDraws": 0,
+  "tris": 6504,
+  "maxTris": 6504,
+  "maxDraws": 1,
+  "verts": 13008,
+  "sites": 19,
+  "programs": 3,
+  "activeBursts": 0,
+  "burstsFired": 0,
+  "level": 1,
+  "show": 0,
+  "showPhase": 0,
+  "showT": 0,
+  "program": 0,
+  "updates": 24000,
+  "framesVisible": 6716
+ },
+ "state": {
+  "active": 0,
+  "level": 0,
+  "phase": 0,
+  "program": 0,
+  "t": 0,
+  "cycle": 0,
+  "pre": 0,
+  "burst": 0,
+  "bursts": 0,
+  "fired": 0,
+  "gate": 1,
+  "key": "A"
+ }
+}

@@ -1,0 +1,10 @@
+01:40:27 | INFO: Data are loaded, start creating Blender stuff
+01:40:27 | INFO: Blender create Mesh node lantern_rig
+01:40:27 | INFO: Blender create Mesh node mortar_pod
+01:40:27 | INFO: Blender create Mesh node stage_sign
+01:40:27 | INFO: glTF import finished in 0.07s
+AUDIT_DONE mega_festival_kit    obj=3 tris=7956 bnd=0 nm=0 deg=0 right=3938 sharp=5396 axis=0.78 comps=360 float=0 gap=337 inter=0 copl=0 z=[-1.200,13.852]
+AUDIT_BATCH_DONE 1
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

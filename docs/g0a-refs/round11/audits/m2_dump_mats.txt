@@ -1,0 +1,223 @@
+== mega_ads (4 distinct material objects)
+   type=MeshStandardMaterial c=0.010,0.010,0.016 e=1.000,1.000,1.000 ei=3.500 metal=0.00 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=1 tris=616 meshes=4 assets=mega_airships
+   type=MeshStandardMaterial c=0.010,0.010,0.016 e=1.000,1.000,1.000 ei=3.500 metal=0.00 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=1 tris=756 meshes=1 assets=mega_flagship
+   type=MeshStandardMaterial c=0.010,0.011,0.016 e=1.000,1.000,1.000 ei=3.500 metal=0.05 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=1 tris=400 meshes=4 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.010,0.011,0.016 e=1.000,1.000,1.000 ei=3.500 metal=0.05 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=1 tris=24 meshes=1 assets=mega_holotower
+== mega_dark (17 distinct material objects)
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=2 map=0 emap=0 tris=3382 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=3420 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=1374 meshes=6 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=2 map=0 emap=0 tris=3420 meshes=4 assets=mega_gate
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=740 meshes=5 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=1604 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=660 meshes=3 assets=mega_maglev
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=4158 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=3996 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=3032 meshes=10 assets=mega_refinery
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=628 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=2 map=0 emap=0 tris=2228 meshes=4 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=2 map=0 emap=0 tris=2746 meshes=3 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=4828 meshes=31 assets=mega_skyline
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=784 meshes=2 assets=mega_skyring
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=3080 meshes=7 assets=mega_spire
+   type=MeshStandardMaterial c=0.015,0.016,0.022 e=0.000,0.000,0.000 ei=1.000 metal=0.35 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=0 tris=5320 meshes=1 assets=mega_stadium
+== mega_glass (11 distinct material objects)
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=0 map=0 emap=0 tris=1216 meshes=4 assets=mega_airships
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=2 map=0 emap=0 tris=24 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=0 map=0 emap=0 tris=170 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=0 map=0 emap=0 tris=80 meshes=3 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=0 map=0 emap=0 tris=1376 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=0 map=0 emap=0 tris=108 meshes=5 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=0 map=0 emap=0 tris=100 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=0 map=0 emap=0 tris=96 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=2 map=0 emap=0 tris=12 meshes=1 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=2 map=0 emap=0 tris=84 meshes=3 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.010,0.020,0.045 e=0.000,0.000,0.000 ei=1.000 metal=0.10 rough=0.12 op=1.00 tr=0 side=0 map=0 emap=0 tris=120 meshes=7 assets=mega_skyline
+== mega_hull (19 distinct material objects)
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=2056 meshes=4 assets=mega_airships
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=2 map=0 emap=0 tris=1476 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=560 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=6322 meshes=6 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=3080 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=2 map=0 emap=0 tris=1920 meshes=4 assets=mega_gate
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=648 meshes=5 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=2096 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=324 meshes=3 assets=mega_maglev
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=1288 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=3356 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=3116 meshes=10 assets=mega_refinery
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=1304 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=2 map=0 emap=0 tris=1920 meshes=4 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=2 map=0 emap=0 tris=1552 meshes=3 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=472 meshes=3 assets=mega_skyline
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=488 meshes=2 assets=mega_skyring
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=530 meshes=6 assets=mega_spire
+   type=MeshStandardMaterial c=0.160,0.170,0.200 e=0.000,0.000,0.000 ei=1.000 metal=0.25 rough=0.68 op=1.00 tr=0 side=0 map=0 emap=0 tris=3184 meshes=1 assets=mega_stadium
+== mega_rust (5 distinct material objects)
+   type=MeshStandardMaterial c=0.210,0.100,0.055 e=0.000,0.000,0.000 ei=1.000 metal=0.40 rough=0.80 op=1.00 tr=0 side=0 map=0 emap=0 tris=1376 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.210,0.100,0.055 e=0.000,0.000,0.000 ei=1.000 metal=0.40 rough=0.80 op=1.00 tr=0 side=0 map=0 emap=0 tris=460 meshes=3 assets=mega_gate
+   type=MeshStandardMaterial c=0.210,0.100,0.055 e=0.000,0.000,0.000 ei=1.000 metal=0.40 rough=0.80 op=1.00 tr=0 side=0 map=0 emap=0 tris=572 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.210,0.100,0.055 e=0.000,0.000,0.000 ei=1.000 metal=0.40 rough=0.80 op=1.00 tr=0 side=0 map=0 emap=0 tris=1416 meshes=8 assets=mega_refinery
+   type=MeshStandardMaterial c=0.210,0.100,0.055 e=0.000,0.000,0.000 ei=1.000 metal=0.40 rough=0.80 op=1.00 tr=0 side=0 map=0 emap=0 tris=708 meshes=2 assets=mega_rimwall
+== mega_steel (19 distinct material objects)
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=5776 meshes=4 assets=mega_airships
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=2 map=0 emap=0 tris=3340 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=3416 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=7000 meshes=6 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=5028 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=2 map=0 emap=0 tris=3464 meshes=4 assets=mega_gate
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=2092 meshes=5 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=3808 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=2916 meshes=3 assets=mega_maglev
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=2388 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=6210 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=9336 meshes=10 assets=mega_refinery
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=4420 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=2 map=0 emap=0 tris=2434 meshes=4 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=2 map=0 emap=0 tris=2412 meshes=3 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=4096 meshes=31 assets=mega_skyline
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=1824 meshes=2 assets=mega_skyring
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=6178 meshes=7 assets=mega_spire
+   type=MeshStandardMaterial c=0.075,0.085,0.110 e=0.000,0.000,0.000 ei=1.000 metal=0.85 rough=0.46 op=1.00 tr=0 side=0 map=0 emap=0 tris=5584 meshes=1 assets=mega_stadium
+== mega_trim (19 distinct material objects)
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=3144 meshes=3 assets=mega_airships
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=2 map=0 emap=0 tris=3094 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=12 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=564 meshes=3 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=3552 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=2 map=0 emap=0 tris=3272 meshes=4 assets=mega_gate
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=2300 meshes=5 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=3924 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=132 meshes=2 assets=mega_maglev
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=6254 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=2410 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=2832 meshes=8 assets=mega_refinery
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=1804 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=2 map=0 emap=0 tris=4042 meshes=4 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=2 map=0 emap=0 tris=2706 meshes=3 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=156 meshes=1 assets=mega_skyline
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=324 meshes=2 assets=mega_skyring
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=4328 meshes=7 assets=mega_spire
+   type=MeshStandardMaterial c=0.300,0.320,0.360 e=0.000,0.000,0.000 ei=1.000 metal=0.70 rough=0.44 op=1.00 tr=0 side=0 map=0 emap=0 tris=2224 meshes=1 assets=mega_stadium
+== mega_windows (16 distinct material objects)
+   type=MeshStandardMaterial c=0.012,0.014,0.022 e=1.000,1.000,1.000 ei=2.600 metal=0.05 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=1 tris=496 meshes=3 assets=mega_airships
+   type=MeshStandardMaterial c=0.012,0.014,0.020 e=1.000,1.000,1.000 ei=2.600 metal=0.20 rough=0.50 op=1.00 tr=0 side=2 map=0 emap=1 tris=560 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.008,0.009,0.013 e=1.000,1.000,1.000 ei=2.600 metal=0.15 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=1 tris=1744 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.006,0.008,0.013 e=1.000,1.000,1.000 ei=2.600 metal=0.12 rough=0.42 op=1.00 tr=0 side=0 map=0 emap=1 tris=1628 meshes=6 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.012,0.014,0.022 e=1.000,1.000,1.000 ei=2.600 metal=0.05 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=1 tris=1336 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.012,0.014,0.020 e=1.000,1.000,1.000 ei=2.600 metal=0.20 rough=0.50 op=1.00 tr=0 side=2 map=0 emap=1 tris=372 meshes=3 assets=mega_gate
+   type=MeshStandardMaterial c=0.012,0.014,0.020 e=1.000,1.000,1.000 ei=2.600 metal=0.20 rough=0.50 op=1.00 tr=0 side=0 map=0 emap=1 tris=1536 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.012,0.013,0.020 e=1.000,1.000,1.000 ei=2.600 metal=0.20 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=1 tris=180 meshes=1 assets=mega_maglev
+   type=MeshStandardMaterial c=0.012,0.013,0.020 e=1.000,1.000,1.000 ei=2.600 metal=0.20 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=1 tris=2828 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.006,0.008,0.013 e=1.000,1.000,1.000 ei=2.600 metal=0.12 rough=0.42 op=1.00 tr=0 side=0 map=0 emap=1 tris=1604 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.006,0.007,0.010 e=1.000,1.000,1.000 ei=2.600 metal=0.15 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=1 tris=48 meshes=2 assets=mega_refinery
+   type=MeshStandardMaterial c=0.010,0.012,0.018 e=1.000,1.000,1.000 ei=2.600 metal=0.15 rough=0.55 op=1.00 tr=0 side=0 map=0 emap=1 tris=1248 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.006,0.007,0.012 e=1.000,1.000,1.000 ei=2.600 metal=0.15 rough=0.38 op=1.00 tr=0 side=0 map=0 emap=1 tris=4452 meshes=31 assets=mega_skyline
+   type=MeshStandardMaterial c=0.012,0.013,0.020 e=1.000,1.000,1.000 ei=2.600 metal=0.20 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=1 tris=12 meshes=1 assets=mega_skyring
+   type=MeshStandardMaterial c=0.010,0.012,0.018 e=1.000,1.000,1.000 ei=2.600 metal=0.15 rough=0.28 op=1.00 tr=0 side=0 map=0 emap=1 tris=1424 meshes=6 assets=mega_spire
+   type=MeshStandardMaterial c=0.006,0.007,0.012 e=1.000,1.000,1.000 ei=2.600 metal=0.15 rough=0.38 op=1.00 tr=0 side=0 map=0 emap=1 tris=3416 meshes=1 assets=mega_stadium
+== neon_amber (18 distinct material objects)
+   type=MeshStandardMaterial c=0.028,0.024,0.018 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=484 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.010,0.012,0.018 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=1460 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.012,0.012,0.016 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=1068 meshes=6 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.026,0.014,0.010 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=836 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.028,0.024,0.018 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=860 meshes=4 assets=mega_gate
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=1792 meshes=5 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=1588 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.030,0.018,0.012 e=1.000,0.420,0.050 ei=4.500 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=720 meshes=3 assets=mega_maglev
+   type=MeshStandardMaterial c=0.030,0.018,0.012 e=1.000,0.420,0.050 ei=4.500 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=1052 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.012,0.012,0.016 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=1946 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.012,0.008,0.005 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=2348 meshes=7 assets=mega_refinery
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.42 op=1.00 tr=0 side=0 map=0 emap=0 tris=1268 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.028,0.024,0.018 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=132 meshes=3 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.028,0.024,0.018 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=104 meshes=2 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.012,0.012,0.014 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=3156 meshes=31 assets=mega_skyline
+   type=MeshStandardMaterial c=0.030,0.018,0.012 e=1.000,0.420,0.050 ei=4.500 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=324 meshes=2 assets=mega_skyring
+   type=MeshStandardMaterial c=0.020,0.020,0.020 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=160 meshes=1 assets=mega_spire
+   type=MeshStandardMaterial c=0.012,0.012,0.014 e=1.000,0.420,0.050 ei=4.500 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=1376 meshes=1 assets=mega_stadium
+== neon_cyan (19 distinct material objects)
+   type=MeshStandardMaterial c=0.012,0.020,0.026 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=2676 meshes=4 assets=mega_airships
+   type=MeshStandardMaterial c=0.018,0.028,0.032 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=512 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.010,0.012,0.018 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=1492 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.012,0.012,0.016 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=3164 meshes=6 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.012,0.020,0.026 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=2416 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.018,0.028,0.032 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=2452 meshes=3 assets=mega_gate
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=1368 meshes=5 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=1172 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.012,0.030,0.035 e=0.050,0.920,1.000 ei=5.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=576 meshes=3 assets=mega_maglev
+   type=MeshStandardMaterial c=0.012,0.030,0.035 e=0.050,0.920,1.000 ei=5.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=928 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.012,0.012,0.016 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=864 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.008,0.010,0.014 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=1056 meshes=2 assets=mega_refinery
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.42 op=1.00 tr=0 side=0 map=0 emap=0 tris=1156 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.018,0.028,0.032 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=1472 meshes=4 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.018,0.028,0.032 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=1636 meshes=3 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.012,0.012,0.014 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=2560 meshes=31 assets=mega_skyline
+   type=MeshStandardMaterial c=0.012,0.030,0.035 e=0.050,0.920,1.000 ei=5.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=132 meshes=2 assets=mega_skyring
+   type=MeshStandardMaterial c=0.020,0.020,0.020 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=1720 meshes=6 assets=mega_spire
+   type=MeshStandardMaterial c=0.012,0.012,0.014 e=0.050,0.920,1.000 ei=5.000 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=1560 meshes=1 assets=mega_stadium
+== neon_magenta (17 distinct material objects)
+   type=MeshStandardMaterial c=0.026,0.010,0.020 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=908 meshes=3 assets=mega_airships
+   type=MeshStandardMaterial c=0.028,0.018,0.028 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=284 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.012,0.012,0.016 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=3140 meshes=3 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.026,0.010,0.020 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=476 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.028,0.018,0.028 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=908 meshes=3 assets=mega_gate
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=388 meshes=3 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=976 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.030,0.012,0.026 e=1.000,0.080,0.620 ei=5.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=336 meshes=3 assets=mega_maglev
+   type=MeshStandardMaterial c=0.030,0.012,0.026 e=1.000,0.080,0.620 ei=5.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=988 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.012,0.012,0.016 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=104 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.42 op=1.00 tr=0 side=0 map=0 emap=0 tris=656 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.028,0.018,0.028 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=324 meshes=2 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.028,0.018,0.028 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=276 meshes=2 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.012,0.012,0.014 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=2512 meshes=31 assets=mega_skyline
+   type=MeshStandardMaterial c=0.030,0.012,0.026 e=1.000,0.080,0.620 ei=5.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=96 meshes=2 assets=mega_skyring
+   type=MeshStandardMaterial c=0.020,0.020,0.020 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=1192 meshes=3 assets=mega_spire
+   type=MeshStandardMaterial c=0.012,0.012,0.014 e=1.000,0.080,0.620 ei=5.000 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=440 meshes=1 assets=mega_stadium
+== neon_red (18 distinct material objects)
+   type=MeshStandardMaterial c=0.026,0.010,0.010 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=576 meshes=4 assets=mega_airships
+   type=MeshStandardMaterial c=0.028,0.012,0.010 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=424 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.010,0.012,0.018 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=396 meshes=1 assets=mega_arcology_a
+   type=MeshStandardMaterial c=0.012,0.012,0.016 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=384 meshes=6 assets=mega_arcology_b
+   type=MeshStandardMaterial c=0.026,0.010,0.010 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=1032 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.028,0.012,0.010 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=184 meshes=4 assets=mega_gate
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=64 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.030,0.012,0.012 e=1.000,0.050,0.030 ei=6.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=120 meshes=2 assets=mega_maglev
+   type=MeshStandardMaterial c=0.030,0.012,0.012 e=1.000,0.050,0.030 ei=6.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=184 meshes=6 assets=mega_megablocks
+   type=MeshStandardMaterial c=0.012,0.012,0.016 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=544 meshes=1 assets=mega_pyramid
+   type=MeshStandardMaterial c=0.012,0.006,0.005 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=264 meshes=6 assets=mega_refinery
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.42 op=1.00 tr=0 side=0 map=0 emap=0 tris=592 meshes=2 assets=mega_rimwall
+   type=MeshStandardMaterial c=0.028,0.012,0.010 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=96 meshes=4 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.028,0.012,0.010 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=2 map=0 emap=0 tris=128 meshes=3 assets=mega_sky_crown
+   type=MeshStandardMaterial c=0.012,0.012,0.014 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=944 meshes=31 assets=mega_skyline
+   type=MeshStandardMaterial c=0.030,0.012,0.012 e=1.000,0.050,0.030 ei=6.000 metal=0.20 rough=0.30 op=1.00 tr=0 side=0 map=0 emap=0 tris=108 meshes=2 assets=mega_skyring
+   type=MeshStandardMaterial c=0.020,0.020,0.020 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=492 meshes=6 assets=mega_spire
+   type=MeshStandardMaterial c=0.012,0.012,0.014 e=1.000,0.050,0.030 ei=6.000 metal=0.00 rough=0.45 op=1.00 tr=0 side=0 map=0 emap=0 tris=232 meshes=1 assets=mega_stadium
+== neon_white (7 distinct material objects)
+   type=MeshStandardMaterial c=0.022,0.024,0.030 e=0.850,0.950,1.000 ei=4.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=848 meshes=4 assets=mega_airships
+   type=MeshStandardMaterial c=0.024,0.024,0.028 e=0.850,0.950,1.000 ei=4.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=48 meshes=1 assets=mega_arch
+   type=MeshStandardMaterial c=0.022,0.024,0.030 e=0.850,0.950,1.000 ei=4.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=528 meshes=2 assets=mega_flagship
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=0.850,0.950,1.000 ei=4.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=664 meshes=4 assets=mega_holo_ads
+   type=MeshStandardMaterial c=0.010,0.012,0.016 e=0.850,0.950,1.000 ei=4.000 metal=0.00 rough=0.40 op=1.00 tr=0 side=0 map=0 emap=0 tris=550 meshes=1 assets=mega_holotower
+   type=MeshStandardMaterial c=0.024,0.024,0.028 e=0.850,0.950,1.000 ei=4.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=1032 meshes=4 assets=mega_show_arrays
+   type=MeshStandardMaterial c=0.024,0.024,0.028 e=0.850,0.950,1.000 ei=4.000 metal=0.00 rough=0.35 op=1.00 tr=0 side=0 map=0 emap=0 tris=1080 meshes=3 assets=mega_sky_crown
+
+== per-asset tris by material
+mega_airships {"mega_ads":616,"mega_glass":1216,"mega_hull":2056,"mega_steel":5776,"mega_trim":3144,"mega_windows":496,"neon_cyan":2676,"neon_magenta":908,"neon_red":576,"neon_white":848}
+mega_arch {"mega_dark":3382,"mega_glass":24,"mega_hull":1476,"mega_steel":3340,"mega_trim":3094,"mega_windows":560,"neon_amber":484,"neon_cyan":512,"neon_magenta":284,"neon_red":424,"neon_white":48}
+mega_arcology_a {"mega_dark":3420,"mega_glass":170,"mega_hull":560,"mega_rust":1376,"mega_steel":3416,"mega_trim":12,"mega_windows":1744,"neon_amber":1460,"neon_cyan":1492,"neon_red":396}
+mega_arcology_b {"mega_dark":1374,"mega_glass":80,"mega_hull":6322,"mega_steel":7000,"mega_trim":564,"mega_windows":1628,"neon_amber":1068,"neon_cyan":3164,"neon_magenta":3140,"neon_red":384}
+mega_flagship {"mega_ads":756,"mega_glass":1376,"mega_hull":3080,"mega_steel":5028,"mega_trim":3552,"mega_windows":1336,"neon_amber":836,"neon_cyan":2416,"neon_magenta":476,"neon_red":1032,"neon_white":528}
+mega_gate {"mega_dark":3420,"mega_hull":1920,"mega_rust":460,"mega_steel":3464,"mega_trim":3272,"mega_windows":372,"neon_amber":860,"neon_cyan":2452,"neon_magenta":908,"neon_red":184}
+mega_holo_ads {"mega_ads":400,"mega_dark":740,"mega_glass":108,"mega_hull":648,"mega_steel":2092,"mega_trim":2300,"neon_amber":1792,"neon_cyan":1368,"neon_magenta":388,"neon_white":664}
+mega_holotower {"mega_ads":24,"mega_dark":1604,"mega_hull":2096,"mega_rust":572,"mega_steel":3808,"mega_trim":3924,"mega_windows":1536,"neon_amber":1588,"neon_cyan":1172,"neon_magenta":976,"neon_red":64,"neon_white":550}
+mega_maglev {"mega_dark":660,"mega_hull":324,"mega_steel":2916,"mega_trim":132,"mega_windows":180,"neon_amber":720,"neon_cyan":576,"neon_magenta":336,"neon_red":120}
+mega_megablocks {"mega_dark":4158,"mega_glass":100,"mega_hull":1288,"mega_steel":2388,"mega_trim":6254,"mega_windows":2828,"neon_amber":1052,"neon_cyan":928,"neon_magenta":988,"neon_red":184}
+mega_pyramid {"mega_dark":3996,"mega_glass":96,"mega_hull":3356,"mega_steel":6210,"mega_trim":2410,"mega_windows":1604,"neon_amber":1946,"neon_cyan":864,"neon_magenta":104,"neon_red":544}
+mega_refinery {"mega_dark":3032,"mega_hull":3116,"mega_rust":1416,"mega_steel":9336,"mega_trim":2832,"mega_windows":48,"neon_amber":2348,"neon_cyan":1056,"neon_red":264}
+mega_rimwall {"mega_dark":628,"mega_hull":1304,"mega_rust":708,"mega_steel":4420,"mega_trim":1804,"mega_windows":1248,"neon_amber":1268,"neon_cyan":1156,"neon_magenta":656,"neon_red":592}
+mega_show_arrays {"mega_dark":2228,"mega_glass":12,"mega_hull":1920,"mega_steel":2434,"mega_trim":4042,"neon_amber":132,"neon_cyan":1472,"neon_magenta":324,"neon_red":96,"neon_white":1032}
+mega_sky_crown {"mega_dark":2746,"mega_glass":84,"mega_hull":1552,"mega_steel":2412,"mega_trim":2706,"neon_amber":104,"neon_cyan":1636,"neon_magenta":276,"neon_red":128,"neon_white":1080}
+mega_skyline {"mega_dark":4828,"mega_glass":120,"mega_hull":472,"mega_steel":4096,"mega_trim":156,"mega_windows":4452,"neon_amber":3156,"neon_cyan":2560,"neon_magenta":2512,"neon_red":944}
+mega_skyring {"mega_dark":784,"mega_hull":488,"mega_steel":1824,"mega_trim":324,"mega_windows":12,"neon_amber":324,"neon_cyan":132,"neon_magenta":96,"neon_red":108}
+mega_spire {"mega_dark":3080,"mega_hull":530,"mega_steel":6178,"mega_trim":4328,"mega_windows":1424,"neon_amber":160,"neon_cyan":1720,"neon_magenta":1192,"neon_red":492}
+mega_stadium {"mega_dark":5320,"mega_hull":3184,"mega_steel":5584,"mega_trim":2224,"mega_windows":3416,"neon_amber":1376,"neon_cyan":1560,"neon_magenta":440,"neon_red":232}

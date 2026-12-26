@@ -1,0 +1,5 @@
+lodPx=2 lodAllPx=3.2 cap=2/2.4 | hi 65d 525838t (core 506020, kit 19818) | std 56d 431593t (kit 18625)
+lodPx=2.4 lodAllPx=3.2 cap=2.2/2.4 | hi 65d 519875t (core 501421, kit 18454) | std 56d 427232t (kit 17522)
+lodPx=2.4 lodAllPx=3.6 cap=2.2/2.6 | hi 65d 511567t (core 493113, kit 18454) | std 56d 419078t (kit 17522)
+lodPx=2.6 lodAllPx=3.6 cap=2.2/2.6 | hi 65d 508210t (core 490693, kit 17517) | std 56d 416268t (kit 16705)
+lodPx=2.5 lodAllPx=4 cap=2.2/2.6 | hi 65d 499022t (core 481059, kit 17963) | std 56d 407961t (kit 16856)

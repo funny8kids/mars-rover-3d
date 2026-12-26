@@ -1,0 +1,288 @@
+{
+ "sw_show_A": {
+  "png": {
+   "mean": 46.03,
+   "median": 36.703,
+   "p5": 17.085,
+   "p95": 109.569,
+   "top": 55.605,
+   "mid": 42.967,
+   "bot": 39.517,
+   "tbr": 1.4071,
+   "blue_red_ratio": 1.6618,
+   "clip_any_pct": 0.163,
+   "clip_pct": 0.0,
+   "dark_pct": 0.0558,
+   "cyan_pct": 17.4053,
+   "magenta_pct": 4.0037,
+   "amber_pct": 2.441,
+   "neon_pct": 1.5378,
+   "hbar_share_pct": 0.8358,
+   "hbar_mean_thick": 11.372,
+   "hbar_max_thick": 36
+  },
+  "canvas": {
+   "mean": 46.653,
+   "median": 37.268,
+   "p5": 17.085,
+   "p95": 110.261,
+   "top": 57.547,
+   "mid": 42.967,
+   "bot": 39.444,
+   "tbr": 1.459,
+   "blue_red_ratio": 1.668,
+   "clip_any_pct": 0.115,
+   "clip_pct": 0,
+   "dark_pct": 0.056,
+   "cyan_pct": 16.5,
+   "magenta_pct": 4.046,
+   "amber_pct": 2.395,
+   "neon_pct": 1.579,
+   "hbar_share_pct": 0.841,
+   "hbar_mean_thick": 11.415,
+   "hbar_max_thick": 36
+  },
+  "showState": {
+   "level": 0.9638957956090538,
+   "phase": 3,
+   "program": 0,
+   "pre": 0,
+   "t": 23.000000000000462
+  },
+  "fwCounts": {
+   "bursts": 69,
+   "burstsA": 20,
+   "burstsB": 33,
+   "burstsC": 16,
+   "sparks": 3114,
+   "quads": 3252,
+   "draws": 1,
+   "activeDraws": 0,
+   "tris": 6504,
+   "maxTris": 6504,
+   "maxDraws": 1,
+   "verts": 13008,
+   "sites": 19,
+   "programs": 3,
+   "activeBursts": 0,
+   "burstsFired": 0,
+   "level": 0,
+   "show": 0,
+   "showPhase": 0,
+   "showT": 0,
+   "program": 0,
+   "updates": 0,
+   "framesVisible": 0
+  },
+  "fwErr": null
+ },
+ "sw_show_B": {
+  "png": {
+   "mean": 43.874,
+   "median": 36.126,
+   "p5": 16.166,
+   "p95": 103.05,
+   "top": 50.932,
+   "mid": 41.599,
+   "bot": 39.092,
+   "tbr": 1.3029,
+   "blue_red_ratio": 1.5348,
+   "clip_any_pct": 0.1909,
+   "clip_pct": 0.0,
+   "dark_pct": 0.2064,
+   "cyan_pct": 9.5027,
+   "magenta_pct": 6.7805,
+   "amber_pct": 2.6249,
+   "neon_pct": 1.6744,
+   "hbar_share_pct": 0.7449,
+   "hbar_mean_thick": 7.963,
+   "hbar_max_thick": 18
+  },
+  "canvas": {
+   "mean": 44.496,
+   "median": 36.553,
+   "p5": 16.166,
+   "p95": 104.765,
+   "top": 52.865,
+   "mid": 41.599,
+   "bot": 39.024,
+   "tbr": 1.355,
+   "blue_red_ratio": 1.534,
+   "clip_any_pct": 0.143,
+   "clip_pct": 0,
+   "dark_pct": 0.206,
+   "cyan_pct": 8.389,
+   "magenta_pct": 6.979,
+   "amber_pct": 2.576,
+   "neon_pct": 1.687,
+   "hbar_share_pct": 0.831,
+   "hbar_mean_thick": 8.423,
+   "hbar_max_thick": 18
+  },
+  "showState": {
+   "level": 0.8523777842338462,
+   "phase": 3,
+   "program": 1,
+   "pre": 0,
+   "t": 23.000000000000462
+  },
+  "fwCounts": {
+   "bursts": 69,
+   "burstsA": 20,
+   "burstsB": 33,
+   "burstsC": 16,
+   "sparks": 3114,
+   "quads": 3252,
+   "draws": 1,
+   "activeDraws": 0,
+   "tris": 6504,
+   "maxTris": 6504,
+   "maxDraws": 1,
+   "verts": 13008,
+   "sites": 19,
+   "programs": 3,
+   "activeBursts": 0,
+   "burstsFired": 0,
+   "level": 0,
+   "show": 0,
+   "showPhase": 0,
+   "showT": 0,
+   "program": 0,
+   "updates": 0,
+   "framesVisible": 0
+  },
+  "fwErr": null
+ },
+ "r10_show_hub_png": {
+  "mean": 46.36,
+  "median": 37.316,
+  "p5": 17.298,
+  "p95": 110.764,
+  "top": 55.947,
+  "mid": 42.808,
+  "bot": 40.326,
+  "tbr": 1.3874,
+  "blue_red_ratio": 1.6719,
+  "clip_any_pct": 0.1635,
+  "clip_pct": 0.0,
+  "dark_pct": 0.0527,
+  "cyan_pct": 18.4856,
+  "magenta_pct": 3.9901,
+  "amber_pct": 2.4614,
+  "neon_pct": 1.5673,
+  "hbar_share_pct": 0.8118,
+  "hbar_mean_thick": 11.088,
+  "hbar_max_thick": 38
+ },
+ "fireworks_visibility": {
+  "run": "sw_show_A screen-readback probe (R10 tree + .ultramath/smy3piz6g/m4/out/fireworks.js)",
+  "view": "hub",
+  "program": "A",
+  "t": 23,
+  "base_with_fw": {
+   "mean": 46.29,
+   "median": 37.113,
+   "top": 57.23,
+   "cyan_pct": 16.36
+  },
+  "fw_off": {
+   "mean": 45.42,
+   "median": 36.81,
+   "top": 54.9,
+   "cyan_pct": 16.52
+  },
+  "diff_vs_fw_off": {
+   "meanAbs": 0.887,
+   "pct_pixels_ge_8_luma": 1.768,
+   "pct_pixels_ge_24_luma": 0.255,
+   "max_abs_luma": 129.3,
+   "centroid_xy": [
+    776,
+    115
+   ]
+  },
+  "fw_counts": {
+   "draws": 1,
+   "tris": 6504,
+   "bursts": 69,
+   "sparks": 3114,
+   "quads": 3252,
+   "verts": 13008
+  },
+  "note": "1 draw / 6,504 tris (<= 8,000); centroid (776,115) = upper-middle sky of the 1280x720 hub frame; clip_any 0.093% (fw_off) -> 0.115% (with fw), -0.02 pp; hbar 0.744 -> 0.833% (+0.09 pp)."
+ },
+ "option_b_no_exposure": {
+  "note": "F3 minus the exp 0.86 cut (in-page canvas stats on the six views; +0.2..0.6 PNG overlay offset applies)",
+  "views": {
+   "start": {
+    "mean": 43.842,
+    "median": 36.319,
+    "top": 37.931,
+    "bot": 39.204,
+    "tbr": 0.968,
+    "blue_red_ratio": 1.349,
+    "clip_any_pct": 0.204
+   },
+   "hub": {
+    "mean": 30.763,
+    "median": 23.559,
+    "top": 27.819,
+    "bot": 27.847,
+    "tbr": 0.999,
+    "blue_red_ratio": 0.965,
+    "clip_any_pct": 0.039
+   },
+   "site_n": {
+    "mean": 53.494,
+    "median": 55.75,
+    "top": 33.976,
+    "bot": 73.333,
+    "tbr": 0.463,
+    "blue_red_ratio": 1.992,
+    "clip_any_pct": 0.16
+   },
+   "site_s": {
+    "mean": 42.578,
+    "median": 41.016,
+    "top": 32.621,
+    "bot": 52.407,
+    "tbr": 0.622,
+    "blue_red_ratio": 1.058,
+    "clip_any_pct": 0.105
+   },
+   "site_e": {
+    "mean": 43.743,
+    "median": 34.583,
+    "top": 45.665,
+    "bot": 46.383,
+    "tbr": 0.985,
+    "blue_red_ratio": 1.109,
+    "clip_any_pct": 0.262
+   },
+   "site_w": {
+    "mean": 50.305,
+    "median": 52.351,
+    "top": 31.001,
+    "bot": 64.175,
+    "tbr": 0.483,
+    "blue_red_ratio": 1.572,
+    "clip_any_pct": 0.101
+   }
+  },
+  "summary": {
+   "mean_mean": 44.121,
+   "median_mean": 40.596,
+   "median_max": 55.75,
+   "median_over_50": [
+    "site_n",
+    "site_w"
+   ],
+   "blue_red_max": 1.992,
+   "tbr_start_hub_site_e": {
+    "start": 0.968,
+    "hub": 0.999,
+    "site_e": 0.985
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import path from 'node:path';
+import { loadCandidate, OUT, ROOT } from './_glb.mjs';
+const R10 = await loadCandidate(path.join(ROOT, 'src', 'world', 'megacity.js'));
+const V6 = await loadCandidate(path.join(OUT, 'out', 'megacity.js'));
+const a = await R10.createMegacity(new THREE.Scene(), {});
+const b = await V6.createMegacity(new THREE.Scene(), {});
+const sides = (mg) => Object.fromEntries(mg.materials.map(m => [m.name, m.side === THREE.DoubleSide ? 'DS' : 'FS']));
+const sa = sides(a), sb = sides(b);
+for (const k of Object.keys(sb)) if (sa[k] !== sb[k]) console.log('side changed:', k, sa[k], '->', sb[k]);
+console.log('v6 materials', b.materials.length, 'R10', a.materials.length);
+console.log('v6 names equal R10?', JSON.stringify(a.materials.map(m=>m.name).sort()) === JSON.stringify(b.materials.map(m=>m.name).sort()));

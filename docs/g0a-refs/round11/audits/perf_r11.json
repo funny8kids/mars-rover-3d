@@ -1,0 +1,474 @@
+{
+ "schema": "rsb.round11_perf/v1",
+ "baseline_loaded": true,
+ "mode": "member",
+ "glb": {
+  "asset": "mega_festival_kit",
+  "member": "m12",
+  "path": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/out/mega_festival_kit.glb",
+  "found": true,
+  "checks": {
+   "exists": {
+    "pass_": true,
+    "detail": ".ultramath/smy3piz6g/m12/out/mega_festival_kit.glb"
+   },
+   "budget": {
+    "pass_": true,
+    "detail": "prop_kit         7956   25000    466    0.0     0    8  PASS"
+   },
+   "palette": {
+    "pass_": true,
+    "detail": "8 mats all palette (<=8); neon=neon_cyan,neon_magenta,neon_amber,neon_white; 0 textures"
+   },
+   "nodes": {
+    "pass_": true,
+    "detail": "all 3 required nodes present: mortar_pod,lantern_rig,stage_sign"
+   },
+   "brief": {
+    "pass_": true,
+    "detail": "8/8 brief checks pass: mortar_pod:bbox [W 9.8 H 8.1 D 9.5 baseY -0.9 ctr(0.0,0.2)]; mortar_pod:tris>0 [2768 tris]; lantern_rig:bbox [W 12.8 H 15.1 D 4.9 baseY -1.2 ctr(0.0,0.1)]; lantern_rig:tris>0 [3076 tris]; stage_sign:bbox [W 13.8 H 11.2 D 6.2 baseY -1.1 ctr(0.0,1.3)]; stage_sign:tris>0 [2112 tris]; kit:tris<=8000 [7956 tris]; kit:nodes3 [mesh nodes present: mortar_pod, lantern_rig, stage_sign]"
+   },
+   "three_load_check": {
+    "pass_": true,
+    "detail": "meshes=24 tris=7956 nodes=3"
+   },
+   "closed_shells": {
+    "pass_": true,
+    "detail": "3/3 mesh nodes closed (welded 0.1 mm, 0 non-sheet boundary edges)"
+   },
+   "audit": {
+    "pass_": true,
+    "detail": "inv=0 nm=0 deg=0 bnd=0 float=0 inter=0 copl=0 (gap=337) [.ultramath/smy3piz6g/m12/audits/audit_mega_festival_kit.json]"
+   },
+   "anchors": {
+    "pass_": true,
+    "detail": "anchors.json .ultramath/smy3piz6g/m12/audits/anchors.json: nodes=mortar_pod,lantern_rig,stage_sign mountTable=True (47249 B)"
+   },
+   "determinism": {
+    "pass_": true,
+    "detail": "two build sha256 identical (sha256_run1.txt=ff86e1f5671e, sha256_run2.txt=ff86e1f5671e)"
+   }
+  },
+  "info": {
+   "tris": 7956,
+   "verts": 12778,
+   "kb": 465.9375,
+   "imgMB": 0.0,
+   "maxRes": 0,
+   "matNames": [
+    "mega_dark",
+    "mega_steel",
+    "mega_hull",
+    "mega_trim",
+    "neon_cyan",
+    "neon_magenta",
+    "neon_amber",
+    "neon_white"
+   ],
+   "emissiveStrength": [
+    null,
+    null,
+    null,
+    null,
+    5,
+    5,
+    4.5,
+    4
+   ],
+   "prims": 24,
+   "meshes": 3,
+   "extensionsUsed": [
+    "KHR_materials_emissive_strength"
+   ],
+   "mats": 8,
+   "images": 0,
+   "nodeCount": 3,
+   "nodeTris": {
+    "lantern_rig": 3076,
+    "mortar_pod": 2768,
+    "stage_sign": 2112
+   },
+   "sha256": "ff86e1f5671ed531120e70633f167ef2f2d051028907115b56bb7b6a8d114ef1",
+   "bytes": 477120,
+   "textures": 0,
+   "budget_line": "mega_festival_kit     prop_kit         7956   25000    466    0.0     0    8  PASS",
+   "brief": {
+    "mortar_pod:bbox": {
+     "ok": true,
+     "detail": "W 9.8 H 8.1 D 9.5 baseY -0.9 ctr(0.0,0.2)"
+    },
+    "mortar_pod:tris>0": {
+     "ok": true,
+     "detail": "2768 tris"
+    },
+    "lantern_rig:bbox": {
+     "ok": true,
+     "detail": "W 12.8 H 15.1 D 4.9 baseY -1.2 ctr(0.0,0.1)"
+    },
+    "lantern_rig:tris>0": {
+     "ok": true,
+     "detail": "3076 tris"
+    },
+    "stage_sign:bbox": {
+     "ok": true,
+     "detail": "W 13.8 H 11.2 D 6.2 baseY -1.1 ctr(0.0,1.3)"
+    },
+    "stage_sign:tris>0": {
+     "ok": true,
+     "detail": "2112 tris"
+    },
+    "kit:tris<=8000": {
+     "ok": true,
+     "detail": "7956 tris"
+    },
+    "kit:nodes3": {
+     "ok": true,
+     "detail": "mesh nodes present: mortar_pod, lantern_rig, stage_sign"
+    }
+   },
+   "bbox": {
+    "lantern_rig": [
+     -6.39,
+     -1.2,
+     -2.38,
+     6.39,
+     13.85,
+     2.48
+    ],
+    "mortar_pod": [
+     -4.91,
+     -0.85,
+     -4.56,
+     4.91,
+     7.29,
+     4.9
+    ],
+    "stage_sign": [
+     -6.88,
+     -1.1,
+     -1.77,
+     6.88,
+     10.15,
+     4.45
+    ]
+   },
+   "three_bbox": {
+    "min": [
+     0,
+     -1.2000000476837158,
+     -4.559999942779541
+    ],
+    "max": [
+     42.36000061035156,
+     13.85200023651123,
+     4.900000095367432
+    ]
+   },
+   "three_tris": 7956,
+   "nodes_closed": 3,
+   "nodes_total": 3,
+   "sheet_forecast": [
+    "mega_dark",
+    "mega_hull",
+    "mega_steel",
+    "mega_trim",
+    "neon_amber",
+    "neon_cyan",
+    "neon_magenta"
+   ],
+   "boundary_edges_total": 0,
+   "audit": {
+    "file": ".ultramath/smy3piz6g/m12/audits/audit_mega_festival_kit.json",
+    "inv": 0,
+    "nm": 0,
+    "deg": 0,
+    "bnd": 0,
+    "flo": 0,
+    "inter": 0,
+    "copl": 0,
+    "loose_gap": 337
+   },
+   "anchors_file": ".ultramath/smy3piz6g/m12/audits/anchors.json"
+  },
+  "errors": [],
+  "warnings": [
+   "audit loose_gap=337"
+  ],
+  "pass_": true
+ },
+ "hi": {
+  "ok": true,
+  "buildMs": 274.2,
+  "quality": "hi",
+  "instances": 140,
+  "assets": {
+   "loaded": 20,
+   "missing": 0,
+   "total": 20
+  },
+  "missing": [],
+  "draws": 65,
+  "tris": 512085,
+  "verts": 483795,
+  "drawsByGroup": {
+   "static": 27,
+   "maglev": 0,
+   "airships": 19,
+   "flagship": 19
+  },
+  "materialCount": 31,
+  "showArrays": {
+   "ok": true,
+   "expected": 27,
+   "placed": 27,
+   "byNode": {
+    "beam_pod": 18,
+    "ring_emitter": 1,
+    "holo_lens": 2,
+    "laser_mast": 6
+   },
+   "tris": 32506
+  },
+  "crown": {
+   "ok": true,
+   "placed": 14,
+   "expected": 14,
+   "byNode": {
+    "sky_fan": 6,
+    "cloud_lens": 2,
+    "holo_ribbon": 6
+   },
+   "tris": 22821
+  },
+  "showMounts": 41,
+  "showMountByNode": {
+   "beam_pod": 18,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 6,
+   "sky_fan": 6,
+   "cloud_lens": 2,
+   "holo_ribbon": 6
+  },
+  "showMountByNodeBase": {
+   "beam_pod": 18,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 6
+  },
+  "showMountCrownCount": 14,
+  "anchors": 107,
+  "anchorKinds": {
+   "tower": 16,
+   "hub": 1,
+   "billboard": 12,
+   "arch": 4,
+   "pylon": 12,
+   "muzzle": 24,
+   "ring": 1,
+   "emitter": 4,
+   "lens": 4,
+   "fan": 6,
+   "ribbon": 6,
+   "mortar": 6,
+   "lantern": 6,
+   "sign": 5
+  },
+  "materialGroups": {
+   "cyan": 1,
+   "magenta": 1,
+   "amber": 1,
+   "white": 1,
+   "red": 1,
+   "windows": 16,
+   "ads": 4
+  },
+  "byAssetShow": {
+   "ok": true,
+   "instances": 27,
+   "tris": 32506
+  },
+  "byAssetCrown": {
+   "ok": true,
+   "instances": 14,
+   "tris": 22821
+  },
+  "byAssetKit": {
+   "ok": true,
+   "instances": 17,
+   "tris": 18972
+  },
+  "tune": {
+   "glow": 1,
+   "glowAds": 1,
+   "glowAmber": 1,
+   "glowCyan": 1,
+   "glowMagenta": 1,
+   "glowRed": 1,
+   "glowWhite": 1,
+   "glowWindows": 1
+  },
+  "mgExtraKeys": [
+   "festivalMounts",
+   "nightGlow",
+   "setNightGlow",
+   "showMounts",
+   "tune"
+  ],
+  "mgFnNames": [
+   "dispose",
+   "setNightGlow",
+   "update"
+  ],
+  "festivalMounts": 17,
+  "kitGlb": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/out/mega_festival_kit.glb",
+  "droppedSkyline": 13,
+  "groupChildren": 4,
+  "crownGlb": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/public/assets/mega_sky_crown.glb"
+ },
+ "std": {
+  "ok": true,
+  "buildMs": 244.6,
+  "quality": "std",
+  "instances": 123,
+  "assets": {
+   "loaded": 20,
+   "missing": 0,
+   "total": 20
+  },
+  "missing": [],
+  "draws": 56,
+  "tris": 419269,
+  "verts": 388670,
+  "drawsByGroup": {
+   "static": 27,
+   "maglev": 0,
+   "airships": 10,
+   "flagship": 19
+  },
+  "materialCount": 31,
+  "showArrays": {
+   "ok": true,
+   "expected": 21,
+   "placed": 21,
+   "byNode": {
+    "beam_pod": 15,
+    "ring_emitter": 1,
+    "holo_lens": 2,
+    "laser_mast": 3
+   },
+   "tris": 21918
+  },
+  "crown": {
+   "ok": true,
+   "placed": 11,
+   "expected": 11,
+   "byNode": {
+    "sky_fan": 6,
+    "cloud_lens": 2,
+    "holo_ribbon": 3
+   },
+   "tris": 17758
+  },
+  "showMounts": 32,
+  "showMountByNode": {
+   "beam_pod": 15,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 3,
+   "sky_fan": 6,
+   "cloud_lens": 2,
+   "holo_ribbon": 3
+  },
+  "showMountByNodeBase": {
+   "beam_pod": 15,
+   "ring_emitter": 1,
+   "holo_lens": 2,
+   "laser_mast": 3
+  },
+  "showMountCrownCount": 11,
+  "anchors": 87,
+  "anchorKinds": {
+   "tower": 13,
+   "hub": 1,
+   "billboard": 10,
+   "arch": 4,
+   "pylon": 12,
+   "muzzle": 18,
+   "ring": 1,
+   "emitter": 4,
+   "lens": 4,
+   "fan": 6,
+   "ribbon": 3,
+   "mortar": 3,
+   "lantern": 6,
+   "sign": 2
+  },
+  "materialGroups": {
+   "cyan": 1,
+   "magenta": 1,
+   "amber": 1,
+   "white": 1,
+   "red": 1,
+   "windows": 16,
+   "ads": 4
+  },
+  "byAssetShow": {
+   "ok": true,
+   "instances": 21,
+   "tris": 21918
+  },
+  "byAssetCrown": {
+   "ok": true,
+   "instances": 11,
+   "tris": 17758
+  },
+  "byAssetKit": {
+   "ok": true,
+   "instances": 11,
+   "tris": 17713
+  },
+  "tune": {
+   "glow": 1,
+   "glowAds": 1,
+   "glowAmber": 1,
+   "glowCyan": 1,
+   "glowMagenta": 1,
+   "glowRed": 1,
+   "glowWhite": 1,
+   "glowWindows": 1
+  },
+  "mgExtraKeys": [
+   "festivalMounts",
+   "nightGlow",
+   "setNightGlow",
+   "showMounts",
+   "tune"
+  ],
+  "mgFnNames": [
+   "dispose",
+   "setNightGlow",
+   "update"
+  ],
+  "festivalMounts": 11,
+  "kitGlb": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/.ultramath/smy3piz6g/m12/out/mega_festival_kit.glb",
+  "droppedSkyline": 13,
+  "groupChildren": 4,
+  "crownGlb": "/workspace/nucleus/work/projects/p-0c1ba54d6ba2499c848eee473efdfb23/repo/public/assets/mega_sky_crown.glb"
+ },
+ "fx_hi": [
+  21,
+  25340
+ ],
+ "fx_std": [
+  21,
+  23718
+ ],
+ "kit_in_megacity": true,
+ "kit_tris": 7956,
+ "kit_prims": 24,
+ "fireworks": {
+  "draws": 1,
+  "tris": 6504
+ }
+}

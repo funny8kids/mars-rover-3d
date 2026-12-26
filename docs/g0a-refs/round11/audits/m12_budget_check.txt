@@ -1,0 +1,4 @@
+asset                 class            tris   limit     KB  texMB   res mats  verdict
+mega_festival_kit     prop_kit         7956   25000    466    0.0     0    8  PASS
+
+SUMMARY assets=1 pass=1 fail=0  (exit 0)
